@@ -48,6 +48,7 @@ gamesave
 getthreadpri
 ghidra
 ghidra's
+globl
 graphicsmemory
 handoff
 heapinit
@@ -80,6 +81,7 @@ nonblocking
 nonnegative
 nonzero
 noone
+noreorder
 numpydoc
 objcopy
 packedgeometry

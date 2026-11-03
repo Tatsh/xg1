@@ -936,3 +936,21 @@ passes. Direct cross-layout compilation initially lacked the compiler prefix,
 then lacked SDK headers; a self-contained offset assertion with the configured
 compiler prefix passes. The bridge prototype write required JSON rather than
 form parameters; the corrected request and readback succeeded.
+
+### Function placement in byte comparisons
+
+Adding a matching fade initializer before an existing menu accessor exposed a placement
+error. The matcher previously linked all unit text at the first manifest address;
+absolute jumps within other functions consequently had incorrect destinations. Each
+function is now linked at its own ROM address, accounting for its object offset.
+Other function symbols resolve against inventory addresses. Boundary checks inspect
+the unchanged object before linking, and the linked entry address is verified.
+
+An assembly-and-link regression verifies local absolute jumps, external calls, and
+non-contiguous function addresses, and rejects incorrect linked addresses and incomplete
+manifests. Initial probes required separate global directives and explicit function
+types for the old assembler. A call within the same unit exposed section-relative
+relocations that cannot independently place another function. These references are
+explicitly rejected pending original compilation-unit layout recovery. They are not
+patched or omitted from comparison. All six tool tests pass, and all 126 committed
+functions plus the two pending additions pass full byte comparisons under the new placement.

@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 from pathlib import Path
 import tempfile
@@ -6,12 +7,54 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 
-from match import build_objects, compare
+from match import build_objects, compare, function_bytes, function_link_script
 from reference import BASE, ROOT, query
 from split import make_segments
 
 
 class MatchingToolsTest(unittest.TestCase):
+  def test_function_placement_resolves_local_jumps_and_external_calls(self):
+    assembler = ROOT / '.wiswa-ci/toolchains/gcc-2.7.2/as'
+    linker = ROOT / '.wiswa-ci/toolchains/bin/mips-ld'
+    scratch = ROOT / '.wiswa-ci/tmp'
+    scratch.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=scratch) as directory:
+      directory = Path(directory)
+      assembly = directory / 'placement.s'
+      assembly.write_text(
+          '.text\n.set noreorder\n.globl first\n.globl second\n'
+          '.type first,@function\n.ent first\nfirst:\n'
+          ' jal external\n nop\n j first\n nop\n.end first\n.size first,.-first\n'
+          '.type second,@function\n.ent second\nsecond:\n'
+          ' jr $31\n nop\n.end second\n.size second,.-second\n')
+      obj = directory / 'placement.o'
+      subprocess.run([str(assembler), '-mips2', str(assembly), '-o', str(obj)], check=True)
+      binary = obj.read_bytes()
+      entries = {'first': '0x80001000', 'second': '0x80002000'}
+      functions = [{'symbol': name, 'address': int(address, 0)}
+                   for name, address in entries.items()]
+      functions.append({'symbol': 'external', 'address': 0x80003000})
+      expected = {'first': bytes.fromhex('0c000c00000000000800040000000000'),
+                  'second': bytes.fromhex('03e0000800000000')}
+      for name, address in entries.items():
+        script = directory / (name + '.ld')
+        script.write_text(function_link_script(binary, entries, name, functions))
+        executable = directory / (name + '.elf')
+        subprocess.run([str(linker), '-T', str(script), str(obj), '-o', str(executable)],
+                       check=True)
+        size = len(expected[name])
+        function_bytes(binary, name, size)
+        self.assertEqual(function_bytes(executable.read_bytes(), name, size, int(address, 0)),
+                         expected[name])
+        with self.assertRaisesRegex(ValueError, 'linked address differs'):
+          function_bytes(executable.read_bytes(), name, size, int(address, 0) + 4)
+      with self.assertRaisesRegex(ValueError, 'every compiled function'):
+        function_link_script(binary, {'first': entries['first']}, 'first', functions)
+      assembly.write_text(assembly.read_text().replace('jal external', 'jal second'))
+      subprocess.run([str(assembler), '-mips2', str(assembly), '-o', str(obj)], check=True)
+      with self.assertRaisesRegex(ValueError, 'section-relative jump crosses'):
+        function_link_script(obj.read_bytes(), entries, 'first', functions)
+
   def test_compiler_outputs_reject_a_source_built_by_both_compilers(self):
     scratch = ROOT / '.wiswa-ci/tmp'
     scratch.mkdir(parents=True, exist_ok=True)

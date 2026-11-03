@@ -96,6 +96,17 @@ unrolling option reproduces the complete original loop without changing its C op
 
 ## Local comparison artifacts
 
+The matcher links each function at its original address independently. Source-unit order
+does not establish ROM placement. Definitions for other functions resolve against inventory
+addresses, and function size and boundary checks run on the original object before linking.
+The linked function address is verified before comparing every byte.
+
+Old assemblers may resolve calls between functions in a unit against the `.text` section
+instead of a function symbol. Such a relocation cannot independently place its destination
+function. The matcher rejects these cross-function references and requires recovery of the
+original compilation-unit layout. Local absolute jumps and calls to external symbols are
+covered by an assembly-and-link regression test with functions at non-contiguous addresses.
+
 The probe source, assembly, object, Ghidra reference bytes, and assertion-based comparison are in
 `.wiswa-ci/compiler-probes/`. Re-run the comparison with:
 
