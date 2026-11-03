@@ -9,6 +9,9 @@ u16 *SubstituteNumberedWideStrings(const u16 *format,
                                    const u16 *second,
                                    const u16 *third);
 
+/** @ghidraAddress USA: 0x8005da0c */
+u16 *SubstituteOneWideStringArgument(const u16 *format, const u16 *first);
+
 /** @ghidraAddress USA: 0x8005da30 */
 u16 *SubstituteTwoWideStringArguments(const u16 *format, const u16 *first, const u16 *second);
 

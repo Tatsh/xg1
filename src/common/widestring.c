@@ -1,5 +1,9 @@
 #include "widestring.h"
 
+u16 *SubstituteOneWideStringArgument(const u16 *format, const u16 *first) {
+    return SubstituteNumberedWideStrings(format, first, 0, 0);
+}
+
 u16 *SubstituteTwoWideStringArguments(const u16 *format, const u16 *first, const u16 *second) {
     return SubstituteNumberedWideStrings(format, first, second, 0);
 }

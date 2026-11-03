@@ -362,3 +362,23 @@ All four additions match: 71 functions and 1,332 bytes. Host builds passed. Veri
 and scene callback prototypes were saved and read back in Ghidra. Interrupt disable at
 `0x8007efb0` remains pending because it reads and writes CP0 status, alongside the previously
 recorded hardware routines. The portal initializer's constant lowering is still pending.
+
+### First thirty-six-byte compression and string wrappers
+
+`InterpolateIntegersFixed12` remains pending. Its original expression is a sum of two
+weighted integer products followed by an arithmetic shift by twelve. GCC candidates
+retain the operation but differ in register allocation and multiply scheduling. Default
+assembler settings also insert extra NOPs. `-O1`, `-O2`, assembler optimization, disabling
+the VR4300 multiply fix, and selecting the VR4300 assembler target did not reproduce the
+original. Scratch candidates and assembly remain under `.wiswa-ci/`; no unmatched source
+was added to the manifest.
+
+The LZSS wrapper forwards the ROM address, destination, and decoded byte count while
+supplying `0x7fffffff` as the compressed-input limit. The decoder compares that input
+limit unsigned and the decoded count signed. The one-string wrapper forwards its format
+and first string, with null second and third arguments, to the previously inspected
+numbered-string substitution routine. Both wrappers match with existing GCC settings.
+
+All 73 recovered functions match exactly, totaling 1,404 bytes. Host builds passed.
+Verified wrapper prototypes and the decoder's unsigned ROM address were saved and read
+back in Ghidra; the decoder's existing byte-pointer destination type was preserved.

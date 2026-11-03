@@ -30,6 +30,9 @@
   "src/common/lzhuf.c": {
     "DecompressLzhufRomStream": "0x80058574"
   },
+  "src/common/lzss.c": {
+    "DecompressLzssRomStream": "0x80058594"
+  },
   "src/common/memory.c": {
     "GetWorkHeapCursor": "0x8004d36c",
     "RestoreHeapCheckpoint": "0x8004d32c",
@@ -99,6 +102,7 @@
     "AdvanceTwoLayerDecorationScroll": "0x801043bc"
   },
   "src/common/widestring.c": {
+    "SubstituteOneWideStringArgument": "0x8005da0c",
     "SubstituteThreeWideStringArguments": "0x8005da50",
     "SubstituteTwoWideStringArguments": "0x8005da30"
   },
