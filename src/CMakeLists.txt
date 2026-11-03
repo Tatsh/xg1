@@ -12,7 +12,7 @@ add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c commo
                       common/texturescroll.c common/tournamentbracket.c common/viewoverlay.c
                       common/vector.c common/widestring.c
                       libultra/audio/sequence.c libultra/gu/sqrt.c libultra/vi/vigetcontext.c
-                      n64/interrupt.c n64/mfs.c)
+                      n64/interrupt.c n64/mfs.c n64/mfsread.c)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(common/frontendexit.c common/frontendstartup.c common/racermodel.c
                               common/raceresults.c

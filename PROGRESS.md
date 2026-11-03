@@ -1220,3 +1220,42 @@ combinations with high-bit code units, null sources, source and guard preservati
 exact packet words, cursor advance, and single macro-argument evaluation. They pass
 with undefined-behaviour sanitisation. N64 assertions verify packet size, word
 offsets, and eight-byte alignment. The host build passes; RDP hardware was not tested.
+
+### Uniform sprite scaling and PI word access
+
+`RenderSpriteWithUniformScale` forwards the same unsigned 16.16 scale for both
+axes and clears the intensity-only flag. Caller instructions establish signed
+sixteen-bit coordinates, including the right-justified stack argument at offset
+`0x12`. The full renderer bypasses indexed palettes and selects intensity format
+when its final flag is set. Its complete epilogue establishes no return value;
+an initial pointer-return inference from a partial listing was corrected to void
+before committing. Both Ghidra prototypes now agree with the verified argument
+storage. The frame pointer remains forward-declared in C and untyped in Ghidra
+until the complete record is recovered.
+
+`GetSpriteFrameBounds` at `0x80064c58` remains pending. Its record stride is 24
+bytes, and its four outputs read the first four sixteen-bit fields. The renderer
+reads a tile count at offset 8, bit depth at 10, palette offset at 12, and tile
+stream offset at 16. The final four bytes have no established purpose. A possible
+eight-byte alignment requirement is only a hypothesis, so no padding field or
+invented meaning was introduced. The next investigation must locate another
+consumer, the asset producer, or a format constraint that resolves those bytes
+and the exact meanings of the first four fields.
+
+`ReadMfsCmdReg` polls both PI busy bits before loading the supplied volatile word.
+`StoreByteThroughAlignedRamWord` preserves the other three bytes of an aligned
+RAM word and replaces the selected big-endian byte with the low byte of its
+value argument. The reader initially failed the strict comparison because the
+writer's assembler setting moved its load into the return delay slot. A separate
+unit preserves the reader's default `-Wa,-g` setting. An attempted `-Wa,-O0`
+override also moved the load and was removed. The store matches with the existing
+writer's `-Wa,-O2` setting. No reference bytes or matching checks changed.
+
+All 142 reconstructed functions match exactly, totalling 4,676 bytes. Native
+undefined-behaviour checks cover signed coordinate extremes, all scale bits,
+both forwarded scale arguments, and the cleared flag. The byte-store checks
+exercise all 256 byte values at each of four positions, high input bits, and
+neighbouring word guards. PI checks cover upper status bits and busy values 1,
+2, and 3; a signal changes the target word before clearing busy, proving the
+reader loads after waiting. Ghidra signatures and storage were read back and
+saved. PI and RDP hardware remain untested; unresolved fields remain unfinished.

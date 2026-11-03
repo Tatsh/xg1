@@ -6,4 +6,10 @@
 /** @ghidraAddress USA: 0x80075138 */
 void WriteMfsCmdReg(volatile u32 *reg, u32 value);
 
+/** @ghidraAddress USA: 0x80075170 */
+u32 ReadMfsCmdReg(volatile u32 *reg);
+
+/** @ghidraAddress USA: 0x80075310 */
+void StoreByteThroughAlignedRamWord(u8 *address, u32 value);
+
 #endif

@@ -137,7 +137,8 @@
     "AdvanceSpinningTrackEffect": "0x8010401c"
   },
   "src/common/sprite.c": {
-    "EndSpriteRendering": "0x80064b28"
+    "EndSpriteRendering": "0x80064b28",
+    "RenderSpriteWithUniformScale": "0x80066078"
   },
   "src/common/stringutil.c": {
     "GetStringSizeIncludingTerminator": "0x80075d94"
@@ -300,6 +301,10 @@
     "__osRestoreInt_80075108": "0x80075108"
   },
   "src/n64/mfs.c": {
+    "StoreByteThroughAlignedRamWord": "0x80075310",
     "WriteMfsCmdReg": "0x80075138"
+  },
+  "src/n64/mfsread.c": {
+    "ReadMfsCmdReg": "0x80075170"
   }
 }
