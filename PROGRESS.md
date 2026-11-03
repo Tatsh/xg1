@@ -241,3 +241,19 @@ other callers supply a menu-screen descriptor.
 
 All 47 recovered routines pass exact byte comparison (620 bytes). The host build also passed.
 Global and prototype corrections were saved and read back.
+
+### Twenty-four-byte SDK helpers
+
+`FreeSynthParameterUpdate` pushes an update onto the synthesizer free list at offset `0x2c`.
+Its body loads the driver singleton once. `alFxParam` replaces a filter's source pointer only
+for parameter 1 and returns zero on both paths. Its direct caller passes the source pointer
+itself rather than a pointer to a parameter value. `osGetThreadPri` returns the priority at
+thread offset 4, substituting the running thread when its argument is null.
+
+All three compile to their original twenty-four bytes with IDO 5.3 at `-O2`. Cross-compiler
+assertions verify the free-list, filter-source, update-link, and thread-priority offsets.
+The thread and audio types remain explicit incomplete prefixes. Existing Ghidra names
+`g_pAudioDriver` and `g_pOsRunningThread`, pointer types, and function prototypes were verified
+and preserved. All 50 recovered routines pass exact comparison (692 bytes), and the host build
+passed. The current twenty-four-byte inventory is fully matched; smaller pending entries
+remain documented above.

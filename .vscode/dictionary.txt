@@ -25,8 +25,11 @@ fcntl
 ffast
 fforce
 foxundermoon
+freeparam
 frontendstartup
 funcs
+fxparam
+getthreadpri
 ghidra
 handoff
 inttypes

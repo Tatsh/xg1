@@ -68,6 +68,12 @@
   "src/common/sound.c": {
     "RequestStopAllSoundEffects": "0x80059884"
   },
+  "src/libultra/audio/freeparam.c": {
+    "FreeSynthParameterUpdate": "0x800850f8"
+  },
+  "src/libultra/audio/fxparam.c": {
+    "alFxParam": "0x800884a4"
+  },
   "src/libultra/audio/sequence.c": {
     "ClearAudioSynthPlayers": "0x800888c0",
     "GetSequencePlayerState": "0x80080e20",
@@ -88,6 +94,9 @@
   },
   "src/libultra/io/spsetstatus.c": {
     "__osSpSetStatus": "0x80089490"
+  },
+  "src/libultra/os/getthreadpri.c": {
+    "osGetThreadPri": "0x80089980"
   },
   "src/libultra/vi/vigetcontext.c": {
     "__osViGetCurrentContext": "0x80089ae0"

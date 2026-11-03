@@ -15,9 +15,12 @@ endif()
 target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 
-set(ido_sources libultra/audio/sndpsetsound.c libultra/audio/synsetpriority.c
-                libultra/io/spgetstatus.c libultra/io/spsetstatus.c)
-set_source_files_properties(libultra/audio/sndpsetsound.c libultra/audio/synsetpriority.c
+set(ido_sources libultra/audio/freeparam.c libultra/audio/fxparam.c libultra/audio/sndpsetsound.c
+                libultra/audio/synsetpriority.c libultra/io/spgetstatus.c libultra/io/spsetstatus.c
+                libultra/os/getthreadpri.c)
+set_source_files_properties(libultra/audio/freeparam.c libultra/audio/fxparam.c
+                            libultra/audio/sndpsetsound.c libultra/audio/synsetpriority.c
+                            libultra/os/getthreadpri.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O2)
 if(CMAKE_CROSSCOMPILING)
   include("${PROJECT_SOURCE_DIR}/cmake/ido.cmake")
