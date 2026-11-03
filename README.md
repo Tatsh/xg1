@@ -49,7 +49,7 @@ The default preset compiles recovered sources with a host compiler. It does not 
 
 ## Nintendo 64 compiler
 
-GCC 2.7.2 with binutils 2.6 reproduces one XG1 routine exactly. The toolchain installs into
+GCC 2.7.2 with binutils 2.6 reproduces recovered XG1 game routines exactly. The toolchain installs into
 `.wiswa-ci/toolchains/gcc-2.7.2/`. See [compiler identification](docs/compiler.md) for evidence,
 flags, pinned downloads, and limitations.
 
@@ -87,9 +87,10 @@ The capture validates the original ROM hash, bootstrap bytes, and a pinned SHA-2
 decompressed code image. It includes both code regions, not only the LZSS boot payload.
 Generated assembly, binary data, and the linker script go under `.wiswa-ci/splat/`.
 
-The matching tool requires a big-endian MIPS GNU linker at
-`.wiswa-ci/toolchains/bin/mips-ld`. The current installation uses GNU binutils 2.45. Install a
-big-endian GNU MIPS linker at that path before running byte comparisons.
+`setup-toolchain.sh` also builds the big-endian MIPS linker from pinned GNU binutils 2.45
+sources into `.wiswa-ci/toolchains/bin/mips-ld`. The linker build requires a host C/C++ compiler,
+GNU Make, curl, tar with XZ support, and sha256sum. To install only the linker, run
+`./tools/setup-linker.sh`. Sources, build output, and temporary files remain under `.wiswa-ci/`.
 
 ```shell
 .sbclaude-venv/bin/python tools/match.py

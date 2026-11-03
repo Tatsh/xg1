@@ -1152,3 +1152,19 @@ cursor capture before rendering, exact forwarded arguments, and unchanged object
 bytes. N64 assertions verify twelve-byte header and 84-byte pickup sizes and accessed
 offsets. The host build passes. Actual loading, freeing, and rendering remain fixtures
 in native checks; the wrappers match the complete ROM instruction sequences.
+
+### Reproducible local comparison linker
+
+Toolchain setup previously installed GCC and the assembler but required a manually
+supplied MIPS linker. `setup-linker.sh` now builds binutils 2.45 for `mips-elf` and
+installs the big-endian ELF32 linker under `.wiswa-ci/toolchains/bin/mips-ld`.
+The compiler installer invokes this step. The archive SHA-256 is pinned against
+GNU's release announcement, and verification precedes extraction. Sources, build
+files, download cache, and temporary files remain under `.wiswa-ci/`.
+
+A fresh source build completed and the installed linker reports binutils 2.45
+with `elf32ebmip` emulation. All six tool tests pass with this installation, including
+absolute local jumps, external calls, and non-contiguous placement. All 136 functions
+still match exactly, totalling 4,316 bytes. An isolated corrupt-archive run failed
+checksum verification before extraction or installation. Shell syntax and ShellCheck
+checks pass. Host compiler and build utilities remain external prerequisites.

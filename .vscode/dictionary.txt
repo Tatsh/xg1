@@ -24,9 +24,11 @@ datasyms
 dbuild
 dcapstone
 dcmake
+debuginfod
 decompals
 docstrings
 doubleword
+ebmip
 elfclass
 elffile
 elftools
@@ -50,6 +52,8 @@ getthreadpri
 ghidra
 ghidra's
 globl
+gprof
+gprofng
 graphicsmemory
 handoff
 heapinit

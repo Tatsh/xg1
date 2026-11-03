@@ -96,6 +96,13 @@ unrolling option reproduces the complete original loop without changing its C op
 
 ## Local comparison artifacts
 
+`tools/setup-linker.sh` builds GNU binutils 2.45 for `mips-elf` and installs only the
+linker into `.wiswa-ci/toolchains/bin/mips-ld`. `setup-toolchain.sh` invokes this step
+after installing the historical compiler and assembler. The archive hash is pinned
+in `tools/linker.sha256` against the
+[GNU release announcement](https://lists.gnu.org/archive/html/info-gnu/2025-07/msg00009.html).
+The comparison linker resolves addresses; it does not generate instructions.
+
 The matcher links each function at its original address independently. Source-unit order
 does not establish ROM placement. Definitions for other functions resolve against inventory
 addresses, and function size and boundary checks run on the original object before linking.

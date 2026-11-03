@@ -16,3 +16,4 @@ tar -xzf .wiswa-ci/downloads/gcc-2.7.2-linux.tar.gz -C .wiswa-ci/toolchains/gcc-
 tar -xzf .wiswa-ci/downloads/binutils-2.6-linux.tar.gz -C .wiswa-ci/toolchains/gcc-2.7.2
 .wiswa-ci/toolchains/gcc-2.7.2/gcc -v
 .wiswa-ci/toolchains/gcc-2.7.2/as --version
+./tools/setup-linker.sh
