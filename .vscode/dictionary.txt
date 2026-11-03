@@ -50,6 +50,7 @@ ghidra
 ghidra's
 graphicsmemory
 handoff
+heapinit
 hudvertex
 inttypes
 iwyu

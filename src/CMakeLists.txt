@@ -26,6 +26,7 @@ target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
 set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/audio/cspplay.c libultra/audio/cspstop.c
                 libultra/audio/filternew.c libultra/audio/freeparam.c libultra/audio/fxparam.c
+                libultra/audio/heapinit.c libultra/audio/init.c
                 libultra/audio/link.c libultra/audio/seqgetloc.c
                 libultra/audio/seqsetloc.c libultra/audio/sndpgetstate.c
                 libultra/audio/sndpsetpriority.c libultra/audio/sndpsetsound.c
@@ -39,6 +40,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/os/createmesgqueue.c libultra/os/getthreadpri.c)
 set_source_files_properties(libultra/audio/allocparam.c libultra/audio/busparam.c
                             libultra/audio/cspplay.c libultra/audio/cspstop.c
+                            libultra/audio/heapinit.c libultra/audio/init.c
                             libultra/audio/filternew.c libultra/audio/freeparam.c
                             libultra/audio/fxparam.c libultra/audio/link.c
                             libultra/audio/seqgetloc.c libultra/audio/seqsetloc.c

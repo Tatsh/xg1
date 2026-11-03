@@ -853,3 +853,30 @@ Host assertions verify cursor capture before rendering, forwarded arguments, unc
 record bytes, negative menu indices, null descriptors, intact layers, and all five
 transition fields including high-bit color values. The actual artwork renderer remains
 unmatched. Cross assertions verify complete record sizes and accessed offsets.
+
+### Fifty-two-byte audio initialization and heap setup
+
+`alInit` initializes only when the global audio driver is null. It publishes the
+supplied driver before calling `alSynNew` with the original configuration pointer.
+Subsequent calls leave the active driver intact. Both existing Ghidra prototypes
+were verified and preserved; source uses an opaque configuration type.
+
+`alHeapInit` advances an unaligned base to the next sixteen-byte boundary and leaves
+an aligned base unchanged. It sets current to the aligned base, stores the supplied
+length without subtracting the alignment adjustment, and clears allocation count.
+The existing sixteen-byte Ghidra heap and unsigned length prototype were preserved.
+Both routines match at IDO `-O2`.
+
+The bank and sequence event wrappers at `0x80081220` and `0x800812b0` remain pending.
+They post event types 14 and 13 with a pointer at event offset 4 and delay zero.
+The C candidates emit an extra player-parameter spill. IDO `-O1`, `-O2`, register
+parameters, reversed field-assignment order, and alternative pointer-payload layouts
+did not match. Candidates and their header are retained under `.wiswa-ci/csp-probes/`;
+no unmatched event wrapper was added to source or the manifest. Their verified Ghidra
+void prototypes were corrected, saved, and read back. Existing event layouts remain intact.
+
+All 123 recovered functions match exactly, totaling 3,600 bytes. Host assertions verify
+publication before construction, original argument forwarding, initialization once,
+all sixteen base alignments, reset heap fields, unchanged supplied lengths including
+high-bit values, and guard words. Cross assertions verify heap size and every offset.
+The actual synth constructor remains unmatched and was represented by a fixture.

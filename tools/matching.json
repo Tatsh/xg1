@@ -173,6 +173,12 @@
   "src/libultra/audio/fxparam.c": {
     "alFxParam": "0x800884a4"
   },
+  "src/libultra/audio/heapinit.c": {
+    "alHeapInit": "0x80080320"
+  },
+  "src/libultra/audio/init.c": {
+    "alInit": "0x800802ec"
+  },
   "src/libultra/audio/link.c": {
     "alLink": "0x80080290"
   },

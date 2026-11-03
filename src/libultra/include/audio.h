@@ -136,6 +136,24 @@ typedef struct {
     u8 unknownTail[28]; /* +0x30: full driver size is 76 bytes. */
 } ALSynth;
 
+typedef struct ALSynthConfig ALSynthConfig;
+
+typedef struct {
+    u8 *base;
+    u8 *current;
+    u32 length;
+    u32 allocationCount;
+} ALHeap;
+
+/** @ghidraAddress USA: 0x800802ec */
+void alInit(ALSynth *synthesizer, ALSynthConfig *configuration);
+
+/** @ghidraAddress USA: 0x800853e0 */
+void alSynNew(ALSynth *synthesizer, ALSynthConfig *configuration);
+
+/** @ghidraAddress USA: 0x80080320 */
+void alHeapInit(ALHeap *heap, u8 *base, u32 length);
+
 /** @ghidraAddress USA: 0x8009a628 */
 extern ALSynth *g_pAudioDriver;
 
