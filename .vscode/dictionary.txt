@@ -78,10 +78,13 @@ shellcheck
 shellformat
 shndx
 sndp
+sndpgetstate
 sndpsetsound
 spgetstatus
 spimdisasm
+spinningeffect
 spsetstatus
+sptaskyield
 sqrtf
 statusline
 stdarg
@@ -89,6 +92,7 @@ stdbool
 stddef
 stdint
 stdlib
+stringutil
 subalign
 syms
 symtab

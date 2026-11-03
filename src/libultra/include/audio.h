@@ -3,7 +3,7 @@
 
 #include "ultratypes.h"
 
-/* shortcut: types with unrecovered ranges or only a link are prefixes, extend before allocation. */
+/* shortcut: structures without a recovered total size are prefixes, extend before allocation. */
 typedef struct {
     u8 unknown[12]; /* +0x00 */
     u32 ticks;
@@ -50,8 +50,15 @@ typedef struct ALFilter {
 } ALFilter;
 
 typedef struct {
+    u8 unknown[40]; /* +0x00: array stride is 48 bytes. */
+    s32 state;
+    u8 unknownTail[4]; /* +0x2C */
+} ALSoundState;
+
+typedef struct {
     u8 unknown[60]; /* +0x00 */
     s32 currentSound;
+    ALSoundState *states;
 } ALSndPlayer;
 
 typedef struct {
@@ -85,6 +92,9 @@ void alSynSetPriority(ALSynth *synthesizer, ALVoice *voice, s16 priority);
 
 /** @ghidraAddress USA: 0x80084d50 */
 void alSndpSetSound(ALSndPlayer *player, s16 sound);
+
+/** @ghidraAddress USA: 0x80084e30 */
+s32 alSndpGetState(ALSndPlayer *player);
 
 /** @ghidraAddress USA: 0x800850f8 */
 void FreeSynthParameterUpdate(ALVoiceUpdate *update);

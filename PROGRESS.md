@@ -336,3 +336,29 @@ buffer and returns one. Its address is installed by `QueuePostRaceSaveSnapshot`;
 writer invokes the callback with the resource buffer in `a0`. All four additions match with
 the existing GCC settings, bringing the total to 67 functions and 1,204 bytes. Host builds
 passed. Ghidra global types, names, and function prototypes were saved and read back.
+
+### Remaining thirty-two-byte string, SDK, and spinning-effect routines
+
+The string-size helper scans through the null terminator and returns the consumed byte
+count. Its host-transfer callers use the count to send filenames. Unsigned byte pointers
+reproduce the original `lbu` instructions; the initial plain-char candidate emitted `lb`.
+Host assertions cover an empty string, a filename, bytes above 127, and an embedded null.
+
+The sound-state getter indexes the selected forty-eight-byte sound record and loads its
+state at offset `0x28`. The allocator independently uses the same stride and initializes
+that field. The player stores the selected index at `0x3c` and the state-array pointer at
+`0x40`. IDO `-O1` and a direct array expression at `-O2` differed in register allocation;
+a local array pointer and pointer-addition expression match at `-O2`. Existing Ghidra SDK
+layouts and the getter's prototype were verified and preserved. The SP yield routine
+matches at `-O1`, calling the status writer with `0x400`.
+
+The spinning-effect constructor installs the update at scene-object offset zero. Its
+renderer reads the angle as degrees and masks the texture phase to twelve bits. The
+update adds the angular step and increments an unsigned phase, preserving wraparound.
+Its second argument is the previous node supplied by the scene dispatcher. Cross-compiler
+assertions verify the sound-record size, player fields, and spinning-effect offsets.
+
+All four additions match: 71 functions and 1,332 bytes. Host builds passed. Verified string
+and scene callback prototypes were saved and read back in Ghidra. Interrupt disable at
+`0x8007efb0` remains pending because it reads and writes CP0 status, alongside the previously
+recorded hardware routines. The portal initializer's constant lowering is still pending.

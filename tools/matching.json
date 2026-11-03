@@ -88,6 +88,12 @@
     "SetGeneralSoundEffectVolumeScale": "0x80059868",
     "SetMusicMasterVolume": "0x800591fc"
   },
+  "src/common/spinningeffect.c": {
+    "AdvanceSpinningTrackEffect": "0x8010401c"
+  },
+  "src/common/stringutil.c": {
+    "GetStringSizeIncludingTerminator": "0x80075d94"
+  },
   "src/common/texturescroll.c": {
     "AdvanceTrackEffectTextureScroll": "0x80105994",
     "AdvanceTwoLayerDecorationScroll": "0x801043bc"
@@ -117,6 +123,9 @@
     "alCSeqGetTicks": "0x80080b3c",
     "alSeqGetTicks": "0x80083f68"
   },
+  "src/libultra/audio/sndpgetstate.c": {
+    "alSndpGetState": "0x80084e30"
+  },
   "src/libultra/audio/sndpsetsound.c": {
     "alSndpSetSound": "0x80084d50"
   },
@@ -131,6 +140,9 @@
   },
   "src/libultra/io/spsetstatus.c": {
     "__osSpSetStatus": "0x80089490"
+  },
+  "src/libultra/io/sptaskyield.c": {
+    "osSpTaskYield": "0x80089570"
   },
   "src/libultra/os/getthreadpri.c": {
     "osGetThreadPri": "0x80089980"
