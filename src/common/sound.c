@@ -1,5 +1,15 @@
 #include "sound.h"
 
+void RequestMusicStop(void) {
+    s32 state;
+
+    state = g_nMusicPlaybackControllerState;
+    g_nRequestedMusicSequenceIndex = -1;
+    if (state && state != 4) {
+        g_nMusicPlaybackControllerState = 3;
+    }
+}
+
 void RequestStopAllSoundEffects(void) {
     g_nStopAllSoundEffects = 1;
 }

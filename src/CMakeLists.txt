@@ -8,7 +8,7 @@ add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c commo
                       common/racermodel.c common/random.c
                       common/resource.c common/scene.c common/sceneanimation.c common/scenehooks.c
                       common/scorepickup.c
-                      common/sound.c common/spinningeffect.c common/stringutil.c
+                      common/sound.c common/spinningeffect.c common/sprite.c common/stringutil.c
                       common/texturescroll.c common/tournamentbracket.c common/viewoverlay.c
                       common/vector.c common/widestring.c
                       libultra/audio/sequence.c libultra/gu/sqrt.c libultra/vi/vigetcontext.c

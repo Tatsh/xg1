@@ -128,12 +128,16 @@
     "UpdateStaticScoreCollectible": "0x80104914"
   },
   "src/common/sound.c": {
+    "RequestMusicStop": "0x800591c0",
     "RequestStopAllSoundEffects": "0x80059884",
     "SetGeneralSoundEffectVolumeScale": "0x80059868",
     "SetMusicMasterVolume": "0x800591fc"
   },
   "src/common/spinningeffect.c": {
     "AdvanceSpinningTrackEffect": "0x8010401c"
+  },
+  "src/common/sprite.c": {
+    "EndSpriteRendering": "0x80064b28"
   },
   "src/common/stringutil.c": {
     "GetStringSizeIncludingTerminator": "0x80075d94"
@@ -154,6 +158,7 @@
     "SetCameraViewOverlayColor": "0x8006b184"
   },
   "src/common/widestring.c": {
+    "AppendWideString": "0x800630c0",
     "CopyWideString": "0x80063090",
     "GetWideStringLength": "0x80063158",
     "SubstituteOneWideStringArgument": "0x8005da0c",

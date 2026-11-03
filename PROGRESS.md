@@ -1168,3 +1168,55 @@ absolute local jumps, external calls, and non-contiguous placement. All 136 func
 still match exactly, totalling 4,316 bytes. An isolated corrupt-archive run failed
 checksum verification before extraction or installation. Shell syntax and ShellCheck
 checks pass. Host compiler and build utilities remain external prerequisites.
+
+### Sixty-byte music stop, string append, and sprite cleanup
+
+`RequestMusicStop` always clears the requested sequence index to -1. It preserves
+controller states 0 and 4 and changes every other value to fade-out state 3.
+The controller updater subtracts the fade step in state 3, posts the SDK stop
+event at zero volume, and enters state 4 until the player stops. Existing signed
+global types and the void prototype were verified and preserved.
+
+`AppendWideString` scans the destination terminator, appends sixteen-bit source
+units, and writes a terminating zero. A null source appends nothing. The original
+body provides no capacity check. The source retains these behaviours and has a
+corrected void, two-pointer Ghidra prototype.
+
+`EndSpriteRendering` appends a pipe synchronisation packet and restores texture
+perspective correction. The setup list at `0x80096600` disables perspective at
+`0x80096628`; cleanup emits the same other-mode command with bit 19 enabled.
+The eight-byte GBI packet union and two SDK-style macros express the commands
+without CPU assembly or placeholder fields. The packet argument is evaluated
+once in each macro. Unsigned opcode shifts avoid signed-shift overflow.
+Nintendo's [texture perspective reference](https://ultra64.ca/files/documentation/online-manuals/man/n64man/gdp/gDPSetTexturePersp.html)
+and [pipe synchronisation reference](https://ultra64.ca/files/documentation/online-manuals/man/n64man/gdp/gDPPipeSync.html)
+confirm the command purposes. New Ghidra packet types and the cursor prototype
+were verified, saved, and read back.
+
+The float interpolation helper at `0x80056b64` remains pending. Its three floats
+arrive in `f12`, `f14`, and `a2`, returning through `f0`. Raw doubles at `0x8004bcd8`
+and `0x8004bce0` are 4096 and 1/4096. Instructions multiply weight and the second
+value as float, combine with the first value's double-weighted contribution,
+multiply by the double reciprocal, and narrow to float. C expression, double
+temporary, division, and scheduling-option probes differ in register assignment
+or constant-load placement. The compiler also emits a local literal pool whose
+original placement needs explicit handling; it was not patched or ignored.
+No unmatched interpolation body was added to source or the manifest.
+
+Verified argument storage was corrected for both pending float helpers in Ghidra.
+The interpolation prototype's default placement used `a0` for the third float;
+custom storage now uses `a2_lo`, with `f12`, `f14`, and return `f0` verified.
+The tempo helper now uses a four-byte player pointer in `a0_lo` and float tempo
+in `f12`, with a void return. The first guard incorrectly assumed a contiguous
+52-byte Ghidra body; the existing body excludes its unreachable duplicate store.
+The corrected guard preserves the exact address ranges and all 52 raw bytes.
+A subsequent register-name guard was corrected for Ghidra's low-word alias.
+Both failed transactions rolled back. Successful storage writes were read back
+and saved. No function boundaries or instruction bytes changed.
+
+All 139 reconstructed functions match exactly, totalling 4,496 bytes. Native
+assertions cover all music states including signed extremes, 49 string length
+combinations with high-bit code units, null sources, source and guard preservation,
+exact packet words, cursor advance, and single macro-argument evaluation. They pass
+with undefined-behaviour sanitisation. N64 assertions verify packet size, word
+offsets, and eight-byte alignment. The host build passes; RDP hardware was not tested.

@@ -3,6 +3,15 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x800591c0 */
+void RequestMusicStop(void);
+
+/** @ghidraAddress USA: 0x80095d24 */
+extern s32 g_nMusicPlaybackControllerState;
+
+/** @ghidraAddress USA: 0x80095d2c */
+extern s32 g_nRequestedMusicSequenceIndex;
+
 /** @ghidraAddress USA: 0x80059584 */
 s32 QueueSoundEffectWithControls(
     s32 sample, f32 pitchMultiplier, s32 volumeFixed16, s32 pan, s32 effectsMix);

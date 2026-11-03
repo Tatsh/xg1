@@ -6,6 +6,9 @@
 /** @ghidraAddress USA: 0x80063090 */
 void CopyWideString(u16 *destination, const u16 *source);
 
+/** @ghidraAddress USA: 0x800630c0 */
+void AppendWideString(u16 *destination, const u16 *source);
+
 /** @ghidraAddress USA: 0x80063158 */
 u16 GetWideStringLength(const u16 *string);
 

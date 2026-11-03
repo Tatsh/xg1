@@ -72,6 +72,7 @@ loopunroll
 lzhuf
 lzss
 math
+mdsft
 membedded
 memfill
 menubackground
@@ -91,6 +92,7 @@ noreorder
 numpydoc
 objcopy
 packedgeometry
+persp
 pigetcmdq
 pirelaccess
 preapproved
@@ -102,6 +104,7 @@ racermodel
 racerweapon
 ranlib
 rdparty
+rdppipesync
 readback
 recomp
 reflow
@@ -144,6 +147,7 @@ subalign
 syms
 symtab
 synsetpriority
+textpersp
 texturescroll
 totaling
 tournamentbracket

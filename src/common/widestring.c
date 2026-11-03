@@ -1,5 +1,17 @@
 #include "widestring.h"
 
+void AppendWideString(u16 *destination, const u16 *source) {
+    while (*destination++) {
+    }
+    destination--;
+    if (source) {
+        while (*source) {
+            *destination++ = *source++;
+        }
+    }
+    *destination = 0;
+}
+
 void CopyWideString(u16 *destination, const u16 *source) {
     if (source) {
         while (*source) {
