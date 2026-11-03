@@ -880,3 +880,23 @@ publication before construction, original argument forwarding, initialization on
 all sixteen base alignments, reset heap fields, unchanged supplied lengths including
 high-bit values, and guard words. Cross assertions verify heap size and every offset.
 The actual synth constructor remains unmatched and was represented by a fixture.
+
+### Structure recovery completion requirement
+
+Complete reconstruction requires zero unknown fields. Placeholder byte arrays remain
+unfinished work, including arrays renamed without semantic evidence. Proven compiler
+alignment gaps should use natural alignment, with N64 offsets and sizes verified.
+Hardware and binary format storage requires separate evidence.
+
+Initial investigation found two cases requiring further work. `SetHudSpriteVertex`
+at `0x800beb1c` writes position at offsets 0, 2, and 4, texture coordinates at 8
+and 10, and alpha at 15. The setter alone does not establish the purpose of bytes
+6 through 7 or 12 through 14. Ghidra returned no references to the setter; the next
+investigation must inspect raw call targets, vertex templates, and graphics commands
+which consume these records before changing their layout.
+
+`alEvtqNew` at `0x8008112c` clears the queue word at offset 16 separately from
+both list heads, then links event records with stride 28. Initialisation proves
+the word is explicitly written, but does not establish its meaning or prove padding.
+The next investigation must trace accesses to offset 16 through event queue users
+and embedded player queues. No field was relabelled on the initial evidence.

@@ -69,6 +69,17 @@ routine to the largest; partial progress is not completion of the game.
   offset accesses. Verify N64 offsets and sizes with the cross compiler, not host pointer sizes.
 - Describe unrecovered structure ranges with explicit byte arrays and offset comments. Identify
   an incomplete prefix as incomplete; do not allocate, copy, or stride objects using that prefix.
+- Treat every unrecovered range as unfinished reconstruction. Before adding or retaining an
+  `unknown` field, investigate constructors, all readers and writers, callers, array strides,
+  initial data, and relevant hardware formats. Record unresolved evidence and the next concrete
+  investigation in `PROGRESS.md` or `.wiswa-ci/`.
+- Distinguish stored data from compiler alignment padding. Use natural C alignment for proven
+  padding instead of dedicated fields, and verify offsets and total size with the N64 compiler.
+  An unwritten range is not proof of padding. Preserve explicit storage when a binary format or
+  hardware interface requires it.
+- Complete reconstruction requires zero unknown fields, including renamed placeholders such as
+  opaque byte ranges or generic reserved storage without evidence. Recover semantic fields and
+  nested types; do not invent meanings or relabel unresolved bytes as padding to satisfy the goal.
 - Record each declaration's verified address in its header Doxygen block as
   `@ghidraAddress USA: 0x80000000`, replacing the example with the actual address.
 - Mark an incomplete placeholder body with `@stub` and exclude it from matched-C counts. A proven
