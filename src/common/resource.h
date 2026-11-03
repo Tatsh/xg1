@@ -19,6 +19,9 @@ typedef struct {
     ResourceHandleState state;
 } ResourceHandleEntry;
 
+/** @ghidraAddress USA: 0x80061318 */
+void *AllocatePermanentResourceBytes(u32 size);
+
 /** @ghidraAddress USA: 0x8015c8b8 */
 extern ResourceHandleEntry *g_pMovableResourceHandleEntries;
 

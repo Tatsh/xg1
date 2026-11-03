@@ -992,3 +992,31 @@ nearby graphics routines and vertex templates for shared buffer consumers.
 All 128 reconstructed functions match exactly, totalling 3,868 bytes. The host
 build, native assertions, six tool tests, formatting, and QA pass. No HUD field
 was relabelled without the remaining consumer evidence.
+
+### Fifty-six-byte font batch allocation
+
+`AllocateFontBatchBuffers` allocates 6144 bytes for queued glyph records, publishes
+the pointer, then allocates 768 bytes for grouping records. Each allocator result
+is stored without a null check, including repeated calls. The allocator rounds its
+unsigned size to sixteen bytes and returns a pointer or null; its verified Ghidra
+prototype was corrected along with the wrapper return type.
+
+`QueueDeferredFontGlyph` at `0x80062940` establishes the complete six-byte record.
+The first unsigned halfword combines a previous-record index in bits 4 through 15
+and a color-table index in bits 0 through 3. Signed x and y occupy offsets 2 and 4.
+`FlushFontGlyphBatch` reads signed coordinates, obtains the color through the low
+four bits, and follows the high twelve-bit record index until zero. The queue limits
+the record index to 1024; index zero is the list terminator.
+
+Queue creation and flush traversal establish the complete twelve-byte group.
+Offset 0 is the first glyph record index, offset 4 is the 16.16 scale, and offset 8
+is a glyph pointer. Matching scale and pointer select an existing group; capacity
+is 64. Scale multiplies glyph dimensions before a sixteen-bit shift in the renderer.
+Both source types have semantic fields throughout, with no placeholder storage.
+Ghidra types and global pointers were added, saved, and read back at verified sizes.
+
+All 129 reconstructed functions match exactly, totalling 3,924 bytes. Native assertions
+verify allocation order and sizes, pointer publication before the second call, repeated
+calls with null allocator results, and unchanged batching enable state. N64 assertions
+verify every field offset and both complete sizes. Actual allocation and rendering remain
+unmatched; native checks use an allocator fixture.

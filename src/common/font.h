@@ -3,6 +3,27 @@
 
 #include "ultratypes.h"
 
+typedef struct {
+    u16 nextAndColorIndex;
+    s16 x;
+    s16 y;
+} FontGlyphRecord;
+
+typedef struct {
+    u32 firstGlyphIndex;
+    u32 scaleFixed16;
+    void *glyph;
+} FontGlyphGroup;
+
+/** @ghidraAddress USA: 0x80061bcc */
+void AllocateFontBatchBuffers(void);
+
+/** @ghidraAddress USA: 0x8015c8f0 */
+extern FontGlyphRecord *g_pQueuedTextGlyphRecords;
+
+/** @ghidraAddress USA: 0x8015c8f8 */
+extern FontGlyphGroup *g_pQueuedTextGlyphGroups;
+
 /** @ghidraAddress USA: 0x80169ca8 */
 extern u32 g_dwFontPrimaryColor;
 

@@ -7,6 +7,7 @@
     "ControllerPakWorkerThreadMain": "0x800750a8"
   },
   "src/common/font.c": {
+    "AllocateFontBatchBuffers": "0x80061bcc",
     "SetFontBatchingEnabled": "0x80061cf4",
     "SetFontCharacterSpacing": "0x80061ca0",
     "SetFontFamily": "0x80061c04",
