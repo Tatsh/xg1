@@ -107,6 +107,9 @@
   "src/common/scene.c": {
     "MoveSceneObjectSuccessors": "0x8009fc40"
   },
+  "src/common/sceneanimation.c": {
+    "PlaySceneAnimationSoundEvent": "0x800f8a50"
+  },
   "src/common/scenehooks.c": {
     "SkipCameraFacingBillboardUpdate": "0x801019f4",
     "SkipSceneAnimationSlotReuseCleanup": "0x800f8a48",
@@ -182,6 +185,9 @@
   "src/libultra/audio/link.c": {
     "alLink": "0x80080290"
   },
+  "src/libultra/audio/saveparam.c": {
+    "alSaveParam": "0x80088800"
+  },
   "src/libultra/audio/seqgetloc.c": {
     "alSeqGetLoc": "0x80083f30"
   },
@@ -244,6 +250,9 @@
   },
   "src/libultra/io/spgetstatus.c": {
     "__osSpGetStatus": "0x80089610"
+  },
+  "src/libultra/io/spsetpc.c": {
+    "__osSpSetPc": "0x800894a0"
   },
   "src/libultra/io/spsetstatus.c": {
     "__osSpSetStatus": "0x80089490"

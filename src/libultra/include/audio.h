@@ -103,6 +103,15 @@ typedef struct {
     ALFilter **sources;
 } ALBusFilter;
 
+typedef struct {
+    ALFilter filter;
+    u8 *outputBuffer;
+    s32 firstFrame;
+} ALSaveFilter;
+
+/** @ghidraAddress USA: 0x80088800 */
+s32 alSaveParam(ALSaveFilter *filter, s32 parameter, void *value);
+
 /** @ghidraAddress USA: 0x800869d0 */
 s32 AppendAudioBusSource_800869D0(ALBusFilter *bus, s32 parameter, ALFilter *source);
 

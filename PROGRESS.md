@@ -900,3 +900,39 @@ both list heads, then links event records with stride 28. Initialisation proves
 the word is explicitly written, but does not establish its meaning or prove padding.
 The next investigation must trace accesses to offset 16 through event queue users
 and embedded player queues. No field was relabelled on the initial evidence.
+
+### Fifty-two-byte save filter, SP PC, and animation sound routines
+
+`alSaveParam` stores a source pointer for parameter 1 and an output buffer pointer
+for parameter 6. Other parameters have no effect; every path returns zero. IDO
+`-O2` reproduces all 52 bytes. The complete 28-byte save filter has its existing
+20-byte filter, output pointer at 20, and first-frame word at 24. Ghidra layout
+and prototype were inspected and preserved; cross assertions verify the layout.
+
+`__osSpSetPc` returns -1 without writing the PC register when SP status bit 0 is
+clear. Otherwise it writes the supplied 32-bit value and returns zero. IDO `-O1`
+matches all 52 bytes. `osSpTaskLoad` calls it with `0x04001000` and retries on -1.
+The existing integer return and unsigned argument prototype were verified.
+
+`PlaySceneAnimationSoundEvent` does nothing for sound zero, otherwise queues
+sound minus one with pitch 1.0, volume 65536, pan 64, and effects mix zero.
+Its caller at `0x800f6790` supplies a signed identifier, animation pointer,
+unsigned event parameter, and unsigned sound. The first three are unused by
+the wrapper. Its Ghidra prototype was corrected to void with four arguments,
+saved, and read back. GCC matches all 52 bytes.
+
+The tempo helper at `0x800813d0` remains pending. Both callers pass the player
+in `a0` and tempo in `f12`. A standalone IDO C candidate emits an argument
+transfer absent from the ROM; static-helper probes at `-O2` and `-O3` did not
+resolve the mismatch. The preceding routine has its own return and delay slot,
+which rules out a skipped prologue immediately before the entry. Compiler or
+compilation-unit calling convention remains unresolved. No unmatched C was added.
+
+All 126 reconstructed functions match exactly, totalling 3,756 bytes. Host
+assertions verify save-filter dispatch and untouched bytes, animation sound
+forwarding, and SP return values and writes with every status bit in simulated
+register pages. These checks do not exercise SP hardware. The host CMake build
+passes. Direct cross-layout compilation initially lacked the compiler prefix,
+then lacked SDK headers; a self-contained offset assertion with the configured
+compiler prefix passes. The bridge prototype write required JSON rather than
+form parameters; the corrected request and readback succeeded.

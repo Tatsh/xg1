@@ -3,6 +3,10 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x80059584 */
+s32 QueueSoundEffectWithControls(
+    s32 sample, f32 pitchMultiplier, s32 volumeFixed16, s32 pan, s32 effectsMix);
+
 /** @ghidraAddress USA: 0x80095d28 */
 extern s32 g_nMusicVolumeScale;
 

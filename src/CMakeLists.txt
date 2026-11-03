@@ -6,7 +6,8 @@ add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c commo
                       common/menuhooks.c common/packedgeometry.c
                       common/portal.c common/presentation.c common/raceresults.c common/racerweapon.c
                       common/racermodel.c common/random.c
-                      common/resource.c common/scene.c common/scenehooks.c common/scorepickup.c
+                      common/resource.c common/scene.c common/sceneanimation.c common/scenehooks.c
+                      common/scorepickup.c
                       common/sound.c common/spinningeffect.c common/stringutil.c
                       common/texturescroll.c common/tournamentbracket.c common/viewoverlay.c
                       common/vector.c common/widestring.c
@@ -27,7 +28,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/audio/cspplay.c libultra/audio/cspstop.c
                 libultra/audio/filternew.c libultra/audio/freeparam.c libultra/audio/fxparam.c
                 libultra/audio/heapinit.c libultra/audio/init.c
-                libultra/audio/link.c libultra/audio/seqgetloc.c
+                libultra/audio/link.c libultra/audio/saveparam.c libultra/audio/seqgetloc.c
                 libultra/audio/seqsetloc.c libultra/audio/sndpgetstate.c
                 libultra/audio/sndpsetpriority.c libultra/audio/sndpsetsound.c
                 libultra/audio/synsetpriority.c libultra/audio/unlink.c libultra/audio/voiceeventdelay.c
@@ -35,7 +36,8 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/io/aidevicebusy.c libultra/io/contgetquery.c libultra/io/pigetcmdq.c
                 libultra/io/pirelaccess.c libultra/io/sidevicebusy.c libultra/io/sirelaccess.c
                 libultra/io/spdevicebusy.c
-                libultra/io/spgetstatus.c libultra/io/spsetstatus.c libultra/io/sptaskyield.c
+                libultra/io/spgetstatus.c libultra/io/spsetpc.c libultra/io/spsetstatus.c
+                libultra/io/sptaskyield.c
                 libultra/libc/copy.c libultra/libc/copyend.c libultra/libc/strlen.c
                 libultra/os/createmesgqueue.c libultra/os/getthreadpri.c)
 set_source_files_properties(libultra/audio/allocparam.c libultra/audio/busparam.c
@@ -43,6 +45,7 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/busparam.
                             libultra/audio/heapinit.c libultra/audio/init.c
                             libultra/audio/filternew.c libultra/audio/freeparam.c
                             libultra/audio/fxparam.c libultra/audio/link.c
+                            libultra/audio/saveparam.c
                             libultra/audio/seqgetloc.c libultra/audio/seqsetloc.c
                             libultra/audio/sndpsetpriority.c
                             libultra/audio/sndpgetstate.c libultra/audio/sndpsetsound.c

@@ -18,10 +18,14 @@ void osContGetQuery(OSContStatus *status);
 #define SP_STATUS_REG (*(volatile u32 *)0xA4040010)
 #define SI_STATUS_REG (*(volatile u32 *)0xA4800018)
 #define AI_STATUS_REG (*(volatile u32 *)0xA450000C)
+#define SP_PC_REG (*(volatile u32 *)0xA4080000)
 #define SP_SET_YIELD 0x400
 
 /** @ghidraAddress USA: 0x80089140 */
 s32 __osAiDeviceBusy(void);
+
+/** @ghidraAddress USA: 0x800894a0 */
+s32 __osSpSetPc(u32 pc);
 
 /** @ghidraAddress USA: 0x80089460 */
 s32 __osSpDeviceBusy(void);

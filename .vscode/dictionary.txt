@@ -99,7 +99,9 @@ recomp
 reflow
 ripgreprc
 rodata
+saveparam
 sbclaude
+sceneanimation
 scenehooks
 schemafile
 scorepickup
@@ -119,6 +121,7 @@ spdevicebusy
 spgetstatus
 spimdisasm
 spinningeffect
+spsetpc
 spsetstatus
 sptaskyield
 sqrtf
