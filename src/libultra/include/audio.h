@@ -36,9 +36,32 @@ typedef struct {
 } ALSeqMarker;
 
 typedef struct {
+    u16 type;
+    u8 unknown[14]; /* +0x02: payload is unused by play and stop events. */
+} ALSequenceEvent;
+
+typedef struct {
+    ALLink freeList;
+    ALLink allocatedList;
+    u32 unknown;
+} ALAudioEventQueue;
+
+typedef struct {
     u8 unknown[44]; /* +0x00 */
     s32 state;
+    u8 unknown30[24]; /* +0x30 */
+    ALAudioEventQueue eventQueue;
+    u8 unknownTail[32]; /* +0x5C: full player size is 124 bytes. */
 } ALSeqPlayer;
+
+/** @ghidraAddress USA: 0x80080f7c */
+void alEvtqPostEvent(ALAudioEventQueue *queue, ALSequenceEvent *event, s32 delayMicroseconds);
+
+/** @ghidraAddress USA: 0x80080e30 */
+void alCSPPlay(ALSeqPlayer *player);
+
+/** @ghidraAddress USA: 0x80081330 */
+void alCSPStop(ALSeqPlayer *player);
 
 typedef struct {
     u8 unknown[36]; /* +0x00: array stride is 56 bytes. */
@@ -70,7 +93,9 @@ typedef struct ALFilter {
 } ALFilter;
 
 typedef struct {
-    u8 unknown[40]; /* +0x00: array stride is 48 bytes. */
+    u8 unknown[32]; /* +0x00: array stride is 48 bytes. */
+    s16 priority;
+    u8 unknown22[6]; /* +0x22 */
     s32 state;
     u8 unknownTail[4]; /* +0x2C */
 } ALSoundState;
@@ -79,6 +104,7 @@ typedef struct {
     u8 unknown[60]; /* +0x00 */
     s32 currentSound;
     ALSoundState *states;
+    u8 unknownTail[16]; /* +0x44: full player size is 84 bytes. */
 } ALSndPlayer;
 
 typedef struct {
@@ -112,6 +138,9 @@ void alSynSetPriority(ALSynth *synthesizer, ALVoice *voice, s16 priority);
 
 /** @ghidraAddress USA: 0x80084d50 */
 void alSndpSetSound(ALSndPlayer *player, s16 sound);
+
+/** @ghidraAddress USA: 0x80084eb0 */
+void alSndpSetPriority(ALSndPlayer *player, s16 sound, u8 priority);
 
 /** @ghidraAddress USA: 0x80084e30 */
 s32 alSndpGetState(ALSndPlayer *player);

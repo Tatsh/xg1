@@ -745,3 +745,40 @@ angle through a sine fixture, matrix-call order and source/destination forwardin
 and unlinking middle, head, tail, and isolated nodes. Cross assertions verify link
 size and offsets and both matrix sizes. CP0 access, the actual sine routine, and the
 matrix initializer/converter remain unmatched and were represented by host fixtures.
+
+### Forty-eight-byte sequence events and sound priority
+
+Play and stop create sixteen-byte sequence events with type 15 and 17 respectively,
+then post to the player's queue at offset `0x48` with zero delay. Only the type
+halfword is initialized. Event posting copies sixteen bytes, and queue initialization
+writes two link heads plus a word at offset `0x10`, confirming the existing twenty-byte
+Ghidra queue. The player constructor initializes callbacks through offset `0x78`,
+consistent with the existing 124-byte player. C now includes the queue and remaining
+player storage. Complete Ghidra event, queue, and player layouts were preserved.
+
+IDO `-O1` spills and reloads the incoming player argument and exceeds the original
+boundary. Both wrappers match at `-O2`. Their corrected void prototypes were saved and
+read back. Existing callers ignore their return values. Event payload bytes remain
+uninitialized to reproduce the original routines.
+
+The MIDI big-endian reader at `0x80084448` remains pending. It advances the cursor twice
+and returns a sign-extended sixteen-bit result. IDO `-O1` adds a frame and extra cursor
+loads. `-O2` candidates with combined or separate cursor updates, signed or unsigned
+locals, and register declarations still differ in temporary allocation. The candidate
+was moved to `.wiswa-ci/` and excluded from matched C. Ghidra's unsigned return type was
+corrected to signed short and saved.
+
+The priority setter indexes forty-eight-byte sound states with a signed sixteen-bit
+sound ID and stores an unsigned byte priority into the halfword at offset `0x20`.
+It does not validate the ID. Direct indexing and a local element pointer allocate
+different registers. A register local for the array base matches at IDO `-O2`.
+The existing Ghidra priority field and prototype were preserved. Source sound-player
+storage now includes the existing eighty-four-byte Ghidra extent rather than a prefix.
+
+All three additions match exactly, bringing coverage to 113 functions and 3,104 bytes.
+Host assertions verify event type, queue address, zero delay, and unchanged player
+storage through a posting fixture. Priority checks cover every byte value, signed
+indices within a valid backing array, unchanged neighboring states, and untouched
+fields. Cross assertions verify event, queue, sequence-player, sound-player, and
+sound-state sizes and accessed offsets. The actual event poster remains unmatched;
+audio hardware and asynchronous event handling were not exercised.

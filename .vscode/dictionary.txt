@@ -12,6 +12,8 @@ coss
 coveragerc
 createmesgqueue
 crosscompiling
+cspplay
+cspstop
 cstool
 ctype
 datasyms
@@ -26,6 +28,7 @@ elffile
 elftools
 endforeach
 esbenp
+evtq
 extraout
 extremeg
 fcntl
@@ -105,6 +108,7 @@ sidevicebusy
 sirelaccess
 sndp
 sndpgetstate
+sndpsetpriority
 sndpsetsound
 spdevicebusy
 spgetstatus

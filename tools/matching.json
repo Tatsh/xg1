@@ -147,6 +147,12 @@
     "SubstituteThreeWideStringArguments": "0x8005da50",
     "SubstituteTwoWideStringArguments": "0x8005da30"
   },
+  "src/libultra/audio/cspplay.c": {
+    "alCSPPlay": "0x80080e30"
+  },
+  "src/libultra/audio/cspstop.c": {
+    "alCSPStop": "0x80081330"
+  },
   "src/libultra/audio/filternew.c": {
     "alFilterNew": "0x80087740"
   },
@@ -173,6 +179,9 @@
   },
   "src/libultra/audio/sndpgetstate.c": {
     "alSndpGetState": "0x80084e30"
+  },
+  "src/libultra/audio/sndpsetpriority.c": {
+    "alSndpSetPriority": "0x80084eb0"
   },
   "src/libultra/audio/sndpsetsound.c": {
     "alSndpSetSound": "0x80084d50"
