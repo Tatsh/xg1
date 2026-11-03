@@ -3,6 +3,9 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x80063158 */
+u16 GetWideStringLength(const u16 *string);
+
 /** @ghidraAddress USA: 0x8005d890 */
 u16 *SubstituteNumberedWideStrings(const u16 *format,
                                    const u16 *first,

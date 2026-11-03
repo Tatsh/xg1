@@ -8,6 +8,7 @@
   "src/common/font.c": {
     "SetFontBatchingEnabled": "0x80061cf4",
     "SetFontCharacterSpacing": "0x80061ca0",
+    "SetFontFamily": "0x80061c04",
     "SetFontLineSpacing": "0x80061cb8"
   },
   "src/common/frontendstartup.c": {
@@ -107,6 +108,7 @@
     "AdvanceTwoLayerDecorationScroll": "0x801043bc"
   },
   "src/common/widestring.c": {
+    "GetWideStringLength": "0x80063158",
     "SubstituteOneWideStringArgument": "0x8005da0c",
     "SubstituteThreeWideStringArguments": "0x8005da50",
     "SubstituteTwoWideStringArguments": "0x8005da30"
@@ -119,6 +121,9 @@
   },
   "src/libultra/audio/fxparam.c": {
     "alFxParam": "0x800884a4"
+  },
+  "src/libultra/audio/link.c": {
+    "alLink": "0x80080290"
   },
   "src/libultra/audio/seqgetloc.c": {
     "alSeqGetLoc": "0x80083f30"

@@ -3,6 +3,14 @@
 
 #include "ultratypes.h"
 
+typedef struct ALLink {
+    struct ALLink *next;
+    struct ALLink *previous;
+} ALLink;
+
+/** @ghidraAddress USA: 0x80080290 */
+void alLink(ALLink *link, ALLink *after);
+
 /* shortcut: structures without a recovered total size are prefixes, extend before allocation. */
 typedef struct {
     u8 unknown[12]; /* +0x00 */

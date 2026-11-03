@@ -401,3 +401,28 @@ Host assertions cover zero counts with null destinations, low-byte truncation, a
 single-byte write, word counts, and unchanged surrounding elements. Host builds passed.
 Ghidra prototypes were saved and read back. All 76 recovered functions match, totaling
 1,512 bytes.
+
+### Thirty-six-byte font selection, wide-string length, and list insertion
+
+The font-family setter stores an unsigned byte in a word and clears two glyph lookup
+caches. `LookupFontGlyph` compares the family word with strike family bytes and reuses
+the cached character range and face strike. The family address had a misleading
+`g_aRacers[9].aRaceSimulationState[172]` label. Ghidra's type validator confirmed no
+conflicting data at that address; the correction changed only the four-byte global,
+its name, and its comment. Existing racer types were preserved. Both cache pointers
+now have pointer types while their record layouts remain unrecovered.
+
+The wide-string length helper counts sixteen-bit characters, excludes the terminator,
+and returns only the low sixteen bits of the count. No static caller is recorded.
+The counter remains full-width until the return conversion, matching the original loop.
+
+`alLink` inserts a node after another node and updates the successor's previous pointer
+when a successor exists. Audio event queues and voice recycling use this helper.
+The existing Ghidra eight-byte link type and function prototype were correct and were
+preserved. IDO `-O1` emitted a larger body; `-O2` matches exactly. Cross-compiler assertions
+verify both link offsets and its full size.
+
+All three additions match, bringing the total to 79 functions and 1,620 bytes. Host checks
+cover font-family truncation and cache invalidation, empty and high-character strings,
+lengths 65,535 and 65,537, and list insertion with and without a successor. Host builds
+passed. Ghidra corrections were saved and read back.

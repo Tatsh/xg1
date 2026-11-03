@@ -1,5 +1,15 @@
 #include "widestring.h"
 
+u16 GetWideStringLength(const u16 *string) {
+    u32 length = 0;
+
+    while (*string) {
+        length++;
+        string++;
+    }
+    return length;
+}
+
 u16 *SubstituteOneWideStringArgument(const u16 *format, const u16 *first) {
     return SubstituteNumberedWideStrings(format, first, 0, 0);
 }

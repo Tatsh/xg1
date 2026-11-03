@@ -3,6 +3,18 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x801676c0 */
+extern s32 g_nFontFamily;
+
+/** @ghidraAddress USA: 0x8015c8d4 */
+extern void *g_pCachedFontCharacterRange;
+
+/** @ghidraAddress USA: 0x8015c8d8 */
+extern void *g_pCachedFontFaceStrike;
+
+/** @ghidraAddress USA: 0x80061c04 */
+void SetFontFamily(u8 family);
+
 /** @ghidraAddress USA: 0x8016a530 */
 extern s32 g_nFontCharacterSpacing;
 

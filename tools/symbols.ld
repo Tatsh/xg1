@@ -1,6 +1,7 @@
 /* Addresses recovered from the USA ROM disassembly. */
 g_dwMenuLocalizationIdentifier = 0x80095F58;
 g_nFontBatchingEnabled = 0x80175F3C;
+g_nFontFamily = 0x801676C0;
 g_nFontCharacterSpacing = 0x8016A530;
 g_nFontLineSpacing = 0x8016A560;
 g_nFrontendStartupStage = 0x8015C8B0;
@@ -13,6 +14,8 @@ g_nRaceResultsSavePromptStage = 0x8017AB88;
 g_nStopAllSoundEffects = 0x80095D48;
 g_nSoundEffectVolumeRefreshRequested = 0x80095D44;
 g_pAudioDriver = 0x8009A628;
+g_pCachedFontCharacterRange = 0x8015C8D4;
+g_pCachedFontFaceStrike = 0x8015C8D8;
 g_pCurrentVideoContext = 0x8009A998;
 g_pOsRunningThread = 0x8009A608;
 g_pResourceArchiveIndex = 0x80096218;

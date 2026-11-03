@@ -33,6 +33,7 @@ fxparam
 gamesave
 getthreadpri
 ghidra
+ghidra's
 handoff
 inttypes
 iwyu
