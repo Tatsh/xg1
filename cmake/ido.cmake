@@ -9,12 +9,16 @@ foreach(source IN LISTS ido_sources)
   if(NOT optimization)
     set(optimization -O1)
   endif()
+  get_source_file_property(options "${source}" XG1_IDO_OPTIONS)
+  if(NOT options)
+    set(options)
+  endif()
   string(REPLACE "/" "_" stem "${source}")
   set(object "${CMAKE_CURRENT_BINARY_DIR}/ido/${stem}.o")
   add_custom_command(
     OUTPUT "${object}"
     COMMAND "${CMAKE_COMMAND}" -E env "TMPDIR=${PROJECT_SOURCE_DIR}/.wiswa-ci/tmp"
-            "${XG1_IDO_CC}" -non_shared -G0 -mips2 "${optimization}"
+            "${XG1_IDO_CC}" -non_shared -G0 -mips2 "${optimization}" ${options}
             "-I${CMAKE_CURRENT_SOURCE_DIR}/libultra/include" -c
             "${CMAKE_CURRENT_SOURCE_DIR}/${source}" -o "${object}"
     DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${source}"

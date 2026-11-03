@@ -19,6 +19,7 @@ dcapstone
 dcmake
 decompals
 docstrings
+doubleword
 elfclass
 elffile
 elftools
@@ -53,6 +54,7 @@ lensflare
 libc
 libultra
 libyaml
+loopunroll
 lzhuf
 lzss
 math

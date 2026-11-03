@@ -642,3 +642,43 @@ individual status bit, all bits set, unrelated bits, and unchanged register valu
 Send fixtures verify queue identity, null messages, flag 0, and both success and failure
 results. The actual message sender remains unmatched. These checks simulate registers
 and sending; hardware I/O, queue scheduling, and concurrent access were not exercised.
+
+### Forty-four-byte forward copy and portal update
+
+The three sixty-four-bit shift helpers remain pending. They spill two doubleword
+arguments, perform native variable shifts, and split the result across `v0` and `v1`.
+IDO MIPS II compilation of equivalent C emits helper calls rather than the native
+instructions. The installed compiler rejects MIPS III because its implied 64-bit
+compilation mode is unsupported. Candidates remain under `.wiswa-ci/`.
+
+The forward-copy helper preserves the original destination as its return value and
+copies individual bytes in increasing address order. Its already-recovered formatter
+wrapper adds the count to that result. Zero count performs no reads or writes.
+Default IDO `-O2` unrolls ordinary and post-decrement loops beyond the original boundary.
+IDO `-O1` produces a frame and different registers. Register pointer locals at `-O2`
+with `-Wo,-loopunroll,0` match every byte. CMake now accepts per-source IDO options
+without passing those flags to the host compiler. The existing Ghidra prototype was
+verified and preserved; C retains its const-qualified source pointer.
+
+The linked-portal constructor allocates two 608-byte endpoints, installs the update
+callback, and converts position coordinates to floats at offset `0x10`. Transit storage
+starts at `0x28` and occupies the remainder of each endpoint. Constructor stores link
+each state to its partner through endpoint offset `0x238`, or state offset `0x210`.
+The wrapper forwards both states and its position array. Both transit-updater callers
+ignore its return. The updater accesses the paired record and the position as three
+floats. Unrecovered storage remains byte arrays. Source and Ghidra layouts agree;
+new layouts and prototypes were saved and read back.
+
+The vector-length helper at `0x800f7488` remains pending. The C candidate squares and
+adds three doubles, converts the sum to float, applies float square root, and converts
+the result back to double. GCC produces the required operations, but the assembler
+adds a leading NOP. Disabling the VR4300 multiply fix removes that NOP and the required
+NOP between the first two multiplies. Assembler `vr4300` selection retains the leading
+NOP; the compiler rejects `r4300` CPU selection. No unmatched math source was added.
+
+Both additions match exactly, bringing coverage to 101 functions and 2,528 bytes.
+Host assertions verify copied bytes, guard bytes, zero count with null pointers,
+self-copy, both overlap directions, and the actual formatter copy wrapper. Portal
+fixtures verify both state pointers and the position-array address. The actual transit
+updater remains unmatched. Cross assertions verify endpoint and state storage sizes
+and every accessed offset. All five tooling tests passed after the CMake change.

@@ -4,7 +4,7 @@ add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c commo
                       common/lensflare.c common/lzhuf.c common/lzss.c common/memfill.c
                       common/matrix.c common/memory.c common/menu.c
                       common/menuhooks.c common/packedgeometry.c
-                      common/presentation.c common/raceresults.c common/racerweapon.c
+                      common/portal.c common/presentation.c common/raceresults.c common/racerweapon.c
                       common/random.c
                       common/resource.c common/scene.c common/scenehooks.c common/scorepickup.c
                       common/sound.c common/spinningeffect.c common/stringutil.c
@@ -30,7 +30,7 @@ set(ido_sources libultra/audio/filternew.c libultra/audio/freeparam.c libultra/a
                 libultra/io/pirelaccess.c libultra/io/sidevicebusy.c libultra/io/sirelaccess.c
                 libultra/io/spdevicebusy.c
                 libultra/io/spgetstatus.c libultra/io/spsetstatus.c libultra/io/sptaskyield.c
-                libultra/libc/copyend.c libultra/libc/strlen.c
+                libultra/libc/copy.c libultra/libc/copyend.c libultra/libc/strlen.c
                 libultra/os/createmesgqueue.c libultra/os/getthreadpri.c)
 set_source_files_properties(libultra/audio/filternew.c libultra/audio/freeparam.c
                             libultra/audio/fxparam.c libultra/audio/link.c
@@ -40,6 +40,8 @@ set_source_files_properties(libultra/audio/filternew.c libultra/audio/freeparam.
                             libultra/libc/copyend.c
                             libultra/libc/strlen.c libultra/os/getthreadpri.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O2)
+set_source_files_properties(libultra/libc/copy.c PROPERTIES XG1_IDO_OPTIMIZATION -O2
+                                                          XG1_IDO_OPTIONS "-Wo,-loopunroll,0")
 if(CMAKE_CROSSCOMPILING)
   include("${PROJECT_SOURCE_DIR}/cmake/ido.cmake")
 else()

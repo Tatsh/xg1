@@ -75,6 +75,9 @@
     "InitializePackedGeometryByteDecoder": "0x8004f830",
     "ReadPackedGeometryDecodedByte": "0x8004f850"
   },
+  "src/common/portal.c": {
+    "UpdateTrackPortalEndpoint": "0x800d58d8"
+  },
   "src/common/presentation.c": {
     "ReturnInactivePresentationStatus": "0x800f5e58",
     "SkipTournamentBackgroundUpdate": "0x800f42dc"
@@ -200,6 +203,9 @@
   },
   "src/libultra/io/sptaskyield.c": {
     "osSpTaskYield": "0x80089570"
+  },
+  "src/libultra/libc/copy.c": {
+    "CopyBytesForward": "0x80092100"
   },
   "src/libultra/libc/copyend.c": {
     "CopyBytesAndReturnEnd": "0x80092080"

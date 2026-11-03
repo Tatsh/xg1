@@ -89,6 +89,11 @@ the original compiler or establish whether the original SDK routine was written 
 The `n64-us` preset uses Unix Makefiles and CMake's header dependency scanner. Ninja's compiler
 dependency command failed because GCC 2.7.2 does not support `-MT` or `-MF`.
 
+The IDO copy unit uses `-O2 -Wo,-loopunroll,0`. Default `-O2` unrolls the byte loop beyond
+the original forty-four-byte boundary. `XG1_IDO_OPTIONS` supplies per-source IDO flags through
+the custom object build; host compilation does not receive these options. The disabled
+unrolling option reproduces the complete original loop without changing its C operations.
+
 ## Local comparison artifacts
 
 The probe source, assembly, object, Ghidra reference bytes, and assertion-based comparison are in
