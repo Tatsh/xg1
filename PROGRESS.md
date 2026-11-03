@@ -315,3 +315,24 @@ returns its address. Both wrapper callers use the returned pointer. All five wra
 match with the existing GCC settings: 63 functions and 1,076 bytes in total. Ghidra
 prototypes were saved and read back. The bridge rejected const-qualified pointer types;
 Ghidra uses unsigned-short pointers while C retains const-qualified inputs.
+
+### Thirty-two-byte seed, resource handle, and save wrappers
+
+The random seed setter zero-extends its unsigned 32-bit input into the 64-bit state at
+`0x80096050`. The following generator multiplies both words, propagates carry, and mixes
+cross-word shifts, supporting a single unsigned 64-bit object. A direct assignment using
+the period compiler's `unsigned long long` extension matches all thirty-two bytes.
+Ghidra now types the state as one eight-byte value rather than two undefined words.
+
+The resource-handle getter truncates its input to sixteen bits, indexes eight-byte records,
+and returns the pointer at offset zero. The allocator, free routine, and allocation-size
+getter establish the record stride. Offset four holds either allocation size or a free-list
+link; C retains an explicit byte range for those state-dependent contents. Cross-compiler
+assertions verify the full record size, offsets, and 64-bit integer width.
+
+The save-size wrapper calls the serializer with a null destination. The serializer skips
+writes while counting bytes and returns that count. The export wrapper serializes into its
+buffer and returns one. Its address is installed by `QueuePostRaceSaveSnapshot`; the Pak
+writer invokes the callback with the resource buffer in `a0`. All four additions match with
+the existing GCC settings, bringing the total to 67 functions and 1,204 bytes. Host builds
+passed. Ghidra global types, names, and function prototypes were saved and read back.

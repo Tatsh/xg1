@@ -14,6 +14,10 @@
     "AdvanceStartupMenuStage": "0x8006110c",
     "InitializeFrontendStartupStages": "0x80060e88"
   },
+  "src/common/gamesave.c": {
+    "ExportGameSaveSnapshot": "0x800672f8",
+    "GetSerializedGameSaveSize": "0x800672d8"
+  },
   "src/common/hooks.c": {
     "SkipFirstMainStateDispatchHook": "0x8006a3c0",
     "SkipRuntimeInitializationHook": "0x8004e21c",
@@ -59,8 +63,12 @@
     "SelectRacerWeaponCode61": "0x800c6878",
     "SetRacerPendingWeapon": "0x800c6870"
   },
+  "src/common/random.c": {
+    "SeedMixed64RandomGenerator": "0x8005da70"
+  },
   "src/common/resource.c": {
-    "GetResourceDecodedSize": "0x80061628"
+    "GetResourceDecodedSize": "0x80061628",
+    "GetResourceHandlePointer": "0x800615dc"
   },
   "src/common/scene.c": {
     "MoveSceneObjectSuccessors": "0x8009fc40"

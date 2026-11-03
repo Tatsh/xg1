@@ -30,6 +30,7 @@ freeparam
 frontendstartup
 funcs
 fxparam
+gamesave
 getthreadpri
 ghidra
 handoff

@@ -9,6 +9,17 @@ typedef struct {
     u8 unknownTail[4]; /* +0x0C */
 } ResourceArchiveEntry;
 
+typedef struct {
+    void *data;
+    u8 unknown[4]; /* +0x04: allocation size or free-list link, depending on state. */
+} ResourceHandleEntry;
+
+/** @ghidraAddress USA: 0x8015c8b8 */
+extern ResourceHandleEntry *g_pMovableResourceHandleEntries;
+
+/** @ghidraAddress USA: 0x800615dc */
+void *GetResourceHandlePointer(u16 handle);
+
 /** @ghidraAddress USA: 0x80096218 */
 extern ResourceArchiveEntry *g_pResourceArchiveIndex;
 
