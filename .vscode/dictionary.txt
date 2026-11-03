@@ -79,6 +79,7 @@ pycache
 pyelftools
 pylock
 raceresults
+racermodel
 racerweapon
 ranlib
 rdparty

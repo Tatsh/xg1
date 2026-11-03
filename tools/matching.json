@@ -25,7 +25,8 @@
     "GetSerializedGameSaveSize": "0x800672d8"
   },
   "src/common/graphicsmemory.c": {
-    "AllocateGraphicsFrameContexts": "0x800519a8"
+    "AllocateGraphicsFrameContexts": "0x800519a8",
+    "AllocateSceneMatrixBuffer": "0x8004eabc"
   },
   "src/common/hooks.c": {
     "SkipFirstMainStateDispatchHook": "0x8006a3c0",
@@ -85,6 +86,10 @@
   "src/common/raceresults.c": {
     "AdvanceRaceResultsSavePromptStage": "0x800ef5ec"
   },
+  "src/common/racermodel.c": {
+    "LoadPrimaryRacerModel_8004E380": "0x8004e380",
+    "LoadPrimaryRacerModel_8004E3F0": "0x8004e3f0"
+  },
   "src/common/racerweapon.c": {
     "SelectRacerWeaponCode61": "0x800c6878",
     "SetRacerPendingWeapon": "0x800c6870"
@@ -129,10 +134,14 @@
   "src/common/tournamentbracket.c": {
     "ReleaseTournamentBracketScreen": "0x800f3680"
   },
+  "src/common/vector.c": {
+    "DotProduct3": "0x800559e8"
+  },
   "src/common/viewoverlay.c": {
     "SetCameraViewOverlayColor": "0x8006b184"
   },
   "src/common/widestring.c": {
+    "CopyWideString": "0x80063090",
     "GetWideStringLength": "0x80063158",
     "SubstituteOneWideStringArgument": "0x8005da0c",
     "SubstituteThreeWideStringArguments": "0x8005da50",

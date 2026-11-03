@@ -1,5 +1,14 @@
 #include "widestring.h"
 
+void CopyWideString(u16 *destination, const u16 *source) {
+    if (source) {
+        while (*source) {
+            *destination++ = *source++;
+        }
+    }
+    *destination = 0;
+}
+
 u16 GetWideStringLength(const u16 *string) {
     u32 length = 0;
 

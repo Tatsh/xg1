@@ -682,3 +682,35 @@ self-copy, both overlap directions, and the actual formatter copy wrapper. Porta
 fixtures verify both state pointers and the position-array address. The actual transit
 updater remains unmatched. Cross assertions verify endpoint and state storage sizes
 and every accessed offset. All five tooling tests passed after the CMake change.
+
+### First forty-eight-byte model, scratch, vector, and string helpers
+
+The two primary-racer model loaders have identical instructions and use the same
+sixteen-byte descriptor table. The first has callers in scene presentation, vehicle
+selection, and results initialization. Ghidra reports no callers for the second.
+Both consume an index, call the relocated LZSS loader, and return the loaded header's
+root pointer. Existing address-qualified inventory symbols distinguish the C routines
+without inventing different model roles or changing the Ghidra names.
+
+The LZSS loader reads the descriptor ROM address at offset 0 and segment selector
+at offset `0x0c`. It processes relocation metadata at header offsets 4 and 8 and
+replaces the root word at offset 0 with a relocated pointer. C models the descriptor
+and twelve-byte header, leaving unconverted fields as bytes. New Ghidra types preserve
+the existing sixteen-byte descriptor extent and annotations. Four prototype updates
+and both record layouts were saved and read back. Existing scratch-pointer types,
+allocator prototype, and dot-product prototype were verified and preserved.
+
+Default GCC address allocation differs for both model wrappers. `-fforce-addr`
+reproduces the original table-base and index registers. Scratch allocation requests
+`0x9600` bytes and assigns the returned pointer to both base and cursor. The dot product
+multiplies corresponding float components and adds the first two products before the
+third. The wide-string copier consumes halfwords through the first zero and always
+writes a terminator; a null source produces an empty destination. Callers ignore its
+return value.
+
+All five additions match exactly, bringing coverage to 106 functions and 2,768 bytes.
+Host assertions verify descriptor selection, root and null-root results through a
+loader fixture, scratch allocation size and pointer reset, dot-product cancellation
+order, high-bit string elements, self-copy, null and empty sources, and guard elements.
+The actual relocated loader and allocator bodies remain unmatched. Cross assertions
+verify descriptor and header sizes and offsets and three-float vector size.

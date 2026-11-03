@@ -1,5 +1,8 @@
 /* Addresses recovered from the USA ROM disassembly. */
 g_piDeviceManager = 0x8009B7D8;
+g_adRacerModelAssetDescriptors = 0x8004B6E8;
+g_pbRenderScratchBase = 0x80175D58;
+g_pbRenderScratchCursor = 0x80175C88;
 g_siAccessQueue = 0x801608B0;
 g_piAccessQueue = 0x80162EB0;
 g_adOsThreadTail = 0x8009A5F8;
