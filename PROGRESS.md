@@ -819,3 +819,37 @@ storage. An anonymous mapped page simulates AI status for every bit and mixed va
 Dot-product checks cover corresponding components and cancellation order. Cross
 assertions verify update, driver, and bus sizes and accessed offsets. Audio hardware,
 concurrency, and DSP processing were not exercised.
+
+### Last forty-eight-byte pickup render and first fifty-two-byte menu helpers
+
+Combat-effect pool initialization links twenty-five records at a `0x270` stride.
+The dropped-pickup constructor initializes pickup state at offset 0, position floats
+at `0x248`, and the renderer callback at `0x264`. The render dispatcher passes camera,
+record, and view index. The wrapper saves the alternate display-list cursor at `0x254`
+before forwarding camera, pickup state, position, and view to the artwork renderer.
+The artwork renderer consumes the camera and position as three floats; dispatchers
+ignore its return. The new record preserves the complete 624-byte pool extent.
+
+The current-menu getter returns null for every negative executing-layer index and
+otherwise reads the descriptor at the start of a twelve-byte layer. A negative-test
+early return generated a fifty-six-byte function. Testing for a nonnegative index
+first reproduces the original fifty-two-byte layout. No upper-bound check was added.
+
+Transition setup stores four signed style/step words and a complete color word.
+Screen activation copies these to active settings. Transition updates add the opening
+step and subtract the closing step from progress; fade drawing extracts the stored
+color bytes. The fifth argument comes from the caller's stack. All values are stored
+without validation or truncation.
+
+Layer dispatch tests flags at offset 4 and increments the field at offset 8 until the
+descriptor update interval is reached, then resets the field. Its former close-delay
+label was corrected to an update-frame counter. Ghidra now has typed layer and dropped
+pickup records, ten corrected global names/types/comments, and four verified prototypes.
+Existing layer interior labels and data were preserved by typing the first pointer
+separately. All changes were saved and read back with the XG1 program selected.
+
+All three additions match exactly, bringing coverage to 121 functions and 3,496 bytes.
+Host assertions verify cursor capture before rendering, forwarded arguments, unchanged
+record bytes, negative menu indices, null descriptors, intact layers, and all five
+transition fields including high-bit color values. The actual artwork renderer remains
+unmatched. Cross assertions verify complete record sizes and accessed offsets.

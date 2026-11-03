@@ -3,6 +3,40 @@
 
 #include "ultratypes.h"
 
+typedef struct {
+    void *descriptor;
+    u32 flags;
+    s32 updateFrameCount;
+} MenuScreenLayer;
+
+/** @ghidraAddress USA: 0x8015c828 */
+extern MenuScreenLayer g_adFrontendScreenLayers[];
+
+/** @ghidraAddress USA: 0x8009618c */
+extern s32 g_nExecutingFrontendScreenLayerIndex;
+
+/** @ghidraAddress USA: 0x800961d4 */
+extern s32 g_nNextFrontendTransitionOpeningStyle;
+
+/** @ghidraAddress USA: 0x800961d8 */
+extern s32 g_nNextFrontendTransitionOpeningStep;
+
+/** @ghidraAddress USA: 0x800961dc */
+extern s32 g_nNextFrontendTransitionClosingStyle;
+
+/** @ghidraAddress USA: 0x800961e0 */
+extern s32 g_nNextFrontendTransitionClosingStep;
+
+/** @ghidraAddress USA: 0x800961e4 */
+extern u32 g_dwNextFrontendTransitionColor;
+
+/** @ghidraAddress USA: 0x8005e8dc */
+void *GetCurrentMenuScreen(void);
+
+/** @ghidraAddress USA: 0x8005f9f4 */
+void SetMenuTransitionParameters(
+    s32 openingStyle, s32 openingStep, s32 closingStyle, s32 closingStep, u32 color);
+
 /** @ghidraAddress USA: 0x80095f58 */
 extern u32 g_dwMenuLocalizationIdentifier;
 

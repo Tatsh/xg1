@@ -60,8 +60,10 @@
     "SaveHeapCheckpoint": "0x8004d314"
   },
   "src/common/menu.c": {
+    "GetCurrentMenuScreen": "0x8005e8dc",
     "GetMenuLocalizationIdentifier": "0x8005d830",
-    "GetMenuScreenCount": "0x8005e80c"
+    "GetMenuScreenCount": "0x8005e80c",
+    "SetMenuTransitionParameters": "0x8005f9f4"
   },
   "src/common/menuhooks.c": {
     "SkipFrontendStartupCleanup": "0x80060e98",
@@ -113,6 +115,7 @@
     "UpdateReusableLensFlarePoolNoOp": "0x80100818"
   },
   "src/common/scorepickup.c": {
+    "RenderDroppedRacerScorePickup": "0x80104b18",
     "ResetSharedScorePickupArtwork": "0x801045d8",
     "UpdateStaticScoreCollectible": "0x80104914"
   },

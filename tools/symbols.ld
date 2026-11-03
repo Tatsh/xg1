@@ -1,5 +1,13 @@
 /* Addresses recovered from the USA ROM disassembly. */
 g_piDeviceManager = 0x8009B7D8;
+g_adFrontendScreenLayers = 0x8015C828;
+g_nExecutingFrontendScreenLayerIndex = 0x8009618C;
+g_nNextFrontendTransitionOpeningStyle = 0x800961D4;
+g_nNextFrontendTransitionOpeningStep = 0x800961D8;
+g_nNextFrontendTransitionClosingStyle = 0x800961DC;
+g_nNextFrontendTransitionClosingStep = 0x800961E0;
+g_dwNextFrontendTransitionColor = 0x800961E4;
+g_pAlternateDisplayListCursor = 0x8016F2C8;
 g_adRacerModelAssetDescriptors = 0x8004B6E8;
 g_pbRenderScratchBase = 0x80175D58;
 g_pbRenderScratchCursor = 0x80175C88;
