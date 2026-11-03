@@ -8,6 +8,7 @@ contgetquery
 controllerpak
 controllerpakthread
 copyend
+coss
 coveragerc
 createmesgqueue
 crosscompiling
@@ -64,7 +65,9 @@ menubackground
 menuhooks
 mesg
 mktemp
+mtxident
 nege
+neighbor
 neighboring
 nonblocking
 nonzero

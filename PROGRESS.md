@@ -714,3 +714,34 @@ loader fixture, scratch allocation size and pointer reset, dot-product cancellat
 order, high-bit string elements, self-copy, null and empty sources, and guard elements.
 The actual relocated loader and allocator bodies remain unmatched. Cross assertions
 verify descriptor and header sizes and offsets and three-float vector size.
+
+### Forty-eight-byte interrupt, cosine, matrix, and unlink wrappers
+
+The monitor interrupt wrapper reads the status register through `__osGetSR`, ORs in
+the supplied mask, and calls `__osSetSR_mfs`. Callers restore saved masks and ignore
+its return. The two called routines directly access CP0 register 12 and remain
+unmatched. The C wrapper matches with GCC. N64 platform source now occupies `src/n64`,
+so its directory placeholder was removed.
+
+`coss` adds a quarter-turn (`0x4000`) to its unsigned sixteen-bit angle and forwards
+the wrapped angle to `sins`. It returns the signed sixteen-bit sine result. IDO `-O1`
+produces different argument loads and omits the required explicit mask; `-O2` matches
+all forty-eight bytes. The existing Ghidra cosine and sine prototypes were preserved.
+
+`guMtxIdent` allocates a sixty-four-byte float matrix on the stack, initializes its
+identity values, and passes that matrix and the caller's destination to `guMtxF2L`.
+The existing float initializer and converter types agree with the instructions.
+The wrapper matches at IDO `-O1`; its corrected Ghidra prototype was saved and read
+back. IDO custom objects now explicitly depend on the shared geometry header.
+
+`alUnlink` updates each present neighbor and leaves the removed node's links intact.
+The existing eight-byte Ghidra link layout and void prototype were verified and
+preserved. The routine matches at IDO `-O2` and interoperates with the recovered
+insertion routine.
+
+All four additions match exactly, bringing coverage to 110 functions and 2,960 bytes.
+Host assertions verify status-read/write ordering and OR behavior, every sixteen-bit
+angle through a sine fixture, matrix-call order and source/destination forwarding,
+and unlinking middle, head, tail, and isolated nodes. Cross assertions verify link
+size and offsets and both matrix sizes. CP0 access, the actual sine routine, and the
+matrix initializer/converter remain unmatched and were represented by host fixtures.

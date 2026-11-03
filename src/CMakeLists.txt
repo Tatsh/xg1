@@ -10,7 +10,8 @@ add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c commo
                       common/sound.c common/spinningeffect.c common/stringutil.c
                       common/texturescroll.c common/tournamentbracket.c common/viewoverlay.c
                       common/vector.c common/widestring.c
-                      libultra/audio/sequence.c libultra/gu/sqrt.c libultra/vi/vigetcontext.c)
+                      libultra/audio/sequence.c libultra/gu/sqrt.c libultra/vi/vigetcontext.c
+                      n64/interrupt.c)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(common/frontendexit.c common/frontendstartup.c common/racermodel.c
                               common/raceresults.c
@@ -26,7 +27,8 @@ set(ido_sources libultra/audio/filternew.c libultra/audio/freeparam.c libultra/a
                 libultra/audio/link.c libultra/audio/seqgetloc.c
                 libultra/audio/seqsetloc.c libultra/audio/sndpgetstate.c
                 libultra/audio/sndpsetsound.c
-                libultra/audio/synsetpriority.c libultra/audio/voiceeventdelay.c
+                libultra/audio/synsetpriority.c libultra/audio/unlink.c libultra/audio/voiceeventdelay.c
+                libultra/gu/coss.c libultra/gu/mtxident.c
                 libultra/io/contgetquery.c libultra/io/pigetcmdq.c
                 libultra/io/pirelaccess.c libultra/io/sidevicebusy.c libultra/io/sirelaccess.c
                 libultra/io/spdevicebusy.c
@@ -37,7 +39,9 @@ set_source_files_properties(libultra/audio/filternew.c libultra/audio/freeparam.
                             libultra/audio/fxparam.c libultra/audio/link.c
                             libultra/audio/seqgetloc.c libultra/audio/seqsetloc.c
                             libultra/audio/sndpgetstate.c libultra/audio/sndpsetsound.c
-                            libultra/audio/synsetpriority.c libultra/audio/voiceeventdelay.c
+                            libultra/audio/synsetpriority.c libultra/audio/unlink.c
+                            libultra/audio/voiceeventdelay.c
+                            libultra/gu/coss.c
                             libultra/libc/copyend.c
                             libultra/libc/strlen.c libultra/os/getthreadpri.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O2)

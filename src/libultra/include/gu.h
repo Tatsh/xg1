@@ -3,6 +3,21 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x8007dfb0 */
+s16 sins(u16 angle);
+
+/** @ghidraAddress USA: 0x8007c780 */
+s16 coss(u16 angle);
+
+/** @ghidraAddress USA: 0x8007d0a0 */
+void guMtxIdentF(f32 matrix[4][4]);
+
+/** @ghidraAddress USA: 0x8007cfa0 */
+void guMtxF2L(const f32 source[4][4], u32 destination[16]);
+
+/** @ghidraAddress USA: 0x8007d128 */
+void guMtxIdent(u32 matrix[16]);
+
 /** @ghidraAddress USA: 0x8007c600 */
 f32 SquareRootFloat(f32 value);
 

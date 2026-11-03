@@ -11,6 +11,9 @@ typedef struct ALLink {
 /** @ghidraAddress USA: 0x80080290 */
 void alLink(ALLink *link, ALLink *after);
 
+/** @ghidraAddress USA: 0x80080260 */
+void alUnlink(ALLink *link);
+
 /* shortcut: structures without a recovered total size are prefixes, extend before allocation. */
 typedef struct {
     u8 unknown[12]; /* +0x00 */
