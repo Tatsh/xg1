@@ -56,6 +56,7 @@ lzss
 math
 membedded
 memfill
+menubackground
 menuhooks
 mesg
 mktemp
@@ -112,6 +113,7 @@ symtab
 synsetpriority
 texturescroll
 totaling
+tournamentbracket
 udvare
 ultratypes
 unistd

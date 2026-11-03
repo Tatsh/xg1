@@ -533,3 +533,27 @@ The next-plane helpers at `0x800a1d50` and `0x800a21f8` remain pending alongside
 previous-plane helpers. They use `a3` as an index and wrap against signed header counts.
 Ghidra records no callers, leaving their unused argument slots and full interfaces
 unresolved.
+
+### Forty-byte bracket cleanup and static collectible update
+
+The tournament screen descriptor at `0x8010d87c` registers its cleanup callback
+at offset 4. Screen-stack dispatch passes a context pointer and ignores its return.
+`ReleaseTournamentBracketScreen` releases the procedural menu background before
+restoring the heap checkpoint. The background release obtains its handle from a
+global and does not consume an incoming argument.
+
+The track-score constructor allocates eighty-four bytes, installs the static update
+callback at offset 0, and stores three position floats at offset `0x10`. Pickup state
+begins at offset `0x28`. Its initializer and updater access forty-four bytes, including
+an artwork pointer at state offset `0x18`. The static callback forwards the state and
+position addresses. Scene-list dispatch also passes a previous-object pointer, unused
+by this callback. Both state-updater callers ignore its return value. Unrecovered
+record ranges remain explicit byte arrays.
+
+The two additions match exactly. All 91 recovered functions match, totaling 2,088 bytes.
+Host assertions verify background release before the actual heap-restore routine and
+state/position forwarding through an updater fixture. The actual background-release
+and state-update bodies remain unmatched. Cross assertions verify both record sizes
+and all accessed field offsets. Host builds, formatting, and QA passed. Four Ghidra
+prototypes and two new record layouts were saved and read back with the XG1 program
+explicitly selected. No ROM or instruction bytes changed.

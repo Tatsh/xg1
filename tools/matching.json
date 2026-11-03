@@ -100,7 +100,8 @@
     "UpdateReusableLensFlarePoolNoOp": "0x80100818"
   },
   "src/common/scorepickup.c": {
-    "ResetSharedScorePickupArtwork": "0x801045d8"
+    "ResetSharedScorePickupArtwork": "0x801045d8",
+    "UpdateStaticScoreCollectible": "0x80104914"
   },
   "src/common/sound.c": {
     "RequestStopAllSoundEffects": "0x80059884",
@@ -116,6 +117,9 @@
   "src/common/texturescroll.c": {
     "AdvanceTrackEffectTextureScroll": "0x80105994",
     "AdvanceTwoLayerDecorationScroll": "0x801043bc"
+  },
+  "src/common/tournamentbracket.c": {
+    "ReleaseTournamentBracketScreen": "0x800f3680"
   },
   "src/common/viewoverlay.c": {
     "SetCameraViewOverlayColor": "0x8006b184"

@@ -1,6 +1,27 @@
 #ifndef XG1_SCOREPICKUP_H
 #define XG1_SCOREPICKUP_H
 
+#include "ultratypes.h"
+
+typedef struct {
+    u8 unknown[24]; /* +0x00 */
+    void *artwork;
+    u8 unknownTail[16]; /* +0x1C: full state size is 44 bytes. */
+} ScorePickupState;
+
+typedef struct {
+    u8 unknown[16]; /* +0x00 */
+    f32 position[3];
+    u8 unknown1C[12]; /* +0x1C */
+    ScorePickupState pickup;
+} StaticScoreCollectible;
+
+/** @ghidraAddress USA: 0x80104b48 */
+void UpdateScorePickupState(ScorePickupState *state, f32 position[3]);
+
+/** @ghidraAddress USA: 0x80104914 */
+void UpdateStaticScoreCollectible(StaticScoreCollectible *object, void *previous);
+
 /** @ghidraAddress USA: 0x801101d0 */
 extern void *g_pSharedScorePickupArtwork;
 
