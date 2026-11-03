@@ -23,6 +23,9 @@
   "src/common/lensflare.c": {
     "ResetLensFlareSourceRegistry": "0x800fefa8"
   },
+  "src/common/lzhuf.c": {
+    "DecompressLzhufRomStream": "0x80058574"
+  },
   "src/common/memory.c": {
     "GetWorkHeapCursor": "0x8004d36c",
     "RestoreHeapCheckpoint": "0x8004d32c",
@@ -40,6 +43,10 @@
     "SkipPakOperationLayerRendering": "0x80070b40",
     "SkipTransientMessageCleanup": "0x80060b1c",
     "SkipTransientMessageInitialization": "0x80060b14"
+  },
+  "src/common/packedgeometry.c": {
+    "InitializePackedGeometryByteDecoder": "0x8004f830",
+    "ReadPackedGeometryDecodedByte": "0x8004f850"
   },
   "src/common/presentation.c": {
     "ReturnInactivePresentationStatus": "0x800f5e58",
@@ -76,6 +83,10 @@
   "src/common/texturescroll.c": {
     "AdvanceTrackEffectTextureScroll": "0x80105994",
     "AdvanceTwoLayerDecorationScroll": "0x801043bc"
+  },
+  "src/common/widestring.c": {
+    "SubstituteThreeWideStringArguments": "0x8005da50",
+    "SubstituteTwoWideStringArguments": "0x8005da30"
   },
   "src/libultra/audio/filternew.c": {
     "alFilterNew": "0x80087740"

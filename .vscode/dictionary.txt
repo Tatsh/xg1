@@ -45,12 +45,14 @@ libyaml
 lzhuf
 lzss
 math
+membedded
 menuhooks
 mktemp
 nege
 noone
 numpydoc
 objcopy
+packedgeometry
 preapproved
 pycache
 pyelftools
@@ -100,6 +102,7 @@ venv
 vigetcontext
 werror
 wextra
+widestring
 wiswa
 worktrees
 xrefs

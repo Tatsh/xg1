@@ -1,0 +1,21 @@
+#ifndef XG1_WIDESTRING_H
+#define XG1_WIDESTRING_H
+
+#include "ultratypes.h"
+
+/** @ghidraAddress USA: 0x8005d890 */
+u16 *SubstituteNumberedWideStrings(const u16 *format,
+                                   const u16 *first,
+                                   const u16 *second,
+                                   const u16 *third);
+
+/** @ghidraAddress USA: 0x8005da30 */
+u16 *SubstituteTwoWideStringArguments(const u16 *format, const u16 *first, const u16 *second);
+
+/** @ghidraAddress USA: 0x8005da50 */
+u16 *SubstituteThreeWideStringArguments(const u16 *format,
+                                        const u16 *first,
+                                        const u16 *second,
+                                        const u16 *third);
+
+#endif

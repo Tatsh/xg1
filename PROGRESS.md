@@ -290,3 +290,28 @@ Three twenty-eight-byte entries remain pending. The monitor data and instruction
 at `0x800762a4` and `0x800762c0` execute cache instructions. Interrupt restore at `0x8007efd0`
 reads and writes CP0 status. Matching compiler intrinsics or their original assembly boundaries
 still need investigation.
+
+### Thirty-two-byte compression and string wrappers
+
+`InitializeTrackPortalLinkState` remains pending. Its constant at `0x8004b998` is
+`-0.7f`. A direct C initializer with GCC 2.7.2 produces an immediate floating-point load
+instead of the original pooled load. `-membedded-data` and MIPS III did not change the
+result; `-mno-gas` is unsupported. IDO 5.3 at `-O1` and `-O2` uses a pool but different
+register allocation and store ordering. A static const candidate still folds to an
+immediate load in GCC. Original assembler behaviour and constant placement need further
+investigation; no substitute global or encoded instructions were added.
+
+The next three entries wrap LZHUF initialization, byte reads, and whole-stream decoding.
+The byte-read wrapper truncates the decoder result to eight unsigned bits. The decoder
+itself finishes with a left shift and arithmetic right shift by sixteen, establishing
+a signed sixteen-bit result rather than its former unsigned Ghidra declaration.
+Resource-loading callers pass a ROM address, destination buffer, and decoded length to
+the whole-stream wrapper. Neither packed-geometry wrapper has a recorded static caller;
+their declarations follow the forwarded arguments and returned byte.
+
+The two string wrappers forward two or three substitution strings. The shared routine
+reads sixteen-bit characters, expands numbered placeholders into a shared buffer, and
+returns its address. Both wrapper callers use the returned pointer. All five wrappers
+match with the existing GCC settings: 63 functions and 1,076 bytes in total. Ghidra
+prototypes were saved and read back. The bridge rejected const-qualified pointer types;
+Ghidra uses unsigned-short pointers while C retains const-qualified inputs.
