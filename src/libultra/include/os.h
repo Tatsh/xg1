@@ -28,6 +28,17 @@ extern OSThread g_adOsThreadTail;
 /** @ghidraAddress USA: 0x8007e520 */
 void osCreateMesgQueue(OSMesgQueue *queue, OSMesg *messages, s32 count);
 
+#define OS_MESG_NOBLOCK 0
+
+/** @ghidraAddress USA: 0x801608b0 */
+extern OSMesgQueue g_siAccessQueue;
+
+/** @ghidraAddress USA: 0x80162eb0 */
+extern OSMesgQueue g_piAccessQueue;
+
+/** @ghidraAddress USA: 0x8007f690 */
+s32 osSendMesg(OSMesgQueue *queue, OSMesg message, s32 flags);
+
 typedef struct {
     s32 active;
     OSThread *thread;

@@ -16,7 +16,20 @@ void __osContGetInitData(u8 *presentMask, OSContStatus *status);
 void osContGetQuery(OSContStatus *status);
 
 #define SP_STATUS_REG (*(volatile u32 *)0xA4040010)
+#define SI_STATUS_REG (*(volatile u32 *)0xA4800018)
 #define SP_SET_YIELD 0x400
+
+/** @ghidraAddress USA: 0x80089460 */
+s32 __osSpDeviceBusy(void);
+
+/** @ghidraAddress USA: 0x8008a390 */
+s32 __osSiDeviceBusy(void);
+
+/** @ghidraAddress USA: 0x8008a604 */
+void __osSiRelAccess(void);
+
+/** @ghidraAddress USA: 0x80091754 */
+void __osPiRelAccess(void);
 
 /** @ghidraAddress USA: 0x80089490 */
 void __osSpSetStatus(u32 status);

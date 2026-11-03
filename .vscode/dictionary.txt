@@ -64,12 +64,14 @@ mesg
 mktemp
 nege
 neighboring
+nonblocking
 nonzero
 noone
 numpydoc
 objcopy
 packedgeometry
 pigetcmdq
+pirelaccess
 preapproved
 pycache
 pyelftools
@@ -93,9 +95,12 @@ setjmp
 shellcheck
 shellformat
 shndx
+sidevicebusy
+sirelaccess
 sndp
 sndpgetstate
 sndpsetsound
+spdevicebusy
 spgetstatus
 spimdisasm
 spinningeffect

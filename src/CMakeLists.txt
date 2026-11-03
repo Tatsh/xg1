@@ -27,6 +27,8 @@ set(ido_sources libultra/audio/filternew.c libultra/audio/freeparam.c libultra/a
                 libultra/audio/sndpsetsound.c
                 libultra/audio/synsetpriority.c libultra/audio/voiceeventdelay.c
                 libultra/io/contgetquery.c libultra/io/pigetcmdq.c
+                libultra/io/pirelaccess.c libultra/io/sidevicebusy.c libultra/io/sirelaccess.c
+                libultra/io/spdevicebusy.c
                 libultra/io/spgetstatus.c libultra/io/spsetstatus.c libultra/io/sptaskyield.c
                 libultra/libc/copyend.c libultra/libc/strlen.c
                 libultra/os/createmesgqueue.c libultra/os/getthreadpri.c)

@@ -615,3 +615,30 @@ zero capacity, negative capacity, and null buffers. The actual menu-release work
 remains unmatched. Cross assertions verify the menu stride, queue size and offsets,
 and sentinel prefix size and priority offset. No queue scheduling or hardware behavior
 was exercised.
+
+### Forty-four-byte device busy and access release helpers
+
+The SP busy helper reads `0xa4040010` once and returns integer 1 when any bit in
+`0x1c` is set, otherwise 0. Its callers poll that result before SP operations.
+The SI helper reads `0xa4800018` once and tests mask `0x03`; raw SI operations
+branch on its result. Ghidra return types now describe full integer results
+instead of byte-sized Boolean values. Both prototype changes were saved and read back.
+
+The first IDO `-O1` candidates used ordinary locals and emitted a stack spill plus
+different temporary registers. Period-style `register` locals reproduce both original
+instruction sequences exactly. The register reads remain volatile.
+
+Both access-release wrappers send a null message to their respective access queues
+with flag 0. Queue creation initializes one slot and deposits a null token; acquisition
+performs a blocking receive. Existing complete Ghidra queue types and SDK global
+labels were preserved. SI callers ignore release results. No PI release callers or
+aligned pointers were found by Ghidra or a raw RAM search for its address and direct
+JAL encoding. Its existing SDK void interface was retained. The captured code proves
+the nonblocking send but does not independently establish return use by absent callers.
+
+All four routines match at IDO `-O1`. Coverage is 99 functions and 2,440 bytes.
+Host assertions use anonymous mapped pages at both register addresses, covering every
+individual status bit, all bits set, unrelated bits, and unchanged register values.
+Send fixtures verify queue identity, null messages, flag 0, and both success and failure
+results. The actual message sender remains unmatched. These checks simulate registers
+and sending; hardware I/O, queue scheduling, and concurrent access were not exercised.
