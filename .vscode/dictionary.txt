@@ -19,6 +19,7 @@ esbenp
 extraout
 extremeg
 fcntl
+ffast
 foxundermoon
 funcs
 ghidra
@@ -58,6 +59,7 @@ shellcheck
 shellformat
 shndx
 spimdisasm
+sqrtf
 statusline
 stdarg
 stdbool

@@ -55,6 +55,12 @@ compiler backend, and assembler. CMake configures static-library probes without 
 A matching linker script, SDK headers, and recovered sources are still required for a ROM build.
 The flags are verified for one routine, not every compilation unit.
 
+The square-root unit uses `-ffast-math -Wa,-O2` after the default flags. GCC 2.7.2 recognises
+`__builtin_sqrtf`; without `-ffast-math`, generated code checks the result and may call the
+library fallback. The original routine is only `jr ra` with `sqrt.s f0,f12` in its delay slot.
+The intrinsic and these unit options reproduce all eight bytes. This match does not identify
+the original compiler or establish whether the original SDK routine was written in assembly.
+
 The `n64-us` preset uses Unix Makefiles and CMake's header dependency scanner. Ninja's compiler
 dependency command failed because GCC 2.7.2 does not support `-MT` or `-MF`.
 

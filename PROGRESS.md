@@ -67,3 +67,18 @@ The context remains an opaque pointer until its structure is recovered.
 All seven prototypes were corrected and saved in Ghidra. Exact comparison of every recovered
 routine passed after the CMake cross build. The next eight-byte entries are `SquareRootFloat`
 and `__osCleanupThread`; their possible assembly origins need investigation before C recovery.
+
+### Floating-point square root
+
+`SquareRootFloat` at `0x8007c600` reads `f12` and returns a single-precision square root in
+`f0`. Calls from `guLookAtF`, `guLookAtReflectF`, `guNormalize`, and `guAlignF` use the same
+floating-point argument and result registers. GCC 2.7.2 compiles its square-root intrinsic to
+the original eight bytes with `-ffast-math -Wa,-O2`. Default options produce an extra
+exceptional-result check and library fallback. All 19 recovered routines passed the full
+matching check (152 bytes). The host build also passed. The corrected Ghidra prototype was
+saved and read back.
+
+`__osCleanupThread` remains pending. `osCreateThread` installs its address in the saved return
+address at thread offset `0x104`. Its two instructions call `osDestroyThread` with a null
+thread argument and provide no return sequence. An ordinary C call produces a different
+prologue and return path; the non-returning platform entry needs further compiler investigation.

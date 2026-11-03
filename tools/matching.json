@@ -26,5 +26,8 @@
     "GetSequencePlayerState": "0x80080e20",
     "alCSeqGetTicks": "0x80080b3c",
     "alSeqGetTicks": "0x80083f68"
+  },
+  "src/libultra/gu/sqrt.c": {
+    "SquareRootFloat": "0x8007c600"
   }
 }
