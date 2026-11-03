@@ -105,3 +105,24 @@ effect, and slot arguments remain opaque pointers until their layouts are recove
 
 All five callbacks match the original bytes. The complete check now passes for 24 functions
 (192 bytes). Their Ghidra prototypes were corrected, saved, and read back.
+
+### First twelve-byte recoveries
+
+Five CP0 accessors remain pending (`0x800762dc`, `0x800762e8`, `0x8007f220`, `0x8007f4c0`,
+and `0x8007fec0`). Their `mfc0` and `mtc0` operations require a suitable compiler intrinsic
+or a separately identified original assembly boundary. The SP status accessors at `0x80089490`
+and `0x80089610` also need compiler investigation before recovery.
+
+`__osViGetCurrentContext` loads a pointer from `0x8009a998`. Video initialization stores the
+address `0x8009a938` there, and the manager dereferences the returned pointer. The context type
+remains opaque. Assembler scheduling places the pointer load in the return delay slot.
+
+`SelectRacerWeaponCode61` writes the word 61 at racer offset `0x4d8`. Weapon creation and
+dispatch callers pass a racer pointer and ignore the return value. The field is distinct from
+pending weapon at `0x4f0`. The cross-compiler layout probe verifies both offsets and the
+unchanged `0x770` size. The first layout probe failed because the compiler archive has no
+`stddef.h`; a local offset macro allowed the compile-time checks to pass.
+
+The corresponding Ghidra field and prototypes were corrected and saved. Existing model,
+pending-weapon, and camera fields retain their offsets. Both recovered routines pass exact
+byte comparison, bringing the total to 26 functions and 216 bytes.

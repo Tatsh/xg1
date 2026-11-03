@@ -76,6 +76,7 @@ unistd
 unrecovered
 vendored
 venv
+vigetcontext
 werror
 wextra
 wiswa
