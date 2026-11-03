@@ -11,7 +11,8 @@ typedef struct {
 
 typedef struct {
     void *root;
-    u8 unknown[8]; /* +0x04: relocation metadata follows the root pointer. */
+    u32 pointerRelocationsOffset;
+    u32 segmentCommandsOffset;
 } RelocatedLzssAssetHeader;
 
 /** @ghidraAddress USA: 0x8004d8f4 */

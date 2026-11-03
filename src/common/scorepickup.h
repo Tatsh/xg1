@@ -12,7 +12,8 @@ typedef struct {
 typedef struct {
     u8 unknown[16]; /* +0x00 */
     f32 position[3];
-    u8 unknown1C[12]; /* +0x1C */
+    void *displayListStart;
+    u8 unknown20[8]; /* +0x20 */
     ScorePickupState pickup;
 } StaticScoreCollectible;
 
@@ -37,6 +38,11 @@ void RenderScorePickupArtwork(const f32 cameraPosition[3],
 void RenderDroppedRacerScorePickup(const f32 cameraPosition[3],
                                    DroppedScoreCollectible *object,
                                    s32 viewIndex);
+
+/** @ghidraAddress USA: 0x8010493c */
+void RenderStaticScoreCollectible(const f32 cameraPosition[3],
+                                  StaticScoreCollectible *object,
+                                  s32 viewIndex);
 
 /** @ghidraAddress USA: 0x80104b48 */
 void UpdateScorePickupState(ScorePickupState *state, f32 position[3]);

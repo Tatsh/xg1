@@ -3,6 +3,12 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x800eeda4 */
+void ReleaseTournamentResultsScreen(void *context);
+
+/** @ghidraAddress USA: 0x8017aab4 */
+extern u16 g_wResultsResourceHandle;
+
 /** @ghidraAddress USA: 0x8017ab88 */
 extern s32 g_nRaceResultsSavePromptStage;
 

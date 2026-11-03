@@ -1105,3 +1105,50 @@ a head-clear fixture, and first, middle, and last node recycling into empty and
 nonempty pending lists using the actual link helpers. Other driver fields and all
 voice payload bytes remain unchanged. The host build passes. Full physical voice
 filters, audio rendering, and hardware operation remain unreconstructed or untested.
+
+### Remaining fifty-six-byte screen and pickup wrappers
+
+The pool initializer at `0x800a13b0` remains pending. It prepends 1024 twelve-byte
+records at `0x80177768` to the existing head at `0x80106dc8`, writing only each
+record's word at offset 8. It does not clear the head first. Searches of inventoried
+assembly and aligned raw pointers found no other direct head or pool consumers.
+Words at offsets 0 and 4 remain unresolved. The next investigation must trace
+base-relative references and the initializer's calling context before defining
+the complete node type or accepting the existing influence-link interpretation.
+
+`ReleaseTournamentResultsScreen` releases the procedural background, frees the
+current sixteen-bit results resource handle, and restores the heap checkpoint.
+Results initializers store the handle returned by loading resource `0x1a`; renderers
+pass the same handle to drawing helpers. The cleanup callback is stored in the
+screen descriptor at `0x8010d31c`. The global is read after background cleanup,
+and the wrapper does not clear it. The resource-free function masks its argument
+to sixteen bits and returns without a meaningful result; its prototype is now void.
+
+`LoadTournamentBracketBackgroundModel` loads the descriptor at `0x8004b688`, reads
+the first pointer in the relocated root table, and publishes it at `0x8017ac10`.
+The renderer uses the published pointer in display-list commands. Descriptor ROM
+address `0x0010ec90` and segment selector 5 were verified in captured data.
+
+Tracing the asset loader recovered both remaining header words. Offset 4 points
+to a table of target offsets and masks for pointer relocation. Offset 8 points
+to locations where the loader emits segment-setting commands and physical base
+addresses. Both words are encoded offsets masked to 24 bits, with zero indicating
+an absent table. They remain offsets after loading; only the root word becomes
+a pointer. The complete twelve-byte source header no longer has unknown fields.
+Descriptor offsets 4 and 8 remain separate unresolved fields; the loader does not
+read them, and they were not inferred from the header layout.
+
+`RenderStaticScoreCollectible` captures the alternate display-list cursor at object
+offset 28, then forwards camera, pickup state at 40, position at 16, and view index.
+The verified pointer replaces four bytes of its existing placeholder range; bytes
+32 through 39 still need constructor and dispatcher evidence. Ghidra header and
+pickup fields were refined in place with size and unchanged-field guards. Both
+layouts, the new globals, and four corrected prototypes were saved and read back.
+
+All 136 reconstructed functions match exactly, totalling 4,316 bytes. Host assertions
+verify cleanup order and handle reads after background cleanup, all sixteen handle
+bits, first root selection including a null first entry, unchanged asset metadata,
+cursor capture before rendering, exact forwarded arguments, and unchanged object
+bytes. N64 assertions verify twelve-byte header and 84-byte pickup sizes and accessed
+offsets. The host build passes. Actual loading, freeing, and rendering remain fixtures
+in native checks; the wrappers match the complete ROM instruction sequences.

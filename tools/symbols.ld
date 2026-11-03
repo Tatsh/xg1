@@ -53,4 +53,7 @@ g_nFrontendTransitionOpacity = 0x8015C894;
 g_qwFrontendWipeRandomSeed = 0x8015C898;
 g_pSavedHeapTop = 0x80094B74;
 g_pSharedScorePickupArtwork = 0x801101D0;
+g_adTournamentBracketBackgroundAssets = 0x8004B688;
+g_pTournamentBracketBackgroundModel = 0x8017AC10;
+g_wResultsResourceHandle = 0x8017AAB4;
 g_pWorkHeapCursor = 0x80094B6C;
