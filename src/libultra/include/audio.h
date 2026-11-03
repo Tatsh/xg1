@@ -76,7 +76,11 @@ typedef struct ALPlayer ALPlayer;
 
 typedef struct ALVoiceUpdate {
     struct ALVoiceUpdate *next;
+    u8 unknown[24]; /* +0x04: array stride is 28 bytes. */
 } ALVoiceUpdate;
+
+/** @ghidraAddress USA: 0x80085110 */
+ALVoiceUpdate *AllocateSynthParameterUpdate(void);
 
 typedef union Acmd Acmd;
 typedef Acmd *
@@ -91,6 +95,19 @@ typedef struct ALFilter {
     s16 outputDmem;
     u32 type;
 } ALFilter;
+
+typedef struct {
+    ALFilter filter;
+    s32 sourceCount;
+    s32 sourceCapacity;
+    ALFilter **sources;
+} ALBusFilter;
+
+/** @ghidraAddress USA: 0x800869d0 */
+s32 AppendAudioBusSource_800869D0(ALBusFilter *bus, s32 parameter, ALFilter *source);
+
+/** @ghidraAddress USA: 0x80087760 */
+s32 AppendAudioBusSource_80087760(ALBusFilter *bus, s32 parameter, ALFilter *source);
 
 typedef struct {
     u8 unknown[32]; /* +0x00: array stride is 48 bytes. */
@@ -116,6 +133,7 @@ typedef struct {
     ALPlayer *head;
     u8 unknown[40]; /* +0x04 */
     ALVoiceUpdate *freeUpdates;
+    u8 unknownTail[28]; /* +0x30: full driver size is 76 bytes. */
 } ALSynth;
 
 /** @ghidraAddress USA: 0x8009a628 */

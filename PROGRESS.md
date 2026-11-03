@@ -782,3 +782,40 @@ indices within a valid backing array, unchanged neighboring states, and untouche
 fields. Cross assertions verify event, queue, sequence-player, sound-player, and
 sound-state sizes and accessed offsets. The actual event poster remains unmatched;
 audio hardware and asynchronous event handling were not exercised.
+
+### Forty-eight-byte synth allocation, bus append, AI busy, and collision dot product
+
+The synth allocator pops the head at driver offset `0x2c`, clears the returned update's
+next pointer, and returns null for an empty list. Synth initialization allocates update
+records in twenty-eight-byte units and links them at that stride. C now includes their
+full storage and the existing seventy-six-byte driver extent. Ghidra's complete update
+and driver layouts and allocator prototype were verified and preserved.
+
+Both bus handlers append a source only for parameter 2, increment the count after the
+store, and return zero for every parameter. They do not check capacity. The auxiliary
+constructor installs the first handler and initializes count, capacity, and input-array
+fields at offsets `0x14`, `0x18`, and `0x1c`. Driver setup invokes both handlers.
+The thirty-two-byte bus layout and existing Ghidra handler prototypes were preserved.
+Both C routines retain their address-qualified inventory symbols. Allocation and bus
+handlers match at IDO `-O2`.
+
+The AI busy helper reads `0xa450000c` once and returns integer 1 only for a set high
+bit. The buffer-submission caller branches on its full integer result. A register
+status local matches at IDO `-O1`. Ghidra's byte-sized Boolean return type was corrected
+to integer. The later collision dot product has the same instructions as the earlier
+three-float dot product, with the same addition order. It matches with default GCC
+flags. Both verified prototype changes were saved and read back.
+
+The sixty-four-bit multiply helper at `0x80091f28` remains pending alongside the shift
+helpers. It uses native doubleword loads and unsigned multiplication before splitting
+the low result. IDO MIPS II compilation of the C candidate emits a call to `__ll_mul`
+instead of those native instructions. The candidate remains under `.wiswa-ci/`.
+
+All five additions match exactly, bringing coverage to 118 functions and 3,344 bytes.
+Host assertions verify pool exhaustion, cleared links, payload preservation, and reuse
+through the actual free routine. Bus checks cover both handlers, ignored parameters,
+append order, null sources, and the absence of a capacity check within valid backing
+storage. An anonymous mapped page simulates AI status for every bit and mixed values.
+Dot-product checks cover corresponding components and cancellation order. Cross
+assertions verify update, driver, and bus sizes and accessed offsets. Audio hardware,
+concurrency, and DSP processing were not exercised.

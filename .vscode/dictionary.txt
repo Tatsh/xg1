@@ -1,7 +1,10 @@
 abicalls
 addrs
+aidevicebusy
+allocparam
 behavior
 binutils
+busparam
 cflags
 color
 contgetquery

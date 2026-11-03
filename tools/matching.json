@@ -135,7 +135,8 @@
     "ReleaseTournamentBracketScreen": "0x800f3680"
   },
   "src/common/vector.c": {
-    "DotProduct3": "0x800559e8"
+    "DotProduct3": "0x800559e8",
+    "DotTrackCollisionVectors": "0x800ae7f8"
   },
   "src/common/viewoverlay.c": {
     "SetCameraViewOverlayColor": "0x8006b184"
@@ -146,6 +147,13 @@
     "SubstituteOneWideStringArgument": "0x8005da0c",
     "SubstituteThreeWideStringArguments": "0x8005da50",
     "SubstituteTwoWideStringArguments": "0x8005da30"
+  },
+  "src/libultra/audio/allocparam.c": {
+    "AllocateSynthParameterUpdate": "0x80085110"
+  },
+  "src/libultra/audio/busparam.c": {
+    "AppendAudioBusSource_800869D0": "0x800869d0",
+    "AppendAudioBusSource_80087760": "0x80087760"
   },
   "src/libultra/audio/cspplay.c": {
     "alCSPPlay": "0x80080e30"
@@ -203,6 +211,9 @@
   },
   "src/libultra/gu/sqrt.c": {
     "SquareRootFloat": "0x8007c600"
+  },
+  "src/libultra/io/aidevicebusy.c": {
+    "__osAiDeviceBusy": "0x80089140"
   },
   "src/libultra/io/contgetquery.c": {
     "osContGetQuery": "0x8008a494"
