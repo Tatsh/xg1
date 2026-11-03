@@ -1,48 +1,106 @@
-# Reconstruction methodology
+# Extreme-G 1 reconstruction
 
-This tree reconstructs Extreme-G 1 for Nintendo 64. The reference program is
-`extreme-g.extended.z64`, reached through the Ghidra HTTP bridge on port 8090.
+Reconstruct the USA Nintendo 64 release of Extreme-G 1 as idiomatic C of its period. Every
+recovered routine must compile to the original instruction bytes. Continue from the smallest
+routine to the largest; partial progress is not completion of the game.
 
-## Binary evidence
+## Reference binary
 
-- Access only `extreme-g.extended.z64`. Pass its program name explicitly on every query.
-- Correct names, types, and boundaries in Ghidra after verifying the correction against disassembly.
-  Record the evidence locally and save the program after a verified batch of corrections.
-- Never use Extreme-G 2, its Nintendo 64 ROM, or its PC executable as reconstruction evidence.
-- Use disassembly only. Never request, read, or use Ghidra decompiler output. Verify signatures
-  against register reads, stack accesses, and callers.
-- Reconstruct routines in ascending size order. Investigate suspicious boundaries before treating
-  a short instruction fragment as a function. Reproduce genuine empty routines without a stub tag.
-- Record research and tool output under `.wiswa-ci/`. Use `.sbclaude-venv` for Python work.
+- Use only the unmodified USA ROM, game code `NEGE`, SHA-1
+  `eb9b273431970a6124319a8fd125f0b2cacd8966`.
+- Never use Extreme-G 2, its ROM, or its PC executable as evidence. Do not import another game's
+  sources, addresses, structures, compiler assumptions, or regional configuration.
+- The Ghidra HTTP bridge is `http://127.0.0.1:8090`. Explicitly specify
+  `program=extreme-g.extended.z64` on every program request, including writes and saves.
+- Never depend on the active Ghidra tab. Other programs may be open at the same time.
+- The ROM bootstrap at `0x1000` loads at `0x8004b400`. The LZSS payload at ROM `0x14a0` loads at
+  `0x8004b8a0`; the LZHUF payload at ROM `0x2f480` loads at `0x8009b898`.
+- The original extended ROM file covers only the first decompressed payload. Do not infer later
+  code bytes from its file offsets. The complete captured image is `.wiswa-ci/reference/ram.bin`,
+  spanning `0x8004b400` through `0x801539b7`. Bytes after that range are loader padding.
+- Validate captures with the original ROM hash and the pinned decompressed-image SHA-256 in
+  `tools/reference.py`. Never change reference bytes or hashes to make reconstructed code pass.
 
-## Addresses and status
+## Disassembly only
 
-- Record a declaration's ROM address in its header Doxygen block as
-  `@ghidraAddress USA: 0x80000000`, replacing the example with the verified address.
-- Record data without a header declaration in a comment above its definition.
-- Mark placeholder routines with `@stub`. Do not count placeholders as reconstructed.
-- Preserve descriptive binary names. Replace placeholder names such as `FUN_*` and `DAT_*` in
-  local source with evidence-based names, and document the correspondence locally.
+- Never request, read, quote, or use Ghidra decompiler output. Do not use a decompiler to produce
+  source and then polish its output. Recover C from instructions, data, and callers.
+- Read Ghidra disassembly or the splat/spimdisasm output under `.wiswa-ci/splat/asm/`.
+- Treat existing names, prototypes, structures, and function boundaries as hypotheses until the
+  instructions support them. Ghidra metadata is not independent proof of a source signature.
+- Establish arguments from register and stack reads. Check callers and return-value use before
+  settling the prototype. Do not reproduce `in_*`, `extraout_*`, or auto-named variables in C.
+- Check delay slots, sign extension, load/store width, floating-point conversions, branch-likely
+  behaviour, integer overflow, and aliasing. Preserve surprising behaviour when the binary proves it.
+- Distinguish a real empty routine from an invalid entry, padding, or an unreachable fragment.
+  Investigate references and surrounding bytes before changing a boundary.
 
-## Signatures, types, and source
+## Work order and Ghidra corrections
 
-- Recover arguments and return types before implementing a routine. Check every caller.
-- Use C89 for reconstructed game code, with declarations before statements and block comments.
-- Use libultra types where available. Do not reproduce Ghidra pseudo-types or auto-named locals.
-- Model structure members instead of pointer-plus-offset accesses. Verify N64 layouts with the
-  cross compiler; host pointers do not establish a 32-bit console layout.
-- Put includes at the top. Declare shared functions, data, and types in their associated headers.
-- Group routines by original compilation unit where evidence supports the boundary. List source
-  files explicitly in each subsystem's `CMakeLists.txt`.
-- Place common game code in `src/common`, platform code in `src/n64`, and SDK code in
-  `src/libultra`. Put imported dependencies in `3rdparty` with their licences.
-- Retain original data and BSS in assembly until converted. Do not define the same datum twice.
-- Document surprising behaviour only when the binary proves it.
+- Use `.wiswa-ci/reference/functions.json` as the size-sorted work queue. Work in ascending routine
+  size, resolving ties by address. Record a specific unresolved issue when a smaller entry needs
+  further investigation; do not silently drop it from the work queue.
+- Correct verified function names, signatures, structures, globals, and boundaries in the XG1
+  Ghidra program as work proceeds. The user has authorised these corrections.
+- Inspect existing structure layouts before editing them. Preserve known fields, offsets, total
+  size, and unrelated annotations. Verify the resulting layout after every structural change.
+- Replace placeholder names such as `FUN_*` and `DAT_*` with descriptive names only after verifying
+  their purpose. Update the source, headers, symbol mappings, and callers together.
+- Record the evidence for corrections in `PROGRESS.md` or `.wiswa-ci/`, save the Ghidra program
+  after each verified batch, and refresh the inventory when names or boundaries change.
+- Never modify ROM or instruction bytes to compensate for a reconstruction mismatch.
 
-## Completion evidence
+## Source and layout
 
-- Compile reconstructed units with the selected historical compiler and compare against ROM code.
-- Treat the compiler version and optimisation flags as provisional until matching evidence exists.
-- Update `PROGRESS.md` with verified results. Run `yarn format` and `yarn qa` after changes.
-- Commit verified increments frequently. Do not combine unrelated reconstruction batches.
-- Do not report a host build, a placeholder, or a compiler smoke test as a matching ROM build.
+- Use C89 with declarations at the start of blocks, block comments, ordinary control flow, and
+  the libultra types in `src/libultra/include/ultratypes.h`.
+- Write readable C expressions and actual structures. Do not encode instruction sequences as
+  register-shaped C, raw opcodes, inline assembly, or `INCLUDE_ASM` merely to obtain a match.
+- Put game code in `src/common`, N64 platform code in `src/n64`, and SDK code in `src/libultra`.
+  Put imported host-tool dependencies under `.wiswa-ci/` or licensed dependencies in `3rdparty`.
+- Prefer original compilation-unit boundaries when evidence identifies them. List sources
+  explicitly in CMake. Do not introduce wrappers or helpers solely to manipulate code generation.
+- Put includes first. Declare shared functions, data, and types in associated headers. Do not
+  duplicate declarations in callers or define static free-function bodies in headers.
+- Use real pointer, integer, enum, and floating-point types. Model fields instead of pointer-plus-
+  offset accesses. Verify N64 offsets and sizes with the cross compiler, not host pointer sizes.
+- Describe unrecovered structure ranges with explicit byte arrays and offset comments. Identify
+  an incomplete prefix as incomplete; do not allocate, copy, or stride objects using that prefix.
+- Record each declaration's verified address in its header Doxygen block as
+  `@ghidraAddress USA: 0x80000000`, replacing the example with the actual address.
+- Mark an incomplete placeholder body with `@stub` and exclude it from matched-C counts. A proven
+  original empty routine is a complete implementation and does not receive `@stub`.
+- Retain unconverted data and BSS without duplicate definitions. Do not distribute ROM images,
+  decompressed payloads, or generated binary assets in Git.
+
+## Toolchain and byte matching
+
+- GCC 2.7.2 and binutils 2.6 are installed under `.wiswa-ci/toolchains/gcc-2.7.2/`. Treat compiler
+  variants and per-unit flags as provisional until byte comparisons support them.
+- Use `cmake --preset n64-us` and `cmake --build --preset n64-us`. The historical compiler lacks
+  modern dependency flags; this preset uses Unix Makefiles and CMake's dependency scanner.
+- Preserve per-unit assembler options. Current game units use `-Wa,-g`; the recovered audio
+  accessors need `-Wa,-O2`. Verify generated delay slots rather than generalising from one unit.
+- Add each C source and every reconstructed function to `tools/matching.json`. Add independently
+  verified external data addresses to `tools/symbols.ld` when needed.
+- Run `.sbclaude-venv/bin/python tools/match.py`. It checks the actual CMake-built objects after
+  linking external references, compares every original function byte, and rejects boundary errors.
+- Do not mask relocations, omit differing instructions, patch compiled bytes, weaken checks, or
+  alter expected data to report a match. Resolve relocations against verified symbol addresses.
+- A host build, a smoke test, a partial instruction comparison, or one matching function does not
+  prove a matching ROM. Report the number and bytes of individually verified functions separately
+  from pending routines and whole-ROM reconstruction.
+
+## Validation and commits
+
+- Use the repository's `.sbclaude-venv` for every Python command. Use `.wiswa-ci/` for research,
+  generated assembly, toolchains, caches, test output, and temporary files.
+- Run `.sbclaude-venv/bin/python -m unittest discover -s tests` after matching-tool changes.
+- Run `yarn format` and `yarn qa` after repository edits. Run the relevant cross build and exact
+  byte comparisons after source, header, compiler-option, or symbol changes.
+- Append verified results and unresolved issues to `PROGRESS.md`. Preserve previous results as
+  historical records rather than replacing them with a more favourable status.
+- Commit small verified batches frequently, with signing and sign-off. Let pre-commit run and fix
+  failures before retrying. Do not bypass hooks or push without a user instruction.
+- Follow [the commit skill](../skills/ci/SKILL.md) for component-based commit messages.
+  Run checks and commits directly; do not launch agents for committing.

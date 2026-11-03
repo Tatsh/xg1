@@ -1,7 +1,7 @@
 # Extreme-G 1 source reconstruction
 
-Reconstruction workspace for Extreme-G 1 on Nintendo 64. The layout and development tools follow
-`tgrbr-src`. Recovered routines are checked byte for byte against the decompressed USA ROM.
+Reconstruction workspace for Extreme-G 1 on Nintendo 64. Recovered routines are checked byte for
+byte against the decompressed USA ROM.
 
 ## Layout
 
@@ -36,7 +36,7 @@ yarn format
 yarn qa
 ```
 
-The same Prettier, Markdownlint, cspell, and clang-format configuration as `tgrbr-src` applies here.
+Prettier, Markdownlint, cspell, and clang-format check repository formatting and spelling.
 `yarn dict:update` regenerates the spelling dictionary. Format commands include untracked source
 files and support an empty source tree.
 
@@ -82,9 +82,8 @@ decompressed code image. It includes both code regions, not only the LZSS boot p
 Generated assembly, binary data, and the linker script go under `.wiswa-ci/splat/`.
 
 The matching tool requires a big-endian MIPS GNU linker at
-`.wiswa-ci/toolchains/bin/mips-ld`. The current installation uses GNU binutils 2.45 from the
-`tgrbr-src` libdragon toolchain. Copy its `mips64-elf-ld` executable to that path, or install an
-equivalent GNU MIPS linker there.
+`.wiswa-ci/toolchains/bin/mips-ld`. The current installation uses GNU binutils 2.45. Install a
+big-endian GNU MIPS linker at that path before running byte comparisons.
 
 ```shell
 .sbclaude-venv/bin/python tools/match.py

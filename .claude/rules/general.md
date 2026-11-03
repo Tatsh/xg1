@@ -8,8 +8,8 @@ tree that applies to the work:
 1. Read this file in full.
 2. Read every other `.claude/rules/*.md` whose scope matches files you will touch (see the rules
    table in [AGENTS.md](../../AGENTS.md)).
-3. If the user or task names an agent, skill, or multi-step workflow (for example `/ci`, Wiswa
-   regen, or release), read those `.claude/agents/*.md` or `.claude/skills/*/SKILL.md` files before
+3. If the user or task names an agent, skill, or multi-step workflow, read the applicable
+   `.claude/agents/*.md` or `.claude/skills/*/SKILL.md` files before
    changing the repository.
 4. Only then begin code or configuration changes.
 
@@ -38,6 +38,8 @@ concrete repository change, do not edit project files.
 - Run `yarn format` after any changes to format all files. Must exit with code 0.
 - Run `yarn qa` after any changes to type-check and run QA utilities. Must exit with code 0. Both
   commands must pass before committing.
+- Prepare commits in the current agent. Do not launch agents for commit checks or committing.
+  Keep pre-commit hooks enabled and follow [the commit skill](../skills/ci/SKILL.md).
 - Use `yarn` to invoke Node-based tools (Prettier, markdownlint-cli2, cspell).
 - In shell tool calls, assume the working directory is already the repository root (or whatever cwd
   the tool reports). Do not prefix commands with `cd` into that same path unless you need a
@@ -58,7 +60,7 @@ Bash commands containing `$()` subshells trigger interactive permission prompts.
 
 - **Git commits**: create `.wiswa-ci` if it does not exist (`mkdir -p .wiswa-ci`), then create a
   unique message file with `mktemp .wiswa-ci/message-XXXXXXXX`. Write the commit message there with
-  the **Write** tool (not Bash `echo` or `cat`). Commit with
+  a file-editing tool such as `apply_patch`. Commit with
   `git commit -S -s -F <tempfile>` without using the
   sandbox. Never use `-m "$(cat <<'EOF' ...)"` or write the message file from Bash with a
   fixed path (permission prompts).
