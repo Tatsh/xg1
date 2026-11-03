@@ -21,6 +21,13 @@
   "src/common/racerweapon.c": {
     "SetRacerPendingWeapon": "0x800c6870"
   },
+  "src/common/scenehooks.c": {
+    "SkipCameraFacingBillboardUpdate": "0x801019f4",
+    "SkipSceneAnimationSlotReuseCleanup": "0x800f8a48",
+    "SkipTrackCollisionHook": "0x800b1988",
+    "SkipWeaponFormationControllerRendering": "0x800c4dc4",
+    "UpdateReusableLensFlarePoolNoOp": "0x80100818"
+  },
   "src/libultra/audio/sequence.c": {
     "ClearAudioSynthPlayers": "0x800888c0",
     "GetSequencePlayerState": "0x80080e20",

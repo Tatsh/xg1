@@ -1,5 +1,5 @@
 add_library(xg1 OBJECT common/hooks.c common/menuhooks.c common/presentation.c common/racerweapon.c
-                      libultra/audio/sequence.c libultra/gu/sqrt.c)
+                      common/scenehooks.c libultra/audio/sequence.c libultra/gu/sqrt.c)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(libultra/gu/sqrt.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-Wa,-O2")

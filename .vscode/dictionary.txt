@@ -53,6 +53,7 @@ reflow
 ripgreprc
 rodata
 sbclaude
+scenehooks
 schemafile
 setjmp
 shellcheck

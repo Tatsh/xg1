@@ -82,3 +82,26 @@ saved and read back.
 address at thread offset `0x104`. Its two instructions call `osDestroyThread` with a null
 thread argument and provide no return sequence. An ordinary C call produces a different
 prologue and return path; the non-returning platform entry needs further compiler investigation.
+
+### Scene callbacks and pending SDK entries
+
+The remaining SDK empty routines have no inbound references in the Ghidra query results or
+generated function assembly. Their argument lists remain unresolved. These entries are
+`0x80080010`, `0x80080018`, `0x8008010c`, `0x800805bc`, `0x80081404`, `0x80081e04`,
+`0x80082778`, `0x80083604`, `0x80083f70`, `0x800845cc`, `0x800845d4`, `0x80085000`,
+`0x80085140`, and `0x800937f8`. The assembly-reference scan is recorded in
+`.wiswa-ci/reference/sdk-empty-references.json`. These routines remain in the inventory.
+
+Five later eight-byte entries have verified callback uses. Constructors install the scene
+update callbacks at object offset 0 (`0x800b17b0`, `0x801007a4`, and `0x801018f0`).
+`UpdateSceneObjectList` passes the object in `a0` at `0x8009f654` and ignores the return value.
+The formation constructor installs its rendering callback at effect offset `0x264`.
+`RenderActiveCombatEffects` passes a view pointer, effect pointer, and view index at
+`0x800b4c74`. Sibling renderers use the index to select a matrix at a 64-byte stride.
+
+Animation-slot cleanup has three direct callers. They pass a kind loaded with `lh` or `lhu`,
+a slot pointer, and a flag of zero or one. No caller consumes a return value. Object, view,
+effect, and slot arguments remain opaque pointers until their layouts are recovered.
+
+All five callbacks match the original bytes. The complete check now passes for 24 functions
+(192 bytes). Their Ghidra prototypes were corrected, saved, and read back.
