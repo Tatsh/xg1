@@ -64,6 +64,8 @@ setjmp
 shellcheck
 shellformat
 shndx
+sndp
+sndpsetsound
 spgetstatus
 spimdisasm
 spsetstatus

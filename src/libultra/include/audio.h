@@ -22,6 +22,11 @@ typedef struct {
 typedef struct ALPlayer ALPlayer;
 
 typedef struct {
+    u8 unknown[60]; /* +0x00 */
+    s32 currentSound;
+} ALSndPlayer;
+
+typedef struct {
     u8 unknown[22]; /* +0x00 */
     s16 priority;
 } ALVoice;
@@ -44,5 +49,8 @@ void ClearAudioSynthPlayers(ALSynth *synthesizer);
 
 /** @ghidraAddress USA: 0x80088e30 */
 void alSynSetPriority(ALSynth *synthesizer, ALVoice *voice, s16 priority);
+
+/** @ghidraAddress USA: 0x80084d50 */
+void alSndpSetSound(ALSndPlayer *player, s16 sound);
 
 #endif

@@ -193,3 +193,20 @@ registers. Their original assembly boundaries or suitable compiler intrinsics ne
 The thread-pop C probe preserves the list operation but IDO uses `t6` instead of the original
 `t9` at `0x8007ee14`. The unreferenced camera hook at `0x800a2e28` reserves and releases a
 16-byte frame despite having no other effects. Its original local declarations are unresolved.
+
+### Twenty-byte setters
+
+`RequestStopAllSoundEffects` sets a word flag consumed and cleared by sound-effect updates.
+`SetFontLineSpacing` masks its argument to eight bits before storing a word used by text layout.
+Both match with the game compiler options. The font API uses `u8` to preserve the mask.
+
+`alSndpSetSound` sign-extends its 16-bit identifier into the 32-bit current-sound field at
+offset `0x3c`. Callers load signed halfword identifiers, then query or stop the selected sound.
+IDO `-O1` produced a sixteen-byte routine with different temporary registers and without the
+argument-home store; the matcher rejected the short section. IDO `-O2` reproduces all twenty
+bytes. The sound-player prefix remains incomplete, and a cross-compiler assertion verifies
+the field offset. All 41 recovered routines match (460 bytes). The host build also passed.
+
+Two twenty-byte monitor vector templates at `0x80076188` and `0x800761c0` remain pending.
+They transfer control through `k0` after writing a CP0 register. Their assembly boundaries or
+matching compiler intrinsics need investigation.

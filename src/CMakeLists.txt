@@ -1,7 +1,7 @@
 add_library(xg1 OBJECT common/controllerpak.c common/font.c common/frontendstartup.c common/hooks.c
                       common/lensflare.c common/memory.c common/menu.c common/menuhooks.c
                       common/presentation.c common/racerweapon.c common/scene.c common/scenehooks.c
-                      common/scorepickup.c libultra/audio/sequence.c
+                      common/scorepickup.c common/sound.c libultra/audio/sequence.c
                       libultra/gu/sqrt.c libultra/vi/vigetcontext.c)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
@@ -11,8 +11,10 @@ endif()
 target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 
-set(ido_sources libultra/audio/synsetpriority.c libultra/io/spgetstatus.c libultra/io/spsetstatus.c)
-set_source_files_properties(libultra/audio/synsetpriority.c PROPERTIES XG1_IDO_OPTIMIZATION -O2)
+set(ido_sources libultra/audio/sndpsetsound.c libultra/audio/synsetpriority.c
+                libultra/io/spgetstatus.c libultra/io/spsetstatus.c)
+set_source_files_properties(libultra/audio/sndpsetsound.c libultra/audio/synsetpriority.c
+                            PROPERTIES XG1_IDO_OPTIMIZATION -O2)
 if(CMAKE_CROSSCOMPILING)
   include("${PROJECT_SOURCE_DIR}/cmake/ido.cmake")
 else()

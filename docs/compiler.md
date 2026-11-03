@@ -15,6 +15,10 @@ instructions and omits one argument store. `-O2` reproduces the original sixteen
 the two argument-home stores and the priority halfword store at voice offset `0x16`.
 Selected source properties override the default IDO `-O1` setting in CMake.
 
+`alSndpSetSound` also matches at IDO `-O2`. It sign-extends a 16-bit sound identifier into a
+32-bit field and stores the argument in its stack home. IDO `-O1` emits sixteen bytes with
+different temporary registers and without the argument-home store; the original uses twenty.
+
 ## Evidence
 
 - The existing XG1 symbol map in

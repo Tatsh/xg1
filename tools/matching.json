@@ -3,7 +3,8 @@
     "CalculateControllerPakFileSize": "0x80070934"
   },
   "src/common/font.c": {
-    "SetFontBatchingEnabled": "0x80061cf4"
+    "SetFontBatchingEnabled": "0x80061cf4",
+    "SetFontLineSpacing": "0x80061cb8"
   },
   "src/common/frontendstartup.c": {
     "InitializeFrontendStartupStages": "0x80060e88"
@@ -54,11 +55,17 @@
   "src/common/scorepickup.c": {
     "ResetSharedScorePickupArtwork": "0x801045d8"
   },
+  "src/common/sound.c": {
+    "RequestStopAllSoundEffects": "0x80059884"
+  },
   "src/libultra/audio/sequence.c": {
     "ClearAudioSynthPlayers": "0x800888c0",
     "GetSequencePlayerState": "0x80080e20",
     "alCSeqGetTicks": "0x80080b3c",
     "alSeqGetTicks": "0x80083f68"
+  },
+  "src/libultra/audio/sndpsetsound.c": {
+    "alSndpSetSound": "0x80084d50"
   },
   "src/libultra/audio/synsetpriority.c": {
     "alSynSetPriority": "0x80088e30"
