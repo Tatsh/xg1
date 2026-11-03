@@ -3,6 +3,7 @@ addrs
 binutils
 cflags
 controllerpak
+controllerpakthread
 coveragerc
 crosscompiling
 cstool
@@ -22,6 +23,7 @@ extraout
 extremeg
 fcntl
 ffast
+fforce
 foxundermoon
 frontendstartup
 funcs
@@ -49,9 +51,11 @@ preapproved
 pycache
 pyelftools
 pylock
+raceresults
 racerweapon
 ranlib
 rdparty
+readback
 recomp
 reflow
 ripgreprc

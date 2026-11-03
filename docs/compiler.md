@@ -74,6 +74,12 @@ compiler backend, and assembler. CMake configures static-library probes without 
 A matching linker script, SDK headers, and recovered sources are still required for a ROM build.
 The flags are verified for one routine, not every compilation unit.
 
+The frontend-startup and race-results units also use `-fforce-addr`. Their stage increments
+reuse a global address in `v1`, matching the original twenty-four-byte routines. Without the
+option, GCC emits separate symbolic load and store addresses and produces twenty-eight bytes.
+An `-O1` probe did not change the result. A volatile declaration introduced an extra load and
+did not match; the recovered globals retain ordinary integer types.
+
 The square-root unit uses `-ffast-math -Wa,-O2` after the default flags. GCC 2.7.2 recognises
 `__builtin_sqrtf`; without `-ffast-math`, generated code checks the result and may call the
 library fallback. The original routine is only `jr ra` with `sqrt.s f0,f12` in its delay slot.

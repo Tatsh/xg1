@@ -1,0 +1,12 @@
+#ifndef XG1_RACERESULTS_H
+#define XG1_RACERESULTS_H
+
+#include "ultratypes.h"
+
+/** @ghidraAddress USA: 0x8017ab88 */
+extern s32 g_nRaceResultsSavePromptStage;
+
+/** @ghidraAddress USA: 0x800ef5ec */
+void AdvanceRaceResultsSavePromptStage(void);
+
+#endif

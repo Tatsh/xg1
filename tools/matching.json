@@ -2,11 +2,16 @@
   "src/common/controllerpak.c": {
     "CalculateControllerPakFileSize": "0x80070934"
   },
+  "src/common/controllerpakthread.c": {
+    "ControllerPakWorkerThreadMain": "0x800750a8"
+  },
   "src/common/font.c": {
     "SetFontBatchingEnabled": "0x80061cf4",
+    "SetFontCharacterSpacing": "0x80061ca0",
     "SetFontLineSpacing": "0x80061cb8"
   },
   "src/common/frontendstartup.c": {
+    "AdvanceStartupMenuStage": "0x8006110c",
     "InitializeFrontendStartupStages": "0x80060e88"
   },
   "src/common/hooks.c": {
@@ -19,7 +24,9 @@
     "ResetLensFlareSourceRegistry": "0x800fefa8"
   },
   "src/common/memory.c": {
-    "GetWorkHeapCursor": "0x8004d36c"
+    "GetWorkHeapCursor": "0x8004d36c",
+    "RestoreHeapCheckpoint": "0x8004d32c",
+    "SaveHeapCheckpoint": "0x8004d314"
   },
   "src/common/menu.c": {
     "GetMenuLocalizationIdentifier": "0x8005d830",
@@ -37,6 +44,9 @@
   "src/common/presentation.c": {
     "ReturnInactivePresentationStatus": "0x800f5e58",
     "SkipTournamentBackgroundUpdate": "0x800f42dc"
+  },
+  "src/common/raceresults.c": {
+    "AdvanceRaceResultsSavePromptStage": "0x800ef5ec"
   },
   "src/common/racerweapon.c": {
     "SelectRacerWeaponCode61": "0x800c6878",

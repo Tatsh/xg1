@@ -3,6 +3,9 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x8016a530 */
+extern s32 g_nFontCharacterSpacing;
+
 /** @ghidraAddress USA: 0x8016a560 */
 extern s32 g_nFontLineSpacing;
 
@@ -14,5 +17,8 @@ void SetFontBatchingEnabled(s32 enabled);
 
 /** @ghidraAddress USA: 0x80061cb8 */
 void SetFontLineSpacing(u8 spacing);
+
+/** @ghidraAddress USA: 0x80061ca0 */
+void SetFontCharacterSpacing(s8 spacing);
 
 #endif

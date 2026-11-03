@@ -210,3 +210,34 @@ the field offset. All 41 recovered routines match (460 bytes). The host build al
 Two twenty-byte monitor vector templates at `0x80076188` and `0x800761c0` remain pending.
 They transfer control through `k0` after writing a CP0 register. Their assembly boundaries or
 matching compiler intrinsics need investigation.
+
+### Heap checkpoints, stage increments, and worker extent
+
+Heap checkpoint save and restore copy the cursor to and from `0x80094b74`. Their UI callers
+ignore return values. The existing Ghidra name `g_pSavedHeapTop` and pointer annotation were
+preserved. Character spacing sign-extends a byte into its word-sized text-layout setting.
+The startup increment is a Controller Pak completion callback; its dispatcher supplies context
+and result arguments. The save-prompt increment has no static callers, and its C void interface
+remains provisional while Ghidra retains an unknown return type.
+
+Both stage increments require GCC `-fforce-addr` to match. Default `-O2` and `-O1` probes
+produced twenty-eight bytes with separate symbolic addresses. A volatile declaration added a
+load instead of matching. `-fforce-addr` reproduces the original twenty-four bytes with ordinary
+integer declarations. GCC rejected the separate `-mno-split-addresses` probe as unsupported.
+
+The worker was queued as twenty-four bytes, but its original unreachable epilogue occupies
+`0x800750c0` through `0x800750cf`. The four instructions restore `ra`, release the frame,
+return, and execute a NOP. The next function begins at `0x800750d0`. GCC emits the same full
+forty-byte routine for the infinite operation loop. The first matching attempt rejected the
+compiled body against the truncated inventory entry.
+
+A guarded Ghidra script checked all forty original bytes and the next function entry before
+extending only the worker body and marking it non-returning. The bridge response included
+compilation diagnostics from other existing scripts; independent disassembly readback verified
+the requested correction. The program was saved, and a fresh capture retained the pinned RAM
+hash. The inventory and splat output now include the original epilogue. No instruction bytes
+were modified. The worker passes a pointer sentinel of `-1` to the operation processor, whose
+other callers supply a menu-screen descriptor.
+
+All 47 recovered routines pass exact byte comparison (620 bytes). The host build also passed.
+Global and prototype corrections were saved and read back.
