@@ -15,6 +15,7 @@ docstrings
 elfclass
 elffile
 elftools
+endforeach
 esbenp
 extraout
 extremeg
@@ -59,7 +60,9 @@ setjmp
 shellcheck
 shellformat
 shndx
+spgetstatus
 spimdisasm
+spsetstatus
 sqrtf
 statusline
 stdarg

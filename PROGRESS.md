@@ -126,3 +126,25 @@ unchanged `0x770` size. The first layout probe failed because the compiler archi
 The corresponding Ghidra field and prototypes were corrected and saved. Existing model,
 pending-weapon, and camera fields retain their offsets. Both recovered routines pass exact
 byte comparison, bringing the total to 26 functions and 216 bytes.
+
+### IDO SDK compiler
+
+The SP status getter and setter each access the volatile word at `0xa4040010`. Setter callers
+pass status masks in `a0` and ignore the return value; the getter caller tests bits of `v0`.
+A C probe with GCC 2.7.2 produced sixteen-byte routines. IDO 5.3 with
+`-non_shared -G0 -mips2 -O1` reproduced both twelve-byte instruction sequences exactly,
+including `t6` and the return delay slot. No SDK source was imported.
+
+Installed the pinned IDO static recompilation release v1.2 with archive SHA-256
+`ab5c741561f80913d58c8b074771f23941a3edd312505a8ebed6d1dfeb65e506`.
+The compiler rejects `-version`; installation is verified by the checksum and real compilation.
+The initial probe used an existing local compiler copy; the project installer then downloaded
+and installed the pinned archive before the integrated build.
+
+CMake now builds the two selected SDK files with IDO. The matcher reads the actual generated
+IDO object paths alongside GCC compile commands and rejects sources with duplicate compiler
+outputs. All 28 recovered functions pass byte comparison (240 bytes). Five tool tests pass,
+including the conflicting-output check.
+
+Both unsigned SP status prototypes were corrected in Ghidra, saved, and read back. The host
+build and ShellCheck also passed.

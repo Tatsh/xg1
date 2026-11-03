@@ -42,6 +42,22 @@ def function_bytes(binary, name, size):
   return section.data()[start:end]
 
 
+def build_objects(build):
+  objects = {}
+  for command in json.loads((build / 'compile_commands.json').read_text()):
+    source = Path(command['file']).resolve()
+    arguments = shlex.split(command['command'])
+    if source in objects:
+      raise ValueError(f'Duplicate compiler outputs for {source}')
+    objects[source] = Path(command['directory']) / arguments[arguments.index('-o') + 1]
+  for source, object_path in json.loads((build / 'ido-objects.json').read_text()).items():
+    source = Path(source).resolve()
+    if source in objects:
+      raise ValueError(f'Duplicate compiler outputs for {source}')
+    objects[source] = Path(object_path)
+  return objects
+
+
 def main():
   reference = ROOT / '.wiswa-ci/reference'
   memory = (reference / 'ram.bin').read_bytes()
@@ -55,17 +71,16 @@ def main():
   subprocess.run(['cmake', '--preset', 'n64-us'], cwd=ROOT, check=True)
   subprocess.run(['cmake', '--build', '--preset', 'n64-us'], cwd=ROOT, check=True)
   build = ROOT / 'build/n64-us'
-  commands = {Path(item['file']).resolve(): item
-              for item in json.loads((build / 'compile_commands.json').read_text())}
+  objects = build_objects(build)
+  if set(objects) != {(ROOT / source).resolve() for source in manifest}:
+    raise ValueError('Every source must have exactly one compiler output')
   linker = ROOT / '.wiswa-ci/toolchains/bin/mips-ld'
   output = ROOT / '.wiswa-ci/matching'
   output.mkdir(parents=True, exist_ok=True)
   matched = []
   for source, entries in manifest.items():
     stem = source.replace('/', '_')
-    command = commands[(ROOT / source).resolve()]
-    arguments = shlex.split(command['command'])
-    object_path = Path(command['directory']) / arguments[arguments.index('-o') + 1]
+    object_path = objects[(ROOT / source).resolve()]
     first_address = int(next(iter(entries.values())), 0)
     script = output / (stem + '.ld')
     definitions = '\n'.join(f'PROVIDE({item["symbol"]} = {item["address"]:#x});'

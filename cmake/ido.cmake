@@ -1,0 +1,26 @@
+find_program(XG1_IDO_CC NAMES cc PATHS "${PROJECT_SOURCE_DIR}/.wiswa-ci/toolchains/ido-5.3"
+             NO_DEFAULT_PATH REQUIRED)
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/ido")
+file(MAKE_DIRECTORY "${PROJECT_SOURCE_DIR}/.wiswa-ci/tmp")
+set(ido_object_map "{}")
+set(ido_objects)
+foreach(source IN LISTS ido_sources)
+  string(REPLACE "/" "_" stem "${source}")
+  set(object "${CMAKE_CURRENT_BINARY_DIR}/ido/${stem}.o")
+  add_custom_command(
+    OUTPUT "${object}"
+    COMMAND "${CMAKE_COMMAND}" -E env "TMPDIR=${PROJECT_SOURCE_DIR}/.wiswa-ci/tmp"
+            "${XG1_IDO_CC}" -non_shared -G0 -mips2 -O1
+            "-I${CMAKE_CURRENT_SOURCE_DIR}/libultra/include" -c
+            "${CMAKE_CURRENT_SOURCE_DIR}/${source}" -o "${object}"
+    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${source}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/io.h"
+            "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/ultratypes.h"
+    VERBATIM)
+  list(APPEND ido_objects "${object}")
+  string(JSON ido_object_map SET "${ido_object_map}" "${CMAKE_CURRENT_SOURCE_DIR}/${source}"
+         "\"${object}\"")
+endforeach()
+add_custom_target(xg1-ido DEPENDS ${ido_objects})
+add_dependencies(xg1 xg1-ido)
+file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/ido-objects.json" CONTENT "${ido_object_map}\n")

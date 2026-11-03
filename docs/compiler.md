@@ -4,6 +4,12 @@ GCC 2.7.2 is the most likely compiler for XG1 game code. The selected toolchain 
 104-byte routine from the USA game exactly after resolving two external call relocations.
 The precise vendor distribution remains unconfirmed. SDK routines may use a different compiler.
 
+IDO 5.3 at `-non_shared -G0 -mips2 -O1` reproduces both twelve-byte SP status accessors.
+The same volatile register expressions compiled with GCC 2.7.2 at the current `-O2` options
+produce sixteen bytes with an additional address-construction instruction. IDO emits the
+original `t6` base register and memory access in the return delay slot. IDO 5.3 is a matching
+SDK compiler candidate; two small routines do not identify the exact original distribution.
+
 ## Evidence
 
 - The existing XG1 symbol map in
@@ -34,12 +40,16 @@ historical binary. The comparison reads the ELF section directly instead.
   supplies GCC 2.7.2 rebuilt to reproduce KMC GCC output.
 - [decompals/mips-binutils-2.6 v0.3](https://github.com/decompals/mips-binutils-2.6/releases/tag/v0.3)
   supplies assembler and archive tools. The assembler reports `mips-kmc-elf`.
-- Executables are installed under `.wiswa-ci/toolchains/gcc-2.7.2/`.
+- [decompals/ido-static-recomp v1.2](https://github.com/decompals/ido-static-recomp/releases/tag/v1.2)
+  supplies the IDO 5.3 Linux compiler. `tools/setup-ido.sh` validates its archive against
+  `tools/ido.sha256` and installs it under `.wiswa-ci/toolchains/ido-5.3/`.
+- GCC and GNU assembler executables are installed under `.wiswa-ci/toolchains/gcc-2.7.2/`.
 - Pinned downloads and SHA-256 checks are in `tools/setup-toolchain.sh` and
   `tools/toolchain.sha256`. Run the installer from the repository root on Linux x86_64.
 
 ```shell
 ./tools/setup-toolchain.sh
+./tools/setup-ido.sh
 cmake --preset n64-us
 cmake --build --preset n64-us
 ```

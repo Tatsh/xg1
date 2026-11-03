@@ -55,9 +55,15 @@ flags, pinned downloads, and limitations.
 
 ```shell
 ./tools/setup-toolchain.sh
+./tools/setup-ido.sh
 cmake --preset n64-us
 cmake --build --preset n64-us
 ```
+
+The SP status SDK units use IDO 5.3 with `-non_shared -G0 -mips2 -O1`. Its pinned installer
+places the compiler under `.wiswa-ci/toolchains/ido-5.3/`. CMake builds the selected SDK units
+with IDO and the remaining recovered sources with GCC. The host preset compiles both groups
+with the host compiler.
 
 ## Binary access
 
@@ -91,9 +97,10 @@ big-endian GNU MIPS linker at that path before running byte comparisons.
 ```
 
 `tools/matching.json` maps every reconstructed C function to its original address. The checker
-compiles the sources with GCC 2.7.2, resolves external symbols with the MIPS linker, and compares
-all original function bytes. A byte difference, an unknown source, an unresolved symbol, or a
-function crossing the original boundary fails the check. Reports go under `.wiswa-ci/matching/`.
+compiles the sources with GCC 2.7.2 or IDO 5.3, resolves external symbols with the MIPS linker,
+and compares all original function bytes. A byte difference, an unknown source,
+an unresolved symbol, or a function crossing the original boundary fails the check.
+Reports go under `.wiswa-ci/matching/`.
 
 Routines are investigated in ascending size order. Inventory entries remain pending until their
 boundaries and code are verified. Reconstructed C must be derived from disassembly only.

@@ -38,6 +38,12 @@
   "src/libultra/gu/sqrt.c": {
     "SquareRootFloat": "0x8007c600"
   },
+  "src/libultra/io/spgetstatus.c": {
+    "__osSpGetStatus": "0x80089610"
+  },
+  "src/libultra/io/spsetstatus.c": {
+    "__osSpSetStatus": "0x80089490"
+  },
   "src/libultra/vi/vigetcontext.c": {
     "__osViGetCurrentContext": "0x80089ae0"
   }

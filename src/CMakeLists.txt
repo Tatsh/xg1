@@ -8,3 +8,10 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
+
+set(ido_sources libultra/io/spgetstatus.c libultra/io/spsetstatus.c)
+if(CMAKE_CROSSCOMPILING)
+  include("${PROJECT_SOURCE_DIR}/cmake/ido.cmake")
+else()
+  target_sources(xg1 PRIVATE ${ido_sources})
+endif()
