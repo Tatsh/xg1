@@ -5,15 +5,20 @@ file(MAKE_DIRECTORY "${PROJECT_SOURCE_DIR}/.wiswa-ci/tmp")
 set(ido_object_map "{}")
 set(ido_objects)
 foreach(source IN LISTS ido_sources)
+  get_source_file_property(optimization "${source}" XG1_IDO_OPTIMIZATION)
+  if(NOT optimization)
+    set(optimization -O1)
+  endif()
   string(REPLACE "/" "_" stem "${source}")
   set(object "${CMAKE_CURRENT_BINARY_DIR}/ido/${stem}.o")
   add_custom_command(
     OUTPUT "${object}"
     COMMAND "${CMAKE_COMMAND}" -E env "TMPDIR=${PROJECT_SOURCE_DIR}/.wiswa-ci/tmp"
-            "${XG1_IDO_CC}" -non_shared -G0 -mips2 -O1
+            "${XG1_IDO_CC}" -non_shared -G0 -mips2 "${optimization}"
             "-I${CMAKE_CURRENT_SOURCE_DIR}/libultra/include" -c
             "${CMAKE_CURRENT_SOURCE_DIR}/${source}" -o "${object}"
     DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${source}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/audio.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/io.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/ultratypes.h"
     VERBATIM)

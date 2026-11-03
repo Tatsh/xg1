@@ -10,6 +10,11 @@ produce sixteen bytes with an additional address-construction instruction. IDO e
 original `t6` base register and memory access in the return delay slot. IDO 5.3 is a matching
 SDK compiler candidate; two small routines do not identify the exact original distribution.
 
+`alSynSetPriority` requires IDO `-O2` with the same ABI options. `-O1` introduces two sign-extension
+instructions and omits one argument store. `-O2` reproduces the original sixteen bytes, including
+the two argument-home stores and the priority halfword store at voice offset `0x16`.
+Selected source properties override the default IDO `-O1` setting in CMake.
+
 ## Evidence
 
 - The existing XG1 symbol map in

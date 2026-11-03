@@ -167,3 +167,29 @@ The bridge rejected the first global rename because `gWorkHeapCursor` lacked the
 `g_` prefix and type prefix. Atomic `set_global` calls applied the accepted names and types.
 Source declarations and linker symbols now use the same names, including the existing video
 context pointer. The global updates and six function prototypes were saved in Ghidra.
+
+### Remaining sixteen-byte routines
+
+`alSynSetPriority` matches with IDO 5.3 at `-O2`. Its body stores the priority halfword at voice
+offset `0x16`; its caller passes the synthesizer, voice pointer, and priority in `a0` through
+`a2`. IDO `-O1` emits two extra sign-extension instructions and a different argument-home
+sequence. The recovered voice type is an explicit incomplete prefix. A cross-compiler assertion
+verifies the priority offset.
+
+The scene-list helper copies the successor pointer at offset `0x0c` to its destination, then
+clears the source link. The scene allocator uses the same link offset. Its C body matches all
+sixteen bytes, and a cross-compiler assertion verifies the prefix layout. No callers were found.
+The C interface is provisionally void; Ghidra retains its unknown return type while gaining the
+two verified pointer arguments.
+
+Lens-flare reset clears the count capped at 32 by registration. Score-pickup reset clears the
+pointer allocated and initialised by the pickup constructor. Atomic global updates applied the
+verified names and comments without replacing existing types. Function metadata was saved and
+read back. All 38 recovered routines match (400 bytes), and the host build passed.
+
+Seven sixteen-byte entries remain pending. Three vector transfers (`0x800761b0`, `0x800761e8`,
+and `0x8007e6a0`) use the kernel register `k0`; `0x8007f4d0` and `0x8007f4e0` access control
+registers. Their original assembly boundaries or suitable compiler intrinsics need investigation.
+The thread-pop C probe preserves the list operation but IDO uses `t6` instead of the original
+`t9` at `0x8007ee14`. The unreferenced camera hook at `0x800a2e28` reserves and releases a
+16-byte frame despite having no other effects. Its original local declarations are unresolved.

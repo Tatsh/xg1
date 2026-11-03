@@ -33,6 +33,7 @@ jinja
 jsonnet
 jsonschema
 ldflags
+lensflare
 libultra
 libyaml
 lzhuf
@@ -58,6 +59,7 @@ rodata
 sbclaude
 scenehooks
 schemafile
+scorepickup
 setjmp
 shellcheck
 shellformat
@@ -75,6 +77,7 @@ stdlib
 subalign
 syms
 symtab
+synsetpriority
 udvare
 ultratypes
 unistd

@@ -14,6 +14,9 @@
     "SkipSecondMainStateDispatchHook": "0x8006a3c8",
     "SkipThirdMainStateDispatchHook": "0x8006a3d0"
   },
+  "src/common/lensflare.c": {
+    "ResetLensFlareSourceRegistry": "0x800fefa8"
+  },
   "src/common/memory.c": {
     "GetWorkHeapCursor": "0x8004d36c"
   },
@@ -38,6 +41,9 @@
     "SelectRacerWeaponCode61": "0x800c6878",
     "SetRacerPendingWeapon": "0x800c6870"
   },
+  "src/common/scene.c": {
+    "MoveSceneObjectSuccessors": "0x8009fc40"
+  },
   "src/common/scenehooks.c": {
     "SkipCameraFacingBillboardUpdate": "0x801019f4",
     "SkipSceneAnimationSlotReuseCleanup": "0x800f8a48",
@@ -45,11 +51,17 @@
     "SkipWeaponFormationControllerRendering": "0x800c4dc4",
     "UpdateReusableLensFlarePoolNoOp": "0x80100818"
   },
+  "src/common/scorepickup.c": {
+    "ResetSharedScorePickupArtwork": "0x801045d8"
+  },
   "src/libultra/audio/sequence.c": {
     "ClearAudioSynthPlayers": "0x800888c0",
     "GetSequencePlayerState": "0x80080e20",
     "alCSeqGetTicks": "0x80080b3c",
     "alSeqGetTicks": "0x80083f68"
+  },
+  "src/libultra/audio/synsetpriority.c": {
+    "alSynSetPriority": "0x80088e30"
   },
   "src/libultra/gu/sqrt.c": {
     "SquareRootFloat": "0x8007c600"
