@@ -1,4 +1,12 @@
 /* Addresses recovered from the USA ROM disassembly. */
+g_dwFontPrimaryColor = 0x80169CA8;
+g_dwFontSecondaryColor = 0x8016312C;
+g_nFrontendExitVisualState = 0x8015C254;
+g_nFrontendExitVisualProgressFixed16 = 0x8015C258;
+g_bViewportAccumulatedFlashRed = 0x8015D7F4;
+g_bViewportAccumulatedFlashGreen = 0x8015D7F5;
+g_bViewportAccumulatedFlashBlue = 0x8015D7F6;
+g_nViewportAccumulatedFlashOpacity = 0x8015D7F0;
 g_dwMenuLocalizationIdentifier = 0x80095F58;
 g_nFontBatchingEnabled = 0x80175F3C;
 g_nFontFamily = 0x801676C0;

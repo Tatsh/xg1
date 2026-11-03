@@ -2,6 +2,7 @@ abicalls
 addrs
 binutils
 cflags
+color
 controllerpak
 controllerpakthread
 copyend
@@ -28,6 +29,7 @@ fforce
 filternew
 foxundermoon
 freeparam
+frontendexit
 frontendstartup
 funcs
 fxparam
@@ -111,6 +113,7 @@ unistd
 unrecovered
 vendored
 venv
+viewoverlay
 vigetcontext
 voiceeventdelay
 werror
@@ -118,6 +121,7 @@ wextra
 widestring
 wiswa
 worktrees
+writeback
 xrefs
 zizmor
 Ångström

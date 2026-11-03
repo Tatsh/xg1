@@ -1,16 +1,17 @@
 add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c common/font.c
-                      common/frontendstartup.c common/gamesave.c common/hooks.c common/hudvertex.c
+                      common/frontendexit.c common/frontendstartup.c common/gamesave.c
+                      common/hooks.c common/hudvertex.c
                       common/lensflare.c common/lzhuf.c common/lzss.c common/memfill.c
-                      common/memory.c common/menu.c
+                      common/matrix.c common/memory.c common/menu.c
                       common/menuhooks.c common/packedgeometry.c
                       common/presentation.c common/raceresults.c common/racerweapon.c
                       common/random.c
                       common/resource.c common/scene.c common/scenehooks.c common/scorepickup.c
                       common/sound.c common/spinningeffect.c common/stringutil.c
-                      common/texturescroll.c common/widestring.c
+                      common/texturescroll.c common/viewoverlay.c common/widestring.c
                       libultra/audio/sequence.c libultra/gu/sqrt.c libultra/vi/vigetcontext.c)
 if(CMAKE_CROSSCOMPILING)
-  set_source_files_properties(common/frontendstartup.c common/raceresults.c
+  set_source_files_properties(common/frontendexit.c common/frontendstartup.c common/raceresults.c
                               PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(libultra/gu/sqrt.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-Wa,-O2")

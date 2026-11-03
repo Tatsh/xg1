@@ -471,3 +471,33 @@ The setter matches with existing GCC settings. All 82 recovered functions match,
 totaling 1,728 bytes. Host assertions verify narrowing, zero depth, untouched ranges,
 and surrounding vertices. Cross assertions verify size and every accessed offset.
 Host builds passed. The new Ghidra vertex type and prototype were saved and read back.
+
+### First forty-byte matrix and presentation helpers
+
+The bootstrap cache writeback routine at `0x8004b464` remains pending because it executes
+cache instructions. `ResetWorkHeap` selects an optional base or the default heap, but
+GCC candidates still differ in destination-address placement. Locals, conditional
+assignments, a ternary expression, `-O1`, `-O2`, `-fforce-addr`, and disabled instruction
+scheduling did not match. An assignment followed by a null check also emitted an extra
+store. Probe assembly and objects remain under `.wiswa-ci/`. The unreferenced contact
+initializer at `0x8004ee30` clears eight words except a `-1` at offset `0x18`; its record
+field meanings remain unrecovered. Neither pending C body was added to the manifest.
+
+The matrix wrapper exchanges its input and output arguments before calling `guMtxL2F`.
+Callers select fixed matrices at sixty-four-byte intervals. The converter reads eight
+integer words and eight fraction words and writes four rows of four floats, confirming
+both array sizes. The existing square-root declaration remains in the SDK geometry header.
+
+The race-interface callback starts the frontend exit visual only from state zero and
+clears its progress. The Pak dispatcher supplies its context and result arguments.
+`-fforce-addr` reproduces the original cached global address. The frontend worker advances
+the progress to `0x10000`. The text-color setter forces the primary color's high byte and
+restores the secondary sentinel `0x00ff00ff`; glyph drawing substitutes the primary color
+when that sentinel is present. The viewport setter stores three color bytes and an
+untruncated opacity word. Lens-flare rendering supplies its color and opacity arguments.
+
+All four additions match: 86 functions and 1,888 bytes. Host assertions cover inactive
+and already-active transition states, color and opacity storage, and matrix argument
+forwarding through a converter fixture. The actual converter body remains unmatched.
+Cross assertions verify both matrix array sizes. Host builds passed. Eight global names,
+types, and comments and all four prototypes were saved and read back in Ghidra.

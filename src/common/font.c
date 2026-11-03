@@ -1,5 +1,10 @@
 #include "font.h"
 
+void SetFontTextColor(u32 color) {
+    g_dwFontPrimaryColor = color | 0xFF000000;
+    g_dwFontSecondaryColor = 0x00FF00FF;
+}
+
 void SetFontFamily(u8 family) {
     g_nFontFamily = family;
     g_pCachedFontCharacterRange = 0;

@@ -3,6 +3,15 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x80169ca8 */
+extern u32 g_dwFontPrimaryColor;
+
+/** @ghidraAddress USA: 0x8016312c */
+extern u32 g_dwFontSecondaryColor;
+
+/** @ghidraAddress USA: 0x80061ccc */
+void SetFontTextColor(u32 color);
+
 /** @ghidraAddress USA: 0x801676c0 */
 extern s32 g_nFontFamily;
 

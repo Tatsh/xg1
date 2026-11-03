@@ -9,7 +9,11 @@
     "SetFontBatchingEnabled": "0x80061cf4",
     "SetFontCharacterSpacing": "0x80061ca0",
     "SetFontFamily": "0x80061c04",
-    "SetFontLineSpacing": "0x80061cb8"
+    "SetFontLineSpacing": "0x80061cb8",
+    "SetFontTextColor": "0x80061ccc"
+  },
+  "src/common/frontendexit.c": {
+    "BeginRaceInterfacePresentation": "0x8005e50c"
   },
   "src/common/frontendstartup.c": {
     "AdvanceStartupMenuStage": "0x8006110c",
@@ -36,6 +40,9 @@
   },
   "src/common/lzss.c": {
     "DecompressLzssRomStream": "0x80058594"
+  },
+  "src/common/matrix.c": {
+    "UnpackRspFixedMatrixToFloat": "0x80055854"
   },
   "src/common/memfill.c": {
     "FillMemoryWithByte_8005DC08": "0x8005dc08",
@@ -109,6 +116,9 @@
   "src/common/texturescroll.c": {
     "AdvanceTrackEffectTextureScroll": "0x80105994",
     "AdvanceTwoLayerDecorationScroll": "0x801043bc"
+  },
+  "src/common/viewoverlay.c": {
+    "SetCameraViewOverlayColor": "0x8006b184"
   },
   "src/common/widestring.c": {
     "GetWideStringLength": "0x80063158",
