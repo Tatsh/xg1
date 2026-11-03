@@ -29,7 +29,7 @@ set(ido_sources libultra/audio/filternew.c libultra/audio/freeparam.c libultra/a
                 libultra/io/contgetquery.c libultra/io/pigetcmdq.c
                 libultra/io/spgetstatus.c libultra/io/spsetstatus.c libultra/io/sptaskyield.c
                 libultra/libc/copyend.c libultra/libc/strlen.c
-                libultra/os/getthreadpri.c)
+                libultra/os/createmesgqueue.c libultra/os/getthreadpri.c)
 set_source_files_properties(libultra/audio/filternew.c libultra/audio/freeparam.c
                             libultra/audio/fxparam.c libultra/audio/link.c
                             libultra/audio/seqgetloc.c libultra/audio/seqsetloc.c

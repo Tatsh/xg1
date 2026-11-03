@@ -11,6 +11,23 @@ typedef struct OSThread {
 
 typedef struct OSMesgQueue OSMesgQueue;
 
+typedef void *OSMesg;
+
+struct OSMesgQueue {
+    OSThread *mtQueue;
+    OSThread *fullQueue;
+    s32 validCount;
+    s32 first;
+    s32 msgCount;
+    OSMesg *msg;
+};
+
+/** @ghidraAddress USA: 0x8009a5f8 */
+extern OSThread g_adOsThreadTail;
+
+/** @ghidraAddress USA: 0x8007e520 */
+void osCreateMesgQueue(OSMesgQueue *queue, OSMesg *messages, s32 count);
+
 typedef struct {
     s32 active;
     OSThread *thread;

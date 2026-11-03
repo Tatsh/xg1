@@ -584,3 +584,34 @@ and result storage, inactive records with stale size data, high-bit sizes, zero 
 and the last initialized handle. The allocator body remains unmatched. Cross assertions
 verify the union size, record size, and field offsets. Ghidra prototypes and the graphics
 global were saved and read back. The union size and enclosing record layout were verified.
+
+### Forty-four-byte Pak cleanup and message queue creation
+
+`ReleaseControllerPakFileManagerScreen` forwards its screen-context pointer and the
+descriptor table at `0x800976b8` to `ReleaseMenuEntryCallbacks`. The screen descriptor
+registers cleanup at `0x800976a8`. Screen-stack dispatch ignores the cleanup return value.
+The worker ignores its incoming context, dispatches release event 1, and advances by
+fifty-two bytes until a null callback. The table contains sixteen file-row callbacks,
+two text-button callbacks, and a null callback at `0x80097a60`. C records the verified
+stride and leaves field bytes unrecovered. The Ghidra table label and comment were
+corrected without replacing existing table data or interior annotations. Its first
+callback remains typed as a pointer.
+
+`osCreateMesgQueue` initializes both waiting-thread lists to the shared sentinel,
+clears the valid-message count and first index, and stores the supplied capacity and
+message buffer. Initialization consumes three arguments, returns no result, and does
+not initialize the buffer contents. All six stores agree with the existing complete
+twenty-four-byte Ghidra queue. The routine matches at IDO `-O1`.
+
+Raw sentinel words at `0x8009a5f8` are null and `-1`. Separate queue heads follow at
+`0x8009a600` and `0x8009a604`. Ghidra now applies an eight-byte thread-prefix type to
+the sentinel while preserving its existing global label and the full 432-byte thread
+type. Source uses the existing thread prefix and does not allocate complete threads.
+Ghidra layouts and prototype corrections were saved and read back.
+
+All 95 recovered functions match exactly, totaling 2,264 bytes. Host fixtures verify
+Pak argument forwarding, all queue fields, unchanged message buffers and sentinel,
+zero capacity, negative capacity, and null buffers. The actual menu-release worker
+remains unmatched. Cross assertions verify the menu stride, queue size and offsets,
+and sentinel prefix size and priority offset. No queue scheduling or hardware behavior
+was exercised.

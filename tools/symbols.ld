@@ -1,5 +1,7 @@
 /* Addresses recovered from the USA ROM disassembly. */
 g_piDeviceManager = 0x8009B7D8;
+g_adOsThreadTail = 0x8009A5F8;
+g_adPakFileManagerFileRowDescriptors = 0x800976B8;
 g_pDoubleBufferedGraphicsTaskMemory = 0x80177288;
 g_dwFontPrimaryColor = 0x80169CA8;
 g_dwFontSecondaryColor = 0x8016312C;

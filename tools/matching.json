@@ -1,6 +1,7 @@
 {
   "src/common/controllerpak.c": {
-    "CalculateControllerPakFileSize": "0x80070934"
+    "CalculateControllerPakFileSize": "0x80070934",
+    "ReleaseControllerPakFileManagerScreen": "0x8007426c"
   },
   "src/common/controllerpakthread.c": {
     "ControllerPakWorkerThreadMain": "0x800750a8"
@@ -193,6 +194,9 @@
   },
   "src/libultra/libc/strlen.c": {
     "GetStringLength": "0x8009212c"
+  },
+  "src/libultra/os/createmesgqueue.c": {
+    "osCreateMesgQueue": "0x8007e520"
   },
   "src/libultra/os/getthreadpri.c": {
     "osGetThreadPri": "0x80089980"
