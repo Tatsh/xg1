@@ -1,6 +1,11 @@
 #ifndef XG1_MEMORY_H
 #define XG1_MEMORY_H
 
+#include "ultratypes.h"
+
+/** @ghidraAddress USA: 0x8004d37c */
+void *AllocateMainResourceArena(u32 size);
+
 /** @ghidraAddress USA: 0x80094b6c */
 extern void *g_pWorkHeapCursor;
 

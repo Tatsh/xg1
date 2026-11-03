@@ -1,6 +1,6 @@
 add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c common/font.c
                       common/frontendexit.c common/frontendstartup.c common/gamesave.c
-                      common/hooks.c common/hudvertex.c
+                      common/graphicsmemory.c common/hooks.c common/hudvertex.c
                       common/lensflare.c common/lzhuf.c common/lzss.c common/memfill.c
                       common/matrix.c common/memory.c common/menu.c
                       common/menuhooks.c common/packedgeometry.c

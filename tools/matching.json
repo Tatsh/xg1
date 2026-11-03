@@ -23,6 +23,9 @@
     "ExportGameSaveSnapshot": "0x800672f8",
     "GetSerializedGameSaveSize": "0x800672d8"
   },
+  "src/common/graphicsmemory.c": {
+    "AllocateGraphicsFrameContexts": "0x800519a8"
+  },
   "src/common/hooks.c": {
     "SkipFirstMainStateDispatchHook": "0x8006a3c0",
     "SkipRuntimeInitializationHook": "0x8004e21c",
@@ -87,6 +90,7 @@
   },
   "src/common/resource.c": {
     "GetResourceDecodedSize": "0x80061628",
+    "GetResourceHandleAllocationSize": "0x800615fc",
     "GetResourceHandlePointer": "0x800615dc"
   },
   "src/common/scene.c": {

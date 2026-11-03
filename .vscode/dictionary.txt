@@ -39,6 +39,7 @@ gamesave
 getthreadpri
 ghidra
 ghidra's
+graphicsmemory
 handoff
 hudvertex
 inttypes

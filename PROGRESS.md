@@ -557,3 +557,30 @@ and state-update bodies remain unmatched. Cross assertions verify both record si
 and all accessed field offsets. Host builds, formatting, and QA passed. Four Ghidra
 prototypes and two new record layouts were saved and read back with the XG1 program
 explicitly selected. No ROM or instruction bytes changed.
+
+### First forty-four-byte graphics and resource helpers
+
+`ResetIndexedObjectPointerCache` remains pending. Its loop clears 255 words backward
+from `0x8017f138` through `0x8017ed40`, then clears `0x80106eec`. The sole recorded
+caller ignores its result. No consumers or complete cache extent have been recovered,
+so existing pointer-cache labels do not yet establish a typed array declaration.
+
+`AllocateGraphicsFrameContexts` requests `0x3a760` bytes from the main resource arena
+and stores the returned pointer at `0x80177288`. The frontend worker repeats the same
+allocation and passes the global to graphics-frame setup. The recovered wrapper takes
+no arguments and performs no return-value transformation.
+
+`GetResourceHandleAllocationSize` indexes eight-byte records with an unsigned
+sixteen-bit handle. An inactive record returns zero without consuming its second word.
+An active record returns the complete allocation-size word. Heap initialization and
+freeing store a sixteen-bit free-list handle at the same offset. Allocation writes a
+complete size word, so the former unrecovered four-byte range is now a union. The
+record remains eight bytes with its data pointer and state at offsets 0 and 4.
+
+The first getter candidate used a local entry pointer and differed in register
+allocation. Direct array indexing matches exactly. Both additions pass byte comparison,
+bringing coverage to 93 functions and 2,176 bytes. Host fixtures verify allocation size
+and result storage, inactive records with stale size data, high-bit sizes, zero sizes,
+and the last initialized handle. The allocator body remains unmatched. Cross assertions
+verify the union size, record size, and field offsets. Ghidra prototypes and the graphics
+global were saved and read back. The union size and enclosing record layout were verified.
