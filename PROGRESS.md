@@ -148,3 +148,22 @@ including the conflicting-output check.
 
 Both unsigned SP status prototypes were corrected in Ghidra, saved, and read back. The host
 build and ShellCheck also passed.
+
+### Frontend and heap accessors
+
+Recovered the first six sixteen-byte game routines from their loads, stores, and callers.
+`GetWorkHeapCursor` returns the cursor advanced by `AllocateMainResourceArena`.
+`GetMenuLocalizationIdentifier` returns the four-character identifier compared with language
+codes by UI callers. `GetMenuScreenCount` returns the count updated by menu stack insertion
+and removal. The frontend initializer clears the stage used by the startup switch, and the
+font setter stores the flag tested by glyph batching.
+
+`CalculateControllerPakFileSize` adds `0x103` and clears the low eight bits with 32-bit
+wraparound. Its C arithmetic is unsigned. A host assertion probe passed page-boundary and
+overflow cases, including `0xfffffefd` returning zero. All six routines match, bringing the
+total to 34 functions and 336 bytes. Host and cross builds passed.
+
+The bridge rejected the first global rename because `gWorkHeapCursor` lacked the required
+`g_` prefix and type prefix. Atomic `set_global` calls applied the accepted names and types.
+Source declarations and linker symbols now use the same names, including the existing video
+context pointer. The global updates and six function prototypes were saved in Ghidra.

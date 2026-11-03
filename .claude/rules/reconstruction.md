@@ -62,6 +62,9 @@ routine to the largest; partial progress is not completion of the game.
   explicitly in CMake. Do not introduce wrappers or helpers solely to manipulate code generation.
 - Put includes first. Declare shared functions, data, and types in associated headers. Do not
   duplicate declarations in callers or define static free-function bodies in headers.
+- Use `g_` and the bridge-required Hungarian type prefix for globals, such as `g_pWorkHeapCursor`
+  and `g_dwMenuLocalizationIdentifier`. Keep source declarations, symbol mappings, and Ghidra names
+  consistent. Apply verified global names, types, and comments with the atomic `set_global` endpoint.
 - Use real pointer, integer, enum, and floating-point types. Model fields instead of pointer-plus-
   offset accesses. Verify N64 offsets and sizes with the cross compiler, not host pointer sizes.
 - Describe unrecovered structure ranges with explicit byte arrays and offset comments. Identify

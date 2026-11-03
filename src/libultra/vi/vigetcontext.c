@@ -1,5 +1,5 @@
 #include "vi.h"
 
 OSViContext *__osViGetCurrentContext(void) {
-    return gCurrentVideoContext;
+    return g_pCurrentVideoContext;
 }

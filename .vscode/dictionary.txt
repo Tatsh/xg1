@@ -2,6 +2,7 @@ abicalls
 addrs
 binutils
 cflags
+controllerpak
 coveragerc
 crosscompiling
 cstool
@@ -22,6 +23,7 @@ extremeg
 fcntl
 ffast
 foxundermoon
+frontendstartup
 funcs
 ghidra
 handoff

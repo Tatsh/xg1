@@ -1,9 +1,25 @@
 {
+  "src/common/controllerpak.c": {
+    "CalculateControllerPakFileSize": "0x80070934"
+  },
+  "src/common/font.c": {
+    "SetFontBatchingEnabled": "0x80061cf4"
+  },
+  "src/common/frontendstartup.c": {
+    "InitializeFrontendStartupStages": "0x80060e88"
+  },
   "src/common/hooks.c": {
     "SkipFirstMainStateDispatchHook": "0x8006a3c0",
     "SkipRuntimeInitializationHook": "0x8004e21c",
     "SkipSecondMainStateDispatchHook": "0x8006a3c8",
     "SkipThirdMainStateDispatchHook": "0x8006a3d0"
+  },
+  "src/common/memory.c": {
+    "GetWorkHeapCursor": "0x8004d36c"
+  },
+  "src/common/menu.c": {
+    "GetMenuLocalizationIdentifier": "0x8005d830",
+    "GetMenuScreenCount": "0x8005e80c"
   },
   "src/common/menuhooks.c": {
     "SkipFrontendStartupCleanup": "0x80060e98",

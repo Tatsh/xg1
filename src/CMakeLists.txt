@@ -1,6 +1,7 @@
-add_library(xg1 OBJECT common/hooks.c common/menuhooks.c common/presentation.c common/racerweapon.c
-                      common/scenehooks.c libultra/audio/sequence.c libultra/gu/sqrt.c
-                      libultra/vi/vigetcontext.c)
+add_library(xg1 OBJECT common/controllerpak.c common/font.c common/frontendstartup.c common/hooks.c
+                      common/memory.c common/menu.c common/menuhooks.c common/presentation.c
+                      common/racerweapon.c common/scenehooks.c libultra/audio/sequence.c
+                      libultra/gu/sqrt.c libultra/vi/vigetcontext.c)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(libultra/gu/sqrt.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-Wa,-O2")
