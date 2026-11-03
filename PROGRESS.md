@@ -382,3 +382,22 @@ numbered-string substitution routine. Both wrappers match with existing GCC sett
 All 73 recovered functions match exactly, totaling 1,404 bytes. Host builds passed.
 Verified wrapper prototypes and the decoder's unsigned ROM address were saved and read
 back in Ghidra; the decoder's existing byte-pointer destination type was preserved.
+
+### Thirty-six-byte memory-fill routines
+
+The two byte-fill entries have identical loops and distinct callers. The first clears
+a Controller Pak input buffer; the second clears scene-animation descriptors. Their
+source symbols retain address suffixes to distinguish the duplicate Ghidra names.
+The word-fill caller supplies `0xdeadbeef` and shifts its byte count right by two,
+confirming that the third argument counts words. None of the observed callers uses
+a return value.
+
+Unsigned count candidates generated forty-four-byte loops. Signed counts reproduce
+the original thirty-six-byte loops with existing GCC settings. The source retains
+both byte-fill bodies and their original call targets. All three routines, including
+their absolute jumps to the loop tests, match exactly.
+
+Host assertions cover zero counts with null destinations, low-byte truncation, a
+single-byte write, word counts, and unchanged surrounding elements. Host builds passed.
+Ghidra prototypes were saved and read back. All 76 recovered functions match, totaling
+1,512 bytes.

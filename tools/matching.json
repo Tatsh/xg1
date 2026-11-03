@@ -33,6 +33,11 @@
   "src/common/lzss.c": {
     "DecompressLzssRomStream": "0x80058594"
   },
+  "src/common/memfill.c": {
+    "FillMemoryWithByte_8005DC08": "0x8005dc08",
+    "FillMemoryWithByte_8005DC2C": "0x8005dc2c",
+    "FillMemoryWords": "0x8005dc50"
+  },
   "src/common/memory.c": {
     "GetWorkHeapCursor": "0x8004d36c",
     "RestoreHeapCheckpoint": "0x8004d32c",
