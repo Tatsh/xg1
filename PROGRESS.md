@@ -33,3 +33,12 @@ and clear the synthesiser player head. Their Ghidra prototypes were corrected an
 The SDK unit requires assembler optimisation (`-Wa,-O2`) to place the loads in return delay slots.
 The matching tool now checks the actual CMake-built objects, including per-unit flags.
 Only the accessed structure prefixes are represented in C; full object layouts remain pending.
+
+### Racer weapon setter and background callback
+
+Two more eight-byte routines match, bringing the total to 11 of 1,166 functions and 88 bytes.
+`SetRacerPendingWeapon` writes its second argument to the 32-bit field at offset `0x4f0`.
+Caller disassembly passes a racer pointer and a sign-extended weapon value. Racer-array increments
+of `0x770` establish the structure size. The field was added to Ghidra as `nPendingWeapon` without
+moving the existing model or camera fields. The other routine is the original empty tournament
+background callback. Both prototypes were corrected and saved.

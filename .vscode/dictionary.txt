@@ -37,6 +37,7 @@ preapproved
 pycache
 pyelftools
 pylock
+racerweapon
 ranlib
 rdparty
 recomp

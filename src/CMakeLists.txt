@@ -1,4 +1,5 @@
-add_library(xg1 OBJECT common/hooks.c common/presentation.c libultra/audio/sequence.c)
+add_library(xg1 OBJECT common/hooks.c common/presentation.c common/racerweapon.c
+                      libultra/audio/sequence.c)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
 endif()
