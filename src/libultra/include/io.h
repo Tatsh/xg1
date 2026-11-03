@@ -3,6 +3,18 @@
 
 #include "ultratypes.h"
 
+typedef struct {
+    u16 type;
+    u8 status;
+    u8 error;
+} OSContStatus;
+
+/** @ghidraAddress USA: 0x8008aa88 */
+void __osContGetInitData(u8 *presentMask, OSContStatus *status);
+
+/** @ghidraAddress USA: 0x8008a494 */
+void osContGetQuery(OSContStatus *status);
+
 #define SP_STATUS_REG (*(volatile u32 *)0xA4040010)
 #define SP_SET_YIELD 0x400
 

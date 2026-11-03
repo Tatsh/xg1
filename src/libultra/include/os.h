@@ -9,6 +9,21 @@ typedef struct OSThread {
     s32 priority;
 } OSThread;
 
+typedef struct OSMesgQueue OSMesgQueue;
+
+typedef struct {
+    s32 active;
+    OSThread *thread;
+    OSMesgQueue *commandQueue;
+    u8 unknown[16]; /* +0x0C: full descriptor size is 28 bytes. */
+} OSDeviceManager;
+
+/** @ghidraAddress USA: 0x8009b7d8 */
+extern OSDeviceManager g_piDeviceManager;
+
+/** @ghidraAddress USA: 0x800919e0 */
+OSMesgQueue *osPiGetCmdQueue(void);
+
 /** @ghidraAddress USA: 0x8009a608 */
 extern OSThread *g_pOsRunningThread;
 

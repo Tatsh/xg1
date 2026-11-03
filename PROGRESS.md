@@ -501,3 +501,35 @@ and already-active transition states, color and opacity storage, and matrix argu
 forwarding through a converter fixture. The actual converter body remains unmatched.
 Cross assertions verify both matrix array sizes. Host builds passed. Eight global names,
 types, and comments and all four prototypes were saved and read back in Ghidra.
+
+### Forty-byte controller query, PI queue, and string length
+
+The SDK cache writeback at `0x8007e4f0` remains pending because it executes cache
+instructions. The scale helper at `0x80086ae0` also remains pending. An explicit
+five-bit shift mask adds an instruction absent from the ROM. The period-style shift
+candidate has different NOP placement at IDO `-O1` and omits a NOP at `-O2`. MIPS I
+produces the same differences; this toolchain rejects MIPS III. The candidate is kept
+under `.wiswa-ci/`, outside the matched sources.
+
+`osContGetQuery` calls the initialization-data decoder with a local presence-mask byte
+and the caller's status pointer. The decoder writes four-byte status records: type,
+status, and error at offsets 0, 2, and 3. `osPiGetCmdQueue` returns null when its manager
+is inactive and otherwise returns the command-queue pointer at offset 8. Manager
+initialization writes its callbacks through offset `0x18`, supporting the existing
+twenty-eight-byte Ghidra descriptor. Its SDK name `g_piDeviceManager`, complete Ghidra
+type, interior labels, and annotations were preserved. C uses one descriptor object,
+with explicit unrecovered tail bytes rather than overlapping globals.
+
+Both wrappers match at IDO `-O1`; PI getter output at `-O2` differs in address caching
+and branch scheduling. The string-length helper matches at `-O2`, excludes its terminator,
+and retains a character-pointer interface. All existing Ghidra prototypes were verified
+and preserved. Host fixtures cover query-pointer forwarding, status records, inactive
+and nonzero manager states, null queues, empty strings, high bytes, and embedded nulls.
+Controller I/O was represented by a decoder fixture; hardware behavior was not tested.
+Cross assertions verify status and manager sizes and accessed offsets. Host builds passed.
+All 89 recovered functions match exactly, totaling 2,008 bytes.
+
+The next-plane helpers at `0x800a1d50` and `0x800a21f8` remain pending alongside the
+previous-plane helpers. They use `a3` as an index and wrap against signed header counts.
+Ghidra records no callers, leaving their unused argument slots and full interfaces
+unresolved.

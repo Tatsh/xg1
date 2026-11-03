@@ -1,4 +1,5 @@
 /* Addresses recovered from the USA ROM disassembly. */
+g_piDeviceManager = 0x8009B7D8;
 g_dwFontPrimaryColor = 0x80169CA8;
 g_dwFontSecondaryColor = 0x8016312C;
 g_nFrontendExitVisualState = 0x8015C254;

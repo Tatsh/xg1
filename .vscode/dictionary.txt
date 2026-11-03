@@ -1,8 +1,10 @@
 abicalls
 addrs
+behavior
 binutils
 cflags
 color
+contgetquery
 controllerpak
 controllerpakthread
 copyend
@@ -55,13 +57,16 @@ math
 membedded
 memfill
 menuhooks
+mesg
 mktemp
 nege
 neighboring
+nonzero
 noone
 numpydoc
 objcopy
 packedgeometry
+pigetcmdq
 preapproved
 pycache
 pyelftools

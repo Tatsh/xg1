@@ -3,6 +3,9 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x8009212c */
+u32 GetStringLength(const char *string);
+
 /** @ghidraAddress USA: 0x80092100 */
 u8 *CopyBytesForward(u8 *destination, const u8 *source, u32 count);
 
