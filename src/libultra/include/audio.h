@@ -37,6 +37,15 @@ typedef struct {
     s32 state;
 } ALSeqPlayer;
 
+typedef struct {
+    u8 unknown[36]; /* +0x00: array stride is 56 bytes. */
+    s32 envelopeEndMicroseconds;
+    u8 unknownTail[16]; /* +0x28 */
+} ALSequenceVoice;
+
+/** @ghidraAddress USA: 0x80082780 */
+s32 CalculateSequenceVoiceEventDelay(ALSequenceVoice *voice, s32 currentMicroseconds);
+
 typedef struct ALPlayer ALPlayer;
 
 typedef struct ALVoiceUpdate {

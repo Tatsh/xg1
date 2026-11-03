@@ -4,6 +4,7 @@ binutils
 cflags
 controllerpak
 controllerpakthread
+copyend
 coveragerc
 crosscompiling
 cstool
@@ -42,6 +43,7 @@ jsonnet
 jsonschema
 ldflags
 lensflare
+libc
 libultra
 libyaml
 lzhuf
@@ -108,6 +110,7 @@ unrecovered
 vendored
 venv
 vigetcontext
+voiceeventdelay
 werror
 wextra
 widestring

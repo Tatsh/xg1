@@ -426,3 +426,26 @@ All three additions match, bringing the total to 79 functions and 1,620 bytes. H
 cover font-family truncation and cache invalidation, empty and high-character strings,
 lengths 65,535 and 65,537, and list insertion with and without a successor. Host builds
 passed. Ghidra corrections were saved and read back.
+
+### Thirty-six-byte SDK delay and formatter-copy helpers
+
+The sequence voice delay helper subtracts the current microsecond time from the envelope
+deadline at offset `0x24`, returning 1,000 when the signed difference is negative. Its
+callers pass player time and use the result for synthesizer volume updates. The sequence
+constructor allocates and links voices with a fifty-six-byte stride, independently
+confirming the full object size. C uses unsigned subtraction followed by a signed
+conversion to preserve the observed clock wraparound. Existing Ghidra voice fields and
+the function prototype were verified and preserved.
+
+The formatter's output callback calls the forward-copy routine and returns the copied
+buffer address plus its byte count. The forward-copy instructions establish its
+destination-return contract. The callback exceeded its original boundary at IDO `-O1`
+and matches at `-O2`; the delay helper also matches at `-O2`. The new SDK memory header
+is an explicit IDO build dependency. Touching the header rebuilt the callback object.
+
+All 81 recovered functions match, totaling 1,692 bytes. Host checks cover positive,
+zero, negative, and wrapping clock differences. Callback checks cover zero length,
+end-pointer arithmetic, copied contents, and surrounding bytes using a forward-copy
+fixture; the forward-copy body itself remains outside the matched manifest. Cross
+assertions verify the voice size and deadline offset. Host builds passed. The corrected
+Ghidra callback prototype was saved and read back.

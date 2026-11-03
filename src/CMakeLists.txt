@@ -23,14 +23,15 @@ set(ido_sources libultra/audio/filternew.c libultra/audio/freeparam.c libultra/a
                 libultra/audio/link.c libultra/audio/seqgetloc.c
                 libultra/audio/seqsetloc.c libultra/audio/sndpgetstate.c
                 libultra/audio/sndpsetsound.c
-                libultra/audio/synsetpriority.c libultra/io/spgetstatus.c libultra/io/spsetstatus.c
-                libultra/io/sptaskyield.c libultra/os/getthreadpri.c)
+                libultra/audio/synsetpriority.c libultra/audio/voiceeventdelay.c
+                libultra/io/spgetstatus.c libultra/io/spsetstatus.c
+                libultra/io/sptaskyield.c libultra/libc/copyend.c libultra/os/getthreadpri.c)
 set_source_files_properties(libultra/audio/filternew.c libultra/audio/freeparam.c
                             libultra/audio/fxparam.c libultra/audio/link.c
                             libultra/audio/seqgetloc.c libultra/audio/seqsetloc.c
                             libultra/audio/sndpgetstate.c libultra/audio/sndpsetsound.c
-                            libultra/audio/synsetpriority.c
-                            libultra/os/getthreadpri.c
+                            libultra/audio/synsetpriority.c libultra/audio/voiceeventdelay.c
+                            libultra/libc/copyend.c libultra/os/getthreadpri.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O2)
 if(CMAKE_CROSSCOMPILING)
   include("${PROJECT_SOURCE_DIR}/cmake/ido.cmake")
