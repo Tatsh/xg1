@@ -164,6 +164,9 @@
     "AppendAudioBusSource_800869D0": "0x800869d0",
     "AppendAudioBusSource_80087760": "0x80087760"
   },
+  "src/libultra/audio/close.c": {
+    "alClose": "0x800802b4"
+  },
   "src/libultra/audio/cspplay.c": {
     "alCSPPlay": "0x80080e30"
   },
@@ -220,6 +223,9 @@
   },
   "src/libultra/audio/voiceeventdelay.c": {
     "CalculateSequenceVoiceEventDelay": "0x80082780"
+  },
+  "src/libultra/audio/voicequeue.c": {
+    "QueuePhysicalVoiceForRecycling": "0x80085060"
   },
   "src/libultra/gu/coss.c": {
     "coss": "0x8007c780"

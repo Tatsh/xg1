@@ -1,5 +1,6 @@
 abicalls
 addrs
+adpcm
 aidevicebusy
 allocparam
 behavior
@@ -78,6 +79,7 @@ nege
 neighbor
 neighboring
 nonblocking
+nonempty
 nonnegative
 nonzero
 noone
@@ -150,6 +152,7 @@ venv
 viewoverlay
 vigetcontext
 voiceeventdelay
+voicequeue
 werror
 wextra
 widestring

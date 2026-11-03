@@ -139,23 +139,46 @@ typedef struct {
 } ALVoice;
 
 typedef struct {
-    ALPlayer *head;
-    u8 unknown[40]; /* +0x04 */
-    ALVoiceUpdate *freeUpdates;
-    u8 unknownTail[28]; /* +0x30: full driver size is 76 bytes. */
-} ALSynth;
-
-typedef struct ALSynthConfig ALSynthConfig;
-
-typedef struct {
     u8 *base;
     u8 *current;
     u32 length;
     u32 allocationCount;
 } ALHeap;
 
+typedef u32 ALDmaProcedure(u32 romAddress, s32 byteCount, void *state);
+typedef ALDmaProcedure *ALDmaFactory(void **state);
+typedef struct AudioAuxiliaryBus AudioAuxiliaryBus;
+typedef struct ALPhysicalVoice ALPhysicalVoice;
+
+typedef struct {
+    ALPlayer *head;
+    ALLink freeVoices;
+    ALLink allocatedVoices;
+    ALLink pendingVoices;
+    s32 parameterSamples;
+    s32 currentSamples;
+    ALDmaFactory *dmaFactory;
+    ALHeap *heap;
+    ALVoiceUpdate *freeUpdates;
+    ALBusFilter *mainBus;
+    AudioAuxiliaryBus *auxiliaryBus;
+    ALSaveFilter *outputFilter;
+    s32 maxPhysicalVoices;
+    s32 auxiliaryBusCount;
+    s32 outputRate;
+    s32 maxOutputSamples;
+} ALSynth;
+
+/** @ghidraAddress USA: 0x80085060 */
+void QueuePhysicalVoiceForRecycling(ALSynth *synthesizer, ALPhysicalVoice *voice);
+
+typedef struct ALSynthConfig ALSynthConfig;
+
 /** @ghidraAddress USA: 0x800802ec */
 void alInit(ALSynth *synthesizer, ALSynthConfig *configuration);
+
+/** @ghidraAddress USA: 0x800802b4 */
+void alClose(ALSynth *synthesizer);
 
 /** @ghidraAddress USA: 0x800853e0 */
 void alSynNew(ALSynth *synthesizer, ALSynthConfig *configuration);

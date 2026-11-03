@@ -26,6 +26,7 @@ target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 
 set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
+                libultra/audio/close.c
                 libultra/audio/cspplay.c libultra/audio/cspstop.c
                 libultra/audio/filternew.c libultra/audio/freeparam.c libultra/audio/fxparam.c
                 libultra/audio/heapinit.c libultra/audio/init.c
@@ -33,6 +34,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/audio/seqsetloc.c libultra/audio/sndpgetstate.c
                 libultra/audio/sndpsetpriority.c libultra/audio/sndpsetsound.c
                 libultra/audio/synsetpriority.c libultra/audio/unlink.c libultra/audio/voiceeventdelay.c
+                libultra/audio/voicequeue.c
                 libultra/gu/coss.c libultra/gu/mtxident.c
                 libultra/io/aidevicebusy.c libultra/io/contgetquery.c libultra/io/pigetcmdq.c
                 libultra/io/pirelaccess.c libultra/io/sidevicebusy.c libultra/io/sirelaccess.c
@@ -42,6 +44,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/libc/copy.c libultra/libc/copyend.c libultra/libc/strlen.c
                 libultra/os/createmesgqueue.c libultra/os/getthreadpri.c)
 set_source_files_properties(libultra/audio/allocparam.c libultra/audio/busparam.c
+                            libultra/audio/close.c
                             libultra/audio/cspplay.c libultra/audio/cspstop.c
                             libultra/audio/heapinit.c libultra/audio/init.c
                             libultra/audio/filternew.c libultra/audio/freeparam.c
@@ -52,6 +55,7 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/busparam.
                             libultra/audio/sndpgetstate.c libultra/audio/sndpsetsound.c
                             libultra/audio/synsetpriority.c libultra/audio/unlink.c
                             libultra/audio/voiceeventdelay.c
+                            libultra/audio/voicequeue.c
                             libultra/gu/coss.c
                             libultra/libc/copyend.c
                             libultra/libc/strlen.c libultra/os/getthreadpri.c

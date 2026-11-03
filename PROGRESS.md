@@ -1059,3 +1059,49 @@ interrupt bit result. Simulated PI pages verify ignored upper status bits, full
 word stores, and all three busy-bit combinations. A timer observes the unchanged
 destination before clearing busy bits; each command then completes. The host
 build passes. CP0 and cartridge hardware were not exercised.
+
+### Fifty-six-byte audio shutdown and voice recycling
+
+`alClose` checks the global driver, clears the supplied driver's player list,
+and then clears the global driver pointer. It does not substitute the global
+pointer for the supplied argument. A null global skips the call. IDO `-O2`
+matches all 56 bytes. Ghidra has no references to the wrapper; the existing
+driver-pointer and void-return prototype agrees with the unchanged `a0` forwarded
+to `ClearAudioSynthPlayers`, whose only effect is a head-pointer clear.
+
+`QueuePhysicalVoiceForRecycling` unlinks the voice's embedded link and inserts it
+after the driver's pending-voice list head at offset 20. The physical voice link
+is at offset zero. Source retains an opaque physical-voice pointer and casts to
+its verified intrusive link; it does not allocate or stride incomplete voice objects.
+Both callers forward actual physical voices, and the pending recycler moves these
+nodes to the free list at offset 4. The priority allocator selects from pending or
+free lists and inserts chosen nodes into the allocated list at offset 12.
+
+The entire 76-byte synth driver now has semantic fields, replacing both placeholder
+ranges. Constructor and frame-builder instructions establish the three list heads,
+parameter and current sample counters, heap and DMA factory, free update pointer,
+main and auxiliary buses, output filter, physical voice limit, auxiliary bus count,
+output rate, and maximum output block size. The output block limit is initialised
+to 160 and bounds frame chunks. Player callback intervals are converted with the
+signed output rate, and the current sample counter advances by each emitted chunk.
+
+`alLoadNew` calls the DMA factory with a state-pointer address and stores the returned
+DMA callback. PCM and ADPCM loaders pass ROM address, signed byte count, and state;
+the callback result is an unsigned buffer address used in commands. A metadata-only
+Ghidra script verified the existing function-definition types and the complete
+driver layout. Existing Ghidra driver, physical-voice, and callback types were
+preserved. Unrelated script compilation diagnostics appeared before successful
+execution; only this program's data-type results were used.
+
+The initial voice-queue candidate at IDO `-O1` reloaded an argument where the ROM
+uses a register move. Typed casts, embedded-link access, and register parameter
+probes did not change `-O1` output. IDO `-O2` reproduces the complete body without
+register annotations or a partial physical-voice definition in source.
+
+All 133 reconstructed functions match exactly, totalling 4,148 bytes. N64 assertions
+verify the complete driver size and all sixteen field offsets. Native assertions
+verify conditional shutdown, argument forwarding and global publication order with
+a head-clear fixture, and first, middle, and last node recycling into empty and
+nonempty pending lists using the actual link helpers. Other driver fields and all
+voice payload bytes remain unchanged. The host build passes. Full physical voice
+filters, audio rendering, and hardware operation remain unreconstructed or untested.
