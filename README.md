@@ -1,0 +1,100 @@
+# Extreme-G 1 source reconstruction
+
+Reconstruction workspace for Extreme-G 1 on Nintendo 64. The layout and development tools follow
+`tgrbr-src`. Recovered routines are checked byte for byte against the decompressed USA ROM.
+
+## Layout
+
+| Path                 | Purpose                                         |
+| -------------------- | ----------------------------------------------- |
+| `src/common/`        | Reconstructed game subsystems                   |
+| `src/n64/`           | Nintendo 64 platform code                       |
+| `src/libultra/`      | Reconstructed SDK sources and headers           |
+| `asm/us/`            | Original assembly and unconverted data          |
+| `cmake/`             | Cross toolchains and build modules              |
+| `tools/common/`      | Shared host-tool code                           |
+| `tools/splat/`       | ROM splitting configuration and symbol maps     |
+| `tests/`             | Host tests and console layout checks            |
+| `3rdparty/`          | Imported dependencies and licences              |
+| `docs/`, `progress/` | Research documentation and progress reports     |
+| `.claude/`           | Shared assistant rules, agents, and skills      |
+| `.wiswa-ci/`         | Ignored research, toolchains, and scratch files |
+
+## Development
+
+Use Node.js 22 or newer and the bundled Yarn 4.18.1. Install clang-format 23.1.3 and pre-commit
+inside `.sbclaude-venv`.
+
+```shell
+python3 -m venv .sbclaude-venv
+.sbclaude-venv/bin/python -m pip install -r requirements.txt
+export PATH="$PWD/.sbclaude-venv/bin:$PATH"
+export PRE_COMMIT_HOME="$PWD/.wiswa-ci/cache/pre-commit"
+yarn install --immutable
+pre-commit install --install-hooks
+yarn format
+yarn qa
+```
+
+The same Prettier, Markdownlint, cspell, and clang-format configuration as `tgrbr-src` applies here.
+`yarn dict:update` regenerates the spelling dictionary. Format commands include untracked source
+files and support an empty source tree.
+
+```shell
+cmake --preset default
+cmake --build --preset default
+```
+
+The default preset compiles recovered sources with a host compiler. It does not build a game or ROM.
+
+## Nintendo 64 compiler
+
+GCC 2.7.2 with binutils 2.6 reproduces one XG1 routine exactly. The toolchain installs into
+`.wiswa-ci/toolchains/gcc-2.7.2/`. See [compiler identification](docs/compiler.md) for evidence,
+flags, pinned downloads, and limitations.
+
+```shell
+./tools/setup-toolchain.sh
+cmake --preset n64-us
+cmake --build --preset n64-us
+```
+
+## Binary access
+
+Access only `extreme-g.extended.z64` through `http://127.0.0.1:8090`. Always pass
+`program=extreme-g.extended.z64` explicitly. Correct verified Ghidra metadata as work proceeds.
+Never use decompiler output or access Extreme-G 2 or PC binaries.
+ROM images, extracted assets, and local toolchains are not distributed here.
+
+## Disassembly and matching
+
+The original USA ROM must have SHA-1 `eb9b273431970a6124319a8fd125f0b2cacd8966`.
+Open the prepared XG1 program in Ghidra on port 8090, then capture its loaded code and split it
+with [splat](https://github.com/ethteck/splat) and spimdisasm:
+
+```shell
+.sbclaude-venv/bin/python tools/reference.py '../Extreme-G (U) [!].z64'
+.sbclaude-venv/bin/python tools/split.py
+```
+
+The capture validates the original ROM hash, bootstrap bytes, and a pinned SHA-256 of the entire
+decompressed code image. It includes both code regions, not only the LZSS boot payload.
+Generated assembly, binary data, and the linker script go under `.wiswa-ci/splat/`.
+
+The matching tool requires a big-endian MIPS GNU linker at
+`.wiswa-ci/toolchains/bin/mips-ld`. The current installation uses GNU binutils 2.45 from the
+`tgrbr-src` libdragon toolchain. Copy its `mips64-elf-ld` executable to that path, or install an
+equivalent GNU MIPS linker there.
+
+```shell
+.sbclaude-venv/bin/python tools/match.py
+.sbclaude-venv/bin/python -m unittest discover -s tests
+```
+
+`tools/matching.json` maps every reconstructed C function to its original address. The checker
+compiles the sources with GCC 2.7.2, resolves external symbols with the MIPS linker, and compares
+all original function bytes. A byte difference, an unknown source, an unresolved symbol, or a
+function crossing the original boundary fails the check. Reports go under `.wiswa-ci/matching/`.
+
+Routines are investigated in ascending size order. Inventory entries remain pending until their
+boundaries and code are verified. Reconstructed C must be derived from disassembly only.

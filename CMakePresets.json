@@ -1,0 +1,23 @@
+{
+  "buildPresets": [
+    { "configurePreset": "default", "name": "default" },
+    { "configurePreset": "n64-us", "name": "n64-us" }
+  ],
+  "configurePresets": [
+    {
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": { "CMAKE_EXPORT_COMPILE_COMMANDS": "ON" },
+      "generator": "Ninja",
+      "name": "default"
+    },
+    {
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/n64-gcc-toolchain.cmake"
+      },
+      "generator": "Unix Makefiles",
+      "inherits": "default",
+      "name": "n64-us"
+    }
+  ],
+  "version": 6
+}

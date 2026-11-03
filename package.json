@@ -1,0 +1,123 @@
+{
+  "contributors": ["Andrew Udvare <audvare@gmail.com>"],
+  "cspell": {
+    "cache": {
+      "useCache": true
+    },
+    "dictionaryDefinitions": [
+      {
+        "name": "main",
+        "path": ".vscode/dictionary.txt"
+      }
+    ],
+    "enableFileTypes": {
+      "*": true
+    },
+    "enableGlobDot": true,
+    "files": ["**"],
+    "ignorePaths": [
+      "*.1",
+      "*.har",
+      "*.lock",
+      ".git/**",
+      ".yarn/**/*.cjs",
+      ".vscode/extensions.json",
+      ".wiswa-ci/**",
+      "dist/**",
+      "man/**",
+      ".claude/worktrees/**",
+      "3rdparty/**",
+      "asm/**",
+      "docs/*.tags",
+      "progress/**",
+      "src/sdl/cartridge/*.txt",
+      "tools/splat/symbol_addrs.*.txt"
+    ],
+    "language": "en-GB",
+    "languageSettings": [
+      {
+        "dictionaries": ["main"],
+        "languageId": "*"
+      }
+    ],
+    "useGitignore": true
+  },
+  "description": "Reconstructed source of Extreme-G 1 for Nintendo 64.",
+  "devDependencies": {
+    "@prettier/plugin-xml": "^3.4.2",
+    "cspell": "^10.4.0",
+    "markdownlint-cli2": "^0.24.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-ini": "^1.3.0",
+    "prettier-plugin-sort-json": "^4.2.0",
+    "prettier-plugin-toml": "^4.1.0"
+  },
+  "files": ["LICENSE.txt", "README.md"],
+  "keywords": ["decompilation", "extreme-g", "game", "nintendo 64", "reverse engineering"],
+  "license": "MIT",
+  "markdownlint-cli2": {
+    "config": {
+      "MD024": {
+        "siblings_only": true
+      },
+      "MD033": {
+        "allowed_elements": ["kbd"]
+      },
+      "default": true,
+      "line-length": {
+        "code_blocks": false,
+        "line_length": 100,
+        "tables": false
+      }
+    },
+    "gitignore": ".gitignore",
+    "globs": ["**/*.md", "**/*.mdc"],
+    "ignores": [".claude/worktrees/**", ".wiswa-ci/**", "3rdparty/**"],
+    "noBanner": true,
+    "showFound": true
+  },
+  "name": "xg1-src",
+  "packageManager": "yarn@4.18.1",
+  "prettier": {
+    "endOfLine": "lf",
+    "iniSpaceAroundEquals": true,
+    "jsonRecursiveSort": true,
+    "overrides": [
+      {
+        "files": ["*.json.dist", "package.json"],
+        "options": {
+          "parser": "json"
+        }
+      },
+      {
+        "files": ["*.toml"],
+        "options": {
+          "singleQuote": false
+        }
+      },
+      {
+        "files": [".clang-format"],
+        "options": {
+          "parser": "yaml"
+        }
+      }
+    ],
+    "plugins": [
+      "@prettier/plugin-xml",
+      "prettier-plugin-ini",
+      "prettier-plugin-sort-json",
+      "prettier-plugin-toml"
+    ],
+    "printWidth": 100,
+    "singleQuote": true
+  },
+  "scripts": {
+    "build": "cmake --preset default && cmake --build --preset default",
+    "check-formatting": "git ls-files --cached --others --exclude-standard -z -- 'src/*.c' 'src/*.cpp' 'src/*.h' 'tests/*.c' 'tests/*.cpp' 'tests/*.h' 'tools/*.c' 'tools/*.cpp' 'tools/*.h' | xargs -0 -r clang-format --dry-run --Werror && prettier --check . && markdownlint-cli2 --config package.json --configPointer /markdownlint-cli2",
+    "check-spelling": "cspell --no-progress .",
+    "dict:update": "rm -f .vscode/dictionary.txt && cspell lint --no-progress --no-summary --unique --words-only | LC_ALL=C tr '[:upper:]' '[:lower:]' | LC_ALL=C sort -u > .vscode/dictionary.txt",
+    "format": "git ls-files --cached --others --exclude-standard -z -- 'src/*.c' 'src/*.cpp' 'src/*.h' 'tests/*.c' 'tests/*.cpp' 'tests/*.h' 'tools/*.c' 'tools/*.cpp' 'tools/*.h' | xargs -0 -r clang-format -i && prettier --write . && markdownlint-cli2 --config package.json --configPointer /markdownlint-cli2 --fix",
+    "qa": "yarn check-spelling && yarn check-formatting"
+  },
+  "version": "0.0.0"
+}

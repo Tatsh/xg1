@@ -1,0 +1,11 @@
+{
+  "configurations": [
+    {
+      "cStandard": "c89",
+      "configurationProvider": "ms-vscode.cmake-tools",
+      "includePath": ["${workspaceFolder}/src", "${workspaceFolder}/src/libultra/include"],
+      "name": "N64"
+    }
+  ],
+  "version": 4
+}

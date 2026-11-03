@@ -1,0 +1,25 @@
+# Reconstruction progress
+
+Repository layout and development tools are configured. No game routines have been reconstructed
+in this tree. Compiler identification and matching results belong in `docs/compiler.md`.
+
+## 2026-11-03 matching tools and first routines
+
+- Captured 1,167 function entries from the XG1 program and sorted them by size.
+- Verified the loaded code against independent decompression of the original ROM. Eight bytes
+  after the LZHUF payload are loader padding and are outside the captured reference range.
+- Pinned the 1,082,808-byte reference image with SHA-256
+  `8cfcb7b4ce2319e0ffd707120b1370cd0c68549dbba41528835e086af40e9ce4`.
+- Installed splat 0.50.1, spimdisasm 1.42.4, and GNU MIPS linker 2.45 locally.
+- Split functions into assembly and retained intervening data as binary, without decompilation.
+- `tools/match.py` verified five eight-byte C functions, totalling 40 bytes. The remaining
+  inventory entries are pending. The full game is not reconstructed.
+- The four-byte entry at `0x8005ba2c` is under investigation. Its bytes are `0d0a0973`, it follows
+  a return and delay-slot NOP, and it decodes as a call outside the loaded address space.
+
+### Boundary correction
+
+The invalid four-byte function annotation at `0x8005ba2c` was removed from Ghidra after inspecting
+the surrounding instructions and confirming the absence of references. The bytes were preserved.
+The next inventory capture should include 1,166 ROM functions. The preceding routine ends with
+`jr ra` and its NOP at `0x8005ba24` and `0x8005ba28`; the next real routine starts at `0x8005ba30`.

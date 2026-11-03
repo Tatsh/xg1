@@ -1,0 +1,71 @@
+# Compiler identification
+
+GCC 2.7.2 is the most likely compiler for XG1 game code. The selected toolchain reproduces a
+104-byte routine from the USA game exactly after resolving two external call relocations.
+The precise vendor distribution remains unconfirmed. SDK routines may use a different compiler.
+
+## Evidence
+
+- The existing XG1 symbol map in
+  `../ExtremeGRecomp/ExtremeGRecompSyms/extremeg.us.datasyms.toml` records `gcc2_compiled` labels
+  at `0x8004d128`, `0x800519a8`, `0x80054668`, `0x80060e88`, `0x8006a3c0`, and `0x800ef650`.
+  These are imported metadata, not an embedded compiler version string.
+- Read-only Ghidra queries explicitly targeted `extreme-g.extended.z64`.
+- `InitializeAnimatedTriangleState` at `0x800f09fc` calls
+  `InitializeProceduralPointOscillator` at `0x800f0700`, then initialises three further elements
+  at a stride of 60 bytes and clears a word at offset 240.
+- A C89 probe of the observed calls and loop compiled with GCC 2.7.2 and binutils 2.6 reproduces
+  all 26 instructions, including their ordering and delay slots.
+
+The reference bytes have SHA-256
+`76a6ff0bb886b33a8cc4164e418ae2dd8b8e7f070fc0c6c3d695a85d726d9d39`.
+The comparison resolves the two `R_MIPS_26` relocations at offsets 32 and 52 to the observed
+callee address. It does not mask instruction differences. Zero alignment padding after the
+104-byte routine is excluded.
+
+The initial probe differed in return-delay-slot scheduling. Passing `-Wa,-O0` did not resolve
+the difference. Binutils 2.6 documents `-g` as disabling NOP removal and branch swapping;
+`-Wa,-g` produced the exact match. A modern `objcopy -j` invocation was also rejected by the
+historical binary. The comparison reads the ELF section directly instead.
+
+## Installed toolchain
+
+- [decompals/mips-gcc-2.7.2 v0.1](https://github.com/decompals/mips-gcc-2.7.2/releases/tag/v0.1)
+  supplies GCC 2.7.2 rebuilt to reproduce KMC GCC output.
+- [decompals/mips-binutils-2.6 v0.3](https://github.com/decompals/mips-binutils-2.6/releases/tag/v0.3)
+  supplies assembler and archive tools. The assembler reports `mips-kmc-elf`.
+- Executables are installed under `.wiswa-ci/toolchains/gcc-2.7.2/`.
+- Pinned downloads and SHA-256 checks are in `tools/setup-toolchain.sh` and
+  `tools/toolchain.sha256`. Run the installer from the repository root on Linux x86_64.
+
+```shell
+./tools/setup-toolchain.sh
+cmake --preset n64-us
+cmake --build --preset n64-us
+```
+
+The current compiler flags are:
+
+```text
+-pipe -mips2 -mgp32 -mfp32 -G0 -mno-abicalls -fno-pic -O2 -Wa,-g
+```
+
+The compiler also receives `-B` with its installation directory to locate its preprocessor,
+compiler backend, and assembler. CMake configures static-library probes without a ROM linker.
+A matching linker script, SDK headers, and recovered sources are still required for a ROM build.
+The flags are verified for one routine, not every compilation unit.
+
+The `n64-us` preset uses Unix Makefiles and CMake's header dependency scanner. Ninja's compiler
+dependency command failed because GCC 2.7.2 does not support `-MT` or `-MF`.
+
+## Local comparison artifacts
+
+The probe source, assembly, object, Ghidra reference bytes, and assertion-based comparison are in
+`.wiswa-ci/compiler-probes/`. Re-run the comparison with:
+
+```shell
+.sbclaude-venv/bin/python .wiswa-ci/compiler-probes/check_triangle.py
+```
+
+The research artifacts are local and ignored by Git. A clean clone requires repeating the Ghidra
+read and probe reconstruction before running the comparison.

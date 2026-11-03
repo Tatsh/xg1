@@ -1,0 +1,11 @@
+{
+  "src/common/hooks.c": {
+    "SkipFirstMainStateDispatchHook": "0x8006a3c0",
+    "SkipRuntimeInitializationHook": "0x8004e21c",
+    "SkipSecondMainStateDispatchHook": "0x8006a3c8",
+    "SkipThirdMainStateDispatchHook": "0x8006a3d0"
+  },
+  "src/common/presentation.c": {
+    "ReturnInactivePresentationStatus": "0x800f5e58"
+  }
+}
