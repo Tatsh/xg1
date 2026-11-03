@@ -34,6 +34,7 @@ libyaml
 lzhuf
 lzss
 math
+menuhooks
 mktemp
 nege
 noone

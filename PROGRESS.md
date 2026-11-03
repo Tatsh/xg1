@@ -53,3 +53,17 @@ Upstream compiler warnings are retained in `.wiswa-ci/n64split-build.log`.
 The USA configuration split the original ROM successfully. Byte comparisons verified that both
 binary output ranges match their original ROM slices exactly. Full loaded-code disassembly
 continues to use splat and the ROM-validated reference image.
+
+### Menu callback signatures
+
+Seven more eight-byte routines match, bringing the total to 18 of 1,166 inventoried functions
+(144 bytes). Menu descriptors at `0x800961ac`, `0x800961e8`, `0x80096200`, and `0x8009759c`
+store initialization, cleanup, update, and rendering pointers at offsets 0, 4, 8, and 12.
+`UpdateMenuScreenStack` calls initialization and cleanup with the context at `0x8016a470` in
+`a0`, without consuming a return value. `RenderMenuScreenStack` passes the same context and a
+focus flag in `a1`. These instructions establish the empty callbacks' source signatures.
+The context remains an opaque pointer until its structure is recovered.
+
+All seven prototypes were corrected and saved in Ghidra. Exact comparison of every recovered
+routine passed after the CMake cross build. The next eight-byte entries are `SquareRootFloat`
+and `__osCleanupThread`; their possible assembly origins need investigation before C recovery.
