@@ -42,3 +42,14 @@ Caller disassembly passes a racer pointer and a sign-extended weapon value. Race
 of `0x770` establish the structure size. The field was added to Ghidra as `nPendingWeapon` without
 moving the existing model or camera fields. The other routine is the original empty tournament
 background callback. Both prototypes were corrected and saved.
+
+### Legacy ROM splitter
+
+Built n64split v0.4a from pinned source with local static Capstone and libyaml dependencies.
+The first build failed because the source archive omitted its image-header submodule; the
+installer now downloads and verifies the exact required submodule revision as well.
+Upstream compiler warnings are retained in `.wiswa-ci/n64split-build.log`.
+
+The USA configuration split the original ROM successfully. Byte comparisons verified that both
+binary output ranges match their original ROM slices exactly. Full loaded-code disassembly
+continues to use splat and the ROM-validated reference image.

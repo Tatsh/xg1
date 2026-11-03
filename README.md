@@ -97,3 +97,19 @@ function crossing the original boundary fails the check. Reports go under `.wisw
 
 Routines are investigated in ascending size order. Inventory entries remain pending until their
 boundaries and code are verified. Reconstructed C must be derived from disassembly only.
+
+## Legacy n64split
+
+The pinned [n64split sources](https://github.com/queueRAM/sm64tools) build locally with Capstone
+4.0.2, libyaml 0.2.5, and pinned stb headers. A host C compiler, CMake, Make, and zlib
+development headers are required. Downloads, dependencies, and executables remain under
+`.wiswa-ci/`; source archives are checked against `tools/n64split.sha256` before extraction.
+
+```shell
+./tools/setup-n64split.sh
+.wiswa-ci/toolchains/bin/n64split -c tools/n64split/us.yaml -o .wiswa-ci/n64split-output '../Extreme-G (U) [!].z64'
+```
+
+The configuration separates the original ROM header, IPL3, bootstrap assembly, and remaining
+payloads. Use the splat workflow above for the complete loaded-code image and function inventory.
+Generated legacy build files are research artifacts, not proof of a matching ROM.

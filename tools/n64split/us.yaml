@@ -1,0 +1,9 @@
+name: 'Extreme-G (USA)'
+basename: 'xg1-us'
+checksum1: 0xFDA245D2
+checksum2: 0xA74A3D47
+ranges:
+  - [0x000000, 0x000040, 'header', 'header']
+  - [0x000040, 0x001000, 'bin', 'ipl3']
+  - [0x001000, 0x0014A0, 'asm', 'bootstrap', 0x8004B400]
+  - [0x0014A0, 0x800000, 'bin', 'payloads']
