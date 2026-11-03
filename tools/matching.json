@@ -25,6 +25,9 @@
     "SkipSecondMainStateDispatchHook": "0x8006a3c8",
     "SkipThirdMainStateDispatchHook": "0x8006a3d0"
   },
+  "src/common/hudvertex.c": {
+    "SetHudSpriteVertex": "0x800beb1c"
+  },
   "src/common/lensflare.c": {
     "ResetLensFlareSourceRegistry": "0x800fefa8"
   },

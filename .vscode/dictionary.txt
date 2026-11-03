@@ -36,6 +36,7 @@ getthreadpri
 ghidra
 ghidra's
 handoff
+hudvertex
 inttypes
 iwyu
 jinja
@@ -54,6 +55,7 @@ memfill
 menuhooks
 mktemp
 nege
+neighboring
 noone
 numpydoc
 objcopy

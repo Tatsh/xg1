@@ -449,3 +449,25 @@ end-pointer arithmetic, copied contents, and surrounding bytes using a forward-c
 fixture; the forward-copy body itself remains outside the matched manifest. Cross
 assertions verify the voice size and deadline offset. Host builds passed. The corrected
 Ghidra callback prototype was saved and read back.
+
+### Last thirty-six-byte HUD vertex setter and pending plane helpers
+
+The previous ambient-color and fog-plane helpers at `0x800a1d78` and `0x800a2220`
+remain pending. They read an index from `a3`, decrement it, and substitute a signed
+halfword from the current track header when the decremented index is zero. No static
+callers are recorded in Ghidra. An aligned scan of the captured RAM found neither
+absolute function pointers nor direct JAL instructions targeting either entry. The
+unused argument slots and full interfaces still need evidence; no guessed prototypes
+or source bodies were added.
+
+`SetHudSpriteVertex` writes position, texture coordinates, and alpha, with zero depth.
+The neighboring progress-strip renderer repeats those stores every sixteen bytes,
+establishing the full vertex stride. Bytes at offsets 6–7 and 12–14 remain explicit
+unrecovered ranges. The setter also has no recorded static caller or aligned pointer
+or direct JAL reference in captured RAM; its declaration follows register and stack
+dataflow. The return type remains provisional because no caller uses it.
+
+The setter matches with existing GCC settings. All 82 recovered functions match,
+totaling 1,728 bytes. Host assertions verify narrowing, zero depth, untouched ranges,
+and surrounding vertices. Cross assertions verify size and every accessed offset.
+Host builds passed. The new Ghidra vertex type and prototype were saved and read back.
