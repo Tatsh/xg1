@@ -257,3 +257,36 @@ The thread and audio types remain explicit incomplete prefixes. Existing Ghidra 
 and preserved. All 50 recovered routines pass exact comparison (692 bytes), and the host build
 passed. The current twenty-four-byte inventory is fully matched; smaller pending entries
 remain documented above.
+
+### Twenty-eight-byte resource, sound, scroll, and sequence routines
+
+Music and sound-effect volume setters store their scale and request a refresh. Their callers
+pass integer settings, including values converted from floating-point fade calculations.
+The existing Ghidra global names and types were preserved.
+
+The resource-size getter indexes sixteen-byte archive records and reads the decoded size at
+offset 8. Resource loader calls use the same stride and size field for allocation. The source
+models the whole record stride with explicit unrecovered byte ranges. A verified Ghidra record
+type replaced the previously untyped archive-index pointer.
+
+Both scrolling updates modify two 32-bit phases; renderers mask their low twelve bits.
+Unsigned C preserves increment and decrement wraparound. Constructors install the updates as
+scene callbacks. The dispatcher also maintains the previous list node in `a1`, established
+before the first call and after each iteration. The two new updates and three existing empty
+scene updates now include the unused previous-node argument in source and Ghidra.
+
+Sequence marker get and set copy the cursor, tick count, and signed running-status halfword.
+Cross-compiler assertions verify the sequence and marker offsets. The filter initializer's
+callers supply pull and parameter-handler function addresses. Pull dispatch passes four register
+arguments and a fifth stack argument, then uses its returned command-list pointer; parameter
+dispatch passes three register arguments. The source uses typed function pointers and a verified
+twenty-byte filter layout. All three SDK routines match with IDO 5.3 at `-O2`.
+
+All eight new routines match. The complete check passes for 58 functions and 916 bytes.
+Host builds and N64 layout assertions passed. Ghidra types and prototypes were saved and read
+back. Sequence markers and scene scroll objects remain incomplete source types.
+
+Three twenty-eight-byte entries remain pending. The monitor data and instruction cache helpers
+at `0x800762a4` and `0x800762c0` execute cache instructions. Interrupt restore at `0x8007efd0`
+reads and writes CP0 status. Matching compiler intrinsics or their original assembly boundaries
+still need investigation.

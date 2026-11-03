@@ -2,8 +2,8 @@ add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c commo
                       common/frontendstartup.c common/hooks.c
                       common/lensflare.c common/memory.c common/menu.c common/menuhooks.c
                       common/presentation.c common/raceresults.c common/racerweapon.c
-                      common/scene.c common/scenehooks.c
-                      common/scorepickup.c common/sound.c libultra/audio/sequence.c
+                      common/resource.c common/scene.c common/scenehooks.c common/scorepickup.c
+                      common/sound.c common/texturescroll.c libultra/audio/sequence.c
                       libultra/gu/sqrt.c libultra/vi/vigetcontext.c)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(common/frontendstartup.c common/raceresults.c
@@ -15,10 +15,14 @@ endif()
 target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 
-set(ido_sources libultra/audio/freeparam.c libultra/audio/fxparam.c libultra/audio/sndpsetsound.c
+set(ido_sources libultra/audio/filternew.c libultra/audio/freeparam.c libultra/audio/fxparam.c
+                libultra/audio/seqgetloc.c
+                libultra/audio/seqsetloc.c libultra/audio/sndpsetsound.c
                 libultra/audio/synsetpriority.c libultra/io/spgetstatus.c libultra/io/spsetstatus.c
                 libultra/os/getthreadpri.c)
-set_source_files_properties(libultra/audio/freeparam.c libultra/audio/fxparam.c
+set_source_files_properties(libultra/audio/filternew.c libultra/audio/freeparam.c
+                            libultra/audio/fxparam.c
+                            libultra/audio/seqgetloc.c libultra/audio/seqsetloc.c
                             libultra/audio/sndpsetsound.c libultra/audio/synsetpriority.c
                             libultra/os/getthreadpri.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O2)

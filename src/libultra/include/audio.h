@@ -3,16 +3,26 @@
 
 #include "ultratypes.h"
 
-/* shortcut: only accessed prefixes are recovered, extend these types before allocating objects. */
+/* shortcut: types with unrecovered ranges or only a link are prefixes, extend before allocation. */
 typedef struct {
     u8 unknown[12]; /* +0x00 */
     u32 ticks;
 } ALCSeq;
 
 typedef struct {
-    u8 unknown[12]; /* +0x00 */
+    u8 unknown[8]; /* +0x00 */
+    u8 *location;
     u32 ticks;
+    u8 unknownTail[10]; /* +0x10 */
+    s16 lastStatus;
 } ALSeq;
+
+typedef struct {
+    u8 *location;
+    u32 ticks;
+    u8 unknown[4]; /* +0x08 */
+    s16 lastStatus;
+} ALSeqMarker;
 
 typedef struct {
     u8 unknown[44]; /* +0x00 */
@@ -25,8 +35,18 @@ typedef struct ALVoiceUpdate {
     struct ALVoiceUpdate *next;
 } ALVoiceUpdate;
 
+typedef union Acmd Acmd;
+typedef Acmd *
+ALFilterPullHandler(void *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
+typedef s32 ALFilterParameterHandler(void *filter, s32 parameter, void *value);
+
 typedef struct ALFilter {
     struct ALFilter *source;
+    ALFilterPullHandler *pullHandler;
+    ALFilterParameterHandler *parameterHandler;
+    s16 inputDmem;
+    s16 outputDmem;
+    u32 type;
 } ALFilter;
 
 typedef struct {
@@ -71,5 +91,17 @@ void FreeSynthParameterUpdate(ALVoiceUpdate *update);
 
 /** @ghidraAddress USA: 0x800884a4 */
 s32 alFxParam(ALFilter *filter, s32 parameter, ALFilter *source);
+
+/** @ghidraAddress USA: 0x80083f30 */
+void alSeqGetLoc(ALSeq *sequence, ALSeqMarker *marker);
+
+/** @ghidraAddress USA: 0x80083f4c */
+void alSeqSetLoc(ALSeq *sequence, ALSeqMarker *marker);
+
+/** @ghidraAddress USA: 0x80087740 */
+void alFilterNew(ALFilter *filter,
+                 ALFilterPullHandler *pullHandler,
+                 ALFilterParameterHandler *parameterHandler,
+                 u32 type);
 
 #endif

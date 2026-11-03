@@ -24,6 +24,7 @@ extremeg
 fcntl
 ffast
 fforce
+filternew
 foxundermoon
 freeparam
 frontendstartup
@@ -67,6 +68,8 @@ sbclaude
 scenehooks
 schemafile
 scorepickup
+seqgetloc
+seqsetloc
 setjmp
 shellcheck
 shellformat
@@ -87,6 +90,7 @@ subalign
 syms
 symtab
 synsetpriority
+texturescroll
 udvare
 ultratypes
 unistd

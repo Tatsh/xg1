@@ -52,6 +52,9 @@
     "SelectRacerWeaponCode61": "0x800c6878",
     "SetRacerPendingWeapon": "0x800c6870"
   },
+  "src/common/resource.c": {
+    "GetResourceDecodedSize": "0x80061628"
+  },
   "src/common/scene.c": {
     "MoveSceneObjectSuccessors": "0x8009fc40"
   },
@@ -66,13 +69,28 @@
     "ResetSharedScorePickupArtwork": "0x801045d8"
   },
   "src/common/sound.c": {
-    "RequestStopAllSoundEffects": "0x80059884"
+    "RequestStopAllSoundEffects": "0x80059884",
+    "SetGeneralSoundEffectVolumeScale": "0x80059868",
+    "SetMusicMasterVolume": "0x800591fc"
+  },
+  "src/common/texturescroll.c": {
+    "AdvanceTrackEffectTextureScroll": "0x80105994",
+    "AdvanceTwoLayerDecorationScroll": "0x801043bc"
+  },
+  "src/libultra/audio/filternew.c": {
+    "alFilterNew": "0x80087740"
   },
   "src/libultra/audio/freeparam.c": {
     "FreeSynthParameterUpdate": "0x800850f8"
   },
   "src/libultra/audio/fxparam.c": {
     "alFxParam": "0x800884a4"
+  },
+  "src/libultra/audio/seqgetloc.c": {
+    "alSeqGetLoc": "0x80083f30"
+  },
+  "src/libultra/audio/seqsetloc.c": {
+    "alSeqSetLoc": "0x80083f4c"
   },
   "src/libultra/audio/sequence.c": {
     "ClearAudioSynthPlayers": "0x800888c0",
