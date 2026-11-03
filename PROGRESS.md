@@ -1020,3 +1020,42 @@ verify allocation order and sizes, pointer publication before the second call, r
 calls with null allocator results, and unchanged batching enable state. N64 assertions
 verify every field offset and both complete sizes. Actual allocation and rendering remain
 unmatched; native checks use an allocator fixture.
+
+### Menu entry variants and fifty-six-byte platform routines
+
+The selected-menu-index routine at `0x8006f1f8` remains pending while its record
+variants are recovered. A null event callback terminates the 52-byte array; bit 0
+of the halfword at 38 selects an entry. Selection and rendering consumers also
+establish disabled and hidden flag bits. Position and dimensions at offsets 4
+through 16 are signed words; directional selection computes rectangle centres.
+
+A raw-data scan identified callback tables for text buttons, cycling choices,
+sliders, artwork, text-entry keys and fields, race and track categories, and
+tournament roster entries. Their shared data ranges are not uniform. The cycling
+handler uses a choice index at 20, count at 24, and text-key array pointer at 28;
+the artwork handler uses offset 28 for an allocated object and offset 32 for a
+resource handle. Text entry uses offset 32 as a blink counter. Several panel
+handlers write fixed-point animation positions at 40 and 44; the track selection
+handler increments offset 48 as a preview frame counter. The twelve-byte tail is
+therefore real state, not padding. Full callback-specific union members and the
+animation helper accesses require further investigation before replacing the
+existing placeholder record or adding its matching accessor.
+
+`__osDisableInt_800750D0` obtains CPU status through the existing CP0 helper,
+clears interrupt-enable bit 0, writes status through the existing setter, and
+returns the original bit. GCC reproduces all 56 bytes without inline assembly.
+Existing Ghidra prototypes and caller uses were verified and preserved.
+
+`WriteMfsCmdReg` waits while either low PI status bit is set, then stores the
+supplied word through the supplied volatile pointer. `WritePiMappedByte` aligns
+its address, merges the selected byte, and forwards the address and whole word.
+The existing void return, pointer argument, and unsigned value prototype were
+preserved. Default assembler flags emitted extra load-delay NOPs; per-unit
+`-Wa,-O2` reproduces the original 56 bytes, including the final store delay slot.
+
+All 131 reconstructed functions match exactly, totalling 4,036 bytes. Native
+assertions verify all CPU status bits, one read and one write, and the original
+interrupt bit result. Simulated PI pages verify ignored upper status bits, full
+word stores, and all three busy-bit combinations. A timer observes the unchanged
+destination before clearing busy bits; each command then completes. The host
+build passes. CP0 and cartridge hardware were not exercised.

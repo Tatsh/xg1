@@ -282,6 +282,10 @@
     "__osViGetCurrentContext": "0x80089ae0"
   },
   "src/n64/interrupt.c": {
+    "__osDisableInt_800750D0": "0x800750d0",
     "__osRestoreInt_80075108": "0x80075108"
+  },
+  "src/n64/mfs.c": {
+    "WriteMfsCmdReg": "0x80075138"
   }
 }

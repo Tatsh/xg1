@@ -12,7 +12,7 @@ add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c commo
                       common/texturescroll.c common/tournamentbracket.c common/viewoverlay.c
                       common/vector.c common/widestring.c
                       libultra/audio/sequence.c libultra/gu/sqrt.c libultra/vi/vigetcontext.c
-                      n64/interrupt.c)
+                      n64/interrupt.c n64/mfs.c)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(common/frontendexit.c common/frontendstartup.c common/racermodel.c
                               common/raceresults.c
@@ -20,6 +20,7 @@ if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(libultra/gu/sqrt.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-Wa,-O2")
   set_source_files_properties(libultra/vi/vigetcontext.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
+  set_source_files_properties(n64/mfs.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
 endif()
 target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
