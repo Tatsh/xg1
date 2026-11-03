@@ -3,6 +3,7 @@ addrs
 binutils
 coveragerc
 cppreference
+crosscompiling
 ctype
 datasyms
 decompals
@@ -19,7 +20,6 @@ funcs
 ghidra
 handoff
 inttypes
-isrc
 iwyu
 jinja
 jsonnet
@@ -30,12 +30,9 @@ lzhuf
 lzss
 math
 mktemp
-noat
 noone
-noreorder
 numpydoc
 objcopy
-permuter
 preapproved
 pycache
 pyelftools
@@ -63,7 +60,6 @@ stdlib
 subalign
 syms
 symtab
-tatsh
 tgrbr
 udvare
 unistd

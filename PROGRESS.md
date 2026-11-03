@@ -23,3 +23,13 @@ The invalid four-byte function annotation at `0x8005ba2c` was removed from Ghidr
 the surrounding instructions and confirming the absence of references. The bytes were preserved.
 The next inventory capture should include 1,166 ROM functions. The preceding routine ends with
 `jr ra` and its NOP at `0x8005ba24` and `0x8005ba28`; the next real routine starts at `0x8005ba30`.
+
+### Sequence accessors
+
+Four further eight-byte routines now match, bringing the total to 9 of 1,166 functions and
+72 bytes. The routines read compressed-sequence ticks, sequence-player state, and MIDI ticks,
+and clear the synthesiser player head. Their Ghidra prototypes were corrected and saved.
+
+The SDK unit requires assembler optimisation (`-Wa,-O2`) to place the loads in return delay slots.
+The matching tool now checks the actual CMake-built objects, including per-unit flags.
+Only the accessed structure prefixes are represented in C; full object layouts remain pending.

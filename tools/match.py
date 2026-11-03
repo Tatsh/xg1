@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import shlex
 import subprocess
 
 from elftools.elf.elffile import ELFFile
@@ -51,18 +52,20 @@ def main():
   manifest = json.loads((ROOT / 'tools/matching.json').read_text())
   if set(manifest) != {str(path.relative_to(ROOT)) for path in (ROOT / 'src').rglob('*.c')}:
     raise ValueError('Every C source must be listed in tools/matching.json')
-  compiler = ROOT / '.wiswa-ci/toolchains/gcc-2.7.2/gcc'
+  subprocess.run(['cmake', '--preset', 'n64-us'], cwd=ROOT, check=True)
+  subprocess.run(['cmake', '--build', '--preset', 'n64-us'], cwd=ROOT, check=True)
+  build = ROOT / 'build/n64-us'
+  commands = {Path(item['file']).resolve(): item
+              for item in json.loads((build / 'compile_commands.json').read_text())}
   linker = ROOT / '.wiswa-ci/toolchains/bin/mips-ld'
   output = ROOT / '.wiswa-ci/matching'
   output.mkdir(parents=True, exist_ok=True)
   matched = []
   for source, entries in manifest.items():
     stem = source.replace('/', '_')
-    object_path = output / (stem + '.o')
-    subprocess.run([str(compiler), '-B' + str(compiler.parent) + '/', '-pipe', '-O2',
-                    '-mips2', '-mgp32', '-mfp32', '-G0', '-mno-abicalls', '-fno-pic',
-                    '-Wa,-g', '-Isrc', '-c', source, '-o', str(object_path)],
-                   cwd=ROOT, check=True)
+    command = commands[(ROOT / source).resolve()]
+    arguments = shlex.split(command['command'])
+    object_path = Path(command['directory']) / arguments[arguments.index('-o') + 1]
     first_address = int(next(iter(entries.values())), 0)
     script = output / (stem + '.ld')
     definitions = '\n'.join(f'PROVIDE({item["symbol"]} = {item["address"]:#x});'
