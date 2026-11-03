@@ -1,5 +1,16 @@
 #include "menu.h"
 
+#include "random.h"
+
+void InitializeMenuFadeTransition(void) {
+    u64 randomState;
+
+    randomState = g_qwGameRandomState;
+    g_nFrontendTransitionPhase = 0;
+    g_nFrontendTransitionOpacity = 0;
+    g_qwFrontendWipeRandomSeed = randomState;
+}
+
 void *GetCurrentMenuScreen(void) {
     if (g_nExecutingFrontendScreenLayerIndex >= 0) {
         return g_adFrontendScreenLayers[g_nExecutingFrontendScreenLayerIndex].descriptor;

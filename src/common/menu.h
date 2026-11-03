@@ -9,6 +9,18 @@ typedef struct {
     s32 updateFrameCount;
 } MenuScreenLayer;
 
+/** @ghidraAddress USA: 0x8005f114 */
+void InitializeMenuFadeTransition(void);
+
+/** @ghidraAddress USA: 0x8015c888 */
+extern s32 g_nFrontendTransitionPhase;
+
+/** @ghidraAddress USA: 0x8015c894 */
+extern s32 g_nFrontendTransitionOpacity;
+
+/** @ghidraAddress USA: 0x8015c898 */
+extern u64 g_qwFrontendWipeRandomSeed;
+
 /** @ghidraAddress USA: 0x8015c828 */
 extern MenuScreenLayer g_adFrontendScreenLayers[];
 

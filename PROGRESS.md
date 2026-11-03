@@ -954,3 +954,41 @@ relocations that cannot independently place another function. These references a
 explicitly rejected pending original compilation-unit layout recovery. They are not
 patched or omitted from comparison. All six tool tests pass, and all 126 committed
 functions plus the two pending additions pass full byte comparisons under the new placement.
+
+### Fifty-six-byte decoded word and fade initialisation
+
+`ReadPackedGeometryDecodedWord` reads two decoder bytes in big-endian order.
+Each signed decoder result is narrowed to eight bits before combination. Moving
+the high-byte shift before the second call reproduces the original scheduling;
+the first expression scheduled the mask in the call delay slot and did not match.
+All 65,536 word values pass host assertions with high decoder bits set. Ghidra
+already had the verified unsigned return and parameterless prototype.
+
+`InitializeMenuFadeTransition` snapshots the complete 64-bit game random state,
+clears transition phase and opacity, and stores the snapshot for wipe rendering.
+The fade updater dispatches phases zero, one, and two. The overlay renderer clamps
+signed opacity to zero through 255. The wipe renderer reads both saved seed words
+and multiplies them by its element index before reseeding. These users establish
+the global meanings beyond the initializer stores.
+
+Ghidra phase and opacity globals now have signed integer types. The seed snapshot
+has its complete unsigned 64-bit type, with the low-word interior label preserved
+and clarified. The initializer has a void prototype. Metadata was saved and read
+back. Splitting a 64-bit shift into separate word stores emitted redundant GCC
+instructions; a local union probe also failed. The direct 64-bit snapshot assignment
+matches and preserves semantics on both host and N64 byte orders. Host assertions
+exercise all 64 input bits, unchanged generator state, and reset phase and opacity.
+
+HUD field research found a candidate hardware layout in Nintendo's
+[gSPVertex reference](https://ultra64.ca/files/documentation/online-manuals/man/n64man/gsp/gSPVertex.html).
+Its vertex flag is at offset 6 and color or normal components occupy offsets 12
+through 14 before alpha at 15. These bytes are explicit hardware-format fields,
+not compiler padding. Application of this layout to the existing HUD type remains
+an inference pending consumer evidence. An aligned raw RAM scan found neither a
+direct JAL nor a stored pointer to `SetHudSpriteVertex`, confirming that the empty
+Ghidra reference list alone was not the only search. The next step is to inspect
+nearby graphics routines and vertex templates for shared buffer consumers.
+
+All 128 reconstructed functions match exactly, totalling 3,868 bytes. The host
+build, native assertions, six tool tests, formatting, and QA pass. No HUD field
+was relabelled without the remaining consumer evidence.

@@ -63,6 +63,7 @@
     "GetCurrentMenuScreen": "0x8005e8dc",
     "GetMenuLocalizationIdentifier": "0x8005d830",
     "GetMenuScreenCount": "0x8005e80c",
+    "InitializeMenuFadeTransition": "0x8005f114",
     "SetMenuTransitionParameters": "0x8005f9f4"
   },
   "src/common/menuhooks.c": {
@@ -76,7 +77,8 @@
   },
   "src/common/packedgeometry.c": {
     "InitializePackedGeometryByteDecoder": "0x8004f830",
-    "ReadPackedGeometryDecodedByte": "0x8004f850"
+    "ReadPackedGeometryDecodedByte": "0x8004f850",
+    "ReadPackedGeometryDecodedWord": "0x8004f870"
   },
   "src/common/portal.c": {
     "UpdateTrackPortalEndpoint": "0x800d58d8"

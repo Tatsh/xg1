@@ -9,3 +9,11 @@ void InitializePackedGeometryByteDecoder(u32 romAddress) {
 u8 ReadPackedGeometryDecodedByte(void) {
     return (u8)DecodeNextLzhufByte();
 }
+
+u32 ReadPackedGeometryDecodedWord(void) {
+    u32 highByte;
+
+    highByte = (u8)DecodeNextLzhufByte();
+    highByte <<= 8;
+    return (u8)DecodeNextLzhufByte() | highByte;
+}
