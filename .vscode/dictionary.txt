@@ -75,6 +75,7 @@ heapinit
 hudvertex
 idchecksum
 initchanstate
+intr
 inttypes
 iwyu
 jinja
@@ -161,6 +162,7 @@ setchannelinstrument
 seteventmesg
 setglobalintmask
 setjmp
+settimerintr
 sgidefs
 shellcheck
 shellformat

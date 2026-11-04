@@ -5,6 +5,7 @@
 
 typedef s32 OSPri;
 typedef s32 OSId;
+typedef u64 OSTime;
 
 typedef union {
     struct {
@@ -144,6 +145,18 @@ u32 __osDisableInt(void);
 
 /** @ghidraAddress USA: 0x8007efd0 */
 void __osRestoreInt(u32 mask);
+
+/** @ghidraAddress USA: 0x8007f220 */
+u32 osGetCount(void);
+
+/** @ghidraAddress USA: 0x8007fec0 */
+void __osSetCompare(u32 value);
+
+/** @ghidraAddress USA: 0x8015f638 */
+extern u32 g_dwOsTimerCounter;
+
+/** @ghidraAddress USA: 0x8007fcc4 */
+void __osSetTimerIntr(OSTime delay);
 
 /** @ghidraAddress USA: 0x80091580 */
 void __osSetGlobalIntMask(u32 mask);

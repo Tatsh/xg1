@@ -540,6 +540,9 @@
   "src/libultra/os/setglobalintmask.c": {
     "__osSetGlobalIntMask": "0x80091580"
   },
+  "src/libultra/os/settimerintr.c": {
+    "__osSetTimerIntr": "0x8007fcc4"
+  },
   "src/libultra/vi/viblack.c": {
     "osViBlack": "0x8008a2d0"
   },

@@ -103,3 +103,4 @@ g_adRaceModeSelectionMenuEntries = 0x8010C4D4;
 g_wRaceModeSelectionItemSpriteHandle = 0x8017A9C0;
 g_wRaceModeSelectionPanelSpriteHandle = 0x8017A9C2;
 g_wRaceModeSelectionDecorationSpriteHandle = 0x8017A9C4;
+g_dwOsTimerCounter = 0x8015F638;
