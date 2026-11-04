@@ -26,6 +26,7 @@ dcapstone
 dcmake
 debuginfod
 decompals
+dialog
 docstrings
 doubleword
 ebmip

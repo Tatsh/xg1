@@ -4,6 +4,15 @@
 #include "menuentry.h"
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x800975c8 */
+extern MenuEntry g_adPakDialogButtonDescriptors[];
+
+/** @ghidraAddress USA: 0x8015e9d8 */
+extern u16 g_wPakDialogBackgroundResourceHandle;
+
+/** @ghidraAddress USA: 0x80073bc4 */
+void ReleaseControllerPakDialogScreen(void *context);
+
 /** @ghidraAddress USA: 0x800976b8 */
 extern MenuEntry g_adPakFileManagerFileRowDescriptors[];
 

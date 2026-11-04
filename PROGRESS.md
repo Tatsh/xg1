@@ -1283,3 +1283,34 @@ N64 compiler assertions verify all four offsets and the sixteen-byte size.
 The existing Ghidra decoded-size field, its annotation, structure extent, and
 alignment were preserved. The refined layout was read back and saved. This
 record is complete; the separate relocated-asset descriptor remains unresolved.
+
+### Controller Pak dialog cleanup and sprite asset investigation
+
+`ReleaseControllerPakDialogScreen` invokes the button-table cleanup before
+reading and freeing the dialog background handle. Initialisation loads archive
+resource 29 into the sixteen-bit handle at `0x8015e9d8`. Rendering reads the same
+handle and passes its resource pointer to `RenderSpriteWithUniformScale`.
+The original button table at `0x800975c8` has three 52-byte callback records and
+a null-callback terminator. Its interior fields and annotations remain intact.
+Ghidra now has a void cleanup prototype, the typed unsigned handle, and the
+verified table identifier. Both globals have evidence comments.
+
+The cleanup matches all sixty original bytes. Native assertions cover null and
+non-null contexts, table selection, callback order, and a callback that changes
+the global handle. The freed value is read after the callback and remains in
+the global, matching the original instructions.
+
+The sprite investigation decoded all 50 archive resources directly from the
+hash-verified original USA ROM using the LZSS flag, dictionary, and copy rules
+from `DecodeLzssStream`. Candidate frame tables in resources 23 through 32, 43,
+45, and 46 comprise 82 records. Their first tile offsets divide by the known
+24-byte frame stride, their bit depths are 4 or 8, and every final word is zero.
+These observations do not prove that the final word is alignment padding.
+
+Tests of the first four fields as exact tile bounds failed. Resource 25 frame 0
+has header values `(0, 26, 0, 36)` and tile bounds `(1, 26, 0, 33)`. An enclosure
+test also failed at frame 2, whose tile bounds extend to 27 while its header
+ends at 26. Tile allocation or image margins may explain the differences, but
+that interpretation remains unverified. `GetSpriteFrameBounds` remains pending
+until the asset semantics and final word are resolved. No guessed structure or
+padding field was added.

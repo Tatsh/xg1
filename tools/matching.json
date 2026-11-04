@@ -1,6 +1,7 @@
 {
   "src/common/controllerpak.c": {
     "CalculateControllerPakFileSize": "0x80070934",
+    "ReleaseControllerPakDialogScreen": "0x80073bc4",
     "ReleaseControllerPakFileManagerScreen": "0x8007426c"
   },
   "src/common/controllerpakthread.c": {
