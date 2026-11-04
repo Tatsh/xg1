@@ -46,6 +46,9 @@ s32 __osSiDeviceBusy(void);
 /** @ghidraAddress USA: 0x8008a3c0 */
 s32 __osSiRawWriteIo(u32 deviceAddress, u32 value);
 
+/** @ghidraAddress USA: 0x8008a340 */
+s32 __osSiRawReadIo(u32 deviceAddress, u32 *value);
+
 /** @ghidraAddress USA: 0x8008a604 */
 void __osSiRelAccess(void);
 

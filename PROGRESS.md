@@ -2073,3 +2073,24 @@ the original 80-byte length but different load scheduling and temporary
 registers; the signed 16-bit candidate has the original 48-byte length but
 different temporary registers. Their instructions, reference bytes, and
 matching checks were preserved.
+
+### Serial-interface raw reads
+
+`__osSiRawReadIo` checks the SI busy helper once and returns minus one
+for any nonzero busy result, without accessing either input or output
+memory. Otherwise it ORs the device address with the existing `K1BASE`
+constant, reads one volatile word into the caller's output, and returns
+zero. The `osInitialize` caller reads PIF RAM at physical address
+`0x1fc007fc` and retries until this routine succeeds before updating
+the control word through the already recovered SI writer. Existing Ghidra
+types and parameter storage agree with the two-argument interface and
+were preserved.
+
+The complete 80-byte body matches at default IDO MIPS II `-O1` settings.
+Strict matching verifies 187 routines and 7,676 bytes. Native checks under
+undefined-behaviour sanitisation cover 34 word patterns, five nonzero busy
+results, physical and already-uncached addresses, guarded output storage,
+and a read-only mapped input page. Busy calls with an unmapped device
+address and null output also return without access. All 408 calls pass,
+with exactly one busy-helper invocation per call and unchanged input
+storage. Actual PIF and SI hardware execution remain untested.

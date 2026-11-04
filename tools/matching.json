@@ -328,6 +328,9 @@
   "src/libultra/io/sigetaccess.c": {
     "__osSiGetAccess": "0x8008a5c0"
   },
+  "src/libultra/io/sirawread.c": {
+    "__osSiRawReadIo": "0x8008a340"
+  },
   "src/libultra/io/sirawwrite.c": {
     "__osSiRawWriteIo": "0x8008a3c0"
   },
