@@ -46,6 +46,7 @@ endforeach
 esbenp
 evtq
 evtqflush
+evtqnew
 extraout
 extremeg
 fcntl

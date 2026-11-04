@@ -180,6 +180,12 @@ typedef struct {
     ALAudioEventPayload payload;
 } ALAudioEvent;
 
+typedef struct {
+    ALLink node;
+    s32 delta;
+    ALAudioEvent event;
+} ALEventListItem;
+
 enum {
     AL_SEQ_REF_EVT = 0,
     AL_SEQP_VOL_EVT = 10,
@@ -204,6 +210,12 @@ typedef struct {
     ALLink allocList;
     s32 eventCount;
 } ALEventQueue;
+
+/** @ghidraAddress USA: 0x8008112c */
+void alEvtqNew(ALEventQueue *queue, ALEventListItem *items, s32 itemCount);
+
+/** @ghidraAddress USA: 0x800811a0 */
+void alCopy(void *source, void *destination, s32 length);
 
 typedef s32 ALPlayerVoiceHandler(void *player);
 
