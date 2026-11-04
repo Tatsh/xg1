@@ -30,4 +30,7 @@ void DrawFourViewportDividers(void);
 /** @ghidraAddress USA: 0x8006aa68 */
 void DrawHorizontalSplitAndLowerDivider(void);
 
+/** @ghidraAddress USA: 0x8006a99c */
+void DrawVerticalSplitAndRightDivider(void);
+
 #endif
