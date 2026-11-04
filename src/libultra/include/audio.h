@@ -514,6 +514,7 @@ enum {
 #define AL_FILTER_ADD_UPDATE 3
 #define AL_FILTER_STOP_VOICE 15
 #define AL_FILTER_START_VOICE 14
+#define AL_FILTER_START_VOICE_ALT 13
 #define AL_FILTER_SET_PITCH 7
 #define AL_FILTER_SET_VOLUME 11
 #define AL_FILTER_SET_PAN 12
@@ -796,6 +797,16 @@ void alSynFreeVoice(ALSynth *synthesizer, ALVoice *voice);
 
 /** @ghidraAddress USA: 0x80088a50 */
 void alSynStartVoice(ALSynth *synthesizer, ALVoice *voice, ALWaveTable *waveTable);
+
+/** @ghidraAddress USA: 0x80088ae0 */
+void alSynStartVoiceParams(ALSynth *synthesizer,
+                           ALVoice *voice,
+                           ALWaveTable *waveTable,
+                           f32 pitch,
+                           s16 volume,
+                           u8 pan,
+                           u8 effectMix,
+                           s32 microseconds);
 
 /** @ghidraAddress USA: 0x80088bd0 */
 void alSynSetPitch(ALSynth *synthesizer, ALVoice *voice, f32 pitchMultiplier);

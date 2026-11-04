@@ -303,6 +303,7 @@ synsetpitch
 synsetpriority
 synsetvol
 synstartvoice
+synstartvoiceparams
 synstopvoice
 taskthread
 textentry

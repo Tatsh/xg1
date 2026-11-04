@@ -527,6 +527,9 @@
   "src/libultra/audio/synstartvoice.c": {
     "alSynStartVoice": "0x80088a50"
   },
+  "src/libultra/audio/synstartvoiceparams.c": {
+    "alSynStartVoiceParams": "0x80088ae0"
+  },
   "src/libultra/audio/synstopvoice.c": {
     "alSynStopVoice": "0x800889d0"
   },
