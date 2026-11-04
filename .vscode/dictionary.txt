@@ -24,6 +24,7 @@ contgetread
 controllerpak
 controllerpakthread
 contstartquery
+contstartread
 copyend
 coss
 coveragerc

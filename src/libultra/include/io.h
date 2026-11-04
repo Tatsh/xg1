@@ -52,6 +52,11 @@ typedef struct {
     u32 pifstatus;
 } OSPifRam;
 
+typedef union {
+    OSPifRam packet;
+    u32 words[sizeof(OSPifRam) / sizeof(u32)];
+} ControllerPifRamBuffer;
+
 typedef struct {
     u8 nop;
     u8 txsize;
@@ -79,15 +84,20 @@ void osContGetReadData(OSContPad *pads);
 extern u8 g_bControllerChannelCount;
 
 #define CONT_CMD_REQUEST_STATUS 0
+#define CONT_CMD_READ_BUTTON 1
+#define CONT_CMD_NOP 0xFF
 
 /** @ghidraAddress USA: 0x801608c8 */
-extern OSPifRam g_adOsControllerPifRam;
+extern ControllerPifRamBuffer g_adOsControllerPifRam;
 
 /** @ghidraAddress USA: 0x80160908 */
 extern u8 g_bOsControllerLastCommand;
 
 /** @ghidraAddress USA: 0x8008ab58 */
 void __osPackRequestData(u8 command);
+
+/** @ghidraAddress USA: 0x8008a79c */
+void PackPifControllerReadCommands(void);
 
 /** @ghidraAddress USA: 0x8008a4c0 */
 s32 __osSiRawStartDma(s32 direction, void *dramAddress);

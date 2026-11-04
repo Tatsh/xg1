@@ -599,6 +599,9 @@
   "src/libultra/io/contstartquery.c": {
     "osContStartQuery": "0x8008a410"
   },
+  "src/libultra/io/contstartread.c": {
+    "osContStartReadData": "0x8008a630"
+  },
   "src/libultra/io/idchecksum.c": {
     "__osIdCheckSum": "0x8008ba3c"
   },
