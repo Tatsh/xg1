@@ -49,7 +49,7 @@ routine to the largest; partial progress is not completion of the game.
   size, and unrelated annotations. Verify the resulting layout after every structural change.
 - Replace placeholder names such as `FUN_*` and `DAT_*` with descriptive names only after verifying
   their purpose. Update the source, headers, symbol mappings, and callers together.
-- Record the evidence for corrections in `PROGRESS.md` or `.wiswa-ci/`, save the Ghidra program
+- Record the evidence for corrections in `.wiswa-ci/`, save the Ghidra program
   after each verified batch, and refresh the inventory when names or boundaries change.
 - Never modify ROM or instruction bytes to compensate for a reconstruction mismatch.
 
@@ -78,7 +78,7 @@ routine to the largest; partial progress is not completion of the game.
 - Treat every unrecovered range as unfinished reconstruction. Before adding or retaining an
   `unknown` field, investigate constructors, all readers and writers, callers, array strides,
   initial data, and relevant hardware formats. Record unresolved evidence and the next concrete
-  investigation in `PROGRESS.md` or `.wiswa-ci/`.
+  investigation in `.wiswa-ci/`.
 - Distinguish stored data from compiler alignment padding. Use natural C alignment for proven
   padding instead of dedicated fields, and verify offsets and total size with the N64 compiler.
   An unwritten range is not proof of padding. Preserve explicit storage when a binary format or
@@ -118,8 +118,11 @@ routine to the largest; partial progress is not completion of the game.
 - Run `.sbclaude-venv/bin/python -m unittest discover -s tests` after matching-tool changes.
 - Run `yarn format` and `yarn qa` after repository edits. Run the relevant cross build and exact
   byte comparisons after source, header, compiler-option, or symbol changes.
-- Append verified results and unresolved issues to `PROGRESS.md`. Preserve previous results as
-  historical records rather than replacing them with a more favourable status.
+- Update `PROGRESS.md` every commit with only the verified matched-routine completion percentage,
+  calculated as matched routines divided by the current ROM function inventory, to two decimal
+  places. Use a single top-level heading containing only the percentage. Do not add counts,
+  research notes, or per-commit prose. Store verification evidence, unresolved issues, and
+  research notes in `.wiswa-ci/`.
 - Commit small verified batches frequently, with signing and sign-off. Let pre-commit run and fix
   failures before retrying. Do not bypass hooks or push without a user instruction.
 - Follow [the commit skill](../skills/ci/SKILL.md) for component-based commit messages.
