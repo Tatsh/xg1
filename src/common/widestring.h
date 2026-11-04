@@ -12,6 +12,9 @@ void CopyWideString(u16 *destination, const u16 *source);
 /** @ghidraAddress USA: 0x800630c0 */
 void AppendWideString(u16 *destination, const u16 *source);
 
+/** @ghidraAddress USA: 0x800630fc */
+void CopyTextCodeUnitRange(u16 *destination, const u16 *source, u8 start, u8 end);
+
 /** @ghidraAddress USA: 0x80063158 */
 u16 GetWideStringLength(const u16 *string);
 

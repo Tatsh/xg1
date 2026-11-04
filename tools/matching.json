@@ -196,6 +196,7 @@
   },
   "src/common/widestring.c": {
     "AppendWideString": "0x800630c0",
+    "CopyTextCodeUnitRange": "0x800630fc",
     "CopyWideString": "0x80063090",
     "GetWideStringLength": "0x80063158",
     "SubstituteOneWideStringArgument": "0x8005da0c",

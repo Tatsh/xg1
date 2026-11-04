@@ -2928,3 +2928,20 @@ offsets 584 and 616 and the lifecycle helper's sentinel arguments require
 further caller and layout evidence before accepting a complete source
 declaration. Whole-game reconstruction and hardware execution remain
 unfinished.
+
+### Text code-unit range copying
+
+`CopyTextCodeUnitRange` matches all 92 bytes with default GCC settings.
+Instructions establish byte-sized start and end indices, a signed loop
+index, and a final zero code unit. Empty and reversed ranges produce an
+empty destination without reading the source. Copying proceeds forwards,
+including propagation through overlapping source and destination ranges.
+Ghidra had no recorded callers; its former zero-parameter signature now
+specifies both code-unit pointers and both byte indices. The corrected
+signature was read back and saved.
+
+Native checks under undefined-behaviour sanitisation pass 426,112 cases.
+Coverage includes every start/end pair in six source/destination placements,
+exact whole-buffer writes, and null sources for every empty or reversed
+range. Strict matching verifies 215 routines and 10,052 bytes. Hardware
+execution and the remaining game routines remain unverified.
