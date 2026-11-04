@@ -216,6 +216,7 @@ unmapvoice
 unrecovered
 vendored
 venv
+viblack
 viewoverlay
 vigetcontext
 visetevent

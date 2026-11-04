@@ -527,6 +527,9 @@
   "src/libultra/os/setglobalintmask.c": {
     "__osSetGlobalIntMask": "0x80091580"
   },
+  "src/libultra/vi/viblack.c": {
+    "osViBlack": "0x8008a2d0"
+  },
   "src/libultra/vi/vigetcontext.c": {
     "__osViGetCurrentContext": "0x80089ae0"
   },

@@ -50,6 +50,7 @@ typedef struct OSViContext {
 #define VI_STATE_MODE_UPDATED 0x0001
 #define VI_STATE_YSCALE_UPDATED 0x0004
 #define VI_STATE_BUFFER_UPDATED 0x0010
+#define VI_STATE_BLACK 0x0020
 
 /** @ghidraAddress USA: 0x8009a998 */
 extern OSViContext *g_pCurrentVideoContext;
@@ -71,5 +72,8 @@ void osViSetYScale(f32 scale);
 
 /** @ghidraAddress USA: 0x80089f20 */
 void osViSwapBuffer(void *frameBuffer);
+
+/** @ghidraAddress USA: 0x8008a2d0 */
+void osViBlack(u8 active);
 
 #endif
