@@ -51,6 +51,10 @@ typedef union {
 } Light;
 
 typedef struct {
+    Light l[2];
+} LookAt;
+
+typedef struct {
     Ambient a;
     Light l[NUMLIGHTS_7];
 } Lights7;

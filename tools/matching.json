@@ -404,6 +404,12 @@
   "src/libultra/gu/coss.c": {
     "coss": "0x8007c780"
   },
+  "src/libultra/gu/lookat.c": {
+    "guLookAt": "0x8007ca68"
+  },
+  "src/libultra/gu/lookatreflect.c": {
+    "guLookAtReflect": "0x8007cf20"
+  },
   "src/libultra/gu/mtxcatl.c": {
     "guMtxCatL": "0x8007d480"
   },

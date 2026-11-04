@@ -88,6 +88,8 @@ lensflare
 libc
 libultra
 libyaml
+lookat
+lookatreflect
 lookupvoice
 loopunroll
 lshift

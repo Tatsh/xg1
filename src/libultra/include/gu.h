@@ -1,7 +1,7 @@
 #ifndef XG1_GU_H
 #define XG1_GU_H
 
-#include "ultratypes.h"
+#include "gbi.h"
 
 enum { GU_QUARTER_TURN = 0x4000, GU_SINE_TABLE_SIZE = 1024, GU_SINE_ANGLE_SHIFT = 4 };
 
@@ -13,6 +13,56 @@ void guAlignF(f32 matrix[4][4], f32 angle, f32 x, f32 y, f32 z);
 
 /** @ghidraAddress USA: 0x8007c5b0 */
 void guAlign(u32 matrix[16], f32 angle, f32 x, f32 y, f32 z);
+
+/** @ghidraAddress USA: 0x8007c7b0 */
+void guLookAtF(f32 matrix[4][4],
+               f32 eyeX,
+               f32 eyeY,
+               f32 eyeZ,
+               f32 targetX,
+               f32 targetY,
+               f32 targetZ,
+               f32 upX,
+               f32 upY,
+               f32 upZ);
+
+/** @ghidraAddress USA: 0x8007ca68 */
+void guLookAt(u32 matrix[16],
+              f32 eyeX,
+              f32 eyeY,
+              f32 eyeZ,
+              f32 targetX,
+              f32 targetY,
+              f32 targetZ,
+              f32 upX,
+              f32 upY,
+              f32 upZ);
+
+/** @ghidraAddress USA: 0x8007cae0 */
+void guLookAtReflectF(f32 matrix[4][4],
+                      LookAt *reflection,
+                      f32 eyeX,
+                      f32 eyeY,
+                      f32 eyeZ,
+                      f32 targetX,
+                      f32 targetY,
+                      f32 targetZ,
+                      f32 upX,
+                      f32 upY,
+                      f32 upZ);
+
+/** @ghidraAddress USA: 0x8007cf20 */
+void guLookAtReflect(u32 matrix[16],
+                     LookAt *reflection,
+                     f32 eyeX,
+                     f32 eyeY,
+                     f32 eyeZ,
+                     f32 targetX,
+                     f32 targetY,
+                     f32 targetZ,
+                     f32 upX,
+                     f32 upY,
+                     f32 upZ);
 
 /** @ghidraAddress USA: 0x8007d570 */
 void guOrthoF(f32 matrix[4][4],
