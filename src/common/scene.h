@@ -5,6 +5,9 @@
 
 typedef struct SceneObject SceneObject;
 
+/** @ghidraAddress USA: 0x80095694 */
+extern s32 g_nSimulationTick;
+
 typedef void SceneObjectUpdate(SceneObject *object, SceneObject *previous);
 typedef void SceneObjectRender(const f32 cameraPosition[3], SceneObject *object, s32 viewIndex);
 

@@ -4,6 +4,30 @@
 #include "ultratypes.h"
 
 typedef struct SceneAnimationState SceneAnimationState;
+typedef struct SceneAnimationData SceneAnimationData;
+
+/* shortcut: fixed header only, extend before allocating, copying, or traversing slots. */
+struct SceneAnimationState {
+    SceneAnimationData *data;
+    u32 frame;
+    f32 frameFraction;
+    u32 frameCount;
+    u32 objectCount;
+};
+
+enum { SCENE_ANIMATION_REBUILD_SLOTS = 1 };
+
+/** @ghidraAddress USA: 0x800f669c */
+void AdvanceSceneAnimationState(SceneAnimationState *state, f32 frames);
+
+/** @ghidraAddress USA: 0x800f6558 */
+void SeekSceneAnimationFrame(SceneAnimationState *state, s32 frame, s32 rebuildSlots);
+
+/** @ghidraAddress USA: 0x800f20b0 */
+void UpdateStandaloneSceneAnimationPlayback(void);
+
+/** @ghidraAddress USA: 0x8010d370 */
+extern s32 g_nStandaloneAnimationTickDivider;
 
 typedef void (*SceneAnimationBackgroundRenderer)(s32 red, s32 green, s32 blue);
 

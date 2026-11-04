@@ -226,7 +226,8 @@
     "WriteInterfaceRenderMode": "0x80064c04"
   },
   "src/common/standaloneanimation.c": {
-    "StopStandaloneSceneAnimationPlayback": "0x800f2058"
+    "StopStandaloneSceneAnimationPlayback": "0x800f2058",
+    "UpdateStandaloneSceneAnimationPlayback": "0x800f20b0"
   },
   "src/common/stringutil.c": {
     "CompareAsciiStringsIgnoringCase": "0x800db2c4",
