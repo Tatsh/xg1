@@ -145,7 +145,10 @@ void guMtxF2L(const f32 source[4][4], u32 destination[16]);
 void guMtxIdent(u32 matrix[16]);
 
 /** @ghidraAddress USA: 0x8007c600 */
-f32 SquareRootFloat(f32 value);
+f32 sqrtf(f32 value);
+
+/** @ghidraAddress USA: 0x8007d4e0 */
+void guNormalize(f32 *x, f32 *y, f32 *z);
 
 /** @ghidraAddress USA: 0x8007d158 */
 void guMtxL2F(f32 destination[4][4], const u32 source[16]);

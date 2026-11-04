@@ -441,6 +441,9 @@
   "src/libultra/gu/mtxxfml.c": {
     "guMtxXFML": "0x8007d420"
   },
+  "src/libultra/gu/normalize.c": {
+    "guNormalize": "0x8007d4e0"
+  },
   "src/libultra/gu/ortho.c": {
     "guOrtho": "0x8007d6c4"
   },
@@ -466,7 +469,7 @@
     "sins": "0x8007dfb0"
   },
   "src/libultra/gu/sqrt.c": {
-    "SquareRootFloat": "0x8007c600"
+    "sqrtf": "0x8007c600"
   },
   "src/libultra/gu/translatef.c": {
     "guTranslateF": "0x8007e020"

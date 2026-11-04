@@ -1,5 +1,5 @@
 #include "gu.h"
 
-f32 SquareRootFloat(f32 value) {
+f32 sqrtf(f32 value) {
     return __builtin_sqrtf(value);
 }
