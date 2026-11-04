@@ -1,4 +1,5 @@
 add_library(xg1 OBJECT common/bootstrap.c common/controllerpak.c common/controllerpakthread.c common/font.c
+                      common/fontheight.c
                       common/framebuffertransition.c common/frontendexit.c
                       common/frontendstartup.c common/gamesave.c
                       common/graphicsmemory.c common/hooks.c common/hudvertex.c
@@ -28,6 +29,8 @@ if(CMAKE_CROSSCOMPILING)
                               common/presentation.c common/standaloneanimation.c
                               PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
+  set_source_files_properties(common/fontheight.c
+                              PROPERTIES COMPILE_OPTIONS "-fforce-addr;-fno-schedule-insns")
   set_source_files_properties(libultra/gu/sqrt.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-Wa,-O2")
   set_source_files_properties(libultra/vi/vigetcontext.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(n64/mfs.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")

@@ -53,6 +53,7 @@ fcntl
 ffast
 fforce
 filternew
+fontheight
 foxundermoon
 fpcsr
 framebuffertransition
@@ -75,6 +76,7 @@ heapinit
 hudvertex
 idchecksum
 initchanstate
+insns
 intr
 inttypes
 iwyu

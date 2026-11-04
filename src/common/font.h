@@ -3,6 +3,20 @@
 
 #include "gbi.h"
 
+#define FONT_DEFAULT_CHARACTER_SPACING (-2)
+#define FONT_SHADOW_HEIGHT_DIVISOR 8
+#define FONT_MIN_SHADOW_OFFSET 1
+#define FONT_MAX_SHADOW_OFFSET 3
+
+/** @ghidraAddress USA: 0x80175ff8 */
+extern s32 g_nFontPixelHeight;
+
+/** @ghidraAddress USA: 0x80175d40 */
+extern s32 g_nFontShadowOffset;
+
+/** @ghidraAddress USA: 0x80061c28 */
+void SetFontPixelHeight(u32 height);
+
 /** @ghidraAddress USA: 0x80062c80 */
 void EndFontRendering(Gfx **displayList);
 

@@ -111,3 +111,5 @@ g_wVehicleSelectionStatsSpriteHandle = 0x8017AA7A;
 g_nTournamentEntrantCount = 0x801682D0;
 g_nTournamentRosterEditAction = 0x8017AC00;
 g_adTournamentRosterMenuEntries = 0x8010D39C;
+g_nFontPixelHeight = 0x80175FF8;
+g_nFontShadowOffset = 0x80175D40;

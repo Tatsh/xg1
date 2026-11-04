@@ -20,6 +20,9 @@
     "SetFontLineSpacing": "0x80061cb8",
     "SetFontTextColor": "0x80061ccc"
   },
+  "src/common/fontheight.c": {
+    "SetFontPixelHeight": "0x80061c28"
+  },
   "src/common/framebuffertransition.c": {
     "SelectFramebufferTileTransition": "0x800ef650"
   },
