@@ -20,6 +20,9 @@ void SetFontPixelHeight(u32 height);
 /** @ghidraAddress USA: 0x80062c80 */
 void EndFontRendering(Gfx **displayList);
 
+/** @ghidraAddress USA: 0x80062e14 */
+void SetTextBatchRenderMode(Gfx **displayList, s32 antialiasing);
+
 /** @ghidraAddress USA: 0x80062ea0 */
 void FlushFontGlyphBatch(Gfx **displayList);
 

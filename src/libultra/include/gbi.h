@@ -81,6 +81,7 @@ typedef struct {
 #define IM_RD 0x40
 #define CLR_ON_CVG 0x80
 #define CVG_DST_WRAP 0x100
+#define CVG_DST_FULL 0x200
 #define CVG_DST_SAVE 0x300
 #define ZMODE_OPA 0
 #define FORCE_BL 0x4000
@@ -98,10 +99,15 @@ typedef struct {
 #define RM_CLD_SURF(cycle)                                                                         \
     (IM_RD | CVG_DST_SAVE | FORCE_BL | ZMODE_OPA |                                                 \
      GBL_c##cycle(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA))
+#define RM_XLU_SURF(cycle)                                                                         \
+    (IM_RD | CVG_DST_FULL | FORCE_BL | ZMODE_OPA |                                                 \
+     GBL_c##cycle(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA))
 #define G_RM_AA_XLU_SURF RM_AA_XLU_SURF(1)
 #define G_RM_AA_XLU_SURF2 RM_AA_XLU_SURF(2)
 #define G_RM_CLD_SURF RM_CLD_SURF(1)
 #define G_RM_CLD_SURF2 RM_CLD_SURF(2)
+#define G_RM_XLU_SURF RM_XLU_SURF(1)
+#define G_RM_XLU_SURF2 RM_XLU_SURF(2)
 
 #define gSPDisplayList(packet, list)                                                               \
     do {                                                                                           \

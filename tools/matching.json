@@ -21,7 +21,8 @@
     "SetFontCharacterSpacing": "0x80061ca0",
     "SetFontFamily": "0x80061c04",
     "SetFontLineSpacing": "0x80061cb8",
-    "SetFontTextColor": "0x80061ccc"
+    "SetFontTextColor": "0x80061ccc",
+    "SetTextBatchRenderMode": "0x80062e14"
   },
   "src/common/fontheight.c": {
     "SetFontPixelHeight": "0x80061c28"

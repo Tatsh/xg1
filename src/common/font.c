@@ -2,6 +2,16 @@
 
 #include "resource.h"
 
+void SetTextBatchRenderMode(Gfx **displayList, s32 antialiasing) {
+    FlushFontGlyphBatch(displayList);
+    gDPPipeSync((*displayList)++);
+    if (antialiasing) {
+        gDPSetRenderMode((*displayList)++, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
+    } else {
+        gDPSetRenderMode((*displayList)++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+    }
+}
+
 void EndFontRendering(Gfx **displayList) {
     FlushFontGlyphBatch(displayList);
     gDPPipeSync((*displayList)++);
