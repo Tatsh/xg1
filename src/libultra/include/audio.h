@@ -440,6 +440,8 @@ enum { AL_FILTER_AUX_BUS = 6, AL_FILTER_MAIN_BUS = 7 };
 #define AL_FILTER_ADD_SOURCE 2
 #define AL_FILTER_ADD_UPDATE 3
 #define AL_FILTER_STOP_VOICE 15
+#define AL_FILTER_SET_PITCH 7
+#define AL_FILTER_SET_PAN 12
 
 /** @ghidraAddress USA: 0x80085724 */
 void alMainBusNew(ALBusFilter *bus, ALFilter **sources, s32 capacity);
@@ -613,6 +615,12 @@ void _collectPVoices(ALSynth *synthesizer);
 
 /** @ghidraAddress USA: 0x800889d0 */
 void alSynStopVoice(ALSynth *synthesizer, ALVoice *voice);
+
+/** @ghidraAddress USA: 0x80088bd0 */
+void alSynSetPitch(ALSynth *synthesizer, ALVoice *voice, f32 pitchMultiplier);
+
+/** @ghidraAddress USA: 0x80088da0 */
+void alSynSetPan(ALSynth *synthesizer, ALVoice *voice, u8 pan);
 
 typedef struct ALSynthConfig ALSynthConfig;
 

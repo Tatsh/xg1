@@ -398,6 +398,12 @@
   "src/libultra/audio/synaddplayer.c": {
     "alSynAddPlayer": "0x800888d0"
   },
+  "src/libultra/audio/synsetpan.c": {
+    "alSynSetPan": "0x80088da0"
+  },
+  "src/libultra/audio/synsetpitch.c": {
+    "alSynSetPitch": "0x80088bd0"
+  },
   "src/libultra/audio/synsetpriority.c": {
     "alSynSetPriority": "0x80088e30"
   },

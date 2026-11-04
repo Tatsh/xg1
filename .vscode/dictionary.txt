@@ -226,6 +226,8 @@ sustrel
 syms
 symtab
 synaddplayer
+synsetpan
+synsetpitch
 synsetpriority
 synstopvoice
 textentry
