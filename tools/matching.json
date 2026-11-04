@@ -90,6 +90,10 @@
   },
   "src/common/menuentry.c": {
     "GetSelectedMenuEntryIndex": "0x8006f1f8",
+    "ScoreCardinalMenuCandidateDown": "0x800705fc",
+    "ScoreCardinalMenuCandidateLeft": "0x80070594",
+    "ScoreCardinalMenuCandidateRight": "0x8007052c",
+    "ScoreCardinalMenuCandidateUp": "0x80070664",
     "SelectMenuEntryByIndex": "0x8006f230"
   },
   "src/common/menuhooks.c": {
