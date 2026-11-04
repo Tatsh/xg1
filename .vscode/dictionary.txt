@@ -71,6 +71,7 @@ gameevent
 gameoptions
 gamesave
 getthreadpri
+gettime
 ghidra
 globl
 gprof

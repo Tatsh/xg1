@@ -577,6 +577,9 @@
   "src/libultra/os/getthreadpri.c": {
     "osGetThreadPri": "0x80089980"
   },
+  "src/libultra/os/gettime.c": {
+    "osGetTime": "0x8007f190"
+  },
   "src/libultra/os/resetglobalintmask.c": {
     "__osResetGlobalIntMask": "0x80091520"
   },

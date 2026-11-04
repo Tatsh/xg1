@@ -1,5 +1,7 @@
 /* Addresses recovered from the USA ROM disassembly. */
 g_wProceduralMenuBackgroundHandle = 0x8017ABF8;
+g_qwOsCurrentTime = 0x8015F628;
+g_dwOsBaseCounter = 0x8015F630;
 g_pScenePlaylistSoundChannels = 0x8017A928;
 g_adGameOptionsMenuEntries = 0x80096858;
 g_wGameOptionsLanguageTextureHandle = 0x8015D36C;

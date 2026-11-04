@@ -157,6 +157,15 @@ void __osRestoreInt(u32 mask);
 /** @ghidraAddress USA: 0x8007f220 */
 u32 osGetCount(void);
 
+/** @ghidraAddress USA: 0x8007f190 */
+OSTime osGetTime(void);
+
+/** @ghidraAddress USA: 0x8015f628 */
+extern OSTime g_qwOsCurrentTime;
+
+/** @ghidraAddress USA: 0x8015f630 */
+extern u32 g_dwOsBaseCounter;
+
 /** @ghidraAddress USA: 0x8007fec0 */
 void __osSetCompare(u32 value);
 
