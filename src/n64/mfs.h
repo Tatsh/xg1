@@ -18,6 +18,12 @@ u32 ReadMfsCmdReg(volatile u32 *reg);
 /** @ghidraAddress USA: 0x800751f4 */
 u32 ReadPiMappedByte(volatile u8 *address);
 
+/** @ghidraAddress USA: 0x80075460 */
+void WritePiMappedByte(volatile u8 *address, u32 value);
+
+/** @ghidraAddress USA: 0x80075690 */
+void CopyBetweenPiMappedByteRanges(volatile u8 *destination, volatile u8 *source, u32 count);
+
 /** @ghidraAddress USA: 0x80075310 */
 void StoreByteThroughAlignedRamWord(u8 *address, u32 value);
 

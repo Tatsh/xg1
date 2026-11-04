@@ -115,6 +115,7 @@ packedgeometry
 persp
 pfsselectbank
 pibyte
+pibytecopy
 picreateaccessqueue
 pigetaccess
 pigetcmdq
