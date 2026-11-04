@@ -176,6 +176,7 @@ picreateaccessqueue
 pifstatus
 pigetaccess
 pigetcmdq
+pirawdma
 pirawread
 pirelaccess
 polef

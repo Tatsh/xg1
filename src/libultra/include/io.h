@@ -173,6 +173,10 @@ s32 __osSpRawStartDma(s32 direction, u32 spAddress, void *dramAddress, u32 size)
 extern u8 g_bAiDmaAddressAdjustmentPending;
 
 #define PI_STATUS_REG (*(volatile u32 *)0xA4600010)
+#define PI_DRAM_ADDR_REG (*(volatile u32 *)0xA4600000)
+#define PI_CART_ADDR_REG (*(volatile u32 *)0xA4600004)
+#define PI_RD_LEN_REG (*(volatile u32 *)0xA4600008)
+#define PI_WR_LEN_REG (*(volatile u32 *)0xA460000C)
 #define PI_STATUS_DMA_BUSY 0x01
 #define PI_STATUS_IO_BUSY 0x02
 #define SP_PC_REG (*(volatile u32 *)0xA4080000)
@@ -244,8 +248,11 @@ s32 __osSiRawReadIo(u32 deviceAddress, u32 *value);
 /** @ghidraAddress USA: 0x80090120 */
 s32 osPiRawReadIo(u32 deviceOffset, u32 *value);
 
+/** @ghidraAddress USA: 0x80090310 */
+s32 osPiRawStartDma(s32 direction, u32 deviceAddress, void *dramAddress, u32 size);
+
 /** @ghidraAddress USA: 0x80000308 */
-extern u32 g_dwRomBaseAddress;
+extern void *g_pRomBaseAddress;
 
 /** @ghidraAddress USA: 0x8008a604 */
 void __osSiRelAccess(void);

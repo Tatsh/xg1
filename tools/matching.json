@@ -652,6 +652,9 @@
   "src/libultra/io/pigetcmdq.c": {
     "osPiGetCmdQueue": "0x800919e0"
   },
+  "src/libultra/io/pirawdma.c": {
+    "osPiRawStartDma": "0x80090310"
+  },
   "src/libultra/io/pirawread.c": {
     "osPiRawReadIo": "0x80090120"
   },
