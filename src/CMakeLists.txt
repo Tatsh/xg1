@@ -83,6 +83,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/audio/synsetvol.c
                 libultra/audio/unlink.c libultra/audio/unmapvoice.c libultra/audio/voiceeventdelay.c
                 libultra/audio/voicepan.c libultra/audio/voicequeue.c libultra/audio/voicevolume.c
+                libultra/audio/voiceneedsnotekill.c
                 libultra/gu/align.c libultra/gu/coss.c libultra/gu/lookat.c
                 libultra/gu/lookatreflect.c
                 libultra/gu/mtxcatl.c libultra/gu/mtxident.c
@@ -161,6 +162,7 @@ set_source_files_properties(libultra/gu/align.c libultra/gu/lookat.c libultra/gu
                             libultra/gu/rotaterpy.c libultra/gu/scale.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 set_source_files_properties(libultra/audio/cspsetbank.c libultra/audio/cspsetchlpriority.c
+                            libultra/audio/voiceneedsnotekill.c
                             libultra/audio/resamplenew.c libultra/audio/envmixernew.c
                             libultra/audio/savepull.c
                             libultra/audio/cspsetseq.c

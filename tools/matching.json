@@ -476,6 +476,9 @@
   "src/libultra/audio/voiceeventdelay.c": {
     "__vsDelta": "0x80082780"
   },
+  "src/libultra/audio/voiceneedsnotekill.c": {
+    "__voiceNeedsNoteKill": "0x80082958"
+  },
   "src/libultra/audio/voicepan.c": {
     "__vsPan": "0x80082bc4"
   },

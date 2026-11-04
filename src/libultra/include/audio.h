@@ -211,6 +211,7 @@ enum { AL_EVENT_QUEUE_EMPTY = -1 };
 
 enum {
     AL_SEQ_REF_EVT = 0,
+    AL_NOTE_END_EVT = 5,
     AL_SEQP_VOL_EVT = 10,
     AL_SEQP_PRIORITY_EVT = 12,
     AL_SEQP_SEQ_EVT = 13,
@@ -392,6 +393,9 @@ ALSequenceVoice *__mapVoice(ALSeqPlayer *player, u8 key, u8 velocity, u8 channel
 
 /** @ghidraAddress USA: 0x80082c0c */
 ALSequenceVoice *__lookupVoice(ALSeqPlayer *player, u8 key, u8 channel);
+
+/** @ghidraAddress USA: 0x80082958 */
+char __voiceNeedsNoteKill(ALSeqPlayer *player, ALVoice *voice, s32 killTime);
 
 /** @ghidraAddress USA: 0x80082780 */
 s32 __vsDelta(ALSequenceVoice *voice, s32 currentMicroseconds);

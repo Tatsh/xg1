@@ -290,6 +290,7 @@ visetmode
 visety
 viswapbuf
 voiceeventdelay
+voiceneedsnotekill
 voicepan
 voicequeue
 voicevolume
