@@ -2600,3 +2600,38 @@ both inspected call sites establish those registers explicitly. Recovering
 its original compilation unit and private calling convention remains
 necessary before accepting ordinary C with matching argument placement.
 Parameter-update records still have an unrecovered payload.
+
+### Complete synthesizer parameter updates
+
+All nine callers of `AllocateSynthParameterUpdate` and the envelope mixer
+account for the 28-byte update record. Source now represents the next link,
+sample time, message type, signed unity-pitch halfword, and sixteen-byte
+payload union. Payload variants describe pitch, pan, effects mix, physical
+voice recycling, wavetable starts, volume ramps, and combined start
+parameters. Combined starts include pitch, halfword volume, byte pan and
+effects mix, ramp duration in samples, and the wavetable pointer. Volume-only
+messages widen their volume into a word and use a separate sample-duration
+word. These widths follow actual producer stores and consumer loads.
+
+The unity-pitch halfword is stored data used by both start forms, rather
+than alignment padding. Message tags from all inspected producers resolve
+to the expected eight paths in the mixer dispatch table. Queue insertion
+and removal access the shared link and sample-time fields. Driver creation
+allocates and links update records at a stride of 28 bytes. No byte range
+remains unresolved in the accepted audio header; incomplete pointer targets
+still require their separate reconstruction before allocation or access.
+
+Ghidra's generic integer union member now has its pan meaning, with a
+separate effects-mix view. Nested start and volume types correspond to
+source, and unity pitch has the signed type used by the consumer. Natural
+alignment preserves every offset and extent. Existing record annotations
+were verified unchanged, final layouts read back, and the program saved.
+IDO assertions verify the complete record and every payload member offset.
+
+Strict matching still verifies 202 routines and 8,904 bytes after replacing
+the last opaque update range. Native checks under undefined-behaviour
+sanitisation pass for 18,432 pool operations across every subset of eight
+nodes and eight list rotations. They verify allocation order, empty pools,
+link clearing, reverse-order recycling, untouched payload bytes, unchanged
+driver fields, and allocation guards. Actual message execution and RSP
+mixing remain untested.

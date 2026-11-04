@@ -327,9 +327,36 @@ s32 CalculateSequenceVoiceEventDelay(ALSequenceVoice *voice, s32 currentMicrosec
 /** @ghidraAddress USA: 0x80082bc4 */
 u8 CalculateSequenceVoicePan(ALSequenceVoice *voice, ALSeqPlayer *player);
 
+typedef struct {
+    s32 volume;
+    s32 rampSamples;
+} ALVoiceVolumeRamp;
+
+typedef struct {
+    f32 pitch;
+    s16 volume;
+    u8 pan;
+    u8 effectMix;
+    s32 rampSamples;
+    ALWaveTable *waveTable;
+} ALVoiceStartParameters;
+
+typedef union {
+    f32 pitch;
+    s32 pan;
+    s32 effectMix;
+    ALPhysicalVoice *physicalVoice;
+    ALWaveTable *waveTable;
+    ALVoiceVolumeRamp volumeRamp;
+    ALVoiceStartParameters start;
+} ALVoiceUpdatePayload;
+
 typedef struct ALVoiceUpdate {
     struct ALVoiceUpdate *next;
-    u8 unknown[24]; /* +0x04: array stride is 28 bytes. */
+    s32 sampleTime;
+    u16 type;
+    s16 unityPitch;
+    ALVoiceUpdatePayload payload;
 } ALVoiceUpdate;
 
 /** @ghidraAddress USA: 0x80085110 */
