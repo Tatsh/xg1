@@ -2291,3 +2291,37 @@ lowering recovered. Audio bus constructors need verified filter-kind
 constants and callback types. Sprite batch argument consumers, translation
 stack layout, sound event types, portal endpoint types, roster menu entries,
 and the flare pool still require the evidence recorded in earlier entries.
+
+### Fixed-point matrix concatenation wrapper
+
+`guMtxCatL` converts each input matrix to a distinct local float matrix,
+concatenates the float matrices into a third local matrix, then converts
+the product into the requested fixed-point destination. Both conversions
+precede output writes. Inspected callers include a destination equal to
+the first input. Each local matrix comprises sixteen floats, matching
+the original three 64-byte stack ranges. Existing Ghidra signatures for
+the wrapper and conversion and multiplication helpers were inspected;
+their argument directions, widths, and void results already correspond
+to the instructions and were preserved.
+
+The IDO `-O1` candidate had the correct 88-byte size but different argument
+spill scheduling. IDO `-O2` matches every original byte after resolving
+helper addresses. Strict matching verifies 194 routines and 8,260 bytes.
+Native checks under undefined-behaviour sanitisation pass for 1,280 cases
+across every alias partition of the three arguments and 256 input seeds.
+Helper spies verify four calls in order, distinct temporary matrices,
+all intermediate bit patterns, the final output pointer, unchanged inputs,
+and guards. Actual matrix arithmetic in the unreconstructed helpers remains
+untested by the wrapper fixture.
+
+Further probing identifies the MIDI tick converter's required intermediate
+float conversion for the signed division field. The denominator promotes
+that float to double before multiplication by one million; the numerator
+multiplies signed ticks and unsigned tempo as floats before promotion.
+A standalone IDO `-O2` link reproduces all 84 instruction bytes and the
+eight-byte double constant at `0x8004ce50`. The natural literal expression
+remains in `.wiswa-ci/seqtickstime-probe.c`, outside accepted source, until
+the original literal-pool layout can be integrated and verified through
+the production build and matcher. Its first candidate omitted the division
+field's float conversion and failed at 80 bytes. No matcher behaviour or
+reference bytes were changed for either probe.

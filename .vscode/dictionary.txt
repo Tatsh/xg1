@@ -95,6 +95,7 @@ mesg
 mfsread
 mktemp
 modelview
+mtxcatl
 mtxident
 nege
 neighbor
@@ -149,6 +150,7 @@ scorepickup
 seqfilenew
 seqgetloc
 seqsetloc
+seqtickstime
 setglobalintmask
 setjmp
 shellcheck

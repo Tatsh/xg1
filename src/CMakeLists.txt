@@ -43,7 +43,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/audio/sndpsetpriority.c libultra/audio/sndpsetsound.c
                 libultra/audio/synsetpriority.c libultra/audio/unlink.c libultra/audio/voiceeventdelay.c
                 libultra/audio/voicequeue.c
-                libultra/gu/align.c libultra/gu/coss.c libultra/gu/mtxident.c
+                libultra/gu/align.c libultra/gu/coss.c libultra/gu/mtxcatl.c libultra/gu/mtxident.c
                 libultra/gu/rotate.c libultra/gu/rotaterpy.c
                 libultra/gu/scale.c libultra/gu/scalef.c libultra/gu/translatef.c
                 libultra/io/aidevicebusy.c libultra/io/contgetquery.c
@@ -74,7 +74,8 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/busparam.
                             libultra/audio/synsetpriority.c libultra/audio/unlink.c
                             libultra/audio/voiceeventdelay.c
                             libultra/audio/voicequeue.c
-                            libultra/gu/coss.c libultra/gu/scalef.c libultra/gu/translatef.c
+                            libultra/gu/coss.c libultra/gu/mtxcatl.c
+                            libultra/gu/scalef.c libultra/gu/translatef.c
                             libultra/libc/copyend.c
                             libultra/libc/strchr.c libultra/libc/strlen.c libultra/os/getthreadpri.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O2)

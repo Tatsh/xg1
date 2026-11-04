@@ -289,6 +289,9 @@
   "src/libultra/gu/coss.c": {
     "coss": "0x8007c780"
   },
+  "src/libultra/gu/mtxcatl.c": {
+    "guMtxCatL": "0x8007d480"
+  },
   "src/libultra/gu/mtxident.c": {
     "guMtxIdent": "0x8007d128"
   },
