@@ -506,6 +506,9 @@
   "src/libultra/vi/vigetcontext.c": {
     "__osViGetCurrentContext": "0x80089ae0"
   },
+  "src/libultra/vi/visetevent.c": {
+    "osViSetEvent": "0x80089af0"
+  },
   "src/libultra/vi/visetmode.c": {
     "osViSetMode": "0x80089b60"
   },

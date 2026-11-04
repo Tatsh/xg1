@@ -60,6 +60,9 @@ extern OSViContext *g_pViNextContext;
 /** @ghidraAddress USA: 0x80089ae0 */
 OSViContext *__osViGetCurrentContext(void);
 
+/** @ghidraAddress USA: 0x80089af0 */
+void osViSetEvent(OSMesgQueue *queue, OSMesg message, u32 retraceCount);
+
 /** @ghidraAddress USA: 0x80089b60 */
 void osViSetMode(OSViMode *mode);
 
