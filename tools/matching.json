@@ -335,6 +335,9 @@
   "src/libultra/audio/mapvoice.c": {
     "__mapVoice": "0x80082c80"
   },
+  "src/libultra/audio/resetperfchanstate.c": {
+    "__resetPerfChanState": "0x80082644"
+  },
   "src/libultra/audio/savenew.c": {
     "alSaveNew": "0x800856e0"
   },

@@ -65,6 +65,7 @@ freeparam
 frontendexit
 frontendstartup
 funcs
+fxmix
 fxparam
 gameevent
 gameoptions
@@ -151,6 +152,7 @@ reflow
 rendermode
 resampler
 resetglobalintmask
+resetperfchanstate
 ripgreprc
 rodata
 romdma

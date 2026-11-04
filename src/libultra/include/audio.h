@@ -372,6 +372,10 @@ s32 __vsDelta(ALSequenceVoice *voice, s32 currentMicroseconds);
 #define AL_PAN_LEFT 0
 #define AL_PAN_CENTER 64
 #define AL_PAN_RIGHT 127
+#define AL_VOL_FULL 127
+#define AL_DEFAULT_FXMIX 0
+#define AL_DEFAULT_PRIORITY 5
+#define AL_FX_NONE 0
 
 /** @ghidraAddress USA: 0x80082bc4 */
 u8 __vsPan(ALSequenceVoice *voice, ALSeqPlayer *player);
