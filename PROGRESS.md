@@ -2176,3 +2176,40 @@ layer records. Two negative-count checks find a descriptor in the last valid
 layer, and a final empty-stack check also passes. A negative-count scan without
 a matching descriptor would exceed valid storage and remains untested. Original instructions
 and matching checks were preserved.
+
+### Floating-point scale matrix
+
+`guScaleF` calls `guMtxIdentF`, writes the three supplied scales to the
+first three diagonal elements, and explicitly restores the final diagonal
+element to one. The complete sixteen-float matrix representation and
+existing source prototype already cover every accessed element. Ghidra's
+four-argument signature was inspected and preserved. The 84-byte body
+matches at IDO MIPS II `-O2`; the first `-O1` candidate used repeated matrix
+pointer loads and compiled to 100 bytes. `-O3` also matches the standalone
+candidate, but the accepted source uses the lower verified setting.
+
+Strict matching verifies 190 routines and 7,920 bytes. Native checks under
+undefined-behaviour sanitisation cover 1,024 cases with all combinations
+of eight float patterns on three axes. They verify one identity-helper
+call, the exact destination pointer, each diagonal bit pattern, a final
+diagonal of one, all remaining matrix entries, and allocation guards.
+Half the cases use an ordinary identity helper result; half use distinct
+sentinels in all elements to verify the exact write set, including the
+otherwise redundant final diagonal store. Inputs include signed zero,
+unit scales, a subnormal, infinities, and a quiet NaN. Actual RSP matrix
+consumption remains untested.
+
+The fixed-point translation wrapper remains pending. Its natural local
+matrix candidate compiles to 84 bytes at `-O2` and `-O3`, but the original
+uses sixteen more stack bytes and different stack offsets. The `-O1`
+candidate compiles to 96 bytes. No unused local storage was added solely
+to force the original frame size.
+
+The preceding batched-sprite initializer enables texture perspective,
+sets the existing quad flag, and stores its second argument. All inspected
+callers pass zero. Its stored argument word currently has only direct
+write references in the generated sprite assembly. Alias-based reads
+still need investigation before assigning a stronger semantic identifier.
+The following interface-mode writer also needs its two render-mode values
+decoded into SDK flags; the packet cursor intentionally advances for the
+pipe sync but not for the mode packet. Both remain in the size-ordered queue.

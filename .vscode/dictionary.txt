@@ -138,6 +138,7 @@ rshift
 savenew
 saveparam
 sbclaude
+scalef
 sceneanimation
 scenehooks
 schemafile

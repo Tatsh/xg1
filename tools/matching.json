@@ -297,6 +297,9 @@
   "src/libultra/gu/scale.c": {
     "guScale": "0x8007dda4"
   },
+  "src/libultra/gu/scalef.c": {
+    "guScaleF": "0x8007dd50"
+  },
   "src/libultra/gu/sqrt.c": {
     "SquareRootFloat": "0x8007c600"
   },
