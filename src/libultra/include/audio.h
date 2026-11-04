@@ -347,7 +347,7 @@ struct ALSequenceVoice {
     u8 key;
     u8 velocity;
     u8 envelopePhase;
-    u8 sustainState;
+    u8 phase;
     u8 tremoloVolume;
     u8 oscillatorFlags;
 };
@@ -357,6 +357,12 @@ void __unmapVoice(ALSeqPlayer *player, ALVoice *voice);
 
 /** @ghidraAddress USA: 0x80082c80 */
 ALSequenceVoice *__mapVoice(ALSeqPlayer *player, u8 key, u8 velocity, u8 channel);
+
+#define AL_PHASE_RELEASE 3
+#define AL_PHASE_SUSTREL 4
+
+/** @ghidraAddress USA: 0x80082c0c */
+ALSequenceVoice *__lookupVoice(ALSeqPlayer *player, u8 key, u8 channel);
 
 /** @ghidraAddress USA: 0x80082780 */
 s32 __vsDelta(ALSequenceVoice *voice, s32 currentMicroseconds);

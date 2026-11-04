@@ -85,6 +85,7 @@ lensflare
 libc
 libultra
 libyaml
+lookupvoice
 loopunroll
 lshift
 lzhuf
@@ -202,6 +203,7 @@ strchr
 stringutil
 subalign
 sumcalc
+sustrel
 syms
 symtab
 synaddplayer

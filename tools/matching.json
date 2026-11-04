@@ -301,6 +301,9 @@
   "src/libultra/audio/link.c": {
     "alLink": "0x80080290"
   },
+  "src/libultra/audio/lookupvoice.c": {
+    "__lookupVoice": "0x80082c0c"
+  },
   "src/libultra/audio/mainbusnew.c": {
     "alMainBusNew": "0x80085724"
   },
