@@ -22,6 +22,28 @@ void DrawVerticalViewportDivider(void) {
     gDPFillRectangle(g_pGraphicsCommandWriteCursor++, 159, 0, 160, 240);
 }
 
+void DrawFourViewportDividers(void) {
+    gDPPipeSync(g_pGraphicsCommandWriteCursor++);
+    gDPSetCycleType(g_pGraphicsCommandWriteCursor++, G_CYC_FILL);
+    gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
+    gDPPipeSync(g_pGraphicsCommandWriteCursor++);
+    gDPSetFillColor(g_pGraphicsCommandWriteCursor++,
+                    (GPACK_RGBA5551(0, 0, 0, 1) << 16) | GPACK_RGBA5551(0, 0, 0, 1));
+    gDPFillRectangle(g_pGraphicsCommandWriteCursor++, 0, 119, 320, 120);
+    gDPFillRectangle(g_pGraphicsCommandWriteCursor++, 159, 0, 160, 240);
+}
+
+void DrawHorizontalSplitAndLowerDivider(void) {
+    gDPPipeSync(g_pGraphicsCommandWriteCursor++);
+    gDPSetCycleType(g_pGraphicsCommandWriteCursor++, G_CYC_FILL);
+    gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
+    gDPPipeSync(g_pGraphicsCommandWriteCursor++);
+    gDPSetFillColor(g_pGraphicsCommandWriteCursor++,
+                    (GPACK_RGBA5551(0, 0, 0, 1) << 16) | GPACK_RGBA5551(0, 0, 0, 1));
+    gDPFillRectangle(g_pGraphicsCommandWriteCursor++, 0, 119, 320, 120);
+    gDPFillRectangle(g_pGraphicsCommandWriteCursor++, 159, 120, 160, 240);
+}
+
 void SetCameraViewOverlayColor(s32 red, s32 green, s32 blue, s32 opacity) {
     g_bViewportAccumulatedFlashRed = red;
     g_bViewportAccumulatedFlashGreen = green;

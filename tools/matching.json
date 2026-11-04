@@ -287,6 +287,8 @@
     "ReleaseVehicleSelectionScreen": "0x800e743c"
   },
   "src/common/viewoverlay.c": {
+    "DrawFourViewportDividers": "0x8006a7f4",
+    "DrawHorizontalSplitAndLowerDivider": "0x8006aa68",
     "DrawHorizontalViewportDivider": "0x8006a6a0",
     "DrawVerticalViewportDivider": "0x8006a748",
     "SetCameraViewOverlayColor": "0x8006b184"

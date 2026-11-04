@@ -24,4 +24,10 @@ void DrawHorizontalViewportDivider(void);
 /** @ghidraAddress USA: 0x8006a748 */
 void DrawVerticalViewportDivider(void);
 
+/** @ghidraAddress USA: 0x8006a7f4 */
+void DrawFourViewportDividers(void);
+
+/** @ghidraAddress USA: 0x8006aa68 */
+void DrawHorizontalSplitAndLowerDivider(void);
+
 #endif
