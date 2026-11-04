@@ -2213,3 +2213,24 @@ still need investigation before assigning a stronger semantic identifier.
 The following interface-mode writer also needs its two render-mode values
 decoded into SDK flags; the packet cursor intentionally advances for the
 pipe sync but not for the mode packet. Both remain in the size-ordered queue.
+
+### Interface render-mode packets
+
+`WriteInterfaceRenderMode` emits a pipe sync followed by a render-mode packet.
+A nonzero argument selects `G_RM_AA_XLU_SURF` and its second-cycle counterpart;
+zero selects `G_RM_CLD_SURF` and its second-cycle counterpart. The
+[SDK graphics header](https://ultra64.ca/files/documentation/online-manuals/man/header/gbi.htm)
+defines the coverage, blending, and mode flags composing both original words.
+The cloud-surface mode uses saved coverage. The display-list cursor advances
+past the pipe sync but remains on the render-mode packet, so a consecutive
+call overwrites the preceding mode packet with its pipe sync. Source preserves
+the original cursor behaviour.
+
+Strict matching verifies 191 routines and 8,004 bytes. Native checks under
+undefined-behaviour sanitisation exercise 340 calls across zero, all-set,
+and individual-bit argument patterns, five cursor positions, and consecutive
+calls. Assertions verify both packet words, cursor advancement, overwritten
+packets, surrounding guards, and preserved palette and quad globals. Ghidra's
+previously undefined signature now has a display-list cursor, integer mode
+selector, and void return. The correction was read back and the program saved.
+Actual RDP execution remains untested.

@@ -5,6 +5,9 @@
 
 typedef struct SpriteFrame SpriteFrame;
 
+/** @ghidraAddress USA: 0x80064c04 */
+void WriteInterfaceRenderMode(Gfx **displayList, s32 antialias);
+
 /** @ghidraAddress USA: 0x80096600 */
 extern Gfx g_adSpriteDrawingSetupDisplayList[7];
 

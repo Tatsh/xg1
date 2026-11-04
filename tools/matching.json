@@ -159,7 +159,8 @@
     "EndSpriteRendering": "0x80064b28",
     "RenderSpriteWithAxisScales": "0x80066038",
     "RenderSpriteWithUniformScale": "0x80066078",
-    "UseSpriteTextureRectangleRendering": "0x80064b64"
+    "UseSpriteTextureRectangleRendering": "0x80064b64",
+    "WriteInterfaceRenderMode": "0x80064c04"
   },
   "src/common/stringutil.c": {
     "GetStringSizeIncludingTerminator": "0x80075d94"

@@ -26,9 +26,37 @@ typedef union Vtx {
 #define G_MTX_MODELVIEW 0
 #define G_RDPPIPESYNC 0xE7
 #define G_SETOTHERMODE_H 0xBA
+#define G_SETOTHERMODE_L 0xB9
+#define G_MDSFT_RENDERMODE 3
 #define G_MDSFT_TEXTPERSP 19
 #define G_TP_NONE 0
 #define G_TP_PERSP (1U << G_MDSFT_TEXTPERSP)
+
+#define AA_EN 0x8
+#define IM_RD 0x40
+#define CLR_ON_CVG 0x80
+#define CVG_DST_WRAP 0x100
+#define CVG_DST_SAVE 0x300
+#define ZMODE_OPA 0
+#define FORCE_BL 0x4000
+#define G_BL_CLR_IN 0
+#define G_BL_CLR_MEM 1
+#define G_BL_A_IN 0
+#define G_BL_1MA 0
+#define GBL_c1(a, b, c, d)                                                                         \
+    (((u32)(a) << 30) | ((u32)(b) << 26) | ((u32)(c) << 22) | ((u32)(d) << 18))
+#define GBL_c2(a, b, c, d)                                                                         \
+    (((u32)(a) << 28) | ((u32)(b) << 24) | ((u32)(c) << 20) | ((u32)(d) << 16))
+#define RM_AA_XLU_SURF(cycle)                                                                      \
+    (AA_EN | IM_RD | CVG_DST_WRAP | CLR_ON_CVG | FORCE_BL | ZMODE_OPA |                            \
+     GBL_c##cycle(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA))
+#define RM_CLD_SURF(cycle)                                                                         \
+    (IM_RD | CVG_DST_SAVE | FORCE_BL | ZMODE_OPA |                                                 \
+     GBL_c##cycle(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA))
+#define G_RM_AA_XLU_SURF RM_AA_XLU_SURF(1)
+#define G_RM_AA_XLU_SURF2 RM_AA_XLU_SURF(2)
+#define G_RM_CLD_SURF RM_CLD_SURF(1)
+#define G_RM_CLD_SURF2 RM_CLD_SURF(2)
 
 #define gSPDisplayList(packet, list)                                                               \
     do {                                                                                           \
@@ -56,6 +84,14 @@ typedef union Vtx {
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = ((u32)G_SETOTHERMODE_H << 24) | (G_MDSFT_TEXTPERSP << 8) | 1;               \
         _g->words.w1 = (mode);                                                                     \
+    } while (0)
+
+#define gDPSetRenderMode(packet, firstCycle, secondCycle)                                          \
+    do {                                                                                           \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 =                                                                             \
+            ((u32)G_SETOTHERMODE_L << 24) | (G_MDSFT_RENDERMODE << 8) | (32 - G_MDSFT_RENDERMODE); \
+        _g->words.w1 = (firstCycle) | (secondCycle);                                               \
     } while (0)
 
 #endif

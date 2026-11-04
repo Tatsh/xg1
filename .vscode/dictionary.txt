@@ -130,6 +130,7 @@ rdppipesync
 readback
 recomp
 reflow
+rendermode
 ripgreprc
 rodata
 rotaterpy
@@ -208,4 +209,5 @@ worktrees
 writeback
 xrefs
 zizmor
+zmode
 Ångström

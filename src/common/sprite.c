@@ -1,5 +1,14 @@
 #include "sprite.h"
 
+void WriteInterfaceRenderMode(Gfx **displayList, s32 antialias) {
+    gDPPipeSync((*displayList)++);
+    if (antialias) {
+        gDPSetRenderMode(*displayList, G_RM_AA_XLU_SURF, G_RM_AA_XLU_SURF2);
+    } else {
+        gDPSetRenderMode(*displayList, G_RM_CLD_SURF, G_RM_CLD_SURF2);
+    }
+}
+
 void BeginSpriteRendering(Gfx **displayList) {
     gSPDisplayList((*displayList)++, g_adSpriteDrawingSetupDisplayList);
     g_pCachedSpritePalette = 0;
