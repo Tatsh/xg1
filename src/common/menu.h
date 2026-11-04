@@ -27,6 +27,12 @@ extern MenuScreenLayer g_adFrontendScreenLayers[];
 /** @ghidraAddress USA: 0x8009618c */
 extern s32 g_nExecutingFrontendScreenLayerIndex;
 
+/** @ghidraAddress USA: 0x80096190 */
+extern s32 g_nFocusedFrontendScreenLayerIndex;
+
+/** @ghidraAddress USA: 0x8005e910 */
+void *GetFocusedMenuScreen(void);
+
 /** @ghidraAddress USA: 0x800961d4 */
 extern s32 g_nNextFrontendTransitionOpeningStyle;
 

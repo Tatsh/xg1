@@ -20,6 +20,9 @@ extern s32 g_nSpriteQuadBatchArgument;
 /** @ghidraAddress USA: 0x80064ae8 */
 void BeginSpriteRendering(Gfx **displayList);
 
+/** @ghidraAddress USA: 0x80064b64 */
+void UseSpriteTextureRectangleRendering(Gfx **displayList);
+
 /** @ghidraAddress USA: 0x80066038 */
 void RenderSpriteWithAxisScales(Gfx **displayList,
                                 const SpriteFrame *frames,

@@ -4,6 +4,16 @@
 #include "menuentry.h"
 #include "ultratypes.h"
 
+#define CONTROLLER_PORT_COUNT 4
+#define CONTROLLER_PAK_READY 2
+#define CONTROLLER_PAK_SAVE_CAPACITY_REJECTED 4
+
+/** @ghidraAddress USA: 0x8016eee8 */
+extern s32 g_anControllerAccessoryTypes[CONTROLLER_PORT_COUNT];
+
+/** @ghidraAddress USA: 0x800713fc */
+s32 FindUsableControllerPakPort(void);
+
 /** @ghidraAddress USA: 0x800975c8 */
 extern MenuEntry g_adPakDialogButtonDescriptors[];
 

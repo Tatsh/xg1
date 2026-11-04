@@ -7,6 +7,13 @@ void BeginSpriteRendering(Gfx **displayList) {
     g_nSpriteQuadBatchArgument = 0;
 }
 
+void UseSpriteTextureRectangleRendering(Gfx **displayList) {
+    gDPPipeSync((*displayList)++);
+    gDPSetTexturePersp((*displayList)++, G_TP_NONE);
+    g_nSpriteQuadBatchEnabled = 0;
+    g_nSpriteQuadBatchArgument = 0;
+}
+
 void RenderSpriteWithAxisScales(Gfx **displayList,
                                 const SpriteFrame *frames,
                                 u32 frameIndex,

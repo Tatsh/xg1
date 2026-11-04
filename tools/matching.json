@@ -1,6 +1,7 @@
 {
   "src/common/controllerpak.c": {
     "CalculateControllerPakFileSize": "0x80070934",
+    "FindUsableControllerPakPort": "0x800713fc",
     "ReleaseControllerPakDialogScreen": "0x80073bc4",
     "ReleaseControllerPakFileManagerScreen": "0x8007426c"
   },
@@ -64,6 +65,7 @@
   },
   "src/common/menu.c": {
     "GetCurrentMenuScreen": "0x8005e8dc",
+    "GetFocusedMenuScreen": "0x8005e910",
     "GetMenuLocalizationIdentifier": "0x8005d830",
     "GetMenuScreenCount": "0x8005e80c",
     "InitializeMenuFadeTransition": "0x8005f114",
@@ -148,7 +150,8 @@
     "BeginSpriteRendering": "0x80064ae8",
     "EndSpriteRendering": "0x80064b28",
     "RenderSpriteWithAxisScales": "0x80066038",
-    "RenderSpriteWithUniformScale": "0x80066078"
+    "RenderSpriteWithUniformScale": "0x80066078",
+    "UseSpriteTextureRectangleRendering": "0x80064b64"
   },
   "src/common/stringutil.c": {
     "GetStringSizeIncludingTerminator": "0x80075d94"

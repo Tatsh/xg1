@@ -18,6 +18,15 @@ void *GetCurrentMenuScreen(void) {
     return 0;
 }
 
+void *GetFocusedMenuScreen(void) {
+    if (g_nFocusedFrontendScreenLayerIndex >= 0) {
+        if ((u32)g_nFocusedFrontendScreenLayerIndex < (u32)g_nMenuScreenCount) {
+            return g_adFrontendScreenLayers[g_nFocusedFrontendScreenLayerIndex].descriptor;
+        }
+    }
+    return 0;
+}
+
 void SetMenuTransitionParameters(
     s32 openingStyle, s32 openingStep, s32 closingStyle, s32 closingStep, u32 color) {
     g_nNextFrontendTransitionOpeningStyle = openingStyle;

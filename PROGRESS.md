@@ -1778,3 +1778,123 @@ argument pairs and split return registers. They were inspected and preserved.
 All 175 reconstructed routines match exactly, totalling 6,740 bytes. The
 larger signed division, combined division/remainder, and signed modulus
 helpers remain later in the size-ordered queue.
+
+### Focused menus, sprite rectangles, accessory selection, and host requests
+
+`GetFocusedMenuScreen` first rejects a negative focused layer index, then
+checks an unsigned upper bound against the menu count before reading the
+descriptor from the complete twelve-byte layer record. A negative count
+therefore behaves as a large unsigned bound; source preserves that behaviour.
+`FocusMenuScreen` searches the same layer array and stores minus five when
+the requested descriptor is absent. `UpdateMenuScreenStack` also updates
+the focused index. Controller Pak entry points query the focused descriptor
+before switching nested screens. Ghidra's focused-index global now has its
+signed integer type and the getter has its pointer return signature.
+
+`UseSpriteTextureRectangleRendering` emits an RDP pipe sync and disables
+texture perspective, then clears both quad-batch globals. The cached palette
+is preserved. Source uses the existing complete `Gfx` packet type, SDK macros,
+and `G_TP_NONE` constant. Ghidra's unresolved signature now has a display-list
+cursor argument and a void return.
+
+`FindUsableControllerPakPort` returns the first of four accessory-state
+entries equal to two or four, or minus one. Startup passes the selected
+port to capacity checking and save loading. Other Controller Pak routines
+index the same four words at four-byte strides and update their states.
+Ghidra's former four undefined words are now a complete signed integer array.
+Its three interior labels were verified after the type change and preserved.
+The global array and signed selection result have matching source declarations.
+
+`SendHostCommand101` disables interrupts, submits command `0x101` with three
+zero argument words, restores the exact saved mask, and returns the host
+result unchanged. The shared request routine writes its argument words to
+cartridge monitor registers before polling command completion and reading
+the result register. Its existing integer signature and command enumeration
+were preserved in Ghidra. The wrapper now has its verified integer return
+and parameterless signature. All four function corrections were read back
+and the program was saved. The bridge initially rejected a pointer return
+without whitespace after the star; the corrected declaration succeeded.
+
+All four routines match their original 76 bytes with default GCC options.
+Coverage is 179 routines and 7,044 matching bytes. Native checks under
+undefined-behaviour sanitisation cover menu boundaries and unsigned count
+behaviour, 20,736 accessory-state combinations against a first-set-bit table,
+unchanged menu and accessory storage, exact RDP packet words and cursor
+advance, packet guards, palette preservation, and 1,156 mask/result pairs.
+Host spies verify disable-before-submit-before-restore ordering, one request,
+zero argument words, and unchanged result bits. Actual Controller Pak, RDP,
+and cartridge monitor execution remain untested.
+
+The smaller floating-point routines remain pending after further probes.
+IDO `-O3` makes the double power-of-two scaler 36 bytes, omitting an original
+NOP after multiplication; MIPS I and MIPS III settings do not restore it.
+The double vector-length routine still has a leading assembler NOP mismatch.
+Its actual preceding routine ends in a NOP return delay slot, suggesting
+original unit grouping as the next investigation. No boundary was changed.
+Translation and scale matrix probes still use immediate float construction.
+The [GCC MIPS backend](https://github.com/decompals/mips-gcc-2.7.2/blob/main/config/mips/mips.c)
+emits `li.s` for the constant. An SGI assembler experiment required removal
+of unsupported metadata directives from scratch assembly and still emitted
+immediate construction. That experiment is not a source match or build path.
+The original literal-load lowering and placement remain unresolved.
+
+### Unresolved host opcode excluded from matched source
+
+The preceding four-routine result included a premature host-command candidate.
+Opcode `0x101` at `0x80075db4` has no verified semantic definition. The XG1
+instructions establish three zero argument words and an unchanged result,
+but not the host operation. Ghidra's `MfsCommand` enumeration has only
+`MFS_CMD_GET_FILE_DIR_ID = 0x707`; it does not define `0x101`. The captured
+enumeration inspection is `.wiswa-ci/inspect-mfs-command.log`.
+
+Adjacent wrappers submit `0x202` with a filename and mode, `0x404` with a
+file handle, and `0x505` before copying received bytes. These operations
+provide file-transfer context without proving the first opcode's meaning.
+The monitor command loop also writes `0x101` to `0xb1fffffc`, a different
+register from the host request command register at `0xb1ffffe0`. Equating
+those writes would require additional protocol evidence. Web searches of
+the register addresses and opcode produced no protocol definition. The
+[SN Systems N64 manual](https://ultra64.ca/files/documentation/sn-systems/SN_Systems_PC_Development_System_for_the_Nintendo_64.pdf)
+did not establish this register map or opcode either. Association with
+that development system remains unverified.
+
+The candidate source and header now reside under `.wiswa-ci/` and are
+excluded from CMake and the matching manifest. The earlier 179-routine
+count is superseded by 178 routines and 6,968 bytes pending fresh validation.
+The existing numeric Ghidra label remains an unresolved hypothesis; a
+semantic rename requires host-service protocol documentation or receiver
+evidence. Reconstruction rules now explicitly reject magic protocol values
+and numeric placeholder identifiers in accepted source.
+
+Fresh strict matching verifies all 178 remaining reconstructed routines,
+totalling 6,968 bytes. Formatting, QA, and the native build pass after
+exclusion. The Ghidra function comment now documents the unresolved opcode
+and separate register use; existing comments were preserved and the program
+was saved. The remaining menu, sprite, and accessory changes are pending
+their source commit. The rule correction is prepared separately.
+
+### Verified Controller Pak selection states
+
+`InitializeControllerPakPortWithRecovery` dispatches the zero result from
+`osPfsInitPak` to `0x80071d2c`, as verified against its twelve-entry jump
+table at `0x8004c6e8`. A passed `VerifyControllerPakFileReadWrite` check
+stores state two at `0x80071de4`. File listing, capacity checks, and loading
+require this state before their SDK file operations. Source now uses
+`CONTROLLER_PAK_READY` for this value.
+
+`EnsureControllerPakSaveCapacity` compares free bytes plus the existing
+save size against the requested size, and checks the sixteen-file limit.
+On insufficient capacity it displays a three-option dialog. Option zero
+retries, option one opens the file manager and retries, and option two
+stores state four at `0x80072c6c`, then clears the operation-success flag.
+Source uses `CONTROLLER_PAK_SAVE_CAPACITY_REJECTED` for this value and
+preserves the selector's acceptance of that state. The controller-count
+constant also replaces the loop and array-bound literals. Other accessory
+states remain outside this routine's declarations pending their full recovery.
+
+All 178 reconstructed routines still match exactly, totalling 6,968 bytes.
+The menu, sprite, and 20,736-combination accessory checks pass under
+undefined-behaviour sanitisation after the constant substitutions. The
+native build, formatting, and QA pass. Ghidra's array plate comment now
+records both verified meanings with instruction addresses; the sixteen-byte
+integer-array type and earlier comments were preserved and the program saved.
