@@ -22,7 +22,7 @@ if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(common/framebuffertransition.c common/frontendexit.c
                               common/frontendstartup.c common/menu.c common/racermodel.c
                               common/raceresults.c common/racerflash.c common/resourcestream.c
-                              common/standaloneanimation.c
+                              common/presentation.c common/standaloneanimation.c
                               PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(libultra/gu/sqrt.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-Wa,-O2")

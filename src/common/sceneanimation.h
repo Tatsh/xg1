@@ -5,6 +5,11 @@
 
 typedef struct SceneAnimationState SceneAnimationState;
 
+typedef void (*SceneAnimationBackgroundRenderer)(s32 red, s32 green, s32 blue);
+
+/** @ghidraAddress USA: 0x8010dbd0 */
+extern SceneAnimationBackgroundRenderer g_pSceneAnimationBackgroundRenderer;
+
 /** @ghidraAddress USA: 0x8017abfa */
 extern u16 g_wStandaloneSceneAnimationStateHandle;
 

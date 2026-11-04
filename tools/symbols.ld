@@ -92,3 +92,6 @@ g_wStandaloneSceneAnimationDataHandle = 0x8017ABFC;
 g_pWorkHeapCursor = 0x80094B6C;
 g_dwRomBaseAddress = 0x80000308;
 g_adOsEventStates = 0x8015F588;
+g_wResultPresentationStateHandle = 0x8017ABD8;
+g_wResultPresentationDataHandle = 0x8017ABDA;
+g_pSceneAnimationBackgroundRenderer = 0x8010DBD0;

@@ -114,6 +114,8 @@
     "UpdateTrackPortalEndpoint": "0x800d58d8"
   },
   "src/common/presentation.c": {
+    "ReleaseResultNotificationPresentation": "0x800ee680",
+    "ReleaseResultOutcomePresentation": "0x800ee2b4",
     "ReturnInactivePresentationStatus": "0x800f5e58",
     "SkipTournamentBackgroundUpdate": "0x800f42dc"
   },
