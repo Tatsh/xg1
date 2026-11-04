@@ -218,6 +218,7 @@ symtab
 synaddplayer
 synsetpriority
 synstopvoice
+textentry
 textpersp
 texturescroll
 tlnext

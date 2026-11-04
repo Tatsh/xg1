@@ -1,4 +1,6 @@
 /* Addresses recovered from the USA ROM disassembly. */
+g_adTextEntryKeyboardEntries = 0x8010B8AC;
+g_nTextEntryFullScreenLayout = 0x8017A9B4;
 g_adBootstrapThread = 0x80162EF8;
 g_abBootstrapThreadStackEnd = 0x801569C0;
 g_adSerialEventQueue = 0x801688B0;

@@ -213,6 +213,9 @@
     "CompareAsciiStringsIgnoringCase": "0x800db2c4",
     "GetStringSizeIncludingTerminator": "0x80075d94"
   },
+  "src/common/textentry.c": {
+    "ReleaseTextEntryKeyboard": "0x800db24c"
+  },
   "src/common/texturescroll.c": {
     "AdvanceTrackEffectTextureScroll": "0x80105994",
     "AdvanceTwoLayerDecorationScroll": "0x801043bc"
