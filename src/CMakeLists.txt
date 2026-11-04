@@ -6,7 +6,8 @@ add_library(xg1 OBJECT common/bootstrap.c common/controllerpak.c common/controll
                       common/lzhuf.c common/lzss.c
                       common/memfill.c
                       common/matrix.c common/memory.c common/menu.c
-                      common/menuentry.c common/menuhooks.c common/packedgeometry.c common/racerflash.c
+                      common/menubackground.c common/menuentry.c common/menuhooks.c
+                      common/packedgeometry.c common/racerflash.c
                       common/portal.c common/presentation.c common/raceresults.c common/racerweapon.c
                       common/racermodel.c common/random.c
                       common/resource.c common/resourcestream.c

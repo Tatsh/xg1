@@ -88,6 +88,9 @@
     "RequestMenuScreenClose": "0x8005e690",
     "SetMenuTransitionParameters": "0x8005f9f4"
   },
+  "src/common/menubackground.c": {
+    "InitializeAnimatedTriangleState": "0x800f09fc"
+  },
   "src/common/menuentry.c": {
     "GetSelectedMenuEntryIndex": "0x8006f1f8",
     "ScoreCardinalMenuCandidateDown": "0x800705fc",
