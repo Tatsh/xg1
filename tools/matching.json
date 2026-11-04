@@ -406,6 +406,9 @@
   "src/libultra/io/idchecksum.c": {
     "__osIdCheckSum": "0x8008ba3c"
   },
+  "src/libultra/io/pfsselectbank.c": {
+    "__osPfsSelectBank": "0x8008c6cc"
+  },
   "src/libultra/io/picreateaccessqueue.c": {
     "__osPiCreateAccessQueue": "0x800916c0"
   },

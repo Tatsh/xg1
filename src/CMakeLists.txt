@@ -59,7 +59,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/gu/rotate.c libultra/gu/rotaterpy.c
                 libultra/gu/scale.c libultra/gu/scalef.c libultra/gu/translatef.c
                 libultra/io/aidevicebusy.c libultra/io/contgetquery.c libultra/io/idchecksum.c
-                libultra/io/picreateaccessqueue.c libultra/io/pigetaccess.c
+                libultra/io/pfsselectbank.c libultra/io/picreateaccessqueue.c libultra/io/pigetaccess.c
                 libultra/io/pigetcmdq.c
                 libultra/io/pirawread.c
                 libultra/io/pirelaccess.c libultra/io/sidevicebusy.c libultra/io/sirelaccess.c

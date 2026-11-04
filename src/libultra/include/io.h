@@ -3,6 +3,31 @@
 
 #include "os.h"
 
+#define BLOCKSIZE 32
+#define PFS_BANK_SELECT_BLOCK 0x0400
+
+typedef struct {
+    s32 status;
+    OSMesgQueue *queue;
+    s32 channel;
+    u8 id[BLOCKSIZE];
+    u8 label[BLOCKSIZE];
+    s32 version;
+    s32 dir_size;
+    s32 inode_table;
+    s32 minode_table;
+    s32 dir_table;
+    s32 inode_start_page;
+    u8 banks;
+    u8 activebank;
+} OSPfs;
+
+/** @ghidraAddress USA: 0x8008c6cc */
+s32 __osPfsSelectBank(OSPfs *pfs);
+
+/** @ghidraAddress USA: 0x8008b4e0 */
+s32 __osContRamWrite(OSMesgQueue *queue, s32 channel, u16 address, u8 *buffer, s32 force);
+
 /** @ghidraAddress USA: 0x8008a630 */
 s32 osContStartReadData(OSMesgQueue *queue);
 
