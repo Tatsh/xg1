@@ -1,6 +1,6 @@
 #include "audio.h"
 
-u8 CalculateSequenceVoicePan(ALSequenceVoice *voice, ALSeqPlayer *player) {
+u8 __vsPan(ALSequenceVoice *voice, ALSeqPlayer *player) {
     s32 pan = player->channels[voice->channel].pan + voice->sound->pan - AL_PAN_CENTER;
 
     if (pan <= AL_PAN_LEFT) {

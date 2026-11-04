@@ -73,6 +73,7 @@ heapalloc
 heapinit
 hudvertex
 idchecksum
+initchanstate
 inttypes
 iwyu
 jinja

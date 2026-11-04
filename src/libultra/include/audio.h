@@ -304,7 +304,13 @@ void alCSPSetSeq(ALCSPlayer *player, ALCSeq *sequence);
 void alCSPSetVol(ALCSPlayer *player, s16 volume);
 
 /** @ghidraAddress USA: 0x800825f0 */
-void SetSequenceChannelInstrument(ALSeqPlayer *player, ALInstrument *instrument, s32 channel);
+void __setInstChanState(ALSeqPlayer *player, ALInstrument *instrument, s32 channel);
+
+/** @ghidraAddress USA: 0x80083d34 */
+void __initChanState(ALSeqPlayer *player);
+
+/** @ghidraAddress USA: 0x80082644 */
+void __resetPerfChanState(ALSeqPlayer *player, s32 channel);
 
 struct ALVoice {
     ALLink link;
@@ -341,14 +347,14 @@ void __unmapVoice(ALSeqPlayer *player, ALVoice *voice);
 ALSequenceVoice *__mapVoice(ALSeqPlayer *player, u8 key, u8 velocity, u8 channel);
 
 /** @ghidraAddress USA: 0x80082780 */
-s32 CalculateSequenceVoiceEventDelay(ALSequenceVoice *voice, s32 currentMicroseconds);
+s32 __vsDelta(ALSequenceVoice *voice, s32 currentMicroseconds);
 
 #define AL_PAN_LEFT 0
 #define AL_PAN_CENTER 64
 #define AL_PAN_RIGHT 127
 
 /** @ghidraAddress USA: 0x80082bc4 */
-u8 CalculateSequenceVoicePan(ALSequenceVoice *voice, ALSeqPlayer *player);
+u8 __vsPan(ALSequenceVoice *voice, ALSeqPlayer *player);
 
 typedef struct {
     s32 volume;

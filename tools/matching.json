@@ -285,6 +285,9 @@
   "src/libultra/audio/init.c": {
     "alInit": "0x800802ec"
   },
+  "src/libultra/audio/initchanstate.c": {
+    "__initChanState": "0x80083d34"
+  },
   "src/libultra/audio/link.c": {
     "alLink": "0x80080290"
   },
@@ -316,7 +319,7 @@
     "alSeqGetTicks": "0x80083f68"
   },
   "src/libultra/audio/setchannelinstrument.c": {
-    "SetSequenceChannelInstrument": "0x800825f0"
+    "__setInstChanState": "0x800825f0"
   },
   "src/libultra/audio/sndpdeallocate.c": {
     "alSndpDeallocate": "0x80084d00"
@@ -361,10 +364,10 @@
     "__unmapVoice": "0x80082a00"
   },
   "src/libultra/audio/voiceeventdelay.c": {
-    "CalculateSequenceVoiceEventDelay": "0x80082780"
+    "__vsDelta": "0x80082780"
   },
   "src/libultra/audio/voicepan.c": {
-    "CalculateSequenceVoicePan": "0x80082bc4"
+    "__vsPan": "0x80082bc4"
   },
   "src/libultra/audio/voicequeue.c": {
     "QueuePhysicalVoiceForRecycling": "0x80085060",
