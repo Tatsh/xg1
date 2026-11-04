@@ -337,7 +337,8 @@
     "alEnvmixerNew": "0x800858fc"
   },
   "src/libultra/audio/evtqflush.c": {
-    "alEvtqFlush": "0x80080f0c"
+    "alEvtqFlush": "0x80080f0c",
+    "alEvtqFlushType": "0x80080e60"
   },
   "src/libultra/audio/evtqnew.c": {
     "alEvtqNew": "0x8008112c"

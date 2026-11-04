@@ -318,6 +318,9 @@ void alEvtqPostEvent(ALEventQueue *queue, ALAudioEvent *event, s32 delayMicrosec
 /** @ghidraAddress USA: 0x80080f0c */
 void alEvtqFlush(ALEventQueue *queue);
 
+/** @ghidraAddress USA: 0x80080e60 */
+void alEvtqFlushType(ALEventQueue *queue, s16 type);
+
 /** @ghidraAddress USA: 0x80080e30 */
 void alCSPPlay(ALCSPlayer *player);
 
