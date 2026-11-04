@@ -124,6 +124,17 @@ typedef struct {
     ALSound *sounds[1];
 } ALInstrument;
 
+/* The trailing instrument array requires twelve header bytes plus four bytes per program on N64. */
+struct ALBank {
+    s16 instrumentCount;
+    u8 flags;
+    s32 sampleRate;
+    ALInstrument *percussion;
+    ALInstrument *instruments[1];
+};
+
+enum { AL_MIDI_PERCUSSION_CHANNEL = 9 };
+
 typedef struct {
     ALInstrument *instrument;
     s16 pitchBendRange;
@@ -347,6 +358,9 @@ void alCSPSetVol(ALCSPlayer *player, s16 volume);
 
 /** @ghidraAddress USA: 0x800825f0 */
 void __setInstChanState(ALSeqPlayer *player, ALInstrument *instrument, s32 channel);
+
+/** @ghidraAddress USA: 0x800826c4 */
+void __initFromBank(ALSeqPlayer *player, ALBank *bank);
 
 /** @ghidraAddress USA: 0x80083d34 */
 void __initChanState(ALSeqPlayer *player);

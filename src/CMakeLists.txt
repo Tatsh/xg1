@@ -70,6 +70,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/audio/loadnew.c
                 libultra/audio/heapalloc.c libultra/audio/heapinit.c libultra/audio/init.c
                 libultra/audio/initchanstate.c
+                libultra/audio/initfrombank.c
                 libultra/audio/link.c libultra/audio/lookupvoice.c
                 libultra/audio/mainbusnew.c libultra/audio/mapvoice.c
                 libultra/audio/resetperfchanstate.c libultra/audio/resamplenew.c
@@ -136,6 +137,7 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/auxbusnew
                             libultra/audio/mapvoice.c
                             libultra/audio/lookupvoice.c
                             libultra/audio/resetperfchanstate.c
+                            libultra/audio/initfrombank.c
                             libultra/audio/savenew.c libultra/audio/saveparam.c
                             libultra/audio/seqfilenew.c libultra/audio/seqgetloc.c
                             libultra/audio/cseqgetloc.c libultra/audio/cseqsetloc.c

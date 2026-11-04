@@ -379,6 +379,9 @@
   "src/libultra/audio/initchanstate.c": {
     "__initChanState": "0x80083d34"
   },
+  "src/libultra/audio/initfrombank.c": {
+    "__initFromBank": "0x800826c4"
+  },
   "src/libultra/audio/link.c": {
     "alLink": "0x80080290"
   },
