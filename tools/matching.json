@@ -212,7 +212,9 @@
     "AdvanceTwoLayerDecorationScroll": "0x801043bc"
   },
   "src/common/tournamentbracket.c": {
+    "AdvanceTournamentRosterEntrantCount": "0x800f4760",
     "LoadTournamentBracketBackgroundModel": "0x800f42a4",
+    "RefreshTournamentRosterMenuSelection": "0x800f47ac",
     "ReleaseTournamentBracketScreen": "0x800f3680"
   },
   "src/common/vector.c": {
