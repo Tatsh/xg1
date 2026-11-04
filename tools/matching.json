@@ -328,6 +328,9 @@
   "src/libultra/audio/cspstop.c": {
     "alCSPStop": "0x80081330"
   },
+  "src/libultra/audio/envmixernew.c": {
+    "alEnvmixerNew": "0x800858fc"
+  },
   "src/libultra/audio/evtqflush.c": {
     "alEvtqFlush": "0x80080f0c"
   },

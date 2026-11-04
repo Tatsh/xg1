@@ -462,7 +462,7 @@ typedef struct {
     ALFilter **sources;
 } ALBusFilter;
 
-enum { AL_RESAMPLE = 1, AL_SAVE = 3, AL_FILTER_AUX_BUS = 6, AL_FILTER_MAIN_BUS = 7 };
+enum { AL_RESAMPLE = 1, AL_SAVE = 3, AL_ENVMIX = 4, AL_FILTER_AUX_BUS = 6, AL_FILTER_MAIN_BUS = 7 };
 #define AL_FILTER_ADD_SOURCE 2
 #define AL_FILTER_SET_SOURCE 1
 #define AL_FILTER_SET_DRAM 6
@@ -676,6 +676,15 @@ typedef struct {
     ALFilter **sources;
     s32 motion;
 } ALEnvMixer;
+
+/** @ghidraAddress USA: 0x800858fc */
+void alEnvmixerNew(ALEnvMixer *mixer, ALHeap *heap);
+
+/** @ghidraAddress USA: 0x800871ec */
+Acmd *alEnvmixerPull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
+
+/** @ghidraAddress USA: 0x80086bf4 */
+s32 alEnvmixerParam(void *filter, s32 parameter, void *value);
 
 struct ALPhysicalVoice {
     ALLink link;

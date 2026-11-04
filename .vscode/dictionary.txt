@@ -50,6 +50,8 @@ elffile
 elftools
 endforeach
 envmix
+envmixer
+envmixernew
 esbenp
 evtq
 evtqflush
