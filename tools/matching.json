@@ -77,6 +77,9 @@
   "src/common/matrix.c": {
     "UnpackRspFixedMatrixToFloat": "0x80055854"
   },
+  "src/common/matrixtranslate.c": {
+    "CopyMatrixWithAddedTranslation": "0x80054b64"
+  },
   "src/common/memfill.c": {
     "FillMemoryWithByte_8005DC08": "0x8005dc08",
     "FillMemoryWithByte_8005DC2C": "0x8005dc2c",

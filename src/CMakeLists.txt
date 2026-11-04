@@ -7,7 +7,7 @@ add_library(xg1 OBJECT common/bootstrap.c common/checksum.c common/controllerpak
                       common/lensflare.c common/lighting.c common/localization.c
                       common/lzhuf.c common/lzss.c
                       common/memfill.c
-                      common/matrix.c common/memory.c common/menu.c
+                      common/matrix.c common/matrixtranslate.c common/memory.c common/menu.c
                       common/menubackground.c common/menuentry.c common/menuhooks.c
                       common/packedgeometry.c common/racerflash.c
                       common/portal.c common/presentation.c common/raceresults.c common/racerweapon.c
@@ -37,6 +37,8 @@ if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(common/fontheight.c
                               PROPERTIES COMPILE_OPTIONS "-fforce-addr;-fno-schedule-insns")
+  set_source_files_properties(common/matrixtranslate.c
+                              PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns;-Wa,-O2")
   set_source_files_properties(libultra/gu/sqrt.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-Wa,-O2")
   set_source_files_properties(libultra/vi/vigetcontext.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(n64/mfs.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
