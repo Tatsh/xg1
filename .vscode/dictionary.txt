@@ -1,4 +1,5 @@
 abicalls
+acmux
 activebank
 addrs
 adpcm
@@ -9,6 +10,7 @@ auxbusnew
 badvaddr
 binutils
 busparam
+ccmux
 cflags
 colc
 color
@@ -169,6 +171,7 @@ setchannelinstrument
 seteventmesg
 setglobalintmask
 setjmp
+setprimcolor
 settimerintr
 sgidefs
 shellcheck

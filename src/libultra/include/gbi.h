@@ -63,6 +63,13 @@ typedef struct {
 #define G_POPMTX 0xBD
 #define G_MTX_MODELVIEW 0
 #define G_RDPPIPESYNC 0xE7
+#define G_SETCOMBINE 0xFC
+#define G_SETPRIMCOLOR 0xFA
+#define G_CCMUX_PRIMITIVE 3
+#define G_CCMUX_TEXEL0 1
+#define G_CCMUX_PRIMITIVE_ALPHA 10
+#define G_ACMUX_TEXEL0 1
+#define G_ACMUX_0 7
 #define G_SETOTHERMODE_H 0xBA
 #define G_SETOTHERMODE_L 0xB9
 #define G_MDSFT_RENDERMODE 3
@@ -131,5 +138,41 @@ typedef struct {
             ((u32)G_SETOTHERMODE_L << 24) | (G_MDSFT_RENDERMODE << 8) | (32 - G_MDSFT_RENDERMODE); \
         _g->words.w1 = (firstCycle) | (secondCycle);                                               \
     } while (0)
+
+#define GCCc0w0(a, c, Aa, Ac)                                                                      \
+    ((((u32)(a) & 15) << 20) | (((u32)(c) & 31) << 15) | (((u32)(Aa) & 7) << 12) |                 \
+     (((u32)(Ac) & 7) << 9))
+#define GCCc1w0(a, c) ((((u32)(a) & 15) << 5) | ((u32)(c) & 31))
+#define GCCc0w1(b, d, Ab, Ad)                                                                      \
+    ((((u32)(b) & 15) << 28) | (((u32)(d) & 7) << 15) | (((u32)(Ab) & 7) << 12) |                  \
+     (((u32)(Ad) & 7) << 9))
+#define GCCc1w1(b, Aa, Ac, d, Ab, Ad)                                                              \
+    ((((u32)(b) & 15) << 24) | (((u32)(Aa) & 7) << 21) | (((u32)(Ac) & 7) << 18) |                 \
+     (((u32)(d) & 7) << 6) | (((u32)(Ab) & 7) << 3) | ((u32)(Ad) & 7))
+
+#define gDPSetCombineLERP(                                                                         \
+    packet, a0, b0, c0, d0, Aa0, Ab0, Ac0, Ad0, a1, b1, c1, d1, Aa1, Ab1, Ac1, Ad1)                \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_SETCOMBINE << 24) |                                                 \
+                       GCCc0w0(G_CCMUX_##a0, G_CCMUX_##c0, G_ACMUX_##Aa0, G_ACMUX_##Ac0) |         \
+                       GCCc1w0(G_CCMUX_##a1, G_CCMUX_##c1);                                        \
+        _g->words.w1 = GCCc0w1(G_CCMUX_##b0, G_CCMUX_##d0, G_ACMUX_##Ab0, G_ACMUX_##Ad0) |         \
+                       GCCc1w1(G_CCMUX_##b1,                                                       \
+                               G_ACMUX_##Aa1,                                                      \
+                               G_ACMUX_##Ac1,                                                      \
+                               G_CCMUX_##d1,                                                       \
+                               G_ACMUX_##Ab1,                                                      \
+                               G_ACMUX_##Ad1);                                                     \
+    }
+
+#define gDPSetPrimColor(packet, minimumLevel, lodFraction, red, green, blue, alpha)                \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_SETPRIMCOLOR << 24) | (((u32)(minimumLevel) & 255) << 8) |          \
+                       ((u32)(lodFraction) & 255);                                                 \
+        _g->words.w1 = (((u32)(red) & 255) << 24) | (((u32)(green) & 255) << 16) |                 \
+                       (((u32)(blue) & 255) << 8) | ((u32)(alpha) & 255);                          \
+    }
 
 #endif

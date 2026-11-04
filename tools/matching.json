@@ -27,7 +27,8 @@
     "SetFontPixelHeight": "0x80061c28"
   },
   "src/common/framebuffertransition.c": {
-    "SelectFramebufferTileTransition": "0x800ef650"
+    "SelectFramebufferTileTransition": "0x800ef650",
+    "SetFramebufferFoldFade": "0x800f005c"
   },
   "src/common/frontendexit.c": {
     "BeginRaceInterfacePresentation": "0x8005e50c"
