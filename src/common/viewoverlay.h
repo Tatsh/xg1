@@ -21,4 +21,7 @@ void SetCameraViewOverlayColor(s32 red, s32 green, s32 blue, s32 opacity);
 /** @ghidraAddress USA: 0x8006a6a0 */
 void DrawHorizontalViewportDivider(void);
 
+/** @ghidraAddress USA: 0x8006a748 */
+void DrawVerticalViewportDivider(void);
+
 #endif
