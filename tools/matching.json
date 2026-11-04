@@ -261,6 +261,9 @@
   "src/libultra/audio/cspstop.c": {
     "alCSPStop": "0x80081330"
   },
+  "src/libultra/audio/evtqflush.c": {
+    "alEvtqFlush": "0x80080f0c"
+  },
   "src/libultra/audio/filternew.c": {
     "alFilterNew": "0x80087740"
   },

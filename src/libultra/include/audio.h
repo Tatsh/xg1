@@ -200,9 +200,9 @@ enum {
 
 typedef struct {
     ALLink freeList;
-    ALLink allocatedList;
+    ALLink allocList;
     s32 eventCount;
-} ALAudioEventQueue;
+} ALEventQueue;
 
 typedef s32 ALPlayerVoiceHandler(void *player);
 
@@ -233,7 +233,7 @@ typedef struct {
     u8 channelCount;
     u8 debugFlags;
     ALAudioEvent nextEvent;
-    ALAudioEventQueue eventQueue;
+    ALEventQueue eventQueue;
     s32 frameMicroseconds;
     ALChanState *channels;
     ALSequenceVoice *activeVoiceHead;
@@ -261,7 +261,7 @@ typedef struct {
     u8 channelCount;
     u8 debugFlags;
     ALAudioEvent nextEvent;
-    ALAudioEventQueue eventQueue;
+    ALEventQueue eventQueue;
     s32 frameMicroseconds;
     ALChanState *channels;
     ALSequenceVoice *activeVoiceHead;
@@ -273,7 +273,10 @@ typedef struct {
 } ALCSPlayer;
 
 /** @ghidraAddress USA: 0x80080f7c */
-void alEvtqPostEvent(ALAudioEventQueue *queue, ALAudioEvent *event, s32 delayMicroseconds);
+void alEvtqPostEvent(ALEventQueue *queue, ALAudioEvent *event, s32 delayMicroseconds);
+
+/** @ghidraAddress USA: 0x80080f0c */
+void alEvtqFlush(ALEventQueue *queue);
 
 /** @ghidraAddress USA: 0x80080e30 */
 void alCSPPlay(ALCSPlayer *player);
@@ -439,7 +442,7 @@ struct ALSoundState {
 
 typedef struct {
     ALPlayer player;
-    ALAudioEventQueue eventQueue;
+    ALEventQueue eventQueue;
     ALAudioEvent nextEvent;
     ALSynth *synthesizer;
     s32 currentSound;
