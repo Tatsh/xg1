@@ -67,6 +67,9 @@ routine to the largest; partial progress is not completion of the game.
   consistent. Apply verified global names, types, and comments with the atomic `set_global` endpoint.
 - Use real pointer, integer, enum, and floating-point types. Model fields instead of pointer-plus-
   offset accesses. Verify N64 offsets and sizes with the cross compiler, not host pointer sizes.
+- Use verified symbolic constants for protocol commands, hardware flags, and enumerated states.
+  Avoid magic numbers and numeric placeholder identifiers. If a value's meaning is unresolved,
+  retain the candidate in `.wiswa-ci/` and record the missing evidence before accepting its source.
 - Describe unrecovered structure ranges with explicit byte arrays and offset comments. Identify
   an incomplete prefix as incomplete; do not allocate, copy, or stride objects using that prefix.
 - Treat every unrecovered range as unfinished reconstruction. Before adding or retaining an
