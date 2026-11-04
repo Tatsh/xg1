@@ -1,5 +1,6 @@
 add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c common/font.c
-                      common/frontendexit.c common/frontendstartup.c common/gamesave.c
+                      common/framebuffertransition.c common/frontendexit.c
+                      common/frontendstartup.c common/gamesave.c
                       common/graphicsmemory.c common/hooks.c common/hudvertex.c
                       common/lensflare.c common/lzhuf.c common/lzss.c common/memfill.c
                       common/matrix.c common/memory.c common/menu.c
@@ -14,7 +15,8 @@ add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c commo
                       libultra/audio/sequence.c libultra/gu/sqrt.c libultra/vi/vigetcontext.c
                       n64/interrupt.c n64/mfs.c n64/mfsread.c n64/pibyte.c)
 if(CMAKE_CROSSCOMPILING)
-  set_source_files_properties(common/frontendexit.c common/frontendstartup.c common/racermodel.c
+  set_source_files_properties(common/framebuffertransition.c common/frontendexit.c
+                              common/frontendstartup.c common/racermodel.c
                               common/raceresults.c common/racerflash.c
                               PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")

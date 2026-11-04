@@ -11,6 +11,16 @@ typedef union Gfx {
     u64 forceStructureAlignment;
 } Gfx;
 
+typedef union Vtx {
+    struct {
+        s16 ob[3];
+        u16 flag;
+        s16 tc[2];
+        u8 cn[4];
+    } v;
+    u64 forceStructureAlignment;
+} Vtx;
+
 #define G_DL 0x06
 #define G_RDPPIPESYNC 0xE7
 #define G_SETOTHERMODE_H 0xBA

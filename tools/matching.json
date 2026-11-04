@@ -16,6 +16,9 @@
     "SetFontLineSpacing": "0x80061cb8",
     "SetFontTextColor": "0x80061ccc"
   },
+  "src/common/framebuffertransition.c": {
+    "SelectFramebufferTileTransition": "0x800ef650"
+  },
   "src/common/frontendexit.c": {
     "BeginRaceInterfacePresentation": "0x8005e50c"
   },

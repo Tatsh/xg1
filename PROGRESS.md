@@ -1938,3 +1938,56 @@ but four instructions use different temporary registers. Signed, unsigned,
 byte-width, and split-assignment probes did not resolve the mismatch.
 An accumulator-first spelling also differed. These are scratch candidates,
 not accepted source. No matching rules or reference bytes were changed.
+
+### Complete framebuffer tile-transition descriptors
+
+`SelectFramebufferTileTransition` stores signed progress, starts at the
+descriptor table, and selects the first matching identifier or the first
+zero-identifier sentinel. A request for identifier zero therefore selects
+the sentinel. The captured table at `0x8010d330` has two twenty-byte
+descriptors followed by a zero descriptor. `PrepareFramebufferTileTransition`
+also scans at twenty-byte strides. The selected pointer is at `0x8010d36c`
+and callback progress is at `0x8017abe8`.
+
+`RenderFramebufferTileTransition` establishes every descriptor field. It
+uses the callback at offset four to obtain a fixed-point matrix, calls
+frame setup at offset eight, calls tile rendering at offset twelve with
+progress, column, row, and the four-vertex block, then calls frame completion
+at offset sixteen. The two initial records refer to the fold transform and
+fade callbacks, or scatter setup and tile rendering. The complete source
+descriptor has no unknown fields. Ghidra's new type has size twenty and
+offsets zero, four, eight, twelve, and sixteen. Its three globals and five
+previously undefined function signatures were corrected, read back, and saved.
+
+The tile renderer writes four sixteen-byte vertex records and submits their
+address in the RSP vertex-load command at `0x800efda8`. Position halfwords,
+the explicit flag halfword, texture-coordinate halfwords, and colour/alpha
+bytes agree with the SDK's documented
+[vertex format](https://ultra64.ca/files/documentation/online-manuals/functions_reference_manual_2.0i/gsp/gSPVertex.html).
+The new `Vtx` colour layout includes its eight-byte union alignment.
+The flag word is explicit hardware-format storage, not compiler padding.
+N64 compiler assertions verify vertex size sixteen, offsets zero, six,
+eight, and twelve, alignment eight, and every descriptor offset and size.
+Ghidra layout inspection independently verifies the same sizes and alignment.
+The first scratch assertion build failed because this historical compiler
+installation lacks `stddef.h`; a local offset macro resolved that fixture
+dependency without changing production source or the build toolchain.
+
+The first selector candidate exceeded the original function boundary.
+GCC `-fforce-addr`, already recovered for related frontend units, preserves
+the shared global-pointer address. The descriptor declarations also require
+mutable pointees; a const-qualified candidate still differed in alias-driven
+load ordering. The resulting idiomatic sentinel loop matches all 76 bytes.
+Strict matching verifies 181 routines and 7,196 bytes. Native checks under
+undefined-behaviour sanitisation cover 2,187 descriptor configurations,
+seven identifier requests, and six signed progress values, totalling 91,854
+cases. They verify first-match selection, early sentinels, missing identifiers,
+progress replacement, unchanged descriptors, and absence of callback execution.
+Actual RSP rendering remains untested.
+
+`AdvanceTournamentBracketEntrantCount` remains pending its data model.
+Its counter address `0x801682d0` is an interior tournament-configuration
+field in the live game-save object. A new standalone global would disguise
+that relationship. Its terminal menu selection also requires the unrecovered
+fifty-two-byte menu-entry layout. Recover both containing types before
+accepting the routine as source.

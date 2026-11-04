@@ -50,6 +50,7 @@ ffast
 fforce
 filternew
 foxundermoon
+framebuffertransition
 freeparam
 frontendexit
 frontendstartup
@@ -109,6 +110,7 @@ pibyte
 pigetaccess
 pigetcmdq
 pirelaccess
+pointees
 preapproved
 pycache
 pyelftools
