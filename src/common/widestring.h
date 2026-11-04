@@ -3,6 +3,9 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x80063254 */
+void FormatWideTwoDigitInteger(u16 *destination, s32 value);
+
 /** @ghidraAddress USA: 0x80063090 */
 void CopyWideString(u16 *destination, const u16 *source);
 

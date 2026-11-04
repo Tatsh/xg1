@@ -173,6 +173,12 @@ typedef struct {
     s32 firstFrame;
 } ALSaveFilter;
 
+/** @ghidraAddress USA: 0x800856e0 */
+void alSaveNew(ALSaveFilter *filter);
+
+/** @ghidraAddress USA: 0x80088834 */
+Acmd *alSavePull(ALSaveFilter *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
+
 /** @ghidraAddress USA: 0x80088800 */
 s32 alSaveParam(ALSaveFilter *filter, s32 parameter, void *value);
 

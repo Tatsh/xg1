@@ -1521,3 +1521,49 @@ conditional and the unused task parameter. Corrected fixture signedness and
 an explicit void cast resolve the warnings without disabling checks; the
 production byte comparison still passes. Native checks pass under
 undefined-behaviour sanitisation. Actual SP execution remains untested.
+
+### Spatial sound, wide formatting, save filters, and access queues
+
+`PlaySpatialSound` forwards six position and velocity floats, a sample number,
+and a listener selector with a fixed-point volume of `0x10000`. The parameter
+calculator subtracts listener position and velocity and projects relative
+velocity for pitch adjustment. Calls to the parameterised routine do not use
+its return value. Both signatures are void; Ghidra's custom storage now uses
+`f12`, `f14`, `a2`, and `a3` for the first four floats and stack slots for the
+remaining arguments. Argument widths, body addresses, and instruction bytes
+were verified before and after the storage correction.
+
+`FormatWideTwoDigitInteger` writes the quotient and remainder by ten as two
+halfwords followed by a zero terminator. It does not clamp values or add a
+minus sign. Default assembler scheduling exceeded the function boundary;
+a separate formatting unit with `-Wa,-O2` reproduces all 68 bytes. Original
+compilation-unit grouping remains unproved.
+
+`alSaveNew` initialises the existing complete save-filter descriptor through
+`alFilterNew`, selecting type three and the save callbacks, then clears the
+output buffer and sets the first-frame flag. Default IDO `-O1` exceeded the
+boundary through argument reloads; `-O2` matches. No placeholder fields were
+added. N64 assertions confirm the 28-byte descriptor and both suffix offsets.
+
+`__osSiGetAccess` and `__osPiGetAccess` initialise their queues only when the
+initialised flag is zero, then receive one token with blocking mode one.
+Their constructors create one-message queues and send an initial null token.
+Both acquisition routines ignore the receive result and message value.
+Default IDO `-O1` matches both routines.
+
+All 158 reconstructed functions match exactly, totalling 5,712 bytes. Native
+checks under undefined-behaviour sanitisation verify float-bit forwarding,
+fixed volume, queue initialisation and receive ordering, queue selection,
+nonzero initialisation flags, and the complete save-filter descriptor with
+allocation guards. Wide formatting is checked against host formatting for
+zero through 99 and literal halfword fixtures for negative, out-of-range,
+and extreme signed values. Actual audio and PI/SI concurrency remain untested.
+
+The remaining 68-byte entries still require complete track-path node,
+loaded-level resource, waving-panel, sprite-frame, or lens-flare pool types.
+The waving-panel constructor clears 64 records of 20 bytes before its state
+at `0x500`; trace its oscillator and mesh consumers next. The lens-flare pool
+constructor allocates 240 bytes, including three sixteen-entry arrays, but
+the final word's role remains unresolved. The sprite frame's zero final
+word and track node's word at offset 20 are not established padding. Trace
+their format producers and all consumers before adding source definitions.

@@ -99,6 +99,7 @@ objcopy
 packedgeometry
 persp
 pibyte
+pigetaccess
 pigetcmdq
 pirelaccess
 preapproved
@@ -117,6 +118,7 @@ recomp
 reflow
 ripgreprc
 rodata
+savenew
 saveparam
 sbclaude
 sceneanimation
@@ -131,6 +133,7 @@ shellcheck
 shellformat
 shndx
 sidevicebusy
+sigetaccess
 signedness
 sirelaccess
 sndp
@@ -174,6 +177,7 @@ voiceeventdelay
 voicequeue
 werror
 wextra
+wideformat
 widestring
 wiswa
 worktrees

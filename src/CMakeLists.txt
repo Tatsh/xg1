@@ -10,7 +10,7 @@ add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c commo
                       common/scorepickup.c
                       common/sound.c common/spinningeffect.c common/sprite.c common/stringutil.c
                       common/texturescroll.c common/tournamentbracket.c common/viewoverlay.c
-                      common/vector.c common/widestring.c
+                      common/vector.c common/wideformat.c common/widestring.c
                       libultra/audio/sequence.c libultra/gu/sqrt.c libultra/vi/vigetcontext.c
                       n64/interrupt.c n64/mfs.c n64/mfsread.c n64/pibyte.c)
 if(CMAKE_CROSSCOMPILING)
@@ -21,6 +21,7 @@ if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(libultra/gu/sqrt.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-Wa,-O2")
   set_source_files_properties(libultra/vi/vigetcontext.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(n64/mfs.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
+  set_source_files_properties(common/wideformat.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
 endif()
 target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
@@ -30,16 +31,18 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/audio/cspplay.c libultra/audio/cspstop.c
                 libultra/audio/filternew.c libultra/audio/freeparam.c libultra/audio/fxparam.c
                 libultra/audio/heapinit.c libultra/audio/init.c
-                libultra/audio/link.c libultra/audio/saveparam.c libultra/audio/seqfilenew.c
+                libultra/audio/link.c libultra/audio/savenew.c libultra/audio/saveparam.c
+                libultra/audio/seqfilenew.c
                 libultra/audio/seqgetloc.c
                 libultra/audio/seqsetloc.c libultra/audio/sndpgetstate.c
                 libultra/audio/sndpsetpriority.c libultra/audio/sndpsetsound.c
                 libultra/audio/synsetpriority.c libultra/audio/unlink.c libultra/audio/voiceeventdelay.c
                 libultra/audio/voicequeue.c
                 libultra/gu/coss.c libultra/gu/mtxident.c
-                libultra/io/aidevicebusy.c libultra/io/contgetquery.c libultra/io/pigetcmdq.c
+                libultra/io/aidevicebusy.c libultra/io/contgetquery.c libultra/io/pigetaccess.c
+                libultra/io/pigetcmdq.c
                 libultra/io/pirelaccess.c libultra/io/sidevicebusy.c libultra/io/sirelaccess.c
-                libultra/io/spdevicebusy.c
+                libultra/io/sigetaccess.c libultra/io/spdevicebusy.c
                 libultra/io/spgetstatus.c libultra/io/spsetpc.c libultra/io/spsetstatus.c
                 libultra/io/sptaskstartgo.c libultra/io/sptaskyield.c
                 libultra/libc/copy.c libultra/libc/copyend.c libultra/libc/strchr.c libultra/libc/strlen.c
@@ -50,7 +53,7 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/busparam.
                             libultra/audio/heapinit.c libultra/audio/init.c
                             libultra/audio/filternew.c libultra/audio/freeparam.c
                             libultra/audio/fxparam.c libultra/audio/link.c
-                            libultra/audio/saveparam.c
+                            libultra/audio/savenew.c libultra/audio/saveparam.c
                             libultra/audio/seqfilenew.c libultra/audio/seqgetloc.c
                             libultra/audio/seqsetloc.c
                             libultra/audio/sndpsetpriority.c

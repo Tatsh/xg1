@@ -134,6 +134,7 @@
     "UpdateStaticScoreCollectible": "0x80104914"
   },
   "src/common/sound.c": {
+    "PlaySpatialSound": "0x8005a4e8",
     "RequestMusicStop": "0x800591c0",
     "RequestStopAllSoundEffects": "0x80059884",
     "SetGeneralSoundEffectVolumeScale": "0x80059868",
@@ -165,6 +166,9 @@
   },
   "src/common/viewoverlay.c": {
     "SetCameraViewOverlayColor": "0x8006b184"
+  },
+  "src/common/wideformat.c": {
+    "FormatWideTwoDigitInteger": "0x80063254"
   },
   "src/common/widestring.c": {
     "AppendWideString": "0x800630c0",
@@ -207,6 +211,9 @@
   },
   "src/libultra/audio/link.c": {
     "alLink": "0x80080290"
+  },
+  "src/libultra/audio/savenew.c": {
+    "alSaveNew": "0x800856e0"
   },
   "src/libultra/audio/saveparam.c": {
     "alSaveParam": "0x80088800"
@@ -262,6 +269,9 @@
   "src/libultra/io/contgetquery.c": {
     "osContGetQuery": "0x8008a494"
   },
+  "src/libultra/io/pigetaccess.c": {
+    "__osPiGetAccess": "0x80091710"
+  },
   "src/libultra/io/pigetcmdq.c": {
     "osPiGetCmdQueue": "0x800919e0"
   },
@@ -270,6 +280,9 @@
   },
   "src/libultra/io/sidevicebusy.c": {
     "__osSiDeviceBusy": "0x8008a390"
+  },
+  "src/libultra/io/sigetaccess.c": {
+    "__osSiGetAccess": "0x8008a5c0"
   },
   "src/libultra/io/sirelaccess.c": {
     "__osSiRelAccess": "0x8008a604"

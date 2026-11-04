@@ -29,6 +29,10 @@ extern OSThread g_adOsThreadTail;
 void osCreateMesgQueue(OSMesgQueue *queue, OSMesg *messages, s32 count);
 
 #define OS_MESG_NOBLOCK 0
+#define OS_MESG_BLOCK 1
+
+/** @ghidraAddress USA: 0x8007f550 */
+s32 osRecvMesg(OSMesgQueue *queue, OSMesg *message, s32 flags);
 
 /** @ghidraAddress USA: 0x801608b0 */
 extern OSMesgQueue g_siAccessQueue;

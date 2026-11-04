@@ -45,6 +45,24 @@ s32 __osSiDeviceBusy(void);
 /** @ghidraAddress USA: 0x8008a604 */
 void __osSiRelAccess(void);
 
+/** @ghidraAddress USA: 0x8009b6c8 */
+extern s32 g_nSiAccessQueueInitialized;
+
+/** @ghidraAddress USA: 0x8008a570 */
+void __osSiCreateAccessQueue(void);
+
+/** @ghidraAddress USA: 0x8008a5c0 */
+void __osSiGetAccess(void);
+
+/** @ghidraAddress USA: 0x8009b808 */
+extern s32 g_nPiAccessQueueInitialized;
+
+/** @ghidraAddress USA: 0x800916c0 */
+void __osPiCreateAccessQueue(void);
+
+/** @ghidraAddress USA: 0x80091710 */
+void __osPiGetAccess(void);
+
 /** @ghidraAddress USA: 0x80091754 */
 void __osPiRelAccess(void);
 

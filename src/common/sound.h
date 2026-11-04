@@ -3,6 +3,27 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x8005a4e8 */
+void PlaySpatialSound(f32 x,
+                      f32 y,
+                      f32 z,
+                      f32 velocityX,
+                      f32 velocityY,
+                      f32 velocityZ,
+                      s32 sample,
+                      s32 listenerIndex);
+
+/** @ghidraAddress USA: 0x8005a52c */
+void PlaySpatialSoundWithParameters(f32 x,
+                                    f32 y,
+                                    f32 z,
+                                    f32 velocityX,
+                                    f32 velocityY,
+                                    f32 velocityZ,
+                                    s32 sample,
+                                    s32 listenerIndex,
+                                    s32 volumeFixed16);
+
 /** @ghidraAddress USA: 0x800591c0 */
 void RequestMusicStop(void);
 
