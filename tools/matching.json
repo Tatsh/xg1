@@ -558,6 +558,9 @@
   "src/libultra/io/spgetstatus.c": {
     "__osSpGetStatus": "0x80089610"
   },
+  "src/libultra/io/sprawdma.c": {
+    "__osSpRawStartDma": "0x800894e0"
+  },
   "src/libultra/io/spsetpc.c": {
     "__osSpSetPc": "0x800894a0"
   },

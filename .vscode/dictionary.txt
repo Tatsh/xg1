@@ -211,6 +211,7 @@ spdevicebusy
 spgetstatus
 spimdisasm
 spinningeffect
+sprawdma
 sprintf
 spsetpc
 spsetstatus

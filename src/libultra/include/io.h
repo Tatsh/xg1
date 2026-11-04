@@ -77,6 +77,14 @@ enum { PFS_ID_CHECKSUM_DATA_BYTES = 28 };
 s32 __osIdCheckSum(u16 *data, u16 *sum, u16 *inverseSum);
 
 #define SP_STATUS_REG (*(volatile u32 *)0xA4040010)
+#define SP_MEM_ADDR_REG (*(volatile u32 *)0xA4040000)
+#define SP_DRAM_ADDR_REG (*(volatile u32 *)0xA4040004)
+#define SP_RD_LEN_REG (*(volatile u32 *)0xA4040008)
+#define SP_WR_LEN_REG (*(volatile u32 *)0xA404000C)
+
+/** @ghidraAddress USA: 0x800894e0 */
+s32 __osSpRawStartDma(s32 direction, u32 spAddress, void *dramAddress, u32 size);
+
 #define SI_STATUS_REG (*(volatile u32 *)0xA4800018)
 #define AI_STATUS_REG (*(volatile u32 *)0xA450000C)
 #define PI_STATUS_REG (*(volatile u32 *)0xA4600010)
