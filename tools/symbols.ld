@@ -1,4 +1,5 @@
 /* Addresses recovered from the USA ROM disassembly. */
+_timeToSamples = 0x80085008;
 g_wProceduralMenuBackgroundHandle = 0x8017ABF8;
 g_adOsControllerPifRam = 0x801608C8;
 g_bOsControllerLastCommand = 0x80160908;

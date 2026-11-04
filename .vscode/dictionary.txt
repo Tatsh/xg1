@@ -240,6 +240,7 @@ synsetfxmix
 synsetpan
 synsetpitch
 synsetpriority
+synsetvol
 synstartvoice
 synstopvoice
 textentry

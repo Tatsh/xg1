@@ -434,6 +434,9 @@
   "src/libultra/audio/synsetpriority.c": {
     "alSynSetPriority": "0x80088e30"
   },
+  "src/libultra/audio/synsetvol.c": {
+    "alSynSetVol": "0x80088c60"
+  },
   "src/libultra/audio/synstartvoice.c": {
     "alSynStartVoice": "0x80088a50"
   },
