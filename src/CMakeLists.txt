@@ -62,7 +62,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/io/spgetstatus.c libultra/io/spsetpc.c libultra/io/spsetstatus.c
                 libultra/io/sptaskstartgo.c libultra/io/sptaskyield.c
                 libultra/libc/copy.c libultra/libc/copyend.c libultra/libc/ll.c
-                libultra/libc/strchr.c libultra/libc/strlen.c
+                libultra/libc/sprintf.c libultra/libc/strchr.c libultra/libc/strlen.c
                 libultra/os/createmesgqueue.c libultra/os/dequeuethread.c libultra/os/getthreadpri.c
                 libultra/os/resetglobalintmask.c libultra/os/setglobalintmask.c
                 libultra/vi/visety.c libultra/vi/viswapbuf.c)
@@ -88,7 +88,8 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/auxbusnew
                             libultra/gu/coss.c libultra/gu/mtxcatl.c
                             libultra/gu/scalef.c libultra/gu/translatef.c
                             libultra/libc/copyend.c
-                            libultra/libc/strchr.c libultra/libc/strlen.c libultra/os/getthreadpri.c
+                            libultra/libc/sprintf.c libultra/libc/strchr.c libultra/libc/strlen.c
+                            libultra/os/getthreadpri.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O2)
 set_source_files_properties(libultra/libc/copy.c PROPERTIES XG1_IDO_OPTIMIZATION -O2
                                                           XG1_IDO_OPTIONS "-Wo,-loopunroll,0")

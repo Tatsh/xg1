@@ -2,6 +2,7 @@ find_program(XG1_IDO_CC NAMES cc PATHS "${PROJECT_SOURCE_DIR}/.wiswa-ci/toolchai
              NO_DEFAULT_PATH REQUIRED)
 file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/ido")
 file(MAKE_DIRECTORY "${PROJECT_SOURCE_DIR}/.wiswa-ci/tmp")
+set(ido_include "${PROJECT_SOURCE_DIR}/.wiswa-ci/toolchains/ido-5.3/include")
 set(ido_object_map "{}")
 set(ido_objects)
 foreach(source IN LISTS ido_sources)
@@ -23,10 +24,11 @@ foreach(source IN LISTS ido_sources)
     OUTPUT "${object}"
     COMMAND "${CMAKE_COMMAND}" -E env "TMPDIR=${PROJECT_SOURCE_DIR}/.wiswa-ci/tmp"
             "${XG1_IDO_CC}" -non_shared -G0 "${architecture}" "${optimization}" ${options}
-            "-I${CMAKE_CURRENT_SOURCE_DIR}/libultra/include" -c
+            "-I${CMAKE_CURRENT_SOURCE_DIR}/libultra/include" "-I${ido_include}" -c
             "${CMAKE_CURRENT_SOURCE_DIR}/${source}" -o "${object}"
     DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${source}"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/audio.h"
+            "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/format.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/gu.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/io.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/ll.h"
@@ -34,6 +36,7 @@ foreach(source IN LISTS ido_sources)
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/os.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/ultratypes.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/vi.h"
+            "${ido_include}/stdarg.h" "${ido_include}/sgidefs.h"
     VERBATIM)
   list(APPEND ido_objects "${object}")
   string(JSON ido_object_map SET "${ido_object_map}" "${CMAKE_CURRENT_SOURCE_DIR}/${source}"

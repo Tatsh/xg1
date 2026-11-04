@@ -8,6 +8,7 @@
 - Checksum-verified local n64split installation and USA ROM configuration.
 - Pinned IDO 5.3 installation and CMake support for matching SDK units alongside GCC game code.
 - Checksum-verified local MIPS linker build as part of toolchain installation.
+- Pinned SGI variadic headers in the IDO installer for matching formatted-output wrappers.
 
 ### Fixed
 

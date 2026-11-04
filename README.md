@@ -61,7 +61,8 @@ cmake --build --preset n64-us
 ```
 
 The SP status SDK units use IDO 5.3 with `-non_shared -G0 -mips2 -O1`. Its pinned installer
-places the compiler under `.wiswa-ci/toolchains/ido-5.3/`. CMake builds the selected SDK units
+places the compiler and pinned SGI variadic headers under `.wiswa-ci/toolchains/ido-5.3/`.
+Run the installer again to add the headers to an existing installation. CMake builds selected SDK units
 with IDO and the remaining recovered sources with GCC. The host preset compiles both groups
 with the host compiler.
 

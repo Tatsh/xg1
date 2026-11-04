@@ -159,6 +159,7 @@ seqtickstime
 setchannelinstrument
 setglobalintmask
 setjmp
+sgidefs
 shellcheck
 shellformat
 shndx
@@ -183,6 +184,7 @@ spdevicebusy
 spgetstatus
 spimdisasm
 spinningeffect
+sprintf
 spsetpc
 spsetstatus
 sptaskstartgo

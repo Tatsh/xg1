@@ -2779,3 +2779,44 @@ pointers during interrupt disabling, restore-time changes, exact saved
 interrupt values, preserved current-context pointers, all untouched fields,
 alignment bytes, and guards. Actual VI register execution and retrace
 interleaving remain untested. IDO dependency tracking now includes `vi.h`.
+
+### Variadic formatted-output wrapper and compiler headers
+
+The IDO installer now downloads `stdarg.h` and `sgidefs.h` from pinned
+archived SGI headers and verifies their SHA-256 hashes before installation.
+The complete installer passed for the compiler archive and both headers.
+Headers remain under `.wiswa-ci/`; host builds use host headers. CMake
+supplies the IDO include directory and tracks both header dependencies.
+Existing installations require another `tools/setup-ido.sh` run.
+
+`FormatStringToBuffer` uses ordinary C89 `va_start` and `va_end`, passes
+the resulting argument list to the output formatter, and appends a zero
+byte only for a non-negative result. Eight direct call sites establish
+buffer and format pointers followed by variadic arguments. The formatter
+passes destination, byte span, and count to its writer and uses the returned
+pointer for subsequent output. Its argument-list traversal follows word
+alignment and forwards the list address to numeric conversion helpers.
+
+Initial `-O1` compilation produced 108 bytes and was rejected. Both `-O2`
+and `-O3` match all 88 original bytes; source uses `-O2`. Strict matching
+verifies 211 routines and 9,688 bytes without excluding relocations or
+altering original boundaries. A disassembly convenience probe could not
+import a Python binding for Capstone; direct ELF comparisons established
+the match without an additional dependency.
+
+Ghidra now has the wrapper's two fixed parameters, variadic marker, and
+signed result, plus the formatter's writer callback, buffer, format, and
+argument-list parameters. Callback and argument-list pointer types have
+their verified four-byte widths. Existing comments and function bodies
+were preserved. An initial register check rejected Ghidra's `a0_lo` alias
+and rolled the transaction back. Validation now checks the actual 32-bit
+argument aliases, final declarations were read back, and the program saved.
+
+Native checks under undefined-behaviour sanitisation pass for 379,083
+guarded variadic submissions. Helper spies verify callback identity, mixed
+signed and unsigned words, pointers, doubles, wide integers, trailing
+arguments, partial writes, negative results, zero-length output, null
+destinations on error, terminator position, unchanged helper results, and
+buffer guards. The fixture uses the accepted byte-copy routines. Full
+format-string interpretation remains unreconstructed; the checks cover
+the wrapper and its argument forwarding rather than formatter internals.
