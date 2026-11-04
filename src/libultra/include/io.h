@@ -24,6 +24,7 @@ void osContGetQuery(OSContStatus *status);
 #define SP_CLR_BROKE 0x4
 #define SP_CLR_SSTEP 0x20
 #define SP_SET_INTR_BREAK 0x100
+#define K1BASE 0xA0000000U
 
 typedef struct OSSpTask OSSpTask;
 
@@ -41,6 +42,9 @@ s32 __osSpDeviceBusy(void);
 
 /** @ghidraAddress USA: 0x8008a390 */
 s32 __osSiDeviceBusy(void);
+
+/** @ghidraAddress USA: 0x8008a3c0 */
+s32 __osSiRawWriteIo(u32 deviceAddress, u32 value);
 
 /** @ghidraAddress USA: 0x8008a604 */
 void __osSiRelAccess(void);

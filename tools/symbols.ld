@@ -21,6 +21,7 @@ g_nPiAccessQueueInitialized = 0x8009B808;
 g_nSpinDelayCounter = 0x8015E9E0;
 g_nFocusedFrontendScreenLayerIndex = 0x80096190;
 g_anControllerAccessoryTypes = 0x8016EEE8;
+g_dwOsGlobalInterruptMask = 0x8009A5E8;
 g_nSpriteQuadBatchEnabled = 0x8015D35C;
 g_nSpriteQuadBatchArgument = 0x8015D360;
 g_abRacerScreenFlashColors = 0x8010D988;

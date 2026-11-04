@@ -31,6 +31,18 @@ void osCreateMesgQueue(OSMesgQueue *queue, OSMesg *messages, s32 count);
 #define OS_MESG_NOBLOCK 0
 #define OS_MESG_BLOCK 1
 
+/** @ghidraAddress USA: 0x8009a5e8 */
+extern u32 g_dwOsGlobalInterruptMask;
+
+/** @ghidraAddress USA: 0x8007efb0 */
+u32 __osDisableInt_8007EFB0(void);
+
+/** @ghidraAddress USA: 0x8007efd0 */
+void __osRestoreInt_8007EFD0(u32 mask);
+
+/** @ghidraAddress USA: 0x80091580 */
+void __osSetGlobalIntMask(u32 mask);
+
 /** @ghidraAddress USA: 0x8007f550 */
 s32 osRecvMesg(OSMesgQueue *queue, OSMesg *message, s32 flags);
 

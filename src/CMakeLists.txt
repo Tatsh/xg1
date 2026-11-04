@@ -45,12 +45,13 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/io/aidevicebusy.c libultra/io/contgetquery.c libultra/io/pigetaccess.c
                 libultra/io/pigetcmdq.c
                 libultra/io/pirelaccess.c libultra/io/sidevicebusy.c libultra/io/sirelaccess.c
-                libultra/io/sigetaccess.c libultra/io/spdevicebusy.c
+                libultra/io/sigetaccess.c libultra/io/sirawwrite.c libultra/io/spdevicebusy.c
                 libultra/io/spgetstatus.c libultra/io/spsetpc.c libultra/io/spsetstatus.c
                 libultra/io/sptaskstartgo.c libultra/io/sptaskyield.c
                 libultra/libc/copy.c libultra/libc/copyend.c libultra/libc/ll.c
                 libultra/libc/strchr.c libultra/libc/strlen.c
-                libultra/os/createmesgqueue.c libultra/os/dequeuethread.c libultra/os/getthreadpri.c)
+                libultra/os/createmesgqueue.c libultra/os/dequeuethread.c libultra/os/getthreadpri.c
+                libultra/os/setglobalintmask.c)
 set_source_files_properties(libultra/audio/allocparam.c libultra/audio/busparam.c
                             libultra/audio/close.c
                             libultra/audio/cspplay.c libultra/audio/cspstop.c

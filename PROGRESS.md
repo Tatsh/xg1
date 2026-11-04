@@ -1898,3 +1898,43 @@ undefined-behaviour sanitisation after the constant substitutions. The
 native build, formatting, and QA pass. Ghidra's array plate comment now
 records both verified meanings with instruction addresses; the sixteen-byte
 integer-array type and earlier comments were preserved and the program saved.
+
+### SI raw writes and global interrupt-mask updates
+
+`__osSiRawWriteIo` checks the existing SI busy helper once. Any nonzero
+result returns minus one without accessing the requested address. Otherwise
+it ORs the device address with `K1BASE`, performs one volatile word write,
+and returns zero. `osInitialize` calls this routine with physical PIF RAM
+address `0x1fc007fc`, adds the PIF control bit to the previously read value,
+and retries on the busy result. Source preserves OR-based address conversion
+without adding an address mask or extra validation.
+
+`__osSetGlobalIntMask` disables interrupts, ORs the requested bits into
+`g_dwOsGlobalInterruptMask` at `0x8009a5e8`, and restores the saved interrupt
+enable value. The adjacent reset routine and context-switch code read and
+update the same word. Existing Ghidra prototypes, unsigned global type,
+and address were inspected and already agree with the instructions.
+The helper at `0x8007efb0` returns the previous CP0 interrupt-enable bit;
+the restore helper at `0x8007efd0` ORs that bit back into CP0 status.
+
+Both 76-byte routines match after compiling with IDO MIPS II `-O1` and
+linking all calls and data references. The mask setter requires a period
+`register` local to preserve its saved value in a callee-saved register.
+The initial ordinary-local candidate compiled to 68 bytes and did not
+match. Strict matching now verifies 180 routines and 7,120 bytes.
+
+Native checks under undefined-behaviour sanitisation map a guarded memory
+page at the routine's expected uncached virtual address. Thirty-four data
+patterns verify physical and already-uncached address writes, exact target
+word changes, one busy-helper call per invocation, and five distinct nonzero
+busy results. Busy calls with an unmapped address also return without an
+access. Another 39,304 mask combinations verify disable/update/restore
+ordering, exact restoration, and the read of global policy after disabling
+interrupts. Actual SI and CP0 execution remain untested.
+
+The preceding MIDI variable-length reader remains pending. The recovered
+seven-bit continuation loop compiles to 76 bytes at IDO `-O2` and `-O3`,
+but four instructions use different temporary registers. Signed, unsigned,
+byte-width, and split-assignment probes did not resolve the mismatch.
+An accumulator-first spelling also differed. These are scratch candidates,
+not accepted source. No matching rules or reference bytes were changed.

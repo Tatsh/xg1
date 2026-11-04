@@ -138,6 +138,7 @@ scorepickup
 seqfilenew
 seqgetloc
 seqsetloc
+setglobalintmask
 setjmp
 shellcheck
 shellformat
@@ -145,6 +146,7 @@ shndx
 sidevicebusy
 sigetaccess
 signedness
+sirawwrite
 sirelaccess
 sndp
 sndpgetstate

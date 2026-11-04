@@ -310,6 +310,9 @@
   "src/libultra/io/sigetaccess.c": {
     "__osSiGetAccess": "0x8008a5c0"
   },
+  "src/libultra/io/sirawwrite.c": {
+    "__osSiRawWriteIo": "0x8008a3c0"
+  },
   "src/libultra/io/sirelaccess.c": {
     "__osSiRelAccess": "0x8008a604"
   },
@@ -360,6 +363,9 @@
   },
   "src/libultra/os/getthreadpri.c": {
     "osGetThreadPri": "0x80089980"
+  },
+  "src/libultra/os/setglobalintmask.c": {
+    "__osSetGlobalIntMask": "0x80091580"
   },
   "src/libultra/vi/vigetcontext.c": {
     "__osViGetCurrentContext": "0x80089ae0"
