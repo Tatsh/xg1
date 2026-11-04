@@ -99,3 +99,7 @@ g_adPostRaceResultsMenuEntries = 0x8010D204;
 g_wPostRaceResultsRowsHandle = 0x8017AA80;
 g_wPostRaceResultsSpriteHandle = 0x8017AB3C;
 g_anSineQuarterWave = 0x80099DB8;
+g_adRaceModeSelectionMenuEntries = 0x8010C4D4;
+g_wRaceModeSelectionItemSpriteHandle = 0x8017A9C0;
+g_wRaceModeSelectionPanelSpriteHandle = 0x8017A9C2;
+g_wRaceModeSelectionDecorationSpriteHandle = 0x8017A9C4;

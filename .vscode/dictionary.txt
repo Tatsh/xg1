@@ -125,6 +125,7 @@ preapproved
 pycache
 pyelftools
 pylock
+racemodeselection
 raceresults
 racerflash
 racermodel

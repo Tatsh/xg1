@@ -124,6 +124,9 @@
     "ReturnInactivePresentationStatus": "0x800f5e58",
     "SkipTournamentBackgroundUpdate": "0x800f42dc"
   },
+  "src/common/racemodeselection.c": {
+    "ReleaseRaceModeSelectionMenu": "0x800dd2f8"
+  },
   "src/common/raceresults.c": {
     "AdvanceRaceResultsSavePromptStage": "0x800ef5ec",
     "FinishResultsCellText": "0x800eb920",

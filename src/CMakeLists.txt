@@ -9,7 +9,7 @@ add_library(xg1 OBJECT common/bootstrap.c common/controllerpak.c common/controll
                       common/menubackground.c common/menuentry.c common/menuhooks.c
                       common/packedgeometry.c common/racerflash.c
                       common/portal.c common/presentation.c common/raceresults.c common/racerweapon.c
-                      common/racermodel.c common/random.c
+                      common/racermodel.c common/racemodeselection.c common/random.c
                       common/resource.c common/resourcestream.c
                       common/scene.c common/sceneanimation.c common/scenehooks.c common/serialevent.c
                       common/scorepickup.c
@@ -22,7 +22,8 @@ add_library(xg1 OBJECT common/bootstrap.c common/controllerpak.c common/controll
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(common/framebuffertransition.c common/frontendexit.c
                               common/frontendstartup.c common/menu.c common/racermodel.c
-                              common/raceresults.c common/racerflash.c common/resourcestream.c
+                              common/raceresults.c common/racerflash.c common/racemodeselection.c
+                              common/resourcestream.c
                               common/presentation.c common/standaloneanimation.c
                               PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
