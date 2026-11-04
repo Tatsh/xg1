@@ -238,6 +238,7 @@ synstopvoice
 textentry
 textpersp
 texturescroll
+timerservicesinit
 tlnext
 tournamentbracket
 trackselection

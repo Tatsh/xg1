@@ -2,8 +2,8 @@
 g_wProceduralMenuBackgroundHandle = 0x8017ABF8;
 g_adOsControllerPifRam = 0x801608C8;
 g_bOsControllerLastCommand = 0x80160908;
-g_qwOsCurrentTime = 0x8015F628;
-g_dwOsBaseCounter = 0x8015F630;
+PROVIDE(g_qwOsCurrentTime = 0x8015F628);
+PROVIDE(g_dwOsBaseCounter = 0x8015F630);
 g_pScenePlaylistSoundChannels = 0x8017A928;
 g_adGameOptionsMenuEntries = 0x80096858;
 g_wGameOptionsLanguageTextureHandle = 0x8015D36C;
@@ -135,3 +135,16 @@ g_wTrackSelectionExtraTrackItemSpriteHandle = 0x8017A9F2;
 g_pSceneObjectListRoot = 0x801833A8;
 g_nSceneObjectDetachedAllocation = 0x80106410;
 g_pLastAllocatedSceneObject = 0x80106414;
+g_pTimerListSentinel = 0x8009A618;
+PROVIDE(g_dwViRetraceCounter = 0x8015F634);
+
+SECTIONS {
+  .bss.osTime 0x8015F628 : SUBALIGN(8) {
+    *libultra_os_timerservicesinit.c.o(.bss)
+  }
+}
+
+ASSERT(g_qwOsCurrentTime == 0x8015F628, "System time address differs");
+ASSERT(g_dwOsBaseCounter == 0x8015F630, "Base counter address differs");
+ASSERT(g_dwViRetraceCounter == 0x8015F634, "VI counter address differs");
+ASSERT(SIZEOF(.bss.osTime) == 0 || SIZEOF(.bss.osTime) == 16, "System time storage extent differs");

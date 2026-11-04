@@ -616,6 +616,9 @@
   "src/libultra/os/settimerintr.c": {
     "__osSetTimerIntr": "0x8007fcc4"
   },
+  "src/libultra/os/timerservicesinit.c": {
+    "__osTimerServicesInit": "0x8007fac0"
+  },
   "src/libultra/os/virtualtophysical.c": {
     "osVirtualToPhysical": "0x8007fed0"
   },

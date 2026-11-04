@@ -108,6 +108,24 @@ struct OSMesgQueue {
     OSMesg *msg;
 };
 
+typedef struct OSTimer {
+    struct OSTimer *next;
+    struct OSTimer *prev;
+    OSTime interval;
+    OSTime value;
+    OSMesgQueue *mq;
+    OSMesg msg;
+} OSTimer;
+
+/** @ghidraAddress USA: 0x8009a618 */
+extern OSTimer *g_pTimerListSentinel;
+
+/** @ghidraAddress USA: 0x8015f634 */
+extern u32 g_dwViRetraceCounter;
+
+/** @ghidraAddress USA: 0x8007fac0 */
+void __osTimerServicesInit(void);
+
 typedef struct __OSEventState {
     OSMesgQueue *messageQueue;
     OSMesg message;
