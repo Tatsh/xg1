@@ -30,7 +30,8 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/audio/cspplay.c libultra/audio/cspstop.c
                 libultra/audio/filternew.c libultra/audio/freeparam.c libultra/audio/fxparam.c
                 libultra/audio/heapinit.c libultra/audio/init.c
-                libultra/audio/link.c libultra/audio/saveparam.c libultra/audio/seqgetloc.c
+                libultra/audio/link.c libultra/audio/saveparam.c libultra/audio/seqfilenew.c
+                libultra/audio/seqgetloc.c
                 libultra/audio/seqsetloc.c libultra/audio/sndpgetstate.c
                 libultra/audio/sndpsetpriority.c libultra/audio/sndpsetsound.c
                 libultra/audio/synsetpriority.c libultra/audio/unlink.c libultra/audio/voiceeventdelay.c
@@ -40,9 +41,9 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/io/pirelaccess.c libultra/io/sidevicebusy.c libultra/io/sirelaccess.c
                 libultra/io/spdevicebusy.c
                 libultra/io/spgetstatus.c libultra/io/spsetpc.c libultra/io/spsetstatus.c
-                libultra/io/sptaskyield.c
-                libultra/libc/copy.c libultra/libc/copyend.c libultra/libc/strlen.c
-                libultra/os/createmesgqueue.c libultra/os/getthreadpri.c)
+                libultra/io/sptaskstartgo.c libultra/io/sptaskyield.c
+                libultra/libc/copy.c libultra/libc/copyend.c libultra/libc/strchr.c libultra/libc/strlen.c
+                libultra/os/createmesgqueue.c libultra/os/dequeuethread.c libultra/os/getthreadpri.c)
 set_source_files_properties(libultra/audio/allocparam.c libultra/audio/busparam.c
                             libultra/audio/close.c
                             libultra/audio/cspplay.c libultra/audio/cspstop.c
@@ -50,7 +51,8 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/busparam.
                             libultra/audio/filternew.c libultra/audio/freeparam.c
                             libultra/audio/fxparam.c libultra/audio/link.c
                             libultra/audio/saveparam.c
-                            libultra/audio/seqgetloc.c libultra/audio/seqsetloc.c
+                            libultra/audio/seqfilenew.c libultra/audio/seqgetloc.c
+                            libultra/audio/seqsetloc.c
                             libultra/audio/sndpsetpriority.c
                             libultra/audio/sndpgetstate.c libultra/audio/sndpsetsound.c
                             libultra/audio/synsetpriority.c libultra/audio/unlink.c
@@ -58,7 +60,7 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/busparam.
                             libultra/audio/voicequeue.c
                             libultra/gu/coss.c
                             libultra/libc/copyend.c
-                            libultra/libc/strlen.c libultra/os/getthreadpri.c
+                            libultra/libc/strchr.c libultra/libc/strlen.c libultra/os/getthreadpri.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O2)
 set_source_files_properties(libultra/libc/copy.c PROPERTIES XG1_IDO_OPTIMIZATION -O2
                                                           XG1_IDO_OPTIONS "-Wo,-loopunroll,0")

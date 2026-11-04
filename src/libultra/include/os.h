@@ -55,6 +55,9 @@ OSMesgQueue *osPiGetCmdQueue(void);
 /** @ghidraAddress USA: 0x8009a608 */
 extern OSThread *g_pOsRunningThread;
 
+/** @ghidraAddress USA: 0x8007fa80 */
+void __osDequeueThread(OSThread **queue, OSThread *thread);
+
 /** @ghidraAddress USA: 0x80089980 */
 s32 osGetThreadPri(OSThread *thread);
 

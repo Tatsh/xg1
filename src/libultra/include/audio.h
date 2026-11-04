@@ -3,6 +3,21 @@
 
 #include "ultratypes.h"
 
+typedef struct {
+    u32 romAddress;
+    u32 length;
+} ALSeqData;
+
+/* The trailing array requires four header bytes plus eight bytes per sequence on N64. */
+typedef struct {
+    u16 revision;
+    s16 sequenceCount;
+    ALSeqData sequences[1];
+} ALSeqFile;
+
+/** @ghidraAddress USA: 0x80080218 */
+void alSeqFileNew(ALSeqFile *file, u32 romBase);
+
 typedef struct ALLink {
     struct ALLink *next;
     struct ALLink *previous;

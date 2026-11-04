@@ -1464,3 +1464,60 @@ GCC diagnosed local addresses stored in fixture globals. Static fixture
 lifetimes resolve the diagnostics; the unchanged production routines then pass
 under undefined-behaviour sanitisation. Ghidra list types, globals, prototypes,
 and argument storage were corrected. PI and RDP hardware remain untested.
+
+### Thread dequeue, sequence files, SP start, and byte search
+
+`__osDequeueThread` walks a queue through pointers to its next-link slots,
+removes the first matching thread, and preserves the removed thread's next
+pointer. Empty queues and absent targets are unchanged. The routine only
+accesses the recovered thread prefix; source does not allocate or stride
+incomplete thread objects. IDO `-O2` removed the original eight-byte frame and
+changed register allocation. Default `-O1` spilled both locals and exceeded
+the boundary. Register-qualified locals under `-O1` reproduce all 64 bytes.
+
+`alSeqFileNew` adds a 32-bit ROM base to each eight-byte sequence record's ROM
+address. Revision and lengths are unchanged. The count is a signed halfword;
+zero and negative counts skip the loop. `InitializeGameAudioRuntime` first
+loads four header bytes, then allocates and loads `4 + 8 * count` bytes. Music
+playback passes the relocated address to PI DMA rather than dereferencing a
+CPU pointer. The source record therefore uses an integer ROM address. Both
+record words and all file-header fields are recovered without unknown fields
+or dedicated padding. The one-entry trailing-array declaration is not an
+allocation-size formula.
+
+The original USA ROM has the sequence table at `0x77f950`, revision `0x5331`,
+and 16 entries. Its first payload offset is `0x84`, immediately after the
+four-byte header and sixteen eight-byte records. Every offset-plus-length
+range lies inside the hash-verified ROM. Ghidra's former sequence byte pointer
+is now an unsigned ROM address, and the relocation base parameter is an
+integer. Existing lengths, header layout, and annotations were preserved.
+
+`osSpTaskStartGo` polls the SP busy helper before writing `0x125` to SP status.
+The mask enables interrupt-on-break and clears single-step, broke, and halt,
+as defined by SGI's [RCP register header](https://ultra64.ca/files/documentation/online-manuals/man/header/rcp.htm).
+The task argument is unused. The later
+[function manual](https://ultra64.ca/files/documentation/online-manuals/man/n64man/os/osSpTaskStartGo.html)
+prints an integer return declaration, but no return-value use was found in
+the game's four callers. The existing void Ghidra prototype was preserved.
+The default IDO setting reproduces the original argument-home store, polling
+loop, status write, and return sequence.
+
+`FindByteInString` searches for the low eight bits of its integer argument,
+returns the first matching byte, and returns null when a non-zero byte is
+absent. Searching for zero returns the terminator. The implementation handles
+high-bit bytes independently of host plain-char signedness and does not
+modify the input. The existing Ghidra signature was verified and preserved.
+
+All 153 reconstructed functions match exactly, totalling 5,372 bytes. N64
+assertions verify the complete sequence-record and file-header layouts.
+Native checks cover queue removal at every position, absent and null targets,
+unchanged thread suffixes, maximum signed sequence counts, ROM-address wrap,
+unchanged revision and lengths, and allocation guards. String checks cover
+all byte values, high and negative argument bits, empty strings, and terminator
+positions against the host library's bounded byte search. SP checks verify
+poll-before-start ordering for zero through 31 busy responses and exactly one
+status write. The initial strict host build diagnosed a signed fixture
+conditional and the unused task parameter. Corrected fixture signedness and
+an explicit void cast resolve the warnings without disabling checks; the
+production byte comparison still passes. Native checks pass under
+undefined-behaviour sanitisation. Actual SP execution remains untested.

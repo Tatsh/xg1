@@ -27,6 +27,7 @@ dcapstone
 dcmake
 debuginfod
 decompals
+dequeuethread
 dialog
 docstrings
 doubleword
@@ -122,6 +123,7 @@ sceneanimation
 scenehooks
 schemafile
 scorepickup
+seqfilenew
 seqgetloc
 seqsetloc
 setjmp
@@ -129,6 +131,7 @@ shellcheck
 shellformat
 shndx
 sidevicebusy
+signedness
 sirelaccess
 sndp
 sndpgetstate
@@ -140,6 +143,7 @@ spimdisasm
 spinningeffect
 spsetpc
 spsetstatus
+sptaskstartgo
 sptaskyield
 sqrtf
 statusline
@@ -148,6 +152,7 @@ stdbool
 stddef
 stdint
 stdlib
+strchr
 stringutil
 subalign
 syms

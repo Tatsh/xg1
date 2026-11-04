@@ -20,6 +20,15 @@ void osContGetQuery(OSContStatus *status);
 #define AI_STATUS_REG (*(volatile u32 *)0xA450000C)
 #define SP_PC_REG (*(volatile u32 *)0xA4080000)
 #define SP_SET_YIELD 0x400
+#define SP_CLR_HALT 0x1
+#define SP_CLR_BROKE 0x4
+#define SP_CLR_SSTEP 0x20
+#define SP_SET_INTR_BREAK 0x100
+
+typedef struct OSSpTask OSSpTask;
+
+/** @ghidraAddress USA: 0x8008941c */
+void osSpTaskStartGo(OSSpTask *task);
 
 /** @ghidraAddress USA: 0x80089140 */
 s32 __osAiDeviceBusy(void);
