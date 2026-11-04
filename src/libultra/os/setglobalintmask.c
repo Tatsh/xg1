@@ -3,7 +3,7 @@
 void __osSetGlobalIntMask(u32 mask) {
     register u32 interruptMask;
 
-    interruptMask = __osDisableInt_8007EFB0();
+    interruptMask = __osDisableInt();
     g_dwOsGlobalInterruptMask |= mask;
-    __osRestoreInt_8007EFD0(interruptMask);
+    __osRestoreInt(interruptMask);
 }

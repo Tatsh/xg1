@@ -128,10 +128,10 @@ u32 osSetIntMask(u32 mask);
 extern u32 g_dwOsGlobalInterruptMask;
 
 /** @ghidraAddress USA: 0x8007efb0 */
-u32 __osDisableInt_8007EFB0(void);
+u32 __osDisableInt(void);
 
 /** @ghidraAddress USA: 0x8007efd0 */
-void __osRestoreInt_8007EFD0(u32 mask);
+void __osRestoreInt(u32 mask);
 
 /** @ghidraAddress USA: 0x80091580 */
 void __osSetGlobalIntMask(u32 mask);

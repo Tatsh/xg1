@@ -44,7 +44,7 @@ def function_bytes(binary, name, size, address=None):
   return section.data()[start:end]
 
 
-def function_link_script(binary, entries, name, functions):
+def function_link_script(binary, entries, name, functions, bindings=None):
   """Resolve a function at its ROM address and preserve local jump destinations."""
   elf = ELFFile(io.BytesIO(binary))
   symbols = elf.get_section_by_name('.symtab')
@@ -75,10 +75,20 @@ def function_link_script(binary, entries, name, functions):
           raise ValueError(f'{name}: section-relative jump crosses a function boundary; '
                            'recover the original compilation-unit layout')
   base = int(entries[name], 0) - start
-  definitions = '\n'.join(
-      f'{item["symbol"]} = {item["address"]:#x};' if item['symbol'] in entries
-      else f'PROVIDE({item["symbol"]} = {item["address"]:#x});'
-      for item in functions if item['symbol'] != name)
+  definitions = [f'{other} = {int(address, 0):#x};'
+                 for other, address in entries.items() if other != name]
+  definitions.extend(f'PROVIDE({item["symbol"]} = {item["address"]:#x});'
+                     for item in functions if item['symbol'] not in entries)
+  undefined = {symbol.name for symbol in symbols.iter_symbols()
+               if symbol['st_shndx'] == 'SHN_UNDEF'}
+  for canonical, address in (bindings or {}).items():
+    address = int(address, 0)
+    if not any(item.get('name') == canonical and item['address'] == address
+               for item in functions):
+      raise ValueError(f'{canonical}: binding differs from the inventory identity')
+    if canonical in undefined:
+      definitions.append(f'PROVIDE({canonical} = {address:#x});')
+  definitions = '\n'.join(definitions)
   return definitions + f'\nSECTIONS {{ .text {base:#x} : SUBALIGN(4) {{ *(.text) }} }}\n'
 
 
@@ -106,6 +116,9 @@ def main():
   functions = json.loads((reference / 'functions.json').read_text())
   inventory = {item['address']: item for item in functions}
   manifest = json.loads((ROOT / 'tools/matching.json').read_text())
+  bindings = json.loads((ROOT / 'tools/function-bindings.json').read_text())
+  if not set(bindings['sources']) <= set(manifest):
+    raise ValueError('Function bindings refer to an unlisted source')
   if set(manifest) != {str(path.relative_to(ROOT)) for path in (ROOT / 'src').rglob('*.c')}:
     raise ValueError('Every C source must be listed in tools/matching.json')
   subprocess.run(['cmake', '--preset', 'n64-us'], cwd=ROOT, check=True)
@@ -125,12 +138,13 @@ def main():
     for name, text_address in entries.items():
       address = int(text_address, 0)
       function = inventory[address]
-      if function['symbol'] != name:
+      if name not in (function['symbol'], function['name']):
         raise ValueError(f'{name}: inventory address differs')
       size = function['size']
       function_bytes(object_bytes, name, size)
       script = output / (stem + '_' + name + '.ld')
-      script.write_text(function_link_script(object_bytes, entries, name, functions))
+      targets = {**bindings['default'], **bindings['sources'].get(source, {})}
+      script.write_text(function_link_script(object_bytes, entries, name, functions, targets))
       executable = script.with_suffix('.elf')
       subprocess.run([str(linker), '-T', str(script),
                       '-T', str(ROOT / 'tools/symbols.ld'),

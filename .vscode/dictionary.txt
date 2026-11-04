@@ -1,12 +1,10 @@
 abicalls
 addrs
-adpcm
 aidevicebusy
 alcs
 allocparam
 auxbusnew
 badvaddr
-behavior
 binutils
 busparam
 cflags
@@ -37,11 +35,8 @@ debuginfod
 decompals
 dequeuethread
 dialog
-divremi
 docstrings
-doubleword
 doublewords
-ebmip
 elfclass
 elffile
 elftools
@@ -54,7 +49,6 @@ fcntl
 ffast
 fforce
 filternew
-finaliser
 foxundermoon
 fpcsr
 framebuffertransition
@@ -67,7 +61,6 @@ gameevent
 gamesave
 getthreadpri
 ghidra
-ghidra's
 globl
 gprof
 gprofng
@@ -76,7 +69,6 @@ handoff
 heapalloc
 heapinit
 hudvertex
-ibit
 inttypes
 iwyu
 jinja
@@ -84,7 +76,6 @@ jsonnet
 jsonschema
 ldflags
 lensflare
-lhuf
 libc
 libultra
 libyaml
@@ -95,8 +86,6 @@ lzss
 mainbusnew
 math
 mdsft
-membedded
-memcmp
 memcpy
 memfill
 menubackground
@@ -110,14 +99,6 @@ mtxcatl
 mtxident
 mtxxfml
 nege
-neighbor
-neighboring
-noblock
-nonblocking
-nonempty
-nonnegative
-nonpositive
-nonzero
 noone
 noreorder
 numlights
@@ -131,7 +112,6 @@ pigetaccess
 pigetcmdq
 pirawread
 pirelaccess
-pointees
 popmtx
 preapproved
 pycache
@@ -144,7 +124,6 @@ racerweapon
 ranlib
 rdparty
 rdppipesync
-readback
 recomp
 reflow
 rendermode
@@ -165,7 +144,6 @@ scorepickup
 seqfilenew
 seqgetloc
 seqsetloc
-seqtickstime
 serialevent
 setchannelinstrument
 setglobalintmask
@@ -177,7 +155,6 @@ shndx
 sicreateaccessqueue
 sidevicebusy
 sigetaccess
-signedness
 sirawread
 sirawwrite
 sirelaccess
@@ -212,7 +189,6 @@ stdlib
 strchr
 stringutil
 subalign
-subnormals
 sumcalc
 syms
 symtab
@@ -221,7 +197,6 @@ synsetpriority
 textpersp
 texturescroll
 tlnext
-totaling
 tournamentbracket
 translatef
 ucode
@@ -238,14 +213,12 @@ viswapbuf
 voiceeventdelay
 voicepan
 voicequeue
-wavetable
 werror
 wextra
 wideformat
 widestring
 wiswa
 worktrees
-writeback
 xfmf
 xfml
 xrefs

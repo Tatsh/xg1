@@ -68,6 +68,55 @@ class MatchingToolsTest(unittest.TestCase):
       with self.assertRaisesRegex(ValueError, 'Duplicate compiler outputs'):
         build_objects(build)
 
+  def test_canonical_duplicates_resolve_only_to_verified_targets(self):
+    assembler = ROOT / '.wiswa-ci/toolchains/gcc-2.7.2/as'
+    linker = ROOT / '.wiswa-ci/toolchains/bin/mips-ld'
+    scratch = ROOT / '.wiswa-ci/tmp'
+    scratch.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=scratch) as directory:
+      directory = Path(directory)
+      assembly = directory / 'canonical.s'
+      assembly.write_text(
+          '.text\n.set noreorder\n.globl caller\n.globl helper\n'
+          '.type caller,@function\n.ent caller\ncaller:\n'
+          ' jal external\n nop\n j caller\n nop\n.end caller\n.size caller,.-caller\n'
+          '.type helper,@function\n.ent helper\nhelper:\n'
+          ' jr $31\n nop\n.end helper\n.size helper,.-helper\n')
+      obj = directory / 'canonical.o'
+      subprocess.run([str(assembler), '-mips2', str(assembly), '-o', str(obj)], check=True)
+      entries = {'caller': '0x80001000', 'helper': '0x80002000'}
+      functions = [
+          {'name': 'caller', 'symbol': 'caller_80001000', 'address': 0x80001000},
+          {'name': 'caller', 'symbol': 'caller_80005000', 'address': 0x80005000},
+          {'name': 'helper', 'symbol': 'helper_80002000', 'address': 0x80002000},
+          {'name': 'helper', 'symbol': 'helper_80006000', 'address': 0x80006000},
+          {'name': 'external', 'symbol': 'external_80003000', 'address': 0x80003000},
+          {'name': 'external', 'symbol': 'external_80004000', 'address': 0x80004000},
+      ]
+      binary = obj.read_bytes()
+      expected = bytes.fromhex('0c000c00000000000800040000000000')
+      for address in ('0x80003000', '0x80004000'):
+        bindings = {'external': address, 'helper': '0x80006000'}
+        script = directory / 'canonical.ld'
+        script.write_text(function_link_script(binary, entries, 'caller', functions, bindings))
+        executable = directory / 'canonical.elf'
+        subprocess.run([str(linker), '-T', str(script), str(obj), '-o', str(executable)],
+                       check=True)
+        actual = function_bytes(executable.read_bytes(), 'caller', 16, 0x80001000)
+        if address == '0x80003000':
+          compare(actual, expected, 'caller')
+        else:
+          with self.assertRaisesRegex(ValueError, 'byte mismatch'):
+            compare(actual, expected, 'caller')
+        script.write_text(function_link_script(binary, entries, 'helper', functions, bindings))
+        subprocess.run([str(linker), '-T', str(script), str(obj), '-o', str(executable)],
+                       check=True)
+        self.assertEqual(function_bytes(executable.read_bytes(), 'helper', 8, 0x80002000),
+                         bytes.fromhex('03e0000800000000'))
+      for bindings in ({'external': '0x80002000'}, {'misspelled': '0x80003000'}):
+        with self.assertRaisesRegex(ValueError, 'inventory identity'):
+          function_link_script(binary, entries, 'caller', functions, bindings)
+
   def test_comparison_rejects_each_changed_byte(self):
     expected = bytes(range(32))
     compare(expected, expected, 'same')
