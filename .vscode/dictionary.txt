@@ -157,6 +157,7 @@ objcopy
 packedgeometry
 persp
 pfsselectbank
+physicalvoice
 pibyte
 pibytecopy
 picreateaccessqueue

@@ -762,6 +762,11 @@ struct ALSynth {
 /** @ghidraAddress USA: 0x80085060 */
 void _freePVoice(ALSynth *synthesizer, ALPhysicalVoice *voice);
 
+/** @ghidraAddress USA: 0x80093ea0 */
+s32 SelectPhysicalSynthVoiceForPriority(ALSynth *synthesizer,
+                                        ALPhysicalVoice **output,
+                                        s16 priority);
+
 /** @ghidraAddress USA: 0x80085098 */
 void _collectPVoices(ALSynth *synthesizer);
 

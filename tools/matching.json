@@ -404,6 +404,9 @@
   "src/libultra/audio/mapvoice.c": {
     "__mapVoice": "0x80082c80"
   },
+  "src/libultra/audio/physicalvoice.c": {
+    "SelectPhysicalSynthVoiceForPriority": "0x80093ea0"
+  },
   "src/libultra/audio/resamplenew.c": {
     "alResampleNew": "0x800857cc"
   },

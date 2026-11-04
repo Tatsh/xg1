@@ -25,7 +25,8 @@ add_library(xg1 OBJECT common/bootstrap.c common/checksum.c common/controllerpak
                       common/vector.c common/vectordouble.c
                       common/vehicleselection.c common/wideformat.c
                       common/widestring.c
-                      libultra/audio/sequence.c libultra/gu/sqrt.c libultra/vi/vigetcontext.c
+                      libultra/audio/sequence.c libultra/audio/physicalvoice.c
+                      libultra/gu/sqrt.c libultra/vi/vigetcontext.c
                       n64/interrupt.c n64/mfs.c n64/mfsread.c n64/pibyte.c n64/pibytecopy.c
                       n64/romdma.c)
 if(CMAKE_CROSSCOMPILING)
