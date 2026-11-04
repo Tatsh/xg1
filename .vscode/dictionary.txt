@@ -219,6 +219,7 @@ shndx
 sicreateaccessqueue
 sidevicebusy
 sigetaccess
+sirawdma
 sirawread
 sirawwrite
 sirelaccess

@@ -112,6 +112,10 @@ s32 __osIdCheckSum(u16 *data, u16 *sum, u16 *inverseSum);
 s32 __osSpRawStartDma(s32 direction, u32 spAddress, void *dramAddress, u32 size);
 
 #define SI_STATUS_REG (*(volatile u32 *)0xA4800018)
+#define SI_DRAM_ADDR_REG (*(volatile u32 *)0xA4800000)
+#define SI_PIF_ADDR_RD64B_REG (*(volatile u32 *)0xA4800004)
+#define SI_PIF_ADDR_WR64B_REG (*(volatile u32 *)0xA4800010)
+#define PIF_RAM_START 0x1FC007C0U
 #define AI_STATUS_REG (*(volatile u32 *)0xA450000C)
 #define AI_DRAM_ADDR_REG (*(volatile u32 *)0xA4500000)
 #define AI_LEN_REG (*(volatile u32 *)0xA4500004)

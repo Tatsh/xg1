@@ -250,6 +250,9 @@ s32 osPiStartDma(OSIoMesg *message,
 /** @ghidraAddress USA: 0x8007e2e0 */
 void osInvalDCache(void *address, s32 size);
 
+/** @ghidraAddress USA: 0x8007e470 */
+void osWritebackDCache(void *address, s32 size);
+
 typedef struct {
     s32 active;
     OSThread *thread;
