@@ -3311,3 +3311,36 @@ payload guards are checked between every event. Native OS replacements use a
 bounded test stream; serial hardware and actual scheduling remain untested.
 Host compilation passed. Strict comparison verifies 226 routines and 11,088
 bytes; whole-game reconstruction remains unfinished.
+
+## Stopped sound playback requests
+
+`alSndpPlay` at `0x80084d70` matches all 100 bytes with IDO `-O2`.
+The current sound's playback state must equal `AL_STOPPED` before an immediate
+play event is submitted. The event has type zero and refers to the selected
+48-byte sound-state record. Existing source types describe the complete sound
+state, player, event, and queue. The new event discriminator has a symbolic
+identifier alongside the recovered stop and control event constants.
+
+The first cached-array candidate differed in the operand order of one address
+addition. Removing the cached array produced a larger unmatched function.
+Declaration and early-return forms did not resolve the difference. Ordinary
+typed pointer arithmetic on the cached array matches every byte without new
+compiler options, artificial casts, or register-specific source.
+
+Ghidra's function signature already had one player pointer and a void return.
+Its descriptor type used the alias `ALSoundPlayer`; the
+[SDK audio-library table](https://jrra.zone/n64/doc/pro-man/pro29/29-03.htm)
+confirms canonical `ALSndPlayer`. Ghidra now uses the canonical type, preserving
+its identity, 84-byte extent, four-byte alignment, fields, and annotations.
+An initial rename audit compared generated pointer descriptions and rolled back
+the rename. Comparing pointer target identities verified both affected layouts;
+the canonical signature was read back and saved.
+
+A sanitised native fixture passed 476 guarded calls across seven valid array
+positions, every playback-state bit, zero and all-ones states, and helper
+mutations of the current selection and event queue. Only stopped sounds submit
+an event. The fixture verifies queue identity, event type, state pointer, zero
+delay, surrounding guards, and unrelated fields. Event scheduling uses a
+controlled replacement; audio hardware remains untested. Host compilation
+passed. Strict comparison verifies 227 routines and 11,188 bytes; whole-game
+reconstruction remains unfinished.

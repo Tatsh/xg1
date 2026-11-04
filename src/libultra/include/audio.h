@@ -190,6 +190,7 @@ enum {
 };
 
 enum {
+    AL_SOUND_PLAY_EVT = 0,
     AL_SOUND_STOP_EVT = 1,
     AL_SOUND_PAN_EVT = 2,
     AL_SOUND_VOLUME_EVT = 3,
@@ -530,6 +531,9 @@ void alSndpDeallocate(ALSndPlayer *player, s16 sound);
 
 /** @ghidraAddress USA: 0x80084de0 */
 void alSndpStop(ALSndPlayer *player);
+
+/** @ghidraAddress USA: 0x80084d70 */
+void alSndpPlay(ALSndPlayer *player);
 
 /** @ghidraAddress USA: 0x80084e50 */
 void alSndpSetPitch(ALSndPlayer *player, f32 pitch);

@@ -301,6 +301,9 @@
   "src/libultra/audio/sndpgetstate.c": {
     "alSndpGetState": "0x80084e30"
   },
+  "src/libultra/audio/sndpplay.c": {
+    "alSndpPlay": "0x80084d70"
+  },
   "src/libultra/audio/sndpsetfxmix.c": {
     "alSndpSetFXMix": "0x80084fa0"
   },

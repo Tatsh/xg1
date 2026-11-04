@@ -184,6 +184,7 @@ sirelaccess
 sndp
 sndpdeallocate
 sndpgetstate
+sndpplay
 sndpsetfxmix
 sndpsetpan
 sndpsetpitch
