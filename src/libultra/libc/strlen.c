@@ -1,6 +1,6 @@
 #include "memory.h"
 
-u32 GetStringLength(const char *string) {
+size_t strlen(const char *string) {
     const char *end = string;
 
     while (*end) {

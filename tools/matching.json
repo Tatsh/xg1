@@ -431,7 +431,7 @@
     "__osSumcalc": "0x8008b9e0"
   },
   "src/libultra/libc/copy.c": {
-    "CopyBytesForward": "0x80092100"
+    "memcpy": "0x80092100"
   },
   "src/libultra/libc/copyend.c": {
     "CopyBytesAndReturnEnd": "0x80092080"
@@ -450,10 +450,10 @@
     "sprintf": "0x800920a4"
   },
   "src/libultra/libc/strchr.c": {
-    "FindByteInString": "0x80092154"
+    "strchr": "0x80092154"
   },
   "src/libultra/libc/strlen.c": {
-    "GetStringLength": "0x8009212c"
+    "strlen": "0x8009212c"
   },
   "src/libultra/os/createmesgqueue.c": {
     "osCreateMesgQueue": "0x8007e520"

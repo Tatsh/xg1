@@ -1,6 +1,6 @@
 #include "memory.h"
 
-char *FindByteInString(const char *string, s32 value) {
+char *strchr(const char *string, s32 value) {
     u8 byte = value;
 
     while ((u8)*string != byte) {

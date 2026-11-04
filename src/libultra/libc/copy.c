@@ -1,6 +1,6 @@
 #include "memory.h"
 
-u8 *CopyBytesForward(u8 *destination, const u8 *source, u32 count) {
+void *memcpy(void *destination, const void *source, size_t count) {
     register u8 *output;
     register const u8 *input;
 

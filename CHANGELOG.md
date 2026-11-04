@@ -9,6 +9,7 @@
 - Pinned IDO 5.3 installation and CMake support for matching SDK units alongside GCC game code.
 - Checksum-verified local MIPS linker build as part of toolchain installation.
 - Pinned SGI variadic headers in the IDO installer for matching formatted-output wrappers.
+- Pinned SGI standard type definitions in the IDO installer for canonical C library interfaces.
 
 ### Fixed
 

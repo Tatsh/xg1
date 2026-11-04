@@ -3175,3 +3175,27 @@ The adjacent byte-copy and string routines have descriptive aliases consistent
 with `memcpy`, `strlen`, and `strchr`. Canonical interface recovery for those
 routines, the output callback, and the formatter core remains pending. Further
 SDK identities require verification rather than replacement by guessed names.
+
+## Canonical memory and string interfaces
+
+Instruction reads confirm `memcpy` at `0x80092100`, `strlen` at `0x8009212c`,
+and `strchr` at `0x80092154`. Their definitions, declarations, matching manifest,
+copy callback caller, and saved Ghidra metadata now use canonical identifiers.
+`memcpy` uses `void *`, `const void *`, and `size_t`; `strlen` returns `size_t`.
+Both types retain their original four-byte N64 representation. Host compilation
+also accepts the standard declarations alongside `<string.h>`.
+
+The IDO installer now downloads and verifies `stddef.h` from the same pinned SGI
+header revision as `stdarg.h` and `sgidefs.h`. Installer execution verified all
+four downloaded checksums and installed the header. CMake tracks the header as
+an IDO object dependency. A first comparison used the old function inventory and
+failed at `memcpy`; refreshed reference capture resolved the inventory mismatch.
+The subsequent strict comparison verifies 223 routines and 10,768 bytes.
+
+A sanitised native fixture passed 12,800,272 checks through function pointers
+with compiler built-ins disabled. String tests cover lengths zero through 64,
+all byte values, terminating NUL searches, first-match ordering, and search
+arguments outside the byte range. Copy tests cover lengths zero through 256,
+sixteen alignments, destination guards, source preservation, and return pointers.
+Formatting, QA, and host compilation passed. Other SDK aliases remain pending
+until their canonical identities are established.
