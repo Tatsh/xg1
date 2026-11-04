@@ -3,7 +3,31 @@
 
 #include "os.h"
 
-typedef struct OSViMode OSViMode;
+typedef struct {
+    u32 ctrl;
+    u32 width;
+    u32 burst;
+    u32 vSync;
+    u32 hSync;
+    u32 leap;
+    u32 hStart;
+    u32 xScale;
+    u32 vCurrent;
+} OSViCommonRegs;
+
+typedef struct {
+    u32 origin;
+    u32 yScale;
+    u32 vStart;
+    u32 vBurst;
+    u32 vIntr;
+} OSViFieldRegs;
+
+typedef struct OSViMode {
+    u8 type;
+    OSViCommonRegs comRegs;
+    OSViFieldRegs fldRegs[2];
+} OSViMode;
 
 typedef struct {
     f32 factor;
@@ -23,6 +47,7 @@ typedef struct OSViContext {
     OSViScale yScale;
 } OSViContext;
 
+#define VI_STATE_MODE_UPDATED 0x0001
 #define VI_STATE_YSCALE_UPDATED 0x0004
 #define VI_STATE_BUFFER_UPDATED 0x0010
 
@@ -34,6 +59,9 @@ extern OSViContext *g_pViNextContext;
 
 /** @ghidraAddress USA: 0x80089ae0 */
 OSViContext *__osViGetCurrentContext(void);
+
+/** @ghidraAddress USA: 0x80089b60 */
+void osViSetMode(OSViMode *mode);
 
 /** @ghidraAddress USA: 0x80089ec0 */
 void osViSetYScale(f32 scale);

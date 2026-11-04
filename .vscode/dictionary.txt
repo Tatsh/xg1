@@ -209,6 +209,7 @@ vendored
 venv
 viewoverlay
 vigetcontext
+visetmode
 visety
 viswapbuf
 voiceeventdelay
