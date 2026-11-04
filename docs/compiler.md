@@ -125,6 +125,13 @@ two additions exchange positions with multiplications in the second and third ou
 The option reproduces all 160 original bytes. Only the effect-modulation and floating
 matrix-transform units receive the option; wider coverage remains unconfirmed.
 
+The game rotation-matrix unit uses GCC `-O2` and assembler `-O00`. Binutils 2.6 advertises `-O0`
+for redundant-NOP removal without branch swapping, but its option parser tests `arg[1]` against
+`'0'`. The double zero selects the intended mode in the unmodified assembler. Default `-g`
+introduces an extra NOP after the input float transfer; `-O2` removes the NOP but moves the stack
+adjustment into the return delay slot. The selected mode matches the three 176-byte axis rotations.
+Only the rotation-matrix unit receives the option; broader coverage remains unconfirmed.
+
 ## Local comparison artifacts
 
 `tools/setup-linker.sh` builds GNU binutils 2.45 for `mips-elf` and installs only the

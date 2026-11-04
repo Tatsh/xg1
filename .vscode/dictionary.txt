@@ -125,6 +125,7 @@ lzss
 mainbusnew
 mapvoice
 math
+matrixrotate
 matrixtranslate
 mdsft
 memcpy
