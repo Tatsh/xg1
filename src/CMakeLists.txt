@@ -50,7 +50,8 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/audio/cspplay.c libultra/audio/csppostnext.c
                 libultra/audio/cspsetbank.c libultra/audio/cspsetchlpriority.c
                 libultra/audio/cspsetseq.c libultra/audio/cspsetvol.c libultra/audio/cspstop.c
-                libultra/audio/evtqflush.c libultra/audio/evtqnew.c libultra/audio/filternew.c
+                libultra/audio/evtqflush.c libultra/audio/evtqnew.c libultra/audio/evtqnext.c
+                libultra/audio/filternew.c
                 libultra/audio/freeparam.c libultra/audio/fxparam.c
                 libultra/audio/heapalloc.c libultra/audio/heapinit.c libultra/audio/init.c
                 libultra/audio/initchanstate.c
@@ -100,6 +101,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/vi/visetevent.c libultra/vi/visetmode.c libultra/vi/visety.c
                 libultra/vi/viswapbuf.c)
 set_source_files_properties(libultra/audio/allocparam.c libultra/audio/auxbusnew.c
+                            libultra/audio/evtqnext.c
                             libultra/audio/busparam.c libultra/audio/mainbusnew.c
                             libultra/audio/close.c libultra/audio/copy.c
                             libultra/audio/evtqflush.c libultra/audio/evtqnew.c

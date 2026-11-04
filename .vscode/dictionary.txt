@@ -52,6 +52,7 @@ esbenp
 evtq
 evtqflush
 evtqnew
+evtqnext
 extraout
 extremeg
 fcntl

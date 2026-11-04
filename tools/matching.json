@@ -313,6 +313,9 @@
   "src/libultra/audio/evtqnew.c": {
     "alEvtqNew": "0x8008112c"
   },
+  "src/libultra/audio/evtqnext.c": {
+    "alEvtqNextEvent": "0x800810a0"
+  },
   "src/libultra/audio/filternew.c": {
     "alFilterNew": "0x80087740"
   },

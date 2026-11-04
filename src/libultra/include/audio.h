@@ -178,7 +178,7 @@ typedef union {
 } ALAudioEventPayload;
 
 typedef struct {
-    u16 type;
+    s16 type;
     ALAudioEventPayload payload;
 } ALAudioEvent;
 
@@ -187,6 +187,8 @@ typedef struct {
     s32 delta;
     ALAudioEvent event;
 } ALEventListItem;
+
+enum { AL_EVENT_QUEUE_EMPTY = -1 };
 
 enum {
     AL_SEQ_REF_EVT = 0,
@@ -215,6 +217,9 @@ typedef struct {
 
 /** @ghidraAddress USA: 0x8008112c */
 void alEvtqNew(ALEventQueue *queue, ALEventListItem *items, s32 itemCount);
+
+/** @ghidraAddress USA: 0x800810a0 */
+s32 alEvtqNextEvent(ALEventQueue *queue, ALAudioEvent *event);
 
 /** @ghidraAddress USA: 0x800811a0 */
 void alCopy(void *source, void *destination, s32 length);
