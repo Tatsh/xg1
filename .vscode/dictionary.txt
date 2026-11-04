@@ -9,6 +9,7 @@ behavior
 binutils
 busparam
 cflags
+colc
 color
 colors
 contgetquery
@@ -111,6 +112,7 @@ nonnegative
 nonzero
 noone
 noreorder
+numlights
 numpydoc
 objcopy
 packedgeometry

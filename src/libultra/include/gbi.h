@@ -21,6 +21,40 @@ typedef union Vtx {
     u64 forceStructureAlignment;
 } Vtx;
 
+#define NUMLIGHTS_7 7
+
+/* The RSP requires each light colour triplet in a four-byte slot. */
+typedef struct {
+    u8 col[3];
+    u8 colorPadding;
+    u8 colc[3];
+    u8 colorCopyPadding;
+} Ambient_t;
+
+typedef struct {
+    u8 col[3];
+    u8 colorPadding;
+    u8 colc[3];
+    u8 colorCopyPadding;
+    s8 dir[3];
+    u8 directionPadding;
+} Light_t;
+
+typedef union {
+    Ambient_t l;
+    u64 forceStructureAlignment;
+} Ambient;
+
+typedef union {
+    Light_t l;
+    u64 forceStructureAlignment[2];
+} Light;
+
+typedef struct {
+    Ambient a;
+    Light l[NUMLIGHTS_7];
+} Lights7;
+
 #define G_DL 0x06
 #define G_POPMTX 0xBD
 #define G_MTX_MODELVIEW 0

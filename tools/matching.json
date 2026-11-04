@@ -46,6 +46,9 @@
   "src/common/lensflare.c": {
     "ResetLensFlareSourceRegistry": "0x800fefa8"
   },
+  "src/common/lighting.c": {
+    "InitializeSevenDirectionalLights": "0x8004e420"
+  },
   "src/common/localization.c": {
     "ResolveLocalizedMenuText": "0x8005d840"
   },

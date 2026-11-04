@@ -2860,3 +2860,45 @@ Checks verify lookup-before-release-before-free ordering, reloaded handles,
 both unconditional frees, unchanged state bytes, and preserved handle
 values after the helper calls. Actual slot cleanup and resource allocation
 remain untested.
+
+### RSP lighting records and corrected gradient hypotheses
+
+The 92-byte routine at `0x8004e420` initialises an RSP `Lights7` block.
+The first eight bytes are ambient light; seven sixteen-byte records follow.
+Each record has two RGB copies and a signed-byte direction vector. The
+former grey interpretation of `0x49` was incorrect: the value is written
+to all three direction components. The constant approximates a positive
+unit diagonal in the signed-byte normal format.
+
+Source now defines complete `Ambient_t`, `Light_t`, `Ambient`, `Light`, and
+`Lights7` records from the [SDK light layout](https://ultra64.ca/files/documentation/online-manuals/man/n64man/gsp/gSPSetLights.html).
+Explicit slot padding follows the RSP's four-byte RGB and direction slots.
+The SDK alignment unions establish eight-byte ambient and sixteen-byte
+directional extents, with eight-byte alignment. No unrecovered byte ranges
+are needed. GCC and IDO assertions verify inner sizes, member offsets,
+union extents, alignment, and the complete 120-byte light set.
+
+Ghidra's incorrect gradient labels now identify
+`InitializeSevenDirectionalLights` and `InitializePairedLightSets`.
+`DualGradientEffect` is now `PairedLightingState`, with its two 120-byte
+ranges replaced by typed light sets. Ambient interpolation proves that the
+word at offset 240 is an ambient-plane cache index, rather than an enable
+flag. Point-light selection proves the two per-buffer counts at offsets
+248 and 252. Sizes and unrelated field annotations were preserved. False
+gradient comments were replaced with the verified lighting behaviour.
+
+The word at offset 244 remains unresolved. Its existing field identifier
+is annotated as unverified in Ghidra. A zero constructor store and absent
+direct reads do not establish padding. Source retains a genuine incomplete
+paired-state declaration; the 72-byte paired initializer remains outside
+matched source. The next investigation is embedded-object aliases and
+indirect reads or copies of that word before defining the complete record.
+
+Ghidra declarations were read back and saved. Reference capture still
+verifies the pinned ROM and decompressed-image hashes, with all 1,166
+function boundaries. Generated disassembly now uses the corrected labels.
+Default GCC settings match all 92 bytes. Strict matching verifies 213
+routines and 9,868 bytes. Native checks under undefined-behaviour
+sanitisation pass for 8,704 guarded updates, covering all padding-byte
+values, mixed initial data, adjacent light sets, exact colour and direction
+writes, and repeated initialisation. Actual RSP lighting remains untested.
