@@ -86,6 +86,12 @@ void SelectMenuEntryByIndex(MenuEntry *entries, s32 index);
  */
 void ReleaseMenuEntryCallbacks(MenuEntry *entries, void *context);
 
+/**
+ * Screen context is ignored; entry callbacks receive null.
+ * @ghidraAddress USA: 0x8006f28c
+ */
+void InitializeMenuSelectionCallbacks(MenuEntry *entries, void *context);
+
 /** @ghidraAddress USA: 0x8007033c */
 s32 ScoreMenuCandidateUpRight(s32 x, s32 y, const MenuEntry *entry);
 

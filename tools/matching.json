@@ -233,6 +233,7 @@
     "GetStringSizeIncludingTerminator": "0x80075d94"
   },
   "src/common/textentry.c": {
+    "InitializeTextEntryKeyboard": "0x800db1b8",
     "ReleaseTextEntryKeyboard": "0x800db24c"
   },
   "src/common/texturescroll.c": {

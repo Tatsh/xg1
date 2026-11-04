@@ -9,6 +9,9 @@ typedef struct {
     s32 updateFrameCount;
 } MenuScreenLayer;
 
+/** @ghidraAddress USA: 0x80096194 */
+extern s32 g_nFrontendControllerPortOverride;
+
 enum { MENU_SCREEN_INDEX_NONE = -5 };
 
 enum {
