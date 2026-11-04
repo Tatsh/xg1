@@ -232,6 +232,21 @@ typedef struct {
     ALFilter **sources;
 } ALBusFilter;
 
+enum { AL_FILTER_AUX_BUS = 6, AL_FILTER_MAIN_BUS = 7 };
+#define AL_FILTER_ADD_SOURCE 2
+
+/** @ghidraAddress USA: 0x80085724 */
+void alMainBusNew(ALBusFilter *bus, ALFilter **sources, s32 capacity);
+
+/** @ghidraAddress USA: 0x80085778 */
+void alAuxBusNew(ALBusFilter *bus, ALFilter **sources, s32 capacity);
+
+/** @ghidraAddress USA: 0x80087790 */
+Acmd *alMainBusPull(ALBusFilter *bus, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
+
+/** @ghidraAddress USA: 0x80086a00 */
+Acmd *alAuxBusPull(ALBusFilter *bus, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
+
 typedef struct {
     ALFilter filter;
     u8 *outputBuffer;
@@ -248,10 +263,10 @@ Acmd *alSavePull(ALSaveFilter *filter, s16 *output, s32 count, s32 sampleOffset,
 s32 alSaveParam(ALSaveFilter *filter, s32 parameter, void *value);
 
 /** @ghidraAddress USA: 0x800869d0 */
-s32 AppendAudioBusSource_800869D0(ALBusFilter *bus, s32 parameter, ALFilter *source);
+s32 alAuxBusParam(ALBusFilter *bus, s32 parameter, ALFilter *source);
 
 /** @ghidraAddress USA: 0x80087760 */
-s32 AppendAudioBusSource_80087760(ALBusFilter *bus, s32 parameter, ALFilter *source);
+s32 alMainBusParam(ALBusFilter *bus, s32 parameter, ALFilter *source);
 
 struct ALVoice {
     ALLink link;

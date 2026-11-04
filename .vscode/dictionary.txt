@@ -3,6 +3,7 @@ addrs
 adpcm
 aidevicebusy
 allocparam
+auxbusnew
 behavior
 binutils
 busparam
@@ -84,6 +85,7 @@ loopunroll
 lshift
 lzhuf
 lzss
+mainbusnew
 math
 mdsft
 membedded

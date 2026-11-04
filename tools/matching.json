@@ -195,9 +195,12 @@
   "src/libultra/audio/allocparam.c": {
     "AllocateSynthParameterUpdate": "0x80085110"
   },
+  "src/libultra/audio/auxbusnew.c": {
+    "alAuxBusNew": "0x80085778"
+  },
   "src/libultra/audio/busparam.c": {
-    "AppendAudioBusSource_800869D0": "0x800869d0",
-    "AppendAudioBusSource_80087760": "0x80087760"
+    "alAuxBusParam": "0x800869d0",
+    "alMainBusParam": "0x80087760"
   },
   "src/libultra/audio/close.c": {
     "alClose": "0x800802b4"
@@ -240,6 +243,9 @@
   },
   "src/libultra/audio/link.c": {
     "alLink": "0x80080290"
+  },
+  "src/libultra/audio/mainbusnew.c": {
+    "alMainBusNew": "0x80085724"
   },
   "src/libultra/audio/savenew.c": {
     "alSaveNew": "0x800856e0"

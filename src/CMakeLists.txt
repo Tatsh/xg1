@@ -30,13 +30,14 @@ endif()
 target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 
-set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
+set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/audio/busparam.c
                 libultra/audio/close.c
                 libultra/audio/cspplay.c libultra/audio/cspsetbank.c libultra/audio/cspsetchlpriority.c
                 libultra/audio/cspsetseq.c libultra/audio/cspsetvol.c libultra/audio/cspstop.c
                 libultra/audio/filternew.c libultra/audio/freeparam.c libultra/audio/fxparam.c
                 libultra/audio/heapalloc.c libultra/audio/heapinit.c libultra/audio/init.c
-                libultra/audio/link.c libultra/audio/savenew.c libultra/audio/saveparam.c
+                libultra/audio/link.c libultra/audio/mainbusnew.c
+                libultra/audio/savenew.c libultra/audio/saveparam.c
                 libultra/audio/seqfilenew.c
                 libultra/audio/seqgetloc.c
                 libultra/audio/seqsetloc.c libultra/audio/sndpdeallocate.c libultra/audio/sndpgetstate.c
@@ -62,7 +63,8 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/libc/strchr.c libultra/libc/strlen.c
                 libultra/os/createmesgqueue.c libultra/os/dequeuethread.c libultra/os/getthreadpri.c
                 libultra/os/setglobalintmask.c)
-set_source_files_properties(libultra/audio/allocparam.c libultra/audio/busparam.c
+set_source_files_properties(libultra/audio/allocparam.c libultra/audio/auxbusnew.c
+                            libultra/audio/busparam.c libultra/audio/mainbusnew.c
                             libultra/audio/close.c
                             libultra/audio/cspplay.c libultra/audio/cspstop.c
                             libultra/audio/heapalloc.c libultra/audio/heapinit.c libultra/audio/init.c

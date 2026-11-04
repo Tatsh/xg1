@@ -2462,3 +2462,36 @@ events, including every volume halfword and channel/priority byte pair.
 Two initial native link commands omitted required compilation units;
 corrected commands linked and passed without changing assertions. Invalid
 sound indices and actual audio scheduling remain untested.
+
+### Main and auxiliary audio-bus construction
+
+`alMainBusNew` and `alAuxBusNew` initialise the common filter with their
+respective pull and parameter callbacks, then set an empty source count,
+the supplied capacity, and the supplied source-array pointer. They use
+filter-kind identifiers seven and six, respectively. The existing complete
+`ALBusFilter` represents all 32 bytes. IDO assertions verify its size and
+each field offset. The first IDO `-O1` probes compiled to 96 bytes with
+repeated bus-pointer reloads. `-O2` reproduces each original 84-byte routine.
+
+Constructor callback addresses distinguish the two previously identical
+`AppendAudioBusSource` labels. Source, header declarations, matching entries,
+and Ghidra now identify the callbacks as `alMainBusParam` and `alAuxBusParam`.
+Their append-source parameter has its verified symbolic constant. Both
+constructors use symbolic filter kinds. The callback names and preserved
+signatures were read back, annotations verified unchanged, and the program
+saved. A fresh capture verifies the original RAM-image hash and refreshes
+all 1,166 function entries with the two names. Function boundaries and
+instruction bytes were not changed.
+
+Strict matching verifies 200 routines and 8,748 bytes. Native checks under
+undefined-behaviour sanitisation pass for 204 guarded constructor calls
+and 816 parameter-callback cases. Constructors exercise every individual
+capacity bit, null and populated source arrays, both bus kinds, exact
+callback pointers, helper-before-field-write ordering, and the actual
+common filter initialiser. Callback checks cover parameter bit patterns,
+four valid destination slots, and capacities minus one, zero, and one.
+Appending still ignores capacity; backing arrays in these checks are
+sufficiently large. Full records, source arrays, and guards match expected
+writes. Native compilation suppresses unused-parameter warnings for the
+uncalled pull-handler spies. Actual RSP mixing and source-array overflow
+remain untested.
