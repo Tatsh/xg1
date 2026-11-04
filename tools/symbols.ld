@@ -104,3 +104,7 @@ g_wRaceModeSelectionItemSpriteHandle = 0x8017A9C0;
 g_wRaceModeSelectionPanelSpriteHandle = 0x8017A9C2;
 g_wRaceModeSelectionDecorationSpriteHandle = 0x8017A9C4;
 g_dwOsTimerCounter = 0x8015F638;
+g_apVehicleSelectionPreviewSoundPanels = 0x8017AA20;
+g_wVehicleSelectionPanelsHandle = 0x8017AA10;
+g_wVehicleSelectionTextureHandle = 0x8017AA78;
+g_wVehicleSelectionStatsSpriteHandle = 0x8017AA7A;

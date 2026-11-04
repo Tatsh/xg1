@@ -16,7 +16,8 @@ add_library(xg1 OBJECT common/bootstrap.c common/controllerpak.c common/controll
                       common/sound.c common/spinningeffect.c common/sprite.c common/stringutil.c
                       common/standaloneanimation.c common/texturescroll.c
                       common/tournamentbracket.c common/viewoverlay.c
-                      common/vector.c common/wideformat.c common/widestring.c
+                      common/vector.c common/vehicleselection.c common/wideformat.c
+                      common/widestring.c
                       libultra/audio/sequence.c libultra/gu/sqrt.c libultra/vi/vigetcontext.c
                       n64/interrupt.c n64/mfs.c n64/mfsread.c n64/pibyte.c n64/pibytecopy.c)
 if(CMAKE_CROSSCOMPILING)

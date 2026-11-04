@@ -219,6 +219,9 @@
     "DotTrackCollisionVectors": "0x800ae7f8",
     "NormalizeVectorComponentsUnchecked": "0x80054668"
   },
+  "src/common/vehicleselection.c": {
+    "ReleaseVehicleSelectionScreen": "0x800e743c"
+  },
   "src/common/viewoverlay.c": {
     "SetCameraViewOverlayColor": "0x8006b184"
   },

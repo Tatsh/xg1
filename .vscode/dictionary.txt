@@ -221,6 +221,7 @@ ultratypes
 unistd
 unmapvoice
 unrecovered
+vehicleselection
 vendored
 venv
 viblack
