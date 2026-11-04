@@ -7,6 +7,8 @@
 #define MAXCONTROLLERS 4
 #define CONT_NO_RESPONSE_ERROR 0x8
 #define PFS_BANK_SELECT_BLOCK 0x0400
+#define PFS_ONE_PAGE 8
+#define PFS_PRIMARY_BANK 0
 
 typedef struct {
     s32 status;
@@ -26,6 +28,9 @@ typedef struct {
 
 /** @ghidraAddress USA: 0x8008c6cc */
 s32 __osPfsSelectBank(OSPfs *pfs);
+
+/** @ghidraAddress USA: 0x8008b418 */
+s32 FillControllerPakPage(OSPfs *pfs, s32 page, u8 *buffer, u8 bank);
 
 /** @ghidraAddress USA: 0x8008b4e0 */
 s32 __osContRamWrite(OSMesgQueue *queue, s32 channel, u16 address, u8 *buffer, s32 force);

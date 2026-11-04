@@ -156,6 +156,7 @@ numpydoc
 objcopy
 packedgeometry
 persp
+pfsfillpage
 pfsselectbank
 physicalvoice
 pibyte
