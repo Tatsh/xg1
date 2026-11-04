@@ -26,6 +26,13 @@ IDO `-O3` also matches `alCSPSetBank`, `alCSPSetSeq`, `alCSPSetVol`, and
 `alCSPSetChlPriority`. Compared with `-O2`, it removes an extra player argument-home store
 while preserving the original event payload stores, argument copies, and call delay slots.
 
+The 64-bit integer helpers match with IDO `-mips3 -32 -O1`. Both operands arrive as pairs
+of 32-bit argument registers; the helpers load full doublewords and split the result
+between `v0` and `v1`. Omitting `-32` selects unsupported 64-bit compilation. Combining
+`-mips2` and `-mips3` is rejected. The integer unit explicitly selects MIPS III and the
+remaining units retain MIPS II. IDO warns about MIPS III with 32-bit ucode, but emits all
+original instructions, including the unsigned division zero checks and `break 7`.
+
 `alSndpSetSound` also matches at IDO `-O2`. It sign-extends a 16-bit sound identifier into a
 32-bit field and stores the argument in its stack home. IDO `-O1` emits sixteen bytes with
 different temporary registers and without the argument-home store; the original uses twenty.

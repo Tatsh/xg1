@@ -48,7 +48,8 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/io/sigetaccess.c libultra/io/spdevicebusy.c
                 libultra/io/spgetstatus.c libultra/io/spsetpc.c libultra/io/spsetstatus.c
                 libultra/io/sptaskstartgo.c libultra/io/sptaskyield.c
-                libultra/libc/copy.c libultra/libc/copyend.c libultra/libc/strchr.c libultra/libc/strlen.c
+                libultra/libc/copy.c libultra/libc/copyend.c libultra/libc/ll.c
+                libultra/libc/strchr.c libultra/libc/strlen.c
                 libultra/os/createmesgqueue.c libultra/os/dequeuethread.c libultra/os/getthreadpri.c)
 set_source_files_properties(libultra/audio/allocparam.c libultra/audio/busparam.c
                             libultra/audio/close.c
@@ -75,6 +76,8 @@ set_source_files_properties(libultra/gu/rotaterpy.c libultra/gu/scale.c
 set_source_files_properties(libultra/audio/cspsetbank.c libultra/audio/cspsetchlpriority.c
                             libultra/audio/cspsetseq.c
                             libultra/audio/cspsetvol.c PROPERTIES XG1_IDO_OPTIMIZATION -O3)
+set_source_files_properties(libultra/libc/ll.c PROPERTIES XG1_IDO_ARCHITECTURE -mips3
+                                                       XG1_IDO_OPTIONS -32)
 if(CMAKE_CROSSCOMPILING)
   include("${PROJECT_SOURCE_DIR}/cmake/ido.cmake")
 else()

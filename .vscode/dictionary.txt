@@ -35,6 +35,7 @@ dequeuethread
 dialog
 docstrings
 doubleword
+doublewords
 ebmip
 elfclass
 elffile
@@ -77,6 +78,7 @@ libc
 libultra
 libyaml
 loopunroll
+lshift
 lzhuf
 lzss
 math
@@ -125,6 +127,7 @@ ripgreprc
 rodata
 rotaterpy
 rpyf
+rshift
 savenew
 saveparam
 sbclaude
@@ -173,6 +176,7 @@ texturescroll
 totaling
 tournamentbracket
 translatef
+ucode
 udvare
 ultratypes
 unistd

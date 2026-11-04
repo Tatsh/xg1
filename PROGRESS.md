@@ -1741,3 +1741,40 @@ change; the larger decoder and constructor bodies remain unmatched.
 
 The subsequent full byte comparison passes all 168 routines and 6,380 bytes
 with the completed types. Formatting, QA, and the host build also pass.
+
+### MIPS III integer runtime helpers
+
+IDO `-mips3 -32 -O1` resolves seven smaller pending integer routines. The
+logical right shift, left shift, and arithmetic right shift match 44 bytes
+each. Multiplication matches 48 bytes; unsigned division and both copies
+of unsigned remainder match 60 bytes each. Four 32-bit argument-home stores
+reassemble the two doubleword operands through aligned loads. The result
+is split into signed-extended 32-bit halves in `v0` and `v1`. Both remainder
+copies retain address-qualified source identifiers because they are separate
+original routines with identical bodies.
+
+The left-shift and multiplication bodies use unsigned arithmetic before
+returning the signed bit pattern. This preserves low-bit overflow behaviour.
+Arithmetic right shift uses the signed 64-bit type. N64 assertions verify
+both integer widths and signedness. Native checks under undefined-behaviour
+sanitisation compare 8,926 arithmetic cases and 12,672 shift cases against
+Python arbitrary-precision results. Cases include all single-bit values,
+signed and unsigned extremes, wraparound products, random operands, and
+every shift from zero through 63. Native checks exclude zero divisors and
+out-of-range shifts. The matched MIPS instructions mask shift counts to six
+bits and execute `break 7` on zero division; their hardware traps remain
+untested.
+
+The initial integrated build rejected simultaneous MIPS II and MIPS III
+options. IDO source properties now select the architecture before invoking
+the compiler, with MIPS II as the existing default. The integer unit selects
+MIPS III plus `-32`. A standalone probe without `-32` failed because this
+IDO installation does not support 64-bit compilation. The accepted settings
+emit a warning about MIPS III and 32-bit ucode, but every original byte
+matches. Matching rules and reference bytes were preserved.
+
+Ghidra's existing signatures and custom storage already use the verified
+argument pairs and split return registers. They were inspected and preserved.
+All 175 reconstructed routines match exactly, totalling 6,740 bytes. The
+larger signed division, combined division/remainder, and signed modulus
+helpers remain later in the size-ordered queue.

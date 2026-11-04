@@ -5,6 +5,10 @@ file(MAKE_DIRECTORY "${PROJECT_SOURCE_DIR}/.wiswa-ci/tmp")
 set(ido_object_map "{}")
 set(ido_objects)
 foreach(source IN LISTS ido_sources)
+  get_source_file_property(architecture "${source}" XG1_IDO_ARCHITECTURE)
+  if(NOT architecture)
+    set(architecture -mips2)
+  endif()
   get_source_file_property(optimization "${source}" XG1_IDO_OPTIMIZATION)
   if(NOT optimization)
     set(optimization -O1)
@@ -18,13 +22,14 @@ foreach(source IN LISTS ido_sources)
   add_custom_command(
     OUTPUT "${object}"
     COMMAND "${CMAKE_COMMAND}" -E env "TMPDIR=${PROJECT_SOURCE_DIR}/.wiswa-ci/tmp"
-            "${XG1_IDO_CC}" -non_shared -G0 -mips2 "${optimization}" ${options}
+            "${XG1_IDO_CC}" -non_shared -G0 "${architecture}" "${optimization}" ${options}
             "-I${CMAKE_CURRENT_SOURCE_DIR}/libultra/include" -c
             "${CMAKE_CURRENT_SOURCE_DIR}/${source}" -o "${object}"
     DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${source}"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/audio.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/gu.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/io.h"
+            "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/ll.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/memory.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/os.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/ultratypes.h"
