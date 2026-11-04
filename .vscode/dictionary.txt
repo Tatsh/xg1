@@ -235,6 +235,7 @@ seteventmesg
 setglobalintmask
 setjmp
 setprimcolor
+setthreadpri
 settimer
 settimerintr
 settimg

@@ -92,6 +92,9 @@ typedef struct OSThread {
     __OSThreadContext context;
 } OSThread;
 
+#define OS_STATE_STOPPED 1
+#define OS_STATE_RUNNABLE 2
+
 typedef struct {
     OSThread *next;
     OSPri priority;
@@ -282,10 +285,22 @@ OSMesgQueue *osPiGetCmdQueue(void);
 /** @ghidraAddress USA: 0x8009a608 */
 extern OSThread *g_pOsRunningThread;
 
+/** @ghidraAddress USA: 0x8009a600 */
+extern OSThread *g_pOsRunQueue;
+
+/** @ghidraAddress USA: 0x8007edcc */
+void __osEnqueueThread(OSThread **queue, OSThread *thread);
+
+/** @ghidraAddress USA: 0x8007eccc */
+void __osEnqueueAndYield(OSThread **queue);
+
 /** @ghidraAddress USA: 0x8007fa80 */
 void __osDequeueThread(OSThread **queue, OSThread *thread);
 
 /** @ghidraAddress USA: 0x80089980 */
 s32 osGetThreadPri(OSThread *thread);
+
+/** @ghidraAddress USA: 0x8007f850 */
+void osSetThreadPri(OSThread *thread, OSPri priority);
 
 #endif

@@ -128,7 +128,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/libc/sprintf.c libultra/libc/strchr.c libultra/libc/strlen.c
                 libultra/os/createmesgqueue.c libultra/os/dequeuethread.c libultra/os/getthreadpri.c
                 libultra/os/gettime.c libultra/os/timerservicesinit.c
-                libultra/os/settimer.c
+                libultra/os/settimer.c libultra/os/setthreadpri.c
                 libultra/os/resetglobalintmask.c libultra/os/seteventmesg.c
                 libultra/os/setglobalintmask.c libultra/os/settimerintr.c
                 libultra/os/virtualtophysical.c

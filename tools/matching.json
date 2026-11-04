@@ -750,6 +750,9 @@
   "src/libultra/os/setglobalintmask.c": {
     "__osSetGlobalIntMask": "0x80091580"
   },
+  "src/libultra/os/setthreadpri.c": {
+    "osSetThreadPri": "0x8007f850"
+  },
   "src/libultra/os/settimer.c": {
     "osSetTimer": "0x8008ac50"
   },
