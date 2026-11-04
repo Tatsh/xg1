@@ -268,11 +268,17 @@
   "src/libultra/audio/sndpgetstate.c": {
     "alSndpGetState": "0x80084e30"
   },
+  "src/libultra/audio/sndpsetpitch.c": {
+    "alSndpSetPitch": "0x80084e50"
+  },
   "src/libultra/audio/sndpsetpriority.c": {
     "alSndpSetPriority": "0x80084eb0"
   },
   "src/libultra/audio/sndpsetsound.c": {
     "alSndpSetSound": "0x80084d50"
+  },
+  "src/libultra/audio/sndpstop.c": {
+    "alSndpStop": "0x80084de0"
   },
   "src/libultra/audio/synaddplayer.c": {
     "alSynAddPlayer": "0x800888d0"

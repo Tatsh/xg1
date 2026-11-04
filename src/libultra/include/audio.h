@@ -72,6 +72,8 @@ typedef struct ALSequenceVoice ALSequenceVoice;
 typedef struct ALPhysicalVoice ALPhysicalVoice;
 typedef struct ALWaveTable ALWaveTable;
 typedef struct ALSound ALSound;
+typedef struct ALSoundState ALSoundState;
+typedef struct ALSynth ALSynth;
 
 typedef struct {
     u32 deltaTicks;
@@ -107,6 +109,18 @@ typedef struct {
 } ALSequenceChannelPriorityPayload;
 
 typedef union {
+    f32 pitch;
+    s16 volume;
+    u8 pan;
+    u8 effectMix;
+} ALSoundEventValue;
+
+typedef struct {
+    ALSoundState *state;
+    ALSoundEventValue value;
+} ALSoundEventPayload;
+
+typedef union {
     ALSequenceMidiPayload midiEvent;
     ALSequenceTempoPayload tempoEvent;
     ALSequenceVoiceRampPayload voiceRamp;
@@ -116,17 +130,29 @@ typedef union {
     ALCSeq *sequence;
     ALVoice *noteEndVoice;
     s16 volume;
-} ALSequenceEventPayload;
+    ALSoundEventPayload sound;
+} ALAudioEventPayload;
 
 typedef struct {
     u16 type;
-    ALSequenceEventPayload payload;
-} ALSequenceEvent;
+    ALAudioEventPayload payload;
+} ALAudioEvent;
+
+enum {
+    AL_SEQP_VOL_EVT = 10,
+    AL_SEQP_PRIORITY_EVT = 12,
+    AL_SEQP_SEQ_EVT = 13,
+    AL_SEQP_BANK_EVT = 14,
+    AL_SEQP_PLAY_EVT = 15,
+    AL_SEQP_STOPPING_EVT = 17
+};
+
+enum { AL_SOUND_STOP_EVT = 1, AL_SOUND_PITCH_EVT = 4 };
 
 typedef struct {
     ALLink freeList;
     ALLink allocatedList;
-    u32 unknown;
+    s32 eventCount;
 } ALAudioEventQueue;
 
 typedef struct {
@@ -138,7 +164,7 @@ typedef struct {
 } ALSeqPlayer;
 
 /** @ghidraAddress USA: 0x80080f7c */
-void alEvtqPostEvent(ALAudioEventQueue *queue, ALSequenceEvent *event, s32 delayMicroseconds);
+void alEvtqPostEvent(ALAudioEventQueue *queue, ALAudioEvent *event, s32 delayMicroseconds);
 
 /** @ghidraAddress USA: 0x80080e30 */
 void alCSPPlay(ALSeqPlayer *player);
@@ -238,7 +264,7 @@ struct ALVoice {
     s16 unityPitch;
 };
 
-typedef struct {
+struct ALSoundState {
     ALVoice voice;
     ALSound *sound;
     s16 priority;
@@ -247,13 +273,19 @@ typedef struct {
     s16 volume;
     u8 pan;
     u8 effectMix;
-} ALSoundState;
+};
 
 typedef struct {
-    u8 unknown[60]; /* +0x00 */
+    ALPlayer player;
+    ALAudioEventQueue eventQueue;
+    ALAudioEvent nextEvent;
+    ALSynth *synthesizer;
     s32 currentSound;
     ALSoundState *states;
-    u8 unknownTail[16]; /* +0x44: full player size is 84 bytes. */
+    s32 soundCount;
+    s32 frameMicroseconds;
+    s32 nextDeltaMicroseconds;
+    s32 currentMicroseconds;
 } ALSndPlayer;
 
 #define AL_STOPPED 0
@@ -272,7 +304,7 @@ typedef u32 ALDmaProcedure(u32 romAddress, s32 byteCount, void *state);
 typedef ALDmaProcedure *ALDmaFactory(void **state);
 typedef struct AudioAuxiliaryBus AudioAuxiliaryBus;
 
-typedef struct {
+struct ALSynth {
     ALPlayer *head;
     ALLink freeVoices;
     ALLink allocatedVoices;
@@ -289,7 +321,7 @@ typedef struct {
     s32 auxiliaryBusCount;
     s32 outputRate;
     s32 maxOutputSamples;
-} ALSynth;
+};
 
 /** @ghidraAddress USA: 0x80085060 */
 void QueuePhysicalVoiceForRecycling(ALSynth *synthesizer, ALPhysicalVoice *voice);
@@ -331,6 +363,12 @@ void alSynAddPlayer(ALSynth *synthesizer, ALPlayer *player);
 
 /** @ghidraAddress USA: 0x80084d00 */
 void alSndpDeallocate(ALSndPlayer *player, s16 sound);
+
+/** @ghidraAddress USA: 0x80084de0 */
+void alSndpStop(ALSndPlayer *player);
+
+/** @ghidraAddress USA: 0x80084e50 */
+void alSndpSetPitch(ALSndPlayer *player, f32 pitch);
 
 /** @ghidraAddress USA: 0x80088e30 */
 void alSynSetPriority(ALSynth *synthesizer, ALVoice *voice, s16 priority);

@@ -1,8 +1,8 @@
 #include "audio.h"
 
 void alCSPStop(ALSeqPlayer *player) {
-    ALSequenceEvent event;
+    ALAudioEvent event;
 
-    event.type = 17;
+    event.type = AL_SEQP_STOPPING_EVT;
     alEvtqPostEvent(&player->eventQueue, &event, 0);
 }

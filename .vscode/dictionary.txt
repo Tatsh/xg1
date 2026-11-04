@@ -166,8 +166,10 @@ sirelaccess
 sndp
 sndpdeallocate
 sndpgetstate
+sndpsetpitch
 sndpsetpriority
 sndpsetsound
+sndpstop
 spdevicebusy
 spgetstatus
 spimdisasm
@@ -186,6 +188,7 @@ stdlib
 strchr
 stringutil
 subalign
+subnormals
 syms
 symtab
 synaddplayer

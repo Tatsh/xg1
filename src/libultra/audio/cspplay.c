@@ -1,8 +1,8 @@
 #include "audio.h"
 
 void alCSPPlay(ALSeqPlayer *player) {
-    ALSequenceEvent event;
+    ALAudioEvent event;
 
-    event.type = 15;
+    event.type = AL_SEQP_PLAY_EVT;
     alEvtqPostEvent(&player->eventQueue, &event, 0);
 }

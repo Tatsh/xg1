@@ -2412,3 +2412,53 @@ Another 1,792 checks exercise all priority byte values across seven sound
 slots with the complete state type. Invalid out-of-storage identifiers
 and actual sound playback remain untested. Other audio-player layouts
 still include unrecovered fields and remain unfinished.
+
+### Complete sound player and shared audio events
+
+The sound-player constructor and event handler establish all fields in
+the 84-byte `ALSndPlayer`. Its embedded player, queue, current event,
+synthesizer pointer, selected sound, state array, sound count, frame
+interval, next delay, and current microsecond time now replace the two
+unrecovered byte ranges. The
+[SDK audio header](https://ultra64.ca/files/documentation/online-manuals/man-v5-2/allman52/header/libaudio.htm)
+confirms the corresponding record and the queue's signed event counter.
+The ROM queue constructor initialises that counter to zero.
+
+Sound and sequence events use the common sixteen-byte queue ABI. The
+event union now includes the sound-state pointer and typed pitch, volume,
+pan, and effects-mix values. Its twelve-byte extent follows the MIDI
+duration member, rather than a dedicated trailing reserved word. The tag
+is followed by natural alignment. Source event types now use the shared
+`ALAudioEvent` identifier; six existing sequence wrappers use verified SDK
+event constants instead of numeric tags. Their original bytes still match.
+The sound-player event codes for stop and pitch are verified against both
+their producers and the ROM dispatch table, targeting `0x800847e0` and
+`0x80084914`, respectively.
+
+Ghidra's common event and payload types now correspond to source. The
+sound-specific view uses the shared union without dedicated padding
+fields. Both queue counters have their signed semantic type. Existing
+union members and unrelated record annotations were preserved. Sound
+player and queue alignment now match the N64 ABI without shifting fields.
+The final layouts and three relevant function signatures were read back
+and the program saved. IDO assertions verify every sound-player member,
+both event payload extents, the common event, and the queue layout.
+
+### Sound stop and pitch event submission
+
+`alSndpStop` posts a zero-delay stop event for the selected sound state.
+`alSndpSetPitch` posts its supplied pitch bits for the same state without
+clamping or changing playback. Both match with IDO `-O2`, at 76 and 84
+bytes. Strict matching verifies 198 routines and 8,580 bytes.
+
+Native checks under undefined-behaviour sanitisation pass for 1,120
+guarded calls across seven valid rebased sound indices, forty float
+patterns, both operations, and helper-induced queue and selection changes.
+Assertions verify one post, the event tag, state pointer, zero delay,
+unchanged pitch bits, preserved storage, and retained helper side effects.
+Patterns include signed zero, subnormals, infinities, and NaNs. Existing
+sequence regression fixtures also pass for play/stop and 131,082 setter
+events, including every volume halfword and channel/priority byte pair.
+Two initial native link commands omitted required compilation units;
+corrected commands linked and passed without changing assertions. Invalid
+sound indices and actual audio scheduling remain untested.

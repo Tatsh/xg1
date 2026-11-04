@@ -1,9 +1,9 @@
 #include "audio.h"
 
 void alCSPSetBank(ALSeqPlayer *player, ALBank *bank) {
-    ALSequenceEvent event;
+    ALAudioEvent event;
 
-    event.type = 14;
+    event.type = AL_SEQP_BANK_EVT;
     event.payload.bank = bank;
     alEvtqPostEvent(&player->eventQueue, &event, 0);
 }
