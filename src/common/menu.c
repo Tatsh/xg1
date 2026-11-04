@@ -2,6 +2,17 @@
 
 #include "random.h"
 
+void RequestMenuScreenClose(void *descriptor) {
+    u32 index;
+
+    for (index = 0; index < (u32)g_nMenuScreenCount; index++) {
+        if (g_adFrontendScreenLayers[index].descriptor == descriptor) {
+            g_adFrontendScreenLayers[index].flags |= MENU_SCREEN_CLOSE_REQUESTED;
+            g_adFrontendScreenLayers[index].updateFrameCount = MENU_SCREEN_CLOSE_DELAY_FRAMES;
+        }
+    }
+}
+
 void FocusMenuScreen(void *descriptor) {
     u32 index;
 

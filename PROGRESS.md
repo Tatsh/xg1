@@ -3244,3 +3244,33 @@ garbage collection selected the fixture's actual queue and release paths.
 These fixtures use controlled OS replacements and do not execute scheduling
 on hardware. Strict comparison verifies 224 routines and 10,864 bytes; whole-game
 reconstruction remains unfinished.
+
+## Menu close requests
+
+`RequestMenuScreenClose` at `0x8005e690` matches all 100 bytes with the existing
+menu compilation options. Every matching descriptor receives the close-request
+flag and a three-frame countdown. The traversal processes duplicate matches
+and null descriptors. A repeated request restarts the countdown and preserves
+other flags. `AdvanceMenuScreenCloseCountdowns` at `0x8005f0a4` verifies mask 4
+and the countdown field; the source uses symbolic constants for both values.
+All five callers pass a descriptor and ignore the return value. Ghidra's former
+zero-argument signature was corrected to `void RequestMenuScreenClose(void *)`
+and saved.
+
+The sanitised native fixture passed 854,016 guarded requests across empty and
+populated lists, duplicate and null descriptors, every low sixteen-bit flag
+combination, each 32-bit flag position, and restarted countdowns. Matching
+descriptors receive exactly the verified changes; other rows and list length
+remain intact. Host compilation passed. Strict comparison verifies 225 routines
+and 10,964 bytes.
+
+The 100-byte `ramMain` routine explicitly installs a stack pointer, includes
+two zero-length clearing loops, and terminates with a `break` instruction after
+the loader call. An idiomatic C match remains unresolved; inline assembly is
+not an accepted substitute. `PlayRacerSpatialSound` at `0x8005a63c` still needs
+the racer fields at offsets `0x604` and `0x6c4` established in the larger record.
+Its fixed-point sound scale is `0x10000`, and positions and velocities pass
+through to the verified spatial helper. The serial relay's controller-read
+request discriminator is 24, initialised at `0x8004e00c` and submitted through
+the serial queue by the race loop. Its message-header interface is the next
+investigation.
