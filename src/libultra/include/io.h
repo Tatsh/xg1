@@ -68,6 +68,17 @@ typedef struct {
 } __OSContReadFormat;
 
 typedef struct {
+    u8 nop;
+    u8 txsize;
+    u8 rxsize;
+    u8 cmd;
+    u8 typeLow;
+    u8 typeHigh;
+    u8 status;
+    u8 trailingNop;
+} __OSContRequesFormat;
+
+typedef struct {
     u16 button;
     s8 stickX;
     s8 stickY;

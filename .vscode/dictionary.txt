@@ -19,6 +19,7 @@ colc
 color
 colors
 contaddresscrc
+contgetinit
 contgetquery
 contgetread
 controllerpak
@@ -189,6 +190,7 @@ recomp
 reflow
 rendermode
 rendertile
+reques
 resamplenew
 resampler
 resetglobalintmask
