@@ -770,6 +770,9 @@
   "src/n64/pibytecopy.c": {
     "CopyBetweenPiMappedByteRanges": "0x80075690"
   },
+  "src/n64/pibytefill.c": {
+    "FillPiMappedMemoryBytes": "0x800755c4"
+  },
   "src/n64/romdma.c": {
     "LoadLzhufResourceToBuffer": "0x8004d714",
     "ReadRomDmaBlocking": "0x8004d128"

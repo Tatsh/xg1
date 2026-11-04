@@ -28,6 +28,7 @@ add_library(xg1 OBJECT common/bootstrap.c common/checksum.c common/controllerpak
                       libultra/audio/sequence.c libultra/audio/physicalvoice.c
                       libultra/gu/sqrt.c libultra/vi/vigetcontext.c
                       n64/interrupt.c n64/mfs.c n64/mfsread.c n64/pibyte.c n64/pibytecopy.c
+                      n64/pibytefill.c
                       n64/romdma.c)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(common/controller.c PROPERTIES COMPILE_OPTIONS "-fforce-addr")
