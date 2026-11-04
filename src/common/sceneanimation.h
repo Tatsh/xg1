@@ -43,6 +43,9 @@ extern u16 g_wStandaloneSceneAnimationDataHandle;
 /** @ghidraAddress USA: 0x800f7408 */
 void ReleaseSceneAnimationSlotKinds(SceneAnimationState *state);
 
+/** @ghidraAddress USA: 0x800f7254 */
+void UpdateAndDrawSceneAnimationSlots(SceneAnimationState *state);
+
 /** @ghidraAddress USA: 0x800f2058 */
 void StopStandaloneSceneAnimationPlayback(void);
 

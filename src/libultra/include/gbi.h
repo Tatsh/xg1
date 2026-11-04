@@ -60,6 +60,12 @@ typedef struct {
 } Lights7;
 
 #define G_DL 0x06
+#define G_TEXTURE 0xBB
+#define G_CLEARGEOMETRYMODE 0xB6
+#define G_ON 1
+#define G_TX_RENDERTILE 0
+#define G_FOG 0x00010000
+#define G_LIGHTING 0x00020000
 #define G_POPMTX 0xBD
 #define G_MTX_MODELVIEW 0
 #define G_RDPPIPESYNC 0xE7
@@ -84,6 +90,7 @@ typedef struct {
 #define G_MDSFT_TEXTPERSP 19
 #define G_MDSFT_CYCLETYPE 20
 #define G_CYC_FILL (3U << G_MDSFT_CYCLETYPE)
+#define G_CYC_1CYCLE (0U << G_MDSFT_CYCLETYPE)
 #define G_TP_NONE 0
 #define G_TP_PERSP (1U << G_MDSFT_TEXTPERSP)
 
@@ -150,6 +157,21 @@ typedef struct {
         _g->words.w0 = ((u32)G_FILLRECT << 24) | (((u32)(right) & 1023) << 14) |                   \
                        (((u32)(bottom) & 1023) << 2);                                              \
         _g->words.w1 = (((u32)(left) & 1023) << 14) | (((u32)(top) & 1023) << 2);                  \
+    }
+
+#define gSPTexture(packet, s, t, level, tile, on)                                                  \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_TEXTURE << 24) | (((u32)(level) & 7) << 11) |                       \
+                       (((u32)(tile) & 7) << 8) | ((u32)(on) & 255);                               \
+        _g->words.w1 = (((u32)(s) & 65535) << 16) | ((u32)(t) & 65535);                            \
+    }
+
+#define gSPClearGeometryMode(packet, mode)                                                         \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = (u32)G_CLEARGEOMETRYMODE << 24;                                             \
+        _g->words.w1 = (mode);                                                                     \
     }
 
 #define gSPDisplayList(packet, list)                                                               \
