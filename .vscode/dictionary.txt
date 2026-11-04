@@ -87,6 +87,7 @@ lshift
 lzhuf
 lzss
 mainbusnew
+mapvoice
 math
 mdsft
 memcpy
@@ -209,6 +210,7 @@ ucode
 udvare
 ultratypes
 unistd
+unmapvoice
 unrecovered
 vendored
 venv

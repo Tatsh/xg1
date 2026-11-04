@@ -327,6 +327,12 @@ struct ALSequenceVoice {
     u8 oscillatorFlags;
 };
 
+/** @ghidraAddress USA: 0x80082a00 */
+void __unmapVoice(ALSeqPlayer *player, ALVoice *voice);
+
+/** @ghidraAddress USA: 0x80082c80 */
+ALSequenceVoice *__mapVoice(ALSeqPlayer *player, u8 key, u8 velocity, u8 channel);
+
 /** @ghidraAddress USA: 0x80082780 */
 s32 CalculateSequenceVoiceEventDelay(ALSequenceVoice *voice, s32 currentMicroseconds);
 

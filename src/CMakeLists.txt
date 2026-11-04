@@ -42,7 +42,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/audio/evtqflush.c libultra/audio/filternew.c
                 libultra/audio/freeparam.c libultra/audio/fxparam.c
                 libultra/audio/heapalloc.c libultra/audio/heapinit.c libultra/audio/init.c
-                libultra/audio/link.c libultra/audio/mainbusnew.c
+                libultra/audio/link.c libultra/audio/mainbusnew.c libultra/audio/mapvoice.c
                 libultra/audio/savenew.c libultra/audio/saveparam.c
                 libultra/audio/seqfilenew.c libultra/audio/setchannelinstrument.c
                 libultra/audio/seqgetloc.c
@@ -52,7 +52,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/audio/sndpsetpitch.c libultra/audio/sndpsetpriority.c
                 libultra/audio/sndpsetsound.c libultra/audio/sndpsetvol.c libultra/audio/sndpstop.c
                 libultra/audio/synaddplayer.c libultra/audio/synsetpriority.c
-                libultra/audio/unlink.c libultra/audio/voiceeventdelay.c
+                libultra/audio/unlink.c libultra/audio/unmapvoice.c libultra/audio/voiceeventdelay.c
                 libultra/audio/voicepan.c libultra/audio/voicequeue.c
                 libultra/gu/align.c libultra/gu/coss.c libultra/gu/mtxcatl.c libultra/gu/mtxident.c
                 libultra/gu/mtxxfml.c
@@ -84,7 +84,7 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/auxbusnew
                             libultra/audio/cspplay.c libultra/audio/cspstop.c
                             libultra/audio/heapalloc.c libultra/audio/heapinit.c libultra/audio/init.c
                             libultra/audio/filternew.c libultra/audio/freeparam.c
-                            libultra/audio/fxparam.c libultra/audio/link.c
+                            libultra/audio/fxparam.c libultra/audio/link.c libultra/audio/mapvoice.c
                             libultra/audio/savenew.c libultra/audio/saveparam.c
                             libultra/audio/seqfilenew.c libultra/audio/seqgetloc.c
                             libultra/audio/setchannelinstrument.c
@@ -95,7 +95,7 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/auxbusnew
                             libultra/audio/sndpsetpitch.c libultra/audio/sndpsetsound.c
                             libultra/audio/sndpstop.c
                             libultra/audio/synaddplayer.c libultra/audio/synsetpriority.c
-                            libultra/audio/unlink.c
+                            libultra/audio/unlink.c libultra/audio/unmapvoice.c
                             libultra/audio/voiceeventdelay.c
                             libultra/audio/voicepan.c libultra/audio/voicequeue.c
                             libultra/gu/coss.c libultra/gu/mtxcatl.c libultra/gu/sins.c

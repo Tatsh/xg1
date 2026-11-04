@@ -288,6 +288,9 @@
   "src/libultra/audio/mainbusnew.c": {
     "alMainBusNew": "0x80085724"
   },
+  "src/libultra/audio/mapvoice.c": {
+    "__mapVoice": "0x80082c80"
+  },
   "src/libultra/audio/savenew.c": {
     "alSaveNew": "0x800856e0"
   },
@@ -350,6 +353,9 @@
   },
   "src/libultra/audio/unlink.c": {
     "alUnlink": "0x80080260"
+  },
+  "src/libultra/audio/unmapvoice.c": {
+    "__unmapVoice": "0x80082a00"
   },
   "src/libultra/audio/voiceeventdelay.c": {
     "CalculateSequenceVoiceEventDelay": "0x80082780"
