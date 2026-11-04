@@ -1,4 +1,4 @@
-add_library(xg1 OBJECT common/bootstrap.c common/checksum.c common/controllerpak.c
+add_library(xg1 OBJECT common/bezierbuild.c common/bootstrap.c common/checksum.c common/controllerpak.c
                       common/controller.c
                       common/controllerpakthread.c common/font.c
                       common/fontheight.c
@@ -31,6 +31,7 @@ add_library(xg1 OBJECT common/bootstrap.c common/checksum.c common/controllerpak
                       n64/pibytefill.c
                       n64/romdma.c)
 if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(common/bezierbuild.c PROPERTIES COMPILE_OPTIONS "-mcpu=r4000")
   set_source_files_properties(common/controller.c PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(common/soundslots.c PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(common/framebuffer.c

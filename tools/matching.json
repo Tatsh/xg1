@@ -1,4 +1,7 @@
 {
+  "src/common/bezierbuild.c": {
+    "BuildCubicBezierControlPointsFromNeighbors": "0x800f7a88"
+  },
   "src/common/bootstrap.c": {
     "StartBootstrapThread": "0x8004dc8c"
   },

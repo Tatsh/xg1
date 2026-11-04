@@ -10,6 +10,7 @@ allocparam
 auxbusnew
 auxbuspull
 badvaddr
+bezierbuild
 binutils
 busparam
 ccmux
@@ -140,6 +141,7 @@ math
 matrixrotate
 matrixtranslate
 maxcontrollers
+mcpu
 mdsft
 memcpy
 memfill
