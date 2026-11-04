@@ -2,6 +2,9 @@
   "src/common/bootstrap.c": {
     "StartBootstrapThread": "0x8004dc8c"
   },
+  "src/common/checksum.c": {
+    "CalculateScrambledByteChecksum": "0x800708bc"
+  },
   "src/common/controllerpak.c": {
     "CalculateControllerPakFileSize": "0x80070934",
     "FindUsableControllerPakPort": "0x800713fc",
