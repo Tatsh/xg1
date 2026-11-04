@@ -118,8 +118,12 @@ unrolling option reproduces the complete original loop without changing its C op
 
 The effect-modulation unit uses IDO `-O2 -Wab,-r4300_mul`. Without the assembler option, the final
 floating-point multiply occupies the return delay slot. With the option, the multiply precedes
-the return and the delay slot is a NOP, matching all 168 original bytes. The option applies only
-to this unit; the original distribution and wider flag coverage remain unconfirmed.
+the return and the delay slot is a NOP, matching all 168 original bytes.
+
+The floating matrix-transform unit uses IDO `-O3 -Wab,-r4300_mul`. Without the assembler option,
+two additions exchange positions with multiplications in the second and third output components.
+The option reproduces all 160 original bytes. Only the effect-modulation and floating
+matrix-transform units receive the option; wider coverage remains unconfirmed.
 
 ## Local comparison artifacts
 

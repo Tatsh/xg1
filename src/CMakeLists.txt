@@ -88,7 +88,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/gu/align.c libultra/gu/coss.c libultra/gu/lookat.c
                 libultra/gu/lookatreflect.c
                 libultra/gu/mtxcatl.c libultra/gu/mtxident.c
-                libultra/gu/mtxxfml.c libultra/gu/normalize.c
+                libultra/gu/mtxxfml.c libultra/gu/mtxxfmf.c libultra/gu/normalize.c
                 libultra/gu/ortho.c libultra/gu/perspective.c libultra/gu/position.c
                 libultra/gu/rotate.c libultra/gu/rotaterpy.c
                 libultra/gu/scale.c libultra/gu/scalef.c libultra/gu/sins.c libultra/gu/translatef.c
@@ -162,7 +162,7 @@ set_source_files_properties(libultra/libc/copy.c PROPERTIES XG1_IDO_OPTIMIZATION
 set_source_files_properties(libultra/gu/align.c libultra/gu/lookat.c libultra/gu/ortho.c
                             libultra/gu/lookatreflect.c
                             libultra/gu/perspective.c libultra/gu/position.c libultra/gu/rotate.c
-                            libultra/gu/rotaterpy.c libultra/gu/scale.c
+                            libultra/gu/rotaterpy.c libultra/gu/scale.c libultra/gu/mtxxfmf.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 set_source_files_properties(libultra/audio/cspsetbank.c libultra/audio/cspsetchlpriority.c
                             libultra/audio/voiceneedsnotekill.c
@@ -174,7 +174,7 @@ set_source_files_properties(libultra/audio/cspsetbank.c libultra/audio/cspsetchl
                             PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 set_source_files_properties(libultra/libc/ll.c PROPERTIES XG1_IDO_ARCHITECTURE -mips3
                                                        XG1_IDO_OPTIONS -32)
-set_source_files_properties(libultra/audio/fxmodulation.c
+set_source_files_properties(libultra/audio/fxmodulation.c libultra/gu/mtxxfmf.c
                             PROPERTIES XG1_IDO_OPTIONS -Wab,-r4300_mul)
 if(CMAKE_CROSSCOMPILING)
   include("${PROJECT_SOURCE_DIR}/cmake/ido.cmake")
