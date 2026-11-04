@@ -26,6 +26,9 @@ void SetTextBatchRenderMode(Gfx **displayList, s32 antialiasing);
 /** @ghidraAddress USA: 0x80062ce0 */
 void SetFontRectangleRenderMode(Gfx **displayList);
 
+/** @ghidraAddress USA: 0x80062d70 */
+void SetFontQuadRenderMode(Gfx **displayList, s32 depth);
+
 /** @ghidraAddress USA: 0x80169adc */
 extern s32 g_nFontQuadRenderingEnabled;
 
