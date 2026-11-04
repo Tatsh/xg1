@@ -36,17 +36,20 @@ typedef struct {
 } ALCSeq;
 
 typedef struct {
-    u8 unknown[8]; /* +0x00 */
+    u8 *base;
+    u8 *trackStart;
     u8 *location;
     u32 ticks;
-    u8 unknownTail[10]; /* +0x10 */
+    s32 byteLength;
+    f32 quarterNotesPerTick;
+    s16 division;
     s16 lastStatus;
 } ALSeq;
 
 typedef struct {
     u8 *location;
     u32 ticks;
-    u8 unknown[4]; /* +0x08 */
+    u32 nextEventTicks;
     s16 lastStatus;
 } ALSeqMarker;
 

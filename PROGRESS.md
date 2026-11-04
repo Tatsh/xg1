@@ -1567,3 +1567,34 @@ constructor allocates 240 bytes, including three sixteen-entry arrays, but
 the final word's role remains unresolved. The sprite frame's zero final
 word and track node's word at offset 20 are not established padding. Trace
 their format producers and all consumers before adding source definitions.
+
+### Complete standard MIDI sequences and markers
+
+`alSeqNew` establishes every field of the 28-byte standard MIDI sequence.
+The first two words are the original buffer and track start, followed by
+the read cursor and accumulated ticks. The byte length at offset 16 bounds
+look-ahead in `alSeqNextDelta`. The float at offset 20 is the reciprocal of
+the MIDI division at offset 24, measured in quarter notes per tick. Running
+status is the signed halfword at offset 26. The constructor accepts format
+zero with one track, rejects a division with its high bit set, and advances
+past the track header before storing the track start. Source now exposes
+the complete sequence without unrecovered ranges. Ghidra already had the
+correct sequence fields; their offsets and total size were preserved.
+
+`alSeqNewMarker` scans from the track start, saves the cursor, status, and
+tick position before the selected event, and records the ticks after that
+event at marker offset eight. `ScheduleNextStandardSequenceEvent` compares
+the upcoming tick position with that word as a loop boundary. Source now
+exposes the word as `nextEventTicks`. Ghidra's four-byte placeholder became
+the verified tick field. Its dedicated two-byte suffix was removed in favour
+of natural alignment after the status halfword. The marker remains 16 bytes
+with four-byte alignment and four semantic fields. Existing cursor, tick,
+and status fields and annotations were preserved. The completed Ghidra type
+is `ALSeqMarker`; the scanner and look-ahead signatures were corrected.
+
+N64 compiler assertions verify every offset and both complete type sizes.
+Native checks under undefined-behaviour sanitisation verify the existing
+location getters and setters across tick and status extremes, preserving
+all other sequence fields, the marker's next-event ticks, natural alignment
+bytes, and allocation guards. Reconstruction count remains 158 routines
+and 5,712 matching bytes. The larger constructor and scanner remain unmatched.
