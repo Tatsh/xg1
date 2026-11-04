@@ -570,6 +570,9 @@
   "src/libultra/io/aisetnextbuf.c": {
     "osAiSetNextBuffer": "0x80089090"
   },
+  "src/libultra/io/contaddresscrc.c": {
+    "__osContAddressCrc": "0x8008b860"
+  },
   "src/libultra/io/contgetquery.c": {
     "osContGetQuery": "0x8008a494"
   },

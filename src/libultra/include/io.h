@@ -28,6 +28,12 @@ s32 __osPfsSelectBank(OSPfs *pfs);
 /** @ghidraAddress USA: 0x8008b4e0 */
 s32 __osContRamWrite(OSMesgQueue *queue, s32 channel, u16 address, u8 *buffer, s32 force);
 
+/* Address CRC uses x^5 + x^4 + x^2 + 1. */
+enum { CONT_ADDRESS_BITS = 11, CONT_ADDRESS_CRC_BITS = 5, CONT_ADDRESS_CRC_POLYNOMIAL = 0x15 };
+
+/** @ghidraAddress USA: 0x8008b860 */
+u8 __osContAddressCrc(u16 address);
+
 /** @ghidraAddress USA: 0x8008a630 */
 s32 osContStartReadData(OSMesgQueue *queue);
 

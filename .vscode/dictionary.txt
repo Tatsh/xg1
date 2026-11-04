@@ -18,6 +18,7 @@ cleargeometrymode
 colc
 color
 colors
+contaddresscrc
 contgetquery
 contgetread
 controllerpak
