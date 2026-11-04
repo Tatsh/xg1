@@ -12,7 +12,8 @@ add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c commo
                       common/scene.c common/sceneanimation.c common/scenehooks.c
                       common/scorepickup.c
                       common/sound.c common/spinningeffect.c common/sprite.c common/stringutil.c
-                      common/texturescroll.c common/tournamentbracket.c common/viewoverlay.c
+                      common/standaloneanimation.c common/texturescroll.c
+                      common/tournamentbracket.c common/viewoverlay.c
                       common/vector.c common/wideformat.c common/widestring.c
                       libultra/audio/sequence.c libultra/gu/sqrt.c libultra/vi/vigetcontext.c
                       n64/interrupt.c n64/mfs.c n64/mfsread.c n64/pibyte.c)
@@ -20,6 +21,7 @@ if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(common/framebuffertransition.c common/frontendexit.c
                               common/frontendstartup.c common/menu.c common/racermodel.c
                               common/raceresults.c common/racerflash.c common/resourcestream.c
+                              common/standaloneanimation.c
                               PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(libultra/gu/sqrt.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-Wa,-O2")

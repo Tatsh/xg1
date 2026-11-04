@@ -2820,3 +2820,43 @@ destinations on error, terminator position, unchanged helper results, and
 buffer guards. The fixture uses the accepted byte-copy routines. Full
 format-string interpretation remains unreconstructed; the checks cover
 the wrapper and its argument forwarding rather than formatter internals.
+
+### Standalone animation resource release
+
+`StopStandaloneSceneAnimationPlayback` resolves the playback-state handle,
+releases its slot kinds, reloads and frees the state handle, then reads and
+frees the animation-data handle. The loader allocates `0xf48` state bytes
+and obtains the second handle from loading the selected animation resource.
+All handle producers and consumers use halfword stores and unsigned loads.
+Four callers discard the stop routine's result. Inspected slot-release
+callers also discard that helper's result.
+
+Source uses a genuine incomplete `SceneAnimationState` declaration and
+passes its pointer without accessing, allocating, copying, or striding
+state objects. The larger state record remains unreconstructed. Its next
+investigation is the reset and initialisation routines, the 24 slots with
+152-byte strides beginning at offset 24, and the remaining trailing data.
+The wrapper does not require a fabricated structure prefix or byte range.
+
+Ghidra's two undefined globals now have their semantic handle identifiers
+and unsigned halfword types. Interior bytes were checked for data and
+labels before the changes. Stop and slot-release signatures now describe
+their verified void results and pointer argument. Ghidra retains a generic
+pointer for the unreconstructed state record. Final handle types and
+signatures were read back, and the program saved. The initial read-only
+script failed because `Data.isUndefined` is unavailable; the corrected
+script checked the actual data type and extent before any metadata writes.
+
+The default GCC probe emits 80 bytes and cannot cover the original 88-byte
+routine. The boundary diagnostic also covers a section shorter than the
+requested comparison; it does not establish an oversized function.
+The existing `-fforce-addr` option produces the exact 88-byte match.
+Strict matching verifies 212 routines and 9,776 bytes.
+
+Native checks under undefined-behaviour sanitisation pass for 2,097,152
+release submissions across every halfword state handle, equal and unequal
+data handles, helper mutations, and null and non-null returned pointers.
+Checks verify lookup-before-release-before-free ordering, reloaded handles,
+both unconditional frees, unchanged state bytes, and preserved handle
+values after the helper calls. Actual slot cleanup and resource allocation
+remain untested.

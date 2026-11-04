@@ -165,6 +165,9 @@
     "UseSpriteTextureRectangleRendering": "0x80064b64",
     "WriteInterfaceRenderMode": "0x80064c04"
   },
+  "src/common/standaloneanimation.c": {
+    "StopStandaloneSceneAnimationPlayback": "0x800f2058"
+  },
   "src/common/stringutil.c": {
     "GetStringSizeIncludingTerminator": "0x80075d94"
   },

@@ -3,6 +3,20 @@
 
 #include "ultratypes.h"
 
+typedef struct SceneAnimationState SceneAnimationState;
+
+/** @ghidraAddress USA: 0x8017abfa */
+extern u16 g_wStandaloneSceneAnimationStateHandle;
+
+/** @ghidraAddress USA: 0x8017abfc */
+extern u16 g_wStandaloneSceneAnimationDataHandle;
+
+/** @ghidraAddress USA: 0x800f7408 */
+void ReleaseSceneAnimationSlotKinds(SceneAnimationState *state);
+
+/** @ghidraAddress USA: 0x800f2058 */
+void StopStandaloneSceneAnimationPlayback(void);
+
 /** @ghidraAddress USA: 0x800f8a50 */
 void PlaySceneAnimationSoundEvent(s32 identifier, void *animation, u32 parameter, u32 sound);
 

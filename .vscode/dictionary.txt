@@ -190,6 +190,7 @@ spsetstatus
 sptaskstartgo
 sptaskyield
 sqrtf
+standaloneanimation
 statusline
 stdarg
 stdbool
