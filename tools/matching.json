@@ -229,6 +229,9 @@
   "src/libultra/audio/fxparam.c": {
     "alFxParam": "0x800884a4"
   },
+  "src/libultra/audio/heapalloc.c": {
+    "alHeapDBAlloc": "0x80082590"
+  },
   "src/libultra/audio/heapinit.c": {
     "alHeapInit": "0x80080320"
   },

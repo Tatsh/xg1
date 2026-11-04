@@ -35,7 +35,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/audio/cspplay.c libultra/audio/cspsetbank.c libultra/audio/cspsetchlpriority.c
                 libultra/audio/cspsetseq.c libultra/audio/cspsetvol.c libultra/audio/cspstop.c
                 libultra/audio/filternew.c libultra/audio/freeparam.c libultra/audio/fxparam.c
-                libultra/audio/heapinit.c libultra/audio/init.c
+                libultra/audio/heapalloc.c libultra/audio/heapinit.c libultra/audio/init.c
                 libultra/audio/link.c libultra/audio/savenew.c libultra/audio/saveparam.c
                 libultra/audio/seqfilenew.c
                 libultra/audio/seqgetloc.c
@@ -62,7 +62,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
 set_source_files_properties(libultra/audio/allocparam.c libultra/audio/busparam.c
                             libultra/audio/close.c
                             libultra/audio/cspplay.c libultra/audio/cspstop.c
-                            libultra/audio/heapinit.c libultra/audio/init.c
+                            libultra/audio/heapalloc.c libultra/audio/heapinit.c libultra/audio/init.c
                             libultra/audio/filternew.c libultra/audio/freeparam.c
                             libultra/audio/fxparam.c libultra/audio/link.c
                             libultra/audio/savenew.c libultra/audio/saveparam.c

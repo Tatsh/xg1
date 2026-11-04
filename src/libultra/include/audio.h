@@ -237,6 +237,8 @@ struct ALVoice {
     s16 priority;
 };
 
+#define AL_HEAP_ALIGNMENT 16U
+
 typedef struct {
     u8 *base;
     u8 *current;
@@ -284,6 +286,9 @@ void alSynNew(ALSynth *synthesizer, ALSynthConfig *configuration);
 
 /** @ghidraAddress USA: 0x80080320 */
 void alHeapInit(ALHeap *heap, u8 *base, u32 length);
+
+/** @ghidraAddress USA: 0x80082590 */
+void *alHeapDBAlloc(char *file, s32 line, ALHeap *heap, s32 count, s32 size);
 
 /** @ghidraAddress USA: 0x8009a628 */
 extern ALSynth *g_pAudioDriver;

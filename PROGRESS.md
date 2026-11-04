@@ -2234,3 +2234,28 @@ packets, surrounding guards, and preserved palette and quad globals. Ghidra's
 previously undefined signature now has a display-list cursor, integer mode
 selector, and void return. The correction was read back and the program saved.
 Actual RDP execution remains untested.
+
+### Audio heap allocation
+
+`alHeapDBAlloc` multiplies the element count and size as unsigned 32-bit
+values, rounds the product upwards to sixteen bytes with 32-bit wrapping,
+and advances the heap cursor only when the proposed end does not exceed
+the heap end. An exact-end allocation succeeds. A zero-byte allocation
+returns the current cursor when the cursor is within bounds. Debug arguments
+are unused, allocated bytes are untouched, and the allocation counter is
+unchanged. Inspected callers pass two zero debug arguments followed by a
+heap, element count, and element size. The complete sixteen-byte `ALHeap`
+type already represents every field. Initialisation and allocation now
+share the verified alignment constant without changing initialisation bytes.
+
+The first IDO `-O1` candidate compiled to 104 bytes and failed comparison.
+IDO `-O2` produces the original 84 bytes. Strict matching verifies 192
+routines and 8,088 bytes. Native checks under undefined-behaviour sanitisation
+pass for 218,786 calls covering aligned and unaligned cursors, zero sizes,
+exact fits, exhausted heaps, consecutive allocations, wrapped multiplication
+and rounding, unused debug arguments, unchanged counters, and storage guards.
+Proposed pointer values beyond the backing allocation remain untested.
+The fixture suppresses unused-parameter warnings for the original debug
+parameters. Ghidra's allocator return type and argument identifiers now
+correspond to source; the prototype was read back and the program saved.
+Actual audio-driver execution remains untested.
