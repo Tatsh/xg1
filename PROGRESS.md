@@ -3199,3 +3199,48 @@ arguments outside the byte range. Copy tests cover lengths zero through 256,
 sixteen alignments, destination guards, source preservation, and return pointers.
 Formatting, QA, and host compilation passed. Other SDK aliases remain pending
 until their canonical identities are established.
+
+## Complete thread context and bootstrap wrapper
+
+`StartBootstrapThread` at `0x8004dc8c` now matches all 96 original bytes.
+It initialises the OS, creates thread ID 1 with priority 10 and the
+`BootstrapGameThreads` entry point, then starts the same descriptor. The null
+entry argument and stack-end address `0x801569c0` follow the wrapper instructions.
+Its caller at `0x8004b970` supplies no arguments and ignores the return value.
+The stack-end symbol is an external boundary marker; source does
+not allocate a stack or assume its lower bound. The existing BSS descriptor at
+`0x80162ef8` also remains externally allocated.
+
+The [SDK thread header](https://jrra.zone/n64/doc/header/os_thread.htm) supplies
+the canonical context types and thread interface. XG1 exception save/restore
+instructions at `0x8007e6b0` and `0x8007ee24`, the yield path at `0x8007eccc`,
+and `osCreateThread` verify the register offsets. `OSThread` is 432 bytes with
+eight-byte alignment; its context starts at offset 32 and spans 400 bytes.
+All integer register slots, interrupt registers, and sixteen floating-point
+register pairs now have real fields instead of an incomplete prefix. Both
+GCC and IDO object data verified 67 size, alignment, and offset values.
+
+Ghidra previously had a profiling pointer at offset 28 and a 400-byte context
+array. The SDK header omits the pointer, and twelve XG1 kernel instruction
+ranges do not access the alleged field. Natural context alignment accounts
+for the four-byte gap. Ghidra now has the complete context, register-pair
+union, and correctly typed queue links. All 53 context offsets were read back;
+18 dependent datatype layouts and their annotations were preserved.
+
+The queue sentinel at `0x8009a5f8` is only eight bytes. Captured words are a null
+link and priority -1, immediately followed by separate run and active queue
+globals. A separate `OSThreadQueueTail` type preserves its real extent;
+message-queue initialisation converts its address to a thread-link pointer.
+Ghidra also uses the eight-byte sentinel type. The thread creation callback
+type was corrected from `void *` to a function pointer without changing any
+argument storage. Prototype-parser limitations required the callback type to
+be applied through the Ghidra datatype API. Corrections were read back and saved.
+
+A sanitised bootstrap fixture passed 256 initial memory patterns, checking
+call order, all six creation arguments, descriptor identity, and helper writes.
+The existing message-queue fixture also passed with the sentinel type. Its
+initial native link needed unrelated controller-pak symbols; function-section
+garbage collection selected the fixture's actual queue and release paths.
+These fixtures use controlled OS replacements and do not execute scheduling
+on hardware. Strict comparison verifies 224 routines and 10,864 bytes; whole-game
+reconstruction remains unfinished.

@@ -1,4 +1,4 @@
-add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c common/font.c
+add_library(xg1 OBJECT common/bootstrap.c common/controllerpak.c common/controllerpakthread.c common/font.c
                       common/framebuffertransition.c common/frontendexit.c
                       common/frontendstartup.c common/gamesave.c
                       common/graphicsmemory.c common/hooks.c common/hudvertex.c

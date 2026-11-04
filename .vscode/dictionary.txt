@@ -5,6 +5,7 @@ aidevicebusy
 alcs
 allocparam
 auxbusnew
+badvaddr
 behavior
 binutils
 busparam
@@ -55,6 +56,7 @@ fforce
 filternew
 finaliser
 foxundermoon
+fpcsr
 framebuffertransition
 freeparam
 frontendexit
@@ -215,6 +217,7 @@ synaddplayer
 synsetpriority
 textpersp
 texturescroll
+tlnext
 totaling
 tournamentbracket
 translatef

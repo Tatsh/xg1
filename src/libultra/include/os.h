@@ -3,11 +3,89 @@
 
 #include "ultratypes.h"
 
-/* shortcut: only the thread prefix is recovered, extend before allocating thread objects. */
+typedef s32 OSPri;
+typedef s32 OSId;
+
+typedef union {
+    struct {
+        f32 f_odd;
+        f32 f_even;
+    } f;
+    f64 d;
+} __OSfp;
+
+typedef struct {
+    u64 at;
+    u64 v0;
+    u64 v1;
+    u64 a0;
+    u64 a1;
+    u64 a2;
+    u64 a3;
+    u64 t0;
+    u64 t1;
+    u64 t2;
+    u64 t3;
+    u64 t4;
+    u64 t5;
+    u64 t6;
+    u64 t7;
+    u64 s0;
+    u64 s1;
+    u64 s2;
+    u64 s3;
+    u64 s4;
+    u64 s5;
+    u64 s6;
+    u64 s7;
+    u64 t8;
+    u64 t9;
+    u64 gp;
+    u64 sp;
+    u64 s8;
+    u64 ra;
+    u64 lo;
+    u64 hi;
+    u32 sr;
+    u32 pc;
+    u32 cause;
+    u32 badvaddr;
+    u32 rcp;
+    u32 fpcsr;
+    __OSfp fp0;
+    __OSfp fp2;
+    __OSfp fp4;
+    __OSfp fp6;
+    __OSfp fp8;
+    __OSfp fp10;
+    __OSfp fp12;
+    __OSfp fp14;
+    __OSfp fp16;
+    __OSfp fp18;
+    __OSfp fp20;
+    __OSfp fp22;
+    __OSfp fp24;
+    __OSfp fp26;
+    __OSfp fp28;
+    __OSfp fp30;
+} __OSThreadContext;
+
 typedef struct OSThread {
     struct OSThread *next;
-    s32 priority;
+    OSPri priority;
+    struct OSThread **queue;
+    struct OSThread *tlnext;
+    u16 state;
+    u16 flags;
+    OSId id;
+    s32 fp;
+    __OSThreadContext context;
 } OSThread;
+
+typedef struct {
+    OSThread *next;
+    OSPri priority;
+} OSThreadQueueTail;
 
 typedef struct OSMesgQueue OSMesgQueue;
 
@@ -23,7 +101,17 @@ struct OSMesgQueue {
 };
 
 /** @ghidraAddress USA: 0x8009a5f8 */
-extern OSThread g_adOsThreadTail;
+extern OSThreadQueueTail g_adOsThreadTail;
+
+/** @ghidraAddress USA: 0x8007f230 */
+void osInitialize(void);
+
+/** @ghidraAddress USA: 0x8007e550 */
+void osCreateThread(
+    OSThread *thread, OSId id, void (*entry)(void *), void *argument, void *stack, OSPri priority);
+
+/** @ghidraAddress USA: 0x8007f930 */
+void osStartThread(OSThread *thread);
 
 /** @ghidraAddress USA: 0x8007e520 */
 void osCreateMesgQueue(OSMesgQueue *queue, OSMesg *messages, s32 count);
