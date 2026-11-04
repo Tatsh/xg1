@@ -227,6 +227,7 @@ scalef
 sceneanimation
 scenehooks
 sceneplaylist
+sceneplaylistrelease
 schemafile
 scorepickup
 seqfilenew

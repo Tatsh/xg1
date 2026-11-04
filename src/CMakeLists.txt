@@ -16,7 +16,7 @@ add_library(xg1 OBJECT common/bezierbuild.c common/bootstrap.c common/checksum.c
                       common/racermodel.c common/racemodeselection.c common/random.c common/randomnext.c
                       common/resource.c common/resourcestream.c
                       common/scene.c common/sceneanimation.c common/scenehooks.c common/serialevent.c
-                      common/scorepickup.c common/sceneplaylist.c
+                      common/scorepickup.c common/sceneplaylist.c common/sceneplaylistrelease.c
                       common/sound.c common/soundslots.c common/spinningeffect.c
                       common/sprite.c common/stringutil.c
                       common/standaloneanimation.c common/taskthread.c common/textentry.c
@@ -41,7 +41,7 @@ if(CMAKE_CROSSCOMPILING)
                               common/raceresults.c common/racerflash.c common/racemodeselection.c
                               common/resourcestream.c common/lensflare.c common/texturequad.c
                               common/presentation.c common/standaloneanimation.c
-                              common/sceneplaylist.c
+                              common/sceneplaylist.c common/sceneplaylistrelease.c
                               PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(common/fontheight.c

@@ -220,6 +220,9 @@
   "src/common/sceneplaylist.c": {
     "StopScenePlaylistSounds": "0x800da6bc"
   },
+  "src/common/sceneplaylistrelease.c": {
+    "ReleaseScenePlaylistPresentation": "0x800d7a68"
+  },
   "src/common/scorepickup.c": {
     "RenderDroppedRacerScorePickup": "0x80104b18",
     "RenderStaticScoreCollectible": "0x8010493c",
