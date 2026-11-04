@@ -3110,3 +3110,44 @@ identifies `pendingVoices`. All 50 snapshotted types retain their sizes,
 field offsets, and unrelated annotations. Metadata was read back and saved.
 Strict matching verifies 223 routines and 10,768 bytes. Actual audio
 playback remains untested.
+
+### Remaining 96-byte arithmetic candidates
+
+`__ull_divremi` remains outside matched source. Instructions sign-extend
+the sixteen-bit stack divisor before unsigned 64-bit division and
+remainder. Native checks against Python integer arithmetic pass 1,376,235
+submissions across all 65,535 nonzero signed divisors, boundary dividends,
+and shared output pointers. The natural IDO `-O1` candidate produces 88
+bytes rather than 96; strict matching rejects a comparison across the next
+function. Explicit conversions do not resolve the two missing register
+moves. IDO `-O0` produces 96 different bytes; `-O2` and `-O3` produce 60.
+The candidate, fixture, and logs remain in `.wiswa-ci/`. Next compare a
+compatible alternate compiler release and original arithmetic-unit layout.
+Zero-divisor traps were not executed in native checks.
+
+`CalculateCrossProduct3` also remains outside matched source. The GCC
+candidate is 96 bytes with matching double-precision arithmetic, but
+output-pointer loads and register allocation differ. Temporary
+results, an unused pointer-return hypothesis, normal optimisation levels,
+address forcing, and instruction-scheduling probes did not match. IDO
+candidates also differ. Next compare compiler and scheduler versions with
+the neighbouring double-vector helpers.
+
+Seven call sites and the callee establish six double inputs and three
+double-output pointers. The verified declaration is now in `vector.h`.
+Ghidra's zero-parameter declaration was corrected. Automatic parameter
+placement incorrectly assigned the third double to a general register;
+the attempted update was rolled back. Explicit storage now specifies
+`f12`, `f14`, four eight-byte stack arguments from offset 16, and three
+four-byte output pointers from offset 48. All nine locations were read back
+and saved. A follow-up storage audit confirms the existing matrix-transform
+signatures also use the correct general registers and stack offsets.
+
+The intervening scene-list update still needs the common scene-object
+record recovered. The root allocation is 40 bytes; the current source has
+only a sixteen-byte list prefix. The update callback receives the current
+and previous nodes, and rendering also accesses the unrecovered header.
+The animation reset needs the complete state and 24-slot payload layout
+before source allocation or stride operations. Both routines remain
+pending until their types are verified. Accepted coverage remains
+223 routines and 10,768 bytes; whole-game reconstruction remains unfinished.

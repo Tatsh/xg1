@@ -12,4 +12,8 @@ f32 DotProduct3(const f32 first[3], const f32 second[3]);
 /** @ghidraAddress USA: 0x800ae7f8 */
 f32 DotTrackCollisionVectors(const f32 first[3], const f32 second[3]);
 
+/** @ghidraAddress USA: 0x800f754c */
+void CalculateCrossProduct3(
+    f64 ax, f64 ay, f64 az, f64 bx, f64 by, f64 bz, f64 *outX, f64 *outY, f64 *outZ);
+
 #endif

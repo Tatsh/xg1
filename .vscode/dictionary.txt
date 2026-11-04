@@ -36,6 +36,7 @@ debuginfod
 decompals
 dequeuethread
 dialog
+divremi
 docstrings
 doubleword
 doublewords
