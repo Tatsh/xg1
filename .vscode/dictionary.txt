@@ -212,6 +212,7 @@ venv
 viewoverlay
 vigetcontext
 voiceeventdelay
+voicepan
 voicequeue
 wavetable
 werror

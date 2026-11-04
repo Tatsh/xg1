@@ -301,6 +301,9 @@
   "src/libultra/audio/voiceeventdelay.c": {
     "CalculateSequenceVoiceEventDelay": "0x80082780"
   },
+  "src/libultra/audio/voicepan.c": {
+    "CalculateSequenceVoicePan": "0x80082bc4"
+  },
   "src/libultra/audio/voicequeue.c": {
     "QueuePhysicalVoiceForRecycling": "0x80085060"
   },

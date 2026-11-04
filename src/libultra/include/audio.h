@@ -74,6 +74,17 @@ typedef struct ALWaveTable ALWaveTable;
 typedef struct ALSound ALSound;
 typedef struct ALSoundState ALSoundState;
 typedef struct ALSynth ALSynth;
+typedef struct ALEnvelope ALEnvelope;
+typedef struct ALKeyMap ALKeyMap;
+
+struct ALSound {
+    ALEnvelope *envelope;
+    ALKeyMap *keyMap;
+    ALWaveTable *waveTable;
+    u8 pan;
+    u8 volume;
+    u8 flags;
+};
 
 /* The trailing sound array requires sixteen header bytes plus four bytes per sound on N64. */
 typedef struct {
@@ -278,14 +289,43 @@ void alCSPSetVol(ALCSPlayer *player, s16 volume);
 /** @ghidraAddress USA: 0x800825f0 */
 void SetSequenceChannelInstrument(ALSeqPlayer *player, ALInstrument *instrument, s32 channel);
 
+struct ALVoice {
+    ALLink link;
+    ALPhysicalVoice *physicalVoice;
+    ALWaveTable *waveTable;
+    void *clientData;
+    s16 state;
+    s16 priority;
+    s16 effectBus;
+    s16 unityPitch;
+};
+
 struct ALSequenceVoice {
-    u8 unknown[36]; /* +0x00: array stride is 56 bytes. */
+    ALSequenceVoice *next;
+    ALVoice voice;
+    ALSound *sound;
     s32 envelopeEndMicroseconds;
-    u8 unknownTail[16]; /* +0x28 */
+    f32 basePitch;
+    f32 vibratoRatio;
+    u8 envelopeGain;
+    u8 channel;
+    u8 key;
+    u8 velocity;
+    u8 envelopePhase;
+    u8 sustainState;
+    u8 tremoloVolume;
+    u8 oscillatorFlags;
 };
 
 /** @ghidraAddress USA: 0x80082780 */
 s32 CalculateSequenceVoiceEventDelay(ALSequenceVoice *voice, s32 currentMicroseconds);
+
+#define AL_PAN_LEFT 0
+#define AL_PAN_CENTER 64
+#define AL_PAN_RIGHT 127
+
+/** @ghidraAddress USA: 0x80082bc4 */
+u8 CalculateSequenceVoicePan(ALSequenceVoice *voice, ALSeqPlayer *player);
 
 typedef struct ALVoiceUpdate {
     struct ALVoiceUpdate *next;
@@ -351,17 +391,6 @@ s32 alAuxBusParam(ALBusFilter *bus, s32 parameter, ALFilter *source);
 
 /** @ghidraAddress USA: 0x80087760 */
 s32 alMainBusParam(ALBusFilter *bus, s32 parameter, ALFilter *source);
-
-struct ALVoice {
-    ALLink link;
-    ALPhysicalVoice *physicalVoice;
-    ALWaveTable *waveTable;
-    void *clientData;
-    s16 state;
-    s16 priority;
-    s16 effectBus;
-    s16 unityPitch;
-};
 
 struct ALSoundState {
     ALVoice voice;

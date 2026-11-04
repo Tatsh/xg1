@@ -2549,3 +2549,54 @@ fixtures also pass after updating their player declarations to the complete
 compressed type. Out-of-storage indices, oscillator execution, and actual
 MIDI playback remain untested. Sequence-voice and parameter-update records
 still have unrecovered ranges and remain unfinished.
+
+### Complete sequence-voice and sound records
+
+The [SDK voice-state definition](https://ultra64.ca/files/documentation/online-manuals/man-v5-2/allman52/header/libaudio.htm)
+and ROM MIDI handlers establish the complete 56-byte sequence voice.
+Source now represents its list link, embedded virtual voice, sound pointer,
+envelope deadline, base pitch, vibrato ratio, envelope gain, channel, key,
+velocity, envelope phase, sustain state, tremolo volume, and oscillator
+flags. Sustain-controller handling changes the byte at 53 according to
+pedal position and defers or starts note release; key lookup excludes
+released sustain states. The note-start path initialises oscillator flags
+and updates the modulation fields. Constructor allocation and free-list
+linking establish the 56-byte stride.
+
+The sound resource is now a complete sixteen-byte record of envelope,
+key-map, and wavetable pointers, sample pan, sample volume, and flags.
+Its final byte follows natural alignment. Ghidra's dedicated final padding
+byte was removed and both records now have four-byte alignment. All
+semantic fields, descriptions, and unrelated annotations were verified
+unchanged. The pan function's player view now corresponds to source;
+the signature and corrected layouts were read back and the program saved.
+IDO assertions verify both sizes and every member offset. Existing native
+envelope-delay checks also pass with the complete voice type.
+
+### Sequence-voice pan calculation
+
+`CalculateSequenceVoicePan` adds channel pan and sound pan, subtracts the
+SDK centre value, and clamps the result to the left and right limits.
+The channel index is an unsigned byte. Source uses verified SDK pan
+constants and IDO `-O2` reproduces all 72 original bytes. Strict matching
+verifies 202 routines and 8,904 bytes.
+
+Native checks under undefined-behaviour sanitisation pass for 196,608
+guarded lookups. Three channel-array permutations cover every unsigned
+channel index and every pan-byte pair against a precomputed response
+table. Assertions verify the result and unchanged player, complete voice,
+sound, channel array, and guards. Backing arrays provide 256 channels;
+the original does not inspect the configured channel count. Invalid
+backing arrays and actual audio output remain untested.
+
+Smaller unresolved entries remain in the queue. The two bank-adjacent
+eight-byte entries at `0x80080010` and `0x80080018` are return/NOP pairs,
+but their original API roles remain unresolved. Generated assembly has
+no direct calls to either entry, and the captured image has no aligned
+address words pointing to either entry. Their existing hook labels remain
+hypotheses pending further link-map or indirect-reference evidence.
+The 52-byte tempo helper consumes its player in `a0` and tempo in `f12`;
+both inspected call sites establish those registers explicitly. Recovering
+its original compilation unit and private calling convention remains
+necessary before accepting ordinary C with matching argument placement.
+Parameter-update records still have an unrecovered payload.
