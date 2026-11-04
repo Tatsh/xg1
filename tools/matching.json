@@ -416,6 +416,9 @@
   "src/libultra/audio/synaddplayer.c": {
     "alSynAddPlayer": "0x800888d0"
   },
+  "src/libultra/audio/synsetfxmix.c": {
+    "alSynSetFXMix": "0x80088d00"
+  },
   "src/libultra/audio/synsetpan.c": {
     "alSynSetPan": "0x80088da0"
   },

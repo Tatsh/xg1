@@ -67,6 +67,7 @@ freeparam
 frontendexit
 frontendstartup
 funcs
+fxamt
 fxmix
 fxparam
 gameevent
@@ -235,6 +236,7 @@ sustrel
 syms
 symtab
 synaddplayer
+synsetfxmix
 synsetpan
 synsetpitch
 synsetpriority
