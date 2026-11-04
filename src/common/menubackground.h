@@ -19,6 +19,38 @@ typedef struct {
 
 #define ANIMATED_TRIANGLE_COLOR_PERIOD 512U
 
+enum {
+    PROCEDURAL_MENU_TEXTURE_WIDTH = 64,
+    PROCEDURAL_MENU_TEXTURE_HEIGHT = 32,
+    PROCEDURAL_MENU_TEXTURE_COUNT = 2,
+    PROCEDURAL_MENU_TRIANGLE_COUNT = 3,
+    PROCEDURAL_MENU_PLASMA_WAVE_COUNT = 3,
+    PROCEDURAL_MENU_SCRATCH_WIDTH = 32,
+    PROCEDURAL_MENU_SCRATCH_HEIGHT = 16
+};
+
+/* RDP texture image transfers require eight-byte alignment. */
+typedef union {
+    u8 pixels[PROCEDURAL_MENU_TEXTURE_HEIGHT][PROCEDURAL_MENU_TEXTURE_WIDTH];
+    u64 forceStructureAlignment;
+} ProceduralMenuTexture;
+
+typedef struct {
+    u16 paletteHandle;
+    u16 overlayTextureHandle;
+    s32 plasmaEnabled;
+    u32 plasmaPhaseScale;
+    f32 textureCoordinateScale;
+    AnimatedTriangleState triangles[PROCEDURAL_MENU_TRIANGLE_COUNT];
+    u32 columnPhase[PROCEDURAL_MENU_PLASMA_WAVE_COUNT];
+    u32 rowPhase[PROCEDURAL_MENU_PLASMA_WAVE_COUNT];
+    ProceduralMenuTexture textures[PROCEDURAL_MENU_TEXTURE_COUNT];
+    u8 scratchPixels[PROCEDURAL_MENU_SCRATCH_HEIGHT][PROCEDURAL_MENU_SCRATCH_WIDTH];
+} ProceduralMenuBackground;
+
+/** @ghidraAddress USA: 0x8017abf8 */
+extern u16 g_wProceduralMenuBackgroundHandle;
+
 /** @ghidraAddress USA: 0x800f0700 */
 void InitializeProceduralPointOscillator(ProceduralPointOscillator *point, f32 speed);
 

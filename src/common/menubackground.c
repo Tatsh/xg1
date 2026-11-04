@@ -1,5 +1,23 @@
 #include "menubackground.h"
 
+#include "resource.h"
+
+void ReleaseProceduralMenuBackground(void) {
+    ProceduralMenuBackground *background;
+
+    if (g_wProceduralMenuBackgroundHandle) {
+        background = GetResourceHandlePointer(g_wProceduralMenuBackgroundHandle);
+        if (background->paletteHandle) {
+            FreeMovableResourceHandle(background->paletteHandle);
+        }
+        if (background->overlayTextureHandle) {
+            FreeMovableResourceHandle(background->overlayTextureHandle);
+        }
+        FreeMovableResourceHandle(g_wProceduralMenuBackgroundHandle);
+        g_wProceduralMenuBackgroundHandle = 0;
+    }
+}
+
 void DrawAnimatedMenuBackground(s32 red, s32 green, s32 blue, s32 opacity) {
     UpdateProceduralMenuTexture();
     RenderProceduralMenuBackground(red, green, blue, opacity);

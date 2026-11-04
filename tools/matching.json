@@ -99,6 +99,7 @@
   "src/common/menubackground.c": {
     "DrawAnimatedMenuBackground": "0x800f1d70",
     "InitializeAnimatedTriangleState": "0x800f09fc",
+    "ReleaseProceduralMenuBackground": "0x800f0f74",
     "UpdateAnimatedTriangleState": "0x800f0a64"
   },
   "src/common/menuentry.c": {

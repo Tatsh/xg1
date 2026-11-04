@@ -24,7 +24,8 @@ add_library(xg1 OBJECT common/bootstrap.c common/checksum.c common/controllerpak
                       n64/interrupt.c n64/mfs.c n64/mfsread.c n64/pibyte.c n64/pibytecopy.c)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(common/framebuffertransition.c common/frontendexit.c
-                              common/frontendstartup.c common/menu.c common/racermodel.c
+                              common/frontendstartup.c common/menu.c common/menubackground.c
+                              common/racermodel.c
                               common/raceresults.c common/racerflash.c common/racemodeselection.c
                               common/resourcestream.c
                               common/presentation.c common/standaloneanimation.c

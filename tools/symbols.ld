@@ -1,4 +1,5 @@
 /* Addresses recovered from the USA ROM disassembly. */
+g_wProceduralMenuBackgroundHandle = 0x8017ABF8;
 g_adTextEntryKeyboardEntries = 0x8010B8AC;
 g_nTextEntryFullScreenLayout = 0x8017A9B4;
 g_adBootstrapThread = 0x80162EF8;
