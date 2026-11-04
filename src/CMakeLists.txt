@@ -49,6 +49,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/io/aidevicebusy.c libultra/io/contgetquery.c
                 libultra/io/picreateaccessqueue.c libultra/io/pigetaccess.c
                 libultra/io/pigetcmdq.c
+                libultra/io/pirawread.c
                 libultra/io/pirelaccess.c libultra/io/sidevicebusy.c libultra/io/sirelaccess.c
                 libultra/io/sicreateaccessqueue.c libultra/io/sigetaccess.c
                 libultra/io/sirawread.c libultra/io/sirawwrite.c

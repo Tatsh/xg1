@@ -18,6 +18,9 @@ void osContGetQuery(OSContStatus *status);
 #define SP_STATUS_REG (*(volatile u32 *)0xA4040010)
 #define SI_STATUS_REG (*(volatile u32 *)0xA4800018)
 #define AI_STATUS_REG (*(volatile u32 *)0xA450000C)
+#define PI_STATUS_REG (*(volatile u32 *)0xA4600010)
+#define PI_STATUS_DMA_BUSY 0x01
+#define PI_STATUS_IO_BUSY 0x02
 #define SP_PC_REG (*(volatile u32 *)0xA4080000)
 #define SP_SET_YIELD 0x400
 #define SP_CLR_HALT 0x1
@@ -48,6 +51,12 @@ s32 __osSiRawWriteIo(u32 deviceAddress, u32 value);
 
 /** @ghidraAddress USA: 0x8008a340 */
 s32 __osSiRawReadIo(u32 deviceAddress, u32 *value);
+
+/** @ghidraAddress USA: 0x80090120 */
+s32 osPiRawReadIo(u32 deviceOffset, u32 *value);
+
+/** @ghidraAddress USA: 0x80000308 */
+extern u32 g_dwRomBaseAddress;
 
 /** @ghidraAddress USA: 0x8008a604 */
 void __osSiRelAccess(void);

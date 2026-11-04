@@ -114,6 +114,7 @@ pibyte
 picreateaccessqueue
 pigetaccess
 pigetcmdq
+pirawread
 pirelaccess
 pointees
 popmtx

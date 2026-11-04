@@ -80,3 +80,4 @@ g_adTournamentBracketBackgroundAssets = 0x8004B688;
 g_pTournamentBracketBackgroundModel = 0x8017AC10;
 g_wResultsResourceHandle = 0x8017AAB4;
 g_pWorkHeapCursor = 0x80094B6C;
+g_dwRomBaseAddress = 0x80000308;

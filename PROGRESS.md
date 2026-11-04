@@ -2259,3 +2259,35 @@ The fixture suppresses unused-parameter warnings for the original debug
 parameters. Ghidra's allocator return type and argument identifiers now
 correspond to source; the prototype was read back and the program saved.
 Actual audio-driver execution remains untested.
+
+### Raw cartridge word read
+
+`osPiRawReadIo` polls PI status until both DMA-busy and IO-busy bits are
+clear. It ORs the boot-provided ROM base, requested device offset, and
+uncached segment base before reading one volatile word into the output.
+The result is always zero. The
+[SDK register header](https://ultra64.ca/files/documentation/online-manuals/man/header/rcp.htm)
+defines the PI status address and both busy flags. The other base-word
+reader, `osPiRawStartDma`, also ORs the same boot word with a device offset
+before writing the cartridge DMA register. Existing Ghidra identification
+of the boot word was preserved and its read behaviour documented.
+
+IDO `-O1` produces the original 84 bytes after resolving the base symbol.
+Strict matching verifies 193 routines and 8,172 bytes. Native checks under
+undefined-behaviour sanitisation pass for 5,783 calls, including every
+individual input bit, physical and uncached address forms, overlapping
+base and offset bits, unrelated status flags, unchanged input storage,
+and guarded output words. Three cases poll DMA-busy, IO-busy, or both
+until a separate process clears the busy flags in shared mapped storage.
+The cartridge page is read-only throughout each call. Ghidra's existing
+two-argument integer signature was inspected and preserved. The global
+annotation was read back and the program saved. Real PI hardware timing
+and a permanently busy device remain untested.
+
+Earlier 84-byte candidates remain unfinished. The sequence-channel
+instrument setter needs complete channel and instrument types. The MIDI
+tick converter needs its mixed float/double expression and literal-pool
+lowering recovered. Audio bus constructors need verified filter-kind
+constants and callback types. Sprite batch argument consumers, translation
+stack layout, sound event types, portal endpoint types, roster menu entries,
+and the flare pool still require the evidence recorded in earlier entries.
