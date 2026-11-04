@@ -23,6 +23,15 @@ void EndFontRendering(Gfx **displayList);
 /** @ghidraAddress USA: 0x80062e14 */
 void SetTextBatchRenderMode(Gfx **displayList, s32 antialiasing);
 
+/** @ghidraAddress USA: 0x80062ce0 */
+void SetFontRectangleRenderMode(Gfx **displayList);
+
+/** @ghidraAddress USA: 0x80169adc */
+extern s32 g_nFontQuadRenderingEnabled;
+
+/** @ghidraAddress USA: 0x801689e8 */
+extern s32 g_nFontQuadVertexDepth;
+
 /** @ghidraAddress USA: 0x80062ea0 */
 void FlushFontGlyphBatch(Gfx **displayList);
 

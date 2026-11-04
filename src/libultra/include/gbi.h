@@ -68,8 +68,11 @@ typedef struct {
 #define G_CCMUX_PRIMITIVE 3
 #define G_CCMUX_TEXEL0 1
 #define G_CCMUX_PRIMITIVE_ALPHA 10
+#define G_CCMUX_0 31
 #define G_ACMUX_TEXEL0 1
+#define G_ACMUX_PRIMITIVE 3
 #define G_ACMUX_0 7
+#define G_CC_MODULATEIA_PRIM TEXEL0, 0, PRIMITIVE, 0, TEXEL0, 0, PRIMITIVE, 0
 #define G_SETOTHERMODE_H 0xBA
 #define G_SETOTHERMODE_L 0xB9
 #define G_MDSFT_RENDERMODE 3
@@ -117,11 +120,11 @@ typedef struct {
     } while (0)
 
 #define gDPPipeSync(packet)                                                                        \
-    do {                                                                                           \
+    {                                                                                              \
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = (u32)G_RDPPIPESYNC << 24;                                                   \
         _g->words.w1 = 0;                                                                          \
-    } while (0)
+    }
 
 #define gSPPopMatrix(packet, stack)                                                                \
     do {                                                                                           \
@@ -131,11 +134,11 @@ typedef struct {
     } while (0)
 
 #define gDPSetTexturePersp(packet, mode)                                                           \
-    do {                                                                                           \
+    {                                                                                              \
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = ((u32)G_SETOTHERMODE_H << 24) | (G_MDSFT_TEXTPERSP << 8) | 1;               \
         _g->words.w1 = (mode);                                                                     \
-    } while (0)
+    }
 
 #define gDPSetRenderMode(packet, firstCycle, secondCycle)                                          \
     do {                                                                                           \
@@ -171,6 +174,9 @@ typedef struct {
                                G_ACMUX_##Ab1,                                                      \
                                G_ACMUX_##Ad1);                                                     \
     }
+
+#define gDPSetCombineMode(packet, firstCycle, secondCycle)                                         \
+    gDPSetCombineLERP(packet, firstCycle, secondCycle)
 
 #define gDPSetPrimColor(packet, minimumLevel, lodFraction, red, green, blue, alpha)                \
     {                                                                                              \

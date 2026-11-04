@@ -2,6 +2,15 @@
 
 #include "resource.h"
 
+void SetFontRectangleRenderMode(Gfx **displayList) {
+    FlushFontGlyphBatch(displayList);
+    gDPPipeSync((*displayList)++);
+    gDPSetTexturePersp((*displayList)++, G_TP_NONE);
+    gDPSetCombineMode((*displayList)++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
+    g_nFontQuadRenderingEnabled = 0;
+    g_nFontQuadVertexDepth = 0;
+}
+
 void SetTextBatchRenderMode(Gfx **displayList, s32 antialiasing) {
     FlushFontGlyphBatch(displayList);
     gDPPipeSync((*displayList)++);

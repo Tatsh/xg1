@@ -21,6 +21,7 @@
     "SetFontCharacterSpacing": "0x80061ca0",
     "SetFontFamily": "0x80061c04",
     "SetFontLineSpacing": "0x80061cb8",
+    "SetFontRectangleRenderMode": "0x80062ce0",
     "SetFontTextColor": "0x80061ccc",
     "SetTextBatchRenderMode": "0x80062e14"
   },
