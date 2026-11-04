@@ -125,7 +125,8 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/auxbusnew
                             libultra/audio/unlink.c libultra/audio/unmapvoice.c
                             libultra/audio/voiceeventdelay.c
                             libultra/audio/voicepan.c libultra/audio/voicequeue.c
-                            libultra/gu/coss.c libultra/gu/mtxcatl.c libultra/gu/sins.c
+                            libultra/gu/coss.c libultra/gu/mtxcatl.c libultra/gu/mtxident.c
+                            libultra/gu/sins.c
                             libultra/gu/scalef.c libultra/gu/translatef.c
                             libultra/gu/mtxxfml.c libultra/gu/normalize.c
                             libultra/libc/copyend.c

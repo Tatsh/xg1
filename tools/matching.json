@@ -445,7 +445,8 @@
     "guMtxCatL": "0x8007d480"
   },
   "src/libultra/gu/mtxident.c": {
-    "guMtxIdent": "0x8007d128"
+    "guMtxIdent": "0x8007d128",
+    "guMtxIdentF": "0x8007d0a0"
   },
   "src/libultra/gu/mtxxfml.c": {
     "guMtxXFML": "0x8007d420"
