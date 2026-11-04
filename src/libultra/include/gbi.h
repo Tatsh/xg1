@@ -65,6 +65,8 @@ typedef struct {
 #define G_RDPPIPESYNC 0xE7
 #define G_SETCOMBINE 0xFC
 #define G_SETPRIMCOLOR 0xFA
+#define G_FILLRECT 0xF6
+#define G_SETFILLCOLOR 0xF7
 #define G_CCMUX_PRIMITIVE 3
 #define G_CCMUX_SHADE 4
 #define G_CCMUX_TEXEL0 1
@@ -80,6 +82,8 @@ typedef struct {
 #define G_SETOTHERMODE_L 0xB9
 #define G_MDSFT_RENDERMODE 3
 #define G_MDSFT_TEXTPERSP 19
+#define G_MDSFT_CYCLETYPE 20
+#define G_CYC_FILL (3U << G_MDSFT_CYCLETYPE)
 #define G_TP_NONE 0
 #define G_TP_PERSP (1U << G_MDSFT_TEXTPERSP)
 
@@ -87,6 +91,7 @@ typedef struct {
 #define IM_RD 0x40
 #define CLR_ON_CVG 0x80
 #define CVG_DST_WRAP 0x100
+#define CVG_DST_CLAMP 0
 #define CVG_DST_FULL 0x200
 #define CVG_DST_SAVE 0x300
 #define ZMODE_OPA 0
@@ -95,6 +100,8 @@ typedef struct {
 #define G_BL_CLR_MEM 1
 #define G_BL_A_IN 0
 #define G_BL_1MA 0
+#define G_BL_1 2
+#define G_BL_0 3
 #define GBL_c1(a, b, c, d)                                                                         \
     (((u32)(a) << 30) | ((u32)(b) << 26) | ((u32)(c) << 22) | ((u32)(d) << 18))
 #define GBL_c2(a, b, c, d)                                                                         \
@@ -114,6 +121,36 @@ typedef struct {
 #define G_RM_CLD_SURF2 RM_CLD_SURF(2)
 #define G_RM_XLU_SURF RM_XLU_SURF(1)
 #define G_RM_XLU_SURF2 RM_XLU_SURF(2)
+#define RM_OPA_SURF(cycle)                                                                         \
+    (CVG_DST_CLAMP | FORCE_BL | ZMODE_OPA | GBL_c##cycle(G_BL_CLR_IN, G_BL_0, G_BL_CLR_IN, G_BL_1))
+#define G_RM_OPA_SURF RM_OPA_SURF(1)
+#define G_RM_OPA_SURF2 RM_OPA_SURF(2)
+
+#define GPACK_RGBA5551(red, green, blue, alpha)                                                    \
+    ((((u32)(red) << 8) & 0xF800) | (((u32)(green) << 3) & 0x7C0) | (((u32)(blue) >> 2) & 0x3E) |  \
+     ((u32)(alpha) & 1))
+
+#define gDPSetCycleType(packet, mode)                                                              \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_SETOTHERMODE_H << 24) | (G_MDSFT_CYCLETYPE << 8) | 2;               \
+        _g->words.w1 = (mode);                                                                     \
+    }
+
+#define gDPSetFillColor(packet, color)                                                             \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = (u32)G_SETFILLCOLOR << 24;                                                  \
+        _g->words.w1 = (color);                                                                    \
+    }
+
+#define gDPFillRectangle(packet, left, top, right, bottom)                                         \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_FILLRECT << 24) | (((u32)(right) & 1023) << 14) |                   \
+                       (((u32)(bottom) & 1023) << 2);                                              \
+        _g->words.w1 = (((u32)(left) & 1023) << 14) | (((u32)(top) & 1023) << 2);                  \
+    }
 
 #define gSPDisplayList(packet, list)                                                               \
     do {                                                                                           \
@@ -144,12 +181,12 @@ typedef struct {
     }
 
 #define gDPSetRenderMode(packet, firstCycle, secondCycle)                                          \
-    do {                                                                                           \
+    {                                                                                              \
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 =                                                                             \
             ((u32)G_SETOTHERMODE_L << 24) | (G_MDSFT_RENDERMODE << 8) | (32 - G_MDSFT_RENDERMODE); \
         _g->words.w1 = (firstCycle) | (secondCycle);                                               \
-    } while (0)
+    }
 
 #define GCCc0w0(a, c, Aa, Ac)                                                                      \
     ((((u32)(a) & 15) << 20) | (((u32)(c) & 31) << 15) | (((u32)(Aa) & 7) << 12) |                 \

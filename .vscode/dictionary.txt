@@ -35,6 +35,7 @@ cspsetvol
 cspstop
 cstool
 ctype
+cycletype
 datasyms
 dbuild
 dcapstone
@@ -86,6 +87,7 @@ getthreadpri
 gettime
 ghidra
 globl
+gpack
 gprof
 gprofng
 graphicsmemory

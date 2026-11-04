@@ -18,4 +18,7 @@ extern s32 g_nViewportAccumulatedFlashOpacity;
 /** @ghidraAddress USA: 0x8006b184 */
 void SetCameraViewOverlayColor(s32 red, s32 green, s32 blue, s32 opacity);
 
+/** @ghidraAddress USA: 0x8006a6a0 */
+void DrawHorizontalViewportDivider(void);
+
 #endif

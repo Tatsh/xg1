@@ -37,6 +37,8 @@ if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(common/fontheight.c
                               PROPERTIES COMPILE_OPTIONS "-fforce-addr;-fno-schedule-insns")
+  set_source_files_properties(common/viewoverlay.c
+                              PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(common/matrixtranslate.c
                               PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns;-Wa,-O2")
   set_source_files_properties(libultra/gu/sqrt.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-Wa,-O2")
