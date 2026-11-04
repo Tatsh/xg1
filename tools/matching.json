@@ -247,7 +247,7 @@
     "SubstituteTwoWideStringArguments": "0x8005da30"
   },
   "src/libultra/audio/allocparam.c": {
-    "AllocateSynthParameterUpdate": "0x80085110"
+    "__allocParam": "0x80085110"
   },
   "src/libultra/audio/auxbusnew.c": {
     "alAuxBusNew": "0x80085778"
@@ -293,7 +293,7 @@
     "alFilterNew": "0x80087740"
   },
   "src/libultra/audio/freeparam.c": {
-    "FreeSynthParameterUpdate": "0x800850f8"
+    "__freeParam": "0x800850f8"
   },
   "src/libultra/audio/fxparam.c": {
     "alFxParam": "0x800884a4"
@@ -382,6 +382,9 @@
   "src/libultra/audio/synsetpriority.c": {
     "alSynSetPriority": "0x80088e30"
   },
+  "src/libultra/audio/synstopvoice.c": {
+    "alSynStopVoice": "0x800889d0"
+  },
   "src/libultra/audio/unlink.c": {
     "alUnlink": "0x80080260"
   },
@@ -395,8 +398,8 @@
     "__vsPan": "0x80082bc4"
   },
   "src/libultra/audio/voicequeue.c": {
-    "QueuePhysicalVoiceForRecycling": "0x80085060",
-    "RecyclePendingPhysicalVoices": "0x80085098"
+    "_collectPVoices": "0x80085098",
+    "_freePVoice": "0x80085060"
   },
   "src/libultra/gu/align.c": {
     "guAlign": "0x8007c5b0"

@@ -1,6 +1,6 @@
 #include "audio.h"
 
-void FreeSynthParameterUpdate(ALVoiceUpdate *update) {
+void __freeParam(ALVoiceUpdate *update) {
     ALSynth *synthesizer;
 
     synthesizer = g_pAudioDriver;

@@ -130,7 +130,9 @@ typedef struct {
     u8 status;
     u8 type;
     u8 length;
-    u8 tempo[3];
+    u8 tempoHigh;
+    u8 tempoMiddle;
+    u8 tempoLow;
 } ALSequenceTempoPayload;
 
 typedef struct {
@@ -407,7 +409,7 @@ typedef struct ALVoiceUpdate {
 } ALVoiceUpdate;
 
 /** @ghidraAddress USA: 0x80085110 */
-ALVoiceUpdate *AllocateSynthParameterUpdate(void);
+ALVoiceUpdate *__allocParam(void);
 
 typedef union Acmd Acmd;
 typedef Acmd *
@@ -432,6 +434,8 @@ typedef struct {
 
 enum { AL_FILTER_AUX_BUS = 6, AL_FILTER_MAIN_BUS = 7 };
 #define AL_FILTER_ADD_SOURCE 2
+#define AL_FILTER_ADD_UPDATE 3
+#define AL_FILTER_STOP_VOICE 15
 
 /** @ghidraAddress USA: 0x80085724 */
 void alMainBusNew(ALBusFilter *bus, ALFilter **sources, s32 capacity);
@@ -507,6 +511,77 @@ typedef u32 ALDmaProcedure(u32 romAddress, s32 byteCount, void *state);
 typedef ALDmaProcedure *ALDmaFactory(void **state);
 typedef struct AudioAuxiliaryBus AudioAuxiliaryBus;
 
+typedef s16 ADPCM_STATE[16];
+typedef s16 RESAMPLE_STATE[16];
+typedef s16 ENVMIX_STATE[40];
+
+typedef struct {
+    u32 start;
+    u32 end;
+    u32 count;
+} ALRawLoop;
+
+typedef struct {
+    ALFilter filter;
+    ADPCM_STATE *state;
+    ADPCM_STATE *loopState;
+    ALRawLoop loop;
+    ALWaveTable *waveTable;
+    s32 bookSize;
+    ALDmaProcedure *dmaProcedure;
+    void *dmaState;
+    s32 sample;
+    s32 lastSample;
+    s32 first;
+    s32 inputMemory;
+} ALLoadFilter;
+
+typedef struct {
+    ALFilter filter;
+    RESAMPLE_STATE *state;
+    f32 ratio;
+    s32 unityPitch;
+    f32 delta;
+    s32 first;
+    ALVoiceUpdate *controlList;
+    ALVoiceUpdate *controlTail;
+    s32 motion;
+} ALResampler;
+
+typedef struct {
+    ALFilter filter;
+    ENVMIX_STATE *state;
+    s16 pan;
+    s16 volume;
+    s16 currentVolumeLeft;
+    s16 currentVolumeRight;
+    s16 dryAmount;
+    s16 wetAmount;
+    u16 leftRateLow;
+    s16 leftRateHigh;
+    s16 leftTarget;
+    u16 rightRateLow;
+    s16 rightRateHigh;
+    s16 rightTarget;
+    s32 delta;
+    s32 segmentEnd;
+    s32 first;
+    ALVoiceUpdate *controlList;
+    ALVoiceUpdate *controlTail;
+    ALFilter **sources;
+    s32 motion;
+} ALEnvMixer;
+
+struct ALPhysicalVoice {
+    ALLink link;
+    ALVoice *virtualVoice;
+    ALFilter *channelFilter;
+    ALLoadFilter decoder;
+    ALResampler resampler;
+    ALEnvMixer envelopeMixer;
+    s32 sampleOffset;
+};
+
 struct ALSynth {
     ALPlayer *head;
     ALLink freeVoices;
@@ -527,10 +602,13 @@ struct ALSynth {
 };
 
 /** @ghidraAddress USA: 0x80085060 */
-void QueuePhysicalVoiceForRecycling(ALSynth *synthesizer, ALPhysicalVoice *voice);
+void _freePVoice(ALSynth *synthesizer, ALPhysicalVoice *voice);
 
 /** @ghidraAddress USA: 0x80085098 */
-void RecyclePendingPhysicalVoices(ALSynth *synthesizer);
+void _collectPVoices(ALSynth *synthesizer);
+
+/** @ghidraAddress USA: 0x800889d0 */
+void alSynStopVoice(ALSynth *synthesizer, ALVoice *voice);
 
 typedef struct ALSynthConfig ALSynthConfig;
 
@@ -601,7 +679,7 @@ void alSndpSetPriority(ALSndPlayer *player, s16 sound, u8 priority);
 s32 alSndpGetState(ALSndPlayer *player);
 
 /** @ghidraAddress USA: 0x800850f8 */
-void FreeSynthParameterUpdate(ALVoiceUpdate *update);
+void __freeParam(ALVoiceUpdate *update);
 
 /** @ghidraAddress USA: 0x800884a4 */
 s32 alFxParam(ALFilter *filter, s32 parameter, ALFilter *source);

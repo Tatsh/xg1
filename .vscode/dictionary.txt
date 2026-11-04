@@ -1,6 +1,7 @@
 abicalls
 activebank
 addrs
+adpcm
 aidevicebusy
 alcs
 allocparam
@@ -43,6 +44,7 @@ elfclass
 elffile
 elftools
 endforeach
+envmix
 esbenp
 evtq
 evtqflush
@@ -144,6 +146,7 @@ rdppipesync
 recomp
 reflow
 rendermode
+resampler
 resetglobalintmask
 ripgreprc
 rodata
@@ -214,6 +217,7 @@ syms
 symtab
 synaddplayer
 synsetpriority
+synstopvoice
 textpersp
 texturescroll
 tlnext

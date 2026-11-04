@@ -1,11 +1,11 @@
 #include "audio.h"
 
-void QueuePhysicalVoiceForRecycling(ALSynth *synthesizer, ALPhysicalVoice *voice) {
-    alUnlink((ALLink *)voice);
-    alLink((ALLink *)voice, &synthesizer->pendingVoices);
+void _freePVoice(ALSynth *synthesizer, ALPhysicalVoice *voice) {
+    alUnlink(&voice->link);
+    alLink(&voice->link, &synthesizer->pendingVoices);
 }
 
-void RecyclePendingPhysicalVoices(ALSynth *synthesizer) {
+void _collectPVoices(ALSynth *synthesizer) {
     ALLink *voice = synthesizer->pendingVoices.next;
 
     while (voice) {

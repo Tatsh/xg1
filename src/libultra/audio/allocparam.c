@@ -1,6 +1,6 @@
 #include "audio.h"
 
-ALVoiceUpdate *AllocateSynthParameterUpdate(void) {
+ALVoiceUpdate *__allocParam(void) {
     ALSynth *synthesizer;
     ALVoiceUpdate *update = 0;
 
