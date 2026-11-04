@@ -96,6 +96,7 @@ mtxident
 nege
 neighbor
 neighboring
+noblock
 nonblocking
 nonempty
 nonnegative
@@ -107,6 +108,7 @@ objcopy
 packedgeometry
 persp
 pibyte
+picreateaccessqueue
 pigetaccess
 pigetcmdq
 pirelaccess
@@ -145,6 +147,7 @@ setjmp
 shellcheck
 shellformat
 shndx
+sicreateaccessqueue
 sidevicebusy
 sigetaccess
 signedness

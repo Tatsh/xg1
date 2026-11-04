@@ -49,8 +49,14 @@ s32 osRecvMesg(OSMesgQueue *queue, OSMesg *message, s32 flags);
 /** @ghidraAddress USA: 0x801608b0 */
 extern OSMesgQueue g_siAccessQueue;
 
+/** @ghidraAddress USA: 0x801608a8 */
+extern OSMesg g_pSiAccessTokenMessage;
+
 /** @ghidraAddress USA: 0x80162eb0 */
 extern OSMesgQueue g_piAccessQueue;
+
+/** @ghidraAddress USA: 0x80162ea8 */
+extern OSMesg g_pPiAccessTokenMessage;
 
 /** @ghidraAddress USA: 0x8007f690 */
 s32 osSendMesg(OSMesgQueue *queue, OSMesg message, s32 flags);

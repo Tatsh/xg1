@@ -274,11 +274,17 @@
   "src/libultra/audio/voicequeue.c": {
     "QueuePhysicalVoiceForRecycling": "0x80085060"
   },
+  "src/libultra/gu/align.c": {
+    "guAlign": "0x8007c5b0"
+  },
   "src/libultra/gu/coss.c": {
     "coss": "0x8007c780"
   },
   "src/libultra/gu/mtxident.c": {
     "guMtxIdent": "0x8007d128"
+  },
+  "src/libultra/gu/rotate.c": {
+    "guRotate": "0x8007db54"
   },
   "src/libultra/gu/rotaterpy.c": {
     "guRotateRPY": "0x8007dcfc"
@@ -298,6 +304,9 @@
   "src/libultra/io/contgetquery.c": {
     "osContGetQuery": "0x8008a494"
   },
+  "src/libultra/io/picreateaccessqueue.c": {
+    "__osPiCreateAccessQueue": "0x800916c0"
+  },
   "src/libultra/io/pigetaccess.c": {
     "__osPiGetAccess": "0x80091710"
   },
@@ -306,6 +315,9 @@
   },
   "src/libultra/io/pirelaccess.c": {
     "__osPiRelAccess": "0x80091754"
+  },
+  "src/libultra/io/sicreateaccessqueue.c": {
+    "__osSiCreateAccessQueue": "0x8008a570"
   },
   "src/libultra/io/sidevicebusy.c": {
     "__osSiDeviceBusy": "0x8008a390"

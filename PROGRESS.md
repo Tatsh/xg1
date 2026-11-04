@@ -1991,3 +1991,44 @@ field in the live game-save object. A new standalone global would disguise
 that relationship. Its terminal menu selection also requires the unrecovered
 fifty-two-byte menu-entry layout. Recover both containing types before
 accepting the routine as source.
+
+### Access-queue initializers and matrix conversion wrappers
+
+The SI and PI access-queue initializers set their existing initialisation
+flag before calling `osCreateMesgQueue`, pass the existing single token
+slot with capacity one, then post a null token using `OS_MESG_NOBLOCK`.
+The slot addresses are `0x801608a8` and `0x80162ea8`, respectively. Both
+initializers ignore the send result and repeat construction when called
+again, even if the flag was already set. Source preserves those behaviours.
+The queues, token-slot types, names, and function signatures already agree
+with Ghidra metadata and were preserved. Both 80-byte bodies match with
+default IDO MIPS II `-O1` settings.
+
+`guAlign` and `guRotate` each build a sixteen-float temporary matrix, pass
+angle and all three axis arguments to their floating-point helper, then
+convert the same temporary into the caller's fixed-point matrix. The last
+float arrives on the stack; the first three arrive through integer argument
+registers and are moved to floating-point registers before the helper call.
+Their source follows the previously recovered matrix wrappers and matches
+all 80 bytes at IDO `-O3`. Existing Ghidra signatures were inspected along
+with all parameter storage; their integer-register aliases and final stack
+argument already agree with the instructions.
+
+All 185 reconstructed routines match exactly, totalling 7,516 bytes. Native
+checks under undefined-behaviour sanitisation cover fifty SI/PI constructions
+with varied initial flags and send results, exact queue and token-slot
+arguments, call ordering, unchanged adjacent queue state, and ignored errors.
+Another 8,192 alignment/rotation wrapper calls verify every combination of
+eight float bit patterns across four arguments, exact temporary handoff,
+conversion ordering, destination identity, all sixteen output words, and
+allocation guards. Patterns include signed zero, unit values, a subnormal,
+infinities, and a quiet NaN. Floating-point helper mathematics and real
+access-lock scheduling remain untested.
+
+The earlier 80-byte game entries remain pending. `RequestMusicTrack` needs
+verified playback-state constants before its state comparisons are accepted.
+`ResolveLocalizedMenuText` needs the resource offset-table and text encoding
+verified before assigning its result type. A straightforward unsigned-index
+`IsMenuScreenPresent` probe compiled to 84 bytes against the original 80;
+its stack-frame and register allocation remain unresolved. These entries
+remain in the size-ordered queue.
