@@ -267,6 +267,7 @@
   },
   "src/common/tournamentbracket.c": {
     "AdvanceTournamentRosterEntrantCount": "0x800f4760",
+    "CollectTournamentBracketLeafEntrants": "0x800f22a0",
     "LoadTournamentBracketBackgroundModel": "0x800f42a4",
     "RefreshTournamentRosterMenuSelection": "0x800f47ac",
     "ReleaseTournamentBracketScreen": "0x800f3680"

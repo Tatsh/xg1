@@ -6,6 +6,12 @@
 
 #define TOURNAMENT_MAX_ENTRANTS 16
 
+enum { TOURNAMENT_MATCH_NONE = -1 };
+
+/** @ghidraAddress USA: 0x800f22a0 */
+void CollectTournamentBracketLeafEntrants(
+    s32 entrantCount, s32 node, s32 *count, s32 *entrants, s32 *match);
+
 enum {
     TOURNAMENT_ROSTER_ENTRY_ADD_PLAYER = 0,
     TOURNAMENT_ROSTER_ENTRY_DELETE_PLAYER = 1,
