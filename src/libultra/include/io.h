@@ -107,6 +107,9 @@ extern u8 g_bControllerChannelCount;
 /** @ghidraAddress USA: 0x801608c8 */
 extern ControllerPifRamBuffer g_adOsControllerPifRam;
 
+/** @ghidraAddress USA: 0x80160958 */
+extern ControllerPifRamBuffer g_adOsPfsPifRam;
+
 /** @ghidraAddress USA: 0x80160908 */
 extern u8 g_bOsControllerLastCommand;
 
@@ -133,6 +136,9 @@ s32 osContInit(OSMesgQueue *queue, u8 *presentMask, OSContStatus *status);
 
 /** @ghidraAddress USA: 0x8008aa88 */
 void __osContGetInitData(u8 *presentMask, OSContStatus *status);
+
+/** @ghidraAddress USA: 0x8008dd2c */
+void __osPfsGetInitData(u8 *presentMask, OSContStatus *status);
 
 /** @ghidraAddress USA: 0x8008a494 */
 void osContGetQuery(OSContStatus *status);

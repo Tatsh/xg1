@@ -621,6 +621,9 @@
   "src/libultra/io/pfsfillpage.c": {
     "FillControllerPakPage": "0x8008b418"
   },
+  "src/libultra/io/pfsgetinit.c": {
+    "__osPfsGetInitData": "0x8008dd2c"
+  },
   "src/libultra/io/pfsselectbank.c": {
     "__osPfsSelectBank": "0x8008c6cc"
   },

@@ -1,6 +1,7 @@
 /* Addresses recovered from the USA ROM disassembly. */
 g_flDegenerateCrossProductX = 0x8004BC78;
 g_bControllerChannelCount = 0x80160909;
+g_adOsPfsPifRam = 0x80160958;
 g_adControllerStatus = 0x80186000;
 g_adControllerPadState = 0x80186010;
 g_bAiDmaAddressAdjustmentPending = 0x8009A908;

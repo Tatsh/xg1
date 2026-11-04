@@ -160,6 +160,7 @@ objcopy
 packedgeometry
 persp
 pfsfillpage
+pfsgetinit
 pfsselectbank
 physicalvoice
 pibyte
