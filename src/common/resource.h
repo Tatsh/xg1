@@ -4,9 +4,10 @@
 #include "ultratypes.h"
 
 typedef struct {
-    u8 unknown[8]; /* +0x00 */
+    u32 romOffset;
+    u32 compressionType;
     u32 decodedSize;
-    u8 unknownTail[4]; /* +0x0C */
+    u32 compressedSize;
 } ResourceArchiveEntry;
 
 typedef union {

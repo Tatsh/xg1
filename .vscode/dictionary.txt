@@ -65,6 +65,7 @@ jsonnet
 jsonschema
 ldflags
 lensflare
+lhuf
 libc
 libultra
 libyaml

@@ -1259,3 +1259,27 @@ neighbouring word guards. PI checks cover upper status bits and busy values 1,
 2, and 3; a signal changes the target word before clearing busy, proving the
 reader loads after waiting. Ghidra signatures and storage were read back and
 saved. PI and RDP hardware remain untested; unresolved fields remain unfinished.
+
+### Complete resource archive entries
+
+Both placeholder ranges in `ResourceArchiveEntry` are now recovered. Offset 0
+is the ROM offset relative to the archive base. Offset 4 is the compression tag,
+offset 8 remains the decoded size, and offset 12 is the compressed size. All
+fields are unsigned words, with a sixteen-byte record stride and no padding.
+
+`InitializeMovableResourceHeap` reads the entry count at the archive base,
+allocates count times sixteen bytes, and copies the index from archive base plus
+eight. `DecodeResourceIntoBuffer`, `LoadResourceWithMovableHandle`, and
+`LoadResourceIntoPermanentStorage` compare offset 4 against `COPY`, `LZSS`, and
+`LHUF`. Each path adds offset 0 to the archive base. The copy path uses offset 8
+as the byte count. LZSS receives offset 8 as decoded length and offset 12 as
+compressed length; its DMA refill loop decrements that compressed byte count.
+LZHUF receives the decoded length and does not read offset 12.
+
+The archive-base global at `0x8004b650` supplies ROM address `0x7a2df0`.
+Direct inspection of the hash-verified original USA ROM confirms 50 entries,
+all tagged `LZSS`, and every compressed range lies inside the original ROM.
+N64 compiler assertions verify all four offsets and the sixteen-byte size.
+The existing Ghidra decoded-size field, its annotation, structure extent, and
+alignment were preserved. The refined layout was read back and saved. This
+record is complete; the separate relocated-asset descriptor remains unresolved.
