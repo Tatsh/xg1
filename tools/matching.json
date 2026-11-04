@@ -580,7 +580,8 @@
     "ReadMfsCmdReg": "0x80075170"
   },
   "src/n64/pibyte.c": {
-    "ReadPiMappedByte": "0x800751f4"
+    "ReadPiMappedByte": "0x800751f4",
+    "WritePiMappedByte": "0x80075460"
   },
   "src/n64/pibytecopy.c": {
     "CopyBetweenPiMappedByteRanges": "0x80075690"
