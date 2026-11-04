@@ -367,6 +367,9 @@
   "src/libultra/audio/envmixernew.c": {
     "alEnvmixerNew": "0x800858fc"
   },
+  "src/libultra/audio/envmixerparam.c": {
+    "alEnvmixerParam": "0x80086bf4"
+  },
   "src/libultra/audio/evtqflush.c": {
     "alEvtqFlush": "0x80080f0c",
     "alEvtqFlushType": "0x80080e60"

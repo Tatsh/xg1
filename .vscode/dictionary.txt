@@ -62,6 +62,7 @@ endforeach
 envmix
 envmixer
 envmixernew
+envmixerparam
 esbenp
 evtq
 evtqflush
