@@ -361,6 +361,9 @@
   "src/libultra/audio/freeparam.c": {
     "__freeParam": "0x800850f8"
   },
+  "src/libultra/audio/fxlowpass.c": {
+    "AppendEffectLowPassCommands": "0x80087c58"
+  },
   "src/libultra/audio/fxmodulation.c": {
     "AdvanceEffectTriangleModulation": "0x80087bb0"
   },

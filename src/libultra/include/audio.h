@@ -626,6 +626,9 @@ typedef struct {
 /** @ghidraAddress USA: 0x800859a0 */
 void InitializeEffectLowPassCoefficients(ALLowPass *filter);
 
+/** @ghidraAddress USA: 0x80087c58 */
+Acmd *AppendEffectLowPassCommands(ALLowPass *filter, s32 buffer, s32 sampleCount, Acmd *commands);
+
 typedef struct {
     u32 start;
     u32 end;

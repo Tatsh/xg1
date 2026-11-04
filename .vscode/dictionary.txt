@@ -83,6 +83,7 @@ frontendexit
 frontendstartup
 funcs
 fxamt
+fxlowpass
 fxmix
 fxmodulation
 fxparam
@@ -116,6 +117,7 @@ lensflare
 libc
 libultra
 libyaml
+loadadpcm
 loadnew
 lookat
 lookatreflect
