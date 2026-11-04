@@ -7,6 +7,12 @@ typedef s32 OSPri;
 typedef s32 OSId;
 typedef u64 OSTime;
 
+/** @ghidraAddress USA: 0x8007fed0 */
+u32 osVirtualToPhysical(void *virtualAddress);
+
+/** @ghidraAddress USA: 0x8007ff50 */
+u32 __osProbeTLB(void *virtualAddress);
+
 typedef union {
     struct {
         f32 f_odd;
@@ -182,15 +188,21 @@ extern OSMesg g_pPiAccessTokenMessage;
 /** @ghidraAddress USA: 0x8007f690 */
 s32 osSendMesg(OSMesgQueue *queue, OSMesg message, s32 flags);
 
+typedef struct OSPiHandle OSPiHandle;
+
 typedef struct {
     s32 active;
     OSThread *thread;
     OSMesgQueue *commandQueue;
-    u8 unknown[16]; /* +0x0C: full descriptor size is 28 bytes. */
-} OSDeviceManager;
+    OSMesgQueue *eventQueue;
+    OSMesgQueue *accessQueue;
+    s32 (*dma)(s32 direction, u32 deviceAddress, void *dramAddress, u32 size);
+    s32 (*extendedDma)(
+        OSPiHandle *handle, s32 direction, u32 deviceAddress, void *dramAddress, u32 size);
+} OSDevMgr;
 
 /** @ghidraAddress USA: 0x8009b7d8 */
-extern OSDeviceManager g_piDeviceManager;
+extern OSDevMgr g_piDeviceManager;
 
 /** @ghidraAddress USA: 0x800919e0 */
 OSMesgQueue *osPiGetCmdQueue(void);

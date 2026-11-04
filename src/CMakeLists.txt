@@ -87,6 +87,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/os/createmesgqueue.c libultra/os/dequeuethread.c libultra/os/getthreadpri.c
                 libultra/os/resetglobalintmask.c libultra/os/seteventmesg.c
                 libultra/os/setglobalintmask.c libultra/os/settimerintr.c
+                libultra/os/virtualtophysical.c
                 libultra/vi/viblack.c
                 libultra/vi/visetevent.c libultra/vi/visetmode.c libultra/vi/visety.c
                 libultra/vi/viswapbuf.c)

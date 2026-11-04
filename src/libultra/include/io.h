@@ -66,7 +66,10 @@ s32 __osIdCheckSum(u16 *data, u16 *sum, u16 *inverseSum);
 #define SP_CLR_BROKE 0x4
 #define SP_CLR_SSTEP 0x20
 #define SP_SET_INTR_BREAK 0x100
+#define K0BASE 0x80000000U
 #define K1BASE 0xA0000000U
+#define K2BASE 0xC0000000U
+#define KDM_TO_PHYS(address) ((u32)(unsigned long)(address) & 0x1FFFFFFFU)
 
 typedef struct OSSpTask OSSpTask;
 
