@@ -1,6 +1,8 @@
 /* Addresses recovered from the USA ROM disassembly. */
 g_adBootstrapThread = 0x80162EF8;
 g_abBootstrapThreadStackEnd = 0x801569C0;
+g_adSerialEventQueue = 0x801688B0;
+g_adGameEventQueue = 0x80169C90;
 g_piDeviceManager = 0x8009B7D8;
 g_adFrontendScreenLayers = 0x8015C828;
 g_nExecutingFrontendScreenLayerIndex = 0x8009618C;

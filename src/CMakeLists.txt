@@ -10,7 +10,7 @@ add_library(xg1 OBJECT common/bootstrap.c common/controllerpak.c common/controll
                       common/portal.c common/presentation.c common/raceresults.c common/racerweapon.c
                       common/racermodel.c common/random.c
                       common/resource.c common/resourcestream.c
-                      common/scene.c common/sceneanimation.c common/scenehooks.c
+                      common/scene.c common/sceneanimation.c common/scenehooks.c common/serialevent.c
                       common/scorepickup.c
                       common/sound.c common/spinningeffect.c common/sprite.c common/stringutil.c
                       common/standaloneanimation.c common/texturescroll.c

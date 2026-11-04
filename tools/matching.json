@@ -161,6 +161,9 @@
     "ResetSharedScorePickupArtwork": "0x801045d8",
     "UpdateStaticScoreCollectible": "0x80104914"
   },
+  "src/common/serialevent.c": {
+    "RunSerialEventRelayThread": "0x8004ddfc"
+  },
   "src/common/sound.c": {
     "PlaySpatialSound": "0x8005a4e8",
     "RequestMusicStop": "0x800591c0",

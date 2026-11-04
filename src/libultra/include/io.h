@@ -1,7 +1,10 @@
 #ifndef XG1_IO_H
 #define XG1_IO_H
 
-#include "ultratypes.h"
+#include "os.h"
+
+/** @ghidraAddress USA: 0x8008a630 */
+s32 osContStartReadData(OSMesgQueue *queue);
 
 #define SR_IE 0x00000001U
 #define SR_IBIT3 0x00000400U

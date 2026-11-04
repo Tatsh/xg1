@@ -3274,3 +3274,40 @@ through to the verified spatial helper. The serial relay's controller-read
 request discriminator is 24, initialised at `0x8004e00c` and submitted through
 the serial queue by the race loop. Its message-header interface is the next
 investigation.
+
+## Serial event relay and original epilogue
+
+`RunSerialEventRelayThread` at `0x8004ddfc` now matches 124 bytes. Ghidra's
+former 100-byte boundary omitted an unreachable six-instruction epilogue at
+`0x8004de60`. The epilogue restores `ra`, `s1`, `s0`, and the stack before
+returning, including its delay slot. The next function starts at `0x8004de78`.
+A separate link against the captured image verified every compiled byte through
+that boundary before Ghidra was extended. The verifier was not changed.
+Reference capture and splitting were refreshed against the pinned hashes;
+the strict comparison now includes the original epilogue.
+
+The relay waits on the serial queue with blocking receives. Message type 24
+starts a controller read using the same queue; all other message pointers pass
+unchanged to the main game event queue with nonblocking sends. Initialisation
+at `0x8004e00c` and the race-loop submission at `0x80053d9c` establish the
+controller-read discriminator. The
+[SDK controller reference](https://jrra.zone/n64/doc/n64man/os/osContStartReadData.htm)
+confirms the controller API and queue argument. Return codes from receive,
+read initiation, and send are ignored by the original routine.
+
+`GameEventMessageHeader` describes only the common four-byte discriminator.
+Payload records remain independent; the relay does not allocate, copy, or stride
+using the header. The two 24-byte queues and their creation sites are verified.
+GCC object data confirms the header size, field offset, and complete queue layout.
+Ghidra now has the header, queue globals, corrected thread signature, and the
+controller API signature. Queue alignment was corrected to four bytes while
+preserving all 15 affected datatype layouts and annotations. Changes were saved.
+
+A sanitised native fixture processed 262,144 events, including 32,769 controller
+reads and 229,375 forwards. Tests cover every low sixteen-bit discriminator,
+32-bit bit positions, integer boundaries, repeated requests, negative read and
+send results, and failed receives retaining the previous message. Queue and
+payload guards are checked between every event. Native OS replacements use a
+bounded test stream; serial hardware and actual scheduling remain untested.
+Host compilation passed. Strict comparison verifies 226 routines and 11,088
+bytes; whole-game reconstruction remains unfinished.
