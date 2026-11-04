@@ -24,6 +24,11 @@ void osContGetQuery(OSContStatus *status);
 /** @ghidraAddress USA: 0x8008b9e0 */
 u16 __osSumcalc(const u8 *data, s32 length);
 
+enum { PFS_ID_CHECKSUM_DATA_BYTES = 28 };
+
+/** @ghidraAddress USA: 0x8008ba3c */
+s32 __osIdCheckSum(u16 *data, u16 *sum, u16 *inverseSum);
+
 #define SP_STATUS_REG (*(volatile u32 *)0xA4040010)
 #define SI_STATUS_REG (*(volatile u32 *)0xA4800018)
 #define AI_STATUS_REG (*(volatile u32 *)0xA450000C)

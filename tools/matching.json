@@ -398,6 +398,9 @@
   "src/libultra/io/contgetquery.c": {
     "osContGetQuery": "0x8008a494"
   },
+  "src/libultra/io/idchecksum.c": {
+    "__osIdCheckSum": "0x8008ba3c"
+  },
   "src/libultra/io/picreateaccessqueue.c": {
     "__osPiCreateAccessQueue": "0x800916c0"
   },
