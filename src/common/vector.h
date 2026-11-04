@@ -3,6 +3,9 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x8005587c */
+void CalculateFloatTriangleCrossProduct(f32 first[3], f32 second[3], f32 third[3], f32 result[3]);
+
 /** @ghidraAddress USA: 0x80054668 */
 void NormalizeVectorComponentsUnchecked(f32 *x, f32 *y, f32 *z);
 

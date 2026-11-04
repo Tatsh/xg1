@@ -275,6 +275,7 @@
     "ReleaseTrackSelectionMenu": "0x800df938"
   },
   "src/common/vector.c": {
+    "CalculateFloatTriangleCrossProduct": "0x8005587c",
     "DotProduct3": "0x800559e8",
     "DotTrackCollisionVectors": "0x800ae7f8",
     "NormalizeVectorComponentsUnchecked": "0x80054668"
