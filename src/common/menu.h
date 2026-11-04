@@ -81,6 +81,18 @@ void *GetCurrentMenuScreen(void);
 void SetMenuTransitionParameters(
     s32 openingStyle, s32 openingStep, s32 closingStyle, s32 closingStep, u32 color);
 
+/** @ghidraAddress USA: 0x8015c8a4 */
+extern f32 g_flLocalizedTextBannerPhase;
+
+/** @ghidraAddress USA: 0x8004c018 */
+extern const f64 g_dLocalizedTextBannerPhaseStep;
+
+/** @ghidraAddress USA: 0x8004c020 */
+extern const f32 g_flLocalizedTextBannerClosePhase;
+
+/** @ghidraAddress USA: 0x80060b24 */
+void UpdateAnimatedLocalizedTextBanner(void);
+
 /** @ghidraAddress USA: 0x80095f58 */
 extern u32 g_dwMenuLocalizationIdentifier;
 
