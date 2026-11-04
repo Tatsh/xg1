@@ -120,6 +120,13 @@ typedef struct OSTimer {
     OSMesg msg;
 } OSTimer;
 
+/** @ghidraAddress USA: 0x8008ac50 */
+s32 osSetTimer(
+    OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *queue, OSMesg message);
+
+/** @ghidraAddress USA: 0x8007fd38 */
+OSTime __osInsertTimer(OSTimer *timer);
+
 /** @ghidraAddress USA: 0x8009a618 */
 extern OSTimer *g_pTimerListSentinel;
 

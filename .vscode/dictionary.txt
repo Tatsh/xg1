@@ -227,6 +227,7 @@ seteventmesg
 setglobalintmask
 setjmp
 setprimcolor
+settimer
 settimerintr
 sgidefs
 shellcheck
