@@ -3,6 +3,40 @@
 
 #include "ultratypes.h"
 
+typedef struct SoundEffectSlot SoundEffectSlot;
+typedef s32 SoundEffectSlotCallback(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2);
+
+struct SoundEffectSlot {
+    s32 state;
+    s32 sample;
+    s32 soundId;
+    f32 pitchMultiplier;
+    s32 volumeFixed16;
+    s32 pan;
+    s32 effectsMix;
+    s32 priority;
+    SoundEffectSlotCallback *callback;
+    u32 userData1;
+    u32 userData2;
+    s32 requestToken;
+};
+
+enum {
+    SOUND_EFFECT_SLOT_COUNT = 16,
+    SOUND_EFFECT_SLOT_FREE = 0,
+    SOUND_EFFECT_SLOT_PLAYING = 2,
+    SOUND_EFFECT_SLOT_STOP_REQUESTED = 5
+};
+
+/** @ghidraAddress USA: 0x8015b518 */
+extern SoundEffectSlot g_adActiveSoundEffectSlots[SOUND_EFFECT_SLOT_COUNT];
+
+/** @ghidraAddress USA: 0x8015b818 */
+extern SoundEffectSlot g_adPendingSoundEffectSlots[SOUND_EFFECT_SLOT_COUNT];
+
+/** @ghidraAddress USA: 0x800597e8 */
+void StopSoundEffectRequest(s32 identifier);
+
 /** @ghidraAddress USA: 0x8005a4e8 */
 void PlaySpatialSound(f32 x,
                       f32 y,

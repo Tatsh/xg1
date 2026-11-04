@@ -17,7 +17,8 @@ add_library(xg1 OBJECT common/bootstrap.c common/checksum.c common/controllerpak
                       common/resource.c common/resourcestream.c
                       common/scene.c common/sceneanimation.c common/scenehooks.c common/serialevent.c
                       common/scorepickup.c common/sceneplaylist.c
-                      common/sound.c common/spinningeffect.c common/sprite.c common/stringutil.c
+                      common/sound.c common/soundslots.c common/spinningeffect.c
+                      common/sprite.c common/stringutil.c
                       common/standaloneanimation.c common/taskthread.c common/textentry.c
                       common/texturescroll.c common/textureutil.c
                       common/tournamentbracket.c common/trackselection.c common/viewoverlay.c
@@ -29,6 +30,7 @@ add_library(xg1 OBJECT common/bootstrap.c common/checksum.c common/controllerpak
                       n64/romdma.c)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(common/controller.c PROPERTIES COMPILE_OPTIONS "-fforce-addr")
+  set_source_files_properties(common/soundslots.c PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(common/framebuffertransition.c common/frontendexit.c
                               common/frontendstartup.c common/menu.c common/menubackground.c
                               common/racermodel.c

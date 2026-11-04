@@ -243,6 +243,7 @@ sndpsetpriority
 sndpsetsound
 sndpsetvol
 sndpstop
+soundslots
 spdevicebusy
 spgetstatus
 spimdisasm

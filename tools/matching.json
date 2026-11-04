@@ -227,6 +227,10 @@
     "SetGeneralSoundEffectVolumeScale": "0x80059868",
     "SetMusicMasterVolume": "0x800591fc"
   },
+  "src/common/soundslots.c": {
+    "ClearSoundEffectUserData": "0x800596f4",
+    "StopSoundEffectRequest": "0x800597e8"
+  },
   "src/common/spinningeffect.c": {
     "AdvanceSpinningTrackEffect": "0x8010401c"
   },
