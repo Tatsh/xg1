@@ -1,5 +1,9 @@
 #include "resource.h"
 
+#include "lzhuf.h"
+#include "lzss.h"
+#include "n64/romdma.h"
+
 #define RESOURCE_HEAP_ALIGNMENT 16U
 
 void *AllocatePermanentResourceBytes(u32 size) {
@@ -85,4 +89,29 @@ u32 GetResourceHandleAllocationSize(u16 handle) {
 
 u32 GetResourceDecodedSize(u32 index) {
     return g_pResourceArchiveIndex[index].decodedSize;
+}
+
+s32 DecodeResourceIntoBuffer(u32 index, void *destination) {
+    ResourceArchiveEntry *entry = &g_pResourceArchiveIndex[index];
+
+    switch (entry->compressionType) {
+    case RESOURCE_COMPRESSION_COPY:
+        ReadRomWithDoubleBufferedDma(g_dwPermanentResourceArchiveRomOffset + entry->romOffset,
+                                     entry->decodedSize,
+                                     destination);
+        return 1;
+    case RESOURCE_COMPRESSION_LZSS:
+        DecodeLzssStream(g_dwPermanentResourceArchiveRomOffset + entry->romOffset,
+                         destination,
+                         (s32)entry->decodedSize,
+                         entry->compressedSize);
+        return 1;
+    case RESOURCE_COMPRESSION_LHUF:
+        DecodeLzhufStream(g_dwPermanentResourceArchiveRomOffset + entry->romOffset,
+                          destination,
+                          entry->decodedSize);
+        return 1;
+    default:
+        return 0;
+    }
 }

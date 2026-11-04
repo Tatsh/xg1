@@ -10,6 +10,18 @@ typedef struct {
     u32 compressedSize;
 } ResourceArchiveEntry;
 
+enum {
+    RESOURCE_COMPRESSION_COPY = 0x434F5059,
+    RESOURCE_COMPRESSION_LHUF = 0x4C485546,
+    RESOURCE_COMPRESSION_LZSS = 0x4C5A5353
+};
+
+/** @ghidraAddress USA: 0x8004b650 */
+extern const u32 g_dwPermanentResourceArchiveRomOffset;
+
+/** @ghidraAddress USA: 0x80061644 */
+s32 DecodeResourceIntoBuffer(u32 index, void *destination);
+
 typedef union {
     u32 allocationSize;
     u16 nextFreeHandle;

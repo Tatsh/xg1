@@ -110,6 +110,7 @@ g_pCurrentVideoContext = 0x8009A998;
 g_pViNextContext = 0x8009A99C;
 g_pOsRunningThread = 0x8009A608;
 g_pResourceArchiveIndex = 0x80096218;
+g_dwPermanentResourceArchiveRomOffset = 0x8004B650;
 g_nPendingResourceStreamDmaTransfers = 0x80157A10;
 g_adPiDmaCompletionQueue = 0x801676C8;
 g_pMovableResourceHandleEntries = 0x8015C8B8;

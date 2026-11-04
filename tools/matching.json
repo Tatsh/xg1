@@ -189,6 +189,7 @@
   },
   "src/common/resource.c": {
     "AllocatePermanentResourceBytes": "0x80061318",
+    "DecodeResourceIntoBuffer": "0x80061644",
     "FreeMovableResourceHandle": "0x80061398",
     "GetResourceDecodedSize": "0x80061628",
     "GetResourceHandleAllocationSize": "0x800615fc",
