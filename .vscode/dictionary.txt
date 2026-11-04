@@ -13,10 +13,12 @@ binutils
 busparam
 ccmux
 cflags
+chnl
 colc
 color
 colors
 contgetquery
+contgetread
 controllerpak
 controllerpakthread
 contstartquery
@@ -189,6 +191,7 @@ rsgain
 rshift
 rsinc
 rsval
+rxsize
 savenew
 saveparam
 savepull

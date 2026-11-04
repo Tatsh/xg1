@@ -559,6 +559,9 @@
   "src/libultra/io/contgetquery.c": {
     "osContGetQuery": "0x8008a494"
   },
+  "src/libultra/io/contgetread.c": {
+    "osContGetReadData": "0x8008a6f4"
+  },
   "src/libultra/io/contstartquery.c": {
     "osContStartQuery": "0x8008a410"
   },

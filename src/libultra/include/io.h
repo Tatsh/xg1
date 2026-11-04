@@ -39,6 +39,32 @@ typedef struct {
     u32 pifstatus;
 } OSPifRam;
 
+typedef struct {
+    u8 nop;
+    u8 txsize;
+    u8 rxsize;
+    u8 cmd;
+    u16 button;
+    s8 stickX;
+    s8 stickY;
+} __OSContReadFormat;
+
+typedef struct {
+    u16 button;
+    s8 stickX;
+    s8 stickY;
+    u8 error;
+} OSContPad;
+
+#define CHNL_ERR_MASK 0xC0
+#define CHNL_ERR(format) (((format).rxsize & CHNL_ERR_MASK) >> 4)
+
+/** @ghidraAddress USA: 0x8008a6f4 */
+void osContGetReadData(OSContPad *pads);
+
+/** @ghidraAddress USA: 0x80160909 */
+extern u8 g_bControllerChannelCount;
+
 #define CONT_CMD_REQUEST_STATUS 0
 
 /** @ghidraAddress USA: 0x801608c8 */
