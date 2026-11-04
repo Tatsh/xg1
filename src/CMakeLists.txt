@@ -2,7 +2,8 @@ add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c commo
                       common/framebuffertransition.c common/frontendexit.c
                       common/frontendstartup.c common/gamesave.c
                       common/graphicsmemory.c common/hooks.c common/hudvertex.c
-                      common/lensflare.c common/lzhuf.c common/lzss.c common/memfill.c
+                      common/lensflare.c common/localization.c common/lzhuf.c common/lzss.c
+                      common/memfill.c
                       common/matrix.c common/memory.c common/menu.c
                       common/menuhooks.c common/packedgeometry.c common/racerflash.c
                       common/portal.c common/presentation.c common/raceresults.c common/racerweapon.c

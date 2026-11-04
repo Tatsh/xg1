@@ -27,6 +27,7 @@ g_pFramebufferTileTransition = 0x8010D36C;
 g_nFramebufferTileTransitionProgress = 0x8017ABE8;
 g_pSiAccessTokenMessage = 0x801608A8;
 g_pPiAccessTokenMessage = 0x80162EA8;
+g_wInterfaceStringTableResourceHandle = 0x80095F5C;
 g_nSpriteQuadBatchEnabled = 0x8015D35C;
 g_nSpriteQuadBatchArgument = 0x8015D360;
 g_abRacerScreenFlashColors = 0x8010D988;

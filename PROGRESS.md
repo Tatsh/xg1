@@ -2032,3 +2032,44 @@ verified before assigning its result type. A straightforward unsigned-index
 `IsMenuScreenPresent` probe compiled to 84 bytes against the original 80;
 its stack-frame and register allocation remain unresolved. These entries
 remain in the size-ordered queue.
+
+### Verified menu-localisation offset table
+
+`LoadMenuLocalization` loads resource seven into the existing movable handle
+at `0x80095f5c`. A fresh decode from the hash-verified USA ROM agrees with
+the earlier captured resource bytes. Its size is 9,760 bytes. The first
+offset is 840, defining 210 four-byte offsets before the text region. Every
+offset is even, in bounds, and followed by a contiguous string terminated
+by a zero halfword. Calls from `RenderTextEntryDialog` at `0x800dbb88`
+pass the accessor's result directly to the recovered wide-string substitution
+routines. The source result type is therefore `u16 *`, with a word-offset
+array for the binary resource header and byte-based offset addition.
+
+`ResolveLocalizedMenuText` returns null without a lookup when the handle
+is zero. Otherwise it resolves the handle once and returns the selected
+string without an index or allocation-size check. Source preserves that
+behaviour. A native fixture converts only the offset table to host byte
+order, then checks all 210 original offsets against eighteen handle patterns.
+Those 3,780 cases verify pointer identity, lookup count, unchanged resource
+storage, and an unchanged handle. An additional maximal-index request with
+a zero handle verifies that the disabled path does not access the table.
+All checks pass under undefined-behaviour sanitisation. Nonzero-handle
+out-of-range indices and actual font rendering remain untested.
+
+The initial conditional-return candidate had matching length but a different
+branch arrangement. An early null return matches the original 80 bytes at
+the existing GCC settings. A scratch linking probe initially rejected
+assignments without spaces; correcting the script syntax allowed the
+candidate comparisons. Ghidra's existing handle now has its unsigned
+halfword type and format evidence, and the accessor has its pointer return
+and index parameter. Both corrections were read back and the program saved.
+Strict matching verifies 186 routines and 7,596 bytes.
+
+The resource also verifies the capacity warning's third label, string
+identifier `0x76`, as `IGNORE`. This agrees with the previously recovered
+`CONTROLLER_PAK_SAVE_CAPACITY_REJECTED` transition. The MIDI big-endian
+word readers remain pending after fresh probes. The 32-bit candidate has
+the original 80-byte length but different load scheduling and temporary
+registers; the signed 16-bit candidate has the original 48-byte length but
+different temporary registers. Their instructions, reference bytes, and
+matching checks were preserved.

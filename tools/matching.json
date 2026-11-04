@@ -46,6 +46,9 @@
   "src/common/lensflare.c": {
     "ResetLensFlareSourceRegistry": "0x800fefa8"
   },
+  "src/common/localization.c": {
+    "ResolveLocalizedMenuText": "0x8005d840"
+  },
   "src/common/lzhuf.c": {
     "DecompressLzhufRomStream": "0x80058574"
   },
