@@ -186,6 +186,7 @@
     "StopStandaloneSceneAnimationPlayback": "0x800f2058"
   },
   "src/common/stringutil.c": {
+    "CompareAsciiStringsIgnoringCase": "0x800db2c4",
     "GetStringSizeIncludingTerminator": "0x80075d94"
   },
   "src/common/texturescroll.c": {
