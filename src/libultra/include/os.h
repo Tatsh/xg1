@@ -139,6 +139,7 @@ void osCreateMesgQueue(OSMesgQueue *queue, OSMesg *messages, s32 count);
 #define OS_MESG_BLOCK 1
 #define OS_MESG_PRI_NORMAL 0
 #define OS_READ 0
+#define OS_WRITE 1
 
 #define OS_IM_NONE 1U
 

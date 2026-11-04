@@ -31,6 +31,28 @@ s32 __osContRamWrite(OSMesgQueue *queue, s32 channel, u16 address, u8 *buffer, s
 /** @ghidraAddress USA: 0x8008a630 */
 s32 osContStartReadData(OSMesgQueue *queue);
 
+/** @ghidraAddress USA: 0x8008a410 */
+s32 osContStartQuery(OSMesgQueue *queue);
+
+typedef struct {
+    u32 ramarray[15];
+    u32 pifstatus;
+} OSPifRam;
+
+#define CONT_CMD_REQUEST_STATUS 0
+
+/** @ghidraAddress USA: 0x801608c8 */
+extern OSPifRam g_adOsControllerPifRam;
+
+/** @ghidraAddress USA: 0x80160908 */
+extern u8 g_bOsControllerLastCommand;
+
+/** @ghidraAddress USA: 0x8008ab58 */
+void __osPackRequestData(u8 command);
+
+/** @ghidraAddress USA: 0x8008a4c0 */
+s32 __osSiRawStartDma(s32 direction, void *dramAddress);
+
 #define SR_IE 0x00000001U
 #define SR_IBIT3 0x00000400U
 
