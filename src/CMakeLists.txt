@@ -18,7 +18,8 @@ add_library(xg1 OBJECT common/bootstrap.c common/checksum.c common/controllerpak
                       common/sound.c common/spinningeffect.c common/sprite.c common/stringutil.c
                       common/standaloneanimation.c common/textentry.c common/texturescroll.c
                       common/tournamentbracket.c common/trackselection.c common/viewoverlay.c
-                      common/vector.c common/vehicleselection.c common/wideformat.c
+                      common/vector.c common/vectordouble.c
+                      common/vehicleselection.c common/wideformat.c
                       common/widestring.c
                       libultra/audio/sequence.c libultra/gu/sqrt.c libultra/vi/vigetcontext.c
                       n64/interrupt.c n64/mfs.c n64/mfsread.c n64/pibyte.c n64/pibytecopy.c
@@ -40,6 +41,8 @@ if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(n64/mfs.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(common/wideformat.c PROPERTIES COMPILE_OPTIONS "-fforce-addr;-Wa,-O2")
   set_source_files_properties(common/vector.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(common/vectordouble.c
+                              PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-delayed-branch")
   set_source_files_properties(common/randomnext.c PROPERTIES COMPILE_OPTIONS "-fforce-addr;-Wa,-O2")
 endif()
 target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"

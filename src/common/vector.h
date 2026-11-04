@@ -6,6 +6,18 @@
 /** @ghidraAddress USA: 0x80054668 */
 void NormalizeVectorComponentsUnchecked(f32 *x, f32 *y, f32 *z);
 
+/** @ghidraAddress USA: 0x800f74b4 */
+void NormalizeVectorComponentsWithForwardFallback(f64 *x, f64 *y, f64 *z);
+
+/** @ghidraAddress USA: 0x8009ec18 */
+extern const f64 g_dVectorNormalizationMinimumLength;
+
+/** @ghidraAddress USA: 0x8009ec20 */
+extern const f64 g_dVectorNormalizationUnit;
+
+/** @ghidraAddress USA: 0x8009ec28 */
+extern const f64 g_dVectorForwardFallbackZ;
+
 /** @ghidraAddress USA: 0x800559e8 */
 f32 DotProduct3(const f32 first[3], const f32 second[3]);
 
