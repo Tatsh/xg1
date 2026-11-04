@@ -239,6 +239,9 @@
     "RefreshTournamentRosterMenuSelection": "0x800f47ac",
     "ReleaseTournamentBracketScreen": "0x800f3680"
   },
+  "src/common/trackselection.c": {
+    "ReleaseTrackSelectionMenu": "0x800df938"
+  },
   "src/common/vector.c": {
     "DotProduct3": "0x800559e8",
     "DotTrackCollisionVectors": "0x800ae7f8",

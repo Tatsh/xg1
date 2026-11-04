@@ -238,6 +238,7 @@ textpersp
 texturescroll
 tlnext
 tournamentbracket
+trackselection
 translatef
 ucode
 udvare
