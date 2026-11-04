@@ -73,6 +73,7 @@
     "SaveHeapCheckpoint": "0x8004d314"
   },
   "src/common/menu.c": {
+    "FocusMenuScreen": "0x8005e6f4",
     "GetCurrentMenuScreen": "0x8005e8dc",
     "GetFocusedMenuScreen": "0x8005e910",
     "GetMenuLocalizationIdentifier": "0x8005d830",

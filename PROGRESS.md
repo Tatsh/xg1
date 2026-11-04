@@ -3021,3 +3021,27 @@ empty lists, negative indices including `INT_MIN`, sentinel and later
 indices within allocated storage, exact writes, and untouched widget data.
 Strict matching verifies 219 routines and 10,384 bytes. Hardware execution
 and full-game reconstruction remain unfinished.
+
+### Screen focus selection
+
+`FocusMenuScreen` matches all 96 bytes with the existing menu-unit flags.
+The first matching descriptor determines the focused index. Absent
+descriptors clear focus with `MENU_SCREEN_INDEX_NONE`, the original minus
+five sentinel. Screen-stack flag updates and `GetFocusedMenuScreen`
+confirm the inactive meaning. Null descriptors still participate in the
+search; the function does not special-case null. All five recorded callers
+use a single descriptor argument without consuming a result. Ghidra's
+former zero-parameter declaration now specifies the verified pointer and
+void return; the signature was read back and saved.
+
+Native checks under undefined-behaviour sanitisation pass 27,744 cases.
+Coverage includes empty stacks, absent and duplicate descriptors, null
+descriptors, varied initial focus values, first-match selection, unchanged
+screen-layer data, and focused-screen lookup after each update. Strict
+matching verifies 220 routines and 10,480 bytes.
+
+The earlier 96-byte bootstrap-start routine remains pending. Its thread
+descriptor at `0x80162ef8` and stack end at `0x801569c0` require verified
+storage extents before declaring startup objects. Source currently recovers
+only an eight-byte thread prefix; a complete thread context and the stack's
+lower bound remain to be established. Hardware startup remains untested.

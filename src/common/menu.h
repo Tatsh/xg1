@@ -9,6 +9,11 @@ typedef struct {
     s32 updateFrameCount;
 } MenuScreenLayer;
 
+enum { MENU_SCREEN_INDEX_NONE = -5 };
+
+/** @ghidraAddress USA: 0x8005e6f4 */
+void FocusMenuScreen(void *descriptor);
+
 /** @ghidraAddress USA: 0x8005e754 */
 s32 IsMenuScreenPresent(void *descriptor);
 
