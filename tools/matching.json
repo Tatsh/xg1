@@ -672,6 +672,7 @@
     "CopyBetweenPiMappedByteRanges": "0x80075690"
   },
   "src/n64/romdma.c": {
+    "LoadLzhufResourceToBuffer": "0x8004d714",
     "ReadRomDmaBlocking": "0x8004d128"
   }
 }

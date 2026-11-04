@@ -6,4 +6,7 @@
 /** @ghidraAddress USA: 0x8004d128 */
 s32 ReadRomDmaBlocking(u32 romAddress, void *destination, u32 size);
 
+/** @ghidraAddress USA: 0x8004d714 */
+void LoadLzhufResourceToBuffer(u32 romAddress, u32 *destination);
+
 #endif
