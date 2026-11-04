@@ -3,6 +3,11 @@
 
 #include "ultratypes.h"
 
+enum { GU_QUARTER_TURN = 0x4000, GU_SINE_TABLE_SIZE = 1024, GU_SINE_ANGLE_SHIFT = 4 };
+
+/** @ghidraAddress USA: 0x80099db8 */
+extern const s16 g_anSineQuarterWave[GU_SINE_TABLE_SIZE];
+
 /** @ghidraAddress USA: 0x8007c3f0 */
 void guAlignF(f32 matrix[4][4], f32 angle, f32 x, f32 y, f32 z);
 
