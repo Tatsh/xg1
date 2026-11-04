@@ -166,6 +166,9 @@
   "src/common/random.c": {
     "SeedMixed64RandomGenerator": "0x8005da70"
   },
+  "src/common/randomnext.c": {
+    "NextMixed64RandomValue": "0x8005da90"
+  },
   "src/common/resource.c": {
     "AllocatePermanentResourceBytes": "0x80061318",
     "GetResourceDecodedSize": "0x80061628",

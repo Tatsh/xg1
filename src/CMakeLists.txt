@@ -11,7 +11,7 @@ add_library(xg1 OBJECT common/bootstrap.c common/checksum.c common/controllerpak
                       common/menubackground.c common/menuentry.c common/menuhooks.c
                       common/packedgeometry.c common/racerflash.c
                       common/portal.c common/presentation.c common/raceresults.c common/racerweapon.c
-                      common/racermodel.c common/racemodeselection.c common/random.c
+                      common/racermodel.c common/racemodeselection.c common/random.c common/randomnext.c
                       common/resource.c common/resourcestream.c
                       common/scene.c common/sceneanimation.c common/scenehooks.c common/serialevent.c
                       common/scorepickup.c common/sceneplaylist.c
@@ -40,6 +40,7 @@ if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(n64/mfs.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(common/wideformat.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(common/vector.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(common/randomnext.c PROPERTIES COMPILE_OPTIONS "-fforce-addr;-Wa,-O2")
 endif()
 target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
