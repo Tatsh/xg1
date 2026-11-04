@@ -67,6 +67,7 @@
     "SetHudSpriteVertex": "0x800beb1c"
   },
   "src/common/lensflare.c": {
+    "RenderLensFlaresForView": "0x80100488",
     "ResetLensFlareSourceRegistry": "0x800fefa8"
   },
   "src/common/lighting.c": {

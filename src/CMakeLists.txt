@@ -38,7 +38,7 @@ if(CMAKE_CROSSCOMPILING)
                               common/frontendstartup.c common/menu.c common/menubackground.c
                               common/racermodel.c
                               common/raceresults.c common/racerflash.c common/racemodeselection.c
-                              common/resourcestream.c
+                              common/resourcestream.c common/lensflare.c
                               common/presentation.c common/standaloneanimation.c
                               common/sceneplaylist.c
                               PROPERTIES COMPILE_OPTIONS "-fforce-addr")

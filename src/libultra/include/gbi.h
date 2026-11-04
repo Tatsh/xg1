@@ -91,6 +91,7 @@ typedef struct {
 #define G_MDSFT_CYCLETYPE 20
 #define G_CYC_FILL (3U << G_MDSFT_CYCLETYPE)
 #define G_CYC_1CYCLE (0U << G_MDSFT_CYCLETYPE)
+#define G_CYC_2CYCLE (1U << G_MDSFT_CYCLETYPE)
 #define G_TP_NONE 0
 #define G_TP_PERSP (1U << G_MDSFT_TEXTPERSP)
 
