@@ -35,9 +35,58 @@ typedef struct {
     s16 lastStatus;
 } ALSeqMarker;
 
+typedef struct ALBank ALBank;
+typedef struct ALVoice ALVoice;
+typedef struct ALSequenceVoice ALSequenceVoice;
+
+typedef struct {
+    u32 deltaTicks;
+    u8 status;
+    u8 data1;
+    u8 data2;
+    u32 durationTicks;
+} ALSequenceMidiPayload;
+
+typedef struct {
+    u32 deltaTicks;
+    u8 status;
+    u8 type;
+    u8 length;
+    u8 tempo[3];
+} ALSequenceTempoPayload;
+
+typedef struct {
+    ALVoice *voice;
+    s32 rampMicroseconds;
+    u8 volume;
+} ALSequenceVoiceRampPayload;
+
+typedef struct {
+    ALSequenceVoice *voice;
+    void *state;
+    u8 channel;
+} ALSequenceOscillatorPayload;
+
+typedef struct {
+    u8 channel;
+    u8 priority;
+} ALSequenceChannelPriorityPayload;
+
+typedef union {
+    ALSequenceMidiPayload midiEvent;
+    ALSequenceTempoPayload tempoEvent;
+    ALSequenceVoiceRampPayload voiceRamp;
+    ALSequenceOscillatorPayload oscillator;
+    ALSequenceChannelPriorityPayload channelPriority;
+    ALBank *bank;
+    ALCSeq *sequence;
+    ALVoice *noteEndVoice;
+    s16 volume;
+} ALSequenceEventPayload;
+
 typedef struct {
     u16 type;
-    u8 unknown[14]; /* +0x02: payload is unused by play and stop events. */
+    ALSequenceEventPayload payload;
 } ALSequenceEvent;
 
 typedef struct {
@@ -63,11 +112,11 @@ void alCSPPlay(ALSeqPlayer *player);
 /** @ghidraAddress USA: 0x80081330 */
 void alCSPStop(ALSeqPlayer *player);
 
-typedef struct {
+struct ALSequenceVoice {
     u8 unknown[36]; /* +0x00: array stride is 56 bytes. */
     s32 envelopeEndMicroseconds;
     u8 unknownTail[16]; /* +0x28 */
-} ALSequenceVoice;
+};
 
 /** @ghidraAddress USA: 0x80082780 */
 s32 CalculateSequenceVoiceEventDelay(ALSequenceVoice *voice, s32 currentMicroseconds);
@@ -133,10 +182,10 @@ typedef struct {
     u8 unknownTail[16]; /* +0x44: full player size is 84 bytes. */
 } ALSndPlayer;
 
-typedef struct {
+struct ALVoice {
     u8 unknown[22]; /* +0x00 */
     s16 priority;
-} ALVoice;
+};
 
 typedef struct {
     u8 *base;

@@ -1314,3 +1314,49 @@ ends at 26. Tile allocation or image margins may explain the differences, but
 that interpretation remains unverified. `GetSpriteFrameBounds` remains pending
 until the asset semantics and final word are resolved. No guessed structure or
 padding field was added.
+
+### Typed sequence event variants and natural alignment
+
+`ALSequenceEvent` now has a sixteen-bit type followed by a twelve-byte payload
+union at offset 4. The fourteen-byte placeholder is removed. MIDI parsing at
+`0x800805c4` writes delta ticks at offset 4, status and data bytes at offsets
+8 through 10, and compressed note duration at offset 12. Ordinary MIDI parsing
+at `0x80083fc4` writes the same timing and message fields. Tempo parsing writes
+status, meta type, length, and three big-endian tempo bytes. The tempo fields
+span offsets 8 through 13. The compressed parser omits length, but the ordinary
+parser writes offset 10 explicitly. A separate tempo variant models bytes 11 through 13;
+MIDI duration occupies offsets 12 through 15 in the MIDI variant.
+
+The event dispatcher at `0x80081e0c` and its jump table at `0x8004cb4c` establish
+voice-end pointers, voice ramps, signed sequence volume, bank and sequence
+pointers, and channel priority. Type 6 reads a voice pointer at offset 4, ramp
+duration at 8, and volume at 12. Types 22 and 23 read a sequence voice and
+oscillator state at offsets 4 and 8; type 23 also reads channel at 12. Their
+rescheduling paths write the same fields. `alCSPSetChlPriority` writes type 12
+and the channel and priority bytes at offsets 4 and 5. Type 10 loads the signed
+volume halfword at offset 4 into the player before updating active voices.
+
+Natural N64 alignment places the payload at 4, MIDI duration at 12, and the
+next twelve-byte voice-ramp or oscillator object after its final byte. The event
+header gap and variant tail gaps require no dedicated fields. Compiler
+assertions verify every field offset and each complete variant size. Ghidra
+now models the new variants and natural alignment. Existing union members,
+known fields, and annotations were preserved. The first transaction rolled
+back because the sequence type is `ALCompressedSequence` in Ghidra rather than
+the C alias `ALCSeq`. The corrected transaction succeeded and was read back.
+
+`alCSPSetVol` remains unmatched. Its ROM body stores the signed halfword argument
+in its home slot and posts type 10 with zero delay. IDO `-O2` with typed payload
+variants reproduces the body except for an extra store of the player argument.
+Register-qualified parameters, an explicit prior prototype, `-g0`, and removal
+of a probe-only event-pointer cast do not remove that store. `-O1` introduces
+argument reloads and a different schedule. A 32-bit volume parameter changes
+the required halfword handling and also fails. No unmatched body or compiler
+workaround was added. The next compiler investigation must explain argument
+home-store elimination in this SDK unit rather than mask the extra instruction.
+
+All 143 reconstructed functions still match exactly, totalling 4,736 bytes.
+Native play and stop assertions verify event types, queue address, zero delay,
+and unchanged player storage under undefined-behaviour sanitisation. The host
+build passes. Other audio structures remain incomplete; typed event payloads
+do not resolve the remaining sequence-player or voice-state fields.
