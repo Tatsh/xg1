@@ -90,6 +90,7 @@
     "SetMenuTransitionParameters": "0x8005f9f4"
   },
   "src/common/menubackground.c": {
+    "DrawAnimatedMenuBackground": "0x800f1d70",
     "InitializeAnimatedTriangleState": "0x800f09fc"
   },
   "src/common/menuentry.c": {

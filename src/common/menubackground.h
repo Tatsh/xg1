@@ -26,6 +26,18 @@ void AdvanceProceduralPointOscillator(ProceduralPointOscillator *point);
 /** @ghidraAddress USA: 0x800f09fc */
 void InitializeAnimatedTriangleState(AnimatedTriangleState *state);
 
+/** @ghidraAddress USA: 0x800f11a0 */
+void UpdateProceduralMenuTexture(void);
+
+/** @ghidraAddress USA: 0x800f14f0 */
+void RenderProceduralMenuBackground(s32 red, s32 green, s32 blue, s32 opacity);
+
+/** @ghidraAddress USA: 0x800f1af8 */
+void DrawMenuBackgroundOverlayTexture(s32 opacity);
+
+/** @ghidraAddress USA: 0x800f1d70 */
+void DrawAnimatedMenuBackground(s32 red, s32 green, s32 blue, s32 opacity);
+
 /** @ghidraAddress USA: 0x800f0f74 */
 void ReleaseProceduralMenuBackground(void);
 
