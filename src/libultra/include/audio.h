@@ -418,7 +418,15 @@ typedef struct ALVoiceUpdate {
 /** @ghidraAddress USA: 0x80085110 */
 ALVoiceUpdate *__allocParam(void);
 
-typedef union Acmd Acmd;
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Awords;
+
+typedef union Acmd {
+    Awords words;
+    s64 forceUnionAlignment;
+} Acmd;
 typedef Acmd *
 ALFilterPullHandler(void *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
 typedef s32 ALFilterParameterHandler(void *filter, s32 parameter, void *value);
@@ -439,7 +447,7 @@ typedef struct {
     ALFilter **sources;
 } ALBusFilter;
 
-enum { AL_FILTER_AUX_BUS = 6, AL_FILTER_MAIN_BUS = 7 };
+enum { AL_RESAMPLE = 1, AL_FILTER_AUX_BUS = 6, AL_FILTER_MAIN_BUS = 7 };
 #define AL_FILTER_ADD_SOURCE 2
 #define AL_FILTER_ADD_UPDATE 3
 #define AL_FILTER_STOP_VOICE 15
@@ -556,6 +564,15 @@ typedef struct {
     ALVoiceUpdate *controlTail;
     s32 motion;
 } ALResampler;
+
+/** @ghidraAddress USA: 0x800857cc */
+void alResampleNew(ALResampler *resampler, ALHeap *heap);
+
+/** @ghidraAddress USA: 0x8008799c */
+Acmd *alResamplePull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
+
+/** @ghidraAddress USA: 0x800878b0 */
+s32 alResampleParam(void *filter, s32 parameter, void *value);
 
 typedef struct {
     ALFilter filter;

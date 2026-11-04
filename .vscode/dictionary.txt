@@ -154,6 +154,7 @@ rdppipesync
 recomp
 reflow
 rendermode
+resamplenew
 resampler
 resetglobalintmask
 resetperfchanstate
