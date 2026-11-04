@@ -347,6 +347,9 @@
   "src/libultra/audio/freeparam.c": {
     "__freeParam": "0x800850f8"
   },
+  "src/libultra/audio/fxmodulation.c": {
+    "AdvanceEffectTriangleModulation": "0x80087bb0"
+  },
   "src/libultra/audio/fxparam.c": {
     "alFxParam": "0x800884a4"
   },

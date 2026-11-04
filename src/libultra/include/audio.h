@@ -664,6 +664,9 @@ struct ALDelay {
     ALResampler *rs;
 };
 
+/** @ghidraAddress USA: 0x80087bb0 */
+f32 AdvanceEffectTriangleModulation(ALDelay *delay, s32 sampleCount);
+
 /** @ghidraAddress USA: 0x800857cc */
 void alResampleNew(ALResampler *resampler, ALHeap *heap);
 

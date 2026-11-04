@@ -62,7 +62,8 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/audio/envmixernew.c
                 libultra/audio/evtqflush.c libultra/audio/evtqnew.c libultra/audio/evtqnext.c
                 libultra/audio/filternew.c
-                libultra/audio/freeparam.c libultra/audio/fxparam.c libultra/audio/loadnew.c
+                libultra/audio/freeparam.c libultra/audio/fxparam.c libultra/audio/fxmodulation.c
+                libultra/audio/loadnew.c
                 libultra/audio/heapalloc.c libultra/audio/heapinit.c libultra/audio/init.c
                 libultra/audio/initchanstate.c
                 libultra/audio/link.c libultra/audio/lookupvoice.c
@@ -124,7 +125,8 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/auxbusnew
                             libultra/audio/heapalloc.c libultra/audio/heapinit.c libultra/audio/init.c
                             libultra/audio/initchanstate.c
                             libultra/audio/filternew.c libultra/audio/freeparam.c
-                            libultra/audio/fxparam.c libultra/audio/link.c libultra/audio/loadnew.c
+                            libultra/audio/fxparam.c libultra/audio/fxmodulation.c
+                            libultra/audio/link.c libultra/audio/loadnew.c
                             libultra/audio/mapvoice.c
                             libultra/audio/lookupvoice.c
                             libultra/audio/resetperfchanstate.c
@@ -172,6 +174,8 @@ set_source_files_properties(libultra/audio/cspsetbank.c libultra/audio/cspsetchl
                             PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 set_source_files_properties(libultra/libc/ll.c PROPERTIES XG1_IDO_ARCHITECTURE -mips3
                                                        XG1_IDO_OPTIONS -32)
+set_source_files_properties(libultra/audio/fxmodulation.c
+                            PROPERTIES XG1_IDO_OPTIONS -Wab,-r4300_mul)
 if(CMAKE_CROSSCOMPILING)
   include("${PROJECT_SOURCE_DIR}/cmake/ido.cmake")
 else()

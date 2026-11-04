@@ -116,6 +116,11 @@ the original forty-four-byte boundary. `XG1_IDO_OPTIONS` supplies per-source IDO
 the custom object build; host compilation does not receive these options. The disabled
 unrolling option reproduces the complete original loop without changing its C operations.
 
+The effect-modulation unit uses IDO `-O2 -Wab,-r4300_mul`. Without the assembler option, the final
+floating-point multiply occupies the return delay slot. With the option, the multiply precedes
+the return and the delay slot is a NOP, matching all 168 original bytes. The option applies only
+to this unit; the original distribution and wider flag coverage remain unconfirmed.
+
 ## Local comparison artifacts
 
 `tools/setup-linker.sh` builds GNU binutils 2.45 for `mips-elf` and installs only the

@@ -80,6 +80,7 @@ frontendstartup
 funcs
 fxamt
 fxmix
+fxmodulation
 fxparam
 gameevent
 gameoptions
