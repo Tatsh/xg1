@@ -612,5 +612,8 @@
   },
   "src/n64/pibytecopy.c": {
     "CopyBetweenPiMappedByteRanges": "0x80075690"
+  },
+  "src/n64/romdma.c": {
+    "ReadRomDmaBlocking": "0x8004d128"
   }
 }

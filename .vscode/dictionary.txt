@@ -152,6 +152,7 @@ resampler
 resetglobalintmask
 ripgreprc
 rodata
+romdma
 rotaterpy
 rpyf
 rshift

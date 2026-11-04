@@ -137,6 +137,8 @@ void osCreateMesgQueue(OSMesgQueue *queue, OSMesg *messages, s32 count);
 
 #define OS_MESG_NOBLOCK 0
 #define OS_MESG_BLOCK 1
+#define OS_MESG_PRI_NORMAL 0
+#define OS_READ 0
 
 #define OS_IM_NONE 1U
 
@@ -189,6 +191,33 @@ extern OSMesg g_pPiAccessTokenMessage;
 s32 osSendMesg(OSMesgQueue *queue, OSMesg message, s32 flags);
 
 typedef struct OSPiHandle OSPiHandle;
+
+typedef struct {
+    u16 type;
+    u8 priority;
+    u8 status;
+    OSMesgQueue *returnQueue;
+} OSIoMesgHdr;
+
+typedef struct {
+    OSIoMesgHdr header;
+    void *dramAddress;
+    u32 deviceAddress;
+    u32 size;
+    OSPiHandle *piHandle;
+} OSIoMesg;
+
+/** @ghidraAddress USA: 0x80091780 */
+s32 osPiStartDma(OSIoMesg *message,
+                 s32 priority,
+                 s32 direction,
+                 u32 deviceAddress,
+                 void *dramAddress,
+                 u32 size,
+                 OSMesgQueue *returnQueue);
+
+/** @ghidraAddress USA: 0x8007e2e0 */
+void osInvalDCache(void *address, s32 size);
 
 typedef struct {
     s32 active;
