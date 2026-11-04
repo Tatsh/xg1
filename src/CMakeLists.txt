@@ -62,7 +62,8 @@ endif()
 target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 
-set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/audio/busparam.c
+set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/audio/auxbuspull.c
+                libultra/audio/busparam.c
                 libultra/audio/close.c libultra/audio/copy.c
                 libultra/audio/cspplay.c libultra/audio/csppostnext.c
                 libultra/audio/cspsetbank.c libultra/audio/cspsetchlpriority.c
@@ -193,6 +194,7 @@ set_source_files_properties(libultra/audio/cspsetbank.c libultra/audio/cspsetchl
                             libultra/audio/sndpsetpan.c libultra/audio/sndpsetvol.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 set_source_files_properties(libultra/audio/synfreevoice.c libultra/audio/fxlowpass.c
+                            libultra/audio/auxbuspull.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 set_source_files_properties(libultra/libc/ll.c PROPERTIES XG1_IDO_ARCHITECTURE -mips3
                                                        XG1_IDO_OPTIONS -32)

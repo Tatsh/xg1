@@ -8,6 +8,7 @@ aisetnextbuf
 alcs
 allocparam
 auxbusnew
+auxbuspull
 badvaddr
 binutils
 busparam

@@ -13,6 +13,7 @@ typedef union Acmd {
     s64 forceUnionAlignment;
 } Acmd;
 
+#define A_CLEARBUFF 2
 #define A_SAVEBUFF 6
 #define A_SETBUFF 8
 #define A_LOADADPCM 11
@@ -21,6 +22,13 @@ typedef union Acmd {
 #define A_MAIN 0
 #define A_INIT 0x01
 #define A_CONTINUE 0x00
+
+#define aClearBuffer(packet, destination, count)                                                   \
+    {                                                                                              \
+        Acmd *_a = (packet);                                                                       \
+        _a->words.w0 = ((u32)A_CLEARBUFF << 24) | ((u32)(destination) & 0xffffff);                 \
+        _a->words.w1 = (u32)(count);                                                               \
+    }
 
 #define aSetBuffer(packet, flags, input, output, count)                                            \
     {                                                                                              \

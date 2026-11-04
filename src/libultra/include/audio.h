@@ -504,6 +504,8 @@ enum {
 #define AL_FILTER_SET_FXAMT 16
 #define AL_MAIN_L_OUT 1088
 #define AL_MAIN_R_OUT 1408
+#define AL_AUX_L_OUT 1728
+#define AL_AUX_R_OUT 2048
 
 /** @ghidraAddress USA: 0x80085724 */
 void alMainBusNew(ALBusFilter *bus, ALFilter **sources, s32 capacity);
@@ -515,7 +517,7 @@ void alAuxBusNew(ALBusFilter *bus, ALFilter **sources, s32 capacity);
 Acmd *alMainBusPull(ALBusFilter *bus, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
 
 /** @ghidraAddress USA: 0x80086a00 */
-Acmd *alAuxBusPull(ALBusFilter *bus, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
+Acmd *alAuxBusPull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
 
 typedef struct {
     ALFilter filter;

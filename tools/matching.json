@@ -319,6 +319,9 @@
   "src/libultra/audio/auxbusnew.c": {
     "alAuxBusNew": "0x80085778"
   },
+  "src/libultra/audio/auxbuspull.c": {
+    "alAuxBusPull": "0x80086a00"
+  },
   "src/libultra/audio/busparam.c": {
     "alAuxBusParam": "0x800869d0",
     "alMainBusParam": "0x80087760"
