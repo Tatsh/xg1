@@ -389,6 +389,9 @@
   "src/libultra/audio/setchannelinstrument.c": {
     "__setInstChanState": "0x800825f0"
   },
+  "src/libultra/audio/sndpallocate.c": {
+    "alSndpAllocate": "0x80084c60"
+  },
   "src/libultra/audio/sndpdeallocate.c": {
     "alSndpDeallocate": "0x80084d00"
   },

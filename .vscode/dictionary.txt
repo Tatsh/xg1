@@ -199,6 +199,7 @@ sirawread
 sirawwrite
 sirelaccess
 sndp
+sndpallocate
 sndpdeallocate
 sndpgetstate
 sndpplay

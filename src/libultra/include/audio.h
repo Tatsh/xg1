@@ -719,6 +719,9 @@ void alSynAddPlayer(ALSynth *synthesizer, ALPlayer *player);
 /** @ghidraAddress USA: 0x80084d00 */
 void alSndpDeallocate(ALSndPlayer *player, s16 sound);
 
+/** @ghidraAddress USA: 0x80084c60 */
+s16 alSndpAllocate(ALSndPlayer *player, ALSound *sound);
+
 /** @ghidraAddress USA: 0x80084de0 */
 void alSndpStop(ALSndPlayer *player);
 
