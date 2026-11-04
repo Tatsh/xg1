@@ -1,6 +1,6 @@
 #include "audio.h"
 
-void alCSPSetBank(ALSeqPlayer *player, ALBank *bank) {
+void alCSPSetBank(ALCSPlayer *player, ALBank *bank) {
     ALAudioEvent event;
 
     event.type = AL_SEQP_BANK_EVT;

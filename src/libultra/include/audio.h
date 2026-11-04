@@ -75,6 +75,37 @@ typedef struct ALSound ALSound;
 typedef struct ALSoundState ALSoundState;
 typedef struct ALSynth ALSynth;
 
+/* The trailing sound array requires sixteen header bytes plus four bytes per sound on N64. */
+typedef struct {
+    u8 volume;
+    u8 pan;
+    u8 priority;
+    u8 flags;
+    u8 tremoloType;
+    u8 tremoloRate;
+    u8 tremoloDepth;
+    u8 tremoloDelay;
+    u8 vibratoType;
+    u8 vibratoRate;
+    u8 vibratoDepth;
+    u8 vibratoDelay;
+    s16 pitchBendRange;
+    s16 soundCount;
+    ALSound *sounds[1];
+} ALInstrument;
+
+typedef struct {
+    ALInstrument *instrument;
+    s16 pitchBendRange;
+    u8 effectId;
+    u8 pan;
+    u8 priority;
+    u8 volume;
+    u8 effectMix;
+    u8 sustain;
+    f32 pitchBend;
+} ALChanState;
+
 typedef struct {
     u32 deltaTicks;
     u8 status;
@@ -155,44 +186,6 @@ typedef struct {
     s32 eventCount;
 } ALAudioEventQueue;
 
-typedef struct {
-    u8 unknown[44]; /* +0x00 */
-    s32 state;
-    u8 unknown30[24]; /* +0x30 */
-    ALAudioEventQueue eventQueue;
-    u8 unknownTail[32]; /* +0x5C: full player size is 124 bytes. */
-} ALSeqPlayer;
-
-/** @ghidraAddress USA: 0x80080f7c */
-void alEvtqPostEvent(ALAudioEventQueue *queue, ALAudioEvent *event, s32 delayMicroseconds);
-
-/** @ghidraAddress USA: 0x80080e30 */
-void alCSPPlay(ALSeqPlayer *player);
-
-/** @ghidraAddress USA: 0x80081330 */
-void alCSPStop(ALSeqPlayer *player);
-
-/** @ghidraAddress USA: 0x80081220 */
-void alCSPSetBank(ALSeqPlayer *player, ALBank *bank);
-
-/** @ghidraAddress USA: 0x80081260 */
-void alCSPSetChlPriority(ALSeqPlayer *player, u8 channel, u8 priority);
-
-/** @ghidraAddress USA: 0x800812b0 */
-void alCSPSetSeq(ALSeqPlayer *player, ALCSeq *sequence);
-
-/** @ghidraAddress USA: 0x800812f0 */
-void alCSPSetVol(ALSeqPlayer *player, s16 volume);
-
-struct ALSequenceVoice {
-    u8 unknown[36]; /* +0x00: array stride is 56 bytes. */
-    s32 envelopeEndMicroseconds;
-    u8 unknownTail[16]; /* +0x28 */
-};
-
-/** @ghidraAddress USA: 0x80082780 */
-s32 CalculateSequenceVoiceEventDelay(ALSequenceVoice *voice, s32 currentMicroseconds);
-
 typedef s32 ALPlayerVoiceHandler(void *player);
 
 typedef struct ALPlayer {
@@ -202,6 +195,97 @@ typedef struct ALPlayer {
     s32 callbackMicroseconds;
     s32 sampleTime;
 } ALPlayer;
+
+typedef s32
+ALSequenceOscillatorInit(void **state, f32 *initialValue, u8 type, u8 rate, u8 depth, u8 delay);
+typedef s32 ALSequenceOscillatorUpdate(void *state, f32 *value);
+typedef void ALSequenceOscillatorStop(void *state);
+
+typedef struct {
+    ALPlayer player;
+    ALSynth *synthesizer;
+    ALSeq *sequence;
+    s32 currentMicroseconds;
+    ALBank *bank;
+    s32 microsecondsPerTick;
+    s32 nextDeltaMicroseconds;
+    s32 state;
+    u16 channelMask;
+    s16 volume;
+    u8 channelCount;
+    u8 debugFlags;
+    ALAudioEvent nextEvent;
+    ALAudioEventQueue eventQueue;
+    s32 frameMicroseconds;
+    ALChanState *channels;
+    ALSequenceVoice *activeVoiceHead;
+    ALSequenceVoice *activeVoiceTail;
+    ALSequenceVoice *freeVoices;
+    ALSequenceOscillatorInit *initOscillator;
+    ALSequenceOscillatorUpdate *updateOscillator;
+    ALSequenceOscillatorStop *stopOscillator;
+    ALSeqMarker *loopStart;
+    ALSeqMarker *loopEnd;
+    s32 loopCount;
+} ALSeqPlayer;
+
+typedef struct {
+    ALPlayer player;
+    ALSynth *synthesizer;
+    ALCSeq *sequence;
+    s32 currentMicroseconds;
+    ALBank *bank;
+    s32 microsecondsPerTick;
+    s32 nextDeltaMicroseconds;
+    s32 state;
+    u16 channelMask;
+    s16 volume;
+    u8 channelCount;
+    u8 debugFlags;
+    ALAudioEvent nextEvent;
+    ALAudioEventQueue eventQueue;
+    s32 frameMicroseconds;
+    ALChanState *channels;
+    ALSequenceVoice *activeVoiceHead;
+    ALSequenceVoice *activeVoiceTail;
+    ALSequenceVoice *freeVoices;
+    ALSequenceOscillatorInit *initOscillator;
+    ALSequenceOscillatorUpdate *updateOscillator;
+    ALSequenceOscillatorStop *stopOscillator;
+} ALCSPlayer;
+
+/** @ghidraAddress USA: 0x80080f7c */
+void alEvtqPostEvent(ALAudioEventQueue *queue, ALAudioEvent *event, s32 delayMicroseconds);
+
+/** @ghidraAddress USA: 0x80080e30 */
+void alCSPPlay(ALCSPlayer *player);
+
+/** @ghidraAddress USA: 0x80081330 */
+void alCSPStop(ALCSPlayer *player);
+
+/** @ghidraAddress USA: 0x80081220 */
+void alCSPSetBank(ALCSPlayer *player, ALBank *bank);
+
+/** @ghidraAddress USA: 0x80081260 */
+void alCSPSetChlPriority(ALCSPlayer *player, u8 channel, u8 priority);
+
+/** @ghidraAddress USA: 0x800812b0 */
+void alCSPSetSeq(ALCSPlayer *player, ALCSeq *sequence);
+
+/** @ghidraAddress USA: 0x800812f0 */
+void alCSPSetVol(ALCSPlayer *player, s16 volume);
+
+/** @ghidraAddress USA: 0x800825f0 */
+void SetSequenceChannelInstrument(ALSeqPlayer *player, ALInstrument *instrument, s32 channel);
+
+struct ALSequenceVoice {
+    u8 unknown[36]; /* +0x00: array stride is 56 bytes. */
+    s32 envelopeEndMicroseconds;
+    u8 unknownTail[16]; /* +0x28 */
+};
+
+/** @ghidraAddress USA: 0x80082780 */
+s32 CalculateSequenceVoiceEventDelay(ALSequenceVoice *voice, s32 currentMicroseconds);
 
 typedef struct ALVoiceUpdate {
     struct ALVoiceUpdate *next;
@@ -365,7 +449,7 @@ extern ALSynth *g_pAudioDriver;
 u32 alCSeqGetTicks(ALCSeq *sequence);
 
 /** @ghidraAddress USA: 0x80080e20 */
-s32 GetSequencePlayerState(ALSeqPlayer *player);
+s32 GetSequencePlayerState(ALCSPlayer *player);
 
 /** @ghidraAddress USA: 0x80083f68 */
 u32 alSeqGetTicks(ALSeq *sequence);

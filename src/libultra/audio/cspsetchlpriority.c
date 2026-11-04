@@ -1,6 +1,6 @@
 #include "audio.h"
 
-void alCSPSetChlPriority(ALSeqPlayer *player, u8 channel, u8 priority) {
+void alCSPSetChlPriority(ALCSPlayer *player, u8 channel, u8 priority) {
     ALAudioEvent event;
 
     event.type = AL_SEQP_PRIORITY_EVT;

@@ -1,6 +1,6 @@
 #include "audio.h"
 
-void alCSPStop(ALSeqPlayer *player) {
+void alCSPStop(ALCSPlayer *player) {
     ALAudioEvent event;
 
     event.type = AL_SEQP_STOPPING_EVT;

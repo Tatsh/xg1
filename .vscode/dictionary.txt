@@ -2,6 +2,7 @@ abicalls
 addrs
 adpcm
 aidevicebusy
+alcs
 allocparam
 auxbusnew
 behavior
@@ -153,6 +154,7 @@ seqfilenew
 seqgetloc
 seqsetloc
 seqtickstime
+setchannelinstrument
 setglobalintmask
 setjmp
 shellcheck

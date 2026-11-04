@@ -2495,3 +2495,57 @@ sufficiently large. Full records, source arrays, and guards match expected
 writes. Native compilation suppresses unused-parameter warnings for the
 uncalled pull-handler spies. Actual RSP mixing and source-array overflow
 remain untested.
+
+### Complete sequence-player, channel, and instrument records
+
+The [SDK audio definitions](https://ultra64.ca/files/documentation/online-manuals/man-v5-2/allman52/header/libaudio.htm)
+distinguish a 124-byte compressed player from a 136-byte standard MIDI
+player. Source now represents both complete records as `ALCSPlayer` and
+`ALSeqPlayer`, with typed sequence and oscillator callback pointers.
+Compressed-player entry points use the compressed type. Both constructors
+establish the shared offsets; the standard constructor additionally clears
+the loop markers and count at offsets 124, 128, and 132. Standard event
+handling copies loop-event arguments into those same fields. The channel
+mask and SDK diagnostic byte replace the former reserved word and part
+of a supposed padding range. The remaining two bytes before the current
+event follow natural alignment.
+
+The complete sixteen-byte channel record and variable-length instrument
+header now have semantic fields. Channel reset writes the effect identifier,
+effects mix, pan, volume, priority, sustain, bend range, and pitch ratio.
+Instrument fields describe their controller defaults, tremolo and vibrato
+configuration, pitch-bend range, and trailing sound-pointer array. The
+trailing-array extent is documented; accepted code does not allocate or
+stride variable-length instrument records using the minimum header size.
+
+Ghidra now distinguishes the common prefix and both complete player views,
+including the standard-only loop fields. Ten inspected function signatures
+use the corresponding complete view. Their existing argument register
+storage was verified unchanged; the previously undefined standard constructor
+now has its two verified pointer arguments and void result. An initial
+transaction encountered that undefined prototype and rolled back, as
+confirmed by readback. A subsequent script compilation exposed a register-list
+API mismatch; correcting the API use allowed the guarded transaction to pass.
+Unrelated fields and annotations were preserved. Final layouts were read
+back and the program saved. IDO assertions verify both complete player
+sizes, every player and channel member offset, and the instrument header.
+
+### Channel instrument assignment
+
+`SetSequenceChannelInstrument` stores the instrument pointer and copies
+pan, volume, priority, and signed pitch-bend range into the selected channel.
+The MIDI program-change handlers and bank setup call the same helper for
+both player forms. The IDO `-O1` candidate repeated index shifts and compiled
+to 100 bytes. `-O2` reproduces all 84 original bytes. Strict matching verifies
+201 routines and 8,832 bytes.
+
+Native checks under undefined-behaviour sanitisation pass for 464,128
+guarded assignments across seven valid rebased indices, controller-value
+combinations, every bend halfword, and every controller byte. Assertions
+verify the exact write set and unchanged instrument, player, neighbouring
+channels, and guards. A zero channel count still permits the write, matching
+the original absence of a count check. Existing compressed-player event
+fixtures also pass after updating their player declarations to the complete
+compressed type. Out-of-storage indices, oscillator execution, and actual
+MIDI playback remain untested. Sequence-voice and parameter-update records
+still have unrecovered ranges and remain unfinished.

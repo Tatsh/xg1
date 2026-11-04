@@ -4,7 +4,7 @@ u32 alCSeqGetTicks(ALCSeq *sequence) {
     return sequence->ticks;
 }
 
-s32 GetSequencePlayerState(ALSeqPlayer *player) {
+s32 GetSequencePlayerState(ALCSPlayer *player) {
     return player->state;
 }
 

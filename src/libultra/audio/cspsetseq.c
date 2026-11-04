@@ -1,6 +1,6 @@
 #include "audio.h"
 
-void alCSPSetSeq(ALSeqPlayer *player, ALCSeq *sequence) {
+void alCSPSetSeq(ALCSPlayer *player, ALCSeq *sequence) {
     ALAudioEvent event;
 
     event.type = AL_SEQP_SEQ_EVT;
