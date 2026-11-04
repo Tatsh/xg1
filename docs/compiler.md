@@ -22,6 +22,10 @@ two. `-O3` reproduces every instruction in both 72-byte routines without registe
 `guTranslateF` matches at `-O2`; `-O1` reloads the destination before each store and exceeds
 its 72-byte boundary. These per-unit results do not establish original unit grouping.
 
+IDO `-O3` also matches `alCSPSetBank`, `alCSPSetSeq`, `alCSPSetVol`, and
+`alCSPSetChlPriority`. Compared with `-O2`, it removes an extra player argument-home store
+while preserving the original event payload stores, argument copies, and call delay slots.
+
 `alSndpSetSound` also matches at IDO `-O2`. It sign-extends a 16-bit sound identifier into a
 32-bit field and stores the argument in its stack home. IDO `-O1` emits sixteen bytes with
 different temporary registers and without the argument-home store; the original uses twenty.

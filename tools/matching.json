@@ -193,6 +193,18 @@
   "src/libultra/audio/cspplay.c": {
     "alCSPPlay": "0x80080e30"
   },
+  "src/libultra/audio/cspsetbank.c": {
+    "alCSPSetBank": "0x80081220"
+  },
+  "src/libultra/audio/cspsetchlpriority.c": {
+    "alCSPSetChlPriority": "0x80081260"
+  },
+  "src/libultra/audio/cspsetseq.c": {
+    "alCSPSetSeq": "0x800812b0"
+  },
+  "src/libultra/audio/cspsetvol.c": {
+    "alCSPSetVol": "0x800812f0"
+  },
   "src/libultra/audio/cspstop.c": {
     "alCSPStop": "0x80081330"
   },
@@ -349,6 +361,7 @@
     "WriteMfsCmdReg": "0x80075138"
   },
   "src/n64/mfsread.c": {
+    "BusyWaitIterations": "0x800751ac",
     "ReadMfsCmdReg": "0x80075170"
   },
   "src/n64/pibyte.c": {

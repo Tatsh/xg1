@@ -18,6 +18,10 @@ coveragerc
 createmesgqueue
 crosscompiling
 cspplay
+cspsetbank
+cspsetchlpriority
+cspsetseq
+cspsetvol
 cspstop
 cstool
 ctype

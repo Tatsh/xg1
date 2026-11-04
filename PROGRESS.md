@@ -1659,3 +1659,46 @@ enqueue uses the hand-written scheduler register convention and writes the
 queue field beyond the current source prefix. Channel priority and voice
 pan require sequence-player, channel, instrument, and voice fields. Results
 notification requires the meanings of its conditional clears and counter.
+
+### Sequence control events and volatile delay
+
+Revisiting the smaller pending setters with IDO `-O3` resolves the extra
+player argument-home store previously emitted at `-O2`. `alCSPSetBank` and
+`alCSPSetSeq` now match all 52 bytes; `alCSPSetVol` matches all 60 bytes.
+The setters queue event types 14, 13, and 10 with zero microsecond delay.
+Their payloads are a bank pointer, compressed sequence pointer, and signed
+16-bit volume. The complete event union was recovered before these bodies;
+no placeholder fields were added. Audio initialisation selects a bank, and
+music playback queues the compressed sequence before play. Ghidra's existing
+three signatures already had the verified types and were preserved.
+
+The same compiler setting matches all 72 bytes of `alCSPSetChlPriority`.
+It queues event type 12 with separate channel and priority bytes and zero
+delay. Audio initialisation invokes it for channels zero through 15 with
+priority `16 - channel`. Both arguments are masked to a byte by the caller.
+Ghidra's unresolved prototype now has the player pointer and two byte
+arguments, with a void return. The existing complete channel-priority
+payload supplies both source fields.
+
+`BusyWaitIterations` resets the signed volatile global `g_nSpinDelayCounter`
+and increments it until it is at least the signed request. Zero and negative
+requests only reset the counter. Its seven calls occur in host command and
+cartridge transfer paths. GCC's ordinary volatile post-increment reproduces
+the otherwise redundant read after the increment store and every original
+address reload. The routine matches all 72 bytes with the existing default
+settings of the adjacent PI word-reader unit. Ghidra's verified global name,
+integer type, and void function signature were preserved; its comment now
+references the current function identifier. Program changes were saved.
+
+All 168 reconstructed routines match exactly, totalling 6,380 bytes. Native
+checks under undefined-behaviour sanitisation verify bank and sequence
+pointer forwarding including null, all 65,536 signed-volume values, all
+65,536 channel-priority pairs, one immediate queue call per setter, and
+unchanged player bytes. Delay checks cover reset from a nonzero counter,
+requests from minus eight through 512, and the minimum signed request.
+Host command timing and real audio scheduling remain untested.
+
+The 48-byte MIDI word reader remains pending. A signed-halfword local with
+the shift in the second assignment reproduces its instruction count at
+IDO `-O2` and `-O3`, but temporary register allocation still differs. The
+unsigned local forms remain oversized. These probes are not source matches.

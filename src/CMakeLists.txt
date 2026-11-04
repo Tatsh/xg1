@@ -29,7 +29,8 @@ target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
 
 set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/audio/close.c
-                libultra/audio/cspplay.c libultra/audio/cspstop.c
+                libultra/audio/cspplay.c libultra/audio/cspsetbank.c libultra/audio/cspsetchlpriority.c
+                libultra/audio/cspsetseq.c libultra/audio/cspsetvol.c libultra/audio/cspstop.c
                 libultra/audio/filternew.c libultra/audio/freeparam.c libultra/audio/fxparam.c
                 libultra/audio/heapinit.c libultra/audio/init.c
                 libultra/audio/link.c libultra/audio/savenew.c libultra/audio/saveparam.c
@@ -71,6 +72,9 @@ set_source_files_properties(libultra/libc/copy.c PROPERTIES XG1_IDO_OPTIMIZATION
                                                           XG1_IDO_OPTIONS "-Wo,-loopunroll,0")
 set_source_files_properties(libultra/gu/rotaterpy.c libultra/gu/scale.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O3)
+set_source_files_properties(libultra/audio/cspsetbank.c libultra/audio/cspsetchlpriority.c
+                            libultra/audio/cspsetseq.c
+                            libultra/audio/cspsetvol.c PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 if(CMAKE_CROSSCOMPILING)
   include("${PROJECT_SOURCE_DIR}/cmake/ido.cmake")
 else()

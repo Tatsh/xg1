@@ -3,6 +3,12 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x8015e9e0 */
+extern volatile s32 g_nSpinDelayCounter;
+
+/** @ghidraAddress USA: 0x800751ac */
+void BusyWaitIterations(s32 count);
+
 /** @ghidraAddress USA: 0x80075138 */
 void WriteMfsCmdReg(volatile u32 *reg, u32 value);
 

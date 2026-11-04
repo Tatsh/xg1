@@ -18,6 +18,7 @@ g_adSpriteDrawingSetupDisplayList = 0x80096600;
 g_pCachedSpritePalette = 0x8015D358;
 g_nSiAccessQueueInitialized = 0x8009B6C8;
 g_nPiAccessQueueInitialized = 0x8009B808;
+g_nSpinDelayCounter = 0x8015E9E0;
 g_nSpriteQuadBatchEnabled = 0x8015D35C;
 g_nSpriteQuadBatchArgument = 0x8015D360;
 g_abRacerScreenFlashColors = 0x8010D988;

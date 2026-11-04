@@ -130,6 +130,18 @@ void alCSPPlay(ALSeqPlayer *player);
 /** @ghidraAddress USA: 0x80081330 */
 void alCSPStop(ALSeqPlayer *player);
 
+/** @ghidraAddress USA: 0x80081220 */
+void alCSPSetBank(ALSeqPlayer *player, ALBank *bank);
+
+/** @ghidraAddress USA: 0x80081260 */
+void alCSPSetChlPriority(ALSeqPlayer *player, u8 channel, u8 priority);
+
+/** @ghidraAddress USA: 0x800812b0 */
+void alCSPSetSeq(ALSeqPlayer *player, ALCSeq *sequence);
+
+/** @ghidraAddress USA: 0x800812f0 */
+void alCSPSetVol(ALSeqPlayer *player, s16 volume);
+
 struct ALSequenceVoice {
     u8 unknown[36]; /* +0x00: array stride is 56 bytes. */
     s32 envelopeEndMicroseconds;
