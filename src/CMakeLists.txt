@@ -3,7 +3,7 @@ add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c commo
                       common/graphicsmemory.c common/hooks.c common/hudvertex.c
                       common/lensflare.c common/lzhuf.c common/lzss.c common/memfill.c
                       common/matrix.c common/memory.c common/menu.c
-                      common/menuhooks.c common/packedgeometry.c
+                      common/menuhooks.c common/packedgeometry.c common/racerflash.c
                       common/portal.c common/presentation.c common/raceresults.c common/racerweapon.c
                       common/racermodel.c common/random.c
                       common/resource.c common/scene.c common/sceneanimation.c common/scenehooks.c
@@ -15,7 +15,7 @@ add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c commo
                       n64/interrupt.c n64/mfs.c n64/mfsread.c)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(common/frontendexit.c common/frontendstartup.c common/racermodel.c
-                              common/raceresults.c
+                              common/raceresults.c common/racerflash.c
                               PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(libultra/gu/sqrt.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-Wa,-O2")

@@ -1360,3 +1360,64 @@ Native play and stop assertions verify event types, queue address, zero delay,
 and unchanged player storage under undefined-behaviour sanitisation. The host
 build passes. Other audio structures remain incomplete; typed event payloads
 do not resolve the remaining sequence-player or voice-state fields.
+
+### Racer flash state and model attachment
+
+`SetRacerScreenFlash` stores float intensity at `0x6ac`, float delay frames at
+`0x6b0`, and four preset colour bytes at `0x6b4` in the existing `0x770`-byte
+racer record. `UpdateRacerScreenFlashDecay` subtracts 1 from a non-zero delay
+before fading intensity by 0.01 per update and clamping intensity to zero.
+`DrawRacerScreenFlash` consumes the first three colour bytes as RGB and computes
+opacity from intensity. The fourth preset byte is copied but is not read by
+that renderer; no alpha-field interpretation was required in C.
+
+The four presets at `0x8010d988` are white, yellow, cyan, and red, each followed
+by 255. Portal transit passes float arguments through integer registers `a1`
+and `a2`, with colour index in `a3`. Ghidra initially assigned the floats to
+`f12` and `f14` and the index to `a1`; custom storage now records the verified
+`a0` through `a3` locations. All sixty code bytes were preserved during the
+metadata correction. This is the ordinary C mixed-argument ABI, not evidence
+of a custom calling convention in the original source.
+
+The first flash build exceeded the function boundary because GCC materialised
+each indexed colour address separately. The existing `-fforce-addr` per-unit
+option produces the original shared address and all sixty bytes match.
+The new fields replace part of the existing source placeholder. Ghidra's known
+model pointer, camera pointer, remaining fields, and annotations were preserved.
+Other racer ranges remain unresolved and are not counted as recovered padding.
+
+Both 64-byte `AttachPrimaryRacerModel` entries load the indexed asset descriptor
+through `LoadRelocatedLzssAsset` and store its root at racer offset `0x1f0`.
+Race initialisation calls the first entry and reads the stored pointer after
+return, rather than using a return value. The second entry has the same body
+and no discovered callers. Both source declarations are void with signed model
+indices, preserving the first entry's existing Ghidra signature. The second
+Ghidra signature was corrected. The source racer type now exposes the already
+verified model pointer rather than including the pointer in an unknown range.
+
+The remaining sixty-byte collision wrappers at `0x800b16f0` and `0x800b172c`
+remain pending. Their three arguments are float vectors; each forwards the
+current geometry pointer to its grid routine and returns the accumulated hit
+result. Shot callers branch on the return value; the racer physics caller uses
+the output vector. The loader allocates a 32-byte `LoadedLevelResources`,
+clears words 0 and 4, and writes geometry at 8, object records at 24, and object
+count at 28. Bytes 12 through 23 are not written by this constructor. These
+observations do not identify the first two words or prove middle padding.
+The next investigation must trace container aliases and additional consumers
+before a source container type is introduced. Existing Ghidra geometry metadata
+is also incomplete; grid code reads beyond its current 72-byte extent.
+
+The three sixty-byte unsigned division and remainder entries at `0x80091dec`,
+`0x80091e28`, and `0x80091e90` use native MIPS III doubleword division and split
+the result across `v0` and `v1`. They remain pending with the earlier 64-bit
+helpers until the compiler mode reproduces those instructions and their ABI.
+No helper calls or hand-encoded instructions were substituted.
+
+All 146 reconstructed functions match exactly, totalling 4,924 bytes. N64
+assertions verify racer size and known model, weapon, and flash offsets.
+Native checks verify all four presets, copied fourth bytes, float bit patterns
+including signed zero and quiet NaN, and unchanged surrounding racer storage.
+Attachment checks cover both entries, descriptor selection, load-before-store
+ordering, null roots, and preservation of every other racer byte. The native
+checks pass under undefined-behaviour sanitisation. Whole-ROM reconstruction
+remains incomplete.

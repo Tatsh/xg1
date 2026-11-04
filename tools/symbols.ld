@@ -14,6 +14,7 @@ g_pbRenderScratchCursor = 0x80175C88;
 g_siAccessQueue = 0x801608B0;
 g_piAccessQueue = 0x80162EB0;
 g_adOsThreadTail = 0x8009A5F8;
+g_abRacerScreenFlashColors = 0x8010D988;
 g_adPakDialogButtonDescriptors = 0x800975C8;
 g_adPakFileManagerFileRowDescriptors = 0x800976B8;
 g_wPakDialogBackgroundResourceHandle = 0x8015E9D8;
