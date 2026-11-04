@@ -107,6 +107,7 @@ lensflare
 libc
 libultra
 libyaml
+loadnew
 lookat
 lookatreflect
 lookupvoice

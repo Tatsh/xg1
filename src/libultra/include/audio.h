@@ -462,7 +462,14 @@ typedef struct {
     ALFilter **sources;
 } ALBusFilter;
 
-enum { AL_RESAMPLE = 1, AL_SAVE = 3, AL_ENVMIX = 4, AL_FILTER_AUX_BUS = 6, AL_FILTER_MAIN_BUS = 7 };
+enum {
+    AL_ADPCM = 0,
+    AL_RESAMPLE = 1,
+    AL_SAVE = 3,
+    AL_ENVMIX = 4,
+    AL_FILTER_AUX_BUS = 6,
+    AL_FILTER_MAIN_BUS = 7
+};
 #define AL_FILTER_ADD_SOURCE 2
 #define AL_FILTER_SET_SOURCE 1
 #define AL_FILTER_SET_DRAM 6
@@ -546,8 +553,8 @@ typedef struct {
     u32 allocationCount;
 } ALHeap;
 
-typedef u32 ALDmaProcedure(u32 romAddress, s32 byteCount, void *state);
-typedef ALDmaProcedure *ALDmaFactory(void **state);
+typedef s32 ALDmaProcedure(s32 romAddress, s32 byteCount, void *state);
+typedef ALDmaProcedure *ALDmaFactory(void *state);
 typedef struct ALDelay ALDelay;
 typedef struct ALSynConfig ALSynConfig;
 
@@ -617,6 +624,15 @@ typedef struct {
     s32 first;
     s32 inputMemory;
 } ALLoadFilter;
+
+/** @ghidraAddress USA: 0x80085854 */
+void alLoadNew(ALLoadFilter *filter, ALDmaFactory *dmaFactory, ALHeap *heap);
+
+/** @ghidraAddress USA: 0x8008652c */
+Acmd *alAdpcmPull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
+
+/** @ghidraAddress USA: 0x80085e80 */
+s32 alLoadParam(void *filter, s32 parameter, void *value);
 
 typedef struct {
     ALFilter filter;
