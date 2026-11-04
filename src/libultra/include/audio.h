@@ -71,6 +71,7 @@ typedef struct ALVoice ALVoice;
 typedef struct ALSequenceVoice ALSequenceVoice;
 typedef struct ALPhysicalVoice ALPhysicalVoice;
 typedef struct ALWaveTable ALWaveTable;
+typedef struct ALSound ALSound;
 
 typedef struct {
     u32 deltaTicks;
@@ -226,21 +227,6 @@ s32 AppendAudioBusSource_800869D0(ALBusFilter *bus, s32 parameter, ALFilter *sou
 /** @ghidraAddress USA: 0x80087760 */
 s32 AppendAudioBusSource_80087760(ALBusFilter *bus, s32 parameter, ALFilter *source);
 
-typedef struct {
-    u8 unknown[32]; /* +0x00: array stride is 48 bytes. */
-    s16 priority;
-    u8 unknown22[6]; /* +0x22 */
-    s32 state;
-    u8 unknownTail[4]; /* +0x2C */
-} ALSoundState;
-
-typedef struct {
-    u8 unknown[60]; /* +0x00 */
-    s32 currentSound;
-    ALSoundState *states;
-    u8 unknownTail[16]; /* +0x44: full player size is 84 bytes. */
-} ALSndPlayer;
-
 struct ALVoice {
     ALLink link;
     ALPhysicalVoice *physicalVoice;
@@ -251,6 +237,27 @@ struct ALVoice {
     s16 effectBus;
     s16 unityPitch;
 };
+
+typedef struct {
+    ALVoice voice;
+    ALSound *sound;
+    s16 priority;
+    f32 pitch;
+    s32 state;
+    s16 volume;
+    u8 pan;
+    u8 effectMix;
+} ALSoundState;
+
+typedef struct {
+    u8 unknown[60]; /* +0x00 */
+    s32 currentSound;
+    ALSoundState *states;
+    u8 unknownTail[16]; /* +0x44: full player size is 84 bytes. */
+} ALSndPlayer;
+
+#define AL_STOPPED 0
+#define AL_SNDP_INVALID_ID (-1)
 
 #define AL_HEAP_ALIGNMENT 16U
 
@@ -321,6 +328,9 @@ void ClearAudioSynthPlayers(ALSynth *synthesizer);
 
 /** @ghidraAddress USA: 0x800888d0 */
 void alSynAddPlayer(ALSynth *synthesizer, ALPlayer *player);
+
+/** @ghidraAddress USA: 0x80084d00 */
+void alSndpDeallocate(ALSndPlayer *player, s16 sound);
 
 /** @ghidraAddress USA: 0x80088e30 */
 void alSynSetPriority(ALSynth *synthesizer, ALVoice *voice, s16 priority);

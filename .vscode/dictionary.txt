@@ -164,6 +164,7 @@ sirawread
 sirawwrite
 sirelaccess
 sndp
+sndpdeallocate
 sndpgetstate
 sndpsetpriority
 sndpsetsound

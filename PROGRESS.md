@@ -2372,3 +2372,43 @@ updates verify that the complete virtual voice changes only its priority
 halfword. Native compilation suppresses unused-parameter warnings for the
 existing priority setter. Actual CP0 and audio-driver execution remain
 untested.
+
+### Complete sound-state record and deallocation
+
+Sound allocation and event handling account for every field of the
+48-byte `ALSoundState`. An embedded 28-byte virtual voice precedes the
+sound pointer and priority. A pitch float follows at offset 36, playback
+state at 40, volume at 44, pan at 46, and effects mix at 47. Allocation
+initialises pitch to one, volume from the sound resource, centred pan,
+zero effects mix, and stopped playback. Event handling reads and updates
+the same fields before forwarding their values to the corresponding
+synthesizer operations. The allocation loop and resource allocation size
+both establish the 48-byte stride.
+
+The two bytes after priority are natural alignment before the pitch
+float. Source uses alignment rather than a dedicated field, and IDO
+compile-time assertions verify every member offset and the full size.
+Ghidra's dedicated halfword at 34 was removed, natural alignment enabled,
+and all eight semantic fields, their annotations, and total size verified
+unchanged. Final layout and the existing deallocator signature were read
+back and the program saved. The sound resource remains an incomplete
+pointer type; this change does not allocate or stride sound resources.
+
+`alSndpDeallocate` clears the sound pointer only for stopped playback and
+invalidates the selected sound identifier only when it matches the released
+identifier. Other playback states preserve both records. Original callers
+check playback before deallocation. Source preserves the signed halfword
+identifier and original absence of bounds checks. The first IDO `-O2`
+candidate folded address arithmetic into 76 bytes. Using the neighbouring
+getter's pointer-member expression for the state test reproduces all eighty
+bytes; the `-O1` candidate still differed at 92 bytes.
+
+Strict matching verifies 196 routines and 8,420 bytes. Native checks under
+undefined-behaviour sanitisation pass for 70,772 guarded deallocations,
+covering every signed halfword identifier with valid rebased storage,
+individual playback-state bits, matching and different selected identifiers,
+null and populated sound pointers, and unchanged surrounding records.
+Another 1,792 checks exercise all priority byte values across seven sound
+slots with the complete state type. Invalid out-of-storage identifiers
+and actual sound playback remain untested. Other audio-player layouts
+still include unrecovered fields and remain unfinished.

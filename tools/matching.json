@@ -262,6 +262,9 @@
     "alCSeqGetTicks": "0x80080b3c",
     "alSeqGetTicks": "0x80083f68"
   },
+  "src/libultra/audio/sndpdeallocate.c": {
+    "alSndpDeallocate": "0x80084d00"
+  },
   "src/libultra/audio/sndpgetstate.c": {
     "alSndpGetState": "0x80084e30"
   },
