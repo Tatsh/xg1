@@ -24,6 +24,9 @@ void WritePiMappedByte(volatile u8 *address, u8 value);
 /** @ghidraAddress USA: 0x80075690 */
 void CopyBetweenPiMappedByteRanges(volatile u8 *destination, volatile u8 *source, u32 count);
 
+/** @ghidraAddress USA: 0x80075234 */
+void CopyPiMappedBytesToRam(volatile u8 *source, u8 *destination, u32 count);
+
 /** @ghidraAddress USA: 0x800755c4 */
 void FillPiMappedMemoryBytes(volatile u8 *destination, u8 value, u32 count);
 

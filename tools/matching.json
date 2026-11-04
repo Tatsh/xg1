@@ -790,7 +790,8 @@
     "WritePiMappedByte": "0x80075460"
   },
   "src/n64/pibytecopy.c": {
-    "CopyBetweenPiMappedByteRanges": "0x80075690"
+    "CopyBetweenPiMappedByteRanges": "0x80075690",
+    "CopyPiMappedBytesToRam": "0x80075234"
   },
   "src/n64/pibytefill.c": {
     "FillPiMappedMemoryBytes": "0x800755c4"
