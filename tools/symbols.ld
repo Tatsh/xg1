@@ -1,4 +1,5 @@
 /* Addresses recovered from the USA ROM disassembly. */
+g_flDegenerateCrossProductX = 0x8004BC78;
 g_bControllerChannelCount = 0x80160909;
 g_bAiDmaAddressAdjustmentPending = 0x8009A908;
 g_wBoundedRandomXorState = 0x8009578C;
