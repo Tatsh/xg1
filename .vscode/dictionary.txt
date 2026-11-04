@@ -272,6 +272,7 @@ taskthread
 textentry
 textpersp
 texturescroll
+textureutil
 timerservicesinit
 tlnext
 tournamentbracket

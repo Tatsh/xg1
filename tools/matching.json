@@ -249,6 +249,9 @@
     "AdvanceTrackEffectTextureScroll": "0x80105994",
     "AdvanceTwoLayerDecorationScroll": "0x801043bc"
   },
+  "src/common/textureutil.c": {
+    "GetTextureDimensionPowerOfTwoExponent": "0x8004f8a8"
+  },
   "src/common/tournamentbracket.c": {
     "AdvanceTournamentRosterEntrantCount": "0x800f4760",
     "LoadTournamentBracketBackgroundModel": "0x800f42a4",

@@ -17,7 +17,7 @@ add_library(xg1 OBJECT common/bootstrap.c common/checksum.c common/controllerpak
                       common/scorepickup.c common/sceneplaylist.c
                       common/sound.c common/spinningeffect.c common/sprite.c common/stringutil.c
                       common/standaloneanimation.c common/taskthread.c common/textentry.c
-                      common/texturescroll.c
+                      common/texturescroll.c common/textureutil.c
                       common/tournamentbracket.c common/trackselection.c common/viewoverlay.c
                       common/vector.c common/vectordouble.c
                       common/vehicleselection.c common/wideformat.c
