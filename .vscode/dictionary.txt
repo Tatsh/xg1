@@ -21,6 +21,7 @@ coveragerc
 createmesgqueue
 crosscompiling
 cspplay
+csppostnext
 cspsetbank
 cspsetchlpriority
 cspsetseq

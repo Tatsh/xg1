@@ -246,6 +246,9 @@
   "src/libultra/audio/cspplay.c": {
     "alCSPPlay": "0x80080e30"
   },
+  "src/libultra/audio/csppostnext.c": {
+    "__CSPPostNextSeqEvent": "0x80081360"
+  },
   "src/libultra/audio/cspsetbank.c": {
     "alCSPSetBank": "0x80081220"
   },

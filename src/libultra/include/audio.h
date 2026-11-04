@@ -181,6 +181,7 @@ typedef struct {
 } ALAudioEvent;
 
 enum {
+    AL_SEQ_REF_EVT = 0,
     AL_SEQP_VOL_EVT = 10,
     AL_SEQP_PRIORITY_EVT = 12,
     AL_SEQP_SEQ_EVT = 13,
@@ -283,6 +284,12 @@ void alCSPPlay(ALCSPlayer *player);
 
 /** @ghidraAddress USA: 0x80081330 */
 void alCSPStop(ALCSPlayer *player);
+
+/** @ghidraAddress USA: 0x80081360 */
+void __CSPPostNextSeqEvent(ALCSPlayer *player);
+
+/** @ghidraAddress USA: 0x80080cac */
+char __alCSeqNextDelta(ALCSeq *sequence, s32 *deltaTicks);
 
 /** @ghidraAddress USA: 0x80081220 */
 void alCSPSetBank(ALCSPlayer *player, ALBank *bank);
@@ -460,6 +467,7 @@ typedef struct {
 } ALSndPlayer;
 
 #define AL_STOPPED 0
+#define AL_PLAYING 1
 #define AL_SNDP_INVALID_ID (-1)
 
 #define AL_HEAP_ALIGNMENT 16U
