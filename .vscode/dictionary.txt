@@ -222,6 +222,7 @@ schemafile
 scorepickup
 seqfilenew
 seqgetloc
+seqpostnext
 seqsetloc
 serialevent
 setchannelinstrument

@@ -71,7 +71,7 @@ typedef struct {
     u8 *base;
     u8 *trackStart;
     u8 *location;
-    u32 ticks;
+    s32 ticks;
     s32 byteLength;
     f32 quarterNotesPerTick;
     s16 division;
@@ -80,8 +80,8 @@ typedef struct {
 
 typedef struct {
     u8 *location;
-    u32 ticks;
-    u32 nextEventTicks;
+    s32 ticks;
+    s32 nextEventTicks;
     s16 lastStatus;
 } ALSeqMarker;
 
@@ -340,6 +340,14 @@ void alCSPStop(ALCSPlayer *player);
 
 /** @ghidraAddress USA: 0x80081360 */
 void __CSPPostNextSeqEvent(ALCSPlayer *player);
+
+enum { AL_LOOP_FOREVER = -1 };
+
+/** @ghidraAddress USA: 0x80082a70 */
+void __postNextSeqEvent(ALSeqPlayer *player);
+
+/** @ghidraAddress USA: 0x800843a0 */
+s32 alSeqNextDelta(ALSeq *sequence, s32 *deltaTicks);
 
 /** @ghidraAddress USA: 0x80080cac */
 char __alCSeqNextDelta(ALCSeq *sequence, s32 *deltaTicks);
@@ -815,13 +823,13 @@ void *alHeapDBAlloc(char *file, s32 line, ALHeap *heap, s32 count, s32 size);
 extern ALSynth *g_pAudioDriver;
 
 /** @ghidraAddress USA: 0x80080b3c */
-u32 alCSeqGetTicks(ALCSeq *sequence);
+s32 alCSeqGetTicks(ALCSeq *sequence);
 
 /** @ghidraAddress USA: 0x80080e20 */
 s32 GetSequencePlayerState(ALCSPlayer *player);
 
 /** @ghidraAddress USA: 0x80083f68 */
-u32 alSeqGetTicks(ALSeq *sequence);
+s32 alSeqGetTicks(ALSeq *sequence);
 
 /** @ghidraAddress USA: 0x800888c0 */
 void ClearAudioSynthPlayers(ALSynth *synthesizer);

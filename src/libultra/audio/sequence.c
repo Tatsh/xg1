@@ -1,6 +1,6 @@
 #include "audio.h"
 
-u32 alCSeqGetTicks(ALCSeq *sequence) {
+s32 alCSeqGetTicks(ALCSeq *sequence) {
     return sequence->ticks;
 }
 
@@ -8,7 +8,7 @@ s32 GetSequencePlayerState(ALCSPlayer *player) {
     return player->state;
 }
 
-u32 alSeqGetTicks(ALSeq *sequence) {
+s32 alSeqGetTicks(ALSeq *sequence) {
     return sequence->ticks;
 }
 

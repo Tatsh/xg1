@@ -442,6 +442,9 @@
   "src/libultra/audio/seqgetloc.c": {
     "alSeqGetLoc": "0x80083f30"
   },
+  "src/libultra/audio/seqpostnext.c": {
+    "__postNextSeqEvent": "0x80082a70"
+  },
   "src/libultra/audio/seqsetloc.c": {
     "alSeqSetLoc": "0x80083f4c"
   },
