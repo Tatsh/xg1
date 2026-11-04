@@ -2902,3 +2902,29 @@ routines and 9,868 bytes. Native checks under undefined-behaviour
 sanitisation pass for 8,704 guarded updates, covering all padding-byte
 values, mixed initial data, adjacent light sets, exact colour and direction
 writes, and repeated initialisation. Actual RSP lighting remains untested.
+
+### Movable resource free-block statistics
+
+Disassembly of heap initialisation, both allocators, handle release,
+compaction, and permanent resource loading establishes the complete
+eight-byte free-block header. Its unsigned byte count includes the header;
+its next pointer links free extents in address order. Allocations reuse
+header storage as payload. No placeholder fields or payload arrays are
+required for the header type. N64 compiler assertions verify size,
+alignment, and both member offsets.
+
+`GetResourceHeapFreeSpaceStatistics` matches all 92 bytes with default GCC
+settings. The first candidate differed in the order of two loads; reversing
+the equivalent comparison operands reproduces the original order. A native
+check passes 109,760 cases, including empty lists, unsigned overflow,
+high-bit sizes, shared output pointers, outputs aliasing block-size fields,
+and unchanged links. Ghidra had no recorded callers for this routine.
+Instructions establish three unsigned output pointers and no return value.
+The verified header, global pointer, and signature were read back and saved
+in Ghidra. Strict matching verifies 214 routines and 9,960 bytes.
+
+The earlier combat-sound wrapper remains pending. Its object members at
+offsets 584 and 616 and the lifecycle helper's sentinel arguments require
+further caller and layout evidence before accepting a complete source
+declaration. Whole-game reconstruction and hardware execution remain
+unfinished.

@@ -20,6 +20,18 @@ typedef struct {
     ResourceHandleState state;
 } ResourceHandleEntry;
 
+typedef struct ResourceHeapFreeBlock {
+    /* The free extent includes this header. */
+    u32 size;
+    struct ResourceHeapFreeBlock *next;
+} ResourceHeapFreeBlock;
+
+/** @ghidraAddress USA: 0x8015c8c4 */
+extern ResourceHeapFreeBlock *g_pMovableResourceFreeBlockHead;
+
+/** @ghidraAddress USA: 0x80061580 */
+void GetResourceHeapFreeSpaceStatistics(u32 *total, u32 *largest, u32 *count);
+
 /** @ghidraAddress USA: 0x80157a10 */
 extern s32 g_nPendingResourceStreamDmaTransfers;
 

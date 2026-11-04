@@ -73,6 +73,7 @@ g_pResourceArchiveIndex = 0x80096218;
 g_nPendingResourceStreamDmaTransfers = 0x80157A10;
 g_adPiDmaCompletionQueue = 0x801676C8;
 g_pMovableResourceHandleEntries = 0x8015C8B8;
+g_pMovableResourceFreeBlockHead = 0x8015C8C4;
 g_qwGameRandomState = 0x80096050;
 g_nFrontendTransitionPhase = 0x8015C888;
 g_nFrontendTransitionOpacity = 0x8015C894;

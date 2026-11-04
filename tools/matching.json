@@ -126,7 +126,8 @@
   "src/common/resource.c": {
     "GetResourceDecodedSize": "0x80061628",
     "GetResourceHandleAllocationSize": "0x800615fc",
-    "GetResourceHandlePointer": "0x800615dc"
+    "GetResourceHandlePointer": "0x800615dc",
+    "GetResourceHeapFreeSpaceStatistics": "0x80061580"
   },
   "src/common/resourcestream.c": {
     "DrainResourceStreamTransfers": "0x80056d1c"
