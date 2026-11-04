@@ -429,6 +429,9 @@
     "_collectPVoices": "0x80085098",
     "_freePVoice": "0x80085060"
   },
+  "src/libultra/audio/voicevolume.c": {
+    "__vsVol": "0x800827a4"
+  },
   "src/libultra/gu/align.c": {
     "guAlign": "0x8007c5b0"
   },

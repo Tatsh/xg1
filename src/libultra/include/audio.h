@@ -354,6 +354,9 @@ struct ALSequenceVoice {
     u8 oscillatorFlags;
 };
 
+/** @ghidraAddress USA: 0x800827a4 */
+s16 __vsVol(ALSequenceVoice *voice, ALSeqPlayer *player);
+
 /** @ghidraAddress USA: 0x80082a00 */
 void __unmapVoice(ALSeqPlayer *player, ALVoice *voice);
 

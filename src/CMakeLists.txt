@@ -68,7 +68,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/audio/synsetpitch.c libultra/audio/synsetpan.c
                 libultra/audio/synstopvoice.c
                 libultra/audio/unlink.c libultra/audio/unmapvoice.c libultra/audio/voiceeventdelay.c
-                libultra/audio/voicepan.c libultra/audio/voicequeue.c
+                libultra/audio/voicepan.c libultra/audio/voicequeue.c libultra/audio/voicevolume.c
                 libultra/gu/align.c libultra/gu/coss.c libultra/gu/lookat.c
                 libultra/gu/lookatreflect.c
                 libultra/gu/mtxcatl.c libultra/gu/mtxident.c
@@ -125,6 +125,7 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/auxbusnew
                             libultra/audio/unlink.c libultra/audio/unmapvoice.c
                             libultra/audio/voiceeventdelay.c
                             libultra/audio/voicepan.c libultra/audio/voicequeue.c
+                            libultra/audio/voicevolume.c
                             libultra/gu/coss.c libultra/gu/mtxcatl.c libultra/gu/mtxident.c
                             libultra/gu/sins.c
                             libultra/gu/scalef.c libultra/gu/translatef.c

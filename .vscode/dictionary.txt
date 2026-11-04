@@ -260,6 +260,7 @@ viswapbuf
 voiceeventdelay
 voicepan
 voicequeue
+voicevolume
 werror
 wextra
 wideformat
