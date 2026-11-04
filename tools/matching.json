@@ -479,6 +479,9 @@
   "src/libultra/os/resetglobalintmask.c": {
     "__osResetGlobalIntMask": "0x80091520"
   },
+  "src/libultra/os/seteventmesg.c": {
+    "osSetEventMesg": "0x8007f7e0"
+  },
   "src/libultra/os/setglobalintmask.c": {
     "__osSetGlobalIntMask": "0x80091580"
   },

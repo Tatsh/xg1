@@ -70,7 +70,8 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/libc/copy.c libultra/libc/copyend.c libultra/libc/ll.c
                 libultra/libc/sprintf.c libultra/libc/strchr.c libultra/libc/strlen.c
                 libultra/os/createmesgqueue.c libultra/os/dequeuethread.c libultra/os/getthreadpri.c
-                libultra/os/resetglobalintmask.c libultra/os/setglobalintmask.c
+                libultra/os/resetglobalintmask.c libultra/os/seteventmesg.c
+                libultra/os/setglobalintmask.c
                 libultra/vi/visety.c libultra/vi/viswapbuf.c)
 set_source_files_properties(libultra/audio/allocparam.c libultra/audio/auxbusnew.c
                             libultra/audio/busparam.c libultra/audio/mainbusnew.c

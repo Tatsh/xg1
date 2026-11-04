@@ -146,6 +146,7 @@ seqgetloc
 seqsetloc
 serialevent
 setchannelinstrument
+seteventmesg
 setglobalintmask
 setjmp
 sgidefs

@@ -90,6 +90,7 @@ typedef struct {
 typedef struct OSMesgQueue OSMesgQueue;
 
 typedef void *OSMesg;
+typedef u32 OSEvent;
 
 struct OSMesgQueue {
     OSThread *mtQueue;
@@ -99,6 +100,17 @@ struct OSMesgQueue {
     s32 msgCount;
     OSMesg *msg;
 };
+
+typedef struct __OSEventState {
+    OSMesgQueue *messageQueue;
+    OSMesg message;
+} __OSEventState;
+
+/** @ghidraAddress USA: 0x8015f588 */
+extern __OSEventState g_adOsEventStates[];
+
+/** @ghidraAddress USA: 0x8007f7e0 */
+void osSetEventMesg(OSEvent event, OSMesgQueue *queue, OSMesg message);
 
 /** @ghidraAddress USA: 0x8009a5f8 */
 extern OSThreadQueueTail g_adOsThreadTail;
