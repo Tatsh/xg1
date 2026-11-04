@@ -54,7 +54,8 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/audio/voicepan.c libultra/audio/voicequeue.c
                 libultra/gu/align.c libultra/gu/coss.c libultra/gu/mtxcatl.c libultra/gu/mtxident.c
                 libultra/gu/mtxxfml.c
-                libultra/gu/perspective.c libultra/gu/rotate.c libultra/gu/rotaterpy.c
+                libultra/gu/ortho.c libultra/gu/perspective.c libultra/gu/position.c
+                libultra/gu/rotate.c libultra/gu/rotaterpy.c
                 libultra/gu/scale.c libultra/gu/scalef.c libultra/gu/translatef.c
                 libultra/io/aidevicebusy.c libultra/io/contgetquery.c
                 libultra/io/picreateaccessqueue.c libultra/io/pigetaccess.c
@@ -102,7 +103,8 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/auxbusnew
                             PROPERTIES XG1_IDO_OPTIMIZATION -O2)
 set_source_files_properties(libultra/libc/copy.c PROPERTIES XG1_IDO_OPTIMIZATION -O2
                                                           XG1_IDO_OPTIONS "-Wo,-loopunroll,0")
-set_source_files_properties(libultra/gu/align.c libultra/gu/perspective.c libultra/gu/rotate.c
+set_source_files_properties(libultra/gu/align.c libultra/gu/ortho.c
+                            libultra/gu/perspective.c libultra/gu/position.c libultra/gu/rotate.c
                             libultra/gu/rotaterpy.c libultra/gu/scale.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 set_source_files_properties(libultra/audio/cspsetbank.c libultra/audio/cspsetchlpriority.c

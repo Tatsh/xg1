@@ -9,6 +9,32 @@ void guAlignF(f32 matrix[4][4], f32 angle, f32 x, f32 y, f32 z);
 /** @ghidraAddress USA: 0x8007c5b0 */
 void guAlign(u32 matrix[16], f32 angle, f32 x, f32 y, f32 z);
 
+/** @ghidraAddress USA: 0x8007d570 */
+void guOrthoF(f32 matrix[4][4],
+              f32 left,
+              f32 right,
+              f32 bottom,
+              f32 top,
+              f32 nearPlane,
+              f32 farPlane,
+              f32 scale);
+
+/** @ghidraAddress USA: 0x8007d6c4 */
+void guOrtho(u32 matrix[16],
+             f32 left,
+             f32 right,
+             f32 bottom,
+             f32 top,
+             f32 nearPlane,
+             f32 farPlane,
+             f32 scale);
+
+/** @ghidraAddress USA: 0x8007e0c0 */
+void guPositionF(f32 matrix[4][4], f32 roll, f32 pitch, f32 yaw, f32 scale, f32 x, f32 y, f32 z);
+
+/** @ghidraAddress USA: 0x8007e270 */
+void guPosition(u32 matrix[16], f32 roll, f32 pitch, f32 yaw, f32 scale, f32 x, f32 y, f32 z);
+
 /** @ghidraAddress USA: 0x8007d730 */
 void guPerspectiveF(f32 matrix[4][4],
                     u16 *normalization,
