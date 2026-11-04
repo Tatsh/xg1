@@ -69,6 +69,12 @@ f32 SquareRootFloat(f32 value);
 /** @ghidraAddress USA: 0x8007d158 */
 void guMtxL2F(f32 destination[4][4], const u32 source[16]);
 
+/** @ghidraAddress USA: 0x8007d210 */
+void guMtxXFMF(f32 matrix[4][4], f32 x, f32 y, f32 z, f32 *outX, f32 *outY, f32 *outZ);
+
+/** @ghidraAddress USA: 0x8007d420 */
+void guMtxXFML(const u32 matrix[16], f32 x, f32 y, f32 z, f32 *outX, f32 *outY, f32 *outZ);
+
 /** @ghidraAddress USA: 0x8007d2b0 */
 void guMtxCatF(f32 first[4][4], f32 second[4][4], f32 destination[4][4]);
 

@@ -345,6 +345,9 @@
   "src/libultra/gu/mtxident.c": {
     "guMtxIdent": "0x8007d128"
   },
+  "src/libultra/gu/mtxxfml.c": {
+    "guMtxXFML": "0x8007d420"
+  },
   "src/libultra/gu/perspective.c": {
     "guPerspective": "0x8007d960"
   },

@@ -103,6 +103,7 @@ mktemp
 modelview
 mtxcatl
 mtxident
+mtxxfml
 nege
 neighbor
 neighboring
@@ -237,6 +238,8 @@ widestring
 wiswa
 worktrees
 writeback
+xfmf
+xfml
 xrefs
 yscale
 zizmor

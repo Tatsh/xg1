@@ -3064,3 +3064,23 @@ adjacent packets. Strict matching verifies 221 routines and 10,576 bytes.
 The flush helper remains unreconstructed; native checks use a controlled
 replacement to verify cleanup around its call. Actual RDP execution
 remains untested.
+
+### Fixed-point matrix vector-transform wrapper
+
+`guMtxXFML` matches all 96 bytes under IDO `-O2`. The routine converts a
+fixed-point matrix into a local 4-by-4 float matrix and forwards three
+scalar inputs and three output pointers to `guMtxXFMF`. All five recorded
+call sites agree with the seven-argument ABI. Existing Ghidra signatures
+for the wrapper and float transform already agree with instructions.
+
+The initial IDO `-O1` candidate differed in argument-load scheduling.
+Both `-O2` and `-O3` reproduce the complete function; the unit uses `-O2`
+with the other recovered matrix helpers. Native checks under
+undefined-behaviour sanitisation pass 6,144 cases with controlled helper
+replacements. Coverage includes the complete temporary matrix, conversion
+before transformation, unchanged source words, exact scalar bit patterns,
+signed zeros, subnormals, infinities, NaNs, aliased output pointers, and
+adjacent output guards. The two helper bodies remain unreconstructed;
+native forwarding checks do not verify their matrix arithmetic. Strict
+matching verifies 222 routines and 10,672 bytes. Hardware execution
+remains untested.
