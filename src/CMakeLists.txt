@@ -17,7 +17,7 @@ add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c commo
                       n64/interrupt.c n64/mfs.c n64/mfsread.c n64/pibyte.c)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(common/framebuffertransition.c common/frontendexit.c
-                              common/frontendstartup.c common/racermodel.c
+                              common/frontendstartup.c common/menu.c common/racermodel.c
                               common/raceresults.c common/racerflash.c
                               PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")

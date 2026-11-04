@@ -2149,3 +2149,30 @@ untouched compiler output, with and without `-O2`, also differs and is
 not a production build path. These candidates remain in `.wiswa-ci/`.
 No instruction bytes, matching rules, or compiler settings were altered
 to accept the unresolved routine.
+
+### Menu-screen presence lookup
+
+`IsMenuScreenPresent` compares a descriptor pointer with each layer's
+descriptor and returns one on the first match, otherwise zero. Controller
+Pak and results-menu callers test that result before their screen operations.
+The loop compares its unsigned index against an unsigned menu-count value.
+A negative count therefore permits scanning until an early match, rather
+than immediately returning zero. Source preserves that behaviour using
+the already complete twelve-byte `MenuScreenLayer` type.
+
+The earlier 84-byte probe used a loop offset plus a relocated indexed
+load. Applying the existing frontend `-fforce-addr` option to the menu
+unit hoists the layer-array address and produces the original 80 bytes.
+Every previously reconstructed function in that unit still matches.
+Strict matching verifies 189 routines and 7,836 bytes. Ghidra's previously
+undefined signature now has its integer boolean result and descriptor
+pointer parameter; the correction was read back and the program saved.
+
+Native checks under undefined-behaviour sanitisation cover 6,561 layer
+configurations, all counts from zero through eight, and four descriptor
+queries, totalling 236,196 cases. They verify duplicate and null descriptors,
+missing descriptors, empty stacks, unchanged counts, and unchanged complete
+layer records. Two negative-count checks find a descriptor in the last valid
+layer, and a final empty-stack check also passes. A negative-count scan without
+a matching descriptor would exceed valid storage and remains untested. Original instructions
+and matching checks were preserved.

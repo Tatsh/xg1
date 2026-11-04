@@ -9,6 +9,9 @@ typedef struct {
     s32 updateFrameCount;
 } MenuScreenLayer;
 
+/** @ghidraAddress USA: 0x8005e754 */
+s32 IsMenuScreenPresent(void *descriptor);
+
 /** @ghidraAddress USA: 0x8005f114 */
 void InitializeMenuFadeTransition(void);
 

@@ -75,6 +75,7 @@
     "GetMenuLocalizationIdentifier": "0x8005d830",
     "GetMenuScreenCount": "0x8005e80c",
     "InitializeMenuFadeTransition": "0x8005f114",
+    "IsMenuScreenPresent": "0x8005e754",
     "SetMenuTransitionParameters": "0x8005f9f4"
   },
   "src/common/menuhooks.c": {
