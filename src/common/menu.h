@@ -20,6 +20,9 @@ enum {
 /** @ghidraAddress USA: 0x8005e690 */
 void RequestMenuScreenClose(void *descriptor);
 
+/** @ghidraAddress USA: 0x8005f0a4 */
+void AdvanceMenuScreenCloseCountdowns(void);
+
 /** @ghidraAddress USA: 0x8005e7a4 */
 s32 IsFrontendScreenClosing(void *descriptor);
 

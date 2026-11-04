@@ -70,6 +70,8 @@ struct MenuEntry {
 
 enum { MENU_ENTRY_SELECTED = 1, MENU_ENTRY_NOT_FOUND = -1 };
 
+enum { MENU_ENTRY_EVENT_RELEASE = 1 };
+
 enum { MENU_ENTRY_DIRECTION_REJECTED = 0x7fffffff, MENU_ENTRY_OFF_AXIS_WEIGHT = 4 };
 
 /** @ghidraAddress USA: 0x8006f1f8 */
@@ -78,7 +80,10 @@ s32 GetSelectedMenuEntryIndex(const MenuEntry *entries);
 /** @ghidraAddress USA: 0x8006f230 */
 void SelectMenuEntryByIndex(MenuEntry *entries, s32 index);
 
-/** @ghidraAddress USA: 0x8006f390 */
+/**
+ * Screen context is ignored; entry callbacks receive null.
+ * @ghidraAddress USA: 0x8006f390
+ */
 void ReleaseMenuEntryCallbacks(MenuEntry *entries, void *context);
 
 /** @ghidraAddress USA: 0x8007052c */

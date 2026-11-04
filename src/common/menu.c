@@ -2,6 +2,20 @@
 
 #include "random.h"
 
+void AdvanceMenuScreenCloseCountdowns(void) {
+    u32 index;
+
+    for (index = 0; index < (u32)g_nMenuScreenCount; index++) {
+        if (g_adFrontendScreenLayers[index].flags & MENU_SCREEN_CLOSE_REQUESTED) {
+            if (g_adFrontendScreenLayers[index].updateFrameCount <= 0) {
+                g_adFrontendScreenLayers[index].flags |= MENU_SCREEN_REMOVAL_PENDING;
+            } else {
+                g_adFrontendScreenLayers[index].updateFrameCount--;
+            }
+        }
+    }
+}
+
 s32 IsFrontendScreenClosing(void *descriptor) {
     u32 index;
 

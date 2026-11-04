@@ -77,6 +77,7 @@
     "SaveHeapCheckpoint": "0x8004d314"
   },
   "src/common/menu.c": {
+    "AdvanceMenuScreenCloseCountdowns": "0x8005f0a4",
     "FocusMenuScreen": "0x8005e6f4",
     "GetCurrentMenuScreen": "0x8005e8dc",
     "GetFocusedMenuScreen": "0x8005e910",
@@ -93,6 +94,7 @@
   },
   "src/common/menuentry.c": {
     "GetSelectedMenuEntryIndex": "0x8006f1f8",
+    "ReleaseMenuEntryCallbacks": "0x8006f390",
     "ScoreCardinalMenuCandidateDown": "0x800705fc",
     "ScoreCardinalMenuCandidateLeft": "0x80070594",
     "ScoreCardinalMenuCandidateRight": "0x8007052c",
