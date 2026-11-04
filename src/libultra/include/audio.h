@@ -29,10 +29,23 @@ void alLink(ALLink *link, ALLink *after);
 /** @ghidraAddress USA: 0x80080260 */
 void alUnlink(ALLink *link);
 
-/* shortcut: structures without a recovered total size are prefixes, extend before allocation. */
 typedef struct {
-    u8 unknown[12]; /* +0x00 */
+    u32 trackOffsets[16];
+    u32 ticksPerQuarterNote;
+} ALCSeqData;
+
+typedef struct {
+    ALCSeqData *data;
+    u32 activeTrackMask;
+    f32 quarterNotesPerTick;
     u32 ticks;
+    u32 lastDeltaTicks;
+    s32 subtractPreviousDelta;
+    u8 *trackCursors[16];
+    u8 *backReferenceCursors[16];
+    u8 backReferenceBytesRemaining[16];
+    u8 runningStatus[16];
+    u32 trackDeltaTicks[16];
 } ALCSeq;
 
 typedef struct {
@@ -218,6 +231,7 @@ typedef struct {
     u8 unknownTail[16]; /* +0x44: full player size is 84 bytes. */
 } ALSndPlayer;
 
+/* shortcut: only the accessed voice prefix is recovered, extend before allocation. */
 struct ALVoice {
     u8 unknown[22]; /* +0x00 */
     s16 priority;

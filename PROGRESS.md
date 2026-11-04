@@ -1702,3 +1702,42 @@ The 48-byte MIDI word reader remains pending. A signed-halfword local with
 the shift in the second assignment reproduces its instruction count at
 IDO `-O2` and `-O3`, but temporary register allocation still differs. The
 unsigned local forms remain oversized. These probes are not source matches.
+
+### Complete compressed-sequence state
+
+The compressed-sequence prefix is now the complete 248-byte `ALCSeq`, with
+semantic fields throughout. `alCSeqNew` stores the data pointer, clears the
+active-track mask and accumulated timing, sets the previous-delta flag, and
+initialises sixteen track states. It derives each active cursor from the
+data base and the corresponding 32-bit track offset. Its reciprocal division
+is stored as quarter notes per tick at offset eight. The marker scanner
+uses a 248-byte local sequence immediately before its event buffer.
+
+`ReadCompressedSequenceTrackByte` establishes both cursor arrays and the
+sixteen remaining-byte counters. Byte `0xfe` starts a backward reference;
+a second `0xfe` escapes the byte. A reference stores its cursor at the main
+cursor minus the encoded displacement minus four, consumes bytes through
+that cursor, and decrements the selected byte counter. This is real decoder
+state rather than padding. Event decoding establishes the per-track running
+status array. The event scanner and next-delta helper subtract the previous
+elapsed delta from active track deltas when the flag is set; look-ahead then
+clears the flag to prevent a second subtraction. Position capture and restore
+copy both cursor arrays, both byte arrays, and all sixteen track deltas.
+
+The complete 68-byte `ALCSeqData` has sixteen unsigned track offsets followed
+by unsigned ticks per quarter note. All sixteen sequence headers in the
+hash-verified USA ROM have division 384. Every nonzero offset is at least
+68 and below its sequence length; active-track counts range from two to
+twelve. These are data offsets, not CPU pointers. Ghidra already had the
+verified full sequence and data-header layouts; both were inspected and
+preserved. No unresolved field was relabelled as padding.
+
+N64 assertions verify every field offset and both sizes. Native checks under
+undefined-behaviour sanitisation verify tick retrieval across unsigned
+extremes and preserve the entire sequence plus allocation guards. The voice
+type remains an incomplete prefix and retains its allocation warning.
+Existing reconstructed code still requires byte comparison after this header
+change; the larger decoder and constructor bodies remain unmatched.
+
+The subsequent full byte comparison passes all 168 routines and 6,380 bytes
+with the completed types. Formatting, QA, and the host build also pass.
