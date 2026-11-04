@@ -1,5 +1,23 @@
 #include "sprite.h"
 
+void BeginSpriteRendering(Gfx **displayList) {
+    gSPDisplayList((*displayList)++, g_adSpriteDrawingSetupDisplayList);
+    g_pCachedSpritePalette = 0;
+    g_nSpriteQuadBatchEnabled = 0;
+    g_nSpriteQuadBatchArgument = 0;
+}
+
+void RenderSpriteWithAxisScales(Gfx **displayList,
+                                const SpriteFrame *frames,
+                                u32 frameIndex,
+                                s16 x,
+                                s16 y,
+                                u32 scaleXFixed16,
+                                u32 scaleYFixed16) {
+    RenderScaledTiledSpriteFrame(
+        displayList, frames, frameIndex, x, y, scaleXFixed16, scaleYFixed16, 0);
+}
+
 void RenderSpriteWithUniformScale(
     Gfx **displayList, const SpriteFrame *frames, u32 frameIndex, s16 x, s16 y, u32 scaleFixed16) {
     RenderScaledTiledSpriteFrame(

@@ -143,7 +143,9 @@
     "AdvanceSpinningTrackEffect": "0x8010401c"
   },
   "src/common/sprite.c": {
+    "BeginSpriteRendering": "0x80064ae8",
     "EndSpriteRendering": "0x80064b28",
+    "RenderSpriteWithAxisScales": "0x80066038",
     "RenderSpriteWithUniformScale": "0x80066078"
   },
   "src/common/stringutil.c": {
@@ -312,5 +314,8 @@
   },
   "src/n64/mfsread.c": {
     "ReadMfsCmdReg": "0x80075170"
+  },
+  "src/n64/pibyte.c": {
+    "ReadPiMappedByte": "0x800751f4"
   }
 }

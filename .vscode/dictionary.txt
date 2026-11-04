@@ -97,6 +97,7 @@ numpydoc
 objcopy
 packedgeometry
 persp
+pibyte
 pigetcmdq
 pirelaccess
 preapproved

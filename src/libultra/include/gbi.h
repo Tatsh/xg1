@@ -11,11 +11,19 @@ typedef union Gfx {
     u64 forceStructureAlignment;
 } Gfx;
 
+#define G_DL 0x06
 #define G_RDPPIPESYNC 0xE7
 #define G_SETOTHERMODE_H 0xBA
 #define G_MDSFT_TEXTPERSP 19
 #define G_TP_NONE 0
 #define G_TP_PERSP (1U << G_MDSFT_TEXTPERSP)
+
+#define gSPDisplayList(packet, list)                                                               \
+    do {                                                                                           \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = (u32)G_DL << 24;                                                            \
+        _g->words.w1 = (u32)(unsigned long)(list);                                                 \
+    } while (0)
 
 #define gDPPipeSync(packet)                                                                        \
     do {                                                                                           \

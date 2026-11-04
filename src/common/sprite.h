@@ -5,6 +5,30 @@
 
 typedef struct SpriteFrame SpriteFrame;
 
+/** @ghidraAddress USA: 0x80096600 */
+extern Gfx g_adSpriteDrawingSetupDisplayList[7];
+
+/** @ghidraAddress USA: 0x8015d358 */
+extern u16 *g_pCachedSpritePalette;
+
+/** @ghidraAddress USA: 0x8015d35c */
+extern s32 g_nSpriteQuadBatchEnabled;
+
+/** @ghidraAddress USA: 0x8015d360 */
+extern s32 g_nSpriteQuadBatchArgument;
+
+/** @ghidraAddress USA: 0x80064ae8 */
+void BeginSpriteRendering(Gfx **displayList);
+
+/** @ghidraAddress USA: 0x80066038 */
+void RenderSpriteWithAxisScales(Gfx **displayList,
+                                const SpriteFrame *frames,
+                                u32 frameIndex,
+                                s16 x,
+                                s16 y,
+                                u32 scaleXFixed16,
+                                u32 scaleYFixed16);
+
 /** @ghidraAddress USA: 0x80064c94 */
 void RenderScaledTiledSpriteFrame(Gfx **displayList,
                                   const SpriteFrame *frames,

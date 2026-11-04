@@ -1421,3 +1421,46 @@ Attachment checks cover both entries, descriptor selection, load-before-store
 ordering, null roots, and preservation of every other racer byte. The native
 checks pass under undefined-behaviour sanitisation. Whole-ROM reconstruction
 remains incomplete.
+
+### Sprite setup, independent scales, and PI byte reads
+
+`BeginSpriteRendering` emits a display-list call to the seven-command setup
+list at `0x80096600`, advances the packet cursor once, and clears the cached
+palette pointer and both quad-mode words. The setup list ends at `0x80096630`.
+The new SDK-style `gSPDisplayList` macro evaluates both arguments once and
+stores the N64 pointer representation in the second packet word. The cached
+palette points to sixteen-bit palette data. The quad-mode test selects menu
+batching, and the renderer flushes a completed batch after each sprite frame.
+
+The word at `0x8015d360` stores the second argument of
+`EnableBatchedSpriteQuadDrawing`; setup and rectangle mode clear it. Only those
+three writes were found in the captured assembly. The former flag identifier
+was not supported by a reader or bit operation. Source and Ghidra now identify
+the stored batch argument without asserting flag meanings. Its application
+semantics remain unresolved, and the next search must consider indirect
+consumers or evidence that the option was unused in this build. Explicit
+stores prove real storage; the word was not removed as padding.
+
+`RenderSpriteWithAxisScales` forwards independent unsigned 16.16 scales and
+clears the intensity-only flag. Signed sixteen-bit coordinates use the same
+argument locations as the uniform wrapper, including stack offset `0x12` for
+the fifth argument. The unused source frame layout remains forward-declared;
+the wrapper does not allocate or stride incomplete frame objects.
+
+`ReadPiMappedByte` aligns its address down to four bytes, calls the existing
+PI-status-aware word reader once, and extracts the selected big-endian byte.
+Native pointer arithmetic uses `unsigned long` before conversion to the word
+pointer, preserving host pointer width and the original 32-bit N64 operation.
+The new unit uses the default assembler setting, preserving the original
+return sequence. No original compilation-unit grouping has been established.
+
+All 149 reconstructed functions match exactly, totalling 5,116 bytes. Native
+checks verify exact setup packet words, cursor advance, state resets, packet
+guards, and single evaluation of both macro arguments. Forwarding checks cover
+signed coordinate extremes and independent scale and index bits. PI checks
+exercise every byte value at all four offsets, the aligned word address, and
+one word-reader call per byte. The initial fixtures failed compilation because
+GCC diagnosed local addresses stored in fixture globals. Static fixture
+lifetimes resolve the diagnostics; the unchanged production routines then pass
+under undefined-behaviour sanitisation. Ghidra list types, globals, prototypes,
+and argument storage were corrected. PI and RDP hardware remain untested.
