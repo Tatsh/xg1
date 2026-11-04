@@ -2945,3 +2945,34 @@ Coverage includes every start/end pair in six source/destination placements,
 exact whole-buffer writes, and null sources for every empty or reversed
 range. Strict matching verifies 215 routines and 10,052 bytes. Hardware
 execution and the remaining game routines remain unverified.
+
+### SDK byte checksum and signed division
+
+`__osSumcalc` matches all 92 bytes with default IDO settings. Its three
+call sites in `__osPfsRWInode` and `__osBlockSum` verify a byte pointer,
+signed byte count, and unsigned sixteen-bit result. Nonpositive counts
+return zero without reading data. An initial cast-based candidate produced
+88 bytes under IDO `-O1`; `-O0` produced 116 bytes, and `-O2` and `-O3`
+produced 124 bytes. The explicit low-sixteen-bit mask reproduces the
+original 32-bit reload and mask instructions under `-O1`.
+
+Native checks under undefined-behaviour sanitisation pass 524,805 checksum
+cases. Coverage includes every repeated byte value, random data, every
+prefix length through 1,024 bytes, checksum wraparound, unchanged source
+buffers, and null sources for nonpositive counts including `INT_MIN`.
+
+`__ll_div` matches all 92 bytes in the existing IDO MIPS III arithmetic
+unit. Ordinary signed division reproduces the compiler's zero-divisor and
+minimum-value overflow traps and its two-register return. The caller at
+`0x80093100` forwards two full-width operands and consumes both result
+words. Existing Ghidra signatures for both SDK functions already agree
+with disassembly. No metadata correction was required. Strict matching
+verifies 217 routines and 10,236 bytes. Division traps were verified in
+compiled instructions, not executed on N64 hardware.
+
+The 92-byte menu selector remains pending. Ghidra's `MenuEntry` currently
+comprises a wholly unrecovered 52-byte range. The selector reads the
+terminator word at offset zero and modifies selection bit zero in the
+halfword at offset 38. Next inspect entry construction, callbacks, and
+rendering to recover every member before accepting array traversal with
+the complete record type. No placeholder record was added to source.

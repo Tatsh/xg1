@@ -417,6 +417,9 @@
   "src/libultra/io/sptaskyield.c": {
     "osSpTaskYield": "0x80089570"
   },
+  "src/libultra/io/sumcalc.c": {
+    "__osSumcalc": "0x8008b9e0"
+  },
   "src/libultra/libc/copy.c": {
     "CopyBytesForward": "0x80092100"
   },
@@ -424,6 +427,7 @@
     "CopyBytesAndReturnEnd": "0x80092080"
   },
   "src/libultra/libc/ll.c": {
+    "__ll_div": "0x80091ecc",
     "__ll_lshift": "0x80091e64",
     "__ll_mul": "0x80091f28",
     "__ll_rshift": "0x80092054",

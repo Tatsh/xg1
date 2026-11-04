@@ -18,6 +18,9 @@ void __osContGetInitData(u8 *presentMask, OSContStatus *status);
 /** @ghidraAddress USA: 0x8008a494 */
 void osContGetQuery(OSContStatus *status);
 
+/** @ghidraAddress USA: 0x8008b9e0 */
+u16 __osSumcalc(const u8 *data, s32 length);
+
 #define SP_STATUS_REG (*(volatile u32 *)0xA4040010)
 #define SI_STATUS_REG (*(volatile u32 *)0xA4800018)
 #define AI_STATUS_REG (*(volatile u32 *)0xA450000C)

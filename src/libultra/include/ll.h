@@ -18,6 +18,9 @@ s64 __ll_lshift(s64 value, s64 amount);
 /** @ghidraAddress USA: 0x80091e90 */
 u64 __ull_rem_80091E90(u64 value, u64 divisor);
 
+/** @ghidraAddress USA: 0x80091ecc */
+s64 __ll_div(s64 value, s64 divisor);
+
 /** @ghidraAddress USA: 0x80091f28 */
 s64 __ll_mul(s64 first, s64 second);
 

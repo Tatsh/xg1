@@ -109,6 +109,7 @@ noblock
 nonblocking
 nonempty
 nonnegative
+nonpositive
 nonzero
 noone
 noreorder
@@ -203,6 +204,7 @@ strchr
 stringutil
 subalign
 subnormals
+sumcalc
 syms
 symtab
 synaddplayer
