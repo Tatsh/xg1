@@ -57,9 +57,14 @@ evtqnew
 evtqnext
 extraout
 extremeg
+fbcoef
+fccoef
 fcntl
+fcvec
 ffast
+ffcoef
 fforce
+fgain
 filternew
 fontheight
 foxundermoon
@@ -142,6 +147,7 @@ pigetaccess
 pigetcmdq
 pirawread
 pirelaccess
+polef
 popmtx
 preapproved
 pycache
@@ -169,7 +175,11 @@ rodata
 romdma
 rotaterpy
 rpyf
+rsdelta
+rsgain
 rshift
+rsinc
+rsval
 savenew
 saveparam
 savepull

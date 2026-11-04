@@ -579,6 +579,23 @@ ALFxRef *alSynAllocFX(ALSynth *synthesizer, s16 bus, ALSynConfig *configuration,
 typedef s16 ADPCM_STATE[16];
 typedef s16 RESAMPLE_STATE[16];
 typedef s16 ENVMIX_STATE[40];
+typedef s16 POLEF_STATE[4];
+
+enum { AL_LOWPASS_COEFFICIENT_COUNT = 16 };
+
+typedef struct {
+    s16 fc;
+    s16 fgain;
+    union {
+        s16 fccoef[AL_LOWPASS_COEFFICIENT_COUNT];
+        s64 force_aligned;
+    } fcvec;
+    POLEF_STATE *fstate;
+    s32 first;
+} ALLowPass;
+
+/** @ghidraAddress USA: 0x800859a0 */
+void InitializeEffectLowPassCoefficients(ALLowPass *filter);
 
 typedef struct {
     u32 start;
@@ -612,6 +629,20 @@ typedef struct {
     ALVoiceUpdate *controlTail;
     s32 motion;
 } ALResampler;
+
+struct ALDelay {
+    u32 input;
+    u32 output;
+    s16 ffcoef;
+    s16 fbcoef;
+    s16 gain;
+    f32 rsinc;
+    f32 rsval;
+    s32 rsdelta;
+    f32 rsgain;
+    ALLowPass *lp;
+    ALResampler *rs;
+};
 
 /** @ghidraAddress USA: 0x800857cc */
 void alResampleNew(ALResampler *resampler, ALHeap *heap);

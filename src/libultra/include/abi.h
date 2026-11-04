@@ -17,6 +17,7 @@ typedef union Acmd {
 #define A_SETBUFF 8
 #define A_INTERLEAVE 13
 #define A_MAIN 0
+#define A_INIT 0x01
 
 #define aSetBuffer(packet, flags, input, output, count)                                            \
     {                                                                                              \
