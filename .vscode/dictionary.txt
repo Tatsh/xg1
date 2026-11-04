@@ -170,9 +170,12 @@ sirelaccess
 sndp
 sndpdeallocate
 sndpgetstate
+sndpsetfxmix
+sndpsetpan
 sndpsetpitch
 sndpsetpriority
 sndpsetsound
+sndpsetvol
 sndpstop
 spdevicebusy
 spgetstatus

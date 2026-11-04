@@ -189,7 +189,13 @@ enum {
     AL_SEQP_STOPPING_EVT = 17
 };
 
-enum { AL_SOUND_STOP_EVT = 1, AL_SOUND_PITCH_EVT = 4 };
+enum {
+    AL_SOUND_STOP_EVT = 1,
+    AL_SOUND_PAN_EVT = 2,
+    AL_SOUND_VOLUME_EVT = 3,
+    AL_SOUND_PITCH_EVT = 4,
+    AL_SOUND_EFFECT_MIX_EVT = 8
+};
 
 typedef struct {
     ALLink freeList;
@@ -524,6 +530,15 @@ void alSndpStop(ALSndPlayer *player);
 
 /** @ghidraAddress USA: 0x80084e50 */
 void alSndpSetPitch(ALSndPlayer *player, f32 pitch);
+
+/** @ghidraAddress USA: 0x80084ee0 */
+void alSndpSetVol(ALSndPlayer *player, s16 volume);
+
+/** @ghidraAddress USA: 0x80084f40 */
+void alSndpSetPan(ALSndPlayer *player, u8 pan);
+
+/** @ghidraAddress USA: 0x80084fa0 */
+void alSndpSetFXMix(ALSndPlayer *player, u8 effectMix);
 
 /** @ghidraAddress USA: 0x80088e30 */
 void alSynSetPriority(ALSynth *synthesizer, ALVoice *voice, s16 priority);

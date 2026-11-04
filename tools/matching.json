@@ -277,6 +277,12 @@
   "src/libultra/audio/sndpgetstate.c": {
     "alSndpGetState": "0x80084e30"
   },
+  "src/libultra/audio/sndpsetfxmix.c": {
+    "alSndpSetFXMix": "0x80084fa0"
+  },
+  "src/libultra/audio/sndpsetpan.c": {
+    "alSndpSetPan": "0x80084f40"
+  },
   "src/libultra/audio/sndpsetpitch.c": {
     "alSndpSetPitch": "0x80084e50"
   },
@@ -285,6 +291,9 @@
   },
   "src/libultra/audio/sndpsetsound.c": {
     "alSndpSetSound": "0x80084d50"
+  },
+  "src/libultra/audio/sndpsetvol.c": {
+    "alSndpSetVol": "0x80084ee0"
   },
   "src/libultra/audio/sndpstop.c": {
     "alSndpStop": "0x80084de0"
@@ -318,6 +327,9 @@
   },
   "src/libultra/gu/mtxident.c": {
     "guMtxIdent": "0x8007d128"
+  },
+  "src/libultra/gu/perspective.c": {
+    "guPerspective": "0x8007d960"
   },
   "src/libultra/gu/rotate.c": {
     "guRotate": "0x8007db54"

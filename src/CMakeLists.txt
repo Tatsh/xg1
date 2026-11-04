@@ -41,13 +41,14 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/audio/seqfilenew.c libultra/audio/setchannelinstrument.c
                 libultra/audio/seqgetloc.c
                 libultra/audio/seqsetloc.c libultra/audio/sndpdeallocate.c libultra/audio/sndpgetstate.c
+                libultra/audio/sndpsetfxmix.c libultra/audio/sndpsetpan.c
                 libultra/audio/sndpsetpitch.c libultra/audio/sndpsetpriority.c
-                libultra/audio/sndpsetsound.c libultra/audio/sndpstop.c
+                libultra/audio/sndpsetsound.c libultra/audio/sndpsetvol.c libultra/audio/sndpstop.c
                 libultra/audio/synaddplayer.c libultra/audio/synsetpriority.c
                 libultra/audio/unlink.c libultra/audio/voiceeventdelay.c
                 libultra/audio/voicepan.c libultra/audio/voicequeue.c
                 libultra/gu/align.c libultra/gu/coss.c libultra/gu/mtxcatl.c libultra/gu/mtxident.c
-                libultra/gu/rotate.c libultra/gu/rotaterpy.c
+                libultra/gu/perspective.c libultra/gu/rotate.c libultra/gu/rotaterpy.c
                 libultra/gu/scale.c libultra/gu/scalef.c libultra/gu/translatef.c
                 libultra/io/aidevicebusy.c libultra/io/contgetquery.c
                 libultra/io/picreateaccessqueue.c libultra/io/pigetaccess.c
@@ -89,12 +90,14 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/auxbusnew
                             PROPERTIES XG1_IDO_OPTIMIZATION -O2)
 set_source_files_properties(libultra/libc/copy.c PROPERTIES XG1_IDO_OPTIMIZATION -O2
                                                           XG1_IDO_OPTIONS "-Wo,-loopunroll,0")
-set_source_files_properties(libultra/gu/align.c libultra/gu/rotate.c
+set_source_files_properties(libultra/gu/align.c libultra/gu/perspective.c libultra/gu/rotate.c
                             libultra/gu/rotaterpy.c libultra/gu/scale.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 set_source_files_properties(libultra/audio/cspsetbank.c libultra/audio/cspsetchlpriority.c
                             libultra/audio/cspsetseq.c
-                            libultra/audio/cspsetvol.c PROPERTIES XG1_IDO_OPTIMIZATION -O3)
+                            libultra/audio/cspsetvol.c libultra/audio/sndpsetfxmix.c
+                            libultra/audio/sndpsetpan.c libultra/audio/sndpsetvol.c
+                            PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 set_source_files_properties(libultra/libc/ll.c PROPERTIES XG1_IDO_ARCHITECTURE -mips3
                                                        XG1_IDO_OPTIONS -32)
 if(CMAKE_CROSSCOMPILING)

@@ -2635,3 +2635,44 @@ nodes and eight list rotations. They verify allocation order, empty pools,
 link clearing, reverse-order recycling, untouched payload bytes, unchanged
 driver fields, and allocation guards. Actual message execution and RSP
 mixing remain untested.
+
+### Sound volume, pan, and effects-mix events
+
+`alSndpSetVol`, `alSndpSetPan`, and `alSndpSetFXMix` each post one event
+for the selected sound with zero delay. Their payload stores retain signed
+halfword volume and unsigned byte pan and effects mix. Source uses named
+event tags, verified against the nine-entry sound-player dispatch table at
+`0x8004ce60`. Existing Ghidra signatures already describe the proven widths.
+
+IDO `-O3` matches all three 88-byte routines. Initial `-O2` probes had
+different argument loads and instruction scheduling. Volume and effects
+mix require their state assignment before the value assignment. Strict
+matching verifies 205 routines and 9,168 bytes. Native checks under
+undefined-behaviour sanitisation pass for 924,672 guarded submissions,
+covering every halfword volume, every byte pan and effects mix, seven
+rebased sound indices, and helper side effects. Checks verify event tags,
+payload widths, state selection, delay, call count, and untouched storage.
+Actual queued playback remains untested.
+
+Earlier 88-byte entries remain under investigation. Resource-stream draining
+requires an audit of the shared PI completion queue and pending counter
+before declaring their complete types. The compressed-sequence variable
+length reader receives private arguments in `t2` and `t3`; recovering its
+original unit remains necessary before accepting an ordinary C signature.
+
+### Perspective matrix conversion wrapper
+
+`guPerspective` passes five float arguments and the caller's normalisation
+pointer to `guPerspectiveF`, then converts the complete temporary matrix
+with `guMtxF2L`. Nine direct call sites use the same seven-argument layout.
+The instructions and existing Ghidra signatures agree on pointer types,
+argument widths, and void returns; no Ghidra correction was necessary.
+
+IDO `-O3` matches all 88 bytes without frame padding or additional locals.
+Strict matching verifies 206 routines and 9,256 bytes. Native checks under
+undefined-behaviour sanitisation pass for 2,048 guarded helper submissions,
+including null normalisation pointers, signed zero, subnormals, infinities,
+and quiet NaN payloads. Helper spies verify argument bits, call order,
+temporary-matrix identity and contents, destination identity, normalisation
+write visibility, and output guards. Perspective arithmetic and actual
+RSP matrix use remain untested.
