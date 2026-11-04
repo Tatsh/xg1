@@ -4,6 +4,8 @@
 #include "os.h"
 
 #define BLOCKSIZE 32
+#define MAXCONTROLLERS 4
+#define CONT_NO_RESPONSE_ERROR 0x8
 #define PFS_BANK_SELECT_BLOCK 0x0400
 
 typedef struct {
@@ -93,6 +95,9 @@ typedef struct {
     u8 status;
     u8 error;
 } OSContStatus;
+
+/** @ghidraAddress USA: 0x8008a890 */
+s32 osContInit(OSMesgQueue *queue, u8 *presentMask, OSContStatus *status);
 
 /** @ghidraAddress USA: 0x8008aa88 */
 void __osContGetInitData(u8 *presentMask, OSContStatus *status);

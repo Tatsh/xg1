@@ -140,6 +140,8 @@ extern __OSEventState g_adOsEventStates[];
 /** @ghidraAddress USA: 0x8007f7e0 */
 void osSetEventMesg(OSEvent event, OSMesgQueue *queue, OSMesg message);
 
+#define OS_EVENT_SI 5
+
 /** @ghidraAddress USA: 0x8009a5f8 */
 extern OSThreadQueueTail g_adOsThreadTail;
 
