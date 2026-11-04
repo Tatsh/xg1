@@ -3,11 +3,30 @@
 
 #include "ultratypes.h"
 
+typedef struct SceneObject SceneObject;
+
+typedef void SceneObjectUpdate(SceneObject *object, SceneObject *previous);
+typedef void SceneObjectRender(const f32 cameraPosition[3], SceneObject *object, s32 viewIndex);
+
 /* shortcut: only the list prefix is recovered, extend before allocating scene objects. */
-typedef struct SceneObject {
-    u8 unknown[12]; /* +0x00 */
-    struct SceneObject *next;
-} SceneObject;
+struct SceneObject {
+    SceneObjectUpdate *update;
+    SceneObjectRender *render;
+    u8 unknown[4]; /* +0x08 */
+    SceneObject *next;
+};
+
+/** @ghidraAddress USA: 0x801833a8 */
+extern SceneObject *g_pSceneObjectListRoot;
+
+/** @ghidraAddress USA: 0x80106410 */
+extern s32 g_nSceneObjectDetachedAllocation;
+
+/** @ghidraAddress USA: 0x80106414 */
+extern SceneObject *g_pLastAllocatedSceneObject;
+
+/** @ghidraAddress USA: 0x8009f630 */
+void UpdateSceneObjectList(void);
 
 /** @ghidraAddress USA: 0x8009fc40 */
 void MoveSceneObjectSuccessors(SceneObject *source, SceneObject *destination);

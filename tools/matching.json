@@ -177,7 +177,8 @@
     "DrainResourceStreamTransfers": "0x80056d1c"
   },
   "src/common/scene.c": {
-    "MoveSceneObjectSuccessors": "0x8009fc40"
+    "MoveSceneObjectSuccessors": "0x8009fc40",
+    "UpdateSceneObjectList": "0x8009f630"
   },
   "src/common/sceneanimation.c": {
     "PlaySceneAnimationSoundEvent": "0x800f8a50"

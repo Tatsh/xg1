@@ -132,3 +132,6 @@ g_wTrackSelectionItemSpriteHandle = 0x8017A9EC;
 g_wTrackSelectionPanelSpriteHandle = 0x8017A9EE;
 g_wTrackSelectionControlsSpriteHandle = 0x8017A9F0;
 g_wTrackSelectionExtraTrackItemSpriteHandle = 0x8017A9F2;
+g_pSceneObjectListRoot = 0x801833A8;
+g_nSceneObjectDetachedAllocation = 0x80106410;
+g_pLastAllocatedSceneObject = 0x80106414;

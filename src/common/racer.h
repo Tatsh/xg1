@@ -29,4 +29,10 @@ void SetRacerPendingWeapon(RacerState *racer, s32 weapon);
 /** @ghidraAddress USA: 0x800c6878 */
 void SelectRacerWeaponCode61(RacerState *racer);
 
+/** @ghidraAddress USA: 0x800b4b60 */
+void UpdateActiveCombatEffects(void);
+
+/** @ghidraAddress USA: 0x800c2618 */
+void UpdatePooledRacerShots(void);
+
 #endif
