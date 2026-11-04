@@ -132,9 +132,12 @@ typedef struct {
     (CVG_DST_CLAMP | FORCE_BL | ZMODE_OPA | GBL_c##cycle(G_BL_CLR_IN, G_BL_0, G_BL_CLR_IN, G_BL_1))
 #define G_RM_OPA_SURF RM_OPA_SURF(1)
 #define G_RM_OPA_SURF2 RM_OPA_SURF(2)
+#define RM_NOOP(cycle) GBL_c##cycle(0, 0, 0, 0)
+#define G_RM_NOOP RM_NOOP(1)
+#define G_RM_NOOP2 RM_NOOP(2)
 
 #define GPACK_RGBA5551(red, green, blue, alpha)                                                    \
-    ((((u32)(red) << 8) & 0xF800) | (((u32)(green) << 3) & 0x7C0) | (((u32)(blue) >> 2) & 0x3E) |  \
+    ((((u32)(red) << 8) & 0xF800) | (((u32)(green) << 3) & 0x7C0) | (((blue) >> 2) & 0x3E) |       \
      ((u32)(alpha) & 1))
 
 #define gDPSetCycleType(packet, mode)                                                              \

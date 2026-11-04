@@ -32,6 +32,9 @@
   "src/common/fontheight.c": {
     "SetFontPixelHeight": "0x80061c28"
   },
+  "src/common/framebuffer.c": {
+    "ClearFramebufferToRgb": "0x800519d4"
+  },
   "src/common/framebuffertransition.c": {
     "SelectFramebufferTileTransition": "0x800ef650",
     "SetFramebufferFoldFade": "0x800f005c"

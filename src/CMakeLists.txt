@@ -2,7 +2,7 @@ add_library(xg1 OBJECT common/bootstrap.c common/checksum.c common/controllerpak
                       common/controller.c
                       common/controllerpakthread.c common/font.c
                       common/fontheight.c
-                      common/framebuffertransition.c common/frontendexit.c
+                      common/framebuffer.c common/framebuffertransition.c common/frontendexit.c
                       common/frontendstartup.c common/gameoptions.c common/gamesave.c
                       common/graphicsmemory.c common/hooks.c common/hudvertex.c
                       common/lensflare.c common/lighting.c common/localization.c
@@ -33,7 +33,8 @@ add_library(xg1 OBJECT common/bootstrap.c common/checksum.c common/controllerpak
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(common/controller.c PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(common/soundslots.c PROPERTIES COMPILE_OPTIONS "-fforce-addr")
-  set_source_files_properties(common/framebuffertransition.c common/frontendexit.c
+  set_source_files_properties(common/framebuffer.c
+                              common/framebuffertransition.c common/frontendexit.c
                               common/frontendstartup.c common/menu.c common/menubackground.c
                               common/racermodel.c
                               common/raceresults.c common/racerflash.c common/racemodeselection.c
