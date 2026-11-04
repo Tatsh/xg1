@@ -24,6 +24,9 @@ s64 __ll_div(s64 value, s64 divisor);
 /** @ghidraAddress USA: 0x80091f28 */
 s64 __ll_mul(s64 first, s64 second);
 
+/** @ghidraAddress USA: 0x80091fb8 */
+s64 __ll_mod(s64 value, s64 divisor);
+
 /** @ghidraAddress USA: 0x80092054 */
 s64 __ll_rshift(s64 value, s64 amount);
 

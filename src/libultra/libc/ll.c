@@ -28,6 +28,15 @@ s64 __ll_mul(s64 first, s64 second) {
     return (u64)first * (u64)second;
 }
 
+s64 __ll_mod(s64 value, s64 divisor) {
+    s64 remainder = value % divisor;
+
+    if ((remainder < 0 && divisor > 0) || (remainder > 0 && divisor < 0)) {
+        remainder += divisor;
+    }
+    return remainder;
+}
+
 s64 __ll_rshift(s64 value, s64 amount) {
     return value >> amount;
 }
