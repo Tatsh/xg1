@@ -27,6 +27,9 @@ void PlaySpatialSoundWithParameters(f32 x,
 /** @ghidraAddress USA: 0x800591c0 */
 void RequestMusicStop(void);
 
+/** @ghidraAddress USA: 0x800596f4 */
+void ClearSoundEffectUserData(s32 identifier);
+
 /** @ghidraAddress USA: 0x80095d24 */
 extern s32 g_nMusicPlaybackControllerState;
 

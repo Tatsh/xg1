@@ -189,6 +189,9 @@
     "SkipWeaponFormationControllerRendering": "0x800c4dc4",
     "UpdateReusableLensFlarePoolNoOp": "0x80100818"
   },
+  "src/common/sceneplaylist.c": {
+    "StopScenePlaylistSounds": "0x800da6bc"
+  },
   "src/common/scorepickup.c": {
     "RenderDroppedRacerScorePickup": "0x80104b18",
     "RenderStaticScoreCollectible": "0x8010493c",
