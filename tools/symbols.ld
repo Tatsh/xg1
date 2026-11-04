@@ -95,3 +95,6 @@ g_adOsEventStates = 0x8015F588;
 g_wResultPresentationStateHandle = 0x8017ABD8;
 g_wResultPresentationDataHandle = 0x8017ABDA;
 g_pSceneAnimationBackgroundRenderer = 0x8010DBD0;
+g_adPostRaceResultsMenuEntries = 0x8010D204;
+g_wPostRaceResultsRowsHandle = 0x8017AA80;
+g_wPostRaceResultsSpriteHandle = 0x8017AB3C;

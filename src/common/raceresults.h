@@ -1,7 +1,20 @@
 #ifndef XG1_RACERESULTS_H
 #define XG1_RACERESULTS_H
 
+#include "menuentry.h"
 #include "ultratypes.h"
+
+/** @ghidraAddress USA: 0x8010d204 */
+extern MenuEntry g_adPostRaceResultsMenuEntries[];
+
+/** @ghidraAddress USA: 0x8017aa80 */
+extern u16 g_wPostRaceResultsRowsHandle;
+
+/** @ghidraAddress USA: 0x8017ab3c */
+extern u16 g_wPostRaceResultsSpriteHandle;
+
+/** @ghidraAddress USA: 0x800e9fe8 */
+void ReleasePostRaceResultsScreen(void *context);
 
 /** @ghidraAddress USA: 0x800eeda4 */
 void ReleaseTournamentResultsScreen(void *context);
