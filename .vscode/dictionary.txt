@@ -265,6 +265,7 @@ sustrel
 syms
 symtab
 synaddplayer
+synfreevoice
 synsetfxmix
 synsetpan
 synsetpitch

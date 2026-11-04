@@ -460,6 +460,9 @@
   "src/libultra/audio/synaddplayer.c": {
     "alSynAddPlayer": "0x800888d0"
   },
+  "src/libultra/audio/synfreevoice.c": {
+    "alSynFreeVoice": "0x80088920"
+  },
   "src/libultra/audio/synsetfxmix.c": {
     "alSynSetFXMix": "0x80088d00"
   },

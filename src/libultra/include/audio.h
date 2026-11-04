@@ -478,6 +478,7 @@ enum {
     AL_FILTER_MAIN_BUS = 7
 };
 #define AL_FILTER_ADD_SOURCE 2
+#define AL_FILTER_FREE_VOICE 0
 #define AL_FILTER_SET_SOURCE 1
 #define AL_FILTER_SET_DRAM 6
 #define AL_FILTER_ADD_UPDATE 3
@@ -749,6 +750,9 @@ void _collectPVoices(ALSynth *synthesizer);
 
 /** @ghidraAddress USA: 0x800889d0 */
 void alSynStopVoice(ALSynth *synthesizer, ALVoice *voice);
+
+/** @ghidraAddress USA: 0x80088920 */
+void alSynFreeVoice(ALSynth *synthesizer, ALVoice *voice);
 
 /** @ghidraAddress USA: 0x80088a50 */
 void alSynStartVoice(ALSynth *synthesizer, ALVoice *voice, ALWaveTable *waveTable);

@@ -83,6 +83,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/audio/synaddplayer.c libultra/audio/synsetpriority.c
                 libultra/audio/synsetpitch.c libultra/audio/synsetpan.c libultra/audio/synsetfxmix.c
                 libultra/audio/synstopvoice.c libultra/audio/synstartvoice.c
+                libultra/audio/synfreevoice.c
                 libultra/audio/synsetvol.c
                 libultra/audio/unlink.c libultra/audio/unmapvoice.c libultra/audio/voiceeventdelay.c
                 libultra/audio/voicepan.c libultra/audio/voicequeue.c libultra/audio/voicevolume.c
@@ -174,6 +175,7 @@ set_source_files_properties(libultra/audio/cspsetbank.c libultra/audio/cspsetchl
                             libultra/audio/cspsetvol.c libultra/audio/sndpsetfxmix.c
                             libultra/audio/sndpsetpan.c libultra/audio/sndpsetvol.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O3)
+set_source_files_properties(libultra/audio/synfreevoice.c PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 set_source_files_properties(libultra/libc/ll.c PROPERTIES XG1_IDO_ARCHITECTURE -mips3
                                                        XG1_IDO_OPTIONS -32)
 set_source_files_properties(libultra/audio/fxmodulation.c libultra/gu/mtxxfmf.c
