@@ -1,7 +1,7 @@
 #ifndef XG1_RESOURCE_H
 #define XG1_RESOURCE_H
 
-#include "ultratypes.h"
+#include "os.h"
 
 typedef struct {
     u32 romOffset;
@@ -19,6 +19,15 @@ typedef struct {
     void *data;
     ResourceHandleState state;
 } ResourceHandleEntry;
+
+/** @ghidraAddress USA: 0x80157a10 */
+extern s32 g_nPendingResourceStreamDmaTransfers;
+
+/** @ghidraAddress USA: 0x801676c8 */
+extern OSMesgQueue g_adPiDmaCompletionQueue;
+
+/** @ghidraAddress USA: 0x80056d1c */
+void DrainResourceStreamTransfers(void);
 
 /** @ghidraAddress USA: 0x80061318 */
 void *AllocatePermanentResourceBytes(u32 size);

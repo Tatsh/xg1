@@ -33,6 +33,7 @@ foreach(source IN LISTS ido_sources)
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/memory.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/os.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/ultratypes.h"
+            "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/vi.h"
     VERBATIM)
   list(APPEND ido_objects "${object}")
   string(JSON ido_object_map SET "${ido_object_map}" "${CMAKE_CURRENT_SOURCE_DIR}/${source}"

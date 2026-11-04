@@ -48,6 +48,9 @@ void __osRestoreInt_8007EFD0(u32 mask);
 /** @ghidraAddress USA: 0x80091580 */
 void __osSetGlobalIntMask(u32 mask);
 
+/** @ghidraAddress USA: 0x80091520 */
+void __osResetGlobalIntMask(u32 mask);
+
 /** @ghidraAddress USA: 0x8007f550 */
 s32 osRecvMesg(OSMesgQueue *queue, OSMesg *message, s32 flags);
 

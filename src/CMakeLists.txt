@@ -8,7 +8,8 @@ add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c commo
                       common/menuhooks.c common/packedgeometry.c common/racerflash.c
                       common/portal.c common/presentation.c common/raceresults.c common/racerweapon.c
                       common/racermodel.c common/random.c
-                      common/resource.c common/scene.c common/sceneanimation.c common/scenehooks.c
+                      common/resource.c common/resourcestream.c
+                      common/scene.c common/sceneanimation.c common/scenehooks.c
                       common/scorepickup.c
                       common/sound.c common/spinningeffect.c common/sprite.c common/stringutil.c
                       common/texturescroll.c common/tournamentbracket.c common/viewoverlay.c
@@ -18,7 +19,7 @@ add_library(xg1 OBJECT common/controllerpak.c common/controllerpakthread.c commo
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(common/framebuffertransition.c common/frontendexit.c
                               common/frontendstartup.c common/menu.c common/racermodel.c
-                              common/raceresults.c common/racerflash.c
+                              common/raceresults.c common/racerflash.c common/resourcestream.c
                               PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(libultra/audio/sequence.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(libultra/gu/sqrt.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-Wa,-O2")
@@ -63,7 +64,8 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/libc/copy.c libultra/libc/copyend.c libultra/libc/ll.c
                 libultra/libc/strchr.c libultra/libc/strlen.c
                 libultra/os/createmesgqueue.c libultra/os/dequeuethread.c libultra/os/getthreadpri.c
-                libultra/os/setglobalintmask.c)
+                libultra/os/resetglobalintmask.c libultra/os/setglobalintmask.c
+                libultra/vi/visety.c libultra/vi/viswapbuf.c)
 set_source_files_properties(libultra/audio/allocparam.c libultra/audio/auxbusnew.c
                             libultra/audio/busparam.c libultra/audio/mainbusnew.c
                             libultra/audio/close.c

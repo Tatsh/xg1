@@ -125,6 +125,9 @@
     "GetResourceHandleAllocationSize": "0x800615fc",
     "GetResourceHandlePointer": "0x800615dc"
   },
+  "src/common/resourcestream.c": {
+    "DrainResourceStreamTransfers": "0x80056d1c"
+  },
   "src/common/scene.c": {
     "MoveSceneObjectSuccessors": "0x8009fc40"
   },
@@ -436,11 +439,20 @@
   "src/libultra/os/getthreadpri.c": {
     "osGetThreadPri": "0x80089980"
   },
+  "src/libultra/os/resetglobalintmask.c": {
+    "__osResetGlobalIntMask": "0x80091520"
+  },
   "src/libultra/os/setglobalintmask.c": {
     "__osSetGlobalIntMask": "0x80091580"
   },
   "src/libultra/vi/vigetcontext.c": {
     "__osViGetCurrentContext": "0x80089ae0"
+  },
+  "src/libultra/vi/visety.c": {
+    "osViSetYScale": "0x80089ec0"
+  },
+  "src/libultra/vi/viswapbuf.c": {
+    "osViSwapBuffer": "0x80089f20"
   },
   "src/n64/interrupt.c": {
     "__osDisableInt_800750D0": "0x800750d0",

@@ -3,6 +3,9 @@
 
 #include "ultratypes.h"
 
+#define SR_IE 0x00000001U
+#define SR_IBIT3 0x00000400U
+
 typedef struct {
     u16 type;
     u8 status;

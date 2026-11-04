@@ -2676,3 +2676,106 @@ and quiet NaN payloads. Helper spies verify argument bits, call order,
 temporary-matrix identity and contents, destination identity, normalisation
 write visibility, and output guards. Perspective arithmetic and actual
 RSP matrix use remain untested.
+
+### Resource-stream DMA draining
+
+`DrainResourceStreamTransfers` waits for completion messages while the signed
+pending-transfer count is positive. It reloads and decrements the count
+after each receive, regardless of the receive return value. GCC's existing
+`-fforce-addr` option matches all 88 bytes in a separate stream unit.
+Strict matching verifies 207 routines and 9,344 bytes.
+
+All 31 references to the counter at `0x80157a10` belong to resource-stream
+DMA, including LZSS, LZHUF, and uncompressed transfers. Source and Ghidra now
+use a signed counter with the shared resource-stream meaning. Queue
+initialisation at `0x8004de88` and `0x80053a18` supplies the same completion
+queue at `0x801676c8`, backed by 32 message slots at `0x8016a5b0`.
+Its existing complete `OSMesgQueue` type accounts for all 24 bytes.
+
+Ghidra now has the complete queue type and the drain routine's void return.
+The queue comment retains its synchronous-read purpose and adds streaming
+use. Surrounding symbols were inspected before the type change; the queue
+range has no interior labels. Final types, fields, comments, and signatures
+were read back, and the program was saved. The bridge rejected an initial
+structure prefix before changing the queue. The accepted name uses the
+same prefix as the existing thread-tail record.
+
+Native checks under undefined-behaviour sanitisation pass for 6,216 drain
+submissions. They cover non-positive counts, ordinary positive counts,
+receive errors, helper changes to the count and queue, exact queue and
+message arguments, ignored message contents, and preserved queue storage.
+Actual PI DMA and scheduler interleaving remain untested.
+
+### Global interrupt-mask reset
+
+`__osResetGlobalIntMask` disables interrupts, clears requested global-mask
+bits except the protected interrupt-enable and level-three bits, and
+restores the saved interrupt state. Source uses `SR_IE` and `SR_IBIT3` from
+the [SDK register definitions](https://ultra64.ca/files/documentation/online-manuals/man-v5-2/allman52/header/R4300.htm).
+The existing Ghidra signature already has the proven unsigned mask and void
+return. The inspected PI-manager caller supplies `0x100401`; only its
+unprotected bits are cleared.
+
+Default IDO settings match all 88 bytes. Strict matching verifies 208
+routines and 9,432 bytes. Native checks under undefined-behaviour
+sanitisation pass for 74,248 updates, covering every individual mask bit,
+complement masks, deterministic combined masks, saved interrupt values,
+helper changes to the global mask, and disable-update-restore ordering.
+Actual CPU interrupt handling remains untested.
+
+Earlier 88-byte entries still require further reconstruction. `osMapTLBRdb`
+uses handwritten CP0 transfers and a TLB-write instruction. `alSeqNextDelta`
+preserves private registers across its variable-length reader call.
+Audio microseconds-to-samples conversion loads a double literal from
+`0x8004ce98`; original literal-pool placement remains unresolved.
+`osViSetYScale` requires the complete next-video-context record before its
+scale and state fields can be accepted.
+
+The string-formatting wrapper at `0x800920a4` passes its output callback,
+destination, format string, and the address of the first variadic argument
+to the formatter. It terminates the output only for non-negative results.
+A C89 scratch candidate uses `va_start` and `va_end`; IDO rejects the build
+because the installed compiler bundle does not include `stdarg.h`.
+Verified variadic header support and a byte comparison remain necessary
+before accepting the candidate or changing either formatter signature.
+
+### Complete video contexts and pending display updates
+
+`OSViContext` now describes the complete 48-byte record: state, retrace
+interval, framebuffer and mode pointers, control register, event queue and
+message, and two scale records. Initialisation clears 96 bytes and selects
+records 48 bytes apart. Context swapping copies exactly 48 bytes. Event
+registration and retrace delivery account for the queue, message, and
+halfword interval. Special-feature updates account for the control word.
+
+Each twelve-byte scale record contains a float factor, halfword subpixel
+offset, and packed register value. Vertical context swapping reads the
+offset as a halfword and combines it into the register value; horizontal
+scaling computes its register value directly. Both axes use the shared
+[VI scale-register format](https://ultra64.ca/files/documentation/online-manuals/man/header/rcp.htm).
+The horizontal offset member is not accessed separately by the inspected
+XG1 routines. Natural alignment places the final word at offset eight.
+The former reserved halfword at offset six is unnecessary. IDO assertions
+verify every scale and context field offset and both complete sizes.
+
+Ghidra's reserved scale halfword was removed after checking references,
+initialisation, field access widths, and context copying. Natural alignment
+preserves all known fields, comments, descriptions, and record extents.
+Final layouts were read back and the program saved. Existing function
+signatures and pending-context pointer types already match the instructions.
+The pointed-to video mode remains a separate unreconstructed source type.
+
+`osViSwapBuffer` stores the pending framebuffer and marks the buffer update.
+`osViSetYScale` stores its float factor and marks the scale update. Both
+disable interrupts before obtaining the pending context and restore the
+exact saved state after the writes. Default IDO settings match their 80
+and 88 bytes. Strict matching verifies 210 routines and 9,600 bytes.
+
+Native checks under undefined-behaviour sanitisation pass for 524,344
+guarded updates, including every halfword state, null and interior buffer
+pointers, signed zero, subnormals, infinities, and quiet NaN payloads.
+Helper spies verify disable-write-restore ordering, changed pending-context
+pointers during interrupt disabling, restore-time changes, exact saved
+interrupt values, preserved current-context pointers, all untouched fields,
+alignment bytes, and guards. Actual VI register execution and retrace
+interleaving remain untested. IDO dependency tracking now includes `vi.h`.

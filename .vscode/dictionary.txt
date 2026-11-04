@@ -71,6 +71,7 @@ handoff
 heapalloc
 heapinit
 hudvertex
+ibit
 inttypes
 iwyu
 jinja
@@ -137,6 +138,7 @@ readback
 recomp
 reflow
 rendermode
+resetglobalintmask
 ripgreprc
 rodata
 rotaterpy
@@ -214,6 +216,8 @@ vendored
 venv
 viewoverlay
 vigetcontext
+visety
+viswapbuf
 voiceeventdelay
 voicepan
 voicequeue
@@ -226,6 +230,7 @@ wiswa
 worktrees
 writeback
 xrefs
+yscale
 zizmor
 zmode
 Ångström
