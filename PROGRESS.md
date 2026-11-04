@@ -2325,3 +2325,50 @@ the original literal-pool layout can be integrated and verified through
 the production build and matcher. Its first candidate omitted the division
 field's float conversion and failed at 80 bytes. No matcher behaviour or
 reference bytes were changed for either probe.
+
+### Complete SDK player and virtual-voice types
+
+An accessible [SDK audio header](https://ultra64.ca/files/documentation/online-manuals/man-v5-2/allman52/header/libaudio.htm)
+identifies the player word at twelve as a callback time in microseconds
+and the virtual-voice word at twelve as a wavetable pointer. These fields
+are stored data rather than alignment padding. Player constructors and
+the audio scheduler confirm the other player offsets. Voice allocation
+clears the wavetable pointer, links a physical voice, and copies priority,
+effect bus, and unity-pitch configuration into the documented halfwords.
+Voice-start routines read unity pitch with a signed halfword load.
+Client storage is a generic pointer, supporting sound and sequence users.
+
+Source now represents every field of the twenty-byte `ALPlayer` and
+twenty-eight-byte `ALVoice`, replacing the virtual-voice byte prefix.
+IDO compile-time assertions verify both sizes and all member offsets.
+The first assertion probe failed because this IDO installation lacks
+`stddef.h`; a local offset macro supplies the checks without host headers.
+Ghidra's two reserved words now have the verified semantic types, client
+storage has its generic pointer type, and unity pitch has its signed type.
+Field offsets, sizes, descriptions, and unrelated field annotations were
+verified unchanged. The first metadata script failed to compile because
+its helper conflicted with an inherited method; renaming the helper
+allowed the guarded transaction to succeed. Final layouts were read back
+and the program saved. The unused callback-time field's meaning follows
+the SDK definition; the inspected XG1 scheduler does not access that word.
+
+### Audio-player insertion
+
+`alSynAddPlayer` selects `OS_IM_NONE`, initialises the player's absolute
+sample time from the synthesizer clock, prepends the player, and restores
+the exact previous interrupt mask. The mask value one disables the hardware
+interrupt levels in the inspected `osSetIntMask` instructions; the
+[SDK mask reference](https://ultra64.ca/files/documentation/online-manuals/man-v5-2/allman52/n64man/os/osSetIntMask.htm)
+identifies the corresponding operation. The existing function signatures
+in Ghidra were inspected and preserved.
+
+IDO `-O2` matches all eighty original bytes. Strict matching verifies 195
+routines and 8,340 bytes. Native checks under undefined-behaviour sanitisation
+pass for 9,248 insertions, including empty lists, existing heads, self-links,
+all individual sample-time and saved-mask bits, unchanged record storage,
+and helper-induced clock and head updates before insertion. Spies verify
+disable-before-write-before-restore ordering. A further 65,536 priority
+updates verify that the complete virtual voice changes only its priority
+halfword. Native compilation suppresses unused-parameter warnings for the
+existing priority setter. Actual CP0 and audio-driver execution remain
+untested.

@@ -271,6 +271,9 @@
   "src/libultra/audio/sndpsetsound.c": {
     "alSndpSetSound": "0x80084d50"
   },
+  "src/libultra/audio/synaddplayer.c": {
+    "alSynAddPlayer": "0x800888d0"
+  },
   "src/libultra/audio/synsetpriority.c": {
     "alSynSetPriority": "0x80088e30"
   },

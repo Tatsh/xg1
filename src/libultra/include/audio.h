@@ -69,6 +69,8 @@ typedef struct {
 typedef struct ALBank ALBank;
 typedef struct ALVoice ALVoice;
 typedef struct ALSequenceVoice ALSequenceVoice;
+typedef struct ALPhysicalVoice ALPhysicalVoice;
+typedef struct ALWaveTable ALWaveTable;
 
 typedef struct {
     u32 deltaTicks;
@@ -164,7 +166,15 @@ struct ALSequenceVoice {
 /** @ghidraAddress USA: 0x80082780 */
 s32 CalculateSequenceVoiceEventDelay(ALSequenceVoice *voice, s32 currentMicroseconds);
 
-typedef struct ALPlayer ALPlayer;
+typedef s32 ALPlayerVoiceHandler(void *player);
+
+typedef struct ALPlayer {
+    struct ALPlayer *next;
+    void *clientData;
+    ALPlayerVoiceHandler *handler;
+    s32 callbackMicroseconds;
+    s32 sampleTime;
+} ALPlayer;
 
 typedef struct ALVoiceUpdate {
     struct ALVoiceUpdate *next;
@@ -231,10 +241,15 @@ typedef struct {
     u8 unknownTail[16]; /* +0x44: full player size is 84 bytes. */
 } ALSndPlayer;
 
-/* shortcut: only the accessed voice prefix is recovered, extend before allocation. */
 struct ALVoice {
-    u8 unknown[22]; /* +0x00 */
+    ALLink link;
+    ALPhysicalVoice *physicalVoice;
+    ALWaveTable *waveTable;
+    void *clientData;
+    s16 state;
     s16 priority;
+    s16 effectBus;
+    s16 unityPitch;
 };
 
 #define AL_HEAP_ALIGNMENT 16U
@@ -249,7 +264,6 @@ typedef struct {
 typedef u32 ALDmaProcedure(u32 romAddress, s32 byteCount, void *state);
 typedef ALDmaProcedure *ALDmaFactory(void **state);
 typedef struct AudioAuxiliaryBus AudioAuxiliaryBus;
-typedef struct ALPhysicalVoice ALPhysicalVoice;
 
 typedef struct {
     ALPlayer *head;
@@ -304,6 +318,9 @@ u32 alSeqGetTicks(ALSeq *sequence);
 
 /** @ghidraAddress USA: 0x800888c0 */
 void ClearAudioSynthPlayers(ALSynth *synthesizer);
+
+/** @ghidraAddress USA: 0x800888d0 */
+void alSynAddPlayer(ALSynth *synthesizer, ALPlayer *player);
 
 /** @ghidraAddress USA: 0x80088e30 */
 void alSynSetPriority(ALSynth *synthesizer, ALVoice *voice, s16 priority);
