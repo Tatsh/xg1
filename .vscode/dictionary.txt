@@ -24,6 +24,8 @@ coss
 coveragerc
 createmesgqueue
 crosscompiling
+cseqgetloc
+cseqsetloc
 cspplay
 csppostnext
 cspsetbank

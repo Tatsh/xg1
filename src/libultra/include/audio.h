@@ -29,8 +29,10 @@ void alLink(ALLink *link, ALLink *after);
 /** @ghidraAddress USA: 0x80080260 */
 void alUnlink(ALLink *link);
 
+enum { AL_CSEQ_TRACK_COUNT = 16 };
+
 typedef struct {
-    u32 trackOffsets[16];
+    u32 trackOffsets[AL_CSEQ_TRACK_COUNT];
     u32 ticksPerQuarterNote;
 } ALCSeqData;
 
@@ -41,12 +43,29 @@ typedef struct {
     u32 ticks;
     u32 lastDeltaTicks;
     s32 subtractPreviousDelta;
-    u8 *trackCursors[16];
-    u8 *backReferenceCursors[16];
-    u8 backReferenceBytesRemaining[16];
-    u8 runningStatus[16];
-    u32 trackDeltaTicks[16];
+    u8 *trackCursors[AL_CSEQ_TRACK_COUNT];
+    u8 *backReferenceCursors[AL_CSEQ_TRACK_COUNT];
+    u8 backReferenceBytesRemaining[AL_CSEQ_TRACK_COUNT];
+    u8 runningStatus[AL_CSEQ_TRACK_COUNT];
+    u32 trackDeltaTicks[AL_CSEQ_TRACK_COUNT];
 } ALCSeq;
+
+typedef struct {
+    u32 activeTrackMask;
+    s32 ticks;
+    u32 lastDeltaTicks;
+    u8 *trackCursors[AL_CSEQ_TRACK_COUNT];
+    u8 *backReferenceCursors[AL_CSEQ_TRACK_COUNT];
+    u8 backReferenceBytesRemaining[AL_CSEQ_TRACK_COUNT];
+    u8 runningStatus[AL_CSEQ_TRACK_COUNT];
+    u32 trackDeltaTicks[AL_CSEQ_TRACK_COUNT];
+} ALCSeqMarker;
+
+/** @ghidraAddress USA: 0x80080360 */
+void alCSeqGetLoc(ALCSeq *sequence, ALCSeqMarker *marker);
+
+/** @ghidraAddress USA: 0x80080400 */
+void alCSeqSetLoc(ALCSeq *sequence, ALCSeqMarker *marker);
 
 typedef struct {
     u8 *base;

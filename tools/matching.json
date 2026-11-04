@@ -297,6 +297,12 @@
   "src/libultra/audio/copy.c": {
     "alCopy": "0x800811a0"
   },
+  "src/libultra/audio/cseqgetloc.c": {
+    "alCSeqGetLoc": "0x80080360"
+  },
+  "src/libultra/audio/cseqsetloc.c": {
+    "alCSeqSetLoc": "0x80080400"
+  },
   "src/libultra/audio/cspplay.c": {
     "alCSPPlay": "0x80080e30"
   },

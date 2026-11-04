@@ -54,6 +54,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/audio/cspplay.c libultra/audio/csppostnext.c
                 libultra/audio/cspsetbank.c libultra/audio/cspsetchlpriority.c
                 libultra/audio/cspsetseq.c libultra/audio/cspsetvol.c libultra/audio/cspstop.c
+                libultra/audio/cseqgetloc.c libultra/audio/cseqsetloc.c
                 libultra/audio/evtqflush.c libultra/audio/evtqnew.c libultra/audio/evtqnext.c
                 libultra/audio/filternew.c
                 libultra/audio/freeparam.c libultra/audio/fxparam.c
@@ -121,6 +122,7 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/auxbusnew
                             libultra/audio/resetperfchanstate.c
                             libultra/audio/savenew.c libultra/audio/saveparam.c
                             libultra/audio/seqfilenew.c libultra/audio/seqgetloc.c
+                            libultra/audio/cseqgetloc.c libultra/audio/cseqsetloc.c
                             libultra/audio/setchannelinstrument.c
                             libultra/audio/seqsetloc.c
                             libultra/audio/sndpsetpriority.c
