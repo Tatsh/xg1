@@ -17,6 +17,8 @@ typedef struct {
     s32 colorPhase;
 } AnimatedTriangleState;
 
+#define ANIMATED_TRIANGLE_COLOR_PERIOD 512U
+
 /** @ghidraAddress USA: 0x800f0700 */
 void InitializeProceduralPointOscillator(ProceduralPointOscillator *point, f32 speed);
 
@@ -25,6 +27,9 @@ void AdvanceProceduralPointOscillator(ProceduralPointOscillator *point);
 
 /** @ghidraAddress USA: 0x800f09fc */
 void InitializeAnimatedTriangleState(AnimatedTriangleState *state);
+
+/** @ghidraAddress USA: 0x800f0a64 */
+void UpdateAnimatedTriangleState(AnimatedTriangleState *state);
 
 /** @ghidraAddress USA: 0x800f11a0 */
 void UpdateProceduralMenuTexture(void);

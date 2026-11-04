@@ -91,7 +91,8 @@
   },
   "src/common/menubackground.c": {
     "DrawAnimatedMenuBackground": "0x800f1d70",
-    "InitializeAnimatedTriangleState": "0x800f09fc"
+    "InitializeAnimatedTriangleState": "0x800f09fc",
+    "UpdateAnimatedTriangleState": "0x800f0a64"
   },
   "src/common/menuentry.c": {
     "GetSelectedMenuEntryIndex": "0x8006f1f8",

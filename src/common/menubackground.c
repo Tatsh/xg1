@@ -15,3 +15,16 @@ void InitializeAnimatedTriangleState(AnimatedTriangleState *state) {
     }
     state->colorPhase = 0;
 }
+
+void UpdateAnimatedTriangleState(AnimatedTriangleState *state) {
+    s32 i;
+
+    AdvanceProceduralPointOscillator(&state->center);
+    for (i = 0; i < 3; i++) {
+        AdvanceProceduralPointOscillator(&state->vertices[i]);
+    }
+    state->colorPhase = (s32)((u32)state->colorPhase + 1);
+    if (state->colorPhase >= (s32)ANIMATED_TRIANGLE_COLOR_PERIOD) {
+        state->colorPhase = (s32)((u32)state->colorPhase - ANIMATED_TRIANGLE_COLOR_PERIOD);
+    }
+}
