@@ -22,6 +22,8 @@ typedef union Vtx {
 } Vtx;
 
 #define G_DL 0x06
+#define G_POPMTX 0xBD
+#define G_MTX_MODELVIEW 0
 #define G_RDPPIPESYNC 0xE7
 #define G_SETOTHERMODE_H 0xBA
 #define G_MDSFT_TEXTPERSP 19
@@ -40,6 +42,13 @@ typedef union Vtx {
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = (u32)G_RDPPIPESYNC << 24;                                                   \
         _g->words.w1 = 0;                                                                          \
+    } while (0)
+
+#define gSPPopMatrix(packet, stack)                                                                \
+    do {                                                                                           \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = (u32)G_POPMTX << 24;                                                        \
+        _g->words.w1 = (stack);                                                                    \
     } while (0)
 
 #define gDPSetTexturePersp(packet, mode)                                                           \

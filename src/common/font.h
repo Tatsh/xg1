@@ -1,7 +1,10 @@
 #ifndef XG1_FONT_H
 #define XG1_FONT_H
 
-#include "ultratypes.h"
+#include "gbi.h"
+
+/** @ghidraAddress USA: 0x80062c80 */
+void EndFontRendering(Gfx **displayList);
 
 typedef struct {
     u16 nextAndColorIndex;

@@ -1,7 +1,10 @@
 #ifndef XG1_GRAPHICSMEMORY_H
 #define XG1_GRAPHICSMEMORY_H
 
-#include "ultratypes.h"
+#include "gbi.h"
+
+/** @ghidraAddress USA: 0x801689ec */
+extern Gfx *g_pGraphicsCommandWriteCursor;
 
 /** @ghidraAddress USA: 0x80175d58 */
 extern u8 *g_pbRenderScratchBase;

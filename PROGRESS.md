@@ -2094,3 +2094,58 @@ and a read-only mapped input page. Busy calls with an unmapped device
 address and null output also return without access. All 408 calls pass,
 with exactly one busy-helper invocation per call and unchanged input
 storage. Actual PIF and SI hardware execution remain untested.
+
+### Results-cell text finalisation
+
+`FinishResultsCellText` calls `EndFontRendering` with the shared graphics
+cursor address, captures the updated cursor while advancing it by one
+packet, clears the results-cell text-active flag, and writes an RSP
+model-view matrix-pop command. `DrawAnimatedResultsCell` sets the flag
+after starting and emitting text; that routine and `EndAnimatedResultsRow`
+test the flag before closing the previous text batch. The packet words
+are `0xbd000000` and zero, consistent with the SDK
+[matrix-pop command](https://ultra64.ca/files/documentation/online-manuals/man-v5-1/n64man/gsp/gSPPopMatrix.htm).
+Source uses symbolic SDK command and stack constants.
+
+The shared cursor at `0x801689ec` now has its `Gfx *` type in Ghidra.
+The flag at `0x8017abd0`, finaliser signature, and font finaliser cursor
+parameter were corrected and read back, then the program was saved.
+Existing cursor references and its symbol were preserved. A first C
+candidate cleared the flag before capturing the cursor and compiled with
+different load ordering. The final source preserves the original sequence
+and matches all 80 bytes. Strict matching verifies 188 routines and
+7,756 bytes.
+
+Native checks under undefined-behaviour sanitisation pass for 192 cases,
+varying initial flags, output positions, simulated font packet counts,
+and font finaliser cursor redirection. They verify the helper call occurs
+before the flag clear, the finaliser uses the updated cursor, exactly one
+matrix-pop packet is emitted, and both output blocks retain their guards
+and untouched packets. The first fixture compilation rejected an existing
+unused callback parameter in another routine in the same source file;
+the fixture suppresses that warning and compiles the actual production
+file with all assertions retained. Actual RSP matrix-stack execution
+remains untested.
+
+### Pending audio-player layout and cents-ratio compiler evidence
+
+The sound and both sequence-player constructors establish an `ALPlayer`
+link at zero, client data at four, and callback at eight. `alSynAddPlayer`
+sets the sample time at sixteen, and `alAudioFrame` reads and updates that
+time while calling the callback. The word at twelve remains unresolved.
+Its absence from these consumers does not prove padding. Ghidra's existing
+twenty-byte type labels it reserved; that label remains a hypothesis and
+has not been imported into source. An SDK header URL was inaccessible.
+A broader search returned a header hosted in another game's repository;
+that result was excluded and its field definitions were not imported.
+
+`alCents2Ratio` uses exponentiation by squaring with ROM float words
+`0x3f8012ef` and `0x3f7fda28` at `0x8004cf98` and `0x8004cf9c`. An IDO
+MIPS II `-O2` candidate has the expected arithmetic and registers but
+omits an original NOP between multiply instructions, yielding 76 rather
+than 80 bytes. MIPS I yields 80 bytes with different scheduling; MIPS III
+and `-O1` yield 92 bytes. The driver rejects `-r4300`. GNU assembly of
+untouched compiler output, with and without `-O2`, also differs and is
+not a production build path. These candidates remain in `.wiswa-ci/`.
+No instruction bytes, matching rules, or compiler settings were altered
+to accept the unresolved routine.

@@ -49,6 +49,7 @@ fcntl
 ffast
 fforce
 filternew
+finaliser
 foxundermoon
 framebuffertransition
 freeparam
@@ -92,6 +93,7 @@ menuhooks
 mesg
 mfsread
 mktemp
+modelview
 mtxident
 nege
 neighbor
@@ -113,6 +115,7 @@ pigetaccess
 pigetcmdq
 pirelaccess
 pointees
+popmtx
 preapproved
 pycache
 pyelftools

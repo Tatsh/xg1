@@ -15,4 +15,10 @@ extern s32 g_nRaceResultsSavePromptStage;
 /** @ghidraAddress USA: 0x800ef5ec */
 void AdvanceRaceResultsSavePromptStage(void);
 
+/** @ghidraAddress USA: 0x8017abd0 */
+extern s32 g_nResultsCellTextActive;
+
+/** @ghidraAddress USA: 0x800eb920 */
+void FinishResultsCellText(void);
+
 #endif

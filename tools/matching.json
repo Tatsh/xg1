@@ -100,6 +100,7 @@
   },
   "src/common/raceresults.c": {
     "AdvanceRaceResultsSavePromptStage": "0x800ef5ec",
+    "FinishResultsCellText": "0x800eb920",
     "ReleaseTournamentResultsScreen": "0x800eeda4"
   },
   "src/common/racerflash.c": {
