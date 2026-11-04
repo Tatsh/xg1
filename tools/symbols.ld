@@ -1,4 +1,16 @@
 /* Addresses recovered from the USA ROM disassembly. */
+g_adRaceSimulationThreadContext = 0x80157A08;
+g_adMenuTaskThreadContext = 0x8015C038;
+g_adRaceSimulationCommandQueue = 0x8016A508;
+g_adMenuTaskCommandQueue = 0x8016A0D8;
+g_apRaceSimulationCommandMessages = 0x80175F50;
+g_apMenuTaskCommandMessages = 0x80175CA0;
+g_adRaceSimulationThread = 0x801753C0;
+g_adMenuTaskThread = 0x8016EA78;
+g_abRaceSimulationThreadStackEnd = 0x80175390;
+g_abMenuTaskThreadStackEnd = 0x8016EA60;
+RunRaceSimulationWorkerThread = 0x800524E8;
+MenuTaskThreadMain = 0x8005C2E4;
 _timeToSamples = 0x80085008;
 g_wProceduralMenuBackgroundHandle = 0x8017ABF8;
 g_adOsControllerPifRam = 0x801608C8;

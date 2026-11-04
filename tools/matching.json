@@ -233,6 +233,10 @@
     "CompareAsciiStringsIgnoringCase": "0x800db2c4",
     "GetStringSizeIncludingTerminator": "0x80075d94"
   },
+  "src/common/taskthread.c": {
+    "StartMenuTaskThread": "0x8005c714",
+    "StartRaceSimulationThread": "0x800538dc"
+  },
   "src/common/textentry.c": {
     "InitializeTextEntryKeyboard": "0x800db1b8",
     "ReleaseTextEntryKeyboard": "0x800db24c"

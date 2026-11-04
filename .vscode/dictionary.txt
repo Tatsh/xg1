@@ -244,6 +244,7 @@ synsetpriority
 synsetvol
 synstartvoice
 synstopvoice
+taskthread
 textentry
 textpersp
 texturescroll
