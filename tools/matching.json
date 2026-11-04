@@ -107,6 +107,10 @@
     "ScoreCardinalMenuCandidateLeft": "0x80070594",
     "ScoreCardinalMenuCandidateRight": "0x8007052c",
     "ScoreCardinalMenuCandidateUp": "0x80070664",
+    "ScoreMenuCandidateDownLeft": "0x800704b0",
+    "ScoreMenuCandidateDownRight": "0x80070434",
+    "ScoreMenuCandidateUpLeft": "0x800703b8",
+    "ScoreMenuCandidateUpRight": "0x8007033c",
     "SelectMenuEntryByIndex": "0x8006f230"
   },
   "src/common/menuhooks.c": {

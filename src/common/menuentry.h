@@ -86,6 +86,18 @@ void SelectMenuEntryByIndex(MenuEntry *entries, s32 index);
  */
 void ReleaseMenuEntryCallbacks(MenuEntry *entries, void *context);
 
+/** @ghidraAddress USA: 0x8007033c */
+s32 ScoreMenuCandidateUpRight(s32 x, s32 y, const MenuEntry *entry);
+
+/** @ghidraAddress USA: 0x800703b8 */
+s32 ScoreMenuCandidateUpLeft(s32 x, s32 y, const MenuEntry *entry);
+
+/** @ghidraAddress USA: 0x80070434 */
+s32 ScoreMenuCandidateDownRight(s32 x, s32 y, const MenuEntry *entry);
+
+/** @ghidraAddress USA: 0x800704b0 */
+s32 ScoreMenuCandidateDownLeft(s32 x, s32 y, const MenuEntry *entry);
+
 /** @ghidraAddress USA: 0x8007052c */
 s32 ScoreCardinalMenuCandidateRight(s32 x, s32 y, const MenuEntry *entry);
 
