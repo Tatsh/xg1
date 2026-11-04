@@ -3,6 +3,9 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x80054668 */
+void NormalizeVectorComponentsUnchecked(f32 *x, f32 *y, f32 *z);
+
 /** @ghidraAddress USA: 0x800559e8 */
 f32 DotProduct3(const f32 first[3], const f32 second[3]);
 

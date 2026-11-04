@@ -3,6 +3,9 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x8005dc74 */
+s32 CompareMemoryBytes(const u8 *first, const u8 *second, s32 count);
+
 /** @ghidraAddress USA: 0x8004d37c */
 void *AllocateMainResourceArena(u32 size);
 

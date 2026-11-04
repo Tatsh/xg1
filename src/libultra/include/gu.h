@@ -3,6 +3,21 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x8007dbb0 */
+void guRotateRPYF(f32 matrix[4][4], f32 roll, f32 pitch, f32 yaw);
+
+/** @ghidraAddress USA: 0x8007dcfc */
+void guRotateRPY(u32 matrix[16], f32 roll, f32 pitch, f32 yaw);
+
+/** @ghidraAddress USA: 0x8007dd50 */
+void guScaleF(f32 matrix[4][4], f32 x, f32 y, f32 z);
+
+/** @ghidraAddress USA: 0x8007dda4 */
+void guScale(u32 matrix[16], f32 x, f32 y, f32 z);
+
+/** @ghidraAddress USA: 0x8007e020 */
+void guTranslateF(f32 matrix[4][4], f32 x, f32 y, f32 z);
+
 /** @ghidraAddress USA: 0x8007dfb0 */
 s16 sins(u16 angle);
 

@@ -15,6 +15,13 @@ instructions and omits one argument store. `-O2` reproduces the original sixteen
 the two argument-home stores and the priority halfword store at voice offset `0x16`.
 Selected source properties override the default IDO `-O1` setting in CMake.
 
+`guRotateRPY` and `guScale` match at IDO `-O3`. The original wrappers move all three float
+arguments from integer argument registers into `f12`, `f14`, and `f16` before forwarding
+them. `-O1` uses stack homes for all three; `-O2` uses float temporaries for only the first
+two. `-O3` reproduces every instruction in both 72-byte routines without register hints.
+`guTranslateF` matches at `-O2`; `-O1` reloads the destination before each store and exceeds
+its 72-byte boundary. These per-unit results do not establish original unit grouping.
+
 `alSndpSetSound` also matches at IDO `-O2`. It sign-extends a 16-bit sound identifier into a
 32-bit field and stores the argument in its stack home. IDO `-O1` emits sixteen bytes with
 different temporary registers and without the argument-home store; the original uses twenty.

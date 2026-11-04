@@ -1598,3 +1598,64 @@ location getters and setters across tick and status extremes, preserving
 all other sequence fields, the marker's next-event ticks, natural alignment
 bytes, and allocation guards. Reconstruction count remains 158 routines
 and 5,712 matching bytes. The larger constructor and scanner remain unmatched.
+
+### Unchecked normalisation, byte comparison, and matrix wrappers
+
+`NormalizeVectorComponentsUnchecked` computes a single-precision length and
+divides the three pointed-to components in order. Each later component is
+read after the preceding write; aliased pointers therefore observe earlier
+divisions. The routine does not test zero length. GCC's default square-root
+fallback exceeded the boundary; `-ffast-math` reproduces all 72 bytes. Both
+existing dot products in the vector unit still match with the added option.
+Callers pass three float addresses and ignore the return value. Ghidra's
+existing void prototype was verified and preserved.
+
+`CompareMemoryBytes` compares unsigned bytes and returns exactly minus one,
+zero, or one. Its two callers compare 16-byte and 32-byte Controller Pak
+buffers and test the result for equality. The count is a signed integer;
+an unsigned-count probe emitted an extra frame and a different loop. Signed
+countdown reproduces the original entry jump, decrement delay slot, byte
+comparisons, and return sequence. Negative counts do not skip the loop.
+Ghidra's unresolved prototype now has two byte pointers and a signed count.
+
+`guRotateRPY` and `guScale` construct a local float matrix through their
+corresponding float helper, then pass the complete matrix and destination
+to `guMtxF2L`. IDO `-O1` spilled all float arguments; `-O2` spilled the third.
+Register parameter hints did not resolve the difference. IDO `-O3` reproduces
+all 72 bytes in each wrapper with ordinary parameters. An exploratory `-O4`
+invocation produced an intermediate object under its basename rather than
+the requested executable object path; the intermediate was moved into the
+scratch directory and was not used as a match. Original unit grouping remains
+unproved. `guTranslateF` initialises an identity matrix and stores translation
+in its final row. Default `-O1` reloaded the destination three times and
+exceeded the boundary; `-O2` matches all 72 bytes.
+
+The five matrix helper and wrapper signatures use the first four integer
+argument registers, including the three float arguments. Ghidra custom
+storage was verified after correction, preserving parameter types and
+annotations, function bodies, and every instruction byte. The program was
+saved. Its float registers in the wrappers are implementation temporaries.
+
+All 163 reconstructed routines match exactly, totalling 6,072 bytes. Native
+checks under undefined-behaviour sanitisation compare all 65,536 byte pairs
+against host `memcmp`, check mismatch positions and unchanged buffers, and
+exercise zero and early-mismatch negative counts. Normalisation checks cover
+all 27 component alias combinations against a double-precision norm and
+multiplicity formula, signed zero, zero length, overflowed length, and
+infinite inputs. The first strict C89 fixture build rejected C99 host maths
+declarations; the research fixture passes with C99, while production source
+remains C89. Matrix checks verify float-bit forwarding (including NaNs),
+helper-before-conversion ordering, all sixteen matrix elements, identity
+suffix preservation, and allocation guards. RSP matrix execution and N64
+floating-point exception behaviour remain untested.
+
+Remaining 72-byte entries need further work. The arena allocator explicitly
+executes `break` on exhaustion; preserve that path without replacing it with
+an ordinary return. Paired colour gradients require the complete 120-byte
+gradient type and their interpolation state. Projectile sound forwarding
+requires its scene-object variant. The busy-wait routine reads a volatile
+global an extra time after incrementing it; preserve those accesses. Thread
+enqueue uses the hand-written scheduler register convention and writes the
+queue field beyond the current source prefix. Channel priority and voice
+pan require sequence-player, channel, instrument, and voice fields. Results
+notification requires the meanings of its conditional clears and counter.

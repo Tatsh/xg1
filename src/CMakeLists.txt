@@ -22,6 +22,7 @@ if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(libultra/vi/vigetcontext.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(n64/mfs.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(common/wideformat.c PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
+  set_source_files_properties(common/vector.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
 endif()
 target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
@@ -38,7 +39,8 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/busparam.c
                 libultra/audio/sndpsetpriority.c libultra/audio/sndpsetsound.c
                 libultra/audio/synsetpriority.c libultra/audio/unlink.c libultra/audio/voiceeventdelay.c
                 libultra/audio/voicequeue.c
-                libultra/gu/coss.c libultra/gu/mtxident.c
+                libultra/gu/coss.c libultra/gu/mtxident.c libultra/gu/rotaterpy.c
+                libultra/gu/scale.c libultra/gu/translatef.c
                 libultra/io/aidevicebusy.c libultra/io/contgetquery.c libultra/io/pigetaccess.c
                 libultra/io/pigetcmdq.c
                 libultra/io/pirelaccess.c libultra/io/sidevicebusy.c libultra/io/sirelaccess.c
@@ -61,12 +63,14 @@ set_source_files_properties(libultra/audio/allocparam.c libultra/audio/busparam.
                             libultra/audio/synsetpriority.c libultra/audio/unlink.c
                             libultra/audio/voiceeventdelay.c
                             libultra/audio/voicequeue.c
-                            libultra/gu/coss.c
+                            libultra/gu/coss.c libultra/gu/translatef.c
                             libultra/libc/copyend.c
                             libultra/libc/strchr.c libultra/libc/strlen.c libultra/os/getthreadpri.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O2)
 set_source_files_properties(libultra/libc/copy.c PROPERTIES XG1_IDO_OPTIMIZATION -O2
                                                           XG1_IDO_OPTIONS "-Wo,-loopunroll,0")
+set_source_files_properties(libultra/gu/rotaterpy.c libultra/gu/scale.c
+                            PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 if(CMAKE_CROSSCOMPILING)
   include("${PROJECT_SOURCE_DIR}/cmake/ido.cmake")
 else()

@@ -78,6 +78,7 @@ lzss
 math
 mdsft
 membedded
+memcmp
 memfill
 menubackground
 menuhooks
@@ -118,6 +119,8 @@ recomp
 reflow
 ripgreprc
 rodata
+rotaterpy
+rpyf
 savenew
 saveparam
 sbclaude
@@ -165,6 +168,7 @@ textpersp
 texturescroll
 totaling
 tournamentbracket
+translatef
 udvare
 ultratypes
 unistd
