@@ -2976,3 +2976,48 @@ terminator word at offset zero and modifies selection bit zero in the
 halfword at offset 38. Next inspect entry construction, callbacks, and
 rendering to recover every member before accepting array traversal with
 the complete record type. No placeholder record was added to source.
+
+### Complete menu-entry storage and selection
+
+Nine menu tables, with 140 nonterminating entries and thirteen callback
+targets, establish the 52-byte menu-entry layout. Construction, rendering,
+input dispatch, choice cycling, sliders, text entry, and animated artwork
+explain every storage range. The former 52-byte unknown array is replaced
+by a callback, screen rectangle, typed widget unions, flags, animated
+coordinates, and text-scroll position. Widget unions describe actual
+overlapping interpretations instead of anonymous numeric parameters.
+
+The final twelve bytes are stored data. Mode and track callbacks write
+signed 16.16 X/Y coordinates at offsets 40 and 44. The animation helper
+interpolates both coordinates, and artwork rendering converts both to
+floating point. The word at offset 48 advances horizontal caption
+scrolling; rendering reduces the counter modulo artwork width plus text
+width. Zero initial values in the options-menu table did not establish
+padding. Choice fading and text-entry scrolling also reuse the halfwords
+at offsets 34 and 36. The artwork pointer target remains a genuine
+incomplete declaration; the panel layout is still pending, and the new
+source neither allocates nor accesses panel objects.
+
+GCC and IDO layout assertions verify all fifteen offsets, union sizes,
+record extent, and alignment. Ghidra's existing record identity and size
+are preserved with typed members and corrected selection signatures.
+The thirteen former zero-parameter callback signatures now describe the
+common dispatcher ABI. Dispatchers pass a fifth zero argument, represented
+as an unused context pointer. Ghidra members, callback signatures, and
+argument storage were read back and saved.
+
+`GetSelectedMenuEntryIndex` matches all 56 bytes and
+`SelectMenuEntryByIndex` matches all 92 bytes with default GCC settings.
+Pointer traversal and `-fforce-addr` probes produced a different load order;
+an explicit initial test and do-loop produced 96 bytes. An ordinary indexed
+loop reproduces the selector's original instructions without extra flags.
+The selector does not validate a nonnegative index against the terminator.
+The query returns the first selected index before the terminator, or minus
+one when absent.
+
+Native checks under undefined-behaviour sanitisation pass 70,144 cases.
+Coverage includes every initial flag halfword, multiple prior selections,
+empty lists, negative indices including `INT_MIN`, sentinel and later
+indices within allocated storage, exact writes, and untouched widget data.
+Strict matching verifies 219 routines and 10,384 bytes. Hardware execution
+and full-game reconstruction remain unfinished.

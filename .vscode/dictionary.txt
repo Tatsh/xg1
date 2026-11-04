@@ -95,6 +95,7 @@ membedded
 memcmp
 memfill
 menubackground
+menuentry
 menuhooks
 mesg
 mfsread

@@ -81,6 +81,10 @@
     "IsMenuScreenPresent": "0x8005e754",
     "SetMenuTransitionParameters": "0x8005f9f4"
   },
+  "src/common/menuentry.c": {
+    "GetSelectedMenuEntryIndex": "0x8006f1f8",
+    "SelectMenuEntryByIndex": "0x8006f230"
+  },
   "src/common/menuhooks.c": {
     "SkipFrontendStartupCleanup": "0x80060e98",
     "SkipMenuFadeTransitionHook": "0x8005f14c",
