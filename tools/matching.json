@@ -164,6 +164,7 @@
     "SeedMixed64RandomGenerator": "0x8005da70"
   },
   "src/common/resource.c": {
+    "AllocatePermanentResourceBytes": "0x80061318",
     "GetResourceDecodedSize": "0x80061628",
     "GetResourceHandleAllocationSize": "0x800615fc",
     "GetResourceHandlePointer": "0x800615dc",

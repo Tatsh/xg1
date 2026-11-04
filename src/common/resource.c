@@ -1,7 +1,34 @@
 #include "resource.h"
 
+#define RESOURCE_HEAP_ALIGNMENT 16U
+
+void *AllocatePermanentResourceBytes(u32 size) {
+    ResourceHeapFreeBlock *previous = &g_adMovableResourceFreeListSentinel;
+    ResourceHeapFreeBlock *block = g_adMovableResourceFreeListSentinel.next;
+
+    size = (size + RESOURCE_HEAP_ALIGNMENT - 1) & ~(RESOURCE_HEAP_ALIGNMENT - 1);
+    while (block) {
+        ResourceHeapFreeBlock *next = block->next;
+
+        if (!next) {
+            break;
+        }
+        previous = block;
+        block = next;
+    }
+    if (!block || block->size < size) {
+        return 0;
+    }
+    if (block->size - sizeof(ResourceHeapFreeBlock) < size) {
+        previous->next = 0;
+        return block;
+    }
+    block->size -= size;
+    return (u8 *)block + block->size;
+}
+
 void GetResourceHeapFreeSpaceStatistics(u32 *total, u32 *largest, u32 *count) {
-    ResourceHeapFreeBlock *block = g_pMovableResourceFreeBlockHead;
+    ResourceHeapFreeBlock *block = g_adMovableResourceFreeListSentinel.next;
 
     *total = 0;
     *largest = 0;
