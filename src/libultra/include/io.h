@@ -41,6 +41,12 @@ enum { CONT_ADDRESS_BITS = 11, CONT_ADDRESS_CRC_BITS = 5, CONT_ADDRESS_CRC_POLYN
 /** @ghidraAddress USA: 0x8008b860 */
 u8 __osContAddressCrc(u16 address);
 
+/* Data CRC uses x^8 + x^7 + x^2 + 1. */
+enum { CONT_DATA_CRC_BITS = 8, CONT_DATA_CRC_POLYNOMIAL = 0x85, CONT_DATA_CRC_HIGH_BIT = 0x80 };
+
+/** @ghidraAddress USA: 0x8008b910 */
+u8 __osContDataCrc(u8 *data);
+
 /** @ghidraAddress USA: 0x8008a630 */
 s32 osContStartReadData(OSMesgQueue *queue);
 

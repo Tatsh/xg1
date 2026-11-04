@@ -107,6 +107,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/io/aidevicebusy.c libultra/io/aisetnextbuf.c
                 libultra/io/contgetquery.c libultra/io/contgetread.c libultra/io/contaddresscrc.c
                 libultra/io/contgetinit.c
+                libultra/io/contdatacrc.c
                 libultra/io/idchecksum.c
                 libultra/io/contstartquery.c
                 libultra/io/contstartread.c

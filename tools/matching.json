@@ -597,6 +597,9 @@
   "src/libultra/io/contaddresscrc.c": {
     "__osContAddressCrc": "0x8008b860"
   },
+  "src/libultra/io/contdatacrc.c": {
+    "__osContDataCrc": "0x8008b910"
+  },
   "src/libultra/io/contgetinit.c": {
     "__osContGetInitData": "0x8008aa88"
   },
