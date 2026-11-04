@@ -83,6 +83,7 @@
     "GetMenuLocalizationIdentifier": "0x8005d830",
     "GetMenuScreenCount": "0x8005e80c",
     "InitializeMenuFadeTransition": "0x8005f114",
+    "IsFrontendScreenClosing": "0x8005e7a4",
     "IsMenuScreenPresent": "0x8005e754",
     "RequestMenuScreenClose": "0x8005e690",
     "SetMenuTransitionParameters": "0x8005f9f4"

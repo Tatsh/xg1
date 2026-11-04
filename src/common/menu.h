@@ -11,10 +11,17 @@ typedef struct {
 
 enum { MENU_SCREEN_INDEX_NONE = -5 };
 
-enum { MENU_SCREEN_CLOSE_REQUESTED = 4, MENU_SCREEN_CLOSE_DELAY_FRAMES = 3 };
+enum {
+    MENU_SCREEN_CLOSE_REQUESTED = 4,
+    MENU_SCREEN_REMOVAL_PENDING = 8,
+    MENU_SCREEN_CLOSE_DELAY_FRAMES = 3
+};
 
 /** @ghidraAddress USA: 0x8005e690 */
 void RequestMenuScreenClose(void *descriptor);
+
+/** @ghidraAddress USA: 0x8005e7a4 */
+s32 IsFrontendScreenClosing(void *descriptor);
 
 /** @ghidraAddress USA: 0x8005e6f4 */
 void FocusMenuScreen(void *descriptor);
