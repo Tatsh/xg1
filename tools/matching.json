@@ -455,6 +455,9 @@
   "src/libultra/audio/seqpostnext.c": {
     "__postNextSeqEvent": "0x80082a70"
   },
+  "src/libultra/audio/seqsectoticks.c": {
+    "alSeqSecToTicks": "0x80084268"
+  },
   "src/libultra/audio/seqsetloc.c": {
     "alSeqSetLoc": "0x80083f4c"
   },

@@ -135,6 +135,7 @@ g_dBezierBlendUnit = 0x8009EC88;
 g_flLocalizedTextBannerPhase = 0x8015C8A4;
 g_dLocalizedTextBannerPhaseStep = 0x8004C018;
 g_flLocalizedTextBannerClosePhase = 0x8004C020;
+g_dMidiMicrosecondsPerSecondToTicks = 0x8004CE48;
 g_adOsEventStates = 0x8015F588;
 g_wResultPresentationStateHandle = 0x8017ABD8;
 g_dwRaceHudRenderFrameCounter = 0x80175F40;

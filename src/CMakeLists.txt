@@ -85,7 +85,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/audio/savenew.c libultra/audio/saveparam.c libultra/audio/savepull.c
                 libultra/audio/seqfilenew.c libultra/audio/setchannelinstrument.c
                 libultra/audio/seqgetloc.c libultra/audio/seqpostnext.c
-                libultra/audio/seqsetloc.c libultra/audio/sndpallocate.c
+                libultra/audio/seqsetloc.c libultra/audio/seqsectoticks.c libultra/audio/sndpallocate.c
                 libultra/audio/sndpdeallocate.c libultra/audio/sndpgetstate.c
                 libultra/audio/sndpplay.c
                 libultra/audio/sndpsetfxmix.c libultra/audio/sndpsetpan.c
@@ -200,7 +200,9 @@ set_source_files_properties(libultra/audio/synfreevoice.c libultra/audio/fxlowpa
                             PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 set_source_files_properties(libultra/libc/ll.c PROPERTIES XG1_IDO_ARCHITECTURE -mips3
                                                        XG1_IDO_OPTIONS -32)
+set_source_files_properties(libultra/audio/seqsectoticks.c PROPERTIES XG1_IDO_OPTIMIZATION -O2)
 set_source_files_properties(libultra/audio/fxmodulation.c libultra/gu/mtxxfmf.c
+                            libultra/audio/seqsectoticks.c
                             PROPERTIES XG1_IDO_OPTIONS -Wab,-r4300_mul)
 if(CMAKE_CROSSCOMPILING)
   include("${PROJECT_SOURCE_DIR}/cmake/ido.cmake")

@@ -232,6 +232,7 @@ scorepickup
 seqfilenew
 seqgetloc
 seqpostnext
+seqsectoticks
 seqsetloc
 serialevent
 setchannelinstrument

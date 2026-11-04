@@ -31,6 +31,9 @@ void alUnlink(ALLink *link);
 
 enum { AL_CSEQ_TRACK_COUNT = 16 };
 
+/** @ghidraAddress USA: 0x8004ce48 */
+extern const f64 g_dMidiMicrosecondsPerSecondToTicks;
+
 typedef struct {
     u32 trackOffsets[AL_CSEQ_TRACK_COUNT];
     u32 ticksPerQuarterNote;
@@ -77,6 +80,9 @@ typedef struct {
     s16 division;
     s16 lastStatus;
 } ALSeq;
+
+/** @ghidraAddress USA: 0x80084268 */
+u32 alSeqSecToTicks(ALSeq *sequence, f32 seconds, u32 tempo);
 
 typedef struct {
     u8 *location;
