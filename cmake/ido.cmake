@@ -27,6 +27,7 @@ foreach(source IN LISTS ido_sources)
             "-I${CMAKE_CURRENT_SOURCE_DIR}/libultra/include" "-I${ido_include}" -c
             "${CMAKE_CURRENT_SOURCE_DIR}/${source}" -o "${object}"
     DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${source}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/abi.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/audio.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/format.h"
             "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include/gbi.h"

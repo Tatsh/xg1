@@ -168,6 +168,7 @@ rpyf
 rshift
 savenew
 saveparam
+savepull
 sbclaude
 scalef
 sceneanimation

@@ -361,6 +361,9 @@
   "src/libultra/audio/saveparam.c": {
     "alSaveParam": "0x80088800"
   },
+  "src/libultra/audio/savepull.c": {
+    "alSavePull": "0x80088834"
+  },
   "src/libultra/audio/seqfilenew.c": {
     "alSeqFileNew": "0x80080218"
   },

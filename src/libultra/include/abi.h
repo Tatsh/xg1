@@ -1,0 +1,43 @@
+#ifndef XG1_ABI_H
+#define XG1_ABI_H
+
+#include "ultratypes.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Awords;
+
+typedef union Acmd {
+    Awords words;
+    s64 forceUnionAlignment;
+} Acmd;
+
+#define A_SAVEBUFF 6
+#define A_SETBUFF 8
+#define A_INTERLEAVE 13
+#define A_MAIN 0
+
+#define aSetBuffer(packet, flags, input, output, count)                                            \
+    {                                                                                              \
+        Acmd *_a = (packet);                                                                       \
+        _a->words.w0 =                                                                             \
+            ((u32)A_SETBUFF << 24) | (((u32)(flags) & 255) << 16) | ((u32)(input) & 65535);        \
+        _a->words.w1 = (((u32)(output) & 65535) << 16) | ((u32)(count) & 65535);                   \
+    }
+
+#define aInterleave(packet, left, right)                                                           \
+    {                                                                                              \
+        Acmd *_a = (packet);                                                                       \
+        _a->words.w0 = (u32)A_INTERLEAVE << 24;                                                    \
+        _a->words.w1 = (((u32)(left) & 65535) << 16) | ((u32)(right) & 65535);                     \
+    }
+
+#define aSaveBuffer(packet, address)                                                               \
+    {                                                                                              \
+        Acmd *_a = (packet);                                                                       \
+        _a->words.w0 = (u32)A_SAVEBUFF << 24;                                                      \
+        _a->words.w1 = (u32)(address);                                                             \
+    }
+
+#endif

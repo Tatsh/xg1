@@ -1,7 +1,7 @@
 #ifndef XG1_AUDIO_H
 #define XG1_AUDIO_H
 
-#include "ultratypes.h"
+#include "abi.h"
 
 typedef struct {
     u32 romAddress;
@@ -423,15 +423,6 @@ typedef struct ALVoiceUpdate {
 /** @ghidraAddress USA: 0x80085110 */
 ALVoiceUpdate *__allocParam(void);
 
-typedef struct {
-    u32 w0;
-    u32 w1;
-} Awords;
-
-typedef union Acmd {
-    Awords words;
-    s64 forceUnionAlignment;
-} Acmd;
 typedef Acmd *
 ALFilterPullHandler(void *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
 typedef s32 ALFilterParameterHandler(void *filter, s32 parameter, void *value);
@@ -452,12 +443,16 @@ typedef struct {
     ALFilter **sources;
 } ALBusFilter;
 
-enum { AL_RESAMPLE = 1, AL_FILTER_AUX_BUS = 6, AL_FILTER_MAIN_BUS = 7 };
+enum { AL_RESAMPLE = 1, AL_SAVE = 3, AL_FILTER_AUX_BUS = 6, AL_FILTER_MAIN_BUS = 7 };
 #define AL_FILTER_ADD_SOURCE 2
+#define AL_FILTER_SET_SOURCE 1
+#define AL_FILTER_SET_DRAM 6
 #define AL_FILTER_ADD_UPDATE 3
 #define AL_FILTER_STOP_VOICE 15
 #define AL_FILTER_SET_PITCH 7
 #define AL_FILTER_SET_PAN 12
+#define AL_MAIN_L_OUT 1088
+#define AL_MAIN_R_OUT 1408
 
 /** @ghidraAddress USA: 0x80085724 */
 void alMainBusNew(ALBusFilter *bus, ALFilter **sources, s32 capacity);
@@ -473,7 +468,7 @@ Acmd *alAuxBusPull(ALBusFilter *bus, s16 *output, s32 count, s32 sampleOffset, A
 
 typedef struct {
     ALFilter filter;
-    u8 *outputBuffer;
+    s32 outputAddress;
     s32 firstFrame;
 } ALSaveFilter;
 
@@ -481,10 +476,10 @@ typedef struct {
 void alSaveNew(ALSaveFilter *filter);
 
 /** @ghidraAddress USA: 0x80088834 */
-Acmd *alSavePull(ALSaveFilter *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
+Acmd *alSavePull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
 
 /** @ghidraAddress USA: 0x80088800 */
-s32 alSaveParam(ALSaveFilter *filter, s32 parameter, void *value);
+s32 alSaveParam(void *filter, s32 parameter, void *value);
 
 /** @ghidraAddress USA: 0x800869d0 */
 s32 alAuxBusParam(ALBusFilter *bus, s32 parameter, ALFilter *source);
