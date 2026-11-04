@@ -87,6 +87,12 @@ s32 __osSpRawStartDma(s32 direction, u32 spAddress, void *dramAddress, u32 size)
 
 #define SI_STATUS_REG (*(volatile u32 *)0xA4800018)
 #define AI_STATUS_REG (*(volatile u32 *)0xA450000C)
+#define AI_DRAM_ADDR_REG (*(volatile u32 *)0xA4500000)
+#define AI_LEN_REG (*(volatile u32 *)0xA4500004)
+
+/** @ghidraAddress USA: 0x8009a908 */
+extern u8 g_bAiDmaAddressAdjustmentPending;
+
 #define PI_STATUS_REG (*(volatile u32 *)0xA4600010)
 #define PI_STATUS_DMA_BUSY 0x01
 #define PI_STATUS_IO_BUSY 0x02

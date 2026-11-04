@@ -4,6 +4,7 @@ activebank
 addrs
 adpcm
 aidevicebusy
+aisetnextbuf
 alcs
 allocparam
 auxbusnew

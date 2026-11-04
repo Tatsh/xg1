@@ -10,6 +10,9 @@ typedef u64 OSTime;
 /** @ghidraAddress USA: 0x8007fed0 */
 u32 osVirtualToPhysical(void *virtualAddress);
 
+/** @ghidraAddress USA: 0x80089090 */
+s32 osAiSetNextBuffer(void *buffer, u32 size);
+
 /** @ghidraAddress USA: 0x8007ff50 */
 u32 __osProbeTLB(void *virtualAddress);
 

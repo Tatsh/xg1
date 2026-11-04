@@ -1,4 +1,5 @@
 /* Addresses recovered from the USA ROM disassembly. */
+g_bAiDmaAddressAdjustmentPending = 0x8009A908;
 g_wBoundedRandomXorState = 0x8009578C;
 g_wBoundedRandomAddState = 0x8009578E;
 g_adRaceSimulationThreadContext = 0x80157A08;

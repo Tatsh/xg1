@@ -547,6 +547,9 @@
   "src/libultra/io/aidevicebusy.c": {
     "__osAiDeviceBusy": "0x80089140"
   },
+  "src/libultra/io/aisetnextbuf.c": {
+    "osAiSetNextBuffer": "0x80089090"
+  },
   "src/libultra/io/contgetquery.c": {
     "osContGetQuery": "0x8008a494"
   },
