@@ -3084,3 +3084,29 @@ adjacent output guards. The two helper bodies remain unreconstructed;
 native forwarding checks do not verify their matrix arithmetic. Strict
 matching verifies 222 routines and 10,672 bytes. Hardware execution
 remains untested.
+
+### Pending physical-voice recycling
+
+`RecyclePendingPhysicalVoices` matches all 96 bytes with the existing IDO
+`-O2` settings for `voicequeue.c`. Each pending link is removed and inserted
+immediately after the free-list sentinel. The pending head is reloaded
+after each move. The original free-list order is preserved after the
+reversed pending list. The audio-frame caller does not consume a return value;
+Ghidra already had the correct pointer argument and void return.
+
+Native checks using the recovered `alLink` and `alUnlink` implementations
+pass 20,736 cases under undefined-behaviour sanitisation. Coverage includes
+empty lists, varied pending/free counts, shuffled node addresses, repeated
+calls, exact forward/backward links, unchanged allocated lists, unrelated
+synthesizer fields, and adjacent guards.
+
+The first layout fixture incorrectly expected an 80-byte synthesizer and
+produced an IDO assertion warning. The existing source and Ghidra record
+both describe 76 bytes. Explicit constants extracted from GCC and IDO
+objects verify the 76-byte extent, eight-byte links, and list offsets 4,
+12, and 20. Corrected assertions compile without warnings. Ghidra's
+one-byte alignments were corrected to four bytes, and `lameVoices` now
+identifies `pendingVoices`. All 50 snapshotted types retain their sizes,
+field offsets, and unrelated annotations. Metadata was read back and saved.
+Strict matching verifies 223 routines and 10,768 bytes. Actual audio
+playback remains untested.

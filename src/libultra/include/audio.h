@@ -487,6 +487,9 @@ struct ALSynth {
 /** @ghidraAddress USA: 0x80085060 */
 void QueuePhysicalVoiceForRecycling(ALSynth *synthesizer, ALPhysicalVoice *voice);
 
+/** @ghidraAddress USA: 0x80085098 */
+void RecyclePendingPhysicalVoices(ALSynth *synthesizer);
+
 typedef struct ALSynthConfig ALSynthConfig;
 
 /** @ghidraAddress USA: 0x800802ec */

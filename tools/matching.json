@@ -331,7 +331,8 @@
     "CalculateSequenceVoicePan": "0x80082bc4"
   },
   "src/libultra/audio/voicequeue.c": {
-    "QueuePhysicalVoiceForRecycling": "0x80085060"
+    "QueuePhysicalVoiceForRecycling": "0x80085060",
+    "RecyclePendingPhysicalVoices": "0x80085098"
   },
   "src/libultra/gu/align.c": {
     "guAlign": "0x8007c5b0"
