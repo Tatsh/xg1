@@ -42,6 +42,9 @@ routine to the largest; partial progress is not completion of the game.
   further investigation; do not silently drop it from the work queue.
 - Correct verified function names, signatures, structures, globals, and boundaries in the XG1
   Ghidra program as work proceeds. The user has authorised these corrections.
+- Use exact canonical names for identified standard-library and SDK functions in both C and
+  Ghidra, such as `sprintf`. Replace descriptive aliases after verifying identity, and update
+  declarations, callers, and symbol mappings together. Do not invent canonical identities.
 - Inspect existing structure layouts before editing them. Preserve known fields, offsets, total
   size, and unrelated annotations. Verify the resulting layout after every structural change.
 - Replace placeholder names such as `FUN_*` and `DAT_*` with descriptive names only after verifying

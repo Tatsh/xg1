@@ -3151,3 +3151,27 @@ The animation reset needs the complete state and 24-slot payload layout
 before source allocation or stride operations. Both routines remain
 pending until their types are verified. Accepted coverage remains
 223 routines and 10,768 bytes; whole-game reconstruction remains unfinished.
+
+## Canonical formatter identity
+
+The variadic wrapper at `0x800920a4` is `sprintf`. Its C definition,
+declaration, matching manifest, and saved Ghidra function now use the canonical
+identifier instead of `FormatStringToBuffer`. The destination type is `char *`;
+C retains the constant format argument. Ghidra rejected `const char *` in its
+prototype parser, then accepted the equivalent storage with a `char *` format
+argument. Both fixed arguments and the variadic signature were read back.
+Reconstruction rules now require exact verified canonical function identifiers
+throughout source and Ghidra.
+
+Reference capture and assembly splitting were refreshed against the pinned ROM
+and RAM hashes. Strict comparison still verifies all 88 bytes of `sprintf`
+and 223 routines totalling 10,768 bytes. The renamed wrapper passed 379,083
+sanitised native submissions with mixed variadic arguments, negative helper
+results, terminating NUL checks, and surrounding storage guards. The formatter
+core was a controlled replacement in the native fixture; its full formatting
+behaviour remains unreconstructed. Host compilation also passed.
+
+The adjacent byte-copy and string routines have descriptive aliases consistent
+with `memcpy`, `strlen`, and `strchr`. Canonical interface recovery for those
+routines, the output callback, and the formatter core remains pending. Further
+SDK identities require verification rather than replacement by guessed names.

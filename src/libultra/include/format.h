@@ -14,6 +14,6 @@ s32 FormatToOutputCallback(FormatOutputCallback output,
                            va_list arguments);
 
 /** @ghidraAddress USA: 0x800920a4 */
-s32 FormatStringToBuffer(u8 *destination, const char *format, ...);
+s32 sprintf(char *destination, const char *format, ...);
 
 #endif

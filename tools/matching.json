@@ -447,7 +447,7 @@
     "__ull_rshift": "0x80091dc0"
   },
   "src/libultra/libc/sprintf.c": {
-    "FormatStringToBuffer": "0x800920a4"
+    "sprintf": "0x800920a4"
   },
   "src/libultra/libc/strchr.c": {
     "FindByteInString": "0x80092154"

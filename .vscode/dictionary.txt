@@ -94,6 +94,7 @@ math
 mdsft
 membedded
 memcmp
+memcpy
 memfill
 menubackground
 menuentry
