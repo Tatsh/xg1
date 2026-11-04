@@ -83,7 +83,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/io/sirawread.c libultra/io/sirawwrite.c
                 libultra/io/spdevicebusy.c
                 libultra/io/spgetstatus.c libultra/io/spsetpc.c libultra/io/spsetstatus.c
-                libultra/io/sptaskstartgo.c libultra/io/sptaskyield.c
+                libultra/io/sptaskstartgo.c libultra/io/sptaskyield.c libultra/io/sptaskyielded.c
                 libultra/io/sumcalc.c
                 libultra/libc/copy.c libultra/libc/copyend.c libultra/libc/ll.c
                 libultra/libc/sprintf.c libultra/libc/strchr.c libultra/libc/strlen.c

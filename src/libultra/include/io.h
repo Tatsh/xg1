@@ -66,15 +66,47 @@ s32 __osIdCheckSum(u16 *data, u16 *sum, u16 *inverseSum);
 #define SP_CLR_BROKE 0x4
 #define SP_CLR_SSTEP 0x20
 #define SP_SET_INTR_BREAK 0x100
+#define SP_STATUS_YIELD 0x80
+#define SP_STATUS_YIELDED 0x100
 #define K0BASE 0x80000000U
 #define K1BASE 0xA0000000U
 #define K2BASE 0xC0000000U
 #define KDM_TO_PHYS(address) ((u32)(unsigned long)(address) & 0x1FFFFFFFU)
 
-typedef struct OSSpTask OSSpTask;
+typedef struct {
+    u32 type;
+    u32 flags;
+    u64 *ucode_boot;
+    u32 ucode_boot_size;
+    u64 *ucode;
+    u32 ucode_size;
+    u64 *ucode_data;
+    u32 ucode_data_size;
+    u64 *dram_stack;
+    u32 dram_stack_size;
+    u64 *output_buff;
+    u64 *output_buff_size;
+    u64 *data_ptr;
+    u32 data_size;
+    u64 *yield_data_ptr;
+    u32 yield_data_size;
+} OSTask_t;
+
+typedef union {
+    OSTask_t t;
+    s64 force_structure_alignment;
+} OSTask;
+
+typedef u32 OSYieldResult;
+
+#define OS_TASK_YIELDED 0x1
+#define OS_TASK_DP_WAIT 0x2
 
 /** @ghidraAddress USA: 0x8008941c */
-void osSpTaskStartGo(OSSpTask *task);
+void osSpTaskStartGo(OSTask *task);
+
+/** @ghidraAddress USA: 0x80089590 */
+OSYieldResult osSpTaskYielded(OSTask *task);
 
 /** @ghidraAddress USA: 0x80089140 */
 s32 __osAiDeviceBusy(void);

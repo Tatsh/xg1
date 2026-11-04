@@ -531,6 +531,9 @@
   "src/libultra/io/sptaskyield.c": {
     "osSpTaskYield": "0x80089570"
   },
+  "src/libultra/io/sptaskyielded.c": {
+    "osSpTaskYielded": "0x80089590"
+  },
   "src/libultra/io/sumcalc.c": {
     "__osSumcalc": "0x8008b9e0"
   },

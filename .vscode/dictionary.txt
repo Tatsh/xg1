@@ -207,6 +207,7 @@ spsetpc
 spsetstatus
 sptaskstartgo
 sptaskyield
+sptaskyielded
 sqrtf
 standaloneanimation
 statusline

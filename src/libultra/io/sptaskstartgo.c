@@ -1,6 +1,6 @@
 #include "io.h"
 
-void osSpTaskStartGo(OSSpTask *task) {
+void osSpTaskStartGo(OSTask *task) {
     (void)task;
     while (__osSpDeviceBusy()) {
     }
