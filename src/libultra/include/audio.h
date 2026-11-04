@@ -415,7 +415,7 @@ typedef union {
 typedef struct ALVoiceUpdate {
     struct ALVoiceUpdate *next;
     s32 sampleTime;
-    u16 type;
+    s16 type;
     s16 unityPitch;
     ALVoiceUpdatePayload payload;
 } ALVoiceUpdate;
@@ -449,6 +449,7 @@ enum { AL_RESAMPLE = 1, AL_SAVE = 3, AL_FILTER_AUX_BUS = 6, AL_FILTER_MAIN_BUS =
 #define AL_FILTER_SET_DRAM 6
 #define AL_FILTER_ADD_UPDATE 3
 #define AL_FILTER_STOP_VOICE 15
+#define AL_FILTER_START_VOICE 14
 #define AL_FILTER_SET_PITCH 7
 #define AL_FILTER_SET_PAN 12
 #define AL_MAIN_L_OUT 1088
@@ -635,6 +636,9 @@ void _collectPVoices(ALSynth *synthesizer);
 
 /** @ghidraAddress USA: 0x800889d0 */
 void alSynStopVoice(ALSynth *synthesizer, ALVoice *voice);
+
+/** @ghidraAddress USA: 0x80088a50 */
+void alSynStartVoice(ALSynth *synthesizer, ALVoice *voice, ALWaveTable *waveTable);
 
 /** @ghidraAddress USA: 0x80088bd0 */
 void alSynSetPitch(ALSynth *synthesizer, ALVoice *voice, f32 pitchMultiplier);

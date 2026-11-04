@@ -236,6 +236,7 @@ synaddplayer
 synsetpan
 synsetpitch
 synsetpriority
+synstartvoice
 synstopvoice
 textentry
 textpersp
