@@ -9,7 +9,7 @@ add_library(xg1 OBJECT common/bezierbuild.c common/bootstrap.c common/checksum.c
                       common/lzhuf.c common/lzss.c
                       common/memfill.c
                       common/matrix.c common/matrixrotate.c common/matrixtranslate.c
-                      common/memory.c common/menu.c
+                      common/memory.c common/memorymove.c common/menu.c
                       common/menubackground.c common/menuentry.c common/menuhooks.c
                       common/packedgeometry.c common/racerflash.c
                       common/portal.c common/presentation.c common/raceresults.c common/racerweapon.c

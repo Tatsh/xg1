@@ -107,6 +107,9 @@
     "RestoreHeapCheckpoint": "0x8004d32c",
     "SaveHeapCheckpoint": "0x8004d314"
   },
+  "src/common/memorymove.c": {
+    "MoveOverlappingMemory": "0x8005db1c"
+  },
   "src/common/menu.c": {
     "AdvanceMenuScreenCloseCountdowns": "0x8005f0a4",
     "FocusMenuScreen": "0x8005e6f4",
