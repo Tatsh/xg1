@@ -10,6 +10,7 @@
   },
   "src/common/font.c": {
     "AllocateFontBatchBuffers": "0x80061bcc",
+    "EndFontRendering": "0x80062c80",
     "SetFontBatchingEnabled": "0x80061cf4",
     "SetFontCharacterSpacing": "0x80061ca0",
     "SetFontFamily": "0x80061c04",

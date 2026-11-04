@@ -3045,3 +3045,22 @@ descriptor at `0x80162ef8` and stack end at `0x801569c0` require verified
 storage extents before declaring startup objects. Source currently recovers
 only an eight-byte thread prefix; a complete thread context and the stack's
 lower bound remain to be established. Hardware startup remains untested.
+
+### Font rendering cleanup
+
+`EndFontRendering` matches all 96 bytes with default GCC settings. The
+routine flushes queued glyphs, appends a pipe synchronisation command, and
+restores perspective-correct texturing. Existing GBI macros express both
+commands with verified hardware constants. The source reloads the display
+list cursor after the flush call. Ghidra already had the correct cleanup
+signature; the flush helper's former zero-parameter declaration now
+specifies a display-list cursor pointer and void return. The corrected
+signature was read back and saved.
+
+Native checks under undefined-behaviour sanitisation pass 8,704 cases,
+including relocated cursors, a null initial cursor replaced by the flush
+helper, exact command words, call order, final advancement, and unchanged
+adjacent packets. Strict matching verifies 221 routines and 10,576 bytes.
+The flush helper remains unreconstructed; native checks use a controlled
+replacement to verify cleanup around its call. Actual RDP execution
+remains untested.

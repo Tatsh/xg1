@@ -2,6 +2,12 @@
 
 #include "resource.h"
 
+void EndFontRendering(Gfx **displayList) {
+    FlushFontGlyphBatch(displayList);
+    gDPPipeSync((*displayList)++);
+    gDPSetTexturePersp((*displayList)++, G_TP_PERSP);
+}
+
 void AllocateFontBatchBuffers(void) {
     g_pQueuedTextGlyphRecords = AllocatePermanentResourceBytes(0x1800);
     g_pQueuedTextGlyphGroups = AllocatePermanentResourceBytes(0x300);
