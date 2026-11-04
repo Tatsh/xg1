@@ -50,6 +50,9 @@ void FreeMovableResourceHandle(u16 handle);
 /** @ghidraAddress USA: 0x8015c8b8 */
 extern ResourceHandleEntry *g_pMovableResourceHandleEntries;
 
+/** @ghidraAddress USA: 0x8015c8bc */
+extern u16 g_wMovableResourceFreeHandleHead;
+
 /** @ghidraAddress USA: 0x800615dc */
 void *GetResourceHandlePointer(u16 handle);
 

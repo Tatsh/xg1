@@ -27,6 +27,35 @@ void *AllocatePermanentResourceBytes(u32 size) {
     return (u8 *)block + block->size;
 }
 
+void FreeMovableResourceHandle(u16 handle) {
+    ResourceHeapFreeBlock *previous = &g_adMovableResourceFreeListSentinel;
+    ResourceHeapFreeBlock *current = previous->next;
+    ResourceHeapFreeBlock *block = g_pMovableResourceHandleEntries[handle].data;
+    u16 *freeHead;
+
+    block->size = g_pMovableResourceHandleEntries[handle].state.allocationSize;
+    while (current != 0 && (unsigned long)current < (unsigned long)block) {
+        previous = current;
+        current = current->next;
+    }
+    if ((u8 *)block + block->size == (u8 *)current) {
+        block->size += current->size;
+        current = current->next;
+    }
+    if (previous != &g_adMovableResourceFreeListSentinel &&
+        (u8 *)previous + previous->size == (u8 *)block) {
+        previous->size += block->size;
+        previous->next = current;
+    } else {
+        previous->next = block;
+        block->next = current;
+    }
+    freeHead = &g_wMovableResourceFreeHandleHead;
+    g_pMovableResourceHandleEntries[handle].data = 0;
+    g_pMovableResourceHandleEntries[handle].state.nextFreeHandle = *freeHead;
+    *freeHead = handle;
+}
+
 void GetResourceHeapFreeSpaceStatistics(u32 *total, u32 *largest, u32 *count) {
     ResourceHeapFreeBlock *block = g_adMovableResourceFreeListSentinel.next;
 
