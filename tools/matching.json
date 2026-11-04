@@ -261,6 +261,7 @@
     "SetCameraViewOverlayColor": "0x8006b184"
   },
   "src/common/wideformat.c": {
+    "FormatWideHexInteger": "0x80063298",
     "FormatWideTwoDigitInteger": "0x80063254"
   },
   "src/common/widestring.c": {

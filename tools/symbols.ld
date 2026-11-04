@@ -130,6 +130,7 @@ g_nFontQuadRenderingEnabled = 0x80169ADC;
 g_nFontQuadVertexDepth = 0x801689E8;
 g_nFrontendControllerPortOverride = 0x80096194;
 g_bTextEntryControllerPort = 0x8017A998;
+g_abUppercaseHexDigits = 0x800965F0;
 g_nTrackSelectionAdvanceRaceMode = 0x8010CACC;
 g_adTrackSelectionMenuEntries = 0x8010CAD0;
 g_wTrackSelectionItemSpriteHandle = 0x8017A9EC;

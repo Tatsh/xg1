@@ -3,6 +3,12 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x80063298 */
+void FormatWideHexInteger(u16 *destination, u32 value);
+
+/** @ghidraAddress USA: 0x800965f0 */
+extern const u8 g_abUppercaseHexDigits[16];
+
 /** @ghidraAddress USA: 0x80063254 */
 void FormatWideTwoDigitInteger(u16 *destination, s32 value);
 
