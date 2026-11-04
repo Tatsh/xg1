@@ -67,6 +67,7 @@ frontendstartup
 funcs
 fxparam
 gameevent
+gameoptions
 gamesave
 getthreadpri
 ghidra

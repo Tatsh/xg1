@@ -1,5 +1,10 @@
 /* Addresses recovered from the USA ROM disassembly. */
 g_wProceduralMenuBackgroundHandle = 0x8017ABF8;
+g_adGameOptionsMenuEntries = 0x80096858;
+g_wGameOptionsLanguageTextureHandle = 0x8015D36C;
+g_wGameOptionsSliderSpriteHandle = 0x8015D36E;
+g_nBikeLabelDisplayMode = 0x80167C04;
+g_nWeaponsEnabled = 0x80167C1C;
 g_adTextEntryKeyboardEntries = 0x8010B8AC;
 g_nTextEntryFullScreenLayout = 0x8017A9B4;
 g_adBootstrapThread = 0x80162EF8;

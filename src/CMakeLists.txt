@@ -2,7 +2,7 @@ add_library(xg1 OBJECT common/bootstrap.c common/checksum.c common/controllerpak
                       common/controllerpakthread.c common/font.c
                       common/fontheight.c
                       common/framebuffertransition.c common/frontendexit.c
-                      common/frontendstartup.c common/gamesave.c
+                      common/frontendstartup.c common/gameoptions.c common/gamesave.c
                       common/graphicsmemory.c common/hooks.c common/hudvertex.c
                       common/lensflare.c common/lighting.c common/localization.c
                       common/lzhuf.c common/lzss.c
