@@ -1,8 +1,10 @@
 #include "audio.h"
 
-s32 alFxParam(ALFilter *filter, s32 parameter, ALFilter *source) {
-    if (parameter == 1) {
-        filter->source = source;
+s32 alFxParam(void *state, s32 parameter, void *value) {
+    ALFilter *filter = state;
+
+    if (parameter == AL_FILTER_SET_SOURCE) {
+        filter->source = value;
     }
     return 0;
 }

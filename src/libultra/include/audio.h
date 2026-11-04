@@ -528,7 +528,33 @@ typedef struct {
 
 typedef u32 ALDmaProcedure(u32 romAddress, s32 byteCount, void *state);
 typedef ALDmaProcedure *ALDmaFactory(void **state);
-typedef struct AudioAuxiliaryBus AudioAuxiliaryBus;
+typedef struct ALDelay ALDelay;
+typedef struct ALSynConfig ALSynConfig;
+
+typedef struct {
+    ALFilter filter;
+    s16 *base;
+    s16 *input;
+    u32 length;
+    ALDelay *delay;
+    u8 sectionCount;
+    ALFilterParameterHandler *sectionParameterHandler;
+} ALFx;
+
+#define AL_MAX_AUX_BUS_FX 1
+
+typedef struct {
+    ALBusFilter bus;
+    ALFx effect[AL_MAX_AUX_BUS_FX];
+} ALAuxBus;
+
+typedef void *ALFxRef;
+
+/** @ghidraAddress USA: 0x80085a40 */
+void alFxNew(ALFx *effect, ALSynConfig *configuration, ALHeap *heap);
+
+/** @ghidraAddress USA: 0x80088e40 */
+ALFxRef *alSynAllocFX(ALSynth *synthesizer, s16 bus, ALSynConfig *configuration, ALHeap *heap);
 
 typedef s16 ADPCM_STATE[16];
 typedef s16 RESAMPLE_STATE[16];
@@ -621,7 +647,7 @@ struct ALSynth {
     ALHeap *heap;
     ALVoiceUpdate *freeUpdates;
     ALBusFilter *mainBus;
-    AudioAuxiliaryBus *auxiliaryBus;
+    ALAuxBus *auxiliaryBus;
     ALSaveFilter *outputFilter;
     s32 maxPhysicalVoices;
     s32 auxiliaryBusCount;
@@ -650,16 +676,14 @@ void alSynSetPan(ALSynth *synthesizer, ALVoice *voice, u8 pan);
 /** @ghidraAddress USA: 0x80088d00 */
 void alSynSetFXMix(ALSynth *synthesizer, ALVoice *voice, u8 effectMix);
 
-typedef struct ALSynthConfig ALSynthConfig;
-
 /** @ghidraAddress USA: 0x800802ec */
-void alInit(ALSynth *synthesizer, ALSynthConfig *configuration);
+void alInit(ALSynth *synthesizer, ALSynConfig *configuration);
 
 /** @ghidraAddress USA: 0x800802b4 */
 void alClose(ALSynth *synthesizer);
 
 /** @ghidraAddress USA: 0x800853e0 */
-void alSynNew(ALSynth *synthesizer, ALSynthConfig *configuration);
+void alSynNew(ALSynth *synthesizer, ALSynConfig *configuration);
 
 /** @ghidraAddress USA: 0x80080320 */
 void alHeapInit(ALHeap *heap, u8 *base, u32 length);
@@ -722,7 +746,13 @@ s32 alSndpGetState(ALSndPlayer *player);
 void __freeParam(ALVoiceUpdate *update);
 
 /** @ghidraAddress USA: 0x800884a4 */
-s32 alFxParam(ALFilter *filter, s32 parameter, ALFilter *source);
+s32 alFxParam(void *state, s32 parameter, void *value);
+
+/** @ghidraAddress USA: 0x800884bc */
+Acmd *alFxPull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
+
+/** @ghidraAddress USA: 0x80088248 */
+s32 alFxParamHdl(void *filter, s32 parameter, void *value);
 
 /** @ghidraAddress USA: 0x80083f30 */
 void alSeqGetLoc(ALSeq *sequence, ALSeqMarker *marker);
