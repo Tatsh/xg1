@@ -264,6 +264,9 @@
     "InitializeTextEntryKeyboard": "0x800db1b8",
     "ReleaseTextEntryKeyboard": "0x800db24c"
   },
+  "src/common/texturequad.c": {
+    "DrawPalettedTextureOrientedQuad": "0x800b9c80"
+  },
   "src/common/texturescroll.c": {
     "AdvanceTrackEffectTextureScroll": "0x80105994",
     "AdvanceTwoLayerDecorationScroll": "0x801043bc"

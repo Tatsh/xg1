@@ -124,6 +124,7 @@ libultra
 libyaml
 loadadpcm
 loadnew
+loadtlut
 lookat
 lookatreflect
 lookupvoice
@@ -133,6 +134,7 @@ lzhuf
 lzss
 mainbusnew
 mapvoice
+maskt
 math
 matrixrotate
 matrixtranslate
@@ -160,6 +162,7 @@ numlights
 numpydoc
 objcopy
 packedgeometry
+paletted
 persp
 pfsfillpage
 pfsgetinit
@@ -189,7 +192,9 @@ ramarray
 randomnext
 ranlib
 rdparty
+rdploadsync
 rdppipesync
+rdptilesync
 recomp
 reflow
 rendermode
@@ -232,9 +237,11 @@ setjmp
 setprimcolor
 settimer
 settimerintr
+settimg
 sgidefs
 shellcheck
 shellformat
+shiftt
 shndx
 sicreateaccessqueue
 sidevicebusy
@@ -294,10 +301,12 @@ synstopvoice
 taskthread
 textentry
 textpersp
+texturequad
 texturescroll
 textureutil
 timerservicesinit
 tlnext
+tlut
 tournamentbracket
 trackselection
 translatef

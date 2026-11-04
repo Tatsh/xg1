@@ -20,7 +20,7 @@ add_library(xg1 OBJECT common/bootstrap.c common/checksum.c common/controllerpak
                       common/sound.c common/soundslots.c common/spinningeffect.c
                       common/sprite.c common/stringutil.c
                       common/standaloneanimation.c common/taskthread.c common/textentry.c
-                      common/texturescroll.c common/textureutil.c
+                      common/texturescroll.c common/textureutil.c common/texturequad.c
                       common/tournamentbracket.c common/trackselection.c common/viewoverlay.c
                       common/vector.c common/vectordouble.c
                       common/vehicleselection.c common/wideformat.c
@@ -38,7 +38,7 @@ if(CMAKE_CROSSCOMPILING)
                               common/frontendstartup.c common/menu.c common/menubackground.c
                               common/racermodel.c
                               common/raceresults.c common/racerflash.c common/racemodeselection.c
-                              common/resourcestream.c common/lensflare.c
+                              common/resourcestream.c common/lensflare.c common/texturequad.c
                               common/presentation.c common/standaloneanimation.c
                               common/sceneplaylist.c
                               PROPERTIES COMPILE_OPTIONS "-fforce-addr")

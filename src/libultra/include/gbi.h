@@ -69,6 +69,14 @@ typedef struct {
 #define G_POPMTX 0xBD
 #define G_MTX_MODELVIEW 0
 #define G_RDPPIPESYNC 0xE7
+#define G_RDPTILESYNC 0xE8
+#define G_RDPLOADSYNC 0xE6
+#define G_SETTIMG 0xFD
+#define G_SETTILE 0xF5
+#define G_LOADTLUT 0xF0
+#define G_TX_LOADTILE 7
+#define G_IM_FMT_RGBA 0
+#define G_IM_SIZ_16b 2
 #define G_SETCOMBINE 0xFC
 #define G_SETPRIMCOLOR 0xFA
 #define G_FILLRECT 0xF6
@@ -140,6 +148,58 @@ typedef struct {
 #define GPACK_RGBA5551(red, green, blue, alpha)                                                    \
     ((((u32)(red) << 8) & 0xF800) | (((u32)(green) << 3) & 0x7C0) | (((blue) >> 2) & 0x3E) |       \
      ((u32)(alpha) & 1))
+
+#define gDPSetTextureImage(packet, format, size, width, image)                                     \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_SETTIMG << 24) | (((u32)(format) & 7) << 21) |                      \
+                       (((u32)(size) & 3) << 19) | (((u32)(width) - 1U) & 4095);                   \
+        _g->words.w1 = (u32)(unsigned long)(image);                                                \
+    }
+
+#define gDPTileSync(packet)                                                                        \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = (u32)G_RDPTILESYNC << 24;                                                   \
+        _g->words.w1 = 0;                                                                          \
+    }
+
+#define gDPLoadSync(packet)                                                                        \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = (u32)G_RDPLOADSYNC << 24;                                                   \
+        _g->words.w1 = 0;                                                                          \
+    }
+
+#define gDPSetTile(                                                                                \
+    packet, format, size, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts)       \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_SETTILE << 24) | (((u32)(format) & 7) << 21) |                      \
+                       (((u32)(size) & 3) << 19) | (((u32)(line) & 511) << 9) |                    \
+                       ((u32)(tmem) & 511);                                                        \
+        _g->words.w1 = (((u32)(tile) & 7) << 24) | (((u32)(palette) & 15) << 20) |                 \
+                       (((u32)(cmt) & 3) << 18) | (((u32)(maskt) & 15) << 14) |                    \
+                       (((u32)(shiftt) & 15) << 10) | (((u32)(cms) & 3) << 8) |                    \
+                       (((u32)(masks) & 15) << 4) | ((u32)(shifts) & 15);                          \
+    }
+
+#define gDPLoadTLUTCmd(packet, tile, count)                                                        \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = (u32)G_LOADTLUT << 24;                                                      \
+        _g->words.w1 = (((u32)(tile) & 7) << 24) | (((u32)(count) & 1023) << 14);                  \
+    }
+
+#define gDPLoadTLUT_pal256(packet, image)                                                          \
+    {                                                                                              \
+        gDPSetTextureImage(packet, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, image);                         \
+        gDPTileSync(packet);                                                                       \
+        gDPSetTile(packet, 0, 0, 0, 256, G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0);                      \
+        gDPLoadSync(packet);                                                                       \
+        gDPLoadTLUTCmd(packet, G_TX_LOADTILE, 255);                                                \
+        gDPPipeSync(packet);                                                                       \
+    }
 
 #define gDPSetCycleType(packet, mode)                                                              \
     {                                                                                              \
