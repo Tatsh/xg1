@@ -60,11 +60,17 @@ cmake --preset n64-us
 cmake --build --preset n64-us
 ```
 
-The SP status SDK units use IDO 5.3 with `-non_shared -G0 -mips2 -O1`. Its pinned installer
+Selected libultra SDK units match IDO 5.3, with per-unit optimisation and architecture options.
+The default SDK options are `-non_shared -G0 -mips2 -O1`. The pinned IDO installer
 places the compiler and pinned SGI variadic headers under `.wiswa-ci/toolchains/ido-5.3/`.
 Run the installer again to add the headers to an existing installation. CMake builds selected SDK units
 with IDO and the remaining recovered sources with GCC. The host preset compiles both groups
 with the host compiler.
+
+Exact instruction comparisons support GCC for game code and IDO for selected SDK routines.
+The likely original build linked GCC game objects with an IDO-built SDK library. Original build
+files have not been recovered; [compiler identification](docs/compiler.md) separates the observed
+matches and link compatibility from the provenance hypothesis.
 
 ## Binary access
 

@@ -1,14 +1,26 @@
 # Compiler identification
 
-GCC 2.7.2 is the most likely compiler for XG1 game code. The selected toolchain reproduces a
-104-byte routine from the USA game exactly after resolving two external call relocations.
-The precise vendor distribution remains unconfirmed. SDK routines may use a different compiler.
+GCC 2.7.2 is the most likely compiler for XG1 game code. Recovered SDK routines also match IDO 5.3.
+The working hypothesis is GCC game objects linked with an IDO-built libultra archive. Exact
+instruction matches support the selected compilers; original build files and precise vendor
+distributions remain unconfirmed. No recovered game routine currently requires IDO.
 
 IDO 5.3 at `-non_shared -G0 -mips2 -O1` reproduces both twelve-byte SP status accessors.
 The same volatile register expressions compiled with GCC 2.7.2 at the current `-O2` options
 produce sixteen bytes with an additional address-construction instruction. IDO emits the
-original `t6` base register and memory access in the return delay slot. IDO 5.3 is a matching
-SDK compiler candidate; two small routines do not identify the exact original distribution.
+original `t6` base register and memory access in the return delay slot.
+
+The SDK evidence extends beyond small accessors. The same C source for
+[`__osPfsGetNextPage`](../src/libultra/io/pfsreadwritefile.c) at `0x8008d0e0` produces all 252 original
+bytes with IDO `-O1`. GCC 2.7.2 with the current `-O2` options produces 204 bytes with different
+register allocation, argument stores, and control flow. The comparison links both objects against
+the same XG1 addresses and compares every byte without masks. This comparison does not exclude every
+GCC version or option combination.
+
+[`__osBlockSum`](../src/libultra/io/pfsdeletefile.c) and
+[`osDestroyThread`](../src/libultra/os/destroythread.c) also match all 240 and 248 bytes with IDO
+`-O1`. Graphics, audio, operating system, and Controller Pak routines provide further independent
+matches. [The matching report](../PROGRESS.md) records accepted sources and exact-byte results.
 
 `alSynSetPriority` requires IDO `-O2` with the same ABI options. `-O1` introduces two sign-extension
 instructions and omits one argument store. `-O2` reproduces the original sixteen bytes, including
@@ -37,7 +49,19 @@ original instructions, including the unsigned division zero checks and `break 7`
 32-bit field and stores the argument in its stack home. IDO `-O1` emits sixteen bytes with
 different temporary registers and without the argument-home store; the original uses twenty.
 
-## Evidence
+## Mixed compiler linking
+
+A static archive can provide IDO objects to a GCC caller when object formats, endianness, calling
+conventions, and data layouts agree. The [GNU linker](https://sourceware.org/binutils/docs/ld/Options.html)
+accepts both object files and archives as inputs.
+
+A local probe compiled a caller with GCC 2.7.2, archived the IDO-built `__osSumcalc` object with
+GNU `ar`, and linked both with the project MIPS linker. Both objects use big-endian MIPS ELF32.
+The resulting caller resolves directly to the extracted 92-byte IDO routine without undefined
+symbols. The probe verifies linking, not hardware execution or the original XG1 archive provenance.
+Its files are under `.wiswa-ci/compiler-proof-*`.
+
+## GCC evidence
 
 - The existing XG1 symbol map in
   `../ExtremeGRecomp/ExtremeGRecompSyms/extremeg.us.datasyms.toml` records `gcc2_compiled` labels
