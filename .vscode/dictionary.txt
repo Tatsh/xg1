@@ -231,6 +231,7 @@ racemodeselection
 raceresults
 racerflash
 racermodel
+racermodeldata
 racerphysics
 racerweapon
 raceviewport

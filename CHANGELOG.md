@@ -4,6 +4,7 @@
 
 ### Added
 
+- Reconstructed eighteen racer model ROM descriptors with exact data-byte verification.
 - Recovered ROM asset sizes and embedded relocation-header offsets in shared descriptor types.
 - Reconstructed lighting and material colour wave constants for the vehicle preview.
 - Exact byte checks for compiled data and recovered preview scan geometry.

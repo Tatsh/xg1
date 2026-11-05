@@ -4,8 +4,10 @@
 #include "lzss.h"
 #include "racer.h"
 
+enum { RACER_MODEL_ASSET_COUNT = 18, RACER_MODEL_SEGMENT = 5 };
+
 /** @ghidraAddress USA: 0x8004b6e8 */
-extern RomAssetDescriptor g_adRacerModelAssetDescriptors[];
+extern RomAssetDescriptor g_adRacerModelAssetDescriptors[RACER_MODEL_ASSET_COUNT];
 
 /** @ghidraAddress USA: 0x8004e340 */
 void AttachPrimaryRacerModel_8004E340(s32 index, RacerState *racer);

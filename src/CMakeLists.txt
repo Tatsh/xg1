@@ -32,7 +32,7 @@ add_library(xg1 OBJECT common/bezierbuild.c common/bootstrap.c common/checksum.c
                       n64/pibytefill.c
                       n64/romdma.c)
 if(CMAKE_CROSSCOMPILING)
-  target_sources(xg1 PRIVATE n64/vehiclepreviewdata.c)
+  target_sources(xg1 PRIVATE n64/racermodeldata.c n64/vehiclepreviewdata.c)
   find_program(XG1_R4300_AS NAMES as
                PATHS "${PROJECT_SOURCE_DIR}/.wiswa-ci/toolchains/binutils-2.9.5"
                NO_DEFAULT_PATH REQUIRED)
