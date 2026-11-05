@@ -127,6 +127,9 @@ typedef struct {
     ((texels) * (bytesPerTexel) / 8 > 1 ? (texels) * (bytesPerTexel) / 8 : 1)
 #define CALC_DXT(width, bytesPerTexel)                                                             \
     (((1 << G_TX_DXT_FRAC) + TXL2WORDS(width, bytesPerTexel) - 1) / TXL2WORDS(width, bytesPerTexel))
+
+#define TXL2WORDS_4b(texels) ((texels) / 16 > 1 ? (texels) / 16 : 1)
+#define CALC_DXT_4b(width) (((1 << G_TX_DXT_FRAC) + TXL2WORDS_4b(width) - 1) / TXL2WORDS_4b(width))
 #define G_SETCOMBINE 0xFC
 #define G_SETPRIMCOLOR 0xFA
 #define G_SETENVCOLOR 0xFB
@@ -412,6 +415,17 @@ typedef struct {
         gDPPipeSync(packet);                                                                       \
     }
 
+#define gDPLoadTLUT_pal16(packet, palette, image)                                                  \
+    {                                                                                              \
+        gDPSetTextureImage(packet, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, image);                         \
+        gDPTileSync(packet);                                                                       \
+        gDPSetTile(                                                                                \
+            packet, 0, 0, 0, 256 + (((palette) & 15) * 16), G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0);   \
+        gDPLoadSync(packet);                                                                       \
+        gDPLoadTLUTCmd(packet, G_TX_LOADTILE, 15);                                                 \
+        gDPPipeSync(packet);                                                                       \
+    }
+
 #define gDPSetCycleType(packet, mode)                                                              \
     {                                                                                              \
         Gfx *_g = (packet);                                                                        \
@@ -602,6 +616,105 @@ typedef struct {
         _g->words.w0 = (u32)G_SETENVCOLOR << 24;                                                   \
         _g->words.w1 = (((u32)(red) & 255) << 24) | (((u32)(green) & 255) << 16) |                 \
                        (((u32)(blue) & 255) << 8) | ((u32)(alpha) & 255);                          \
+    }
+
+#define G_MW_SEGMENT 0x06
+#define G_MW_PERSPNORM 0x0e
+#define G_MW_FOG 0x08
+#define G_SETFOGCOLOR 0xf8
+#define G_SETBLENDCOLOR 0xf9
+#define G_MDSFT_ALPHACOMPARE 0
+#define G_MDSFT_TEXTFILT 12
+#define G_AC_NONE 0
+#define G_TF_POINT (0U << G_MDSFT_TEXTFILT)
+#define G_TT_RGBA16 (2U << G_MDSFT_TEXTLUT)
+#define G_CULL_FRONT 0x00001000
+#define G_MDSFT_RGBDITHER 6
+#define G_CD_BAYER (1U << G_MDSFT_RGBDITHER)
+#define G_CC_PRIMITIVE 0, 0, 0, PRIMITIVE, 0, 0, 0, PRIMITIVE
+#define G_TEXRECT 0xe4
+#define G_RDPHALF_1 0xb4
+#define G_RDPHALF_2 0xb3
+#define G_BL_A_FOG 1
+#define ZMODE_DEC 0x0c00
+#define gSPSegment(packet, segment, base)                                                          \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_MOVEWORD << 24) | ((segment) << 10) | G_MW_SEGMENT;                 \
+        _g->words.w1 = (u32)(unsigned long)(base);                                                 \
+    }
+
+#define gSPPerspNormalize(packet, scale)                                                           \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_MOVEWORD << 24) | G_MW_PERSPNORM;                                   \
+        _g->words.w1 = (scale);                                                                    \
+    }
+
+#define gSPFogPosition(packet, minimum, maximum)                                                   \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_MOVEWORD << 24) | G_MW_FOG;                                         \
+        _g->words.w1 = ((u32)(128000 / ((maximum) - (minimum))) << 16) |                           \
+                       (((500 - (minimum)) * 256 / ((maximum) - (minimum))) & 0xffff);             \
+    }
+
+#define gDPSetFogColor(packet, red, green, blue, alpha)                                            \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = (u32)G_SETFOGCOLOR << 24;                                                   \
+        _g->words.w1 = ((u32)(red) << 24) | (((green) & 0xff) << 16) | (((blue) & 0xff) << 8) |    \
+                       ((alpha) & 0xff);                                                           \
+    }
+
+#define gDPSetBlendColor(packet, red, green, blue, alpha)                                          \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = (u32)G_SETBLENDCOLOR << 24;                                                 \
+        _g->words.w1 = ((u32)(red) << 24) | (((green) & 0xff) << 16) | (((blue) & 0xff) << 8) |    \
+                       ((alpha) & 0xff);                                                           \
+    }
+
+#define gDPSetAlphaCompare(packet, mode)                                                           \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_SETOTHERMODE_L << 24) | (G_MDSFT_ALPHACOMPARE << 8) | 2;            \
+        _g->words.w1 = (mode);                                                                     \
+    }
+
+#define gDPSetTextureFilter(packet, mode)                                                          \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_SETOTHERMODE_H << 24) | (G_MDSFT_TEXTFILT << 8) | 2;                \
+        _g->words.w1 = (mode);                                                                     \
+    }
+
+#define gDPSetColorDither(packet, mode)                                                            \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_SETOTHERMODE_H << 24) | (G_MDSFT_RGBDITHER << 8) | 2;               \
+        _g->words.w1 = (mode);                                                                     \
+    }
+
+#define G_SETGEOMETRYMODE 0xb7
+#define gSPSetGeometryMode(packet, mode)                                                           \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = (u32)G_SETGEOMETRYMODE << 24;                                               \
+        _g->words.w1 = (mode);                                                                     \
+    }
+
+#define gSPTextureRectangle(packet, xl, yl, xh, yh, tile, s, t, dsdx, dtdy)                        \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_TEXRECT << 24) | (((xh) & 0xfff) << 12) | ((yh) & 0xfff);           \
+        _g->words.w1 = ((tile) << 24) | (((xl) & 0xfff) << 12) | ((yl) & 0xfff);                   \
+        _g = (packet);                                                                             \
+        _g->words.w0 = (u32)G_RDPHALF_1 << 24;                                                     \
+        _g->words.w1 = (((s) & 0xffff) << 16) | ((t) & 0xffff);                                    \
+        _g = (packet);                                                                             \
+        _g->words.w0 = (u32)G_RDPHALF_2 << 24;                                                     \
+        _g->words.w1 = (((dsdx) & 0xffff) << 16) | ((dtdy) & 0xffff);                              \
     }
 
 #endif

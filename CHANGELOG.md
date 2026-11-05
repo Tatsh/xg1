@@ -4,6 +4,8 @@
 
 ### Added
 
+- Complete race viewport rendering first draft with separate assembly-similarity reporting.
+- Viewport fog, segment, texture rectangle, and sixteen-colour palette packet macros.
 - Recovered racer model display lists, palette animation, height offset, and controller pointer.
 - Recovered paired racer lighting layout, ambient plane index, and per-bank light counts.
 - Verified viewport rendering signature and shared translation-matrix declaration.

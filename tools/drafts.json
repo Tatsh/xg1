@@ -4,6 +4,11 @@
     "function": "UpdateRacerPhysicsAndControl",
     "rodata_address": "0x8009bb9c"
   },
+  "src/drafts/raceviewport.c": {
+    "address": "0x8006b1ac",
+    "function": "RenderRaceSceneViewport",
+    "rodata_address": "0x8004c430"
+  },
   "src/drafts/weaponrender.c": {
     "address": "0x800c93a4",
     "function": "RenderRacerWeaponController",

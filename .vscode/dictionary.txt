@@ -60,6 +60,8 @@ destroythread
 dialog
 docstrings
 doublewords
+dsdx
+dtdy
 ebmip
 egcs
 elfclass
@@ -194,6 +196,7 @@ objdump
 packedgeometry
 paletted
 persp
+perspnorm
 pfscheckid
 pfsdeletefile
 pfsfillpage
@@ -233,6 +236,7 @@ ranlib
 rapidfuzz
 rdata
 rdparty
+rdphalf
 rdploadsync
 rdppipesync
 rdptilesync
@@ -248,6 +252,7 @@ resampler
 resetglobalintmask
 resetperfchanstate
 resourceinit
+rgbdither
 ripgreprc
 rodata
 romdma
@@ -276,8 +281,11 @@ seqpostnext
 seqsectoticks
 seqsetloc
 serialevent
+setblendcolor
 setchannelinstrument
 seteventmesg
+setfogcolor
+setgeometrymode
 setglobalintmask
 setjmp
 setprimcolor
@@ -348,7 +356,9 @@ synstartvoice
 synstartvoiceparams
 synstopvoice
 taskthread
+texrect
 textentry
+textfilt
 textlut
 textpersp
 texturequad
