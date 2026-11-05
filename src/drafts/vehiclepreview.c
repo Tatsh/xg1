@@ -346,6 +346,7 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
         s32 scanAlpha;
         s32 scanColor;
         s32 transitionAlpha;
+        s32 firstTransitionAlpha;
         s32 firstScanPosition;
         s32 secondScanPosition;
         s32 firstTextureAlpha;
@@ -384,6 +385,7 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                              PREVIEW_SCAN_SECOND_OFFSET;
         switch ((u32)scanMode) {
         case PREVIEW_SCAN_REPEATING:
+            firstTransitionAlpha = transitionAlpha * 2 / 3;
             scanPool = g_pMenuMatrixPool;
             scanMatrix = &scanPool->matrices[scanPool->matrixCount++];
             guTranslate(&scanTranslation,
@@ -403,7 +405,7 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                             PREVIEW_SCAN_REPEAT_RED,
                             PREVIEW_SCAN_REPEAT_GREEN,
                             PREVIEW_WHITE_LIGHT_COLOR,
-                            transitionAlpha * 2 / 3);
+                            firstTransitionAlpha);
             gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewScanPlanes);
             gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
             scanPool = g_pMenuMatrixPool;
@@ -462,6 +464,7 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                             scanAlpha);
             gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewScanPlanes);
             gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
+            scanAlpha /= 2;
             scanPool = g_pMenuMatrixPool;
             scanMatrix = &scanPool->matrices[scanPool->matrixCount++];
             guTranslate(&scanTranslation, 0, 0, opacity / 2);
@@ -477,7 +480,7 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                             scanColor,
                             PREVIEW_WHITE_LIGHT_COLOR,
                             scanColor,
-                            scanAlpha / 2);
+                            scanAlpha);
             gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewScanPlanes);
             gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
             scanPool = g_pMenuMatrixPool;
@@ -504,6 +507,7 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                             scanAlpha);
             gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewScanPlanes);
             gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
+            scanAlpha /= 2;
             scanPool = g_pMenuMatrixPool;
             scanMatrix = &scanPool->matrices[scanPool->matrixCount++];
             guTranslate(&scanTranslation, 0, 0, opacity / 2);
@@ -519,7 +523,7 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                             scanColor,
                             PREVIEW_WHITE_LIGHT_COLOR,
                             scanColor,
-                            scanAlpha / 2);
+                            scanAlpha);
             gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewScanPlanes);
             gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
             scanPool = g_pMenuMatrixPool;
@@ -539,7 +543,7 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                             PREVIEW_WHITE_LIGHT_COLOR,
                             PREVIEW_WHITE_LIGHT_COLOR,
                             scanColor,
-                            scanAlpha / 2);
+                            scanAlpha);
             gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewScanPlanes);
             gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
             break;
