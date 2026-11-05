@@ -68,6 +68,7 @@ typedef struct {
     u32 contactKindMask;
 } RacerMovementContactCandidate;
 
+/* Incomplete model prefix; allocation and array strides require the full asset record. */
 typedef struct {
     Gfx *secondaryChassisDisplayList;
     Gfx *frontChassisDisplayList;
@@ -75,7 +76,7 @@ typedef struct {
     Gfx *rearLowDetailDisplayList;
     u16 *palette;
     u8 *animatedTexture;
-    u8 unrecoveredModelState[0x18]; /* +0x18 */
+    f32 chassisOrigins[2][3]; /* +0x18 */
     f32 movementProbeRadius;
     f32 rearRenderHeight;
 } RacerPhysicsModelCandidate;

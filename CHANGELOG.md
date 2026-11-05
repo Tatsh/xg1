@@ -4,6 +4,7 @@
 
 ### Added
 
+- Recovered model-space front and rear chassis origins and the SDK `guTranslate` declaration.
 - Complete follow-camera first draft with separate assembly-similarity reporting.
 - Recovered racer camera orientation matrix and split-screen camera viewport selection.
 - Recovered camera motion, fog-plane index, and per-racer label visibility, timers, and opacity.

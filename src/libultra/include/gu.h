@@ -135,6 +135,9 @@ void guScale(u32 matrix[16], f32 x, f32 y, f32 z);
 /** @ghidraAddress USA: 0x8007e020 */
 void guTranslateF(f32 matrix[4][4], f32 x, f32 y, f32 z);
 
+/** @ghidraAddress USA: 0x8007e068 */
+void guTranslate(Mtx *matrix, f32 x, f32 y, f32 z);
+
 /** @ghidraAddress USA: 0x8007dfb0 */
 s16 sins(u16 angle);
 
