@@ -178,6 +178,7 @@ pfscheckid
 pfsdeletefile
 pfsfillpage
 pfsgetinit
+pfsreadwritefile
 pfsrequestdata
 pfsselectbank
 physicalvoice

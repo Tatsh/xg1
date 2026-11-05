@@ -11,6 +11,23 @@
 #define PFS_PRIMARY_BANK 0
 #define PFS_ID_BLOCK 1
 #define PFS_ERR_NEW_PACK 2
+#define PFS_ERR_INCONSISTENT 3
+#define PFS_ERR_INVALID 5
+#define PFS_READ 0
+#define PFS_EOF 1
+#define PFS_INODE_SIZE_PER_PAGE 128
+
+typedef union {
+    struct {
+        u8 bank;
+        u8 page;
+    } inode_t;
+    u16 ipage;
+} __OSInodeUnit;
+
+typedef struct {
+    __OSInodeUnit inode_page[PFS_INODE_SIZE_PER_PAGE];
+} __OSInode;
 
 typedef struct {
     s32 status;
@@ -36,6 +53,12 @@ s32 __osCheckId(OSPfs *pfs);
 
 /** @ghidraAddress USA: 0x8008cfe8 */
 s32 __osBlockSum(OSPfs *pfs, u8 page, u16 *sum, u8 bank);
+
+/** @ghidraAddress USA: 0x8008d0e0 */
+s32 __osPfsGetNextPage(OSPfs *pfs, u8 *bank, __OSInode *inode, __OSInodeUnit *page);
+
+/** @ghidraAddress USA: 0x8008c3ac */
+s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 
 /** @ghidraAddress USA: 0x8008c740 */
 s32 __osContRamRead(OSMesgQueue *queue, s32 channel, u16 address, u8 *buffer);
