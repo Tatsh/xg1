@@ -123,6 +123,7 @@ jinja
 jsonnet
 jsonschema
 ldflags
+ldiv
 lensflare
 leodiskinit
 leoresume
@@ -130,6 +131,7 @@ lhuf
 libc
 libultra
 libyaml
+lldiv
 loadadpcm
 loadnew
 loadtlut

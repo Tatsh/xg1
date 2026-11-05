@@ -129,7 +129,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/io/spgetstatus.c libultra/io/spsetpc.c libultra/io/spsetstatus.c
                 libultra/io/sptaskstartgo.c libultra/io/sptaskyield.c libultra/io/sptaskyielded.c
                 libultra/io/sumcalc.c
-                libultra/libc/copy.c libultra/libc/copyend.c libultra/libc/ll.c
+                libultra/libc/copy.c libultra/libc/copyend.c libultra/libc/ldiv.c libultra/libc/ll.c
                 libultra/libc/sprintf.c libultra/libc/strchr.c libultra/libc/strlen.c
                 libultra/os/cartrominit.c libultra/os/createmesgqueue.c
                 libultra/os/dequeuethread.c libultra/os/destroythread.c libultra/os/getthreadpri.c
@@ -207,6 +207,7 @@ set_source_files_properties(libultra/audio/cspsetbank.c libultra/audio/cspsetchl
 set_source_files_properties(libultra/audio/synfreevoice.c libultra/audio/fxlowpass.c
                             libultra/audio/auxbuspull.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O3)
+set_source_files_properties(libultra/libc/ldiv.c PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 set_source_files_properties(libultra/libc/ll.c PROPERTIES XG1_IDO_ARCHITECTURE -mips3
                                                        XG1_IDO_OPTIONS -32)
 set_source_files_properties(libultra/audio/cseqsectoticks.c libultra/audio/seqsectoticks.c

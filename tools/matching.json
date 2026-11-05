@@ -764,6 +764,10 @@
   "src/libultra/libc/copyend.c": {
     "CopyBytesAndReturnEnd": "0x80092080"
   },
+  "src/libultra/libc/ldiv.c": {
+    "ldiv": "0x80093200",
+    "lldiv": "0x80093100"
+  },
   "src/libultra/libc/ll.c": {
     "__ll_div": "0x80091ecc",
     "__ll_lshift": "0x80091e64",
