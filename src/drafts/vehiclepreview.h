@@ -24,24 +24,6 @@
 #define PREVIEW_HALF_TURN 180.0f
 #define PREVIEW_VERTICAL_OFFSET 8.0f
 #define PREVIEW_MIRROR_TRANSLATION 48.0f
-/** @ghidraAddress USA: 0x8009e4a8 */
-extern const f64 g_dVehiclePreviewLightRedPhaseStep;
-/** @ghidraAddress USA: 0x8009e4b8 */
-extern const f64 g_dVehiclePreviewLightGreenPhaseStep;
-/** @ghidraAddress USA: 0x8009e4c0 */
-extern const f64 g_dVehiclePreviewLightBluePhaseStep;
-/** @ghidraAddress USA: 0x8009e4b0 */
-extern const f64 g_dVehiclePreviewLightColorRange;
-/** @ghidraAddress USA: 0x8009e4c8 */
-extern const f64 g_dVehiclePreviewMaterialRedPhaseStep;
-/** @ghidraAddress USA: 0x8009e4d8 */
-extern const f64 g_dVehiclePreviewMaterialGreenPhaseStep;
-/** @ghidraAddress USA: 0x8009e4e8 */
-extern const f64 g_dVehiclePreviewMaterialBluePhaseStep;
-/** @ghidraAddress USA: 0x8009e4d0 */
-extern const f64 g_dVehiclePreviewMaterialColorRange;
-/** @ghidraAddress USA: 0x8009e4e0 */
-extern const f64 g_dVehiclePreviewMaterialColorCenter;
 #define PREVIEW_REFLECTION_RENDER_MODE                                                             \
     (Z_CMP | Z_UPD | IM_RD | CVG_DST_FULL | ZMODE_XLU | FORCE_BL |                                 \
      GBL_c1(G_BL_CLR_IN, G_BL_0, G_BL_CLR_IN, G_BL_1) |                                            \

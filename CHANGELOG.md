@@ -4,6 +4,7 @@
 
 ### Added
 
+- Reconstructed lighting and material colour wave constants for the vehicle preview.
 - Exact byte checks for compiled data and recovered preview scan geometry.
 - Recovered model-space front and rear chassis origins and the SDK `guTranslate` declaration.
 - Complete follow-camera first draft with separate assembly-similarity reporting.

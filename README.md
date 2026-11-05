@@ -120,7 +120,7 @@ Reports go under `.wiswa-ci/matching/`.
 `tools/matching-data.json` records addresses and sizes for reconstructed initialised data objects.
 The same checker links their CMake objects without changing internal section layout and compares
 every object byte, including resolved pointers. Data results go into `data-report.json` separately
-from routine totals. The preview scan vertices and display lists currently match all 248 bytes.
+from routine totals. Preview scan geometry and wave constants currently match all 320 bytes.
 
 Routines are investigated from largest to smallest. Inventory entries remain pending until their
 boundaries and code are verified. Reconstructed C must be derived from disassembly only.

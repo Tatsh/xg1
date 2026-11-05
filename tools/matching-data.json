@@ -3,6 +3,15 @@
     "g_adVehiclePreviewScanPlanes": { "address": "0x8010d108", "size": 32 },
     "g_adVehiclePreviewScanVertices": { "address": "0x8010d088", "size": 128 },
     "g_adVehiclePreviewTexturedScanPlane": { "address": "0x8010d168", "size": 24 },
-    "g_adVehiclePreviewTexturedScanVertices": { "address": "0x8010d128", "size": 64 }
+    "g_adVehiclePreviewTexturedScanVertices": { "address": "0x8010d128", "size": 64 },
+    "g_dVehiclePreviewLightBluePhaseStep": { "address": "0x8009e4c0", "size": 8 },
+    "g_dVehiclePreviewLightColorRange": { "address": "0x8009e4b0", "size": 8 },
+    "g_dVehiclePreviewLightGreenPhaseStep": { "address": "0x8009e4b8", "size": 8 },
+    "g_dVehiclePreviewLightRedPhaseStep": { "address": "0x8009e4a8", "size": 8 },
+    "g_dVehiclePreviewMaterialBluePhaseStep": { "address": "0x8009e4e8", "size": 8 },
+    "g_dVehiclePreviewMaterialColorCenter": { "address": "0x8009e4e0", "size": 8 },
+    "g_dVehiclePreviewMaterialColorRange": { "address": "0x8009e4d0", "size": 8 },
+    "g_dVehiclePreviewMaterialGreenPhaseStep": { "address": "0x8009e4d8", "size": 8 },
+    "g_dVehiclePreviewMaterialRedPhaseStep": { "address": "0x8009e4c8", "size": 8 }
   }
 }

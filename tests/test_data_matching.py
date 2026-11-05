@@ -68,6 +68,20 @@ class DataMatchingTest(unittest.TestCase):
     with self.assertRaisesRegex(ValueError, 'every compiled data object'):
       data_link_script(binary, self.entries)
 
+  def test_separate_initialized_sections_retain_their_original_addresses(self):
+    obj = self.assemble(self.assembly + '.rdata\n.align 3\n.globl constant\n'
+                         '.type constant,@object\nconstant:\n.word 0x12345678\n'
+                         '.size constant,.-constant\n')
+    entries = {**self.entries, 'constant': {'address': '0x80004000', 'size': 4}}
+    script = self.directory / 'sections.ld'
+    script.write_text(data_link_script(obj.read_bytes(), entries))
+    output = self.directory / 'sections.elf'
+    subprocess.run([str(self.linker), '-T', str(script), '-e', '0', str(obj), '-o', str(output)],
+                   check=True)
+    binary = output.read_bytes()
+    self.assertEqual(data_bytes(binary, 'constant', 4, 0x80004000), bytes.fromhex('12345678'))
+    self.assertEqual(data_bytes(binary, 'command', 4, 0x80001010), bytes.fromhex('80001008'))
+
   def test_uninitialized_data_and_function_bodies_fail(self):
     binary = self.assemble(self.assembly.replace('.data', '.bss', 1)
                            .replace('.byte 1,2,3,4', '.space 4')
