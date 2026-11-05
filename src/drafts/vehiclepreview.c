@@ -566,6 +566,8 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
             secondTextureAlpha = -secondTextureAlpha;
         }
         secondTextureAlpha = MAX(PREVIEW_WHITE_LIGHT_COLOR - secondTextureAlpha, 0);
+        firstTextureAlpha = firstTextureAlpha * opacity / PREVIEW_WHITE_LIGHT_COLOR;
+        secondTextureAlpha = secondTextureAlpha * opacity / PREVIEW_WHITE_LIGHT_COLOR;
         gDPSetTextureImage(
             g_pGraphicsCommandWriteCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 1, scanTexture);
         gDPSetTile(g_pGraphicsCommandWriteCursor++,
@@ -659,8 +661,6 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                        ticks * PREVIEW_SCAN_SCROLL_RATE,
                        0,
                        0);
-        firstTextureAlpha = firstTextureAlpha * opacity / PREVIEW_WHITE_LIGHT_COLOR;
-        secondTextureAlpha = secondTextureAlpha * opacity / PREVIEW_WHITE_LIGHT_COLOR;
         scanPool = g_pMenuMatrixPool;
         scanMatrix = &scanPool->matrices[scanPool->matrixCount++];
         guTranslate(&scanTranslation, 0, 0, firstScanPosition);

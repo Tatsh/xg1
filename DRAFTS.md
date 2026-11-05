@@ -15,7 +15,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [UpdateRacerFollowCamera](src/drafts/followcamera.c)              | `0x800a2e38` | 90.31%              | 8956           | 8920           | No          |
 | [UpdateRacerPhysicsAndControl](src/drafts/racerphysics.c)         | `0x800a71a4` | 90.23%              | 15888          | 15956          | No          |
 | [RenderRaceSceneViewport](src/drafts/raceviewport.c)              | `0x8006b1ac` | 90.03%              | 9848           | 9844           | No          |
-| [RenderVehicleSelectionModelPreview](src/drafts/vehiclepreview.c) | `0x800e3b48` | 63.22%              | 8736           | 8712           | No          |
+| [RenderVehicleSelectionModelPreview](src/drafts/vehiclepreview.c) | `0x800e3b48` | 63.73%              | 8736           | 8712           | No          |
 | [RenderRacerWeaponController](src/drafts/weaponrender.c)          | `0x800c93a4` | 90.14%              | 32436          | 32616          | No          |
 | [UpdateRacerWeaponController](src/drafts/weaponupdate.c)          | `0x800c6978` | 90.16%              | 10796          | 10816          | No          |
 
