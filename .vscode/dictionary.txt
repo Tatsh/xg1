@@ -26,6 +26,7 @@ contgetinit
 contgetquery
 contgetread
 controllerpak
+controllerpakfont
 controllerpakthread
 contstartquery
 contstartread

@@ -8,6 +8,30 @@
 #define CONTROLLER_PAK_READY 2
 #define CONTROLLER_PAK_SAVE_CAPACITY_REJECTED 4
 
+enum {
+    PAK_FONT_END = 0,
+    PAK_FONT_SPACE = 0x0F,
+    PAK_FONT_ZERO = 0x10,
+    PAK_FONT_A = 0x1A,
+    PAK_FONT_EXCLAMATION = 0x34,
+    PAK_FONT_QUOTE,
+    PAK_FONT_HASH,
+    PAK_FONT_APOSTROPHE,
+    PAK_FONT_ASTERISK,
+    PAK_FONT_PLUS,
+    PAK_FONT_COMMA,
+    PAK_FONT_MINUS,
+    PAK_FONT_PERIOD,
+    PAK_FONT_SLASH,
+    PAK_FONT_COLON,
+    PAK_FONT_EQUALS,
+    PAK_FONT_QUESTION,
+    PAK_FONT_AT
+};
+
+/** @ghidraAddress USA: 0x800706d0 */
+u16 DecodeControllerPakFontCharacter(u8 character);
+
 /** @ghidraAddress USA: 0x8016eee8 */
 extern s32 g_anControllerAccessoryTypes[CONTROLLER_PORT_COUNT];
 

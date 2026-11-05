@@ -1,5 +1,5 @@
 add_library(xg1 OBJECT common/bezierbuild.c common/bootstrap.c common/checksum.c common/controllerpak.c
-                      common/controller.c
+                      common/controller.c common/controllerpakfont.c
                       common/controllerpakthread.c common/font.c
                       common/fontheight.c
                       common/framebuffer.c common/framebuffertransition.c common/frontendexit.c

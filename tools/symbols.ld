@@ -200,10 +200,16 @@ g_pTimerListSentinel = 0x8009A618;
 PROVIDE(g_dwViRetraceCounter = 0x8015F634);
 
 SECTIONS {
+  .rodata.controllerpakfont 0x8004C4B8 : SUBALIGN(4) {
+    *controllerpakfont.c.obj(.rodata)
+  }
   .bss.osTime 0x8015F628 : SUBALIGN(8) {
     *libultra_os_timerservicesinit.c.o(.bss)
   }
 }
+
+ASSERT(SIZEOF(.rodata.controllerpakfont) == 0 || SIZEOF(.rodata.controllerpakfont) == 264,
+       "Controller Pak font table extent differs");
 
 ASSERT(g_qwOsCurrentTime == 0x8015F628, "System time address differs");
 ASSERT(g_dwOsBaseCounter == 0x8015F630, "Base counter address differs");
