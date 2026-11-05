@@ -1,6 +1,6 @@
 #include "gu.h"
 
-void guLookAtReflect(u32 matrix[16],
+void guLookAtReflect(Mtx *matrix,
                      LookAt *reflection,
                      f32 eyeX,
                      f32 eyeY,
@@ -14,5 +14,5 @@ void guLookAtReflect(u32 matrix[16],
     f32 view[4][4];
 
     guLookAtReflectF(view, reflection, eyeX, eyeY, eyeZ, targetX, targetY, targetZ, upX, upY, upZ);
-    guMtxF2L(view, matrix);
+    guMtxF2L(view, (u32 *)matrix);
 }

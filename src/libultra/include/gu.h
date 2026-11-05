@@ -58,7 +58,7 @@ void guLookAtReflectF(f32 matrix[4][4],
                       f32 upZ);
 
 /** @ghidraAddress USA: 0x8007cf20 */
-void guLookAtReflect(u32 matrix[16],
+void guLookAtReflect(Mtx *matrix,
                      LookAt *reflection,
                      f32 eyeX,
                      f32 eyeY,

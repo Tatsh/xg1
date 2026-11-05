@@ -35,6 +35,7 @@
 
 ### Fixed
 
+- Use the canonical `Mtx *` parameter for `guLookAtReflect`.
 - Pass camera records to scene render callbacks and eye positions to score-pickup artwork.
 - Compare each reconstructed function at its ROM address, including absolute local jumps.
   Reject section-relative jumps across functions without a recovered compilation-unit layout.
