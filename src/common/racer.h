@@ -11,13 +11,16 @@ typedef struct {
     u32 *pModelRoot;
     u8 unknownSimulationState[0x7C]; /* +0x1F4 */
     f32 chassisEndpoints[2][3];
-    u8 unknownSimulationStateTail[0x240]; /* +0x288 */
+    u8 unknownSimulationStateTail[0x30]; /* +0x288 */
+    f32 upVector[3];
+    u8 unknownSimulationStateAfterUp[0x204]; /* +0x2C4 */
     s32 primaryWeaponType;
     f32 weaponEnergy;
     f32 primaryWeaponCooldown;
     s32 primaryWeaponBarrelSide;
     s32 nWeaponCode;
-    u8 unknownWeaponState[0x14]; /* +0x4DC */
+    u8 unknownWeaponState[8]; /* +0x4DC */
+    f32 weaponAimDirection[3];
     s32 nPendingWeapon;
     s32 weaponFireEvent;
     f32 weaponMountPositions[RACER_WEAPON_MOUNT_COUNT][3];

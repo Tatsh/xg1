@@ -15,6 +15,7 @@
 - Seven-light RSP packet macros and recovered weapon mount configuration declarations.
 - Fixed-point RSP matrix type and matrix-load packet macros.
 - RSP reflection-vector packets and RDP tile-loading macros for 4-bit textures.
+- Recovered racer up-vector and weapon aim-direction fields.
 
 ### Fixed
 
