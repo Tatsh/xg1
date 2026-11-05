@@ -4,6 +4,7 @@
 
 ### Added
 
+- Recovered racer remaining-shot count used by weapon controls and controller transitions.
 - Complete physics/control first draft with separate assembly-similarity reporting.
 - Generated USA matching reports with routine tables, source links, and address-block totals.
 - Extreme-G 1 reconstruction layout, coding rules, formatting, spelling, and lint tools.

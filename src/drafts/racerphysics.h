@@ -108,7 +108,8 @@ typedef struct {
     f32 primaryWeaponCooldown;
     s32 primaryWeaponBarrelSide;
     s32 nWeaponCode;
-    u8 unknownWeaponState[8]; /* +0x4DC */
+    s32 remainingWeaponShots; /* +0x4dc */
+    u8 unknownWeaponState[4]; /* +0x4e0 */
     f32 weaponAimDirection[3];
     s32 nPendingWeapon;
     s32 weaponFireEvent;
