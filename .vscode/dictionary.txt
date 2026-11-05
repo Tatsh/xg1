@@ -161,6 +161,7 @@ minode
 mktemp
 modelview
 modulateia
+mpal
 mtxcatl
 mtxident
 mtxxfmf
@@ -189,6 +190,7 @@ picreateaccessqueue
 pifstatus
 pigetaccess
 pigetcmdq
+pimgr
 pirawdma
 pirawread
 pirelaccess
@@ -345,6 +347,7 @@ venv
 viblack
 viewoverlay
 vigetcontext
+vimgr
 virtualtophysical
 visetevent
 visetmode

@@ -3,6 +3,7 @@
     "BuildCubicBezierControlPointsFromNeighbors": "0x800f7a88"
   },
   "src/common/bootstrap.c": {
+    "BootstrapGameThreads": "0x8004dcec",
     "StartBootstrapThread": "0x8004dc8c"
   },
   "src/common/checksum.c": {

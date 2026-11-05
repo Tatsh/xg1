@@ -3,6 +3,9 @@
 
 #include "os.h"
 
+/** @ghidraAddress USA: 0x80090180 */
+void osCreatePiManager(OSPri priority, OSMesgQueue *queue, OSMesg *messages, s32 count);
+
 #define BLOCKSIZE 32
 #define MAXCONTROLLERS 4
 #define CONT_NO_RESPONSE_ERROR 0x8

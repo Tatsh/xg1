@@ -7,6 +7,16 @@ typedef s32 OSPri;
 typedef s32 OSId;
 typedef u64 OSTime;
 
+#define OS_PRIORITY_VIMGR 254
+#define OS_PRIORITY_PIMGR 150
+#define OS_PRIORITY_IDLE 0
+#define OS_TV_PAL 0
+#define OS_TV_NTSC 1
+#define OS_TV_MPAL 2
+
+/** @ghidraAddress USA: 0x80000300 */
+extern u32 g_dwTvSystem;
+
 /** @ghidraAddress USA: 0x8007fed0 */
 u32 osVirtualToPhysical(void *virtualAddress);
 
