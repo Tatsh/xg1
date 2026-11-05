@@ -367,6 +367,7 @@ voiceneedsnotekill
 voicepan
 voicequeue
 voicevolume
+weaponmount
 werror
 wextra
 wideformat

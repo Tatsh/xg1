@@ -12,6 +12,7 @@
 - Pinned SGI variadic headers in the IDO installer for matching formatted-output wrappers.
 - Pinned SGI standard type definitions in the IDO installer for canonical C library interfaces.
 - Pinned binutils 2.9.5 installation for source-specific R4300 assembler interlock handling.
+- Seven-light RSP packet macros and recovered weapon mount configuration declarations.
 
 ### Fixed
 
