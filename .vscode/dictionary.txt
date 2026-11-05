@@ -125,6 +125,7 @@ iwyu
 jinja
 jsonnet
 jsonschema
+ldblk
 ldflags
 ldiv
 lensflare
@@ -335,6 +336,7 @@ synstartvoiceparams
 synstopvoice
 taskthread
 textentry
+textlut
 textpersp
 texturequad
 texturescroll

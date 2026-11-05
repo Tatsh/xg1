@@ -82,6 +82,7 @@ typedef struct {
 #define G_TX_RENDERTILE 0
 #define G_FOG 0x00010000
 #define G_LIGHTING 0x00020000
+#define G_CULL_BACK 0x00002000
 #define G_TEXTURE_GEN 0x00040000
 #define G_POPMTX 0xBD
 #define G_MTX_MODELVIEW 0
@@ -97,6 +98,7 @@ typedef struct {
 #define G_SETTILE 0xF5
 #define G_SETTILESIZE 0xF2
 #define G_LOADTILE 0xF4
+#define G_LOADBLOCK 0xF3
 #define G_LOADTLUT 0xF0
 #define G_TX_LOADTILE 7
 #define G_IM_FMT_RGBA 0
@@ -105,18 +107,25 @@ typedef struct {
 #define G_IM_SIZ_8b 1
 #define G_IM_SIZ_16b 2
 #define G_TX_CLAMP 2
+#define G_TX_WRAP 0
+#define G_TX_LDBLK_MAX_TXL 2047
+#define G_TX_DXT_FRAC 11
 #define G_TEXTURE_IMAGE_FRAC 2
 #define G_SETCOMBINE 0xFC
 #define G_SETPRIMCOLOR 0xFA
+#define G_SETENVCOLOR 0xFB
 #define G_FILLRECT 0xF6
 #define G_SETFILLCOLOR 0xF7
 #define G_CCMUX_PRIMITIVE 3
 #define G_CCMUX_COMBINED 0
 #define G_CCMUX_SHADE 4
 #define G_CCMUX_TEXEL0 1
+#define G_CCMUX_TEXEL1 2
+#define G_CCMUX_ENVIRONMENT 5
 #define G_CCMUX_PRIMITIVE_ALPHA 10
 #define G_CCMUX_0 31
 #define G_ACMUX_TEXEL0 1
+#define G_ACMUX_TEXEL1 2
 #define G_ACMUX_COMBINED 0
 #define G_ACMUX_PRIMITIVE 3
 #define G_ACMUX_SHADE 4
@@ -127,6 +136,8 @@ typedef struct {
 #define G_SETOTHERMODE_L 0xB9
 #define G_MDSFT_RENDERMODE 3
 #define G_MDSFT_TEXTPERSP 19
+#define G_MDSFT_TEXTLUT 14
+#define G_TT_NONE (0U << G_MDSFT_TEXTLUT)
 #define G_MDSFT_CYCLETYPE 20
 #define G_CYC_FILL (3U << G_MDSFT_CYCLETYPE)
 #define G_CYC_1CYCLE (0U << G_MDSFT_CYCLETYPE)
@@ -146,6 +157,7 @@ typedef struct {
 #define CVG_DST_FULL 0x200
 #define CVG_DST_SAVE 0x300
 #define ZMODE_OPA 0
+#define ZMODE_XLU 0x0800
 #define FORCE_BL 0x4000
 #define G_BL_CLR_IN 0
 #define G_BL_CLR_MEM 1
@@ -238,6 +250,17 @@ typedef struct {
             ((u32)G_LOADTILE << 24) | (((u32)(uls) & 4095) << 12) | ((u32)(ult) & 4095);           \
         _g->words.w1 =                                                                             \
             (((u32)(tile) & 7) << 24) | (((u32)(lrs) & 4095) << 12) | ((u32)(lrt) & 4095);         \
+    }
+
+#define gDPLoadBlock(packet, tile, uls, ult, lrs, dxt)                                             \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 =                                                                             \
+            ((u32)G_LOADBLOCK << 24) | (((u32)(uls) & 4095) << 12) | ((u32)(ult) & 4095);          \
+        _g->words.w1 =                                                                             \
+            (((u32)(tile) & 7) << 24) |                                                            \
+            (((u32)((lrs) < G_TX_LDBLK_MAX_TXL ? (lrs) : G_TX_LDBLK_MAX_TXL) & 4095) << 12) |      \
+            ((u32)(dxt) & 4095);                                                                   \
     }
 
 #define gDPLoadTextureTile_4b(packet,                                                              \
@@ -434,6 +457,13 @@ typedef struct {
         _g->words.w1 = (mode);                                                                     \
     }
 
+#define gDPSetTextureLUT(packet, mode)                                                             \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_SETOTHERMODE_H << 24) | (G_MDSFT_TEXTLUT << 8) | 2;                 \
+        _g->words.w1 = (mode);                                                                     \
+    }
+
 #define gDPSetRenderMode(packet, firstCycle, secondCycle)                                          \
     {                                                                                              \
         Gfx *_g = (packet);                                                                        \
@@ -477,6 +507,14 @@ typedef struct {
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = ((u32)G_SETPRIMCOLOR << 24) | (((u32)(minimumLevel) & 255) << 8) |          \
                        ((u32)(lodFraction) & 255);                                                 \
+        _g->words.w1 = (((u32)(red) & 255) << 24) | (((u32)(green) & 255) << 16) |                 \
+                       (((u32)(blue) & 255) << 8) | ((u32)(alpha) & 255);                          \
+    }
+
+#define gDPSetEnvColor(packet, red, green, blue, alpha)                                            \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = (u32)G_SETENVCOLOR << 24;                                                   \
         _g->words.w1 = (((u32)(red) & 255) << 24) | (((u32)(green) & 255) << 16) |                 \
                        (((u32)(blue) & 255) << 8) | ((u32)(alpha) & 255);                          \
     }

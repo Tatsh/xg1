@@ -17,6 +17,7 @@
 - RSP reflection-vector packets and RDP tile-loading macros for 4-bit textures.
 - Recovered racer up-vector and weapon aim-direction fields.
 - Recovered racer lateral direction and track gravity acceleration fields.
+- Environment-colour, texture-palette control, and texture block-loading packet macros.
 
 ### Fixed
 
