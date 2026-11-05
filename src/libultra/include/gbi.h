@@ -74,6 +74,8 @@ typedef struct {
 } Lights7;
 
 #define G_DL 0x06
+#define G_VTX 0x04
+#define G_TRI2 0xB1
 #define G_MTX 0x01
 #define G_ENDDL 0xB8
 #define G_TEXTURE 0xBB
@@ -386,6 +388,29 @@ typedef struct {
         _g->words.w0 = (u32)G_CLEARGEOMETRYMODE << 24;                                             \
         _g->words.w1 = (mode);                                                                     \
     }
+
+#define gSPVertex(packet, vertices, count, first)                                                  \
+    do {                                                                                           \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_VTX << 24) | ((((u32)(first) * 2) & 255) << 16) |                   \
+                       (((u32)(count) & 63) << 10) | ((sizeof(Vtx) * (count) - 1) & 1023);         \
+        _g->words.w1 = (u32)(unsigned long)(vertices);                                             \
+    } while (0)
+
+#define __gsSP1Triangle_w1f(v0, v1, v2, flag)                                                      \
+    ((flag) == 0 ? ((((u32)(v0) * 2) & 255) << 16) | ((((u32)(v1) * 2) & 255) << 8) |              \
+                       (((u32)(v2) * 2) & 255) :                                                   \
+     (flag) == 1 ? ((((u32)(v1) * 2) & 255) << 16) | ((((u32)(v2) * 2) & 255) << 8) |              \
+                       (((u32)(v0) * 2) & 255) :                                                   \
+                   ((((u32)(v2) * 2) & 255) << 16) | ((((u32)(v0) * 2) & 255) << 8) |              \
+                       (((u32)(v1) * 2) & 255))
+
+#define gSP2Triangles(packet, v00, v01, v02, flag0, v10, v11, v12, flag1)                          \
+    do {                                                                                           \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_TRI2 << 24) | __gsSP1Triangle_w1f(v00, v01, v02, flag0);            \
+        _g->words.w1 = __gsSP1Triangle_w1f(v10, v11, v12, flag1);                                  \
+    } while (0)
 
 #define gSPDisplayList(packet, list)                                                               \
     do {                                                                                           \
