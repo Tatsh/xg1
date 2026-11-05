@@ -33,14 +33,19 @@ class ProgressReportTest(unittest.TestCase):
       root = Path(directory)
       with patch.object(progress, 'ROOT', root):
         progress.render(self.inventory, matched, self.metadata)
-      summary = (root / 'progress/README.md').read_text()
+      summary = (root / 'PROGRESS.md').read_text()
       part = (root / 'progress/n64-usa-80050000.md').read_text()
       self.assertIn('1/2 (50.00%)', summary)
       self.assertIn('4/12 (33.33%)', summary)
       self.assertIn('❔ Unmeasured', part)
       self.assertIn('🟢 4/4 (100.00%)', part)
       self.assertLess(part.index('`second`'), part.index('`first`'))
-      self.assertEqual((root / 'PROGRESS.md').read_text(), '# 50.00%\n')
+      self.assertTrue(summary.startswith('# Progress\n'))
+      self.assertIn('## All releases', summary)
+      self.assertIn('### By component', summary)
+      self.assertIn('](progress/n64-usa-80050000.md)', summary)
+      self.assertIn('[Report summary](../PROGRESS.md)', part)
+      self.assertIn('](../PROGRESS.md)', (root / 'progress/README.md').read_text())
 
   def test_duplicate_and_omitted_matching_results_fail(self):
     with self.assertRaisesRegex(ValueError, 'Duplicate'):

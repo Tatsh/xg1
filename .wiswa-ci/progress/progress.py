@@ -112,7 +112,7 @@ def render(inventory, matched, metadata):
   for item in inventory:
     blocks[item['address'] // BLOCK * BLOCK].append(item)
   summary = [
-      '# Extreme-G 1 matching progress', '',
+      '# Progress', '',
       'The USA release is reconstructed from disassembly with GCC 2.7.2 and IDO 5.3.',
       'A green routine matches every original byte after linking all references to verified',
       'addresses. Relocations and register differences are never masked. Unmeasured routines',
@@ -124,28 +124,36 @@ def render(inventory, matched, metadata):
       'byte matcher before reading current signatures and reference counts. Decompiler output',
       'is never requested.', '',
       '```shell', '.sbclaude-venv/bin/python .wiswa-ci/progress/progress.py', '```', '',
-      '## USA release', '',
-      *table(['Matching functions', 'Unmeasured functions', 'Matching code bytes'], [[
+      '## All releases', '',
+      *table(['Release', 'Compiler', 'Matching functions', 'Unmeasured functions',
+              'Matching code bytes'], [[
+          'Nintendo 64 USA', 'GCC 2.7.2 / IDO 5.3',
           ratio(len(matched), len(inventory)), len(inventory) - len(matched),
           ratio(sum(item['size'] for item in matched.values()),
                 sum(item['size'] for item in inventory))]]), '',
-      '## Verified sources', '',
+      '## Nintendo 64', '',
+      *table(['Measure', 'Count'], [
+          ['Functions in the USA inventory', f'{len(inventory):,}'],
+          ['Matching functions', f'{len(matched):,}'],
+          ['Unmeasured functions', f'{len(inventory) - len(matched):,}']]), '',
+      '### By component', '',
       'Components below follow accepted source locations. Unmeasured routines are not assigned',
       'a component from provisional function identifiers.', '',
   ]
   groups = [('Game code', 'src/common/'), ('N64 platform', 'src/n64/'),
             ('SDK (libultra)', 'src/libultra/')]
   summary += table(['Component', 'Matching functions', 'Matching code bytes'], [
-      [label, sum(item['source'].startswith(prefix) for item in matched.values()),
-       sum(item['size'] for item in matched.values() if item['source'].startswith(prefix))]
+      [label, f'{sum(item["source"].startswith(prefix) for item in matched.values()):,}',
+       f'{sum(item["size"] for item in matched.values() if item["source"].startswith(prefix)):,}']
       for label, prefix in groups])
-  summary += ['', '## Address blocks', '']
+  summary += ['', '## Parts', '',
+              'Each part lists routines in a 64 KiB USA address block.', '']
   parts = []
   paths = []
   for block, functions in sorted(blocks.items()):
     filename = f'n64-usa-{block:08x}.md'
     selected = [item for item in functions if item['address'] in matched]
-    parts.append([f'[{filename}]({filename})',
+    parts.append([f'[{filename}](progress/{filename})',
                   f'`0x{block:08x}` to `0x{block + BLOCK:08x}`',
                   ratio(len(selected), len(functions)),
                   ratio(sum(item['size'] for item in selected),
@@ -154,7 +162,7 @@ def render(inventory, matched, metadata):
              f'{len(selected)} of {len(functions)} routines match every original byte.', '',
              'Unmeasured routines appear first, followed by exact matches. Each group follows',
              'ascending size and address. Ghidra signatures are preliminary metadata.', '',
-             '[Report summary](README.md)', '']
+             '[Report summary](../PROGRESS.md)', '']
     rows = []
     for item in sorted(functions, key=lambda f: (f['address'] in matched,
                                                 f['size'], f['address'])):
@@ -173,9 +181,10 @@ def render(inventory, matched, metadata):
     paths.append(path)
   summary += table(['Part', 'Address range', 'Matching functions', 'Matching code bytes'], parts)
   index = directory / 'README.md'
-  index.write_text('\n'.join(summary) + '\n')
+  index.write_text('# Progress reports\n\n[Matching progress](../PROGRESS.md) lists USA totals, '
+                   'components, and detailed routine tables.\n')
   progress = ROOT / 'PROGRESS.md'
-  progress.write_text(f'# {len(matched) / len(inventory) * 100:.2f}%\n')
+  progress.write_text('\n'.join(summary) + '\n')
   return [index, progress, *paths]
 
 
@@ -189,7 +198,7 @@ def main():
                      load(ROOT / 'tools/matching.json'), metadata)
   paths = render(inventory, matched, metadata)
   subprocess.run(['yarn', 'prettier', '--write', *map(str, paths)], cwd=ROOT, check=True)
-  print(f'{len(matched)}/{len(inventory)} functions match; report in progress/README.md')
+  print(f'{len(matched)}/{len(inventory)} functions match; report in PROGRESS.md')
 
 
 if __name__ == '__main__':

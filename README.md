@@ -109,10 +109,9 @@ boundaries and code are verified. Reconstructed C must be derived from disassemb
 
 ## Progress reports
 
-[Matching progress](progress/README.md) lists verified function and code-byte totals, source groups,
+[Matching progress](PROGRESS.md) lists verified function and code-byte totals, source groups,
 and routine tables for each 64 KiB address block. Routine tables include exact match status,
 references, length, address, the current Ghidra signature, and a source link.
-`PROGRESS.md` records only the matched-function percentage.
 
 ```shell
 .sbclaude-venv/bin/python .wiswa-ci/progress/progress.py

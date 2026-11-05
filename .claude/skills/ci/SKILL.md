@@ -29,8 +29,9 @@ Read the applicable `.claude/rules/` files. Reconstruction changes must follow
 - Update `CHANGELOG.md` for user-facing behaviour, CLI, public API, or installation changes.
   Skip changelog changes for instructions, CI configuration, documentation, formatting, and
   internal refactors without behaviour changes.
-- Update `PROGRESS.md` every commit with only the current verified completion percentage, following
-  the calculation in the reconstruction rules. Store detailed evidence in `.wiswa-ci/`.
+- Regenerate `PROGRESS.md` and detailed tables every commit with
+  `.sbclaude-venv/bin/python .wiswa-ci/progress/progress.py`, following the reconstruction rules.
+  Store detailed evidence in `.wiswa-ci/`.
 - Never weaken checks, change reference data, or bypass hooks to obtain a successful commit.
 
 ## Grouping
