@@ -7,12 +7,25 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 
-from match import build_objects, compare, function_bytes, function_link_script
+from match import build_objects, classified_sources, compare, function_bytes, function_link_script
 from reference import BASE, ROOT, query
 from split import make_segments
 
 
 class MatchingToolsTest(unittest.TestCase):
+  def test_drafts_remain_separate_from_exact_sources(self):
+    exact = {'src/common/exact.c': {'Exact': '0x80001000'}}
+    drafts = {'src/drafts/pending.c': {'function': 'Pending', 'address': '0x80002000'}}
+    self.assertEqual(classified_sources(exact, drafts), set(exact) | set(drafts))
+    for invalid in (
+        {'src/common/exact.c': {'function': 'Pending', 'address': '0x80002000'}},
+        {'src/drafts/pending.c': {'function': 'Exact', 'address': '0x80002000'}},
+        {'src/drafts/pending.c': {'function': 'Pending', 'address': '0x80001000'}},
+        {'src/common/pending.c': {'function': 'Pending', 'address': '0x80002000'}},
+    ):
+      with self.assertRaises(ValueError):
+        classified_sources(exact, invalid)
+
   def test_function_placement_resolves_local_jumps_and_external_calls(self):
     assembler = ROOT / '.wiswa-ci/toolchains/gcc-2.7.2/as'
     linker = ROOT / '.wiswa-ci/toolchains/bin/mips-ld'

@@ -129,7 +129,7 @@ command, runs the original SN compiler and assembler, and converts the resulting
 The converter preserves function types and relocations but omits function sizes. The launcher
 restores the sole function's size from its complete text extent after checking the assembler's
 entry and end directives. Only the size field changes; instructions, data, and relocations remain
-byte-identical. The unmodified byte matcher then checks the full function and its jump boundaries.
+byte-identical. Exact byte comparison checks the full function and its jump boundaries.
 
 Private C for `RenderRacerWeaponController` was compiled and assembled with both SN builds.
 Build `0006` with external scalar declarations produced 32,024 instruction bytes against
@@ -137,8 +137,12 @@ Build `0006` with external scalar declarations produced 32,024 instruction bytes
 Those complete instruction comparisons failed. Ordered call targets agreed, but call order and size
 similarity do not establish a match. The renderer retains incomplete controller types and phase
 definitions.
-The renderer remains outside production source builds and matched totals. Its original
-compilation-unit data layout and source structure still need investigation.
+The [renderer draft](../src/drafts/weaponrender.c) now compiles through CMake with build `0001`
+and ASN64, producing 32,616 instruction bytes. Its assembly similarity is 90.14% with the pinned
+[asm-differ](https://github.com/simonlindholm/asm-differ) defaults, as recorded in
+[partial draft progress](../DRAFTS.md). Exact instruction equality still fails, so the renderer
+does not count towards matched totals. Register spills, original compilation-unit data layout,
+controller fields, and state identifiers remain unfinished.
 
 ## Installed toolchain
 

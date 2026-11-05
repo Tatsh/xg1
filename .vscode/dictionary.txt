@@ -60,6 +60,7 @@ destroythread
 dialog
 docstrings
 doublewords
+ebmip
 egcs
 elfclass
 elffile
@@ -117,6 +118,7 @@ heapinit
 hudvertex
 hudweaponenergy
 idchecksum
+imms
 initchanstate
 initfrombank
 insns
@@ -187,6 +189,7 @@ numlight
 numlights
 numpydoc
 objcopy
+objdump
 packedgeometry
 paletted
 persp
@@ -224,12 +227,15 @@ racerweapon
 ramarray
 randomnext
 ranlib
+rapidfuzz
+rdata
 rdparty
 rdploadsync
 rdppipesync
 rdptilesync
 recomp
 reflow
+renderable
 rendermode
 rendertile
 reques
@@ -379,6 +385,7 @@ voicevolume
 weaponcontroller
 weapondisplacement
 weaponmount
+weaponrender
 werror
 wextra
 wibo

@@ -56,6 +56,7 @@ See [compiler identification](docs/compiler.md) for evidence, flags, pinned down
 `tools/setup-sn64.sh` installs pinned SN Systems GCC, ASN64, and object-conversion tools.
 The weapon displacement helper and float-to-RSP matrix packer match with SN build `0001` and
 ASN64. CMake selects this toolchain for their sources; the host preset uses the host compiler.
+The weapon renderer draft uses the same compiler profile.
 
 ```shell
 ./tools/setup-toolchain.sh
@@ -117,6 +118,16 @@ Reports go under `.wiswa-ci/matching/`.
 
 Routines are investigated from largest to smallest. Inventory entries remain pending until their
 boundaries and code are verified. Reconstructed C must be derived from disassembly only.
+
+Write a strong first draft, then work towards 90% assembly similarity. At 90%, finish an exact
+match when the remaining work looks straightforward. Otherwise, commit the partial draft and
+continue with the next largest routine. [Partial drafts](DRAFTS.md) record measured similarity
+separately from exact-match progress.
+
+Drafts are under `src/drafts/`, compiled by CMake, and listed in `tools/drafts.json`.
+Run `.sbclaude-venv/bin/python tools/draft-score.py` to regenerate their scores and assembly diffs.
+The pinned asm-differ dependency uses its default penalty weights. Draft globals have verified
+addresses in `tools/draft-symbols.ld`; compilation-unit data layout may still be provisional.
 
 ## Progress reports
 

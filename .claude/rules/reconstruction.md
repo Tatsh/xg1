@@ -1,8 +1,8 @@
 # Extreme-G 1 reconstruction
 
 Reconstruct the USA Nintendo 64 release of Extreme-G 1 as idiomatic C of its period. Every
-recovered routine must compile to the original instruction bytes. Continue from the smallest
-routine to the largest; partial progress is not completion of the game.
+recovered routine must eventually compile to the original instruction bytes. Continue from the
+largest routine to the smallest; partial progress is not completion of the game.
 
 ## Reference binary
 
@@ -37,9 +37,15 @@ routine to the largest; partial progress is not completion of the game.
 
 ## Work order and Ghidra corrections
 
-- Use `.wiswa-ci/reference/functions.json` as the size-sorted work queue. Work in ascending routine
-  size, resolving ties by address. Record a specific unresolved issue when a smaller entry needs
-  further investigation; do not silently drop it from the work queue.
+- Use `.wiswa-ci/reference/functions.json` as the size-sorted work queue. Work in descending routine
+  size, resolving ties by address. Write a strong first draft and try to reach 90% assembly similarity.
+  At 90%, make a short attempt at 100% when the remaining differences look straightforward.
+  Otherwise, commit the partial draft and move to the next largest routine. Record the remaining
+  differences so the exact match can be finished later.
+- Keep partial C under `src/drafts/` and list it in `tools/drafts.json`. Compile drafts with CMake
+  and measure them with `tools/draft-score.py`, using the pinned asm-differ defaults. Do not change
+  penalty weights or omit instructions to reach the threshold. Assembly similarity is not exact
+  byte equality, and drafts never count towards exact-match totals.
 - Correct verified function names, signatures, structures, globals, and boundaries in the XG1
   Ghidra program as work proceeds. The user has authorised these corrections.
 - Use exact canonical names for identified standard-library and SDK functions in both C and
@@ -72,7 +78,8 @@ routine to the largest; partial progress is not completion of the game.
   offset accesses. Verify N64 offsets and sizes with the cross compiler, not host pointer sizes.
 - Use verified symbolic constants for protocol commands, hardware flags, and enumerated states.
   Avoid magic numbers and numeric placeholder identifiers. If a value's meaning is unresolved,
-  retain the candidate in `.wiswa-ci/` and record the missing evidence before accepting its source.
+  retain it as an explicit partial draft and record the missing evidence before accepting an exact
+  reconstruction.
 - Describe unrecovered structure ranges with explicit byte arrays and offset comments. Identify
   an incomplete prefix as incomplete; do not allocate, copy, or stride objects using that prefix.
 - Treat every unrecovered range as unfinished reconstruction. Before adding or retaining an
@@ -90,6 +97,8 @@ routine to the largest; partial progress is not completion of the game.
   `@ghidraAddress USA: 0x80000000`, replacing the example with the actual address.
 - Mark an incomplete placeholder body with `@stub` and exclude it from matched-C counts. A proven
   original empty routine is a complete implementation and does not receive `@stub`.
+- Partial drafts may retain explicitly unfinished layouts and state identifiers while their meaning
+  is investigated. A 90% checkpoint does not resolve those fields or complete reconstruction.
 - Retain unconverted data and BSS without duplicate definitions. Do not distribute ROM images,
   decompressed payloads, or generated binary assets in Git.
 
@@ -101,7 +110,8 @@ routine to the largest; partial progress is not completion of the game.
   modern dependency flags; this preset uses Unix Makefiles and CMake's dependency scanner.
 - Preserve per-unit assembler options. Current game units use `-Wa,-g`; the recovered audio
   accessors need `-Wa,-O2`. Verify generated delay slots rather than generalising from one unit.
-- Add each C source and every reconstructed function to `tools/matching.json`. Add independently
+- Add exact C sources and reconstructed functions to `tools/matching.json`, and partial sources to
+  `tools/drafts.json`. Keep both manifests disjoint. Add independently
   verified external data addresses to `tools/symbols.ld` when needed.
 - Run `.sbclaude-venv/bin/python tools/match.py`. It checks the actual CMake-built objects after
   linking external references, compares every original function byte, and rejects boundary errors.

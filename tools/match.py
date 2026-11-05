@@ -108,6 +108,19 @@ def build_objects(build):
   return objects
 
 
+def classified_sources(manifest, drafts):
+  if set(manifest) & set(drafts):
+    raise ValueError('A source cannot be both exact and draft')
+  exact_functions = {name for entries in manifest.values() for name in entries}
+  exact_addresses = {int(address, 0) for entries in manifest.values() for address in entries.values()}
+  for source, entry in drafts.items():
+    if not source.startswith('src/drafts/') or not entry.get('function'):
+      raise ValueError('Draft sources require a function identity under src/drafts')
+    if entry['function'] in exact_functions or int(entry['address'], 0) in exact_addresses:
+      raise ValueError('A draft cannot duplicate an exact function')
+  return set(manifest) | set(drafts)
+
+
 def main():
   reference = ROOT / '.wiswa-ci/reference'
   memory = (reference / 'ram.bin').read_bytes()
@@ -116,16 +129,18 @@ def main():
   functions = json.loads((reference / 'functions.json').read_text())
   inventory = {item['address']: item for item in functions}
   manifest = json.loads((ROOT / 'tools/matching.json').read_text())
+  drafts = json.loads((ROOT / 'tools/drafts.json').read_text())
+  sources = classified_sources(manifest, drafts)
   bindings = json.loads((ROOT / 'tools/function-bindings.json').read_text())
   if not set(bindings['sources']) <= set(manifest):
     raise ValueError('Function bindings refer to an unlisted source')
-  if set(manifest) != {str(path.relative_to(ROOT)) for path in (ROOT / 'src').rglob('*.c')}:
-    raise ValueError('Every C source must be listed in tools/matching.json')
+  if sources != {str(path.relative_to(ROOT)) for path in (ROOT / 'src').rglob('*.c')}:
+    raise ValueError('Every C source must be classified as exact or draft')
   subprocess.run(['cmake', '--preset', 'n64-us'], cwd=ROOT, check=True)
   subprocess.run(['cmake', '--build', '--preset', 'n64-us'], cwd=ROOT, check=True)
   build = ROOT / 'build/n64-us'
   objects = build_objects(build)
-  if set(objects) != {(ROOT / source).resolve() for source in manifest}:
+  if set(objects) != {(ROOT / source).resolve() for source in sources}:
     raise ValueError('Every source must have exactly one compiler output')
   linker = ROOT / '.wiswa-ci/toolchains/bin/mips-ld'
   output = ROOT / '.wiswa-ci/matching'
@@ -157,6 +172,7 @@ def main():
   (output / 'report.json').write_text(json.dumps(matched, indent=2) + '\n')
   print(f'{len(matched)}/{len(functions)} inventoried ROM functions match '
         f'({sum(item["size"] for item in matched)} bytes)')
+  print(f'{len(drafts)} draft sources excluded from exact-match totals')
 
 
 if __name__ == '__main__':

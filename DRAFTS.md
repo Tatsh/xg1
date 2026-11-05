@@ -1,0 +1,18 @@
+# Partial C drafts
+
+Drafts use [asm-differ](https://github.com/simonlindholm/asm-differ) at commit
+`0dd09af8f8008f1f880327cf0aca3b26d2562ea2`,
+with its default Levenshtein alignment and penalty weights. Similarity is
+`100 * (1 - difference / maximum_difference)`. Stack, register, reordering,
+insertion, and deletion differences retain their standard penalties.
+
+Assembly similarity is separate from exact ROM-byte equality. Drafts do not
+contribute to [exact-match progress](PROGRESS.md). Read-only compilation-unit
+layout, unresolved fields, and numeric state identifiers remain unfinished.
+
+| Function                                                 | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
+| -------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
+| [RenderRacerWeaponController](src/drafts/weaponrender.c) | `0x800c93a4` | 90.14%              | 32436          | 32616          | No          |
+
+Regenerate with `.sbclaude-venv/bin/python tools/draft-score.py`.
+Detailed scores, linked objects, and assembly diffs are under `.wiswa-ci/drafts/`.
