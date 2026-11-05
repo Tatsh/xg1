@@ -144,6 +144,13 @@ and ASN64, producing 32,616 instruction bytes. Its assembly similarity is 90.14%
 does not count towards matched totals. Register spills, original compilation-unit data layout,
 controller fields, and state identifiers remain unfinished.
 
+The [physics/control draft](../src/drafts/racerphysics.c) produces 15,956 instruction bytes
+against 15,888 original bytes, with 90.23% assembly similarity under the same defaults.
+It uses build `0001`, ASN64, and `-ffast-math` for hardware square-root instructions.
+Register allocation, stack layout, two compiler-generated floating literals, contact kinds,
+and incomplete structures require further reconstruction. The draft does not count towards exact
+matching.
+
 ## Installed toolchain
 
 - [decompals/mips-gcc-2.7.2 v0.1](https://github.com/decompals/mips-gcc-2.7.2/releases/tag/v0.1)

@@ -1,0 +1,521 @@
+#ifndef XG1_RACERPHYSICS_DRAFT_H
+#define XG1_RACERPHYSICS_DRAFT_H
+
+#include "math.h"
+#include "matrix.h"
+#include "racer.h"
+#include "random.h"
+#include "scene.h"
+#include "vector.h"
+
+typedef struct RacerTriangleParticleEmitter RacerTriangleParticleEmitter;
+
+typedef struct {
+    u16 buttons;
+    s8 stickX;
+    s8 stickY;
+} RacerPhysicsInput;
+
+typedef struct {
+    u32 speedControlMask;
+    u32 secondaryActionMask;
+    u32 cameraCycleMask;
+    u32 forcedMovementButtonMask;
+    u32 boostButtonMask;
+    u32 unrecoveredActionBindings[4];
+} RacerPhysicsInputMapping;
+
+typedef struct {
+    s32 activeSample;
+    u8 unrecoveredSamples[8];
+    f32 samplePositions[2][3];       /* +0xc */
+    f32 sampleSideOffsets[2];        /* +0x24 */
+    u8 unrecoveredSampleState[0x34]; /* +0x2c */
+    f32 sampleTangents[2][3];
+    u8 unrecoveredSampleGap[8];
+    f32 sampleDirections[2][3];
+    s32 progress;
+    u8 unrecoveredTrackState[0x10];
+    s32 racePosition;
+    s32 lapProgressOrderIndex;
+    u8 unrecoveredProbeTail[8];
+} RacerTrackProbeCandidate;
+
+typedef struct {
+    f32 acceleration;
+    f32 longitudinalDrag;
+    f32 directionResponseSpeedOffset;
+    f32 directionResponseSpeedDivisor;
+    u8 unrecoveredHandlingParameters[4]; /* +0x10 */
+    f32 lateralFriction;                 /* +0x14 */
+    u8 unrecoveredGripParameters[0xc];   /* +0x18 */
+    f32 collisionWeight;
+} RacerPhysicsVehicleParametersCandidate;
+
+typedef struct {
+    f32 velocityCorrection[3];
+    f32 surfaceCorrection[3];
+    s32 kind;
+    u32 contactKindMask;
+} RacerMovementContactCandidate;
+
+typedef struct {
+    u8 unrecoveredModelState[0x30];
+    f32 movementProbeRadius;
+    f32 rearRenderHeight;
+} RacerPhysicsModelCandidate;
+
+typedef struct {
+    f32 position[3];
+    u8 unknown[0x1E4]; /* +0x00C */
+    RacerPhysicsModelCandidate *pModelRoot;
+    u8 unrecoveredModelState[0x64]; /* +0x1f4 */
+    f32 velocity[3];                /* +0x258 */
+    f32 previousVelocity[3];        /* +0x264 */
+    f32 chassisEndpoints[2][3];
+    f32 secondaryChassisPoints[2][3];   /* +0x288 */
+    f32 secondaryPointVelocities[2][3]; /* +0x2a0 */
+    f32 upVector[3];
+    f32 upVectorOffset[3];   /* +0x2c4 */
+    f32 forwardDirection[3]; /* +0x2d0 */
+    f32 lateralDirection[3];
+    u8 unrecoveredSteeringState[4];                            /* +0x2e8 */
+    f32 collisionExtent;                                       /* +0x2ec */
+    u8 unrecoveredSizeState[0xc];                              /* +0x2f0 */
+    f32 forwardSpeed;                                          /* +0x2fc */
+    RacerPhysicsVehicleParametersCandidate *vehicleParameters; /* +0x300 */
+    RacerMovementContactCandidate rearTrackContact;            /* +0x304 */
+    RacerMovementContactCandidate frontTrackContact;           /* +0x324 */
+    u8 unrecoveredSecondProbeState[0x108];                     /* +0x344 */
+    f32 gravityAcceleration[3];
+    u8 unrecoveredGravityState[8];     /* +0x458 */
+    s32 cameraMode;                    /* +0x460 */
+    s32 lastLapStartTick;              /* +0x464 */
+    s32 lapCrossingBalance;            /* +0x468 */
+    s32 lastLapTicks;                  /* +0x46c */
+    s32 lapTicks[3];                   /* +0x470 */
+    u8 unrecoveredRaceFlags[0xc];      /* +0x47c */
+    u32 raceEventFlags;                /* +0x488 */
+    u8 unrecoveredWeaponInputState[8]; /* +0x48c */
+    f32 boostStrength;                 /* +0x494 */
+    s32 availableBoostCharges;         /* +0x498 */
+    s32 boostTimerCount;               /* +0x49c */
+    s16 boostTimers[6];                /* +0x4a0 */
+    s32 inputEffectFrames;             /* +0x4ac */
+    u8 unrecoveredWeaponTail[0x18];    /* +0x4b0 */
+    s32 primaryWeaponType;
+    f32 weaponEnergy;
+    f32 primaryWeaponCooldown;
+    s32 primaryWeaponBarrelSide;
+    s32 nWeaponCode;
+    u8 unknownWeaponState[8]; /* +0x4DC */
+    f32 weaponAimDirection[3];
+    s32 nPendingWeapon;
+    s32 weaponFireEvent;
+    f32 weaponMountPositions[RACER_WEAPON_MOUNT_COUNT][3];
+    u8 unrecoveredRaceState[4];                            /* +0x534 */
+    RacerTriangleParticleEmitter *particleEmitter;         /* +0x538 */
+    f32 frameDisplacement[3];                              /* +0x53c */
+    RacerTrackProbeCandidate trackProbe;                   /* +0x548 */
+    s32 finishState;                                       /* +0x604 */
+    s32 finishPosition;                                    /* +0x608 */
+    s32 finishLapTicks;                                    /* +0x60c */
+    u8 unrecoveredRaceTail[8];                             /* +0x610 */
+    RacerMovementContactCandidate cachedFrontTrackContact; /* +0x618 */
+    RacerMovementContactCandidate cachedRearTrackContact;  /* +0x638 */
+    s32 frontContactFrames;                                /* +0x658 */
+    s32 rearContactFrames;                                 /* +0x65c */
+    u8 unrecoveredCollisionState[0xc];                     /* +0x660 */
+    s32 lastCollisionSoundTick;                            /* +0x66c */
+    s32 pendingMovementEffect;                             /* +0x670 */
+    u8 unrecoveredRaceEffects[0x20];                       /* +0x674 */
+    f32 lastFrontProbePosition[3];                         /* +0x694 */
+    f32 lastRearProbePosition[3];                          /* +0x6a0 */
+    f32 screenFlashIntensity;
+    f32 screenFlashDelayFrames;
+    u8 screenFlashColor[4];
+    f32 steeringDisruption; /* +0x6b8 */
+    s32 transparency;
+    u8 unrecoveredEffectTail[4];      /* +0x6c0 */
+    s32 soundRacerIndex;              /* +0x6c4 */
+    s32 velocityInitialized;          /* +0x6c8 */
+    RacerCameraState *camera;         /* +0x6cc */
+    s32 finishMovementFlag;           /* +0x6d0 */
+    s32 racerContactFlag;             /* +0x6d4 */
+    s32 recoveryPortalFlag;           /* +0x6d8 */
+    u8 unrecoveredControlTail[4];     /* +0x6dc */
+    f32 travelPhase;                  /* +0x6e0 */
+    f32 travelPhaseStep;              /* +0x6e4 */
+    u8 unrecoveredTravelState[0x10];  /* +0x6e8 */
+    s32 initialSpeedMode;             /* +0x6f8 */
+    u8 unrecoveredFinishState[0x1c];  /* +0x6fc */
+    s32 recoveryState;                /* +0x718 */
+    u8 unrecoveredRecoveryState[0xc]; /* +0x71c */
+    s32 recordNotificationFrames;     /* +0x728 */
+    s32 lapNotificationFrames;        /* +0x72c */
+    f32 finishDriftDirection[3];      /* +0x730 */
+    f32 finishTurnAxis[3];            /* +0x73c */
+    f32 finishDriftSpeed;             /* +0x748 */
+    s32 finishDriftFrames;            /* +0x74c */
+    s32 finishMotionFlag;             /* +0x750 */
+    u8 unrecoveredObjectTail[0x1c];   /* +0x754 */
+} RacerPhysicsStateCandidate;
+
+/** @ghidraAddress USA: 0x80163130 */
+extern RacerPhysicsStateCandidate g_adRacerPhysicsStates[];
+/** @ghidraAddress USA: 0x80167668 */
+extern s32 g_nRacerMovementMode;
+/** @ghidraAddress USA: 0x80095f68 */
+extern u32 g_dwRacerInputOptions;
+/** @ghidraAddress USA: 0x8009bb9c */
+extern const f32 g_flInputSpeedTarget;
+/** @ghidraAddress USA: 0x8009bba0 */
+extern const f32 g_flInputSpeedRiseLimit;
+/** @ghidraAddress USA: 0x8009bba8 */
+extern const f64 g_dInputSpeedRiseFactor;
+/** @ghidraAddress USA: 0x8009bbb0 */
+extern const f32 g_flInputSpeedFallLimit;
+/** @ghidraAddress USA: 0x8009bbb8 */
+extern const f64 g_dInputSpeedFallFactor;
+/** @ghidraAddress USA: 0x8009bbc0 */
+extern const f32 g_flInitialVelocitySpeedLimit;
+/** @ghidraAddress USA: 0x8009bbc4 */
+extern const f32 g_flInitialVelocityScale;
+/** @ghidraAddress USA: 0x8009bbc8 */
+extern const f64 g_dFinishDirectionTurnFactor;
+/** @ghidraAddress USA: 0x8009bbd0 */
+extern const f32 g_flFinishDriftTarget;
+/** @ghidraAddress USA: 0x8009bbd8 */
+extern const f64 g_dFinishDriftResponse;
+
+typedef struct {
+    s32 racerIndex;
+    s32 tick;
+} RacerFinishRecordCandidate;
+
+typedef struct {
+    u8 unrecoveredName[4];
+    s32 ticks;
+    u8 unrecoveredRecordState[8];
+} RacerLapRecordCandidate;
+
+typedef struct {
+    RacerLapRecordCandidate lapRecords[3];
+    u8 unrecoveredTrackRecords[0x34];
+} RacerTrackRecordCandidate;
+
+typedef struct {
+    s32 mode;
+    s32 recordTrackIndex;
+} RacerRaceConfigurationCandidate;
+
+/** @ghidraAddress USA: 0x80095678 */
+extern s32 g_nRaceLapCount;
+/** @ghidraAddress USA: 0x801771b8 */
+extern s32 g_nFinishDetectionDisabled;
+/** @ghidraAddress USA: 0x80171300 */
+extern s32 g_nFinishRecordCount;
+/** @ghidraAddress USA: 0x80168a98 */
+extern RacerFinishRecordCandidate g_adRaceFinishRecords[];
+/** @ghidraAddress USA: 0x801771b0 */
+extern s32 g_nLapSoundRacerLimit;
+/** @ghidraAddress USA: 0x80168814 */
+extern s32 g_nPhysicsRacerCount;
+/** @ghidraAddress USA: 0x801687a4 */
+extern RacerRaceConfigurationCandidate g_sPhysicsRaceConfiguration;
+/** @ghidraAddress USA: 0x801676e0 */
+extern RacerTrackRecordCandidate g_adPhysicsTrackRecords[];
+/** @ghidraAddress USA: 0x8009bbe0 */
+extern const f32 g_flLapWeaponEnergyReset;
+/** @ghidraAddress USA: 0x80106eb8 */
+extern u32 g_dwLastRacerInputButtons;
+/** @ghidraAddress USA: 0x8009bbe4 */
+extern const f32 g_flSteeringDisruptionScale;
+/** @ghidraAddress USA: 0x8009bbe8 */
+extern const f32 g_flSteeringDisruptionBase;
+/** @ghidraAddress USA: 0x8009bbec */
+extern const f32 g_flSteeringMinimum;
+/** @ghidraAddress USA: 0x8009bbf0 */
+extern const f32 g_flSteeringMaximum;
+/** @ghidraAddress USA: 0x8009bbf4 */
+extern const f32 g_flSteeringNormalizationScale;
+/** @ghidraAddress USA: 0x8009bbf8 */
+extern const f64 g_dSteeringCurveWeight;
+/** @ghidraAddress USA: 0x80095340 */
+extern s32 g_nCollisionRacerLimit;
+/** @ghidraAddress USA: 0x8009bc00 */
+extern const f32 g_flRacerProximityBase;
+/** @ghidraAddress USA: 0x8009bc08 */
+extern const f64 g_dRacerCollisionExtentScale;
+/** @ghidraAddress USA: 0x8009bc10 */
+extern const f64 g_dCollisionWeightComplement;
+/** @ghidraAddress USA: 0x8009bc18 */
+extern const f32 g_flCollisionWeightComplement;
+/** @ghidraAddress USA: 0x8009bc1c */
+extern const f32 g_flCollisionSoundLimitTest;
+/** @ghidraAddress USA: 0x8009bc20 */
+extern const f32 g_flCollisionSoundLimitValue;
+/** @ghidraAddress USA: 0x8009bc24 */
+extern const f32 g_flCollisionSoundClampTest;
+/** @ghidraAddress USA: 0x8009bc28 */
+extern const f32 g_flCollisionSoundClampValue;
+/** @ghidraAddress USA: 0x8009bc2c */
+extern const f32 g_flRacerProximityScale;
+
+typedef struct {
+    f32 distanceResponse;
+    u8 unrecoveredResponseParameters[8];
+    f32 fasterNeighborResponse;
+    f32 slowerNeighborResponse;
+} RacerNeighborResponseCandidate;
+
+/** @ghidraAddress USA: 0x801689f0 */
+extern s32 g_anLapProgressRacerOrder[];
+/** @ghidraAddress USA: 0x80169ad8 */
+extern RacerNeighborResponseCandidate *g_pRacerNeighborResponse;
+/** @ghidraAddress USA: 0x8009bc30 */
+extern const f64 g_dRacerGapResponseScale;
+/** @ghidraAddress USA: 0x8009bc38 */
+extern const f32 g_flFasterNeighborSpeedMargin;
+/** @ghidraAddress USA: 0x8009bc3c */
+extern const f32 g_flSlowerNeighborSpeedMargin;
+/** @ghidraAddress USA: 0x8009bc40 */
+extern const f64 g_dChassisAlignmentMinimum;
+/** @ghidraAddress USA: 0x8009bc48 */
+extern const f64 g_dChassisAlignmentLowerCorrection;
+/** @ghidraAddress USA: 0x8009bc50 */
+extern const f64 g_dChassisAlignmentMaximum;
+/** @ghidraAddress USA: 0x80095688 */
+extern s32 g_nPhysicsSceneMode;
+/** @ghidraAddress USA: 0x8009bc58 */
+extern const f64 g_dRearMovementHeldResponse;
+/** @ghidraAddress USA: 0x8009bc60 */
+extern const f64 g_dRearMovementAlternateResponse;
+/** @ghidraAddress USA: 0x8009bc68 */
+extern const f64 g_dRearMovementDefaultResponse;
+/** @ghidraAddress USA: 0x8009bc70 */
+extern const f32 g_flRearProbeCorrectionLimitScale;
+/** @ghidraAddress USA: 0x8009bc74 */
+extern const f32 g_flTrackCrossingVelocityScale;
+/** @ghidraAddress USA: 0x8009bc78 */
+extern const f64 g_dDirectionResponseMaximumTest;
+/** @ghidraAddress USA: 0x8009bc80 */
+extern const f32 g_flDirectionResponseMaximum;
+/** @ghidraAddress USA: 0x8009bc88 */
+extern const f64 g_dDirectionResponseMinimumTest;
+/** @ghidraAddress USA: 0x8009bc90 */
+extern const f32 g_flDirectionResponseMinimum;
+/** @ghidraAddress USA: 0x8009bc98 */
+extern const f64 g_dBoostActivationStrengthLimit;
+/** @ghidraAddress USA: 0x8009bca0 */
+extern const f64 g_dBoostActivationStrengthIncrease;
+/** @ghidraAddress USA: 0x8009bca8 */
+extern const f64 g_dBoostDecayPerFrame;
+/** @ghidraAddress USA: 0x8009bcb0 */
+extern const f32 g_flContactRumbleThreshold;
+/** @ghidraAddress USA: 0x8009bcb4 */
+extern const f32 g_flDefaultContactRumbleThreshold;
+/** @ghidraAddress USA: 0x8009bcb8 */
+extern const f32 g_flContactRumbleScale;
+/** @ghidraAddress USA: 0x8009bcbc */
+extern const f32 g_flContactRumbleMaximum;
+/** @ghidraAddress USA: 0x8009bcc0 */
+extern const f32 g_flContactRumbleMinimum;
+/** @ghidraAddress USA: 0x8009bcc4 */
+extern const f32 g_flContactSoundImpactMaximum;
+/** @ghidraAddress USA: 0x8009bcc8 */
+extern const f32 g_flAlternateContactSoundThreshold;
+/** @ghidraAddress USA: 0x8009bcd0 */
+extern const f64 g_dAlternateContactSoundScale;
+/** @ghidraAddress USA: 0x8009bcd8 */
+extern const f64 g_dAlternateContactSoundMaximum;
+/** @ghidraAddress USA: 0x8009bce0 */
+extern const f32 g_flDefaultContactSoundThreshold;
+/** @ghidraAddress USA: 0x8009bce8 */
+extern const f64 g_dDefaultContactSoundScale;
+/** @ghidraAddress USA: 0x8009bcf0 */
+extern const f64 g_dDefaultContactSoundMaximum;
+/** @ghidraAddress USA: 0x8009bcf8 */
+extern const f32 g_flSteeringSpeedReference;
+/** @ghidraAddress USA: 0x8009bcfc */
+extern const f32 g_flSteeringLowSpeedScale;
+/** @ghidraAddress USA: 0x8009bd00 */
+extern const f32 g_flSteeringBaseScale;
+/** @ghidraAddress USA: 0x8009bd08 */
+extern const f64 g_dSteeringAngleScale;
+/** @ghidraAddress USA: 0x8009bd10 */
+extern const f64 g_dTrackDirectionProjectionMinimum;
+/** @ghidraAddress USA: 0x8009bd18 */
+extern const f32 g_flTrackDirectionNudge;
+/** @ghidraAddress USA: 0x8009bd1c */
+extern const f32 g_flNegativeTrackSideNudge;
+/** @ghidraAddress USA: 0x8009bd20 */
+extern const f32 g_flPositiveTrackSideNudge;
+/** @ghidraAddress USA: 0x80106e38 */
+extern const f32 g_afContactLongitudinalDrag[];
+/** @ghidraAddress USA: 0x80106df8 */
+extern const f32 g_afContactTraction[];
+/** @ghidraAddress USA: 0x8009bd24 */
+extern const f32 g_flLowSpeedBrakeThreshold;
+/** @ghidraAddress USA: 0x8009bd28 */
+extern const f64 g_dLowSpeedBrakeImpulse;
+/** @ghidraAddress USA: 0x8009bd30 */
+extern const f32 g_flBrakeSpeedReference;
+/** @ghidraAddress USA: 0x8009bd34 */
+extern const f32 g_flHighSpeedBrakeDragScale;
+/** @ghidraAddress USA: 0x8009bd38 */
+extern const f32 g_flLowSpeedBrakeDragBase;
+/** @ghidraAddress USA: 0x8009bd3c */
+extern const f32 g_flHeldSlidePositiveThreshold;
+/** @ghidraAddress USA: 0x8009bd40 */
+extern const f32 g_flHeldSlideNegativeThreshold;
+/** @ghidraAddress USA: 0x8009bd48 */
+extern const f64 g_dSlidePositiveThreshold;
+/** @ghidraAddress USA: 0x8009bd50 */
+extern const f64 g_dSlideNegativeThreshold;
+/** @ghidraAddress USA: 0x8009bd58 */
+extern const f64 g_dHeldLateralFrictionScale;
+/** @ghidraAddress USA: 0x80167c20 */
+extern f32 g_flAccelerationRaceScale;
+/** @ghidraAddress USA: 0x8009bd60 */
+extern const f64 g_dAccelerationOptionScale;
+/** @ghidraAddress USA: 0x8009bd68 */
+extern const f32 g_flAccelerationSpeedGapThreshold;
+/** @ghidraAddress USA: 0x8009bd6c */
+extern const f32 g_flNearTargetBoostUnit;
+/** @ghidraAddress USA: 0x8009bd70 */
+extern const f64 g_dNearTargetAccelerationScale;
+/** @ghidraAddress USA: 0x8009bd78 */
+extern const f32 g_flFarTargetBoostUnit;
+/** @ghidraAddress USA: 0x8009bd80 */
+extern const f64 g_dFarTargetAccelerationScale;
+/** @ghidraAddress USA: 0x8009bd88 */
+extern const f64 g_dFarTargetAccelerationReduction;
+/** @ghidraAddress USA: 0x8009bd90 */
+extern const f64 g_dBankResponse;
+/** @ghidraAddress USA: 0x8009bd98 */
+extern const f64 g_dRearContactParallelPerturbation;
+/** @ghidraAddress USA: 0x8009bda0 */
+extern const f32 g_flAirborneSpeedTarget;
+/** @ghidraAddress USA: 0x8009bda8 */
+extern const f64 g_dAirborneSpeedRiseFactor;
+/** @ghidraAddress USA: 0x8009bdb0 */
+extern const f64 g_dAirborneSpeedDecay;
+/** @ghidraAddress USA: 0x8009bdb8 */
+extern const f32 g_flGroundSpeedSnapPositive;
+/** @ghidraAddress USA: 0x8009bdbc */
+extern const f32 g_flGroundSpeedSnapNegative;
+/** @ghidraAddress USA: 0x8009bdc0 */
+extern const f32 g_flGroundSpeedSlowResponseThreshold;
+/** @ghidraAddress USA: 0x8009bdc8 */
+extern const f64 g_dGroundSpeedSlowResponse;
+/** @ghidraAddress USA: 0x8009bdd0 */
+extern const f64 g_dGroundSpeedFastResponse;
+/** @ghidraAddress USA: 0x8009bdd8 */
+extern const f32 g_flTravelPhasePeriod;
+/** @ghidraAddress USA: 0x8009bddc */
+extern const f32 g_flPitchInputMinimum;
+/** @ghidraAddress USA: 0x8009bde0 */
+extern const f32 g_flPitchInputMaximum;
+/** @ghidraAddress USA: 0x8009bde4 */
+extern const f32 g_flPitchInputScale;
+/** @ghidraAddress USA: 0x8009bde8 */
+extern const f32 g_flChassisPositionInterpolation;
+/** @ghidraAddress USA: 0x8009bdf0 */
+extern const f64 g_dFrontPitchGravityScale;
+/** @ghidraAddress USA: 0x8009bdf8 */
+extern const f64 g_dRearPitchGravityScale;
+/** @ghidraAddress USA: 0x8009be00 */
+extern const f64 g_dGravityUnit;
+/** @ghidraAddress USA: 0x8009be08 */
+extern const f32 g_flSteeringDisruptionDecay;
+/** @ghidraAddress USA: 0x8009be10 */
+extern const f64 g_dSecondaryPointMinimumTest;
+/** @ghidraAddress USA: 0x8009be18 */
+extern const f32 g_flRearSecondaryPointMinimum;
+/** @ghidraAddress USA: 0x8009be1c */
+extern const f32 g_flSecondaryPointMaximum;
+/** @ghidraAddress USA: 0x8009be20 */
+extern const f32 g_flFrontSecondaryPointMinimum;
+/** @ghidraAddress USA: 0x8009be24 */
+extern const f32 g_flRecoveryTrackDistance;
+/** @ghidraAddress USA: 0x8009be28 */
+extern const f64 g_dParticleDirectionPerturbation;
+/** @ghidraAddress USA: 0x8009be30 */
+extern const f64 g_dParticleRearOffset;
+/** @ghidraAddress USA: 0x8009be38 */
+extern const f64 g_dParticleUpVelocity;
+/** @ghidraAddress USA: 0x8009be40 */
+extern const f32 g_flParticleGravityScale;
+
+enum {
+    RACER_COLLISION_INPUT_EFFECT_FRAMES = 20,
+    RACER_COLLISION_SOUND_INTERVAL = 15,
+    RACER_COLLISION_SOUND = 7,
+    RACER_COLLISION_SOUND_SCALE = 4096,
+    RACER_LAP_PROGRESS_PERIOD = 65536,
+    RACER_GAP_RESPONSE_START = 600,
+    RACER_NEIGHBOR_RESPONSE_RANGE = 1000,
+    RACER_ALTERNATE_MOVEMENT_SCENE = 17,
+    RACER_BOOST_CHARGE_TIMER = 360,
+    RACER_CONTACT_PERSISTENCE_FRAMES = 10,
+    RACER_EVENT_BOOST_ACTIVATED = 1,
+    RACER_OPTION_UNLIMITED_BOOST = 0x800,
+    RACER_OPTION_INCREASED_ACCELERATION = 0x200,
+    RACER_MOVEMENT_EFFECT_NONE = 0,
+    RACER_MOVEMENT_EFFECT_HELD_SLIDE = 1,
+    RACER_MOVEMENT_EFFECT_SLIDE,
+    RACER_MOVEMENT_EFFECT_BOOST
+};
+
+enum {
+    RACER_RECOVERY_IDLE,
+    RACER_RECOVERY_ACTIVE,
+    RACER_RECOVERY_COMPLETE,
+    RACER_RECOVERY_REQUESTED,
+    RACER_CONTACT_MASK_RECOVERY_PORTAL = 0x10,
+    RACER_PARTICLE_RANDOM_RANGE = 10,
+    RACER_PARTICLE_RANDOM_CENTER = 5
+};
+
+/** @ghidraAddress USA: 0x800a63cc */
+void ResolveTrackPathProbeBranches(RacerTrackProbeCandidate *probe, f32 *position, f32 *gravity);
+/** @ghidraAddress USA: 0x8005a63c */
+void PlayRacerSpatialSound(RacerPhysicsStateCandidate *racer, s32 sample);
+/** @ghidraAddress USA: 0x800a2e38 */
+void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset);
+/** @ghidraAddress USA: 0x800b3868 */
+void ApplyRacerImpactDamage(RacerPhysicsStateCandidate *racer, f32 *direction, f32 damage);
+/** @ghidraAddress USA: 0x8005a6a0 */
+void PlayRacerSpatialSoundWithParameters(RacerPhysicsStateCandidate *racer, s32 sample, s32 value);
+/** @ghidraAddress USA: 0x800b16ac */
+void RunActiveTrackMovementProbe(f32 *previous,
+                                 f32 *position,
+                                 s32 radius,
+                                 RacerMovementContactCandidate *contact);
+/** @ghidraAddress USA: 0x800b172c */
+void QueryCurrentTrackTwoSidedCrossings(f32 *front, f32 *rear, f32 *correction);
+/** @ghidraAddress USA: 0x8007500c */
+void RequestRacerControllerRumble(RacerPhysicsStateCandidate *racer, s32 strength, s32 mode);
+/** @ghidraAddress USA: 0x800d5298 */
+void CreateRacerRecoveryPortalPair(RacerPhysicsStateCandidate *racer);
+/** @ghidraAddress USA: 0x80101704 */
+void EmitRacerTriangleParticle(RacerTriangleParticleEmitter *emitter,
+                               f32 *position,
+                               f32 *velocity,
+                               f32 *acceleration,
+                               s32 mode);
+/** @ghidraAddress USA: 0x800560bc */
+void BuildDirectionUpOrientationMatrixF(
+    f32 matrix[4][4], f32 directionX, f32 directionY, f32 directionZ, f32 upX, f32 upY, f32 upZ);
+/** @ghidraAddress USA: 0x80054c54 */
+void MultiplyMatrices4x4AliasSafe(f32 first[4][4], f32 second[4][4], f32 result[4][4]);
+
+/** @ghidraAddress USA: 0x800a71a4 */
+void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
+                                  s32 racerIndex,
+                                  s32 callerRacerIndex,
+                                  u32 previousButtons,
+                                  RacerPhysicsInputMapping *mapping);
+
+#endif

@@ -4,6 +4,7 @@
 
 ### Added
 
+- Complete physics/control first draft with separate assembly-similarity reporting.
 - Generated USA matching reports with routine tables, source links, and address-block totals.
 - Extreme-G 1 reconstruction layout, coding rules, formatting, spelling, and lint tools.
 - Checksum-verified local n64split installation and USA ROM configuration.

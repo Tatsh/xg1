@@ -181,6 +181,7 @@ mtxident
 mtxxfmf
 mtxxfml
 nege
+neighbor
 nobits
 noone
 noreorder
@@ -223,6 +224,7 @@ racemodeselection
 raceresults
 racerflash
 racermodel
+racerphysics
 racerweapon
 ramarray
 randomnext

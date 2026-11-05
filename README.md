@@ -56,7 +56,8 @@ See [compiler identification](docs/compiler.md) for evidence, flags, pinned down
 `tools/setup-sn64.sh` installs pinned SN Systems GCC, ASN64, and object-conversion tools.
 The weapon displacement helper and float-to-RSP matrix packer match with SN build `0001` and
 ASN64. CMake selects this toolchain for their sources; the host preset uses the host compiler.
-The weapon renderer draft uses the same compiler profile.
+The weapon renderer and physics/control drafts use the same compiler profile. Physics also
+uses `-ffast-math` to reproduce the original hardware square-root instructions.
 
 ```shell
 ./tools/setup-toolchain.sh

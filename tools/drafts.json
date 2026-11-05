@@ -1,4 +1,9 @@
 {
+  "src/drafts/racerphysics.c": {
+    "address": "0x800a71a4",
+    "function": "UpdateRacerPhysicsAndControl",
+    "rodata_address": "0x8009bb9c"
+  },
   "src/drafts/weaponrender.c": {
     "address": "0x800c93a4",
     "function": "RenderRacerWeaponController",

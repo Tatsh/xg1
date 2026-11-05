@@ -10,9 +10,10 @@ Assembly similarity is separate from exact ROM-byte equality. Drafts do not
 contribute to [exact-match progress](PROGRESS.md). Read-only compilation-unit
 layout, unresolved fields, and numeric state identifiers remain unfinished.
 
-| Function                                                 | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
-| -------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
-| [RenderRacerWeaponController](src/drafts/weaponrender.c) | `0x800c93a4` | 90.14%              | 32436          | 32616          | No          |
+| Function                                                  | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
+| --------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
+| [UpdateRacerPhysicsAndControl](src/drafts/racerphysics.c) | `0x800a71a4` | 90.23%              | 15888          | 15956          | No          |
+| [RenderRacerWeaponController](src/drafts/weaponrender.c)  | `0x800c93a4` | 90.14%              | 32436          | 32616          | No          |
 
 Regenerate with `.sbclaude-venv/bin/python tools/draft-score.py`.
 Detailed scores, linked objects, and assembly diffs are under `.wiswa-ci/drafts/`.
