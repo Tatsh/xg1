@@ -21,6 +21,7 @@
 - Recovered glow-point records for the articulated weapon mount.
 - Recovered fixed and animated glow-point records for moving weapon effects.
 - Recovered paired glow-point records for opposing rotating weapon parts.
+- Recovered racer transparency used by rendering and combat effects.
 
 ### Fixed
 

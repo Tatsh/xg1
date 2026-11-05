@@ -32,7 +32,9 @@ typedef struct {
     f32 screenFlashIntensity;
     f32 screenFlashDelayFrames;
     u8 screenFlashColor[4];
-    u8 unknownTail[0xB8]; /* +0x6B8 */
+    u8 unknownEffectState[4]; /* +0x6B8 */
+    s32 transparency;
+    u8 unknownTail[0xB0]; /* +0x6C0 */
 } RacerState;
 
 /** @ghidraAddress USA: 0x8010d988 */
