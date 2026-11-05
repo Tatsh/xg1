@@ -64,6 +64,7 @@ egcs
 elfclass
 elffile
 elftools
+enddl
 endforeach
 envmix
 envmixer
@@ -175,6 +176,8 @@ mtxxfml
 nege
 noone
 noreorder
+numl
+numlight
 numlights
 numpydoc
 objcopy

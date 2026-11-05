@@ -22,6 +22,12 @@ typedef union Vtx {
 } Vtx;
 
 #define NUMLIGHTS_7 7
+#define G_MOVEMEM 0x03
+#define G_MOVEWORD 0xBC
+#define G_MV_L0 0x86
+#define G_MW_NUMLIGHT 0x02
+#define G_MWO_NUMLIGHT 0
+#define NUML(n) (((n) + 1) * 32 + 0x80000000U)
 
 /* The RSP requires each light colour triplet in a four-byte slot. */
 typedef struct {
@@ -60,6 +66,7 @@ typedef struct {
 } Lights7;
 
 #define G_DL 0x06
+#define G_ENDDL 0xB8
 #define G_TEXTURE 0xBB
 #define G_CLEARGEOMETRYMODE 0xB6
 #define G_ON 1
@@ -243,6 +250,41 @@ typedef struct {
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = (u32)G_DL << 24;                                                            \
         _g->words.w1 = (u32)(unsigned long)(list);                                                 \
+    } while (0)
+
+#define gSPNumLights(packet, count)                                                                \
+    do {                                                                                           \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_MOVEWORD << 24) | (G_MWO_NUMLIGHT << 8) | G_MW_NUMLIGHT;            \
+        _g->words.w1 = NUML(count);                                                                \
+    } while (0)
+
+#define gSPLight(packet, light, slot)                                                              \
+    do {                                                                                           \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_MOVEMEM << 24) | ((((u32)(slot) - 1) * 2 + G_MV_L0) & 255) << 16 |  \
+                       sizeof(Light);                                                              \
+        _g->words.w1 = (u32)(unsigned long)(light);                                                \
+    } while (0)
+
+#define gSPSetLights7(packet, lights)                                                              \
+    do {                                                                                           \
+        gSPNumLights(packet, NUMLIGHTS_7);                                                         \
+        gSPLight(packet, &(lights).l[0], 1);                                                       \
+        gSPLight(packet, &(lights).l[1], 2);                                                       \
+        gSPLight(packet, &(lights).l[2], 3);                                                       \
+        gSPLight(packet, &(lights).l[3], 4);                                                       \
+        gSPLight(packet, &(lights).l[4], 5);                                                       \
+        gSPLight(packet, &(lights).l[5], 6);                                                       \
+        gSPLight(packet, &(lights).l[6], 7);                                                       \
+        gSPLight(packet, &(lights).a, 8);                                                          \
+    } while (0)
+
+#define gSPEndDisplayList(packet)                                                                  \
+    do {                                                                                           \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = (u32)G_ENDDL << 24;                                                         \
+        _g->words.w1 = 0;                                                                          \
     } while (0)
 
 #define gDPPipeSync(packet)                                                                        \
