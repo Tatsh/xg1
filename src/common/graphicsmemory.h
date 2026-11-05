@@ -7,6 +7,24 @@ enum { SCENE_MATRIX_BANK_COUNT = 2, SCENE_MATRIX_CAPACITY = 300 };
 
 typedef Mtx SceneMatrixPair[SCENE_MATRIX_BANK_COUNT];
 
+enum { MENU_MATRIX_CAPACITY = 256, MENU_VERTEX_CAPACITY = 2048 };
+
+typedef struct {
+    Mtx matrices[MENU_MATRIX_CAPACITY];
+    Vtx vertices[MENU_VERTEX_CAPACITY];
+    s32 matrixCount;
+    s32 vertexCount;
+} MenuGraphicsFrame;
+
+/** @ghidraAddress USA: 0x80095f54 */
+extern MenuGraphicsFrame *g_pMenuGraphicsFrame;
+
+/** @ghidraAddress USA: 0x8015c24c */
+extern MenuGraphicsFrame *g_pMenuGraphicsFrameBuffer0;
+
+/** @ghidraAddress USA: 0x8015c250 */
+extern MenuGraphicsFrame *g_pMenuGraphicsFrameBuffer1;
+
 /** @ghidraAddress USA: 0x801689ec */
 extern Gfx *g_pGraphicsCommandWriteCursor;
 

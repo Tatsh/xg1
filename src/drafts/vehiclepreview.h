@@ -7,17 +7,6 @@
 #include "resource.h"
 #include "vehicleselection.h"
 
-enum { MENU_MATRIX_CAPACITY = 768 };
-
-/* Incomplete menu frame prefix; never allocate or stride frame contexts with this type. */
-typedef struct {
-    Mtx matrices[MENU_MATRIX_CAPACITY];
-    s32 matrixCount;
-} VehiclePreviewMatrixPoolPrefix;
-
-/** @ghidraAddress USA: 0x80095f54 */
-extern VehiclePreviewMatrixPoolPrefix *g_pMenuMatrixPool;
-
 /** @ghidraAddress USA: 0x8010d108 */
 extern Gfx g_adVehiclePreviewScanPlanes[];
 /** @ghidraAddress USA: 0x8010d168 */
