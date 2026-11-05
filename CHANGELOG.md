@@ -20,6 +20,7 @@
 - Environment-colour, texture-palette control, and texture block-loading packet macros.
 - Recovered glow-point records for the articulated weapon mount.
 - Recovered fixed and animated glow-point records for moving weapon effects.
+- Recovered paired glow-point records for opposing rotating weapon parts.
 
 ### Fixed
 
