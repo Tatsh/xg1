@@ -107,6 +107,22 @@ Reports go under `.wiswa-ci/matching/`.
 Routines are investigated in ascending size order. Inventory entries remain pending until their
 boundaries and code are verified. Reconstructed C must be derived from disassembly only.
 
+## Progress reports
+
+[Matching progress](progress/README.md) lists verified function and code-byte totals, source groups,
+and routine tables for each 64 KiB address block. Routine tables include exact match status,
+references, length, address, the current Ghidra signature, and a source link.
+`PROGRESS.md` records only the matched-function percentage.
+
+```shell
+.sbclaude-venv/bin/python .wiswa-ci/progress/progress.py
+```
+
+The generator runs the complete byte matcher and reads metadata only from the XG1 Ghidra program
+on port 8090. A missing or inconsistent scan fails generation. Unmeasured routines contribute
+zero verified bytes. The scripts under `.wiswa-ci/progress/` are versioned; generated logs and
+other scratch files remain ignored.
+
 ## Legacy n64split
 
 The pinned [n64split sources](https://github.com/queueRAM/sm64tools) build locally with Capstone
