@@ -28,7 +28,10 @@ typedef struct {
     s32 nPendingWeapon;
     s32 weaponFireEvent;
     f32 weaponMountPositions[RACER_WEAPON_MOUNT_COUNT][3];
-    u8 unknownRaceState[0x178]; /* +0x534 */
+    u8 unknownRaceState[0xc0];     /* +0x534 */
+    s32 racePosition;              /* +0x5f4 */
+    s32 lapProgressOrderIndex;     /* +0x5f8 */
+    u8 unknownRaceStateTail[0xb0]; /* +0x5fc */
     f32 screenFlashIntensity;
     f32 screenFlashDelayFrames;
     u8 screenFlashColor[4];
