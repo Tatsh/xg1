@@ -3,7 +3,11 @@
 
 #include "gbi.h"
 
-enum { WEAPON_MOUNT_CONFIGURATION_COUNT = 33, WEAPON_MOUNT_TYPE_COUNT = 34 };
+enum {
+    WEAPON_MOUNT_CONFIGURATION_COUNT = 33,
+    WEAPON_MOUNT_TYPE_COUNT = 34,
+    WEAPON_HINGED_GLOW_POINT_COUNT = 3
+};
 
 typedef struct {
     s32 animationType;
@@ -13,10 +17,18 @@ typedef struct {
     Gfx *displayList;
 } WeaponMountConfiguration;
 
+typedef struct {
+    f32 position[3];
+    s32 matrixIndex;
+} WeaponGlowPointConfiguration;
+
 /** @ghidraAddress USA: 0x8010a328 */
 extern WeaponMountConfiguration g_adWeaponMountConfigurations[WEAPON_MOUNT_CONFIGURATION_COUNT];
 
 /** @ghidraAddress USA: 0x8010a6c4 */
 extern WeaponMountConfiguration *g_apWeaponMountConfigurationsByType[WEAPON_MOUNT_TYPE_COUNT];
+
+/** @ghidraAddress USA: 0x8010a800 */
+extern WeaponGlowPointConfiguration g_adWeaponHingedGlowPoints[WEAPON_HINGED_GLOW_POINT_COUNT];
 
 #endif

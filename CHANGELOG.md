@@ -18,6 +18,7 @@
 - Recovered racer up-vector and weapon aim-direction fields.
 - Recovered racer lateral direction and track gravity acceleration fields.
 - Environment-colour, texture-palette control, and texture block-loading packet macros.
+- Recovered glow-point records for the articulated weapon mount.
 
 ### Fixed
 
