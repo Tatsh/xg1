@@ -663,6 +663,9 @@
   "src/libultra/io/idchecksum.c": {
     "__osIdCheckSum": "0x8008ba3c"
   },
+  "src/libultra/io/pfscheckid.c": {
+    "__osCheckId": "0x8008c2b0"
+  },
   "src/libultra/io/pfsfillpage.c": {
     "FillControllerPakPage": "0x8008b418"
   },

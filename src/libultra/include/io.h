@@ -9,6 +9,8 @@
 #define PFS_BANK_SELECT_BLOCK 0x0400
 #define PFS_ONE_PAGE 8
 #define PFS_PRIMARY_BANK 0
+#define PFS_ID_BLOCK 1
+#define PFS_ERR_NEW_PACK 2
 
 typedef struct {
     s32 status;
@@ -28,6 +30,12 @@ typedef struct {
 
 /** @ghidraAddress USA: 0x8008c6cc */
 s32 __osPfsSelectBank(OSPfs *pfs);
+
+/** @ghidraAddress USA: 0x8008c2b0 */
+s32 __osCheckId(OSPfs *pfs);
+
+/** @ghidraAddress USA: 0x8008c740 */
+s32 __osContRamRead(OSMesgQueue *queue, s32 channel, u16 address, u8 *buffer);
 
 /** @ghidraAddress USA: 0x8008b418 */
 s32 FillControllerPakPage(OSPfs *pfs, s32 page, u8 *buffer, u8 bank);
