@@ -666,6 +666,9 @@
   "src/libultra/io/pfscheckid.c": {
     "__osCheckId": "0x8008c2b0"
   },
+  "src/libultra/io/pfsdeletefile.c": {
+    "__osBlockSum": "0x8008cfe8"
+  },
   "src/libultra/io/pfsfillpage.c": {
     "FillControllerPakPage": "0x8008b418"
   },

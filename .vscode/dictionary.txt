@@ -175,6 +175,7 @@ packedgeometry
 paletted
 persp
 pfscheckid
+pfsdeletefile
 pfsfillpage
 pfsgetinit
 pfsrequestdata

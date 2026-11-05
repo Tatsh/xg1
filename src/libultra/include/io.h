@@ -34,6 +34,9 @@ s32 __osPfsSelectBank(OSPfs *pfs);
 /** @ghidraAddress USA: 0x8008c2b0 */
 s32 __osCheckId(OSPfs *pfs);
 
+/** @ghidraAddress USA: 0x8008cfe8 */
+s32 __osBlockSum(OSPfs *pfs, u8 page, u16 *sum, u8 bank);
+
 /** @ghidraAddress USA: 0x8008c740 */
 s32 __osContRamRead(OSMesgQueue *queue, s32 channel, u16 address, u8 *buffer);
 
