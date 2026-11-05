@@ -37,6 +37,7 @@ coveragerc
 createmesgqueue
 crosscompiling
 cseqgetloc
+cseqsectoticks
 cseqsetloc
 cspplay
 csppostnext

@@ -355,6 +355,9 @@
   "src/libultra/audio/cseqgetloc.c": {
     "alCSeqGetLoc": "0x80080360"
   },
+  "src/libultra/audio/cseqsectoticks.c": {
+    "alCSeqSecToTicks": "0x80080b44"
+  },
   "src/libultra/audio/cseqsetloc.c": {
     "alCSeqSetLoc": "0x80080400"
   },

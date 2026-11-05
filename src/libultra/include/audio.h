@@ -34,6 +34,9 @@ enum { AL_CSEQ_TRACK_COUNT = 16 };
 /** @ghidraAddress USA: 0x8004ce48 */
 extern const f64 g_dMidiMicrosecondsPerSecondToTicks;
 
+/** @ghidraAddress USA: 0x8004c9b8 */
+extern const f64 g_dCompressedSequenceMicrosecondsPerSecondToTicks;
+
 typedef struct {
     u32 trackOffsets[AL_CSEQ_TRACK_COUNT];
     u32 ticksPerQuarterNote;
@@ -52,6 +55,9 @@ typedef struct {
     u8 runningStatus[AL_CSEQ_TRACK_COUNT];
     u32 trackDeltaTicks[AL_CSEQ_TRACK_COUNT];
 } ALCSeq;
+
+/** @ghidraAddress USA: 0x80080b44 */
+u32 alCSeqSecToTicks(ALCSeq *sequence, f32 seconds, u32 tempo);
 
 typedef struct {
     u32 activeTrackMask;
