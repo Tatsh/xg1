@@ -4,6 +4,7 @@
 
 ### Added
 
+- Recovered camera motion, fog-plane index, and per-racer label visibility, timers, and opacity.
 - Complete race viewport rendering first draft with separate assembly-similarity reporting.
 - Viewport fog, segment, texture rectangle, and sixteen-colour palette packet macros.
 - Recovered racer model display lists, palette animation, height offset, and controller pointer.

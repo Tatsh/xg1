@@ -7,22 +7,29 @@
 #include "viewoverlay.h"
 #include "weaponrender_types.h"
 
+enum { RACER_CAMERA_LABEL_CAPACITY = 8 };
+
 typedef struct {
     RacerCameraState view;
-    u8 unrecoveredViewState[0xc];        /* +0x24 */
-    Mtx projectedView[2];                /* +0x30 */
-    s32 farClipDistance;                 /* +0xb0 */
-    s32 fogStart;                        /* +0xb4 */
-    u8 unrecoveredFogState[4];           /* +0xb8 */
-    u8 fogColor[3];                      /* +0xbc */
-    u8 unrecoveredColorState[0xd];       /* +0xbf */
-    f32 textureDepthOffset;              /* +0xcc */
-    RacerPhysicsStateCandidate *racer;   /* +0xd0 */
-    u8 unrecoveredCameraControl[0x60];   /* +0xd4 */
-    s32 fogWhiteness;                    /* +0x134 */
-    u8 unrecoveredFieldOfViewState[0xc]; /* +0x138 */
-    f32 speedFieldOfViewScale;           /* +0x144 */
-    u8 unrecoveredCameraTail[0xa8];      /* +0x148 */
+    f32 eyeVelocity[3];                                      /* +0x24 */
+    Mtx projectedView[2];                                    /* +0x30 */
+    s32 farClipDistance;                                     /* +0xb0 */
+    s32 fogStart;                                            /* +0xb4 */
+    s32 fogPlaneIndex;                                       /* +0xb8 */
+    u8 fogColor[3];                                          /* +0xbc */
+    f32 frameDisplacement[3];                                /* +0xc0 */
+    f32 textureDepthOffset;                                  /* +0xcc */
+    RacerPhysicsStateCandidate *racer;                       /* +0xd0 */
+    u8 racerLabelInView[RACER_CAMERA_LABEL_CAPACITY];        /* +0xd4 */
+    u8 racerLabelNear[RACER_CAMERA_LABEL_CAPACITY];          /* +0xdc */
+    s32 racerLabelVisibleTicks[RACER_CAMERA_LABEL_CAPACITY]; /* +0xe4 */
+    s32 racerLabelHiddenTicks[RACER_CAMERA_LABEL_CAPACITY];  /* +0x104 */
+    u8 racerLabelOpacity[RACER_CAMERA_LABEL_CAPACITY];       /* +0x124 */
+    u8 unrecoveredLabelTail[8];                              /* +0x12c */
+    s32 fogWhiteness;                                        /* +0x134 */
+    u8 unrecoveredFieldOfViewState[0xc];                     /* +0x138 */
+    f32 speedFieldOfViewScale;                               /* +0x144 */
+    u8 unrecoveredCameraTail[0xa8];                          /* +0x148 */
 } RaceViewportCameraCandidate;
 
 typedef struct {
