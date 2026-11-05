@@ -73,18 +73,19 @@ target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
 
 add_library(xg1_sn64 OBJECT common/matrixpack.c common/weapondisplacement.c
                            drafts/followcamera.c drafts/racerphysics.c drafts/raceviewport.c
-                           drafts/weaponrender.c drafts/weaponupdate.c)
+                           drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c)
 target_include_directories(xg1_sn64 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/common"
                                           "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 if(CMAKE_CROSSCOMPILING)
   set_property(TARGET xg1_sn64 PROPERTY C_COMPILER_LAUNCHER
     "${PROJECT_SOURCE_DIR}/.sbclaude-venv/bin/python;${PROJECT_SOURCE_DIR}/tools/sn64.py")
   target_compile_options(xg1_sn64 PRIVATE -mcpu=4000 -fforce-addr)
-  set_source_files_properties(drafts/followcamera.c drafts/racerphysics.c drafts/raceviewport.c drafts/weaponupdate.c
+  set_source_files_properties(drafts/followcamera.c drafts/racerphysics.c drafts/raceviewport.c
+                              drafts/vehiclepreview.c drafts/weaponupdate.c
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_property(SOURCE common/matrixpack.c common/weapondisplacement.c
                       drafts/followcamera.c drafts/racerphysics.c drafts/raceviewport.c
-                      drafts/weaponrender.c drafts/weaponupdate.c
+                      drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
     APPEND PROPERTY OBJECT_DEPENDS
     "${PROJECT_SOURCE_DIR}/tools/sn64.py")
 endif()

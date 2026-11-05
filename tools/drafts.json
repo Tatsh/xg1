@@ -14,6 +14,11 @@
     "function": "RenderRaceSceneViewport",
     "rodata_address": "0x8004c430"
   },
+  "src/drafts/vehiclepreview.c": {
+    "address": "0x800e3b48",
+    "function": "RenderVehicleSelectionModelPreview",
+    "rodata_address": "0x8009e478"
+  },
   "src/drafts/weaponrender.c": {
     "address": "0x800c93a4",
     "function": "RenderRacerWeaponController",

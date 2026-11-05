@@ -1,0 +1,161 @@
+#ifndef XG1_VEHICLEPREVIEW_DRAFT_H
+#define XG1_VEHICLEPREVIEW_DRAFT_H
+
+#include "graphicsmemory.h"
+#include "racerphysics.h"
+#include "raceviewport.h"
+#include "resource.h"
+#include "vehicleselection.h"
+
+enum { MENU_MATRIX_CAPACITY = 768, VEHICLE_PREVIEW_INITIAL_MATRIX_COUNT = 5 };
+
+/* Incomplete menu frame prefix; never allocate or stride frame contexts with this type. */
+typedef struct {
+    Mtx matrices[MENU_MATRIX_CAPACITY];
+    s32 matrixCount;
+} VehiclePreviewMatrixPoolPrefix;
+
+/** @ghidraAddress USA: 0x80095f54 */
+extern VehiclePreviewMatrixPoolPrefix *g_pMenuMatrixPool;
+
+/** @ghidraAddress USA: 0x8010d108 */
+extern Gfx g_adVehiclePreviewScanPlanes[];
+/** @ghidraAddress USA: 0x8010d168 */
+extern Gfx g_adVehiclePreviewTexturedScanPlane[];
+
+#define PREVIEW_FIELD_OF_VIEW 33.0f
+#define PREVIEW_ASPECT (4.0f / 3.0f)
+#define PREVIEW_NEAR_PLANE 40.0f
+#define PREVIEW_FAR_PLANE 8000.0f
+#define PREVIEW_PROJECTION_SCALE 1.0f
+#define PREVIEW_SCREEN_SCALE 3.0f
+#define PREVIEW_SCREEN_DIVISOR 0.25f
+#define PREVIEW_SCREEN_CENTER_X 160.0f
+#define PREVIEW_SCREEN_CENTER_Y 120.0f
+#define PREVIEW_EYE_Y 60.0f
+#define PREVIEW_EYE_Z -406.0f
+#define PREVIEW_UP_Y -1.0f
+#define PREVIEW_MIDPOINT_SCALE 0.5f
+#define PREVIEW_HALF_TURN 180.0f
+#define PREVIEW_VERTICAL_OFFSET 8.0f
+#define PREVIEW_MIRROR_TRANSLATION 48.0f
+#define PREVIEW_LIGHT_RED_PHASE_STEP (1.0 / 140.0)
+#define PREVIEW_LIGHT_GREEN_PHASE_STEP (1.0 / 190.0)
+#define PREVIEW_LIGHT_BLUE_PHASE_STEP (1.0 / 210.0)
+#define PREVIEW_LIGHT_COLOR_RANGE 64.0
+#define PREVIEW_MATERIAL_RED_PHASE_STEP (1.0 / 150.0)
+#define PREVIEW_MATERIAL_GREEN_PHASE_STEP (1.0 / 170.0)
+#define PREVIEW_MATERIAL_BLUE_PHASE_STEP (1.0 / 110.0)
+#define PREVIEW_MATERIAL_COLOR_RANGE 127.0
+#define PREVIEW_MATERIAL_COLOR_CENTER 128.0
+#define PREVIEW_REFLECTION_RENDER_MODE                                                             \
+    (Z_CMP | Z_UPD | IM_RD | CVG_DST_FULL | ZMODE_XLU | FORCE_BL |                                 \
+     GBL_c1(G_BL_CLR_IN, G_BL_0, G_BL_CLR_IN, G_BL_1) |                                            \
+     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA))
+#define PREVIEW_CC_TEXTURE_ALPHA TEXEL0, 0, SHADE, 0, TEXEL0, 0, PRIMITIVE, 0
+#define PREVIEW_CC_ENVIRONMENT_BLEND                                                               \
+    COMBINED, ENVIRONMENT, ENV_ALPHA, ENVIRONMENT, COMBINED, 0, SHADE, 0
+#define PREVIEW_CC_TEXTURE_REFLECTION TEXEL0, 0, TEXEL1, 0, TEXEL0, 0, PRIMITIVE, 0
+#define PREVIEW_CC_TEXTURE 0, 0, 0, TEXEL0, TEXEL0, 0, PRIMITIVE, 0
+#define PREVIEW_CC_SHADE COMBINED, 0, SHADE, 0, COMBINED, 0, SHADE, 0
+#define PREVIEW_OPAQUE_RENDER_MODE                                                                 \
+    (AA_EN | Z_CMP | Z_UPD | IM_RD | CVG_DST_CLAMP | CVG_X_ALPHA | ALPHA_CVG_SEL |                 \
+     GBL_c1(G_BL_CLR_IN, G_BL_0, G_BL_CLR_IN, G_BL_1) |                                            \
+     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA))
+#define PREVIEW_SCAN_RENDER_MODE                                                                   \
+    (Z_CMP | IM_RD | CVG_DST_FULL | ZMODE_DEC | FORCE_BL |                                         \
+     GBL_c1(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA) |                                      \
+     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA))
+#define PREVIEW_SCAN_TEXTURE_RENDER_MODE                                                           \
+    (AA_EN | Z_CMP | IM_RD | CLR_ON_CVG | CVG_DST_WRAP | ZMODE_XLU | FORCE_BL |                    \
+     GBL_c1(G_BL_CLR_IN, G_BL_0, G_BL_CLR_IN, G_BL_1) |                                            \
+     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA))
+#define PREVIEW_CC_SCAN_SHADE PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, SHADE, 0
+#define PREVIEW_CC_SCAN_TEXTURE PRIMITIVE, 0, SHADE, 0, TEXEL0, 0, TEXEL1, 0
+#define PREVIEW_CC_SCAN_TEXTURE_ALPHA 0, 0, 0, COMBINED, COMBINED, 0, PRIMITIVE, 0
+
+#define PREVIEW_SCAN_QUARTER_TURN 90.0f
+#define PREVIEW_SCAN_TRANSITION_ALPHA_SCALE 96.0f
+#define PREVIEW_SCAN_ALPHA_MAXIMUM 255.0f
+
+enum {
+    PREVIEW_SCAN_NONE = 0,
+    PREVIEW_SCAN_REPEATING = 1,
+    PREVIEW_SCAN_NEGATIVE_ROTATION = 2,
+    PREVIEW_SCAN_POSITIVE_ROTATION = 3,
+    PREVIEW_SCAN_INSET = 2,
+    PREVIEW_PANEL_INSET = 1,
+    PREVIEW_SCREEN_WIDTH = 320,
+    PREVIEW_SCREEN_HEIGHT = 240,
+    PREVIEW_SCAN_FADE_DIVISOR = 3,
+    PREVIEW_SCAN_MINIMUM_ALPHA = 32,
+    PREVIEW_SCAN_COLOR_SCALE = 7,
+    PREVIEW_SCAN_COLOR_DIVISOR = 8,
+    PREVIEW_SCAN_FIRST_PERIOD = 150,
+    PREVIEW_SCAN_SECOND_PERIOD = 110,
+    PREVIEW_SCAN_THIRD_PERIOD = 100,
+    PREVIEW_SCAN_TRAVEL_STEP = 3,
+    PREVIEW_SCAN_FIRST_OFFSET = 225,
+    PREVIEW_SCAN_SECOND_OFFSET = 165,
+    PREVIEW_SCAN_THIRD_STEP = 2,
+    PREVIEW_SCAN_THIRD_OFFSET = 100,
+    PREVIEW_SCAN_TEXTURE_WIDTH = 32,
+    PREVIEW_SCAN_TEXTURE_HEIGHT = 32,
+    PREVIEW_SCAN_TEXTURE_MASK = 5,
+    PREVIEW_SCAN_SECOND_TEXTURE_TMEM = 256,
+    PREVIEW_SCAN_TEXTURE_BYTES = 512,
+    PREVIEW_SCAN_TEXTURE_ALPHA_STEP = 2,
+    PREVIEW_SCAN_SCROLL_RATE = 2,
+    PREVIEW_SCAN_REPEAT_RED = 128,
+    PREVIEW_SCAN_REPEAT_GREEN = 192,
+    PREVIEW_SCAN_REPEAT_LIGHT = 160
+};
+
+enum {
+    PREVIEW_TEXTURE_SCALE = 0x8000,
+    PREVIEW_FULL_TEXTURE_SCALE = 65535,
+    PREVIEW_REFLECTION_OPACITY_DIVISOR = 4,
+    PREVIEW_ENVIRONMENT_ALPHA = 144,
+    PREVIEW_FOG_NEAR = 860,
+    PREVIEW_FOG_FAR = 920,
+    PREVIEW_FOG_OPACITY_DIVISOR = 2,
+    PREVIEW_REFLECTION_DEPTH = 65535,
+    PREVIEW_BASE_MATERIAL_SEGMENT = 4,
+    PREVIEW_TEXTURE_MATERIAL_SEGMENT = 6,
+    PREVIEW_SHADE_MATERIAL_SEGMENT = 7
+};
+
+enum {
+    PREVIEW_WHITE_LIGHT_COLOR = 255,
+    PREVIEW_DIM_LIGHT_COLOR = 128,
+    PREVIEW_FIRST_LIGHT_X = -121,
+    PREVIEW_FIRST_LIGHT_Y = -85,
+    PREVIEW_FIRST_LIGHT_Z = -84,
+    PREVIEW_SECOND_LIGHT_X = 110,
+    PREVIEW_SECOND_LIGHT_Y = -85,
+    PREVIEW_SECOND_LIGHT_Z = -84,
+    PREVIEW_THIRD_LIGHT_X = 51,
+    PREVIEW_THIRD_LIGHT_Y = 73,
+    PREVIEW_THIRD_LIGHT_Z = 64,
+    PREVIEW_ACTIVE_LIGHT_COUNT = 3
+};
+
+/** @ghidraAddress USA: 0x800e3b48 */
+void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
+                                        Lights7 *lights,
+                                        s32 opacity,
+                                        s32 ticks,
+                                        f32 roll,
+                                        f32 pitch,
+                                        f32 yaw,
+                                        f32 x,
+                                        f32 y,
+                                        f32 z,
+                                        f32 scale,
+                                        s32 left,
+                                        s32 right,
+                                        s32 top,
+                                        s32 bottom,
+                                        s32 scanMode);
+
+#endif

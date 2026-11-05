@@ -104,6 +104,8 @@ typedef struct {
 #define G_LOADTLUT 0xF0
 #define G_TX_LOADTILE 7
 #define G_IM_FMT_RGBA 0
+#define G_SETSCISSOR 0xed
+#define G_SC_NON_INTERLACE 0
 #define G_IM_FMT_I 4
 #define G_IM_SIZ_4b 0
 #define G_IM_SIZ_8b 1
@@ -711,6 +713,17 @@ typedef struct {
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = ((u32)G_SETOTHERMODE_H << 24) | (G_MDSFT_ALPHADITHER << 8) | 2;             \
         _g->words.w1 = (mode);                                                                     \
+    }
+
+#define gDPSetScissor(packet, mode, left, top, right, bottom)                                      \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_SETSCISSOR << 24) |                                                 \
+                       (((u32)(s32)((f32)(left) * 4.0f) & 0xfff) << 12) |                          \
+                       ((u32)(s32)((f32)(top) * 4.0f) & 0xfff);                                    \
+        _g->words.w1 = (((u32)(mode) & 3) << 24) |                                                 \
+                       (((u32)(s32)((f32)(right) * 4.0f) & 0xfff) << 12) |                         \
+                       ((u32)(s32)((f32)(bottom) * 4.0f) & 0xfff);                                 \
     }
 
 #define gDPSetDepthSource(packet, mode)                                                            \
