@@ -31,6 +31,8 @@ typedef union Vtx {
 #define G_MOVEMEM 0x03
 #define G_MOVEWORD 0xBC
 #define G_MV_L0 0x86
+#define G_MV_LOOKATX 0x84
+#define G_MV_LOOKATY 0x82
 #define G_MW_NUMLIGHT 0x02
 #define G_MWO_NUMLIGHT 0
 #define NUML(n) (((n) + 1) * 32 + 0x80000000U)
@@ -80,6 +82,7 @@ typedef struct {
 #define G_TX_RENDERTILE 0
 #define G_FOG 0x00010000
 #define G_LIGHTING 0x00020000
+#define G_TEXTURE_GEN 0x00040000
 #define G_POPMTX 0xBD
 #define G_MTX_MODELVIEW 0
 #define G_MTX_PROJECTION 1
@@ -92,10 +95,17 @@ typedef struct {
 #define G_RDPLOADSYNC 0xE6
 #define G_SETTIMG 0xFD
 #define G_SETTILE 0xF5
+#define G_SETTILESIZE 0xF2
+#define G_LOADTILE 0xF4
 #define G_LOADTLUT 0xF0
 #define G_TX_LOADTILE 7
 #define G_IM_FMT_RGBA 0
+#define G_IM_FMT_I 4
+#define G_IM_SIZ_4b 0
+#define G_IM_SIZ_8b 1
 #define G_IM_SIZ_16b 2
+#define G_TX_CLAMP 2
+#define G_TEXTURE_IMAGE_FRAC 2
 #define G_SETCOMBINE 0xFC
 #define G_SETPRIMCOLOR 0xFA
 #define G_FILLRECT 0xF6
@@ -210,6 +220,94 @@ typedef struct {
                        (((u32)(cmt) & 3) << 18) | (((u32)(maskt) & 15) << 14) |                    \
                        (((u32)(shiftt) & 15) << 10) | (((u32)(cms) & 3) << 8) |                    \
                        (((u32)(masks) & 15) << 4) | ((u32)(shifts) & 15);                          \
+    }
+
+#define gDPSetTileSize(packet, tile, uls, ult, lrs, lrt)                                           \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 =                                                                             \
+            ((u32)G_SETTILESIZE << 24) | (((u32)(uls) & 4095) << 12) | ((u32)(ult) & 4095);        \
+        _g->words.w1 =                                                                             \
+            (((u32)(tile) & 7) << 24) | (((u32)(lrs) & 4095) << 12) | ((u32)(lrt) & 4095);         \
+    }
+
+#define gDPLoadTile(packet, tile, uls, ult, lrs, lrt)                                              \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 =                                                                             \
+            ((u32)G_LOADTILE << 24) | (((u32)(uls) & 4095) << 12) | ((u32)(ult) & 4095);           \
+        _g->words.w1 =                                                                             \
+            (((u32)(tile) & 7) << 24) | (((u32)(lrs) & 4095) << 12) | ((u32)(lrt) & 4095);         \
+    }
+
+#define gDPLoadTextureTile_4b(packet,                                                              \
+                              image,                                                               \
+                              format,                                                              \
+                              width,                                                               \
+                              height,                                                              \
+                              uls,                                                                 \
+                              ult,                                                                 \
+                              lrs,                                                                 \
+                              lrt,                                                                 \
+                              palette,                                                             \
+                              cms,                                                                 \
+                              cmt,                                                                 \
+                              masks,                                                               \
+                              maskt,                                                               \
+                              shifts,                                                              \
+                              shiftt)                                                              \
+    {                                                                                              \
+        gDPSetTextureImage(packet, format, G_IM_SIZ_8b, (width) >> 1, image);                      \
+        gDPSetTile(packet,                                                                         \
+                   format,                                                                         \
+                   G_IM_SIZ_8b,                                                                    \
+                   (((((lrs) - (uls) + 1) >> 1) + 7) >> 3),                                        \
+                   0,                                                                              \
+                   G_TX_LOADTILE,                                                                  \
+                   0,                                                                              \
+                   cmt,                                                                            \
+                   maskt,                                                                          \
+                   shiftt,                                                                         \
+                   cms,                                                                            \
+                   masks,                                                                          \
+                   shifts);                                                                        \
+        gDPLoadSync(packet);                                                                       \
+        gDPLoadTile(packet,                                                                        \
+                    G_TX_LOADTILE,                                                                 \
+                    (uls) << (G_TEXTURE_IMAGE_FRAC - 1),                                           \
+                    (ult) << G_TEXTURE_IMAGE_FRAC,                                                 \
+                    (lrs) << (G_TEXTURE_IMAGE_FRAC - 1),                                           \
+                    (lrt) << G_TEXTURE_IMAGE_FRAC);                                                \
+        gDPPipeSync(packet);                                                                       \
+        gDPSetTile(packet,                                                                         \
+                   format,                                                                         \
+                   G_IM_SIZ_4b,                                                                    \
+                   (((((lrs) - (uls) + 1) >> 1) + 7) >> 3),                                        \
+                   0,                                                                              \
+                   G_TX_RENDERTILE,                                                                \
+                   palette,                                                                        \
+                   cmt,                                                                            \
+                   maskt,                                                                          \
+                   shiftt,                                                                         \
+                   cms,                                                                            \
+                   masks,                                                                          \
+                   shifts);                                                                        \
+        gDPSetTileSize(packet,                                                                     \
+                       G_TX_RENDERTILE,                                                            \
+                       (uls) << G_TEXTURE_IMAGE_FRAC,                                              \
+                       (ult) << G_TEXTURE_IMAGE_FRAC,                                              \
+                       (lrs) << G_TEXTURE_IMAGE_FRAC,                                              \
+                       (lrt) << G_TEXTURE_IMAGE_FRAC);                                             \
+    }
+
+#define gSPLookAt(packet, lookAt)                                                                  \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_MOVEMEM << 24) | ((u32)G_MV_LOOKATX << 16) | sizeof(Light);         \
+        _g->words.w1 = (u32)(unsigned long)(lookAt);                                               \
+        _g = (packet);                                                                             \
+        _g->words.w0 = ((u32)G_MOVEMEM << 24) | ((u32)G_MV_LOOKATY << 16) | sizeof(Light);         \
+        _g->words.w1 = (u32)(unsigned long)(lookAt) + sizeof(Light);                               \
     }
 
 #define gDPLoadTLUTCmd(packet, tile, count)                                                        \

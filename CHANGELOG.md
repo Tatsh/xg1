@@ -14,6 +14,7 @@
 - Pinned binutils 2.9.5 installation for source-specific R4300 assembler interlock handling.
 - Seven-light RSP packet macros and recovered weapon mount configuration declarations.
 - Fixed-point RSP matrix type and matrix-load packet macros.
+- RSP reflection-vector packets and RDP tile-loading macros for 4-bit textures.
 
 ### Fixed
 

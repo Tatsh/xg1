@@ -140,6 +140,8 @@ loadnew
 loadtlut
 lookat
 lookatreflect
+lookatx
+lookaty
 lookupsoundquick
 lookupvoice
 loopunroll
@@ -266,6 +268,7 @@ setglobalintmask
 setjmp
 setprimcolor
 setthreadpri
+settilesize
 settimer
 settimerintr
 settimg
