@@ -4,6 +4,7 @@
 
 ### Added
 
+- Exact byte checks for compiled data and recovered preview scan geometry.
 - Recovered model-space front and rear chassis origins and the SDK `guTranslate` declaration.
 - Complete follow-camera first draft with separate assembly-similarity reporting.
 - Recovered racer camera orientation matrix and split-screen camera viewport selection.

@@ -117,6 +117,11 @@ MIPS linker, and compares all original function bytes. A byte difference, an unk
 an unresolved symbol, or a function crossing the original boundary fails the check.
 Reports go under `.wiswa-ci/matching/`.
 
+`tools/matching-data.json` records addresses and sizes for reconstructed initialised data objects.
+The same checker links their CMake objects without changing internal section layout and compares
+every object byte, including resolved pointers. Data results go into `data-report.json` separately
+from routine totals. The preview scan vertices and display lists currently match all 248 bytes.
+
 Routines are investigated from largest to smallest. Inventory entries remain pending until their
 boundaries and code are verified. Reconstructed C must be derived from disassembly only.
 

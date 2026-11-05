@@ -1,4 +1,4 @@
-"""Compile reconstructed C and compare every function byte against the original code image."""
+"""Compile reconstructed C and compare function and data bytes against the original image."""
 
 import hashlib
 import io
@@ -108,17 +108,98 @@ def build_objects(build):
   return objects
 
 
-def classified_sources(manifest, drafts):
+def data_bytes(binary, name, size, address=None):
+  """Read one complete, sized data object without section padding."""
+  elf = ELFFile(io.BytesIO(binary))
+  if elf.elfclass != 32 or elf.little_endian or elf['e_machine'] != 'EM_MIPS':
+    raise ValueError('Expected big-endian MIPS ELF32')
+  matches = elf.get_section_by_name('.symtab').get_symbol_by_name(name)
+  if (not matches or len(matches) != 1
+      or matches[0]['st_info']['type'] != 'STT_OBJECT'
+      or not isinstance(matches[0]['st_shndx'], int)):
+    raise ValueError(f'Expected one defined data object for {name}')
+  symbol = matches[0]
+  if size <= 0 or symbol['st_size'] != size:
+    raise ValueError(f'{name}: compiled object size differs from the original')
+  if address is not None and symbol['st_value'] != address:
+    raise ValueError(f'{name}: linked address differs from the original')
+  section = elf.get_section(symbol['st_shndx'])
+  start = symbol['st_value'] - section['sh_addr']
+  if (section['sh_type'] != 'SHT_PROGBITS' or section['sh_flags'] & 4
+      or start < 0 or start + size > section['sh_size']):
+    raise ValueError(f'{name}: expected complete initialised data')
+  return section.data()[start:start + size]
+
+
+def data_link_script(binary, entries):
+  """Place data sections at verified addresses without changing internal layout."""
+  elf = ELFFile(io.BytesIO(binary))
+  symbols = elf.get_section_by_name('.symtab')
+  defined_data = {symbol.name for symbol in symbols.iter_symbols()
+                  if symbol['st_info']['type'] == 'STT_OBJECT'
+                  and isinstance(symbol['st_shndx'], int)
+                  and (symbol['st_size'] > 0 or symbol['st_info']['bind'] == 'STB_GLOBAL')}
+  if not entries or defined_data != set(entries):
+    raise ValueError('Manifest does not describe every compiled data object')
+  if any(symbol['st_info']['type'] == 'STT_FUNC'
+         and isinstance(symbol['st_shndx'], int) for symbol in symbols.iter_symbols()):
+    raise ValueError('Data-only sources cannot define functions')
+  sections = {}
+  for name, entry in entries.items():
+    data_bytes(binary, name, entry['size'])
+    symbol = symbols.get_symbol_by_name(name)[0]
+    section = elf.get_section(symbol['st_shndx'])
+    base = int(entry['address'], 0) - symbol['st_value']
+    if section.name in sections and sections[section.name] != base:
+      raise ValueError('Data addresses differ from the compiled section layout')
+    sections[section.name] = base
+  body = '\n'.join(f' {name} {base:#x} : SUBALIGN(8) {{ *({name}) }}'
+                   for name, base in sections.items())
+  return f'SECTIONS {{\n{body}\n}}\n'
+
+
+def reference_data(memory, name, address, size, functions):
+  """Read data within the reference image and outside inventoried instructions."""
+  if size <= 0 or address < BASE or address + size > BASE + len(memory):
+    raise ValueError(f'{name}: data boundary exceeds the reference image')
+  if any(address < function['address'] + function['size']
+         and address + size > function['address'] for function in functions):
+    raise ValueError(f'{name}: data overlaps an inventoried function')
+  return memory[address - BASE:address - BASE + size]
+
+
+def classified_sources(manifest, drafts, data=None):
+  data = data or {}
   if set(manifest) & set(drafts):
     raise ValueError('A source cannot be both exact and draft')
+  if set(data) & (set(manifest) | set(drafts)):
+    raise ValueError('Data sources require a separate classification')
   exact_functions = {name for entries in manifest.values() for name in entries}
   exact_addresses = {int(address, 0) for entries in manifest.values() for address in entries.values()}
+  data_names = set()
+  data_ranges = []
+  for entries in data.values():
+    if not entries:
+      raise ValueError('Data sources require object identities and sizes')
+    for name, entry in entries.items():
+      address = int(entry['address'], 0)
+      size = entry['size']
+      if type(size) is not int or size <= 0:
+        raise ValueError('Data objects require a positive size')
+      if name in exact_functions or name in data_names or address in exact_addresses:
+        raise ValueError('Data cannot duplicate another exact symbol')
+      if any(address < end and address + size > start for start, end in data_ranges):
+        raise ValueError('Data object ranges cannot overlap')
+      data_names.add(name)
+      data_ranges.append((address, address + size))
   for source, entry in drafts.items():
     if not source.startswith('src/drafts/') or not entry.get('function'):
       raise ValueError('Draft sources require a function identity under src/drafts')
-    if entry['function'] in exact_functions or int(entry['address'], 0) in exact_addresses:
-      raise ValueError('A draft cannot duplicate an exact function')
-  return set(manifest) | set(drafts)
+    if (entry['function'] in exact_functions or int(entry['address'], 0) in exact_addresses
+        or entry['function'] in data_names
+        or any(start <= int(entry['address'], 0) < end for start, end in data_ranges)):
+      raise ValueError('A draft cannot duplicate an exact function or data object')
+  return set(manifest) | set(drafts) | set(data)
 
 
 def main():
@@ -130,12 +211,13 @@ def main():
   inventory = {item['address']: item for item in functions}
   manifest = json.loads((ROOT / 'tools/matching.json').read_text())
   drafts = json.loads((ROOT / 'tools/drafts.json').read_text())
-  sources = classified_sources(manifest, drafts)
+  data = json.loads((ROOT / 'tools/matching-data.json').read_text())
+  sources = classified_sources(manifest, drafts, data)
   bindings = json.loads((ROOT / 'tools/function-bindings.json').read_text())
   if not set(bindings['sources']) <= set(manifest):
     raise ValueError('Function bindings refer to an unlisted source')
   if sources != {str(path.relative_to(ROOT)) for path in (ROOT / 'src').rglob('*.c')}:
-    raise ValueError('Every C source must be classified as exact or draft')
+    raise ValueError('Every C source must be classified as exact, data, or draft')
   subprocess.run(['cmake', '--preset', 'n64-us'], cwd=ROOT, check=True)
   subprocess.run(['cmake', '--build', '--preset', 'n64-us'], cwd=ROOT, check=True)
   build = ROOT / 'build/n64-us'
@@ -169,10 +251,29 @@ def main():
       compare(actual, expected, name)
       matched.append({'name': name, 'address': address, 'size': size, 'source': source})
       print(f'MATCH {address:08x} {size:5d} {name}')
+  matched_data = []
+  for source, entries in data.items():
+    object_path = objects[(ROOT / source).resolve()]
+    script = output / (source.replace('/', '_') + '_data.ld')
+    script.write_text(data_link_script(object_path.read_bytes(), entries))
+    executable = script.with_suffix('.elf')
+    subprocess.run([str(linker), '-T', str(script), '-T', str(ROOT / 'tools/symbols.ld'),
+                    '-e', '0', str(object_path), '-o', str(executable)], cwd=ROOT, check=True)
+    binary = executable.read_bytes()
+    for name, entry in entries.items():
+      address = int(entry['address'], 0)
+      size = entry['size']
+      compare(data_bytes(binary, name, size, address),
+              reference_data(memory, name, address, size, functions), name)
+      matched_data.append({'name': name, 'address': address, 'size': size, 'source': source})
+      print(f'DATA MATCH {address:08x} {size:5d} {name}')
   (output / 'report.json').write_text(json.dumps(matched, indent=2) + '\n')
+  (output / 'data-report.json').write_text(json.dumps(matched_data, indent=2) + '\n')
   print(f'{len(matched)}/{len(functions)} inventoried ROM functions match '
         f'({sum(item["size"] for item in matched)} bytes)')
   print(f'{len(drafts)} draft sources excluded from exact-match totals')
+  print(f'{len(matched_data)} data objects match '
+        f'({sum(item["size"] for item in matched_data)} bytes), separate from routine totals')
 
 
 if __name__ == '__main__':

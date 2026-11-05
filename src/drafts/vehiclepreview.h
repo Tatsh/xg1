@@ -5,12 +5,8 @@
 #include "racerphysics.h"
 #include "raceviewport.h"
 #include "resource.h"
+#include "vehiclepreviewdata.h"
 #include "vehicleselection.h"
-
-/** @ghidraAddress USA: 0x8010d108 */
-extern Gfx g_adVehiclePreviewScanPlanes[];
-/** @ghidraAddress USA: 0x8010d168 */
-extern Gfx g_adVehiclePreviewTexturedScanPlane[];
 
 #define PREVIEW_FIELD_OF_VIEW 33.0f
 #define PREVIEW_ASPECT (4.0f / 3.0f)

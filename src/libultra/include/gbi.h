@@ -482,6 +482,25 @@ typedef struct {
                    ((((u32)(v2) * 2) & 255) << 16) | ((((u32)(v0) * 2) & 255) << 8) |              \
                        (((u32)(v1) * 2) & 255))
 
+#define gsSPVertex(vertices, count, first)                                                         \
+    {                                                                                              \
+        {                                                                                          \
+            ((u32)G_VTX << 24) | ((((u32)(first) * 2) & 255) << 16) |                              \
+                (((u32)(count) & 63) << 10) | ((sizeof(Vtx) * (count) - 1) & 1023),                \
+                (u32)(unsigned long)(vertices)                                                     \
+        }                                                                                          \
+    }
+
+#define gsSP2Triangles(v00, v01, v02, flag0, v10, v11, v12, flag1)                                 \
+    {                                                                                              \
+        {                                                                                          \
+            ((u32)G_TRI2 << 24) | __gsSP1Triangle_w1f(v00, v01, v02, flag0),                       \
+                __gsSP1Triangle_w1f(v10, v11, v12, flag1)                                          \
+        }                                                                                          \
+    }
+
+#define gsSPEndDisplayList() {{(u32)G_ENDDL << 24, 0}}
+
 #define gSP2Triangles(packet, v00, v01, v02, flag0, v10, v11, v12, flag1)                          \
     {                                                                                              \
         Gfx *_g = (packet);                                                                        \
