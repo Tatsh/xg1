@@ -46,9 +46,9 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
     s32 materialGreen;
     s32 materialBlue;
 
+    pool = g_pMenuGraphicsFrame;
     x = (x * PREVIEW_SCREEN_SCALE + PREVIEW_SCREEN_CENTER_X) * PREVIEW_SCREEN_DIVISOR;
     y = (y * PREVIEW_SCREEN_SCALE + PREVIEW_SCREEN_CENTER_Y) * PREVIEW_SCREEN_DIVISOR;
-    pool = g_pMenuGraphicsFrame;
     modelTransform = &pool->matrices[pool->matrixCount++];
     viewProjection = &pool->matrices[pool->matrixCount++];
     frontOrigin = &pool->matrices[pool->matrixCount++];
