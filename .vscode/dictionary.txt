@@ -207,6 +207,7 @@ rendermode
 rendertile
 reques
 resamplenew
+resampleparam
 resampler
 resetglobalintmask
 resetperfchanstate

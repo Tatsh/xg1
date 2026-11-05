@@ -443,6 +443,9 @@
   "src/libultra/audio/resamplenew.c": {
     "alResampleNew": "0x800857cc"
   },
+  "src/libultra/audio/resampleparam.c": {
+    "alResampleParam": "0x800878b0"
+  },
   "src/libultra/audio/resetperfchanstate.c": {
     "__resetPerfChanState": "0x80082644"
   },

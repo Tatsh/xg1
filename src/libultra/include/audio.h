@@ -516,6 +516,7 @@ enum {
 #define AL_FILTER_START_VOICE 14
 #define AL_FILTER_START_VOICE_ALT 13
 #define AL_FILTER_SET_PITCH 7
+#define AL_FILTER_SET_UNITY_PITCH 8
 #define AL_FILTER_SET_VOLUME 11
 #define AL_FILTER_SET_PAN 12
 #define AL_FILTER_SET_FXAMT 16
@@ -713,7 +714,10 @@ void alResampleNew(ALResampler *resampler, ALHeap *heap);
 /** @ghidraAddress USA: 0x8008799c */
 Acmd *alResamplePull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
 
-/** @ghidraAddress USA: 0x800878b0 */
+/**
+ * Pitch uses the bits of the value argument.
+ * @ghidraAddress USA: 0x800878b0
+ */
 s32 alResampleParam(void *filter, s32 parameter, void *value);
 
 typedef struct {

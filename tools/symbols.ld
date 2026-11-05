@@ -202,6 +202,9 @@ PROVIDE(g_piCartridgeHandle = 0x80161DA8);
 g_pRegisteredPiHandleList = 0x8009B7F4;
 
 SECTIONS {
+  .rodata.resampleparam 0x8004CF28 : SUBALIGN(4) {
+    *libultra_audio_resampleparam.c.o(.rodata)
+  }
   .bss.osCartRom 0x80161DA8 : SUBALIGN(4) {
     *libultra_os_cartrominit.c.o(.bss)
   }
@@ -212,6 +215,9 @@ SECTIONS {
     *libultra_os_timerservicesinit.c.o(.bss)
   }
 }
+
+ASSERT(SIZEOF(.rodata.resampleparam) == 0 || SIZEOF(.rodata.resampleparam) == 48,
+       "Resampler parameter table section extent differs");
 
 ASSERT(g_piCartridgeHandle == 0x80161DA8, "Cartridge PI handle address differs");
 ASSERT(SIZEOF(.bss.osCartRom) == 0 || SIZEOF(.bss.osCartRom) == 128,
