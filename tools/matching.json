@@ -770,6 +770,9 @@
   "src/libultra/os/dequeuethread.c": {
     "__osDequeueThread": "0x8007fa80"
   },
+  "src/libultra/os/destroythread.c": {
+    "osDestroyThread": "0x8007f090"
+  },
   "src/libultra/os/getthreadpri.c": {
     "osGetThreadPri": "0x80089980"
   },

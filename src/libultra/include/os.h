@@ -328,6 +328,15 @@ OSMesgQueue *osPiGetCmdQueue(void);
 /** @ghidraAddress USA: 0x8009a608 */
 extern OSThread *g_pOsRunningThread;
 
+/** @ghidraAddress USA: 0x8009a604 */
+extern OSThread *g_pOsActiveThreadList;
+
+/** @ghidraAddress USA: 0x8007f090 */
+void osDestroyThread(OSThread *thread);
+
+/** @ghidraAddress USA: 0x8007ee24 */
+void __osDispatchThread(void);
+
 /** @ghidraAddress USA: 0x8009a600 */
 extern OSThread *g_pOsRunQueue;
 

@@ -55,6 +55,7 @@ dcmake
 debuginfod
 decompals
 dequeuethread
+destroythread
 dialog
 docstrings
 doublewords
