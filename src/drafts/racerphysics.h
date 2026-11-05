@@ -159,7 +159,10 @@ typedef struct {
     f32 finishDriftSpeed;             /* +0x748 */
     s32 finishDriftFrames;            /* +0x74c */
     s32 finishMotionFlag;             /* +0x750 */
-    u8 unrecoveredObjectTail[0x1c];   /* +0x754 */
+    u8 unrecoveredObjectTail[0xc];    /* +0x754 */
+    s32 weaponActiveFrames;           /* +0x760 */
+    s32 weaponActivityFrames;         /* +0x764 */
+    u8 unrecoveredRacerTail[8];       /* +0x768 */
 } RacerPhysicsStateCandidate;
 
 /** @ghidraAddress USA: 0x80163130 */

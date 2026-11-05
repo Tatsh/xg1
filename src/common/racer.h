@@ -38,7 +38,10 @@ typedef struct {
     u8 screenFlashColor[4];
     u8 unknownEffectState[4]; /* +0x6B8 */
     s32 transparency;
-    u8 unknownTail[0xB0]; /* +0x6C0 */
+    u8 unknownTail[0xa0];     /* +0x6c0 */
+    s32 weaponActiveFrames;   /* +0x760 */
+    s32 weaponActivityFrames; /* +0x764 */
+    u8 unknownRacerTail[8];   /* +0x768 */
 } RacerState;
 
 /** @ghidraAddress USA: 0x8010d988 */

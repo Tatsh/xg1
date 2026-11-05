@@ -8,5 +8,10 @@
     "address": "0x800c93a4",
     "function": "RenderRacerWeaponController",
     "rodata_address": "0x8009d8ac"
+  },
+  "src/drafts/weaponupdate.c": {
+    "address": "0x800c6978",
+    "function": "UpdateRacerWeaponController",
+    "rodata_address": "0x8009ce5c"
   }
 }

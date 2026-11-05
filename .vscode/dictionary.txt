@@ -388,6 +388,7 @@ weaponcontroller
 weapondisplacement
 weaponmount
 weaponrender
+weaponupdate
 werror
 wextra
 wibo

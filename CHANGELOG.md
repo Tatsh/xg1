@@ -4,6 +4,8 @@
 
 ### Added
 
+- Complete weapon-controller first draft with separate assembly-similarity reporting.
+- Recovered racer weapon activity counters used by firing, sustained effects, and detachment.
 - Recovered racer remaining-shot count used by weapon controls and controller transitions.
 - Complete physics/control first draft with separate assembly-similarity reporting.
 - Generated USA matching reports with routine tables, source links, and address-block totals.
