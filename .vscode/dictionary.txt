@@ -121,6 +121,7 @@ jsonnet
 jsonschema
 ldflags
 lensflare
+leoresume
 lhuf
 libc
 libultra

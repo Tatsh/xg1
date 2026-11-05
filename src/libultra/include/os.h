@@ -151,6 +151,10 @@ extern __OSEventState g_adOsEventStates[];
 void osSetEventMesg(OSEvent event, OSMesgQueue *queue, OSMesg message);
 
 #define OS_EVENT_SI 5
+#define OS_EVENT_PI 8
+
+/** @ghidraAddress USA: 0x80090f9c */
+void __osLeoResume(void);
 
 /** @ghidraAddress USA: 0x8009a5f8 */
 extern OSThreadQueueTail g_adOsThreadTail;
@@ -329,6 +333,9 @@ extern OSThread *g_pOsRunQueue;
 
 /** @ghidraAddress USA: 0x8007edcc */
 void __osEnqueueThread(OSThread **queue, OSThread *thread);
+
+/** @ghidraAddress USA: 0x8007ee14 */
+OSThread *__osPopThread(OSThread **queue);
 
 /** @ghidraAddress USA: 0x8007eccc */
 void __osEnqueueAndYield(OSThread **queue);
