@@ -5,6 +5,9 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x80091d20 */
+void bzero(void *memory, s32 size);
+
 /** @ghidraAddress USA: 0x8009212c */
 size_t strlen(const char *string);
 

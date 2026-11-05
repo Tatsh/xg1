@@ -179,6 +179,20 @@ extern u8 g_bAiDmaAddressAdjustmentPending;
 #define PI_WR_LEN_REG (*(volatile u32 *)0xA460000C)
 #define PI_STATUS_DMA_BUSY 0x01
 #define PI_STATUS_IO_BUSY 0x02
+#define DEVICE_TYPE_CART 0
+#define PI_DOMAIN1 0
+#define PI_DOM1_ADDR2 0x10000000U
+#define PI_ROM_LATENCY_MASK 0xFFU
+#define PI_ROM_PULSE_SHIFT 8
+#define PI_ROM_PULSE_MASK 0xFFU
+#define PI_ROM_PAGE_SIZE_SHIFT 16
+#define PI_ROM_PAGE_SIZE_MASK 0xFU
+#define PI_ROM_RELEASE_SHIFT 20
+#define PI_ROM_RELEASE_MASK 0xFU
+
+/** @ghidraAddress USA: 0x80090620 */
+OSPiHandle *osCartRomInit(void);
+
 #define SP_PC_REG (*(volatile u32 *)0xA4080000)
 #define SP_SET_YIELD 0x400
 #define SP_CLR_HALT 0x1

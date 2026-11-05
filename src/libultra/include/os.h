@@ -236,6 +236,45 @@ s32 osSendMesg(OSMesgQueue *queue, OSMesg message, s32 flags);
 typedef struct OSPiHandle OSPiHandle;
 
 typedef struct {
+    u32 errStatus;
+    void *dramAddr;
+    void *C2Addr;
+    u32 sectorSize;
+    u32 C1ErrNum;
+    u32 C1ErrSector[4];
+} __OSBlockInfo;
+
+typedef struct {
+    u32 cmdType;
+    u16 transferMode;
+    u16 blockNum;
+    s32 sectorNum;
+    u32 devAddr;
+    u32 bmCtlShadow;
+    u32 seqCtlShadow;
+    __OSBlockInfo block[2];
+} __OSTranxInfo;
+
+struct OSPiHandle {
+    OSPiHandle *next;
+    u8 type;
+    u8 latency;
+    u8 pageSize;
+    u8 relDuration;
+    u8 pulse;
+    u8 domain;
+    u32 baseAddress;
+    u32 speed;
+    __OSTranxInfo transferInfo;
+};
+
+/** @ghidraAddress USA: 0x80161da8 */
+extern OSPiHandle g_piCartridgeHandle;
+
+/** @ghidraAddress USA: 0x8009b7f4 */
+extern OSPiHandle *g_pRegisteredPiHandleList;
+
+typedef struct {
     u16 type;
     u8 priority;
     u8 status;

@@ -753,6 +753,9 @@
   "src/libultra/libc/strlen.c": {
     "strlen": "0x8009212c"
   },
+  "src/libultra/os/cartrominit.c": {
+    "osCartRomInit": "0x80090620"
+  },
   "src/libultra/os/createmesgqueue.c": {
     "osCreateMesgQueue": "0x8007e520"
   },

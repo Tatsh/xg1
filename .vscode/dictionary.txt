@@ -13,6 +13,7 @@ badvaddr
 bezierbuild
 binutils
 busparam
+cartrominit
 ccmux
 cflags
 chnl
@@ -320,6 +321,7 @@ tlut
 tournamentbracket
 trackselection
 translatef
+tranx
 ucode
 udvare
 ultratypes
