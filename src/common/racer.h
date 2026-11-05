@@ -6,9 +6,12 @@
 enum { RACER_WEAPON_MOUNT_COUNT = 5 };
 
 typedef struct {
-    u8 unknown[0x1F0]; /* +0x000 */
+    f32 position[3];
+    u8 unknown[0x1E4]; /* +0x00C */
     u32 *pModelRoot;
-    u8 unknownSimulationState[0x2D4]; /* +0x1F4 */
+    u8 unknownSimulationState[0x7C]; /* +0x1F4 */
+    f32 chassisEndpoints[2][3];
+    u8 unknownSimulationStateTail[0x240]; /* +0x288 */
     s32 primaryWeaponType;
     f32 weaponEnergy;
     f32 primaryWeaponCooldown;
