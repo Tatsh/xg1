@@ -344,7 +344,7 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
         MenuGraphicsFrame *scanPool;
         f32 scanRoll;
         s32 scanAlpha;
-        s32 scanColor;
+        u8 scanColor;
         s32 transitionAlpha;
         s32 firstTransitionAlpha;
         s32 firstScanPosition;
