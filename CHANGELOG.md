@@ -23,6 +23,7 @@
 - Recovered paired glow-point records for opposing rotating weapon parts.
 - Recovered racer transparency used by rendering and combat effects.
 - Vertex-loading and paired-triangle RSP packet macros.
+- Recovered glow-point records for the three-arm rotating beam mount.
 
 ### Fixed
 

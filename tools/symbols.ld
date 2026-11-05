@@ -29,6 +29,7 @@ PROVIDE(g_apWeaponMountConfigurationsByType = 0x8010A6C4);
 PROVIDE(g_adWeaponHingedGlowPoints = 0x8010A800);
 PROVIDE(g_adWeaponMovingGlowPoints = 0x8010A830);
 PROVIDE(g_adWeaponCounterRotatingGlowPoints = 0x8010A8A0);
+PROVIDE(g_adWeaponRotatingBeamGlowPoints = 0x8010A960);
 PROVIDE(g_dwOsBaseCounter = 0x8015F630);
 g_pScenePlaylistSoundChannels = 0x8017A928;
 g_adGameOptionsMenuEntries = 0x80096858;
