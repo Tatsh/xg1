@@ -1,5 +1,6 @@
 import io
 from pathlib import Path
+import struct
 import subprocess
 import sys
 import tempfile
@@ -9,10 +10,30 @@ from elftools.elf.elffile import ELFFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 
-from sn64 import ROOT, function_metadata
+from sn64 import ASSEMBLER, ROOT, function_metadata
 
 
 class Sn64MetadataTest(unittest.TestCase):
+  def test_float_then_double_literal_alignment(self):
+    scratch = ROOT / '.wiswa-ci/tmp'
+    scratch.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=scratch) as directory:
+      source = Path(directory) / 'literals.s'
+      link_object = Path(directory) / 'literals.lnk'
+      output = Path(directory) / 'literals.o'
+      source.write_bytes(b'.text\r\nli.s $f2,3.0\r\nli.d $f4,0.125\r\njr $31\r\nnop\r\n')
+      subprocess.run([str(ROOT / '.wiswa-ci/toolchains/host/wibo-1.2.0'),
+                      str(ASSEMBLER), '-mips3', '-mfp64', '-G0',
+                      '-o', str(link_object), str(source)], check=True,
+                     stdout=subprocess.DEVNULL)
+      subprocess.run([str(ROOT / '.wiswa-ci/toolchains/psyq-parser-probe/psyq-obj-parser'),
+                      str(link_object), '-o', str(output), '-b', '-n'], check=True,
+                     stdout=subprocess.DEVNULL)
+      with output.open('rb') as stream:
+        elf = ELFFile(stream)
+        self.assertEqual(elf.get_section_by_name('.rdata').data(),
+                         struct.pack('>f4xd', 3.0, 0.125))
+
   def test_function_metadata_preserves_code_and_relocations(self):
     scratch = ROOT / '.wiswa-ci/tmp'
     scratch.mkdir(parents=True, exist_ok=True)

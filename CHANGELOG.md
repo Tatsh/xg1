@@ -52,6 +52,7 @@
 
 ### Fixed
 
+- Generate vehicle preview wave constants in their original literal pool with ASN64 2.72 alignment.
 - Include zero instruction runs in draft similarity comparisons.
 - Use the canonical `Mtx *` parameter for `guLookAtReflect`.
 - Pass camera records to scene render callbacks and eye positions to score-pickup artwork.

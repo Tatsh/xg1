@@ -55,7 +55,8 @@ See [compiler identification](docs/compiler.md) for evidence, flags, pinned down
 
 `tools/setup-sn64.sh` installs pinned SN Systems GCC, ASN64, and object-conversion tools.
 The weapon displacement helper and float-to-RSP matrix packer match with SN build `0001` and
-ASN64. CMake selects this toolchain for their sources; the host preset uses the host compiler.
+ASN64 2.72. CMake selects this toolchain for their sources; the host preset uses the host compiler.
+ASN64 2.72 reproduces the vehicle preview's eight-byte double-literal alignment.
 The weapon renderer and physics/control drafts use the same compiler profile. Physics also
 uses `-ffast-math` to reproduce the original hardware square-root instructions.
 
@@ -120,7 +121,9 @@ Reports go under `.wiswa-ci/matching/`.
 `tools/matching-data.json` records addresses and sizes for reconstructed initialised data objects.
 The same checker links their CMake objects without changing internal section layout and compares
 every object byte, including resolved pointers. Data results go into `data-report.json` separately
-from routine totals. Preview scan geometry and wave constants currently match all 320 bytes.
+from routine totals. Four preview scan geometry objects match all 248 bytes. The preview draft
+generates its wave constants in a mixed literal pool with a matching 144-byte prefix; the
+remaining pool and routine instructions are unfinished.
 
 Routines are investigated from largest to smallest. Inventory entries remain pending until their
 boundaries and code are verified. Reconstructed C must be derived from disassembly only.

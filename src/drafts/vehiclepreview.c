@@ -123,17 +123,17 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
     lights->l[0].l.dir[1] = PREVIEW_FIRST_LIGHT_Y;
     lights->l[0].l.dir[2] = PREVIEW_FIRST_LIGHT_Z;
     lights->l[1].l.col[0] = lights->l[1].l.colc[0] =
-        (s32)((f64)sinf((f32)((f32)ticks * g_dVehiclePreviewLightRedPhaseStep)) *
-                  g_dVehiclePreviewLightColorRange +
-              g_dVehiclePreviewLightColorRange);
+        (s32)((f64)sinf((f32)((f32)ticks * PREVIEW_LIGHT_RED_PHASE_STEP)) *
+                  PREVIEW_LIGHT_COLOR_RANGE +
+              PREVIEW_LIGHT_COLOR_RANGE);
     lights->l[1].l.col[1] = lights->l[1].l.colc[1] =
-        (s32)((f64)sinf((f32)((f32)ticks * g_dVehiclePreviewLightGreenPhaseStep)) *
-                  g_dVehiclePreviewLightColorRange +
-              g_dVehiclePreviewLightColorRange);
+        (s32)((f64)sinf((f32)((f32)ticks * PREVIEW_LIGHT_GREEN_PHASE_STEP)) *
+                  PREVIEW_LIGHT_COLOR_RANGE +
+              PREVIEW_LIGHT_COLOR_RANGE);
     lights->l[1].l.col[2] = lights->l[1].l.colc[2] =
-        (s32)((f64)sinf((f32)((f32)ticks * g_dVehiclePreviewLightBluePhaseStep)) *
-                  g_dVehiclePreviewLightColorRange +
-              g_dVehiclePreviewLightColorRange);
+        (s32)((f64)sinf((f32)((f32)ticks * PREVIEW_LIGHT_BLUE_PHASE_STEP)) *
+                  PREVIEW_LIGHT_COLOR_RANGE +
+              PREVIEW_LIGHT_COLOR_RANGE);
     lights->l[1].l.dir[0] = PREVIEW_SECOND_LIGHT_X;
     lights->l[1].l.dir[1] = PREVIEW_SECOND_LIGHT_Y;
     lights->l[1].l.dir[2] = PREVIEW_SECOND_LIGHT_Z;
@@ -152,15 +152,15 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
         lights->l[i].l.dir[2] = 0;
     }
     gSPSetLights7(g_pGraphicsCommandWriteCursor++, *lights);
-    materialRed = (s32)((f64)sinf((f32)((f32)ticks * g_dVehiclePreviewMaterialRedPhaseStep)) *
-                            g_dVehiclePreviewMaterialColorRange +
-                        g_dVehiclePreviewMaterialColorCenter);
-    materialGreen = (s32)((f64)sinf((f32)((f32)ticks * g_dVehiclePreviewMaterialGreenPhaseStep)) *
-                              g_dVehiclePreviewMaterialColorRange +
-                          g_dVehiclePreviewMaterialColorCenter);
-    materialBlue = (s32)((f64)sinf((f32)((f32)ticks * g_dVehiclePreviewMaterialBluePhaseStep)) *
-                             g_dVehiclePreviewMaterialColorRange +
-                         g_dVehiclePreviewMaterialColorCenter);
+    materialRed = (s32)((f64)sinf((f32)((f32)ticks * PREVIEW_MATERIAL_RED_PHASE_STEP)) *
+                            PREVIEW_MATERIAL_COLOR_RANGE +
+                        PREVIEW_MATERIAL_COLOR_CENTER);
+    materialGreen = (s32)((f64)sinf((f32)((f32)ticks * PREVIEW_MATERIAL_GREEN_PHASE_STEP)) *
+                              PREVIEW_MATERIAL_COLOR_RANGE +
+                          PREVIEW_MATERIAL_COLOR_CENTER);
+    materialBlue = (s32)((f64)sinf((f32)((f32)ticks * PREVIEW_MATERIAL_BLUE_PHASE_STEP)) *
+                             PREVIEW_MATERIAL_COLOR_RANGE +
+                         PREVIEW_MATERIAL_COLOR_CENTER);
     gDPPipeSync(g_pGraphicsCommandWriteCursor++);
     gSPTexture(g_pGraphicsCommandWriteCursor++,
                PREVIEW_TEXTURE_SCALE,

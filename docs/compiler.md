@@ -126,6 +126,12 @@ The routine accepts a real `Mtx` output and uses the original ROM-backed scale w
 
 CMake compiles both sources through `tools/sn64.py`. The launcher preprocesses the actual CMake
 command, runs the original SN compiler and assembler, and converts the resulting PsyQ object.
+The launcher now uses ASN64 2.72 with compiler build `0001`. Both exact helper matches remain
+unchanged. ASN64 2.72 aligns a double literal after a float on an eight-byte boundary;
+ASN64 2.56 uses four-byte alignment. With the preview's wave expressions as C literals,
+ASN64 2.72 reproduces the first 144 bytes of its original mixed float and double pool.
+Two extra rotation literals and the final float placement remain unfinished. The alignment
+comparison supports the assembler selection but does not establish the original vendor release.
 The converter preserves function types and relocations but omits function sizes. The launcher
 restores the sole function's size from its complete text extent after checking the assembler's
 entry and end directives. Only the size field changes; instructions, data, and relocations remain

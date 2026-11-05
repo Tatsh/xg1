@@ -1,15 +1,5 @@
 #include "common/vehiclepreviewdata.h"
 
-const f64 g_dVehiclePreviewLightRedPhaseStep = 1.0 / 140.0;
-const f64 g_dVehiclePreviewLightColorRange = 64.0;
-const f64 g_dVehiclePreviewLightGreenPhaseStep = 1.0 / 190.0;
-const f64 g_dVehiclePreviewLightBluePhaseStep = 1.0 / 210.0;
-const f64 g_dVehiclePreviewMaterialRedPhaseStep = 1.0 / 150.0;
-const f64 g_dVehiclePreviewMaterialColorRange = 127.0;
-const f64 g_dVehiclePreviewMaterialGreenPhaseStep = 1.0 / 170.0;
-const f64 g_dVehiclePreviewMaterialColorCenter = 128.0;
-const f64 g_dVehiclePreviewMaterialBluePhaseStep = 1.0 / 110.0;
-
 Vtx g_adVehiclePreviewScanVertices[8] = {
     {{{-100, -100, 16}, 0, {0, 0}, {255, 255, 255, 255}}},
     {{{100, -100, 16}, 0, {0, 0}, {255, 255, 255, 255}}},

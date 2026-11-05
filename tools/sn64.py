@@ -11,6 +11,7 @@ import sys
 from elftools.elf.elffile import ELFFile
 
 ROOT = Path(__file__).resolve().parents[1]
+ASSEMBLER = ROOT / '.wiswa-ci/toolchains/sn64-0006-probe/asn64.exe'
 
 
 def function_metadata(binary, assembly):
@@ -69,7 +70,7 @@ def main():
              if item.startswith(('-m', '-f', '-O', '-G', '-W')) and not item.startswith('-Wa,')]
   subprocess.run([str(wibo), str(sn64 / 'cc1n64.exe'), '-quiet', *options, str(intermediate),
                   '-o', str(assembly)], cwd=ROOT, check=True, env=environment)
-  subprocess.run([str(wibo), str(sn64 / 'asn64.exe'), '-mips3', '-mfp64', '-G0',
+  subprocess.run([str(wibo), str(ASSEMBLER), '-mips3', '-mfp64', '-G0',
                   '-o', str(link_object), str(assembly)], cwd=ROOT, check=True, env=environment)
   converter = ROOT / '.wiswa-ci/toolchains/psyq-parser-probe/psyq-obj-parser'
   subprocess.run([str(converter), str(link_object), '-o', str(stem), '-b', '-n'],

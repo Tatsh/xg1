@@ -24,6 +24,15 @@
 #define PREVIEW_HALF_TURN 180.0f
 #define PREVIEW_VERTICAL_OFFSET 8.0f
 #define PREVIEW_MIRROR_TRANSLATION 48.0f
+#define PREVIEW_LIGHT_RED_PHASE_STEP (1.0 / 140.0)
+#define PREVIEW_LIGHT_COLOR_RANGE 64.0
+#define PREVIEW_LIGHT_GREEN_PHASE_STEP (1.0 / 190.0)
+#define PREVIEW_LIGHT_BLUE_PHASE_STEP (1.0 / 210.0)
+#define PREVIEW_MATERIAL_RED_PHASE_STEP (1.0 / 150.0)
+#define PREVIEW_MATERIAL_COLOR_RANGE 127.0
+#define PREVIEW_MATERIAL_GREEN_PHASE_STEP (1.0 / 170.0)
+#define PREVIEW_MATERIAL_COLOR_CENTER 128.0
+#define PREVIEW_MATERIAL_BLUE_PHASE_STEP (1.0 / 110.0)
 #define PREVIEW_REFLECTION_RENDER_MODE                                                             \
     (Z_CMP | Z_UPD | IM_RD | CVG_DST_FULL | ZMODE_XLU | FORCE_BL |                                 \
      GBL_c1(G_BL_CLR_IN, G_BL_0, G_BL_CLR_IN, G_BL_1) |                                            \
