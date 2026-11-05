@@ -32,6 +32,9 @@ enum {
 /** @ghidraAddress USA: 0x800706d0 */
 u16 DecodeControllerPakFontCharacter(u8 character);
 
+/** @ghidraAddress USA: 0x800707bc */
+u8 EncodeControllerPakNameGlyph(u16 character);
+
 /** @ghidraAddress USA: 0x8016eee8 */
 extern s32 g_anControllerAccessoryTypes[CONTROLLER_PORT_COUNT];
 

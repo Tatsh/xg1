@@ -19,7 +19,8 @@
     "ReleaseControllerPakFileManagerScreen": "0x8007426c"
   },
   "src/common/controllerpakfont.c": {
-    "DecodeControllerPakFontCharacter": "0x800706d0"
+    "DecodeControllerPakFontCharacter": "0x800706d0",
+    "EncodeControllerPakNameGlyph": "0x800707bc"
   },
   "src/common/controllerpakthread.c": {
     "ControllerPakWorkerThreadMain": "0x800750a8"

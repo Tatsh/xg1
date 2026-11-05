@@ -243,7 +243,7 @@ ASSERT(SIZEOF(.bss.osLeoDisk) == 0 || SIZEOF(.bss.osLeoDisk) == 128,
 ASSERT(SIZEOF(.bss.osCartRom) == 0 || SIZEOF(.bss.osCartRom) == 128,
        "Cartridge PI handle storage extent differs");
 
-ASSERT(SIZEOF(.rodata.controllerpakfont) == 0 || SIZEOF(.rodata.controllerpakfont) == 264,
+ASSERT(SIZEOF(.rodata.controllerpakfont) == 0 || SIZEOF(.rodata.controllerpakfont) == 528,
        "Controller Pak font table extent differs");
 
 ASSERT(g_qwOsCurrentTime == 0x8015F628, "System time address differs");
