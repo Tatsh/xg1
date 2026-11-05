@@ -450,12 +450,12 @@ typedef struct {
     }
 
 #define gSPVertex(packet, vertices, count, first)                                                  \
-    do {                                                                                           \
+    {                                                                                              \
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = ((u32)G_VTX << 24) | ((((u32)(first) * 2) & 255) << 16) |                   \
                        (((u32)(count) & 63) << 10) | ((sizeof(Vtx) * (count) - 1) & 1023);         \
         _g->words.w1 = (u32)(unsigned long)(vertices);                                             \
-    } while (0)
+    }
 
 #define __gsSP1Triangle_w1f(v0, v1, v2, flag)                                                      \
     ((flag) == 0 ? ((((u32)(v0) * 2) & 255) << 16) | ((((u32)(v1) * 2) & 255) << 8) |              \
@@ -466,43 +466,43 @@ typedef struct {
                        (((u32)(v1) * 2) & 255))
 
 #define gSP2Triangles(packet, v00, v01, v02, flag0, v10, v11, v12, flag1)                          \
-    do {                                                                                           \
+    {                                                                                              \
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = ((u32)G_TRI2 << 24) | __gsSP1Triangle_w1f(v00, v01, v02, flag0);            \
         _g->words.w1 = __gsSP1Triangle_w1f(v10, v11, v12, flag1);                                  \
-    } while (0)
+    }
 
 #define gSPDisplayList(packet, list)                                                               \
-    do {                                                                                           \
+    {                                                                                              \
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = (u32)G_DL << 24;                                                            \
         _g->words.w1 = (u32)(unsigned long)(list);                                                 \
-    } while (0)
+    }
 
 #define gSPNumLights(packet, count)                                                                \
-    do {                                                                                           \
+    {                                                                                              \
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = ((u32)G_MOVEWORD << 24) | (G_MWO_NUMLIGHT << 8) | G_MW_NUMLIGHT;            \
         _g->words.w1 = NUML(count);                                                                \
-    } while (0)
+    }
 
 #define gSPMatrix(packet, matrix, parameters)                                                      \
-    do {                                                                                           \
+    {                                                                                              \
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = ((u32)G_MTX << 24) | (((u32)(parameters) & 255) << 16) | sizeof(Mtx);       \
         _g->words.w1 = (u32)(unsigned long)(matrix);                                               \
-    } while (0)
+    }
 
 #define gSPLight(packet, light, slot)                                                              \
-    do {                                                                                           \
+    {                                                                                              \
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = ((u32)G_MOVEMEM << 24) | ((((u32)(slot) - 1) * 2 + G_MV_L0) & 255) << 16 |  \
                        sizeof(Light);                                                              \
         _g->words.w1 = (u32)(unsigned long)(light);                                                \
-    } while (0)
+    }
 
 #define gSPSetLights7(packet, lights)                                                              \
-    do {                                                                                           \
+    {                                                                                              \
         gSPNumLights(packet, NUMLIGHTS_7);                                                         \
         gSPLight(packet, &(lights).l[0], 1);                                                       \
         gSPLight(packet, &(lights).l[1], 2);                                                       \
@@ -512,14 +512,14 @@ typedef struct {
         gSPLight(packet, &(lights).l[5], 6);                                                       \
         gSPLight(packet, &(lights).l[6], 7);                                                       \
         gSPLight(packet, &(lights).a, 8);                                                          \
-    } while (0)
+    }
 
 #define gSPEndDisplayList(packet)                                                                  \
-    do {                                                                                           \
+    {                                                                                              \
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = (u32)G_ENDDL << 24;                                                         \
         _g->words.w1 = 0;                                                                          \
-    } while (0)
+    }
 
 #define gDPPipeSync(packet)                                                                        \
     {                                                                                              \
@@ -529,11 +529,11 @@ typedef struct {
     }
 
 #define gSPPopMatrix(packet, stack)                                                                \
-    do {                                                                                           \
+    {                                                                                              \
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = (u32)G_POPMTX << 24;                                                        \
         _g->words.w1 = (stack);                                                                    \
-    } while (0)
+    }
 
 #define gDPSetTexturePersp(packet, mode)                                                           \
     {                                                                                              \
