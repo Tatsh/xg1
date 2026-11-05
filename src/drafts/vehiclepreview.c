@@ -33,14 +33,12 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
     Mtx yawMatrix;
     Mtx placement;
     u16 perspectiveNormalization;
-    VehiclePreviewMatrixPoolPrefix *pool = g_pMenuMatrixPool;
-    s32 firstMatrix = pool->matrixCount;
-    Mtx *modelTransform = &pool->matrices[firstMatrix];
-    Mtx *viewProjection = &pool->matrices[firstMatrix + 1];
-    Mtx *frontOrigin = &pool->matrices[firstMatrix + 2];
-    Mtx *rearOrigin = &pool->matrices[firstMatrix + 3];
-    Mtx *mirrorTransform = &pool->matrices[firstMatrix + 4];
-    f64 lightTicks;
+    VehiclePreviewMatrixPoolPrefix *pool;
+    Mtx *modelTransform;
+    Mtx *viewProjection;
+    Mtx *frontOrigin;
+    Mtx *rearOrigin;
+    Mtx *mirrorTransform;
     s32 i;
     s32 materialRed;
     s32 materialGreen;
@@ -48,7 +46,12 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
 
     x = (x * PREVIEW_SCREEN_SCALE + PREVIEW_SCREEN_CENTER_X) * PREVIEW_SCREEN_DIVISOR;
     y = (y * PREVIEW_SCREEN_SCALE + PREVIEW_SCREEN_CENTER_Y) * PREVIEW_SCREEN_DIVISOR;
-    pool->matrixCount = firstMatrix + VEHICLE_PREVIEW_INITIAL_MATRIX_COUNT;
+    pool = g_pMenuMatrixPool;
+    modelTransform = &pool->matrices[pool->matrixCount++];
+    viewProjection = &pool->matrices[pool->matrixCount++];
+    frontOrigin = &pool->matrices[pool->matrixCount++];
+    rearOrigin = &pool->matrices[pool->matrixCount++];
+    mirrorTransform = &pool->matrices[pool->matrixCount++];
     guPerspective((u32 *)&projection,
                   &perspectiveNormalization,
                   PREVIEW_FIELD_OF_VIEW,
@@ -114,22 +117,21 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
     lights->l[0].l.col[0] = lights->l[0].l.colc[0] = PREVIEW_WHITE_LIGHT_COLOR;
     lights->l[0].l.col[1] = lights->l[0].l.colc[1] = PREVIEW_WHITE_LIGHT_COLOR;
     lights->l[0].l.col[2] = lights->l[0].l.colc[2] = PREVIEW_WHITE_LIGHT_COLOR;
-    lightTicks = (f64)(f32)ticks;
     lights->l[0].l.dir[0] = PREVIEW_FIRST_LIGHT_X;
     lights->l[0].l.dir[1] = PREVIEW_FIRST_LIGHT_Y;
     lights->l[0].l.dir[2] = PREVIEW_FIRST_LIGHT_Z;
     lights->l[1].l.col[0] = lights->l[1].l.colc[0] =
-        (s32)((f64)sinf((f32)(lightTicks * PREVIEW_LIGHT_RED_PHASE_STEP)) *
-                  PREVIEW_LIGHT_COLOR_RANGE +
-              PREVIEW_LIGHT_COLOR_RANGE);
+        (s32)((f64)sinf((f32)((f32)ticks * g_dVehiclePreviewLightRedPhaseStep)) *
+                  g_dVehiclePreviewLightColorRange +
+              g_dVehiclePreviewLightColorRange);
     lights->l[1].l.col[1] = lights->l[1].l.colc[1] =
-        (s32)((f64)sinf((f32)(lightTicks * PREVIEW_LIGHT_GREEN_PHASE_STEP)) *
-                  PREVIEW_LIGHT_COLOR_RANGE +
-              PREVIEW_LIGHT_COLOR_RANGE);
+        (s32)((f64)sinf((f32)((f32)ticks * g_dVehiclePreviewLightGreenPhaseStep)) *
+                  g_dVehiclePreviewLightColorRange +
+              g_dVehiclePreviewLightColorRange);
     lights->l[1].l.col[2] = lights->l[1].l.colc[2] =
-        (s32)((f64)sinf((f32)(lightTicks * PREVIEW_LIGHT_BLUE_PHASE_STEP)) *
-                  PREVIEW_LIGHT_COLOR_RANGE +
-              PREVIEW_LIGHT_COLOR_RANGE);
+        (s32)((f64)sinf((f32)((f32)ticks * g_dVehiclePreviewLightBluePhaseStep)) *
+                  g_dVehiclePreviewLightColorRange +
+              g_dVehiclePreviewLightColorRange);
     lights->l[1].l.dir[0] = PREVIEW_SECOND_LIGHT_X;
     lights->l[1].l.dir[1] = PREVIEW_SECOND_LIGHT_Y;
     lights->l[1].l.dir[2] = PREVIEW_SECOND_LIGHT_Z;
@@ -148,16 +150,15 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
         lights->l[i].l.dir[2] = 0;
     }
     gSPSetLights7(g_pGraphicsCommandWriteCursor++, *lights);
-    lightTicks = (f64)(f32)ticks;
-    materialRed = (s32)((f64)sinf((f32)(lightTicks * PREVIEW_MATERIAL_RED_PHASE_STEP)) *
-                            PREVIEW_MATERIAL_COLOR_RANGE +
-                        PREVIEW_MATERIAL_COLOR_CENTER);
-    materialGreen = (s32)((f64)sinf((f32)(lightTicks * PREVIEW_MATERIAL_GREEN_PHASE_STEP)) *
-                              PREVIEW_MATERIAL_COLOR_RANGE +
-                          PREVIEW_MATERIAL_COLOR_CENTER);
-    materialBlue = (s32)((f64)sinf((f32)(lightTicks * PREVIEW_MATERIAL_BLUE_PHASE_STEP)) *
-                             PREVIEW_MATERIAL_COLOR_RANGE +
-                         PREVIEW_MATERIAL_COLOR_CENTER);
+    materialRed = (s32)((f64)sinf((f32)((f32)ticks * g_dVehiclePreviewMaterialRedPhaseStep)) *
+                            g_dVehiclePreviewMaterialColorRange +
+                        g_dVehiclePreviewMaterialColorCenter);
+    materialGreen = (s32)((f64)sinf((f32)((f32)ticks * g_dVehiclePreviewMaterialGreenPhaseStep)) *
+                              g_dVehiclePreviewMaterialColorRange +
+                          g_dVehiclePreviewMaterialColorCenter);
+    materialBlue = (s32)((f64)sinf((f32)((f32)ticks * g_dVehiclePreviewMaterialBluePhaseStep)) *
+                             g_dVehiclePreviewMaterialColorRange +
+                         g_dVehiclePreviewMaterialColorCenter);
     gDPPipeSync(g_pGraphicsCommandWriteCursor++);
     gSPTexture(g_pGraphicsCommandWriteCursor++,
                PREVIEW_TEXTURE_SCALE,

@@ -7,7 +7,7 @@
 #include "resource.h"
 #include "vehicleselection.h"
 
-enum { MENU_MATRIX_CAPACITY = 768, VEHICLE_PREVIEW_INITIAL_MATRIX_COUNT = 5 };
+enum { MENU_MATRIX_CAPACITY = 768 };
 
 /* Incomplete menu frame prefix; never allocate or stride frame contexts with this type. */
 typedef struct {
@@ -39,15 +39,24 @@ extern Gfx g_adVehiclePreviewTexturedScanPlane[];
 #define PREVIEW_HALF_TURN 180.0f
 #define PREVIEW_VERTICAL_OFFSET 8.0f
 #define PREVIEW_MIRROR_TRANSLATION 48.0f
-#define PREVIEW_LIGHT_RED_PHASE_STEP (1.0 / 140.0)
-#define PREVIEW_LIGHT_GREEN_PHASE_STEP (1.0 / 190.0)
-#define PREVIEW_LIGHT_BLUE_PHASE_STEP (1.0 / 210.0)
-#define PREVIEW_LIGHT_COLOR_RANGE 64.0
-#define PREVIEW_MATERIAL_RED_PHASE_STEP (1.0 / 150.0)
-#define PREVIEW_MATERIAL_GREEN_PHASE_STEP (1.0 / 170.0)
-#define PREVIEW_MATERIAL_BLUE_PHASE_STEP (1.0 / 110.0)
-#define PREVIEW_MATERIAL_COLOR_RANGE 127.0
-#define PREVIEW_MATERIAL_COLOR_CENTER 128.0
+/** @ghidraAddress USA: 0x8009e4a8 */
+extern const f64 g_dVehiclePreviewLightRedPhaseStep;
+/** @ghidraAddress USA: 0x8009e4b8 */
+extern const f64 g_dVehiclePreviewLightGreenPhaseStep;
+/** @ghidraAddress USA: 0x8009e4c0 */
+extern const f64 g_dVehiclePreviewLightBluePhaseStep;
+/** @ghidraAddress USA: 0x8009e4b0 */
+extern const f64 g_dVehiclePreviewLightColorRange;
+/** @ghidraAddress USA: 0x8009e4c8 */
+extern const f64 g_dVehiclePreviewMaterialRedPhaseStep;
+/** @ghidraAddress USA: 0x8009e4d8 */
+extern const f64 g_dVehiclePreviewMaterialGreenPhaseStep;
+/** @ghidraAddress USA: 0x8009e4e8 */
+extern const f64 g_dVehiclePreviewMaterialBluePhaseStep;
+/** @ghidraAddress USA: 0x8009e4d0 */
+extern const f64 g_dVehiclePreviewMaterialColorRange;
+/** @ghidraAddress USA: 0x8009e4e0 */
+extern const f64 g_dVehiclePreviewMaterialColorCenter;
 #define PREVIEW_REFLECTION_RENDER_MODE                                                             \
     (Z_CMP | Z_UPD | IM_RD | CVG_DST_FULL | ZMODE_XLU | FORCE_BL |                                 \
      GBL_c1(G_BL_CLR_IN, G_BL_0, G_BL_CLR_IN, G_BL_1) |                                            \

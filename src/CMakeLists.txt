@@ -81,7 +81,7 @@ if(CMAKE_CROSSCOMPILING)
     "${PROJECT_SOURCE_DIR}/.sbclaude-venv/bin/python;${PROJECT_SOURCE_DIR}/tools/sn64.py")
   target_compile_options(xg1_sn64 PRIVATE -mcpu=4000 -fforce-addr)
   set_source_files_properties(drafts/followcamera.c drafts/racerphysics.c drafts/raceviewport.c
-                              drafts/vehiclepreview.c drafts/weaponupdate.c
+                              drafts/weaponupdate.c
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_property(SOURCE common/matrixpack.c common/weapondisplacement.c
                       drafts/followcamera.c drafts/racerphysics.c drafts/raceviewport.c
