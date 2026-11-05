@@ -226,6 +226,7 @@ racerflash
 racermodel
 racerphysics
 racerweapon
+raceviewport
 ramarray
 randomnext
 ranlib

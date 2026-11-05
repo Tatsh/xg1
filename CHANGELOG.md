@@ -4,6 +4,7 @@
 
 ### Added
 
+- Verified viewport rendering signature and shared translation-matrix declaration.
 - Complete weapon-controller first draft with separate assembly-similarity reporting.
 - Recovered racer weapon activity counters used by firing, sustained effects, and detachment.
 - Recovered racer remaining-shot count used by weapon controls and controller transitions.
