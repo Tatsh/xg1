@@ -3,8 +3,9 @@
 #include "memory.h"
 
 void AllocateSceneMatrixBuffer(void) {
-    g_pbRenderScratchBase = AllocateMainResourceArena(0x9600);
-    g_pbRenderScratchCursor = g_pbRenderScratchBase;
+    g_pSceneMatrixBufferBase =
+        AllocateMainResourceArena(sizeof(SceneMatrixPair) * SCENE_MATRIX_CAPACITY);
+    g_pSceneMatrixBuffer = g_pSceneMatrixBufferBase;
 }
 
 void AllocateGraphicsFrameContexts(void) {

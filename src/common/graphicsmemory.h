@@ -3,14 +3,18 @@
 
 #include "gbi.h"
 
+enum { SCENE_MATRIX_BANK_COUNT = 2, SCENE_MATRIX_CAPACITY = 300 };
+
+typedef Mtx SceneMatrixPair[SCENE_MATRIX_BANK_COUNT];
+
 /** @ghidraAddress USA: 0x801689ec */
 extern Gfx *g_pGraphicsCommandWriteCursor;
 
 /** @ghidraAddress USA: 0x80175d58 */
-extern u8 *g_pbRenderScratchBase;
+extern SceneMatrixPair *g_pSceneMatrixBufferBase;
 
 /** @ghidraAddress USA: 0x80175c88 */
-extern u8 *g_pbRenderScratchCursor;
+extern SceneMatrixPair *g_pSceneMatrixBuffer;
 
 /** @ghidraAddress USA: 0x8004eabc */
 void AllocateSceneMatrixBuffer(void);

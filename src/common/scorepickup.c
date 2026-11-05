@@ -2,16 +2,16 @@
 
 void RenderStaticScoreCollectible(const RacerCameraState *camera,
                                   StaticScoreCollectible *object,
-                                  s32 viewIndex) {
+                                  s32 bufferIndex) {
     object->displayListStart = g_pAlternateDisplayListCursor;
-    RenderScorePickupArtwork(camera->eyePosition, &object->pickup, object->position, viewIndex);
+    RenderScorePickupArtwork(camera->eyePosition, &object->pickup, object->position, bufferIndex);
 }
 
 void RenderDroppedRacerScorePickup(const RacerCameraState *camera,
                                    DroppedScoreCollectible *object,
-                                   s32 viewIndex) {
+                                   s32 bufferIndex) {
     object->displayListStart = g_pAlternateDisplayListCursor;
-    RenderScorePickupArtwork(camera->eyePosition, &object->pickup, object->position, viewIndex);
+    RenderScorePickupArtwork(camera->eyePosition, &object->pickup, object->position, bufferIndex);
 }
 
 void UpdateStaticScoreCollectible(StaticScoreCollectible *object, void *previous) {

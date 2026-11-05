@@ -27,6 +27,7 @@
 - Recovered glow-point records for the aimed articulated weapon mount.
 - Recovered glow-point records for the scaled articulated weapon mount.
 - Texture block-loading RDP macro for 8-bit and 16-bit images.
+- Recovered double-buffered scene matrix pool types and rendering bank arguments.
 
 ### Fixed
 

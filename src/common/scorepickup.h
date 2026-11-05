@@ -32,17 +32,17 @@ extern void *g_pAlternateDisplayListCursor;
 void RenderScorePickupArtwork(const f32 cameraPosition[3],
                               ScorePickupState *state,
                               f32 position[3],
-                              s32 viewIndex);
+                              s32 bufferIndex);
 
 /** @ghidraAddress USA: 0x80104b18 */
 void RenderDroppedRacerScorePickup(const RacerCameraState *camera,
                                    DroppedScoreCollectible *object,
-                                   s32 viewIndex);
+                                   s32 bufferIndex);
 
 /** @ghidraAddress USA: 0x8010493c */
 void RenderStaticScoreCollectible(const RacerCameraState *camera,
                                   StaticScoreCollectible *object,
-                                  s32 viewIndex);
+                                  s32 bufferIndex);
 
 /** @ghidraAddress USA: 0x80104b48 */
 void UpdateScorePickupState(ScorePickupState *state, f32 position[3]);
