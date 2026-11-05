@@ -10,7 +10,8 @@ enum {
     WEAPON_MOVING_GLOW_POINT_COUNT = 7,
     WEAPON_COUNTER_ROTATING_GLOW_POINT_COUNT = 12,
     WEAPON_ROTATING_BEAM_GLOW_POINT_COUNT = 3,
-    WEAPON_AIMED_GLOW_POINT_COUNT = 4
+    WEAPON_AIMED_GLOW_POINT_COUNT = 4,
+    WEAPON_SCALED_ARTICULATED_GLOW_POINT_COUNT = 5
 };
 
 typedef struct {
@@ -48,5 +49,9 @@ extern WeaponGlowPointConfiguration
 
 /** @ghidraAddress USA: 0x8010a990 */
 extern WeaponGlowPointConfiguration g_adWeaponAimedGlowPoints[WEAPON_AIMED_GLOW_POINT_COUNT];
+
+/** @ghidraAddress USA: 0x8010a9f0 */
+extern WeaponGlowPointConfiguration
+    g_adWeaponScaledArticulatedGlowPoints[WEAPON_SCALED_ARTICULATED_GLOW_POINT_COUNT];
 
 #endif

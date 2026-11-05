@@ -25,6 +25,7 @@
 - Vertex-loading and paired-triangle RSP packet macros.
 - Recovered glow-point records for the three-arm rotating beam mount.
 - Recovered glow-point records for the aimed articulated weapon mount.
+- Recovered glow-point records for the scaled articulated weapon mount.
 
 ### Fixed
 
