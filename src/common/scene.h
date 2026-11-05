@@ -1,7 +1,7 @@
 #ifndef XG1_SCENE_H
 #define XG1_SCENE_H
 
-#include "ultratypes.h"
+#include "camera.h"
 
 typedef struct SceneObject SceneObject;
 
@@ -9,7 +9,7 @@ typedef struct SceneObject SceneObject;
 extern s32 g_nSimulationTick;
 
 typedef void SceneObjectUpdate(SceneObject *object, SceneObject *previous);
-typedef void SceneObjectRender(const f32 cameraPosition[3], SceneObject *object, s32 viewIndex);
+typedef void SceneObjectRender(const RacerCameraState *camera, SceneObject *object, s32 viewIndex);
 
 /* shortcut: only the list prefix is recovered, extend before allocating scene objects. */
 struct SceneObject {

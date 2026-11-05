@@ -1,17 +1,17 @@
 #include "scorepickup.h"
 
-void RenderStaticScoreCollectible(const f32 cameraPosition[3],
+void RenderStaticScoreCollectible(const RacerCameraState *camera,
                                   StaticScoreCollectible *object,
                                   s32 viewIndex) {
     object->displayListStart = g_pAlternateDisplayListCursor;
-    RenderScorePickupArtwork(cameraPosition, &object->pickup, object->position, viewIndex);
+    RenderScorePickupArtwork(camera->eyePosition, &object->pickup, object->position, viewIndex);
 }
 
-void RenderDroppedRacerScorePickup(const f32 cameraPosition[3],
+void RenderDroppedRacerScorePickup(const RacerCameraState *camera,
                                    DroppedScoreCollectible *object,
                                    s32 viewIndex) {
     object->displayListStart = g_pAlternateDisplayListCursor;
-    RenderScorePickupArtwork(cameraPosition, &object->pickup, object->position, viewIndex);
+    RenderScorePickupArtwork(camera->eyePosition, &object->pickup, object->position, viewIndex);
 }
 
 void UpdateStaticScoreCollectible(StaticScoreCollectible *object, void *previous) {

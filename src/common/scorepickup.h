@@ -1,7 +1,7 @@
 #ifndef XG1_SCOREPICKUP_H
 #define XG1_SCOREPICKUP_H
 
-#include "ultratypes.h"
+#include "camera.h"
 
 typedef struct {
     u8 unknown[24]; /* +0x00 */
@@ -35,12 +35,12 @@ void RenderScorePickupArtwork(const f32 cameraPosition[3],
                               s32 viewIndex);
 
 /** @ghidraAddress USA: 0x80104b18 */
-void RenderDroppedRacerScorePickup(const f32 cameraPosition[3],
+void RenderDroppedRacerScorePickup(const RacerCameraState *camera,
                                    DroppedScoreCollectible *object,
                                    s32 viewIndex);
 
 /** @ghidraAddress USA: 0x8010493c */
-void RenderStaticScoreCollectible(const f32 cameraPosition[3],
+void RenderStaticScoreCollectible(const RacerCameraState *camera,
                                   StaticScoreCollectible *object,
                                   s32 viewIndex);
 
