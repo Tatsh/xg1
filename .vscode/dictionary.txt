@@ -7,6 +7,7 @@ aidevicebusy
 aisetnextbuf
 alcs
 allocparam
+alphadither
 auxbusnew
 auxbuspull
 badvaddr
@@ -155,6 +156,7 @@ loopunroll
 lshift
 lzhuf
 lzss
+magicsq
 mainbusnew
 mapvoice
 maskt
@@ -290,6 +292,7 @@ setgeometrymode
 setglobalintmask
 setjmp
 setprimcolor
+setprimdepth
 setthreadpri
 settilesize
 settimer
@@ -414,4 +417,5 @@ xrefs
 yscale
 zizmor
 zmode
+zsrcsel
 Ångström

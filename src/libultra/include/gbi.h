@@ -141,6 +141,7 @@ typedef struct {
 #define G_CCMUX_TEXEL0 1
 #define G_CCMUX_TEXEL1 2
 #define G_CCMUX_ENVIRONMENT 5
+#define G_CCMUX_ENV_ALPHA 12
 #define G_CCMUX_PRIMITIVE_ALPHA 10
 #define G_CCMUX_0 31
 #define G_ACMUX_TEXEL0 1
@@ -631,6 +632,14 @@ typedef struct {
 #define G_CULL_FRONT 0x00001000
 #define G_MDSFT_RGBDITHER 6
 #define G_CD_BAYER (1U << G_MDSFT_RGBDITHER)
+#define G_CD_MAGICSQ (0U << G_MDSFT_RGBDITHER)
+#define G_CD_NOISE (2U << G_MDSFT_RGBDITHER)
+#define G_MDSFT_ALPHADITHER 4
+#define G_AD_NOISE (2U << G_MDSFT_ALPHADITHER)
+#define G_MDSFT_ZSRCSEL 2
+#define G_ZS_PIXEL (0U << G_MDSFT_ZSRCSEL)
+#define G_ZS_PRIM (1U << G_MDSFT_ZSRCSEL)
+#define G_SETPRIMDEPTH 0xee
 #define G_CC_PRIMITIVE 0, 0, 0, PRIMITIVE, 0, 0, 0, PRIMITIVE
 #define G_TEXRECT 0xe4
 #define G_RDPHALF_1 0xb4
@@ -697,6 +706,27 @@ typedef struct {
     }
 
 #define G_SETGEOMETRYMODE 0xb7
+#define gDPSetAlphaDither(packet, mode)                                                            \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_SETOTHERMODE_H << 24) | (G_MDSFT_ALPHADITHER << 8) | 2;             \
+        _g->words.w1 = (mode);                                                                     \
+    }
+
+#define gDPSetDepthSource(packet, mode)                                                            \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_SETOTHERMODE_L << 24) | (G_MDSFT_ZSRCSEL << 8) | 1;                 \
+        _g->words.w1 = (mode);                                                                     \
+    }
+
+#define gDPSetPrimDepth(packet, depth, delta)                                                      \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = (u32)G_SETPRIMDEPTH << 24;                                                  \
+        _g->words.w1 = (((u32)(depth) & 0xffff) << 16) | ((u32)(delta) & 0xffff);                  \
+    }
+
 #define gSPSetGeometryMode(packet, mode)                                                           \
     {                                                                                              \
         Gfx *_g = (packet);                                                                        \
