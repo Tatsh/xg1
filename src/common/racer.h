@@ -3,6 +3,8 @@
 
 #include "ultratypes.h"
 
+enum { RACER_WEAPON_MOUNT_COUNT = 5 };
+
 typedef struct {
     u8 unknown[0x1F0]; /* +0x000 */
     u32 *pModelRoot;
@@ -14,7 +16,9 @@ typedef struct {
     s32 nWeaponCode;
     u8 unknownWeaponState[0x14]; /* +0x4DC */
     s32 nPendingWeapon;
-    u8 unknownRaceState[0x1B8]; /* +0x4F4 */
+    s32 weaponFireEvent;
+    f32 weaponMountPositions[RACER_WEAPON_MOUNT_COUNT][3];
+    u8 unknownRaceState[0x178]; /* +0x534 */
     f32 screenFlashIntensity;
     f32 screenFlashDelayFrames;
     u8 screenFlashColor[4];
