@@ -123,6 +123,7 @@ jsonnet
 jsonschema
 ldflags
 lensflare
+leodiskinit
 leoresume
 lhuf
 libc

@@ -201,6 +201,8 @@ g_pLastAllocatedSceneObject = 0x80106414;
 g_pTimerListSentinel = 0x8009A618;
 PROVIDE(g_dwViRetraceCounter = 0x8015F634);
 PROVIDE(g_piCartridgeHandle = 0x80161DA8);
+PROVIDE(g_piDiskDriveHandle = 0x80161E28);
+PROVIDE(g_pDiskInterruptHandle = 0x80161E9C);
 g_pRegisteredPiHandleList = 0x8009B7F4;
 
 SECTIONS {
@@ -209,6 +211,9 @@ SECTIONS {
   }
   .bss.osCartRom 0x80161DA8 : SUBALIGN(4) {
     *libultra_os_cartrominit.c.o(.bss)
+  }
+  .bss.osLeoDisk 0x80161E28 : SUBALIGN(4) {
+    *libultra_os_leodiskinit.c.o(.bss)
   }
   .rodata.controllerpakfont 0x8004C4B8 : SUBALIGN(4) {
     *controllerpakfont.c.obj(.rodata)
@@ -222,6 +227,10 @@ ASSERT(SIZEOF(.rodata.resampleparam) == 0 || SIZEOF(.rodata.resampleparam) == 48
        "Resampler parameter table section extent differs");
 
 ASSERT(g_piCartridgeHandle == 0x80161DA8, "Cartridge PI handle address differs");
+ASSERT(g_piDiskDriveHandle == 0x80161E28, "Disk PI handle address differs");
+ASSERT(g_pDiskInterruptHandle == 0x80161E9C, "Disk interrupt handle address differs");
+ASSERT(SIZEOF(.bss.osLeoDisk) == 0 || SIZEOF(.bss.osLeoDisk) == 128,
+       "Disk PI handle storage extent differs");
 ASSERT(SIZEOF(.bss.osCartRom) == 0 || SIZEOF(.bss.osCartRom) == 128,
        "Cartridge PI handle storage extent differs");
 

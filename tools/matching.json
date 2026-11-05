@@ -779,6 +779,9 @@
   "src/libultra/os/gettime.c": {
     "osGetTime": "0x8007f190"
   },
+  "src/libultra/os/leodiskinit.c": {
+    "osLeoDiskInit": "0x80090710"
+  },
   "src/libultra/os/leoresume.c": {
     "__osLeoResume": "0x80090f9c"
   },

@@ -188,8 +188,27 @@ extern u8 g_bAiDmaAddressAdjustmentPending;
 #define PI_STATUS_DMA_BUSY 0x01
 #define PI_STATUS_IO_BUSY 0x02
 #define DEVICE_TYPE_CART 0
+#define DEVICE_TYPE_64DD 2
 #define PI_DOMAIN1 0
+#define PI_DOMAIN2 1
 #define PI_DOM1_ADDR2 0x10000000U
+#define PI_DOM2_ADDR1 0x05000000U
+#define PI_BSD_DOM2_LAT_REG (*(volatile u32 *)0xA4600024)
+#define PI_BSD_DOM2_PWD_REG (*(volatile u32 *)0xA4600028)
+#define PI_BSD_DOM2_PGS_REG (*(volatile u32 *)0xA460002C)
+#define PI_BSD_DOM2_RLS_REG (*(volatile u32 *)0xA4600030)
+
+enum { LEO_PI_LATENCY = 3, LEO_PI_PULSE = 6, LEO_PI_PAGE_SIZE = 6, LEO_PI_RELEASE = 2 };
+
+/** @ghidraAddress USA: 0x80161e28 */
+extern OSPiHandle g_piDiskDriveHandle;
+
+/** @ghidraAddress USA: 0x80161e9c */
+extern OSPiHandle *g_pDiskInterruptHandle;
+
+/** @ghidraAddress USA: 0x80090710 */
+OSPiHandle *osLeoDiskInit(void);
+
 #define PI_ROM_LATENCY_MASK 0xFFU
 #define PI_ROM_PULSE_SHIFT 8
 #define PI_ROM_PULSE_MASK 0xFFU
