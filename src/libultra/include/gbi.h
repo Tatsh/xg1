@@ -108,11 +108,25 @@ typedef struct {
 #define G_IM_SIZ_4b 0
 #define G_IM_SIZ_8b 1
 #define G_IM_SIZ_16b 2
+#define G_IM_SIZ_8b_LOAD_BLOCK G_IM_SIZ_16b
+#define G_IM_SIZ_8b_INCR 1
+#define G_IM_SIZ_8b_SHIFT 1
+#define G_IM_SIZ_8b_BYTES 1
+#define G_IM_SIZ_8b_LINE_BYTES 1
+#define G_IM_SIZ_16b_LOAD_BLOCK G_IM_SIZ_16b
+#define G_IM_SIZ_16b_INCR 0
+#define G_IM_SIZ_16b_SHIFT 0
+#define G_IM_SIZ_16b_BYTES 2
+#define G_IM_SIZ_16b_LINE_BYTES 2
 #define G_TX_CLAMP 2
 #define G_TX_WRAP 0
 #define G_TX_LDBLK_MAX_TXL 2047
 #define G_TX_DXT_FRAC 11
 #define G_TEXTURE_IMAGE_FRAC 2
+#define TXL2WORDS(texels, bytesPerTexel)                                                           \
+    ((texels) * (bytesPerTexel) / 8 > 1 ? (texels) * (bytesPerTexel) / 8 : 1)
+#define CALC_DXT(width, bytesPerTexel)                                                             \
+    (((1 << G_TX_DXT_FRAC) + TXL2WORDS(width, bytesPerTexel) - 1) / TXL2WORDS(width, bytesPerTexel))
 #define G_SETCOMBINE 0xFC
 #define G_SETPRIMCOLOR 0xFA
 #define G_SETENVCOLOR 0xFB
@@ -263,6 +277,52 @@ typedef struct {
             (((u32)(tile) & 7) << 24) |                                                            \
             (((u32)((lrs) < G_TX_LDBLK_MAX_TXL ? (lrs) : G_TX_LDBLK_MAX_TXL) & 4095) << 12) |      \
             ((u32)(dxt) & 4095);                                                                   \
+    }
+
+#define gDPLoadTextureBlock(                                                                       \
+    packet, image, format, size, width, height, palette, cms, cmt, masks, maskt, shifts, shiftt)   \
+    {                                                                                              \
+        gDPSetTextureImage(packet, format, size##_LOAD_BLOCK, 1, image);                           \
+        gDPSetTile(packet,                                                                         \
+                   format,                                                                         \
+                   size##_LOAD_BLOCK,                                                              \
+                   0,                                                                              \
+                   0,                                                                              \
+                   G_TX_LOADTILE,                                                                  \
+                   0,                                                                              \
+                   cmt,                                                                            \
+                   maskt,                                                                          \
+                   shiftt,                                                                         \
+                   cms,                                                                            \
+                   masks,                                                                          \
+                   shifts);                                                                        \
+        gDPLoadSync(packet);                                                                       \
+        gDPLoadBlock(packet,                                                                       \
+                     G_TX_LOADTILE,                                                                \
+                     0,                                                                            \
+                     0,                                                                            \
+                     (((width) * (height) + size##_INCR) >> size##_SHIFT) - 1,                     \
+                     CALC_DXT(width, size##_BYTES));                                               \
+        gDPPipeSync(packet);                                                                       \
+        gDPSetTile(packet,                                                                         \
+                   format,                                                                         \
+                   size,                                                                           \
+                   (((width) * size##_LINE_BYTES) + 7) >> 3,                                       \
+                   0,                                                                              \
+                   G_TX_RENDERTILE,                                                                \
+                   palette,                                                                        \
+                   cmt,                                                                            \
+                   maskt,                                                                          \
+                   shiftt,                                                                         \
+                   cms,                                                                            \
+                   masks,                                                                          \
+                   shifts);                                                                        \
+        gDPSetTileSize(packet,                                                                     \
+                       G_TX_RENDERTILE,                                                            \
+                       0,                                                                          \
+                       0,                                                                          \
+                       ((width) - 1) << G_TEXTURE_IMAGE_FRAC,                                      \
+                       ((height) - 1) << G_TEXTURE_IMAGE_FRAC);                                    \
     }
 
 #define gDPLoadTextureTile_4b(packet,                                                              \

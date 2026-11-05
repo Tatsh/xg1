@@ -26,6 +26,7 @@
 - Recovered glow-point records for the three-arm rotating beam mount.
 - Recovered glow-point records for the aimed articulated weapon mount.
 - Recovered glow-point records for the scaled articulated weapon mount.
+- Texture block-loading RDP macro for 8-bit and 16-bit images.
 
 ### Fixed
 
