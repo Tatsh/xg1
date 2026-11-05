@@ -672,6 +672,9 @@
   "src/libultra/io/pfsgetinit.c": {
     "__osPfsGetInitData": "0x8008dd2c"
   },
+  "src/libultra/io/pfsrequestdata.c": {
+    "__osPfsRequestData": "0x8008dc30"
+  },
   "src/libultra/io/pfsselectbank.c": {
     "__osPfsSelectBank": "0x8008c6cc"
   },

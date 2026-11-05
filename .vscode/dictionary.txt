@@ -177,6 +177,7 @@ persp
 pfscheckid
 pfsfillpage
 pfsgetinit
+pfsrequestdata
 pfsselectbank
 physicalvoice
 pibyte

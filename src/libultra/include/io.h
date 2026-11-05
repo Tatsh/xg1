@@ -132,6 +132,9 @@ extern u8 g_bOsControllerLastCommand;
 /** @ghidraAddress USA: 0x8008ab58 */
 void __osPackRequestData(u8 command);
 
+/** @ghidraAddress USA: 0x8008dc30 */
+void __osPfsRequestData(u8 command);
+
 /** @ghidraAddress USA: 0x8008a79c */
 void __osPackReadData(void);
 
