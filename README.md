@@ -53,6 +53,10 @@ GCC 2.7.2 reproduces recovered XG1 game routines exactly. The default assembler 
 selected R4300 units use binutils 2.9.5. The installer provides both under `.wiswa-ci/toolchains/`.
 See [compiler identification](docs/compiler.md) for evidence, flags, pinned downloads, and limitations.
 
+`tools/setup-sn64.sh` installs optional SN Systems GCC and assembler research builds with pinned
+downloads. Their private renderer candidates do not match ROM instructions. CMake retains the
+verified compiler settings for accepted sources.
+
 ```shell
 ./tools/setup-toolchain.sh
 ./tools/setup-ido.sh

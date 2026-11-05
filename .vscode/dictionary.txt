@@ -209,6 +209,7 @@ pirelaccess
 polef
 popmtx
 preapproved
+psyq
 pycache
 pyelftools
 pylock
@@ -375,6 +376,7 @@ voicevolume
 weaponmount
 werror
 wextra
+wibo
 wideformat
 widestring
 wiswa

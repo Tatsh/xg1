@@ -30,6 +30,7 @@
 - Recovered double-buffered scene matrix pool types and rendering bank arguments.
 - Original SDK statement blocks for RSP packet macros.
 - Recovered weapon deployment offsets, arc amplitude, and transition scaling parameters.
+- Optional pinned SN Systems GCC and assembler research toolchains.
 
 ### Fixed
 

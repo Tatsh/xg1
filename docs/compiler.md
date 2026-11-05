@@ -93,6 +93,36 @@ the difference. Binutils 2.6 documents `-g` as disabling NOP removal and branch 
 `-Wa,-g` produced the exact match. A modern `objcopy -j` invocation was also rejected by the
 historical binary. The comparison reads the ELF section directly instead.
 
+## SN Systems investigation
+
+SN Systems supplied an N64 GCC variant and ASN64 assembler. Its
+[development manual](https://ultra64.ca/files/documentation/sn-systems/SN_Systems_PC_Development_System_for_the_Nintendo_64.pdf)
+documents the GCC-to-ASN64 build path in chapter 13. The
+[compiler archive](https://github.com/decompme/compilers/releases/tag/compilers) provides
+GCC 2.7.2 SN32.3.7 build `0001` and Cygnus 2.7.2-970404 SN32.3.7 build `0006`.
+Build `0006` accepts `-mcpu=vr4300`; stock GCC 2.7.2 and SN build `0001` reject the option.
+The vendor distribution used for XG1 remains unconfirmed.
+
+The optional installer provides both builds, their ASN64 assemblers, Wibo 1.2.0, and a PsyQ
+object-to-ELF converter under `.wiswa-ci/toolchains/`. All four downloads have pinned SHA-256
+checks in `tools/sn64.sha256`. Wibo runs the original Windows executables on Linux. The
+converter preserves relocations for normal linking; ASN64 produces PsyQ objects rather than ELF.
+
+```shell
+./tools/setup-sn64.sh
+```
+
+Private C for `RenderRacerWeaponController` was compiled and assembled with both SN builds.
+Build `0006` with external scalar declarations produced 32,024 instruction bytes against
+32,436 original bytes. The displacement helper produced 536 bytes against 540 original bytes.
+Complete instruction comparisons failed. Ordered call targets agreed, but call order and size
+similarity do not establish a match. The renderer retains incomplete types and symbolic constants.
+Both routines remain outside production source builds and matched totals.
+
+The installer does not change CMake compiler selection. Existing accepted sources retain their
+verified GCC or IDO settings. SN assembler options and compilation-unit data layout still need
+investigation before an SN build can be accepted.
+
 ## Installed toolchain
 
 - [decompals/mips-gcc-2.7.2 v0.1](https://github.com/decompals/mips-gcc-2.7.2/releases/tag/v0.1)
