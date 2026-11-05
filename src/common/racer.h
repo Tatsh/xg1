@@ -13,7 +13,11 @@ typedef struct {
     f32 chassisEndpoints[2][3];
     u8 unknownSimulationStateTail[0x30]; /* +0x288 */
     f32 upVector[3];
-    u8 unknownSimulationStateAfterUp[0x204]; /* +0x2C4 */
+    u8 unknownSimulationStateAfterUp[0x18]; /* +0x2C4 */
+    f32 lateralDirection[3];
+    u8 unknownSimulationStateAfterLateral[0x164]; /* +0x2E8 */
+    f32 gravityAcceleration[3];
+    u8 unknownSimulationStateAfterGravity[0x70]; /* +0x458 */
     s32 primaryWeaponType;
     f32 weaponEnergy;
     f32 primaryWeaponCooldown;
