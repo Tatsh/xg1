@@ -3,6 +3,7 @@
 
 #include <stdarg.h>
 
+#include "printf.h"
 #include "ultratypes.h"
 
 typedef u8 *(*FormatOutputCallback)(u8 *destination, const u8 *source, u32 count);
@@ -12,8 +13,5 @@ s32 FormatToOutputCallback(FormatOutputCallback output,
                            u8 *destination,
                            const char *format,
                            va_list arguments);
-
-/** @ghidraAddress USA: 0x800920a4 */
-s32 sprintf(char *destination, const char *format, ...);
 
 #endif

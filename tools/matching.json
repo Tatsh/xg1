@@ -74,6 +74,9 @@
   "src/common/hudvertex.c": {
     "SetHudSpriteVertex": "0x800beb1c"
   },
+  "src/common/hudweaponenergy.c": {
+    "DrawRacerWeaponEnergyText": "0x800c1a18"
+  },
   "src/common/lensflare.c": {
     "RenderLensFlaresForView": "0x80100488",
     "ResetLensFlareSourceRegistry": "0x800fefa8"

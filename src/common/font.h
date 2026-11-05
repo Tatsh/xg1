@@ -7,6 +7,11 @@
 #define FONT_SHADOW_HEIGHT_DIVISOR 8
 #define FONT_MIN_SHADOW_OFFSET 1
 #define FONT_MAX_SHADOW_OFFSET 3
+#define FONT_ALIGN_LEFT 2
+#define FONT_OPAQUE_ALPHA 0xff000000U
+
+/** @ghidraAddress USA: 0x80064404 */
+s32 RenderFormattedStyledText(Gfx **displayList, const char *format, ...);
 
 /** @ghidraAddress USA: 0x80175ff8 */
 extern s32 g_nFontPixelHeight;

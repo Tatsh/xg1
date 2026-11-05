@@ -5,6 +5,14 @@ The working hypothesis is GCC game objects linked with an IDO-built libultra arc
 instruction matches support the selected compilers; original build files and precise vendor
 distributions remain unconfirmed. No recovered game routine currently requires IDO.
 
+[`DrawRacerWeaponEnergyText`](../src/common/hudweaponenergy.c) matches all 256 bytes with GCC 2.7.2
+and binutils 2.9.5 using `-mcpu=4300 -mips2 -g -32` assembler options. The default binutils 2.6
+assembler inserts three floating-point transfer NOPs. Binutils 2.9.5 models R4300 coprocessor
+interlocks without these NOPs and preserves the original 32-bit move and address macros.
+CMake selects the alternate assembler for this source only. Both variants compile the same C;
+the reference comparison includes every instruction. The matching tool combination does not
+identify the original assembler distribution.
+
 IDO 5.3 at `-non_shared -G0 -mips2 -O1` reproduces both twelve-byte SP status accessors.
 The same volatile register expressions compiled with GCC 2.7.2 at the current `-O2` options
 produce sixteen bytes with an additional address-construction instruction. IDO emits the
@@ -91,6 +99,9 @@ historical binary. The comparison reads the ELF section directly instead.
   supplies GCC 2.7.2 rebuilt to reproduce KMC GCC output.
 - [decompals/mips-binutils-2.6 v0.3](https://github.com/decompals/mips-binutils-2.6/releases/tag/v0.3)
   supplies assembler and archive tools. The assembler reports `mips-kmc-elf`.
+- [decompals/mips-binutils-egcs-2.9.5 0.6](https://github.com/decompals/mips-binutils-egcs-2.9.5/releases/tag/0.6)
+  supplies the alternate R4300 assembler under `.wiswa-ci/toolchains/binutils-2.9.5/`.
+  `tools/setup-toolchain.sh` validates both binutils archives against `tools/toolchain.sha256`.
 - [decompals/ido-static-recomp v1.2](https://github.com/decompals/ido-static-recomp/releases/tag/v1.2)
   supplies the IDO 5.3 Linux compiler. `tools/setup-ido.sh` validates its archive against
   `tools/ido.sha256` and installs it under `.wiswa-ci/toolchains/ido-5.3/`.

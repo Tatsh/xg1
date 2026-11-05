@@ -5,6 +5,7 @@ add_library(xg1 OBJECT common/bezierbuild.c common/bootstrap.c common/checksum.c
                       common/framebuffer.c common/framebuffertransition.c common/frontendexit.c
                       common/frontendstartup.c common/gameoptions.c common/gamesave.c
                       common/graphicsmemory.c common/hooks.c common/hudvertex.c
+                      common/hudweaponenergy.c
                       common/lensflare.c common/lighting.c common/localization.c
                       common/lzhuf.c common/lzss.c
                       common/memfill.c
@@ -31,6 +32,12 @@ add_library(xg1 OBJECT common/bezierbuild.c common/bootstrap.c common/checksum.c
                       n64/pibytefill.c
                       n64/romdma.c)
 if(CMAKE_CROSSCOMPILING)
+  find_program(XG1_R4300_AS NAMES as
+               PATHS "${PROJECT_SOURCE_DIR}/.wiswa-ci/toolchains/binutils-2.9.5"
+               NO_DEFAULT_PATH REQUIRED)
+  get_filename_component(r4300_binutils "${XG1_R4300_AS}" DIRECTORY)
+  set_source_files_properties(common/hudweaponenergy.c PROPERTIES COMPILE_OPTIONS
+    "-B${r4300_binutils}/;-Wa,-mcpu=4300,-mips2,-32")
   set_source_files_properties(common/bezierbuild.c PROPERTIES COMPILE_OPTIONS "-mcpu=r4000")
   set_source_files_properties(common/controller.c PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(common/resourceinit.c PROPERTIES COMPILE_OPTIONS "-fforce-addr")

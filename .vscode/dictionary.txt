@@ -60,6 +60,7 @@ destroythread
 dialog
 docstrings
 doublewords
+egcs
 elfclass
 elffile
 elftools
@@ -112,6 +113,7 @@ handoff
 heapalloc
 heapinit
 hudvertex
+hudweaponenergy
 idchecksum
 initchanstate
 initfrombank

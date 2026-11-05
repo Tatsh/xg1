@@ -1,0 +1,32 @@
+#include "font.h"
+#include "graphicsmemory.h"
+#include "hud.h"
+#include "printf.h"
+
+void DrawRacerWeaponEnergyText(RacerState *racer, s32 x, s32 y) {
+    s32 energy = (s32)racer->weaponEnergy;
+    s32 index = energy * g_dWeaponEnergyPaletteScale;
+    u16 packed;
+    u32 red, blue, color;
+    char text[HUD_ENERGY_TEXT_CAPACITY];
+
+    if (index >= HUD_ENERGY_COLOR_COUNT) {
+        index = HUD_ENERGY_COLOR_COUNT - 1;
+    }
+    packed = g_awHudHealthEnergyColors[index];
+    red = packed >> 11;
+    blue = packed << 2;
+    color = (red << 3) | ((packed << 5) & 0xf800) | ((blue & 0xf8) << 16) | FONT_OPAQUE_ALPHA;
+    sprintf(text, g_szHudIntegerFormat, energy);
+    RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
+                              g_szHudEnergyTextFormat,
+                              FONT_ALIGN_LEFT,
+                              HUD_ENERGY_FONT_HEIGHT,
+                              color,
+                              x,
+                              y,
+                              HUD_ENERGY_REGION_WIDTH,
+                              HUD_ENERGY_REGION_HEIGHT,
+                              g_szHudEnergyLabel,
+                              text);
+}

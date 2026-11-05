@@ -49,9 +49,9 @@ The default preset compiles recovered sources with a host compiler. It does not 
 
 ## Nintendo 64 compiler
 
-GCC 2.7.2 with binutils 2.6 reproduces recovered XG1 game routines exactly. The toolchain installs into
-`.wiswa-ci/toolchains/gcc-2.7.2/`. See [compiler identification](docs/compiler.md) for evidence,
-flags, pinned downloads, and limitations.
+GCC 2.7.2 reproduces recovered XG1 game routines exactly. The default assembler is binutils 2.6;
+selected R4300 units use binutils 2.9.5. The installer provides both under `.wiswa-ci/toolchains/`.
+See [compiler identification](docs/compiler.md) for evidence, flags, pinned downloads, and limitations.
 
 ```shell
 ./tools/setup-toolchain.sh
