@@ -593,6 +593,9 @@
   "src/libultra/gu/mtxcatl.c": {
     "guMtxCatL": "0x8007d480"
   },
+  "src/libultra/gu/mtxf2l.c": {
+    "guMtxF2L": "0x8007cfa0"
+  },
   "src/libultra/gu/mtxident.c": {
     "guMtxIdent": "0x8007d128",
     "guMtxIdentF": "0x8007d0a0"

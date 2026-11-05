@@ -5,6 +5,12 @@
 
 enum { GU_QUARTER_TURN = 0x4000, GU_SINE_TABLE_SIZE = 1024, GU_SINE_ANGLE_SHIFT = 4 };
 
+enum { GU_MTX_FRACTION_BITS = 16, GU_MTX_HALF_WORDS = 8 };
+
+#define GU_MTX_INTEGER_MASK 0xffff0000U
+#define GU_MTX_FRACTION_MASK 0xffffU
+#define FTOFIX32(value) ((s32)((value) * (f32)(1U << GU_MTX_FRACTION_BITS)))
+
 /** @ghidraAddress USA: 0x80099db8 */
 extern const s16 g_anSineQuarterWave[GU_SINE_TABLE_SIZE];
 
