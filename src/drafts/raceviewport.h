@@ -29,7 +29,8 @@ typedef struct {
     s32 fogWhiteness;                                        /* +0x134 */
     u8 unrecoveredFieldOfViewState[0xc];                     /* +0x138 */
     f32 speedFieldOfViewScale;                               /* +0x144 */
-    u8 unrecoveredCameraTail[0xa8];                          /* +0x148 */
+    TrackPathProbeCandidate pathTracking;                    /* +0x148 */
+    u8 unrecoveredCameraTail[4];                             /* +0x1ec */
 } RaceViewportCameraCandidate;
 
 typedef struct {

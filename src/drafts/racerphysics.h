@@ -27,15 +27,24 @@ typedef struct {
 
 typedef struct {
     s32 activeSample;
-    u8 unrecoveredSamples[8];
-    f32 samplePositions[2][3];       /* +0xc */
-    f32 sampleSideOffsets[2];        /* +0x24 */
-    u8 unrecoveredSampleState[0x34]; /* +0x2c */
+    s32 nodeIndices[2];
+    f32 samplePositions[2][3];          /* +0xc */
+    f32 sampleSideOffsets[2];           /* +0x24 */
+    f32 sampleSegmentFractions[2];      /* +0x2c */
+    f32 sampleLongitudinalDistances[2]; /* +0x34 */
+    f32 sampleUpVectors[2][3];          /* +0x3c */
+    f32 initialPosition[3];             /* +0x54 */
     f32 sampleTangents[2][3];
     u8 unrecoveredSampleGap[8];
     f32 sampleDirections[2][3];
     s32 progress;
-    u8 unrecoveredTrackState[0x10];
+    s32 transitionNodeIndex; /* +0x9c */
+    u16 branchAttributes[2]; /* +0xa0 */
+} TrackPathProbeCandidate;
+
+typedef struct {
+    TrackPathProbeCandidate path;
+    u8 unrecoveredTrackState[8]; /* +0xa4 */
     s32 racePosition;
     s32 lapProgressOrderIndex;
     u8 unrecoveredProbeTail[8];
@@ -492,7 +501,7 @@ enum {
 };
 
 /** @ghidraAddress USA: 0x800a63cc */
-void ResolveTrackPathProbeBranches(RacerTrackProbeCandidate *probe, f32 *position, f32 *gravity);
+s32 ResolveTrackPathProbeBranches(TrackPathProbeCandidate *probe, f32 *position, f32 *upVector);
 /** @ghidraAddress USA: 0x8005a63c */
 void PlayRacerSpatialSound(RacerPhysicsStateCandidate *racer, s32 sample);
 /** @ghidraAddress USA: 0x800a2e38 */

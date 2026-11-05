@@ -441,7 +441,7 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                     if (racer->unrecoveredStoredTrackProgress != -1) {
                         racer->unrecoveredStoredTrackProgress = -1;
                     } else {
-                        racer->unrecoveredStoredTrackProgress = racer->trackProbe.progress;
+                        racer->unrecoveredStoredTrackProgress = racer->trackProbe.path.progress;
                     }
                     break;
                 case 1:
