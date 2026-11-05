@@ -71,13 +71,13 @@ endif()
 target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 
-add_library(xg1_sn64 OBJECT common/weapondisplacement.c)
+add_library(xg1_sn64 OBJECT common/matrixpack.c common/weapondisplacement.c)
 target_include_directories(xg1_sn64 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 if(CMAKE_CROSSCOMPILING)
   set_property(TARGET xg1_sn64 PROPERTY C_COMPILER_LAUNCHER
     "${PROJECT_SOURCE_DIR}/.sbclaude-venv/bin/python;${PROJECT_SOURCE_DIR}/tools/sn64.py")
   target_compile_options(xg1_sn64 PRIVATE -mcpu=4000 -fforce-addr)
-  set_property(SOURCE common/weapondisplacement.c APPEND PROPERTY OBJECT_DEPENDS
+  set_property(SOURCE common/matrixpack.c common/weapondisplacement.c APPEND PROPERTY OBJECT_DEPENDS
     "${PROJECT_SOURCE_DIR}/tools/sn64.py")
 endif()
 add_dependencies(xg1 xg1_sn64)

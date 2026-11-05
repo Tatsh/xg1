@@ -96,6 +96,9 @@
   "src/common/matrix.c": {
     "UnpackRspFixedMatrixToFloat": "0x80055854"
   },
+  "src/common/matrixpack.c": {
+    "PackFloatMatrixToRspFixed": "0x80055644"
+  },
   "src/common/matrixrotate.c": {
     "BuildXRotationMatrixDegrees": "0x8005472c",
     "BuildYRotationMatrixDegrees": "0x800547dc",

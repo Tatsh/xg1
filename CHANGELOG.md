@@ -32,6 +32,7 @@
 - Recovered weapon deployment offsets, arc amplitude, and transition scaling parameters.
 - Optional pinned SN Systems GCC and assembler research toolchains.
 - Exact 540-byte weapon displacement helper with SN GCC and ASN64 build support.
+- Exact 528-byte float-to-RSP matrix packing routine.
 
 ### Fixed
 

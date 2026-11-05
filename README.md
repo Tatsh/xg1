@@ -54,8 +54,8 @@ selected R4300 units use binutils 2.9.5. The installer provides both under `.wis
 See [compiler identification](docs/compiler.md) for evidence, flags, pinned downloads, and limitations.
 
 `tools/setup-sn64.sh` installs pinned SN Systems GCC, ASN64, and object-conversion tools.
-The weapon displacement helper matches with SN build `0001` and ASN64. CMake selects this
-toolchain for its source; the host preset uses the host compiler.
+The weapon displacement helper and float-to-RSP matrix packer match with SN build `0001` and
+ASN64. CMake selects this toolchain for their sources; the host preset uses the host compiler.
 
 ```shell
 ./tools/setup-toolchain.sh

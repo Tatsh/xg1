@@ -1,4 +1,5 @@
 /* Addresses recovered from the USA ROM disassembly. */
+PROVIDE(g_flMatrixFloatToFixedScale = 0x8004BC74);
 g_flDegenerateCrossProductX = 0x8004BC78;
 g_bControllerChannelCount = 0x80160909;
 g_adOsPfsPifRam = 0x80160958;

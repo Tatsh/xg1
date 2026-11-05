@@ -118,7 +118,13 @@ identical linked bytes when assembled with ASN64. The match supports this assemb
 but does not identify a unique compiler vendor. Computing the three arc components before the
 transition fraction reproduces the original floating-point register allocation without hints.
 
-CMake compiles this source through `tools/sn64.py`. The launcher preprocesses the actual CMake
+[`PackFloatMatrixToRspFixed`](../src/common/matrixpack.c) also matches all 528 original bytes
+with the same SN compiler and assembler settings. Its four rows are explicit C operations,
+matching the original straight-line code. Each row converts four signed fixed-point components
+before storing the integer and fractional word planes. The scale at `0x8004bc74` is `65536.0f`.
+The routine accepts a real `Mtx` output and uses the original ROM-backed scale without a copy.
+
+CMake compiles both sources through `tools/sn64.py`. The launcher preprocesses the actual CMake
 command, runs the original SN compiler and assembler, and converts the resulting PsyQ object.
 The converter preserves function types and relocations but omits function sizes. The launcher
 restores the sole function's size from its complete text extent after checking the assembler's

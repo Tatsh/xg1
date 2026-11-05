@@ -31,11 +31,17 @@ extern const f64 g_dZRotationNegativePi;
 /** @ghidraAddress USA: 0x8004bc48 */
 extern const f32 g_flZRotationIdentity;
 
+/** @ghidraAddress USA: 0x8004bc74 */
+extern const f32 g_flMatrixFloatToFixedScale;
+
 /** @ghidraAddress USA: 0x80054b64 */
 void CopyMatrixWithAddedTranslation(f32 source[4][4], f32 destination[4][4], f32 x, f32 y, f32 z);
 
 /** @ghidraAddress USA: 0x800554b8 */
 void TransformPointByAffineMatrix(f32 matrix[4][4], f32 point[3], f32 output[3]);
+
+/** @ghidraAddress USA: 0x80055644 */
+void PackFloatMatrixToRspFixed(f32 source[4][4], Mtx *destination);
 
 /** @ghidraAddress USA: 0x80055854 */
 void UnpackRspFixedMatrixToFloat(const u32 source[16], f32 destination[4][4]);
