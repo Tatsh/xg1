@@ -435,6 +435,9 @@
   "src/libultra/audio/loadnew.c": {
     "alLoadNew": "0x80085854"
   },
+  "src/libultra/audio/lookupsoundquick.c": {
+    "__lookupSoundQuick": "0x80082cf0"
+  },
   "src/libultra/audio/lookupvoice.c": {
     "__lookupVoice": "0x80082c0c"
   },

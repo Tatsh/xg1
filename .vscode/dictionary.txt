@@ -135,6 +135,7 @@ loadnew
 loadtlut
 lookat
 lookatreflect
+lookupsoundquick
 lookupvoice
 loopunroll
 lshift

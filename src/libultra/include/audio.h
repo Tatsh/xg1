@@ -108,6 +108,15 @@ typedef struct ALSynth ALSynth;
 typedef struct ALEnvelope ALEnvelope;
 typedef struct ALKeyMap ALKeyMap;
 
+struct ALKeyMap {
+    u8 velocityMin;
+    u8 velocityMax;
+    u8 keyMin;
+    u8 keyMax;
+    u8 keyBase;
+    s8 detune;
+};
+
 struct ALSound {
     ALEnvelope *envelope;
     ALKeyMap *keyMap;
@@ -430,6 +439,9 @@ ALSequenceVoice *__mapVoice(ALSeqPlayer *player, u8 key, u8 velocity, u8 channel
 
 /** @ghidraAddress USA: 0x80082c0c */
 ALSequenceVoice *__lookupVoice(ALSeqPlayer *player, u8 key, u8 channel);
+
+/** @ghidraAddress USA: 0x80082cf0 */
+ALSound *__lookupSoundQuick(ALSeqPlayer *player, u8 key, u8 velocity, u8 channel);
 
 /** @ghidraAddress USA: 0x80082958 */
 char __voiceNeedsNoteKill(ALSeqPlayer *player, ALVoice *voice, s32 killTime);
