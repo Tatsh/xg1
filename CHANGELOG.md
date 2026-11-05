@@ -29,6 +29,7 @@
 - Texture block-loading RDP macro for 8-bit and 16-bit images.
 - Recovered double-buffered scene matrix pool types and rendering bank arguments.
 - Original SDK statement blocks for RSP packet macros.
+- Recovered weapon deployment offsets, arc amplitude, and transition scaling parameters.
 
 ### Fixed
 

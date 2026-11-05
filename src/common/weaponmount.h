@@ -54,4 +54,19 @@ extern WeaponGlowPointConfiguration g_adWeaponAimedGlowPoints[WEAPON_AIMED_GLOW_
 extern WeaponGlowPointConfiguration
     g_adWeaponScaledArticulatedGlowPoints[WEAPON_SCALED_ARTICULATED_GLOW_POINT_COUNT];
 
+/** @ghidraAddress USA: 0x8009dbb4 */
+extern const f32 g_flWeaponDeploymentUpOffset;
+
+/** @ghidraAddress USA: 0x8009dbb8 */
+extern const f32 g_flWeaponDeploymentForwardOffset;
+
+/** @ghidraAddress USA: 0x8009dbc0 */
+extern const f64 g_dWeaponDeploymentArcAmplitude;
+
+/** @ghidraAddress USA: 0x8009dbc8 */
+extern const f64 g_dWeaponDeploymentWeightScale;
+
+/** @ghidraAddress USA: 0x8009dbd0 */
+extern const f64 g_dWeaponDeploymentForwardDistance;
+
 #endif
