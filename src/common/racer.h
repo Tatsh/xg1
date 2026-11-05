@@ -1,6 +1,7 @@
 #ifndef XG1_RACER_H
 #define XG1_RACER_H
 
+#include "lighting.h"
 #include "ultratypes.h"
 
 enum { RACER_WEAPON_MOUNT_COUNT = 5 };
@@ -15,7 +16,9 @@ typedef struct {
     f32 upVector[3];
     u8 unknownSimulationStateAfterUp[0x18]; /* +0x2C4 */
     f32 lateralDirection[3];
-    u8 unknownSimulationStateAfterLateral[0x164]; /* +0x2E8 */
+    u8 unknownSimulationStateAfterLateral[0x60]; /* +0x2e8 */
+    PairedLightingState lighting;                /* +0x348 */
+    u8 unknownLightingTail[4];                   /* +0x448 */
     f32 gravityAcceleration[3];
     u8 unknownSimulationStateAfterGravity[0x70]; /* +0x458 */
     s32 primaryWeaponType;

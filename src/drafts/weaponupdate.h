@@ -29,7 +29,9 @@ typedef struct {
     RacerPhysicsVehicleParametersCandidate *vehicleParameters; /* +0x300 */
     RacerMovementContactCandidate rearTrackContact;            /* +0x304 */
     RacerMovementContactCandidate frontTrackContact;           /* +0x324 */
-    u8 unrecoveredSecondProbeState[0x108];                     /* +0x344 */
+    u8 unrecoveredSecondProbeState[4];                         /* +0x344 */
+    PairedLightingState lighting;                              /* +0x348 */
+    u8 unrecoveredLightingTail[4];                             /* +0x448 */
     f32 gravityAcceleration[3];
     u8 unrecoveredGravityState[8];     /* +0x458 */
     s32 cameraMode;                    /* +0x460 */

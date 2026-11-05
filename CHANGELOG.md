@@ -4,6 +4,7 @@
 
 ### Added
 
+- Recovered paired racer lighting layout, ambient plane index, and per-bank light counts.
 - Verified viewport rendering signature and shared translation-matrix declaration.
 - Complete weapon-controller first draft with separate assembly-similarity reporting.
 - Recovered racer weapon activity counters used by firing, sustained effects, and detachment.
