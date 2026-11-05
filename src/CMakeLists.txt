@@ -9,7 +9,7 @@ add_library(xg1 OBJECT common/bezierbuild.c common/bootstrap.c common/checksum.c
                       common/lzhuf.c common/lzss.c
                       common/memfill.c
                       common/matrix.c common/matrixrotate.c common/matrixtranslate.c
-                      common/memory.c common/memorymove.c common/menu.c
+                      common/memory.c common/memorymove.c common/menu.c common/resourceinit.c
                       common/menubackground.c common/menuentry.c common/menuhooks.c
                       common/packedgeometry.c common/racerflash.c
                       common/portal.c common/presentation.c common/raceresults.c common/racerweapon.c
@@ -33,6 +33,7 @@ add_library(xg1 OBJECT common/bezierbuild.c common/bootstrap.c common/checksum.c
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(common/bezierbuild.c PROPERTIES COMPILE_OPTIONS "-mcpu=r4000")
   set_source_files_properties(common/controller.c PROPERTIES COMPILE_OPTIONS "-fforce-addr")
+  set_source_files_properties(common/resourceinit.c PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(common/soundslots.c PROPERTIES COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(common/framebuffer.c
                               common/framebuffertransition.c common/frontendexit.c

@@ -206,6 +206,9 @@
     "GetResourceHandlePointer": "0x800615dc",
     "GetResourceHeapFreeSpaceStatistics": "0x80061580"
   },
+  "src/common/resourceinit.c": {
+    "InitializeMovableResourceHeap": "0x80061128"
+  },
   "src/common/resourcestream.c": {
     "DrainResourceStreamTransfers": "0x80056d1c"
   },

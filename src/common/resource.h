@@ -17,7 +17,20 @@ enum {
 };
 
 /** @ghidraAddress USA: 0x8004b650 */
-extern const u32 g_dwPermanentResourceArchiveRomOffset;
+extern u32 g_dwPermanentResourceArchiveRomOffset;
+
+enum {
+    RESOURCE_HANDLE_COUNT = 256U,
+    RESOURCE_FIRST_HANDLE = 1,
+    RESOURCE_ARENA_SIZE = 0x100000U,
+    RESOURCE_ARCHIVE_INDEX_OFFSET = 8
+};
+
+/** @ghidraAddress USA: 0x8015c8c8 */
+extern u32 g_dwResourceArchiveEntryCount;
+
+/** @ghidraAddress USA: 0x80061128 */
+void InitializeMovableResourceHeap(void);
 
 /** @ghidraAddress USA: 0x80061644 */
 s32 DecodeResourceIntoBuffer(u32 index, void *destination);

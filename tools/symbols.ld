@@ -112,6 +112,7 @@ g_pViNextContext = 0x8009A99C;
 g_pOsRunningThread = 0x8009A608;
 g_pOsRunQueue = 0x8009A600;
 g_pResourceArchiveIndex = 0x80096218;
+g_dwResourceArchiveEntryCount = 0x8015C8C8;
 g_dwPermanentResourceArchiveRomOffset = 0x8004B650;
 g_nPendingResourceStreamDmaTransfers = 0x80157A10;
 g_adPiDmaCompletionQueue = 0x801676C8;

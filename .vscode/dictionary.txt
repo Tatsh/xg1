@@ -213,6 +213,7 @@ resampleparam
 resampler
 resetglobalintmask
 resetperfchanstate
+resourceinit
 ripgreprc
 rodata
 romdma
