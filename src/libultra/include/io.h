@@ -101,6 +101,8 @@ void osContGetReadData(OSContPad *pads);
 extern u8 g_bControllerChannelCount;
 
 #define CONT_CMD_REQUEST_STATUS 0
+#define CONT_CMD_REQUEST_STATUS_TX 1
+#define CONT_CMD_REQUEST_STATUS_RX 3
 #define CONT_CMD_READ_BUTTON 1
 #define CONT_CMD_READ_BUTTON_TX 1
 #define CONT_CMD_READ_BUTTON_RX 4

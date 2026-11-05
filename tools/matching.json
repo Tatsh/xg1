@@ -643,6 +643,9 @@
   "src/libultra/io/contgetquery.c": {
     "osContGetQuery": "0x8008a494"
   },
+  "src/libultra/io/contpackrequest.c": {
+    "__osPackRequestData": "0x8008ab58"
+  },
   "src/libultra/io/contreaddata.c": {
     "__osPackReadData": "0x8008a79c",
     "osContGetReadData": "0x8008a6f4",

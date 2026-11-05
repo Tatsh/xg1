@@ -25,6 +25,7 @@ contaddresscrc
 contdatacrc
 contgetinit
 contgetquery
+contpackrequest
 contreaddata
 controllerpak
 controllerpakfont
