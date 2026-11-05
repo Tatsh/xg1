@@ -102,7 +102,13 @@ extern u8 g_bControllerChannelCount;
 
 #define CONT_CMD_REQUEST_STATUS 0
 #define CONT_CMD_READ_BUTTON 1
+#define CONT_CMD_READ_BUTTON_TX 1
+#define CONT_CMD_READ_BUTTON_RX 4
 #define CONT_CMD_NOP 0xFF
+#define CONT_CMD_END 0xFE
+#define CONT_CMD_EXE 1
+#define CONT_BUTTON_RESPONSE_FILL 0xFFFF
+#define CONT_STICK_RESPONSE_FILL (-1)
 
 /** @ghidraAddress USA: 0x801608c8 */
 extern ControllerPifRamBuffer g_adOsControllerPifRam;
@@ -117,7 +123,7 @@ extern u8 g_bOsControllerLastCommand;
 void __osPackRequestData(u8 command);
 
 /** @ghidraAddress USA: 0x8008a79c */
-void PackPifControllerReadCommands(void);
+void __osPackReadData(void);
 
 /** @ghidraAddress USA: 0x8008a4c0 */
 s32 __osSiRawStartDma(s32 direction, void *dramAddress);

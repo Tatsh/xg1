@@ -640,14 +640,13 @@
   "src/libultra/io/contgetquery.c": {
     "osContGetQuery": "0x8008a494"
   },
-  "src/libultra/io/contgetread.c": {
-    "osContGetReadData": "0x8008a6f4"
+  "src/libultra/io/contreaddata.c": {
+    "__osPackReadData": "0x8008a79c",
+    "osContGetReadData": "0x8008a6f4",
+    "osContStartReadData": "0x8008a630"
   },
   "src/libultra/io/contstartquery.c": {
     "osContStartQuery": "0x8008a410"
-  },
-  "src/libultra/io/contstartread.c": {
-    "osContStartReadData": "0x8008a630"
   },
   "src/libultra/io/idchecksum.c": {
     "__osIdCheckSum": "0x8008ba3c"

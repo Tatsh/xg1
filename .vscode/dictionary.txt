@@ -25,12 +25,11 @@ contaddresscrc
 contdatacrc
 contgetinit
 contgetquery
-contgetread
+contreaddata
 controllerpak
 controllerpakfont
 controllerpakthread
 contstartquery
-contstartread
 copyend
 coss
 coveragerc
