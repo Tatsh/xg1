@@ -6,7 +6,11 @@
 typedef struct {
     u8 unknown[0x1F0]; /* +0x000 */
     u32 *pModelRoot;
-    u8 unknownSimulationState[0x2E4]; /* +0x1F4 */
+    u8 unknownSimulationState[0x2D4]; /* +0x1F4 */
+    s32 primaryWeaponType;
+    f32 weaponEnergy;
+    f32 primaryWeaponCooldown;
+    s32 primaryWeaponBarrelSide;
     s32 nWeaponCode;
     u8 unknownWeaponState[0x14]; /* +0x4DC */
     s32 nPendingWeapon;
