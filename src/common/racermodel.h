@@ -5,7 +5,7 @@
 #include "racer.h"
 
 /** @ghidraAddress USA: 0x8004b6e8 */
-extern LzssAssetDescriptor g_adRacerModelAssetDescriptors[];
+extern RomAssetDescriptor g_adRacerModelAssetDescriptors[];
 
 /** @ghidraAddress USA: 0x8004e340 */
 void AttachPrimaryRacerModel_8004E340(s32 index, RacerState *racer);

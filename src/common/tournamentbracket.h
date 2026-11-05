@@ -41,7 +41,7 @@ void AdvanceTournamentRosterEntrantCount(s32 accepted);
 void RefreshTournamentRosterMenuSelection(void);
 
 /** @ghidraAddress USA: 0x8004b688 */
-extern LzssAssetDescriptor g_adTournamentBracketBackgroundAssets[1];
+extern RomAssetDescriptor g_adTournamentBracketBackgroundAssets[1];
 
 /** @ghidraAddress USA: 0x8017ac10 */
 extern void *g_pTournamentBracketBackgroundModel;
