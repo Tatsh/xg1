@@ -10,6 +10,9 @@ typedef Mtx SceneMatrixPair[SCENE_MATRIX_BANK_COUNT];
 /** @ghidraAddress USA: 0x801689ec */
 extern Gfx *g_pGraphicsCommandWriteCursor;
 
+/** @ghidraAddress USA: 0x8016f2c8 */
+extern Gfx *g_pAlternateDisplayListCursor;
+
 /** @ghidraAddress USA: 0x80175d58 */
 extern SceneMatrixPair *g_pSceneMatrixBufferBase;
 

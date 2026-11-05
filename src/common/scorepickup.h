@@ -2,6 +2,7 @@
 #define XG1_SCOREPICKUP_H
 
 #include "camera.h"
+#include "graphicsmemory.h"
 
 typedef struct {
     u8 unknown[24]; /* +0x00 */
@@ -24,9 +25,6 @@ typedef struct {
     void *displayListStart;
     u8 unknownTail[24]; /* +0x258: pool stride is 624 bytes. */
 } DroppedScoreCollectible;
-
-/** @ghidraAddress USA: 0x8016f2c8 */
-extern void *g_pAlternateDisplayListCursor;
 
 /** @ghidraAddress USA: 0x801052ac */
 void RenderScorePickupArtwork(const f32 cameraPosition[3],

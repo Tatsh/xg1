@@ -53,13 +53,14 @@ GCC 2.7.2 reproduces recovered XG1 game routines exactly. The default assembler 
 selected R4300 units use binutils 2.9.5. The installer provides both under `.wiswa-ci/toolchains/`.
 See [compiler identification](docs/compiler.md) for evidence, flags, pinned downloads, and limitations.
 
-`tools/setup-sn64.sh` installs optional SN Systems GCC and assembler research builds with pinned
-downloads. Their private renderer candidates do not match ROM instructions. CMake retains the
-verified compiler settings for accepted sources.
+`tools/setup-sn64.sh` installs pinned SN Systems GCC, ASN64, and object-conversion tools.
+The weapon displacement helper matches with SN build `0001` and ASN64. CMake selects this
+toolchain for its source; the host preset uses the host compiler.
 
 ```shell
 ./tools/setup-toolchain.sh
 ./tools/setup-ido.sh
+./tools/setup-sn64.sh
 cmake --preset n64-us
 cmake --build --preset n64-us
 ```
@@ -109,12 +110,12 @@ GNU Make, curl, tar with XZ support, and sha256sum. To install only the linker, 
 ```
 
 `tools/matching.json` maps every reconstructed C function to its original address. The checker
-compiles the sources with GCC 2.7.2 or IDO 5.3, resolves external symbols with the MIPS linker,
-and compares all original function bytes. A byte difference, an unknown source,
+compiles the sources with GCC 2.7.2, SN GCC 2.7.2, or IDO 5.3, resolves external symbols with the
+MIPS linker, and compares all original function bytes. A byte difference, an unknown source,
 an unresolved symbol, or a function crossing the original boundary fails the check.
 Reports go under `.wiswa-ci/matching/`.
 
-Routines are investigated in ascending size order. Inventory entries remain pending until their
+Routines are investigated from largest to smallest. Inventory entries remain pending until their
 boundaries and code are verified. Reconstructed C must be derived from disassembly only.
 
 ## Progress reports

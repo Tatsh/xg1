@@ -31,6 +31,7 @@
 - Original SDK statement blocks for RSP packet macros.
 - Recovered weapon deployment offsets, arc amplitude, and transition scaling parameters.
 - Optional pinned SN Systems GCC and assembler research toolchains.
+- Exact 540-byte weapon displacement helper with SN GCC and ASN64 build support.
 
 ### Fixed
 

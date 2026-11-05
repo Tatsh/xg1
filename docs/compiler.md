@@ -103,7 +103,7 @@ GCC 2.7.2 SN32.3.7 build `0001` and Cygnus 2.7.2-970404 SN32.3.7 build `0006`.
 Build `0006` accepts `-mcpu=vr4300`; stock GCC 2.7.2 and SN build `0001` reject the option.
 The vendor distribution used for XG1 remains unconfirmed.
 
-The optional installer provides both builds, their ASN64 assemblers, Wibo 1.2.0, and a PsyQ
+The installer provides both builds, their ASN64 assemblers, Wibo 1.2.0, and a PsyQ
 object-to-ELF converter under `.wiswa-ci/toolchains/`. All four downloads have pinned SHA-256
 checks in `tools/sn64.sha256`. Wibo runs the original Windows executables on Linux. The
 converter preserves relocations for normal linking; ASN64 produces PsyQ objects rather than ELF.
@@ -112,16 +112,27 @@ converter preserves relocations for normal linking; ASN64 produces PsyQ objects 
 ./tools/setup-sn64.sh
 ```
 
+[`CalculateWeaponAttachmentDisplacement`](../src/common/weapondisplacement.c) matches all 540
+original bytes with SN build `0001` and ASN64 2.56. Stock GCC 2.7.2 with `-mcpu=4000` produces
+identical linked bytes when assembled with ASN64. The match supports this assembler behaviour
+but does not identify a unique compiler vendor. Computing the three arc components before the
+transition fraction reproduces the original floating-point register allocation without hints.
+
+CMake compiles this source through `tools/sn64.py`. The launcher preprocesses the actual CMake
+command, runs the original SN compiler and assembler, and converts the resulting PsyQ object.
+The converter preserves function types and relocations but omits function sizes. The launcher
+restores the sole function's size from its complete text extent after checking the assembler's
+entry and end directives. Only the size field changes; instructions, data, and relocations remain
+byte-identical. The unmodified byte matcher then checks the full function and its jump boundaries.
+
 Private C for `RenderRacerWeaponController` was compiled and assembled with both SN builds.
 Build `0006` with external scalar declarations produced 32,024 instruction bytes against
-32,436 original bytes. The displacement helper produced 536 bytes against 540 original bytes.
-Complete instruction comparisons failed. Ordered call targets agreed, but call order and size
-similarity do not establish a match. The renderer retains incomplete types and symbolic constants.
-Both routines remain outside production source builds and matched totals.
-
-The installer does not change CMake compiler selection. Existing accepted sources retain their
-verified GCC or IDO settings. SN assembler options and compilation-unit data layout still need
-investigation before an SN build can be accepted.
+32,436 original bytes. An earlier displacement helper produced 536 bytes against 540 original bytes.
+Those complete instruction comparisons failed. Ordered call targets agreed, but call order and size
+similarity do not establish a match. The renderer retains incomplete controller types and phase
+definitions.
+The renderer remains outside production source builds and matched totals. Its original
+compilation-unit data layout and source structure still need investigation.
 
 ## Installed toolchain
 
@@ -146,6 +157,7 @@ investigation before an SN build can be accepted.
 ```shell
 ./tools/setup-toolchain.sh
 ./tools/setup-ido.sh
+./tools/setup-sn64.sh
 cmake --preset n64-us
 cmake --build --preset n64-us
 ```

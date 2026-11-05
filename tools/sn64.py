@@ -1,0 +1,81 @@
+"""Compile a single-function C unit with SN GCC and ASN64."""
+
+import io
+import os
+from pathlib import Path
+import re
+import struct
+import subprocess
+import sys
+
+from elftools.elf.elffile import ELFFile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def function_metadata(binary, assembly):
+  """Restore the sole function's ELF size from its assembler boundaries."""
+  entries = re.findall(r'^\s*\.ent\s+(\w+)\s*$', assembly, re.MULTILINE)
+  ends = re.findall(r'^\s*\.end\s+(\w+)\s*$', assembly, re.MULTILINE)
+  if len(entries) != 1 or ends != entries:
+    raise ValueError('SN64 units require exactly one complete assembler function')
+  elf = ELFFile(io.BytesIO(binary))
+  if (elf.elfclass != 32 or elf.little_endian or elf['e_machine'] != 'EM_MIPS'
+      or elf['e_type'] != 'ET_REL'):
+    raise ValueError('Expected big-endian MIPS ELF32')
+  text = elf.get_section_by_name('.text')
+  symbols = elf.get_section_by_name('.symtab')
+  candidates = [(index, symbol) for index, symbol in enumerate(symbols.iter_symbols())
+                if symbol.name == entries[0]]
+  if len(candidates) != 1 or not text['sh_size'] or text['sh_size'] % 4:
+    raise ValueError('Expected one function definition and complete instruction words')
+  index, symbol = candidates[0]
+  if (elf.get_section(symbol['st_shndx']).name != '.text' or symbol['st_value'] != 0
+      or symbol['st_size'] != 0 or symbol['st_info']['type'] != 'STT_FUNC'
+      or len([item for item in symbols.iter_symbols()
+              if item['st_info']['type'] == 'STT_FUNC']) != 1):
+    raise ValueError('Expected a sole unsized function at the start of .text')
+  result = bytearray(binary)
+  offset = symbols['sh_offset'] + index * symbols['sh_entsize']
+  struct.pack_into('>I', result, offset + 8, text['sh_size'])
+  updated = ELFFile(io.BytesIO(result))
+  for section in elf.iter_sections():
+    if section.name != '.symtab' and section['sh_type'] != 'SHT_NOBITS':
+      if section.data() != updated.get_section_by_name(section.name).data():
+        raise ValueError('Function metadata update changed section bytes')
+  return bytes(result)
+
+
+def main():
+  command = sys.argv[1:]
+  if command.count('-o') != 1 or command.count('-c') != 1:
+    raise ValueError('Expected one CMake C compilation command')
+  output_index = command.index('-o') + 1
+  output = Path(command[output_index]).resolve()
+  stem = output.relative_to(ROOT)
+  intermediate = stem.with_suffix('.i')
+  assembly = stem.with_suffix('.s')
+  link_object = stem.with_suffix('.lnk')
+  temporary = ROOT / '.wiswa-ci/tmp'
+  temporary.mkdir(parents=True, exist_ok=True)
+  environment = {**os.environ, 'TMPDIR': str(temporary)}
+  preprocess = command.copy()
+  preprocess[preprocess.index('-c')] = '-E'
+  preprocess[output_index] = str(ROOT / intermediate)
+  subprocess.run([*preprocess, '-P'], check=True, env=environment)
+  wibo = ROOT / '.wiswa-ci/toolchains/host/wibo-1.2.0'
+  sn64 = ROOT / '.wiswa-ci/toolchains/sn64-0001-probe'
+  options = [item for item in command[1:]
+             if item.startswith(('-m', '-f', '-O', '-G', '-W')) and not item.startswith('-Wa,')]
+  subprocess.run([str(wibo), str(sn64 / 'cc1n64.exe'), '-quiet', *options, str(intermediate),
+                  '-o', str(assembly)], cwd=ROOT, check=True, env=environment)
+  subprocess.run([str(wibo), str(sn64 / 'asn64.exe'), '-mips3', '-mfp64', '-G0',
+                  '-o', str(link_object), str(assembly)], cwd=ROOT, check=True, env=environment)
+  converter = ROOT / '.wiswa-ci/toolchains/psyq-parser-probe/psyq-obj-parser'
+  subprocess.run([str(converter), str(link_object), '-o', str(stem), '-b', '-n'],
+                 cwd=ROOT, check=True, env=environment)
+  output.write_bytes(function_metadata(output.read_bytes(), (ROOT / assembly).read_text()))
+
+
+if __name__ == '__main__':
+  main()

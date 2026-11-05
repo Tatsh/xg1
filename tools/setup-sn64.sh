@@ -38,4 +38,4 @@ chmod +x .wiswa-ci/toolchains/host/wibo-1.2.0
   .wiswa-ci/toolchains/sn64-0006-probe/cc1n64.exe -version \
   </dev/null >.wiswa-ci/sn64-0006-version.log 2>&1
 test -x .wiswa-ci/toolchains/psyq-parser-probe/psyq-obj-parser
-printf '%s\n' 'SN64 research toolchains installed. CMake compiler selection is unchanged.'
+printf '%s\n' 'SN64 toolchains installed.'

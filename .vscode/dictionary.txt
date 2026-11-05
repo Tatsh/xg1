@@ -66,6 +66,7 @@ elffile
 elftools
 enddl
 endforeach
+entsize
 envmix
 envmixer
 envmixernew
@@ -177,6 +178,7 @@ mtxident
 mtxxfmf
 mtxxfml
 nege
+nobits
 noone
 noreorder
 numl
@@ -373,6 +375,8 @@ voiceneedsnotekill
 voicepan
 voicequeue
 voicevolume
+weaponcontroller
+weapondisplacement
 weaponmount
 werror
 wextra
