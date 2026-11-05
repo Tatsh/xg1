@@ -6,6 +6,8 @@
 
 enum { RACER_WEAPON_MOUNT_COUNT = 5 };
 
+struct RacerWeaponControllerCandidate;
+
 typedef struct {
     f32 position[3];
     u8 unknown[0x1E4]; /* +0x00C */
@@ -32,19 +34,22 @@ typedef struct {
     s32 nPendingWeapon;
     s32 weaponFireEvent;
     f32 weaponMountPositions[RACER_WEAPON_MOUNT_COUNT][3];
-    u8 unknownRaceState[0xc0];     /* +0x534 */
-    s32 racePosition;              /* +0x5f4 */
-    s32 lapProgressOrderIndex;     /* +0x5f8 */
-    u8 unknownRaceStateTail[0xb0]; /* +0x5fc */
+    struct RacerWeaponControllerCandidate *weaponController; /* +0x534 */
+    u8 unknownRaceState[0xbc];                               /* +0x538 */
+    s32 racePosition;                                        /* +0x5f4 */
+    s32 lapProgressOrderIndex;                               /* +0x5f8 */
+    u8 unknownRaceStateTail[0xb0];                           /* +0x5fc */
     f32 screenFlashIntensity;
     f32 screenFlashDelayFrames;
     u8 screenFlashColor[4];
     u8 unknownEffectState[4]; /* +0x6B8 */
     s32 transparency;
-    u8 unknownTail[0xa0];     /* +0x6c0 */
-    s32 weaponActiveFrames;   /* +0x760 */
-    s32 weaponActivityFrames; /* +0x764 */
-    u8 unknownRacerTail[8];   /* +0x768 */
+    u8 unknownTail[0x28];       /* +0x6c0 */
+    f32 modelHeightOffset[3];   /* +0x6e8 */
+    u8 unknownTravelTail[0x6c]; /* +0x6f4 */
+    s32 weaponActiveFrames;     /* +0x760 */
+    s32 weaponActivityFrames;   /* +0x764 */
+    u8 unknownRacerTail[8];     /* +0x768 */
 } RacerState;
 
 /** @ghidraAddress USA: 0x8010d988 */

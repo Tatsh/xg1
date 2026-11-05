@@ -59,7 +59,7 @@ typedef struct {
     s32 nPendingWeapon;
     s32 weaponFireEvent;
     f32 weaponMountPositions[RACER_WEAPON_MOUNT_COUNT][3];
-    u8 unrecoveredRaceState[4];                            /* +0x534 */
+    RacerWeaponControllerCandidate *weaponController;      /* +0x534 */
     RacerTriangleParticleEmitter *particleEmitter;         /* +0x538 */
     f32 frameDisplacement[3];                              /* +0x53c */
     RacerTrackProbeCandidate trackProbe;                   /* +0x548 */
@@ -93,7 +93,8 @@ typedef struct {
     u8 unrecoveredControlTail[4];     /* +0x6dc */
     f32 travelPhase;                  /* +0x6e0 */
     f32 travelPhaseStep;              /* +0x6e4 */
-    u8 unrecoveredTravelState[0x10];  /* +0x6e8 */
+    f32 modelHeightOffset[3];         /* +0x6e8 */
+    u8 unrecoveredTravelState[4];     /* +0x6f4 */
     s32 initialSpeedMode;             /* +0x6f8 */
     u8 unrecoveredFinishState[0x1c];  /* +0x6fc */
     s32 recoveryState;                /* +0x718 */

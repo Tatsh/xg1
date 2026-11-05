@@ -60,7 +60,13 @@ typedef struct {
 } RacerMovementContactCandidate;
 
 typedef struct {
-    u8 unrecoveredModelState[0x30];
+    Gfx *secondaryChassisDisplayList;
+    Gfx *frontChassisDisplayList;
+    Gfx *rearHighDetailDisplayList;
+    Gfx *rearLowDetailDisplayList;
+    u16 *palette;
+    u8 *animatedTexture;
+    u8 unrecoveredModelState[0x18]; /* +0x18 */
     f32 movementProbeRadius;
     f32 rearRenderHeight;
 } RacerPhysicsModelCandidate;
@@ -116,24 +122,24 @@ typedef struct {
     s32 nPendingWeapon;
     s32 weaponFireEvent;
     f32 weaponMountPositions[RACER_WEAPON_MOUNT_COUNT][3];
-    u8 unrecoveredRaceState[4];                            /* +0x534 */
-    RacerTriangleParticleEmitter *particleEmitter;         /* +0x538 */
-    f32 frameDisplacement[3];                              /* +0x53c */
-    RacerTrackProbeCandidate trackProbe;                   /* +0x548 */
-    s32 finishState;                                       /* +0x604 */
-    s32 finishPosition;                                    /* +0x608 */
-    s32 finishLapTicks;                                    /* +0x60c */
-    u8 unrecoveredRaceTail[8];                             /* +0x610 */
-    RacerMovementContactCandidate cachedFrontTrackContact; /* +0x618 */
-    RacerMovementContactCandidate cachedRearTrackContact;  /* +0x638 */
-    s32 frontContactFrames;                                /* +0x658 */
-    s32 rearContactFrames;                                 /* +0x65c */
-    u8 unrecoveredCollisionState[0xc];                     /* +0x660 */
-    s32 lastCollisionSoundTick;                            /* +0x66c */
-    s32 pendingMovementEffect;                             /* +0x670 */
-    u8 unrecoveredRaceEffects[0x20];                       /* +0x674 */
-    f32 lastFrontProbePosition[3];                         /* +0x694 */
-    f32 lastRearProbePosition[3];                          /* +0x6a0 */
+    struct RacerWeaponControllerCandidate *weaponController; /* +0x534 */
+    RacerTriangleParticleEmitter *particleEmitter;           /* +0x538 */
+    f32 frameDisplacement[3];                                /* +0x53c */
+    RacerTrackProbeCandidate trackProbe;                     /* +0x548 */
+    s32 finishState;                                         /* +0x604 */
+    s32 finishPosition;                                      /* +0x608 */
+    s32 finishLapTicks;                                      /* +0x60c */
+    u8 unrecoveredRaceTail[8];                               /* +0x610 */
+    RacerMovementContactCandidate cachedFrontTrackContact;   /* +0x618 */
+    RacerMovementContactCandidate cachedRearTrackContact;    /* +0x638 */
+    s32 frontContactFrames;                                  /* +0x658 */
+    s32 rearContactFrames;                                   /* +0x65c */
+    u8 unrecoveredCollisionState[0xc];                       /* +0x660 */
+    s32 lastCollisionSoundTick;                              /* +0x66c */
+    s32 pendingMovementEffect;                               /* +0x670 */
+    u8 unrecoveredRaceEffects[0x20];                         /* +0x674 */
+    f32 lastFrontProbePosition[3];                           /* +0x694 */
+    f32 lastRearProbePosition[3];                            /* +0x6a0 */
     f32 screenFlashIntensity;
     f32 screenFlashDelayFrames;
     u8 screenFlashColor[4];
@@ -149,7 +155,8 @@ typedef struct {
     u8 unrecoveredControlTail[4];     /* +0x6dc */
     f32 travelPhase;                  /* +0x6e0 */
     f32 travelPhaseStep;              /* +0x6e4 */
-    u8 unrecoveredTravelState[0x10];  /* +0x6e8 */
+    f32 modelHeightOffset[3];         /* +0x6e8 */
+    u8 unrecoveredTravelState[4];     /* +0x6f4 */
     s32 initialSpeedMode;             /* +0x6f8 */
     u8 unrecoveredFinishState[0x1c];  /* +0x6fc */
     s32 recoveryState;                /* +0x718 */

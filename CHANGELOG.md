@@ -4,6 +4,7 @@
 
 ### Added
 
+- Recovered racer model display lists, palette animation, height offset, and controller pointer.
 - Recovered paired racer lighting layout, ambient plane index, and per-bank light counts.
 - Verified viewport rendering signature and shared translation-matrix declaration.
 - Complete weapon-controller first draft with separate assembly-similarity reporting.
@@ -43,6 +44,7 @@
 
 ### Fixed
 
+- Include zero instruction runs in draft similarity comparisons.
 - Use the canonical `Mtx *` parameter for `guLookAtReflect`.
 - Pass camera records to scene render callbacks and eye positions to score-pickup artwork.
 - Compare each reconstructed function at its ROM address, including absolute local jumps.

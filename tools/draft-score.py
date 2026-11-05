@@ -81,11 +81,12 @@ def main():
       code = elf.get_section_by_name('.text').data()
     original = memory[address - BASE:address - BASE + function['size']]
     base_dump = subprocess.check_output([
-        objdump, '-D', '-b', 'binary', '-m', 'mips:4000', '-EB',
+        objdump, '-D', '--disassemble-zeroes', '-b', 'binary', '-m', 'mips:4000', '-EB',
         f'--adjust-vma={BASE:#x}', f'--start-address={address:#x}',
         f'--stop-address={address + len(original):#x}', str(reference),
     ], text=True, stderr=subprocess.DEVNULL)
-    current_dump = subprocess.check_output([objdump, '-d', str(executable)], text=True)
+    current_dump = subprocess.check_output(
+        [objdump, '-d', '--disassemble-zeroes', str(executable)], text=True)
     base_lines = diff.process(base_dump, config)
     current_lines = diff.process(current_dump, config)
     if len(base_lines) * 4 != len(original) or len(current_lines) * 4 != len(code):

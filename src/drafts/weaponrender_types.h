@@ -44,7 +44,7 @@ typedef union {
     } launcher;
 } WeaponRenderEffectCandidate;
 
-typedef struct {
+typedef struct RacerWeaponControllerCandidate {
     RenderableSceneObjectCandidate renderable;
     Lights7 lightSets[2];
     s32 ambientPlaneIndex;
