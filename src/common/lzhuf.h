@@ -3,6 +3,9 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x8004d5cc */
+void *LoadLzhufResourceIntoHeap(u32 romAddress);
+
 /** @ghidraAddress USA: 0x80057698 */
 void DecodeLzhufStream(u32 romAddress, void *destination, u32 decodedSize);
 

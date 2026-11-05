@@ -49,6 +49,7 @@ cspsetvol
 cspstop
 cstool
 ctype
+culldl
 cycletype
 datasyms
 dbuild
@@ -178,6 +179,7 @@ mfsread
 minode
 mktemp
 modelview
+modifyvtx
 modulateia
 mpal
 mtxcatl

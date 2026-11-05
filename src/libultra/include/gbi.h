@@ -75,7 +75,11 @@ typedef struct {
 
 #define G_DL 0x06
 #define G_VTX 0x04
+#define G_CULLDL 0xBE
+#define G_TRI1 0xBF
 #define G_TRI2 0xB1
+#define G_MODIFYVTX 0xB2
+#define G_MWO_POINT_ST 0x14
 #define G_MTX 0x01
 #define G_ENDDL 0xB8
 #define G_TEXTURE 0xBB
@@ -151,6 +155,7 @@ typedef struct {
 #define G_ACMUX_COMBINED 0
 #define G_ACMUX_PRIMITIVE 3
 #define G_ACMUX_SHADE 4
+#define G_ACMUX_1 6
 #define G_ACMUX_0 7
 #define G_CC_MODULATEIA_PRIM TEXEL0, 0, PRIMITIVE, 0, TEXEL0, 0, PRIMITIVE, 0
 #define G_CC_MODULATEIA TEXEL0, 0, SHADE, 0, TEXEL0, 0, SHADE, 0
@@ -470,7 +475,7 @@ typedef struct {
     {                                                                                              \
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = ((u32)G_VTX << 24) | ((((u32)(first) * 2) & 255) << 16) |                   \
-                       (((u32)(count) & 63) << 10) | ((sizeof(Vtx) * (count) - 1) & 1023);         \
+                       ((((u32)(count) << 10) | (sizeof(Vtx) * (count) - 1)) & 65535);             \
         _g->words.w1 = (u32)(unsigned long)(vertices);                                             \
     }
 
@@ -486,7 +491,7 @@ typedef struct {
     {                                                                                              \
         {                                                                                          \
             ((u32)G_VTX << 24) | ((((u32)(first) * 2) & 255) << 16) |                              \
-                (((u32)(count) & 63) << 10) | ((sizeof(Vtx) * (count) - 1) & 1023),                \
+                ((((u32)(count) << 10) | (sizeof(Vtx) * (count) - 1)) & 65535),                    \
                 (u32)(unsigned long)(vertices)                                                     \
         }                                                                                          \
     }
@@ -500,6 +505,27 @@ typedef struct {
     }
 
 #define gsSPEndDisplayList() {{(u32)G_ENDDL << 24, 0}}
+
+#define gSPCullDisplayList(packet, first, last)                                                    \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_CULLDL << 24) | (((first) * 2) & 65535);                            \
+        _g->words.w1 = ((last) * 2) & 65535;                                                       \
+    }
+
+#define gSP1Triangle(packet, v0, v1, v2, flag)                                                     \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = (u32)G_TRI1 << 24;                                                          \
+        _g->words.w1 = __gsSP1Triangle_w1f(v0, v1, v2, flag);                                      \
+    }
+
+#define gSPModifyVertex(packet, vertex, field, value)                                              \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_MODIFYVTX << 24) | ((field) << 16) | ((vertex) * 2);                \
+        _g->words.w1 = (value);                                                                    \
+    }
 
 #define gSP2Triangles(packet, v00, v01, v02, flag0, v10, v11, v12, flag1)                          \
     {                                                                                              \
