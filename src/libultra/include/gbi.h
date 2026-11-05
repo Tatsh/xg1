@@ -11,6 +11,12 @@ typedef union Gfx {
     u64 forceStructureAlignment;
 } Gfx;
 
+/* Integer halves precede fraction halves in the RSP memory format. */
+typedef union Mtx {
+    s32 m[4][4];
+    u64 forceStructureAlignment;
+} Mtx;
+
 typedef union Vtx {
     struct {
         s16 ob[3];
@@ -66,6 +72,7 @@ typedef struct {
 } Lights7;
 
 #define G_DL 0x06
+#define G_MTX 0x01
 #define G_ENDDL 0xB8
 #define G_TEXTURE 0xBB
 #define G_CLEARGEOMETRYMODE 0xB6
@@ -75,6 +82,11 @@ typedef struct {
 #define G_LIGHTING 0x00020000
 #define G_POPMTX 0xBD
 #define G_MTX_MODELVIEW 0
+#define G_MTX_PROJECTION 1
+#define G_MTX_MUL 0
+#define G_MTX_LOAD 2
+#define G_MTX_NOPUSH 0
+#define G_MTX_PUSH 4
 #define G_RDPPIPESYNC 0xE7
 #define G_RDPTILESYNC 0xE8
 #define G_RDPLOADSYNC 0xE6
@@ -89,11 +101,13 @@ typedef struct {
 #define G_FILLRECT 0xF6
 #define G_SETFILLCOLOR 0xF7
 #define G_CCMUX_PRIMITIVE 3
+#define G_CCMUX_COMBINED 0
 #define G_CCMUX_SHADE 4
 #define G_CCMUX_TEXEL0 1
 #define G_CCMUX_PRIMITIVE_ALPHA 10
 #define G_CCMUX_0 31
 #define G_ACMUX_TEXEL0 1
+#define G_ACMUX_COMBINED 0
 #define G_ACMUX_PRIMITIVE 3
 #define G_ACMUX_SHADE 4
 #define G_ACMUX_0 7
@@ -111,6 +125,10 @@ typedef struct {
 #define G_TP_PERSP (1U << G_MDSFT_TEXTPERSP)
 
 #define AA_EN 0x8
+#define Z_CMP 0x10
+#define Z_UPD 0x20
+#define CVG_X_ALPHA 0x1000
+#define ALPHA_CVG_SEL 0x2000
 #define IM_RD 0x40
 #define CLR_ON_CVG 0x80
 #define CVG_DST_WRAP 0x100
@@ -121,7 +139,10 @@ typedef struct {
 #define FORCE_BL 0x4000
 #define G_BL_CLR_IN 0
 #define G_BL_CLR_MEM 1
+#define G_BL_CLR_FOG 3
 #define G_BL_A_IN 0
+#define G_BL_A_MEM 1
+#define G_BL_A_SHADE 2
 #define G_BL_1MA 0
 #define G_BL_1 2
 #define G_BL_0 3
@@ -257,6 +278,13 @@ typedef struct {
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = ((u32)G_MOVEWORD << 24) | (G_MWO_NUMLIGHT << 8) | G_MW_NUMLIGHT;            \
         _g->words.w1 = NUML(count);                                                                \
+    } while (0)
+
+#define gSPMatrix(packet, matrix, parameters)                                                      \
+    do {                                                                                           \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_MTX << 24) | (((u32)(parameters) & 255) << 16) | sizeof(Mtx);       \
+        _g->words.w1 = (u32)(unsigned long)(matrix);                                               \
     } while (0)
 
 #define gSPLight(packet, light, slot)                                                              \
