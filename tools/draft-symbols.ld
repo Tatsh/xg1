@@ -543,3 +543,7 @@ PROVIDE(g_flViewportMediumTextureDivisor = 0x8004c468);
 PROVIDE(g_flViewportThirdTextureSpeed = 0x8004c46c);
 PROVIDE(g_flViewportFastTextureDivisor = 0x8004c470);
 PROVIDE(g_flViewportCloakingLightDirectionScale = 0x8004c478);
+PROVIDE(g_nSplitScreenLayout = 0x8009567c);
+PROVIDE(g_abCameraViewportKinds = 0x80106dd8);
+PROVIDE(g_adRacerControlInputs = 0x80177248);
+PROVIDE(g_adRacerInputMappings = 0x800956ec);

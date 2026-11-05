@@ -49,4 +49,8 @@ void PackFloatMatrixToRspFixed(f32 source[4][4], Mtx *destination);
 /** @ghidraAddress USA: 0x80055854 */
 void UnpackRspFixedMatrixToFloat(const u32 source[16], f32 destination[4][4]);
 
+/** @ghidraAddress USA: 0x80055be8 */
+void BuildFixedOrientationFromDirectionAndUp(
+    Mtx *matrix, f32 x, f32 y, f32 z, f32 upX, f32 upY, f32 upZ);
+
 #endif

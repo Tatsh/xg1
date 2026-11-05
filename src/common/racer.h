@@ -10,7 +10,9 @@ struct RacerWeaponControllerCandidate;
 
 typedef struct {
     f32 position[3];
-    u8 unknown[0x1E4]; /* +0x00C */
+    u8 unknown[0x24];                 /* +0xc */
+    Mtx cameraOrientation;            /* +0x30 */
+    u8 unrecoveredRenderState[0x180]; /* +0x70 */
     u32 *pModelRoot;
     u8 unknownSimulationState[0x7C]; /* +0x1F4 */
     f32 chassisEndpoints[2][3];
