@@ -49,8 +49,6 @@ extern s32 g_nPauseRestartRequested;
 extern s32 g_nRumbleSuppressed;
 /** @ghidraAddress USA: 0x80167bf8 */
 extern s32 g_nConfiguredMusicVolume;
-/** @ghidraAddress USA: 0x80167bf4 */
-extern s32 g_nConfiguredSoundEffectVolume;
 /** @ghidraAddress USA: 0x800956b0 */
 extern u32 g_dwLastSimulationInputButtons;
 /** @ghidraAddress USA: 0x80095790 */

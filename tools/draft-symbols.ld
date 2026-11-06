@@ -1,4 +1,7 @@
 PROVIDE(g_pActiveCombatEffects = 0x8017b000);
+PROVIDE(g_pSoundEffectsPlayer = 0x80095d18);
+PROVIDE(g_pSoundEffectInstrument = 0x8015b4fc);
+PROVIDE(g_awSoundEffectSampleRates = 0x80095d86);
 PROVIDE(g_adCollisionTrailSetup = 0x8010d998);
 PROVIDE(g_adCollisionTrailMaterial = 0x8010da00);
 PROVIDE(g_adRacerShadowSetup = 0x8010acc8);

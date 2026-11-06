@@ -404,6 +404,7 @@ sndpsetpriority
 sndpsetsound
 sndpsetvol
 sndpstop
+soundeffectupdate
 soundslots
 spdevicebusy
 spgetstatus

@@ -31,7 +31,14 @@ enum {
     SOUND_EFFECT_SLOT_COUNT = 16,
     SOUND_EFFECT_SLOT_FREE = 0,
     SOUND_EFFECT_SLOT_PLAYING = 2,
-    SOUND_EFFECT_SLOT_STOP_REQUESTED = 5
+    SOUND_EFFECT_SLOT_STOPPING = 3,
+    SOUND_EFFECT_SLOT_PENDING = 4,
+    SOUND_EFFECT_SLOT_STOP_REQUESTED = 5,
+    SOUND_EFFECT_CALLBACK_START = 1,
+    SOUND_EFFECT_CALLBACK_UPDATE = 2,
+    SOUND_EFFECT_CALLBACK_RELEASE = 3,
+    SOUND_EFFECT_MENU_NAVIGATE = 39,
+    SOUND_EFFECT_MENU_ACCEPT = 40
 };
 
 /** @ghidraAddress USA: 0x8015b518 */
@@ -115,6 +122,12 @@ void SetGeneralSoundEffectVolumeScale(s32 volume);
 
 /** @ghidraAddress USA: 0x8005b7d8 */
 void SnapshotRacerAudioMotion(void);
+
+/** @ghidraAddress USA: 0x80167bf4 */
+extern s32 g_nConfiguredSoundEffectVolume;
+
+/** @ghidraAddress USA: 0x80059898 */
+void UpdateSoundEffectSlots(void);
 
 /** @ghidraAddress USA: 0x8005b3ac */
 void UpdateRacerContinuousSounds(void);

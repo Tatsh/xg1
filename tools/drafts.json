@@ -227,6 +227,11 @@
     "function": "DispatchRacerShotOperation",
     "rodata_address": "0x8009cc88"
   },
+  "src/drafts/soundeffectupdate.c": {
+    "address": "0x80059898",
+    "function": "UpdateSoundEffectSlots",
+    "rodata_address": "0x8004bd28"
+  },
   "src/drafts/textentrywidget.c": {
     "address": "0x800dc724",
     "function": "HandleTextEntryFieldWidget",
