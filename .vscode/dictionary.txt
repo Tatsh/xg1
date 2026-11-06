@@ -292,6 +292,7 @@ racerimpact
 racermodel
 racermodeldata
 racerphysics
+racershadow
 racerweapon
 raceviewport
 raceworker

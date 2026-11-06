@@ -49,6 +49,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [GenerateRacerAiInput](src/drafts/racerai.c)                              | `0x800acca4` | 90.01%              | 6472           | 6508           | No          |
 | [UpdateRacerImpactAndAreaField](src/drafts/racerimpact.c)                 | `0x800b3b44` | 99.78%              | 2196           | 2196           | No          |
 | [UpdateRacerPhysicsAndControl](src/drafts/racerphysics.c)                 | `0x800a71a4` | 90.23%              | 15888          | 15956          | No          |
+| [RenderRacerProjectedShadow](src/drafts/racershadow.c)                    | `0x800d4174` | 95.92%              | 2036           | 2016           | No          |
 | [RenderRaceSceneViewport](src/drafts/raceviewport.c)                      | `0x8006b1ac` | 90.03%              | 9848           | 9844           | No          |
 | [RunRaceSimulationWorkerThread](src/drafts/raceworker.c)                  | `0x800524e8` | 92.64%              | 5108           | 5060           | No          |
 | [DrawAnimatedResultsCell](src/drafts/resultscell.c)                       | `0x800eb0e0` | 90.17%              | 2112           | 2072           | No          |

@@ -80,7 +80,7 @@ add_library(xg1_sn64 OBJECT common/gamesavewrite.c common/matrixmultiply.c commo
                            drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
                            drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
                            drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
-                           drafts/raceconfiguration.c drafts/raceinit.c drafts/projectilerender.c
+                           drafts/raceconfiguration.c drafts/raceinit.c drafts/projectilerender.c drafts/racershadow.c
                            drafts/raceprogressstrip.c drafts/racerimpact.c
                            drafts/raceworker.c drafts/resultscell.c drafts/resultsinit.c drafts/resultsmodel.c
                            drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c
@@ -107,7 +107,7 @@ if(CMAKE_CROSSCOMPILING)
   target_compile_options(xg1_sn64 PRIVATE -mcpu=4000 -fforce-addr)
   set_source_files_properties(drafts/followcamera.c drafts/racerai.c drafts/racerphysics.c
                               drafts/raceviewport.c drafts/weaponupdate.c drafts/weaponprojectile.c
-                              drafts/beamemitter.c drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/chaseformation.c drafts/trackpickup.c drafts/tripwire.c drafts/racerimpact.c
+                              drafts/beamemitter.c drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/chaseformation.c drafts/trackpickup.c drafts/tripwire.c drafts/racerimpact.c drafts/racershadow.c
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(drafts/textracehud.c PROPERTIES COMPILE_OPTIONS
     "-ffast-math;-fno-expensive-optimizations")
@@ -119,7 +119,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
                       drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
                       drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
-                      drafts/raceconfiguration.c drafts/raceinit.c drafts/projectilerender.c
+                      drafts/raceconfiguration.c drafts/raceinit.c drafts/projectilerender.c drafts/racershadow.c
                       drafts/raceprogressstrip.c drafts/racerimpact.c
                       drafts/raceworker.c drafts/resultscell.c drafts/resultsinit.c drafts/resultsmodel.c
                       drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c
