@@ -213,7 +213,7 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
             break;
         case CAMERA_VIEWPORT_HORIZONTAL_HALF:
             if (g_nFinishDetectionDisabled &&
-                g_nPhysicsSceneMode != RACER_ALTERNATE_MOVEMENT_SCENE) {
+                g_nLoadedRaceTrackIndex != RACER_ALTERNATE_MOVEMENT_SCENE) {
                 heightScale *= CHASE_CAMERA_HORIZONTAL_RACE_HEIGHT;
                 distanceScale *= CHASE_CAMERA_HORIZONTAL_RACE_DISTANCE;
             } else {
@@ -230,7 +230,7 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
             break;
         case CAMERA_VIEWPORT_VERTICAL_HALF:
             if (g_nFinishDetectionDisabled &&
-                g_nPhysicsSceneMode != RACER_ALTERNATE_MOVEMENT_SCENE) {
+                g_nLoadedRaceTrackIndex != RACER_ALTERNATE_MOVEMENT_SCENE) {
                 heightScale *= CHASE_CAMERA_VERTICAL_RACE_HEIGHT;
                 distanceScale *= CHASE_CAMERA_VERTICAL_RACE_DISTANCE;
             } else {
@@ -247,7 +247,7 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
             break;
         case CAMERA_VIEWPORT_QUARTER:
             if (g_nFinishDetectionDisabled &&
-                g_nPhysicsSceneMode != RACER_ALTERNATE_MOVEMENT_SCENE) {
+                g_nLoadedRaceTrackIndex != RACER_ALTERNATE_MOVEMENT_SCENE) {
                 heightScale *= CHASE_CAMERA_QUARTER_RACE_HEIGHT;
                 distanceScale *= CHASE_CAMERA_QUARTER_RACE_DISTANCE;
             } else {
@@ -274,7 +274,8 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
         desiredEye[2] =
             (state->view.targetPosition[2] + heightOffset[2]) - state->view.eyePosition[2];
         DotProduct3(desiredEye, desiredTarget);
-        if (!g_nFinishDetectionDisabled || g_nPhysicsSceneMode == RACER_ALTERNATE_MOVEMENT_SCENE) {
+        if (!g_nFinishDetectionDisabled ||
+            g_nLoadedRaceTrackIndex == RACER_ALTERNATE_MOVEMENT_SCENE) {
             displacement[0] =
                 (state->view.targetPosition[0] + heightOffset[0]) - state->view.eyePosition[0];
             displacement[1] =
@@ -508,7 +509,7 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
             break;
         case CAMERA_VIEWPORT_HORIZONTAL_HALF:
             if (g_nFinishDetectionDisabled &&
-                g_nPhysicsSceneMode != RACER_ALTERNATE_MOVEMENT_SCENE) {
+                g_nLoadedRaceTrackIndex != RACER_ALTERNATE_MOVEMENT_SCENE) {
                 guMtxXFML((u32 *)&racer->cameraOrientation,
                           0,
                           CHASE_CAMERA_HORIZONTAL_RACE_HEIGHT,
@@ -528,7 +529,7 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
             break;
         case CAMERA_VIEWPORT_VERTICAL_HALF:
             if (g_nFinishDetectionDisabled &&
-                g_nPhysicsSceneMode != RACER_ALTERNATE_MOVEMENT_SCENE) {
+                g_nLoadedRaceTrackIndex != RACER_ALTERNATE_MOVEMENT_SCENE) {
                 guMtxXFML((u32 *)&racer->cameraOrientation,
                           0,
                           CHASE_CAMERA_VERTICAL_RACE_HEIGHT,
@@ -548,7 +549,7 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
             break;
         case CAMERA_VIEWPORT_QUARTER:
             if (g_nFinishDetectionDisabled &&
-                g_nPhysicsSceneMode != RACER_ALTERNATE_MOVEMENT_SCENE) {
+                g_nLoadedRaceTrackIndex != RACER_ALTERNATE_MOVEMENT_SCENE) {
                 guMtxXFML((u32 *)&racer->cameraOrientation,
                           0,
                           CHASE_CAMERA_VERTICAL_RACE_HEIGHT,
@@ -642,7 +643,8 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
             state->view.eyePosition[2] = state->view.targetPosition[2] +
                                          desiredTarget[2] * ALTERNATE_CHASE_CAMERA_MINIMUM_DISTANCE;
         }
-        if (g_nFinishDetectionDisabled && g_nPhysicsSceneMode != RACER_ALTERNATE_MOVEMENT_SCENE) {
+        if (g_nFinishDetectionDisabled &&
+            g_nLoadedRaceTrackIndex != RACER_ALTERNATE_MOVEMENT_SCENE) {
             desiredTarget[0] = racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0];
             desiredTarget[1] = racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1];
             desiredTarget[2] = racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2];

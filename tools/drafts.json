@@ -104,6 +104,11 @@
     "function": "RenderRaceHudForViewportLayout",
     "rodata_address": "0x8004c480"
   },
+  "src/drafts/raceinit.c": {
+    "address": "0x80051c28",
+    "function": "InitializeRaceSession",
+    "rodata_address": "0x8004baf0"
+  },
   "src/drafts/raceprogressstrip.c": {
     "address": "0x800beb40",
     "function": "DrawRaceProgressStrip",

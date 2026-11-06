@@ -176,7 +176,8 @@ typedef struct RacerPhysicsStateCandidate {
     u8 unrecoveredFinishState[0x10];                 /* +0x6fc */
     f32 chaseLongitudinalCorrection;                 /* +0x70c, chase control mode */
     f32 chaseLateralCorrection;                      /* +0x710, chase control mode */
-    u8 unrecoveredChaseControlTail[4];               /* +0x714 */
+    s16 effectsInitialized;                          /* +0x714 */
+    u8 unrecoveredChaseControlTail[2];               /* +0x716 */
     s32 recoveryState;                               /* +0x718 */
     u8 unrecoveredRecoveryState[8];                  /* +0x71c */
     CameraFacingSceneBillboard *raceMarkerBillboard; /* +0x724 */
@@ -312,7 +313,7 @@ extern const f64 g_dChassisAlignmentLowerCorrection;
 /** @ghidraAddress USA: 0x8009bc50 */
 extern const f64 g_dChassisAlignmentMaximum;
 /** @ghidraAddress USA: 0x80095688 */
-extern s32 g_nPhysicsSceneMode;
+extern s32 g_nLoadedRaceTrackIndex;
 /** @ghidraAddress USA: 0x8009bc58 */
 extern const f64 g_dRearMovementHeldResponse;
 /** @ghidraAddress USA: 0x8009bc60 */

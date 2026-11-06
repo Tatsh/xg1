@@ -67,7 +67,8 @@ typedef struct {
     LevelSpatialCellCandidate **spatialCells;
     u8 unrecovered20[0x18]; /* +0x20; ambient, fog, and scene records remain unfinished. */
     TrackPathNodeCandidate *pathNodes;
-    u8 unrecovered3c[8]; /* +0x3c */
+    u8 unrecovered3c[4]; /* +0x3c */
+    const void *sceneObjectStream;
     LevelVertexBatchCandidate *vertexBatches;
 } LevelDataRootPrefixCandidate;
 

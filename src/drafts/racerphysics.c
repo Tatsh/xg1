@@ -570,7 +570,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         racer->frontTrackContact.surfaceCorrection[2] != 0) {
         if (input->buttons & mapping->secondaryActionMask) {
             if (!g_nFinishDetectionDisabled ||
-                g_nPhysicsSceneMode == RACER_ALTERNATE_MOVEMENT_SCENE) {
+                g_nLoadedRaceTrackIndex == RACER_ALTERNATE_MOVEMENT_SCENE) {
                 racer->previousVelocity[0] =
                     (f32)((f64)racer->previousVelocity[0] +
                           ((f64)(racer->chassisEndpoints[1][0] - rearPreviousPosition[0]) *
@@ -960,7 +960,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             lateralSpeed *= g_afContactTraction[racer->frontTrackContact.kind];
         }
         if ((!g_nFinishDetectionDisabled ||
-             g_nPhysicsSceneMode == RACER_ALTERNATE_MOVEMENT_SCENE) &&
+             g_nLoadedRaceTrackIndex == RACER_ALTERNATE_MOVEMENT_SCENE) &&
             (input->buttons & mapping->secondaryActionMask)) {
             lateralSpeed = (f32)((f64)lateralSpeed * g_dHeldLateralFrictionScale);
         }
@@ -981,7 +981,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         if (input->buttons & mapping->speedControlMask) {
             proximityFactor *= g_flAccelerationRaceScale;
             if ((!g_nFinishDetectionDisabled ||
-                 g_nPhysicsSceneMode == RACER_ALTERNATE_MOVEMENT_SCENE) &&
+                 g_nLoadedRaceTrackIndex == RACER_ALTERNATE_MOVEMENT_SCENE) &&
                 (g_dwRacerInputOptions & RACER_OPTION_INCREASED_ACCELERATION)) {
                 proximityFactor = (f32)((f64)proximityFactor * g_dAccelerationOptionScale);
             }

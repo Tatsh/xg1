@@ -1,6 +1,7 @@
 #ifndef XG1_RACEWORKER_DRAFT_H
 #define XG1_RACEWORKER_DRAFT_H
 
+#include "chaseformation.h"
 #include "combateffect.h"
 #include "controller.h"
 #include "followcamera.h"
@@ -12,8 +13,6 @@
 #include "sceneanimation.h"
 #include "sound.h"
 #include "taskthread.h"
-
-typedef struct SixRacerChaseFormationState SixRacerChaseFormationState;
 
 /** @ghidraAddress USA: 0x80168820 */
 extern s32 g_nRaceSimulationRacerIndex;
@@ -76,7 +75,10 @@ extern const f32 g_flRaceAudioInitialFade;
 /** @ghidraAddress USA: 0x8004bb38 */
 extern const f32 g_flRaceAudioMaximumFade;
 
-/** @ghidraAddress USA: 0x80051c28 */
+/**
+ * @stub
+ * @ghidraAddress USA: 0x80051c28
+ */
 void InitializeRaceSession(void);
 /** @ghidraAddress USA: 0x800ab8fc */
 void UpdateSixRacerChaseFormation(SixRacerChaseFormationState *state);

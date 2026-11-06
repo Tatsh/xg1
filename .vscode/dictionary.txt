@@ -270,6 +270,7 @@ pyelftools
 pylock
 raceconfiguration
 racehud
+raceinit
 racemodeselection
 raceprogressstrip
 racerai

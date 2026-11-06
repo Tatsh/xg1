@@ -33,6 +33,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [RenderRacerWeaponProjectile](src/drafts/projectilerender.c)              | `0x800c5f9c` | 97.57%              | 2256           | 2268           | No          |
 | [ConfigureRaceModeAndEntrants](src/drafts/raceconfiguration.c)            | `0x80068360` | 94.74%              | 2332           | 2312           | No          |
 | [RenderRaceHudForViewportLayout](src/drafts/racehud.c)                    | `0x8006dc64` | 94.47%              | 5388           | 5308           | No          |
+| [InitializeRaceSession](src/drafts/raceinit.c)                            | `0x80051c28` | 91.20%              | 2240           | 2216           | No          |
 | [DrawRaceProgressStrip](src/drafts/raceprogressstrip.c)                   | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
 | [GenerateRacerAiInput](src/drafts/racerai.c)                              | `0x800acca4` | 90.01%              | 6472           | 6508           | No          |
 | [UpdateRacerPhysicsAndControl](src/drafts/racerphysics.c)                 | `0x800a71a4` | 90.23%              | 15888          | 15956          | No          |
