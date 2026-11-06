@@ -9,6 +9,11 @@
     "function": "LoadLevelResources",
     "rodata_address": "0x8004ba98"
   },
+  "src/drafts/postraceresults.c": {
+    "address": "0x800ec31c",
+    "function": "RenderPostRaceResultsScreen",
+    "rodata_address": "0x8009e7a8"
+  },
   "src/drafts/racerphysics.c": {
     "address": "0x800a71a4",
     "function": "UpdateRacerPhysicsAndControl",

@@ -73,7 +73,7 @@ target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 
 add_library(xg1_sn64 OBJECT common/matrixpack.c common/weapondisplacement.c
-                           drafts/followcamera.c drafts/levelresources.c
+                           drafts/followcamera.c drafts/levelresources.c drafts/postraceresults.c
                            drafts/racerphysics.c drafts/raceviewport.c
                            drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c)
 target_include_directories(xg1_sn64 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/common"
@@ -86,7 +86,7 @@ if(CMAKE_CROSSCOMPILING)
                               drafts/weaponupdate.c
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_property(SOURCE common/matrixpack.c common/weapondisplacement.c
-                      drafts/followcamera.c drafts/levelresources.c
+                      drafts/followcamera.c drafts/levelresources.c drafts/postraceresults.c
                       drafts/racerphysics.c drafts/raceviewport.c
                       drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
     APPEND PROPERTY OBJECT_DEPENDS

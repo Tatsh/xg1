@@ -11,6 +11,8 @@ alphadither
 auxbusnew
 auxbuspull
 badvaddr
+bdbi
+bdbibi
 bezierbuild
 binutils
 busparam
@@ -52,6 +54,7 @@ ctype
 culldl
 cycletype
 datasyms
+dbibi
 dbuild
 dcapstone
 dcmake
@@ -183,11 +186,14 @@ modelview
 modifyvtx
 modulateia
 mpal
+mrsad
+mrzcglsaa
 mtxcatl
 mtxf
 mtxident
 mtxxfmf
 mtxxfml
+mzcl
 nege
 neighbor
 nobits
@@ -224,6 +230,7 @@ pirawread
 pirelaccess
 polef
 popmtx
+postraceresults
 preapproved
 progbits
 psyq
@@ -272,6 +279,7 @@ rshift
 rsinc
 rsval
 rxsize
+rzls
 savenew
 saveparam
 savepull

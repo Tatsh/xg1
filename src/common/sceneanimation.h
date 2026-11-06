@@ -26,6 +26,9 @@ void SeekSceneAnimationFrame(SceneAnimationState *state, s32 frame, s32 rebuildS
 /** @ghidraAddress USA: 0x800f20b0 */
 void UpdateStandaloneSceneAnimationPlayback(void);
 
+/** @ghidraAddress USA: 0x800f2148 */
+void RenderStandaloneSceneAnimationPlayback(void);
+
 /** @ghidraAddress USA: 0x8010d370 */
 extern s32 g_nStandaloneAnimationTickDivider;
 

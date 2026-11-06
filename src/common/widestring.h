@@ -3,6 +3,12 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x8006317c */
+void FormatWideSignedInteger(u16 *destination, s32 value);
+
+/** @ghidraAddress USA: 0x80063518 */
+void FormatWideTextFromByteFormatString(u16 *destination, const char *format, ...);
+
 /** @ghidraAddress USA: 0x80063298 */
 void FormatWideHexInteger(u16 *destination, u32 value);
 
