@@ -56,16 +56,14 @@ typedef struct {
     RacerPhysicsStateCandidate *owners[RACER_BEAM_CAPACITY];
     f32 lengths[RACER_BEAM_CAPACITY];
     s16 states[RACER_BEAM_CAPACITY];
+    s16 unrecoveredResetState[RACER_BEAM_CAPACITY];
+    s16 refreshRequests[RACER_BEAM_CAPACITY];
 } RacerBeamPoolPrefixCandidate;
 
 /** @ghidraAddress USA: 0x801827d8 */
 extern RacerShotPoolCandidate g_sRacerShotPool;
 /** @ghidraAddress USA: 0x801806f8 */
 extern RacerBeamPoolPrefixCandidate g_sRacerBeamPool;
-/** @ghidraAddress USA: 0x801807a8 */
-extern s16 g_anUnrecoveredBeamResetState[RACER_BEAM_CAPACITY];
-/** @ghidraAddress USA: 0x801807b8 */
-extern s16 g_anRacerBeamRefreshRequests[RACER_BEAM_CAPACITY];
 /** @ghidraAddress USA: 0x80109678 */
 extern Gfx g_adRacerShotBaseSetup[];
 /** @ghidraAddress USA: 0x801097b8 */
