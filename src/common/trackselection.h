@@ -1,7 +1,11 @@
 #ifndef XG1_TRACKSELECTION_H
 #define XG1_TRACKSELECTION_H
 
+#include "menu.h"
 #include "menuentry.h"
+
+/** @ghidraAddress USA: 0x8010cab8 */
+extern MenuScreenDescriptor g_sTrackSelectionScreen;
 
 /** @ghidraAddress USA: 0x8010cacc */
 extern s32 g_nTrackSelectionAdvanceRaceMode;

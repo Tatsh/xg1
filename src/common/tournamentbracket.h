@@ -2,7 +2,11 @@
 #define XG1_TOURNAMENTBRACKET_H
 
 #include "lzss.h"
+#include "menu.h"
 #include "menuentry.h"
+
+/** @ghidraAddress USA: 0x8010d378 */
+extern MenuScreenDescriptor g_sTournamentRosterScreen;
 
 #define TOURNAMENT_MAX_ENTRANTS 16
 

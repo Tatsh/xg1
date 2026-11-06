@@ -79,6 +79,11 @@
     "function": "RenderPostRaceResultsScreen",
     "rodata_address": "0x8009e7a8"
   },
+  "src/drafts/raceconfiguration.c": {
+    "address": "0x80068360",
+    "function": "ConfigureRaceModeAndEntrants",
+    "rodata_address": "0x8004c298"
+  },
   "src/drafts/racehud.c": {
     "address": "0x8006dc64",
     "function": "RenderRaceHudForViewportLayout",

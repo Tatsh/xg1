@@ -3,6 +3,8 @@
 
 #include "ultratypes.h"
 
+typedef struct MenuScreenDescriptor MenuScreenDescriptor;
+
 typedef struct {
     s32 connected;
     s32 stickY;
@@ -37,6 +39,9 @@ enum {
 
 /** @ghidraAddress USA: 0x8005e690 */
 void RequestMenuScreenClose(void *descriptor);
+
+/** @ghidraAddress USA: 0x8005f854 */
+void RequestMenuScreenTransition(void *descriptor, s32 transition);
 
 /** @ghidraAddress USA: 0x8005f0a4 */
 void AdvanceMenuScreenCloseCountdowns(void);

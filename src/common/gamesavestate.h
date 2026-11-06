@@ -18,7 +18,7 @@ typedef struct {
     s32 secretRacerLevel;
 } RaceProgressionUnlockCandidate;
 
-/* Full snapshot extent is proven; two setup limits and one action binding remain unfinished. */
+/* Full snapshot extent is proven; one action binding remains unfinished. */
 typedef struct {
     RacerTrackRecordCandidate tracks[TRACK_RECORD_COUNT];
     s32 soundEffectVolume;
@@ -52,7 +52,8 @@ typedef struct {
     s32 selectedTrackIndex;
     s32 raceSetupRacerCount;
     s32 raceSetupLocalPlayerCount;
-    u8 unrecoveredSetupLimits[8]; /* +0x10d4; written limits, no padding claim */
+    s32 minimumLocalPlayers;
+    s32 maximumLocalPlayers;
     s32 projectedRacerLabelMode;
     DriverSaveProfileCandidate *activeEntrantProfiles[GAME_SAVE_GRID_SLOTS];
     s32 gridSlotMap[GAME_SAVE_GRID_SLOTS];

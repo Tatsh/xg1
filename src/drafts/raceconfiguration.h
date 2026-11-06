@@ -1,0 +1,64 @@
+#ifndef XG1_RACECONFIGURATION_DRAFT_H
+#define XG1_RACECONFIGURATION_DRAFT_H
+
+#include "gamesaveread.h"
+#include "menu.h"
+#include "tournamentbracket.h"
+#include "trackselection.h"
+
+/* These describe observed setup behaviour; the original mode titles remain unverified. */
+enum {
+    RACE_CONFIGURATION_SINGLE_RACE = 0,
+    RACE_CONFIGURATION_SOLO_LAPS = 1,
+    RACE_CONFIGURATION_SOLO_SCORE = 2,
+    RACE_CONFIGURATION_MULTIPLAYER_LAPS = 3,
+    RACE_CONFIGURATION_MULTIPLAYER_SCORE = 4,
+    RACE_CONFIGURATION_MULTIPLAYER_LABELS = 5,
+    RACE_CONFIGURATION_ATTRACT = 12,
+    RACE_CONFIGURATION_MEDIUM_DIFFICULTY = 1,
+    RACE_CONFIGURATION_HIGH_DIFFICULTY = 2,
+    RACE_CONFIGURATION_MEDIUM_GRID_FIRST = 3,
+    RACE_CONFIGURATION_MEDIUM_GRID_SECOND = 4,
+    RACE_CONFIGURATION_HIGH_GRID_FIRST = 7,
+    RACE_CONFIGURATION_HIGH_GRID_SECOND = 6,
+    RACE_CONFIGURATION_SECOND_SERIES_AI = 3,
+    RACE_CONFIGURATION_THIRD_SERIES_AI = 6,
+    RACE_CONFIGURATION_DEMO_AI_VARIANTS = 7,
+    RACE_CONFIGURATION_DEMO_LAYOUT_PERIOD = 12,
+    RACE_CONFIGURATION_DEMO_VERTICAL_INDEX = 8,
+    RACE_CONFIGURATION_DEMO_TRACK_GROUP = 3,
+    RACE_CONFIGURATION_DEMO_TRACK_COUNT = 9,
+    RACE_CONFIGURATION_DEMO_RACERS = 4,
+    RACE_CONFIGURATION_MINIMUM_MULTIPLAYER = 2,
+    RACE_CONFIGURATION_TOURNAMENT_RACERS = 2,
+    RACE_CONFIGURATION_UNASSIGNED_CONTROLLER = -1,
+    RACE_CONFIGURATION_UNSTARTED_STAGE = -1,
+    RACE_CONFIGURATION_UNUSED_TOURNAMENT_POINTS = 255,
+    RACE_CONFIGURATION_RESUME_ERROR_SOUND = 41,
+    RACE_CONFIGURATION_FULL_VOLUME = 0x10000,
+    RACE_CONFIGURATION_CENTRE_PAN = 64
+};
+
+/** @ghidraAddress USA: 0x800967f4 */
+extern s32 g_nPreviousRaceMode;
+/** @ghidraAddress USA: 0x800967f8 */
+extern s32 g_nPreviousRaceSetupTrackIndex;
+/** @ghidraAddress USA: 0x800967fc */
+extern s32 g_nPreviousRaceDifficulty;
+/** @ghidraAddress USA: 0x80096800 */
+extern s32 g_nPreviousTwoPlayerViewportLayout;
+/** @ghidraAddress USA: 0x80168800 */
+extern s32 g_nDemoRaceSequenceIndex;
+
+/** @ghidraAddress USA: 0x80068c7c */
+void AdvanceRaceModeStage(void);
+/** @ghidraAddress USA: 0x8005bdd0 */
+void PrepareRaceInterfaceTextAndCheats(s32 demo);
+
+/**
+ * @stub
+ * @ghidraAddress USA: 0x80068360
+ */
+void ConfigureRaceModeAndEntrants(s32 mode);
+
+#endif

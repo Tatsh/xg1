@@ -264,6 +264,7 @@ psyq
 pycache
 pyelftools
 pylock
+raceconfiguration
 racehud
 racemodeselection
 raceprogressstrip
@@ -436,6 +437,7 @@ ultratypes
 unistd
 unmapvoice
 unrecovered
+unstarted
 vectordouble
 vehiclepreview
 vehiclepreviewdata

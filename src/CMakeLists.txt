@@ -80,6 +80,7 @@ add_library(xg1_sn64 OBJECT common/matrixpack.c common/pooledshots.c common/weap
                            drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
                            drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
                            drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
+                           drafts/raceconfiguration.c
                            drafts/raceprogressstrip.c
                            drafts/raceworker.c drafts/resultsinit.c drafts/resultsmodel.c
                            drafts/scaledsprite.c
@@ -118,6 +119,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
                       drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
                       drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
+                      drafts/raceconfiguration.c
                       drafts/raceprogressstrip.c
                       drafts/raceworker.c drafts/resultsinit.c drafts/resultsmodel.c
                       drafts/scaledsprite.c
