@@ -1,5 +1,4 @@
 {
-  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
   "C_Cpp.files.exclude": {
     "**/.wiswa-ci": true
   },
@@ -35,6 +34,7 @@
   "editor.tabSize": 2,
   "editor.wordWrapColumn": 100,
   "files.associations": {
+    "*.h": "c",
     "*.json.dist": "json"
   },
   "files.eol": "\n",

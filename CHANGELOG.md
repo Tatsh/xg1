@@ -56,6 +56,7 @@
 
 ### Fixed
 
+- Configure VS Code IntelliSense with Libdragon GCC and reconstructed source include directories.
 - Install GCC 2.7.2 standard headers during toolchain setup and use the SN64 size type when
   preprocessing SDK memory declarations.
 - Generate vehicle preview wave constants in their original literal pool with ASN64 2.72 alignment.

@@ -172,6 +172,7 @@ levelgeometry
 levelresources
 lhuf
 libc
+libdragon
 libultra
 libyaml
 lldiv
@@ -189,6 +190,7 @@ lshift
 lzhuf
 lzhufdecode
 lzss
+mabi
 magicsq
 mainbusnew
 mapvoice

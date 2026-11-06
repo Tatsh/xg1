@@ -47,6 +47,19 @@ cmake --build --preset default
 
 The default preset compiles recovered sources with a host compiler. It does not build a game or ROM.
 
+## VS Code
+
+Open `xg1-src` as the workspace folder and install the recommended Microsoft C/C++ extension.
+IntelliSense queries `mips64-libdragon-elf-gcc` from VS Code's `PATH` with the 32-bit ABI and
+project include directories. Launch VS Code from a shell with the Libdragon toolchain available.
+CMake Tools does not supply IntelliSense configuration for this workspace.
+
+The C/C++ extension has no MIPS IntelliSense mode. The configuration uses its 32-bit GCC parser
+with compiler-provided macros and system headers. Use the historical N64 build for layout and
+instruction checks. Libdragon GCC is used only for editor configuration.
+
+After changing compiler paths, run `C/C++: Reset IntelliSense Database` and reload the window.
+
 ## Nintendo 64 compiler
 
 GCC 2.7.2 reproduces recovered XG1 game routines exactly. The default assembler is binutils 2.6;

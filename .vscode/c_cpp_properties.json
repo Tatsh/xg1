@@ -2,8 +2,15 @@
   "configurations": [
     {
       "cStandard": "c89",
-      "configurationProvider": "ms-vscode.cmake-tools",
-      "includePath": ["${workspaceFolder}/src", "${workspaceFolder}/src/libultra/include"],
+      "compilerArgs": ["-mabi=32", "-mips2", "-mfp32", "-G0", "-mno-abicalls", "-fno-pic"],
+      "compilerPath": "mips64-libdragon-elf-gcc",
+      "includePath": [
+        "${workspaceFolder}/src",
+        "${workspaceFolder}/src/common",
+        "${workspaceFolder}/src/drafts",
+        "${workspaceFolder}/src/libultra/include"
+      ],
+      "intelliSenseMode": "linux-gcc-x86",
       "name": "N64"
     }
   ],
