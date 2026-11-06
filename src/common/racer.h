@@ -7,6 +7,7 @@
 enum { RACER_WEAPON_MOUNT_COUNT = 5 };
 
 struct RacerWeaponControllerCandidate;
+typedef struct CameraFacingSceneBillboard CameraFacingSceneBillboard;
 
 /* shortcut: incomplete pickup prefix, extend before allocating or traversing pickups. */
 typedef struct {
@@ -66,15 +67,17 @@ typedef struct {
     u8 screenFlashColor[4];
     u8 unknownEffectState[4]; /* +0x6B8 */
     s32 transparency;
-    s32 aiWeaponCooldownFrames;      /* +0x6c0 */
-    u8 unknownTail[0x24];            /* +0x6c4 */
-    f32 modelHeightOffset[3];        /* +0x6e8 */
-    s32 aiWeaponDelayFrames;         /* +0x6f4 */
-    u8 unknownTravelTail[0x68];      /* +0x6f8 */
-    s32 weaponActiveFrames;          /* +0x760 */
-    s32 weaponActivityFrames;        /* +0x764 */
-    s32 aiPrimaryFireDecisionFrames; /* +0x768 */
-    s32 aiPrimaryFireEnabled;        /* +0x76c */
+    s32 aiWeaponCooldownFrames;                      /* +0x6c0 */
+    u8 unknownTail[0x24];                            /* +0x6c4 */
+    f32 modelHeightOffset[3];                        /* +0x6e8 */
+    s32 aiWeaponDelayFrames;                         /* +0x6f4 */
+    u8 unknownTravelTail[0x2c];                      /* +0x6f8 */
+    CameraFacingSceneBillboard *raceMarkerBillboard; /* +0x724 */
+    u8 unknownTravelAfterBillboard[0x38];            /* +0x728 */
+    s32 weaponActiveFrames;                          /* +0x760 */
+    s32 weaponActivityFrames;                        /* +0x764 */
+    s32 aiPrimaryFireDecisionFrames;                 /* +0x768 */
+    s32 aiPrimaryFireEnabled;                        /* +0x76c */
 } RacerState;
 
 /** @ghidraAddress USA: 0x8010d988 */
