@@ -134,6 +134,11 @@
     "function": "UpdateVehicleSelectionPanel",
     "rodata_address": "0x8009e334"
   },
+  "src/drafts/textracehud.c": {
+    "address": "0x800c1c14",
+    "function": "DrawTextRaceHudAndOverlays",
+    "rodata_address": "0x8009cbc0"
+  },
   "src/drafts/trackcollisiongeometry.c": {
     "address": "0x800ae828",
     "function": "TraverseTrackCollisionGeometry",

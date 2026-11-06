@@ -17,6 +17,13 @@ struct RacerWeaponControllerCandidate;
 typedef struct RacerPhysicsVehicleParametersCandidate RacerPhysicsVehicleParametersCandidate;
 typedef struct CameraFacingSceneBillboard CameraFacingSceneBillboard;
 
+typedef struct {
+    f32 velocityCorrection[3];
+    f32 surfaceCorrection[3];
+    s32 kind;
+    u32 contactKindMask;
+} RacerMovementContactCandidate;
+
 /* shortcut: incomplete pickup prefix, extend before allocating or traversing pickups. */
 typedef struct {
     u8 unrecovered00[0xc4]; /* +0x00 */
@@ -67,7 +74,16 @@ typedef struct {
     s32 racePosition;                                        /* +0x5f4 */
     s32 lapProgressOrderIndex;                               /* +0x5f8 */
     s32 aiPassSide;                                          /* +0x5fc */
-    u8 unrecoveredRaceStateBeforePortalProgress[0x60];       /* +0x600 */
+    u8 unrecoveredTrackProbeTail[4];                         /* +0x600 */
+    s32 finishState;                                         /* +0x604 */
+    s32 finishPosition;                                      /* +0x608 */
+    s32 finishLapTicks;                                      /* +0x60c */
+    s32 cachedHudSpeed;                                      /* +0x610 */
+    s32 cachedHudHealth;                                     /* +0x614 */
+    RacerMovementContactCandidate cachedFrontTrackContact;   /* +0x618 */
+    RacerMovementContactCandidate cachedRearTrackContact;    /* +0x638 */
+    s32 frontContactFrames;                                  /* +0x658 */
+    s32 rearContactFrames;                                   /* +0x65c */
     s32 storedPortalProgress;                                /* +0x660 */
     u8 unrecoveredRaceStateAfterPortalProgress[0xc];         /* +0x664 */
     s32 nearbyPickupCount;                                   /* +0x670 */

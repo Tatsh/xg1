@@ -65,13 +65,6 @@ struct RacerPhysicsVehicleParametersCandidate {
     f32 collisionWeight;
 };
 
-typedef struct {
-    f32 velocityCorrection[3];
-    f32 surfaceCorrection[3];
-    s32 kind;
-    u32 contactKindMask;
-} RacerMovementContactCandidate;
-
 /* Incomplete model prefix; allocation and array strides require the full asset record. */
 typedef struct {
     Gfx *secondaryChassisDisplayList;
@@ -148,7 +141,8 @@ typedef struct RacerPhysicsStateCandidate {
     s32 finishState;                                         /* +0x604 */
     s32 finishPosition;                                      /* +0x608 */
     s32 finishLapTicks;                                      /* +0x60c */
-    u8 unrecoveredRaceTail[8];                               /* +0x610 */
+    s32 cachedHudSpeed;                                      /* +0x610 */
+    s32 cachedHudHealth;                                     /* +0x614 */
     RacerMovementContactCandidate cachedFrontTrackContact;   /* +0x618 */
     RacerMovementContactCandidate cachedRearTrackContact;    /* +0x638 */
     s32 frontContactFrames;                                  /* +0x658 */

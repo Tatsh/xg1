@@ -85,6 +85,7 @@ add_library(xg1_sn64 OBJECT common/matrixpack.c common/pooledshots.c common/weap
                            drafts/scaledsprite.c
                            drafts/segmentcollision.c drafts/selectionpanel.c
                            drafts/trackcollisiongeometry.c
+                           drafts/textracehud.c
                            drafts/transitionpattern.c drafts/tripwire.c drafts/twosidedcollision.c
                            drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
                            drafts/weaponprojectile.c)
@@ -107,6 +108,8 @@ if(CMAKE_CROSSCOMPILING)
                               drafts/raceviewport.c drafts/weaponupdate.c drafts/weaponprojectile.c
                               drafts/beamemitter.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/chaseformation.c drafts/tripwire.c
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(drafts/textracehud.c PROPERTIES COMPILE_OPTIONS
+    "-ffast-math;-fno-expensive-optimizations")
   set_property(SOURCE common/matrixpack.c common/pooledshots.c common/weapondisplacement.c
                       drafts/animationorientation.c drafts/areaexplosion.c
                       drafts/artworkpanel.c drafts/beamemitter.c drafts/chaseformation.c
@@ -120,6 +123,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/scaledsprite.c
                       drafts/segmentcollision.c drafts/selectionpanel.c
                       drafts/trackcollisiongeometry.c
+                      drafts/textracehud.c
                       drafts/transitionpattern.c drafts/tripwire.c drafts/twosidedcollision.c
                       drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
                       drafts/weaponprojectile.c

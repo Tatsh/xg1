@@ -53,7 +53,10 @@ void RenderTallSplitRaceHud(RacerPhysicsStateCandidate *racer,
                             RaceViewportCameraCandidate *camera,
                             f32 scale,
                             s32 xOffset);
-/** @ghidraAddress USA: 0x800c1c14 */
+/**
+ * @stub
+ * @ghidraAddress USA: 0x800c1c14
+ */
 void DrawTextRaceHudAndOverlays(RacerPhysicsStateCandidate *racer,
                                 RaceViewportRectangleCandidate *viewport,
                                 RaceViewportCameraCandidate *camera,

@@ -22,6 +22,7 @@ binutils
 busparam
 cartrominit
 ccmux
+centered
 cflags
 chaseformation
 chnl
@@ -415,6 +416,7 @@ textentry
 textfilt
 textlut
 textpersp
+textracehud
 texturequad
 texturescroll
 textureutil
