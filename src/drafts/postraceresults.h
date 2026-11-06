@@ -37,7 +37,7 @@ extern s32 g_nPostRaceResultCount;
 /** @ghidraAddress USA: 0x8017aad8 */
 extern s32 g_nPostRaceResultsTick;
 /** @ghidraAddress USA: 0x8017aab8 */
-extern void *g_pPostRaceResultsModel;
+extern RacerPhysicsModelCandidate *g_pPostRaceResultsModel;
 /** @ghidraAddress USA: 0x8017ab2c */
 extern s32 g_nPostRaceCanContinue;
 /** @ghidraAddress USA: 0x8017aaf0 */
@@ -93,7 +93,10 @@ extern const char g_szResultsFinishTimeFormat[];
 /** @ghidraAddress USA: 0x8009e748 */
 extern const char g_szResultsColorFormat[];
 
-/** @ghidraAddress USA: 0x800eb970 */
+/**
+ * @stub
+ * @ghidraAddress USA: 0x800eb970
+ */
 void RenderRotatingResultsModelPreview(void);
 /** @ghidraAddress USA: 0x800eace0 */
 s32 BeginAnimatedResultsRow(s32 row, s32 firstColumn, s32 lastColumn, s32 mode, u32 color);

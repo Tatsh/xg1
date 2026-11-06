@@ -81,6 +81,11 @@ typedef struct {
 
 typedef struct {
     Ambient a;
+    Light l[1];
+} Lights1;
+
+typedef struct {
+    Ambient a;
     Light l[NUMLIGHTS_7];
 } Lights7;
 

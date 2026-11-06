@@ -109,6 +109,11 @@
     "function": "InitializePostRaceResultsScreen",
     "rodata_address": "0x8009e6a8"
   },
+  "src/drafts/resultsmodel.c": {
+    "address": "0x800eb970",
+    "function": "RenderRotatingResultsModelPreview",
+    "rodata_address": "0x8009e74c"
+  },
   "src/drafts/scaledsprite.c": {
     "address": "0x80064c94",
     "function": "RenderScaledTiledSpriteFrame",

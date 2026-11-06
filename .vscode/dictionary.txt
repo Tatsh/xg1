@@ -296,6 +296,7 @@ resetglobalintmask
 resetperfchanstate
 resourceinit
 resultsinit
+resultsmodel
 rgbdither
 ripgreprc
 rodata
