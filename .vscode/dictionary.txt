@@ -433,6 +433,7 @@ tlnext
 tlut
 tournamentbracket
 trackcollisiongeometry
+trackpickup
 trackselection
 transitionpattern
 translatef

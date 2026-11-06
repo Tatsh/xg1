@@ -152,7 +152,7 @@ typedef struct RacerPhysicsStateCandidate {
     s32 lastCollisionSoundTick;                              /* +0x66c */
     s32 nearbyPickupCount;                                   /* +0x670 */
     f32 nearbyPickupDistances[4];                            /* +0x674 */
-    TrackPickupPrefixCandidate *nearbyPickups[4];            /* +0x684 */
+    TrackPickupCandidate *nearbyPickups[4];                  /* +0x684 */
     f32 lastFrontProbePosition[3];                           /* +0x694 */
     f32 lastRearProbePosition[3];                            /* +0x6a0 */
     f32 screenFlashIntensity;

@@ -82,7 +82,7 @@ typedef struct {
     s32 lastCollisionSoundTick;                            /* +0x66c */
     s32 nearbyPickupCount;                                 /* +0x670 */
     f32 nearbyPickupDistances[4];                          /* +0x674 */
-    TrackPickupPrefixCandidate *nearbyPickups[4];          /* +0x684 */
+    TrackPickupCandidate *nearbyPickups[4];                /* +0x684 */
     f32 lastFrontProbePosition[3];                         /* +0x694 */
     f32 lastRearProbePosition[3];                          /* +0x6a0 */
     f32 screenFlashIntensity;
@@ -209,8 +209,10 @@ void CreateBallisticRacerProjectile(WeaponUpdateRacerCandidate *racer,
 /** @ghidraAddress USA: 0x800b16f0 */
 s32 ResolveCurrentTrackSegmentCollision(f32 start[3], f32 end[3], f32 normal[3]);
 
+enum { WEAPON_PICKUP_CONFIGURATION_COUNT = 56 };
 /** @ghidraAddress USA: 0x80106b04 */
-extern WeaponActivationConfigurationCandidate g_adWeaponActivationConfigurations[34];
+extern WeaponActivationConfigurationCandidate
+    g_adWeaponActivationConfigurations[WEAPON_PICKUP_CONFIGURATION_COUNT];
 
 /** @ghidraAddress USA: 0x8009cecc */
 extern const f32 g_flWeaponDeployUpOffset;

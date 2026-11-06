@@ -47,6 +47,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [RenderStaggeredShockwaveBurst](src/drafts/shockwaveburst.c)              | `0x800b8424` | 98.09%              | 2316           | 2304           | No          |
 | [DrawTextRaceHudAndOverlays](src/drafts/textracehud.c)                    | `0x800c1c14` | 90.45%              | 2416           | 2416           | No          |
 | [TraverseTrackCollisionGeometry](src/drafts/trackcollisiongeometry.c)     | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
+| [UpdateTrackPickup](src/drafts/trackpickup.c)                             | `0x800a01d8` | 90.78%              | 2244           | 2260           | No          |
 | [RenderScreenTransitionPattern](src/drafts/transitionpattern.c)           | `0x800d8660` | 96.45%              | 3936           | 3884           | No          |
 | [UpdateTrackTripwireTrap](src/drafts/tripwire.c)                          | `0x800d2d5c` | 96.43%              | 2644           | 2628           | No          |
 | [TestTwoSidedTrackTriangleCrossings](src/drafts/twosidedcollision.c)      | `0x800b090c` | 93.27%              | 2528           | 2556           | No          |

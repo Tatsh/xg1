@@ -85,7 +85,7 @@ add_library(xg1_sn64 OBJECT common/matrixpack.c common/pooledshots.c common/weap
                            drafts/raceworker.c drafts/resultsinit.c drafts/resultsmodel.c
                            drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c
                            drafts/segmentcollision.c drafts/selectionpanel.c
-                           drafts/trackcollisiongeometry.c
+                           drafts/trackcollisiongeometry.c drafts/trackpickup.c
                            drafts/textracehud.c
                            drafts/transitionpattern.c drafts/tripwire.c drafts/twosidedcollision.c
                            drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
@@ -107,7 +107,7 @@ if(CMAKE_CROSSCOMPILING)
   target_compile_options(xg1_sn64 PRIVATE -mcpu=4000 -fforce-addr)
   set_source_files_properties(drafts/followcamera.c drafts/racerai.c drafts/racerphysics.c
                               drafts/raceviewport.c drafts/weaponupdate.c drafts/weaponprojectile.c
-                              drafts/beamemitter.c drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/chaseformation.c drafts/tripwire.c
+                              drafts/beamemitter.c drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/chaseformation.c drafts/trackpickup.c drafts/tripwire.c
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(drafts/textracehud.c PROPERTIES COMPILE_OPTIONS
     "-ffast-math;-fno-expensive-optimizations")
@@ -124,7 +124,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/raceworker.c drafts/resultsinit.c drafts/resultsmodel.c
                       drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c
                       drafts/segmentcollision.c drafts/selectionpanel.c
-                      drafts/trackcollisiongeometry.c
+                      drafts/trackcollisiongeometry.c drafts/trackpickup.c
                       drafts/textracehud.c
                       drafts/transitionpattern.c drafts/tripwire.c drafts/twosidedcollision.c
                       drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c

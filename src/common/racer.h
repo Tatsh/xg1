@@ -3,6 +3,7 @@
 
 #include "lighting.h"
 #include "scenebillboard.h"
+#include "trackpickup.h"
 #include "ultratypes.h"
 
 enum { RACER_WEAPON_MOUNT_COUNT = 5 };
@@ -23,12 +24,6 @@ typedef struct {
     s32 kind;
     u32 contactKindMask;
 } RacerMovementContactCandidate;
-
-/* shortcut: incomplete pickup prefix, extend before allocating or traversing pickups. */
-typedef struct {
-    u8 unrecovered00[0xc4]; /* +0x00 */
-    f32 trackSideOffset;
-} TrackPickupPrefixCandidate;
 
 typedef struct {
     f32 position[3];
@@ -88,7 +83,7 @@ typedef struct {
     u8 unrecoveredRaceStateAfterPortalProgress[0xc];         /* +0x664 */
     s32 nearbyPickupCount;                                   /* +0x670 */
     f32 nearbyPickupDistances[4];                            /* +0x674 */
-    TrackPickupPrefixCandidate *nearbyPickups[4];            /* +0x684 */
+    TrackPickupCandidate *nearbyPickups[4];                  /* +0x684 */
     u8 unknownRaceStateAfterPickups[0x18];                   /* +0x694 */
     f32 screenFlashIntensity;
     f32 screenFlashDelayFrames;
