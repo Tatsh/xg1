@@ -345,7 +345,9 @@ segmentcollision
 selectionpanel
 seqfilenew
 seqgetloc
+seqp
 seqpostnext
+seqpstoposc
 seqsectoticks
 seqsetloc
 serialevent

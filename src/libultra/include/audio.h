@@ -257,7 +257,9 @@ enum {
     AL_SEQP_SEQ_EVT = 13,
     AL_SEQP_BANK_EVT = 14,
     AL_SEQP_PLAY_EVT = 15,
-    AL_SEQP_STOPPING_EVT = 17
+    AL_SEQP_STOPPING_EVT = 17,
+    AL_TREM_OSC_EVT = 22,
+    AL_VIB_OSC_EVT = 23
 };
 
 enum {
@@ -471,6 +473,11 @@ s32 __vsDelta(ALSequenceVoice *voice, s32 currentMicroseconds);
 
 /** @ghidraAddress USA: 0x8008282c */
 void __seqpReleaseVoice(ALSeqPlayer *player, ALVoice *voice, s32 microseconds);
+
+enum { AL_OSC_TREMOLO = 1, AL_OSC_VIBRATO = 2 };
+
+/** @ghidraAddress USA: 0x80083c30 */
+void __seqpStopOsc(ALSeqPlayer *player, ALSequenceVoice *voice);
 
 #define AL_PAN_LEFT 0
 #define AL_PAN_CENTER 64

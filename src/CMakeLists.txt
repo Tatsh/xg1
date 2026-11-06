@@ -158,7 +158,8 @@ set(ido_sources drafts/cspmidimsg.c libultra/audio/allocparam.c libultra/audio/a
                 libultra/audio/savenew.c libultra/audio/saveparam.c libultra/audio/savepull.c
                 libultra/audio/seqfilenew.c libultra/audio/setchannelinstrument.c
                 libultra/audio/seqgetloc.c libultra/audio/seqpostnext.c
-                libultra/audio/seqsetloc.c libultra/audio/seqsectoticks.c libultra/audio/sndpallocate.c
+                libultra/audio/seqsetloc.c libultra/audio/seqsectoticks.c
+                libultra/audio/seqpstoposc.c libultra/audio/sndpallocate.c
                 libultra/audio/cseqsectoticks.c
                 libultra/audio/sndpdeallocate.c libultra/audio/sndpgetstate.c
                 libultra/audio/sndpplay.c
@@ -236,6 +237,7 @@ set_source_files_properties(drafts/cspmidimsg.c libultra/audio/allocparam.c libu
                             libultra/audio/cseqgetloc.c libultra/audio/cseqsetloc.c
                             libultra/audio/setchannelinstrument.c
                             libultra/audio/seqsetloc.c libultra/audio/seqpostnext.c
+                            libultra/audio/seqpstoposc.c
                             libultra/audio/sndpsetpriority.c
                             libultra/audio/sndpallocate.c libultra/audio/sndpdeallocate.c
                             libultra/audio/sndpgetstate.c

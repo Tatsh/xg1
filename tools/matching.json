@@ -493,6 +493,9 @@
   "src/libultra/audio/seqpostnext.c": {
     "__postNextSeqEvent": "0x80082a70"
   },
+  "src/libultra/audio/seqpstoposc.c": {
+    "__seqpStopOsc": "0x80083c30"
+  },
   "src/libultra/audio/seqsectoticks.c": {
     "alSeqSecToTicks": "0x80084268"
   },
