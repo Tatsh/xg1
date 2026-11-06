@@ -1,5 +1,7 @@
 #include "weaponupdate.h"
 
+#include "portal.h"
+
 /*
  * @ghidraAddress USA: 0x800c6978
  * @stub
@@ -438,10 +440,10 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                 case 32:
                     controller->phase = WEAPON_UPDATE_ACTIVE;
                     controller->transitionWeight = 0;
-                    if (racer->unrecoveredStoredTrackProgress != -1) {
-                        racer->unrecoveredStoredTrackProgress = -1;
+                    if (racer->storedPortalProgress != PORTAL_RETURN_DISABLED) {
+                        racer->storedPortalProgress = PORTAL_RETURN_DISABLED;
                     } else {
-                        racer->unrecoveredStoredTrackProgress = racer->trackProbe.path.progress;
+                        racer->storedPortalProgress = racer->trackProbe.path.progress;
                     }
                     break;
                 case 1:

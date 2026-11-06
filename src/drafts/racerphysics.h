@@ -6,6 +6,7 @@
 #include "racer.h"
 #include "random.h"
 #include "scene.h"
+#include "trackpath.h"
 #include "vector.h"
 
 typedef struct RacerTriangleParticleEmitter RacerTriangleParticleEmitter;
@@ -30,23 +31,6 @@ typedef struct {
 
 /** @ghidraAddress USA: 0x800956d8 */
 extern RacerPhysicsInputMapping g_adRacerInputMappings[4];
-
-typedef struct {
-    s32 activeSample;
-    s32 nodeIndices[2];
-    f32 samplePositions[2][3];          /* +0xc */
-    f32 sampleSideOffsets[2];           /* +0x24 */
-    f32 sampleSegmentFractions[2];      /* +0x2c */
-    f32 sampleLongitudinalDistances[2]; /* +0x34 */
-    f32 sampleUpVectors[2][3];          /* +0x3c */
-    f32 initialPosition[3];             /* +0x54 */
-    f32 sampleLateralDirections[2][3];
-    f32 sideWidths[2]; /* +0x78 */
-    f32 sampleDirections[2][3];
-    s32 progress;
-    s32 transitionNodeIndex; /* +0x9c */
-    u16 branchAttributes[2]; /* +0xa0 */
-} TrackPathProbeCandidate;
 
 typedef struct {
     s32 position[3];
@@ -100,7 +84,7 @@ typedef struct {
     f32 rearRenderHeight;
 } RacerPhysicsModelCandidate;
 
-typedef struct {
+typedef struct RacerPhysicsStateCandidate {
     f32 position[3];
     u8 unknown[0x24];                 /* +0xc */
     Mtx cameraOrientation;            /* +0x30 */
@@ -168,7 +152,8 @@ typedef struct {
     RacerMovementContactCandidate cachedRearTrackContact;    /* +0x638 */
     s32 frontContactFrames;                                  /* +0x658 */
     s32 rearContactFrames;                                   /* +0x65c */
-    u8 unrecoveredCollisionState[0xc];                       /* +0x660 */
+    s32 storedPortalProgress;                                /* +0x660 */
+    u8 unrecoveredCollisionState[8];                         /* +0x664 */
     s32 lastCollisionSoundTick;                              /* +0x66c */
     s32 nearbyPickupCount;                                   /* +0x670 */
     f32 nearbyPickupDistances[4];                            /* +0x674 */

@@ -76,7 +76,7 @@ typedef struct {
     RacerMovementContactCandidate cachedRearTrackContact;  /* +0x638 */
     s32 frontContactFrames;                                /* +0x658 */
     s32 rearContactFrames;                                 /* +0x65c */
-    s32 unrecoveredStoredTrackProgress;                    /* +0x660 */
+    s32 storedPortalProgress;                              /* +0x660 */
     u8 unrecoveredCollisionState[8];                       /* +0x664 */
     s32 lastCollisionSoundTick;                            /* +0x66c */
     s32 nearbyPickupCount;                                 /* +0x670 */

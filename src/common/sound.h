@@ -73,6 +73,9 @@ void SetSoundEffectUserData(s32 identifier, u32 userData1, u32 userData2);
 /** @ghidraAddress USA: 0x8005ac6c */
 void UpdateObjectEngineSfx(void *object);
 
+/** @ghidraAddress USA: 0x8005abe4 */
+void UpdateObjectProxSfx(s32 sample, f32 position[3], s32 *soundHandle);
+
 /** @ghidraAddress USA: 0x80095d24 */
 extern s32 g_nMusicPlaybackControllerState;
 

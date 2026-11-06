@@ -6,6 +6,9 @@
 /** @ghidraAddress USA: 0x801807cc */
 extern s32 g_nCombatEffectRemovalRequested;
 
+/** @ghidraAddress USA: 0x8017b000 */
+extern void *g_pActiveCombatEffects;
+
 /**
  * The direction vector occupies elements one through three.
  * @ghidraAddress USA: 0x800b6a90

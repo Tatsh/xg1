@@ -14,6 +14,11 @@
     "function": "LoadLevelResources",
     "rodata_address": "0x8004ba98"
   },
+  "src/drafts/portaltransit.c": {
+    "address": "0x800d5b00",
+    "function": "UpdatePortalTransitState",
+    "rodata_address": "0x8009de08"
+  },
   "src/drafts/postraceresults.c": {
     "address": "0x800ec31c",
     "function": "RenderPostRaceResultsScreen",

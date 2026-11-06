@@ -67,7 +67,9 @@ typedef struct {
     s32 racePosition;                                        /* +0x5f4 */
     s32 lapProgressOrderIndex;                               /* +0x5f8 */
     s32 aiPassSide;                                          /* +0x5fc */
-    u8 unknownRaceStateBeforePickups[0x70];                  /* +0x600 */
+    u8 unrecoveredRaceStateBeforePortalProgress[0x60];       /* +0x600 */
+    s32 storedPortalProgress;                                /* +0x660 */
+    u8 unrecoveredRaceStateAfterPortalProgress[0xc];         /* +0x664 */
     s32 nearbyPickupCount;                                   /* +0x670 */
     f32 nearbyPickupDistances[4];                            /* +0x674 */
     TrackPickupPrefixCandidate *nearbyPickups[4];            /* +0x684 */

@@ -63,7 +63,8 @@ def main():
   preprocess = command.copy()
   preprocess[preprocess.index('-c')] = '-E'
   preprocess[output_index] = str(ROOT / intermediate)
-  subprocess.run([*preprocess, '-P'], check=True, env=environment)
+  # SN64 uses unsigned int for sizeof; GCC's generic header fallback uses unsigned long.
+  subprocess.run([*preprocess, '-D__SIZE_TYPE__=unsigned int', '-P'], check=True, env=environment)
   wibo = ROOT / '.wiswa-ci/toolchains/host/wibo-1.2.0'
   sn64 = ROOT / '.wiswa-ci/toolchains/sn64-0001-probe'
   options = [item for item in command[1:]

@@ -117,6 +117,7 @@ gamesave
 getthreadpri
 gettime
 ghidra
+ginclude
 globl
 gpack
 gprof
@@ -235,6 +236,7 @@ pirawread
 pirelaccess
 polef
 popmtx
+portaltransit
 postraceresults
 preapproved
 progbits
