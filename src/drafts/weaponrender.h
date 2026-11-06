@@ -87,17 +87,11 @@ extern const f32 g_flWeaponAimedNegativePivotZ;
 /** @ghidraAddress USA: 0x8009db90 */
 extern const f32 g_flWeaponAimedGlowScale;
 
-/** @ghidraAddress USA: 0x801755a4 */
-extern s32 g_nSceneMatrixCount;
-
 /** @ghidraAddress USA: 0x80056b40 */
 extern s32 InterpolateIntegersFixed12(s32 first, s32 second, s32 weight);
 
 /** @ghidraAddress USA: 0x80054c54 */
 extern void MultiplyMatrices4x4AliasSafe(f32 first[4][4], f32 second[4][4], f32 result[4][4]);
-
-/** @ghidraAddress USA: 0x80054c08 */
-extern void BuildScaleMatrix4x4(f32 matrix[4][4], f32 x, f32 y, f32 z);
 
 /** @ghidraAddress USA: 0x8010a010 */
 extern Gfx g_adWeaponRenderSetup[];

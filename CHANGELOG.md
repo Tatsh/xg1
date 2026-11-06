@@ -4,6 +4,7 @@
 
 ### Added
 
+- Exact 3,368-byte pooled racer shot renderer and its 52-byte literal pool.
 - Reconstructed eighteen racer model ROM descriptors with exact data-byte verification.
 - Recovered ROM asset sizes and embedded relocation-header offsets in shared descriptor types.
 - Reconstructed lighting and material colour wave constants for the vehicle preview.

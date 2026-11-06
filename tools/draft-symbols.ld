@@ -387,7 +387,6 @@ PROVIDE(g_flWeaponSpinningPivotZ = 0x8009db40);
 PROVIDE(g_flWeaponTipPivotY = 0x8009d9b4);
 PROVIDE(g_flWeaponTipPivotZ = 0x8009d9b8);
 PROVIDE(g_flWeaponTwinScale = 0x8009da28);
-PROVIDE(g_nSceneMatrixCount = 0x801755a4);
 PROVIDE(g_adPhysicsTrackRecords = 0x801676e0);
 PROVIDE(g_adRaceFinishRecords = 0x80168a98);
 PROVIDE(g_adRacerPhysicsStates = 0x80163130);

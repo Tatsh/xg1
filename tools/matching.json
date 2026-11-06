@@ -167,6 +167,9 @@
     "ReadPackedGeometryDecodedByte": "0x8004f850",
     "ReadPackedGeometryDecodedWord": "0x8004f870"
   },
+  "src/common/pooledshots.c": {
+    "RenderPooledRacerShots": "0x800c2fe0"
+  },
   "src/common/portal.c": {
     "UpdateTrackPortalEndpoint": "0x800d58d8"
   },

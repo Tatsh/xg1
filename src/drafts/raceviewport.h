@@ -61,8 +61,6 @@ extern RaceViewportCameraCandidate g_adRaceViewportCameras[];
 extern RaceViewportRectangleCandidate g_adRaceViewportRectangles[];
 /** @ghidraAddress USA: 0x80095690 */
 extern s32 g_nViewportMatrixBank;
-/** @ghidraAddress USA: 0x801755a4 */
-extern s32 g_nSceneMatrixCount;
 /** @ghidraAddress USA: 0x8015d730 */
 extern Mtx g_adViewportIdentityMatrix;
 /** @ghidraAddress USA: 0x8015d770 */

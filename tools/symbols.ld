@@ -1,4 +1,19 @@
 /* Addresses recovered from the USA ROM disassembly. */
+g_sRacerShotPool = 0x801827D8;
+g_nSceneMatrixCount = 0x801755A4;
+g_sRacerBeamPool = 0x801806F8;
+g_adRacerShotBaseSetup = 0x80109678;
+g_adRacerShotLargeMeshSetup = 0x801097B8;
+g_adRacerShotSmallMeshSetup = 0x80109840;
+g_adRacerBeamSetup = 0x801096E8;
+g_adRacerShotImpactSetup = 0x80109750;
+g_adRacerShotLargeMesh = 0x8010B220;
+g_adRacerShotSmallMesh = 0x8010B1C0;
+g_adRacerBeamMesh = 0x80139728;
+g_apRacerShotImpactTextureSetup = 0x80109B68;
+g_abRacerShotImpactTextureGroups = 0x80109B80;
+g_abRacerShotImpactAlpha = 0x80109B94;
+g_apRacerShotImpactMeshes = 0x80109BA8;
 PROVIDE(g_flMatrixFloatToFixedScale = 0x8004BC74);
 g_flDegenerateCrossProductX = 0x8004BC78;
 g_bControllerChannelCount = 0x80160909;
@@ -234,6 +249,9 @@ PROVIDE(g_pDiskInterruptHandle = 0x80161E9C);
 g_pRegisteredPiHandleList = 0x8009B7F4;
 
 SECTIONS {
+  .rdata.pooledshots 0x8009CC54 : SUBALIGN(4) {
+    *pooledshots.c.obj(.rdata)
+  }
   .rodata.resampleparam 0x8004CF28 : SUBALIGN(4) {
     *libultra_audio_resampleparam.c.o(.rodata)
   }
@@ -253,6 +271,9 @@ SECTIONS {
 
 ASSERT(SIZEOF(.rodata.resampleparam) == 0 || SIZEOF(.rodata.resampleparam) == 48,
        "Resampler parameter table section extent differs");
+
+ASSERT(SIZEOF(.rdata.pooledshots) == 0 || SIZEOF(.rdata.pooledshots) == 52,
+       "Racer shot renderer literal section extent differs");
 
 ASSERT(g_piCartridgeHandle == 0x80161DA8, "Cartridge PI handle address differs");
 ASSERT(g_piDiskDriveHandle == 0x80161E28, "Disk PI handle address differs");

@@ -43,6 +43,9 @@ extern SceneMatrixPair *g_pSceneMatrixBufferBase;
 /** @ghidraAddress USA: 0x80175c88 */
 extern SceneMatrixPair *g_pSceneMatrixBuffer;
 
+/** @ghidraAddress USA: 0x801755a4 */
+extern s32 g_nSceneMatrixCount;
+
 /** @ghidraAddress USA: 0x8004eabc */
 void AllocateSceneMatrixBuffer(void);
 

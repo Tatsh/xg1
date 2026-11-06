@@ -72,7 +72,7 @@ endif()
 target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 
-add_library(xg1_sn64 OBJECT common/matrixpack.c common/weapondisplacement.c
+add_library(xg1_sn64 OBJECT common/matrixpack.c common/pooledshots.c common/weapondisplacement.c
                            drafts/fadingracestatus.c drafts/followcamera.c drafts/levelresources.c
                            drafts/portaltransit.c drafts/postraceresults.c
                            drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
@@ -92,7 +92,7 @@ if(CMAKE_CROSSCOMPILING)
                               drafts/raceviewport.c drafts/weaponupdate.c drafts/weaponprojectile.c
                               drafts/portaltransit.c
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_property(SOURCE common/matrixpack.c common/weapondisplacement.c
+  set_property(SOURCE common/matrixpack.c common/pooledshots.c common/weapondisplacement.c
                       drafts/fadingracestatus.c drafts/followcamera.c drafts/levelresources.c
                       drafts/portaltransit.c drafts/postraceresults.c
                       drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
