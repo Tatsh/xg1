@@ -27,8 +27,19 @@ typedef union Vtx {
     u64 forceStructureAlignment;
 } Vtx;
 
+typedef struct {
+    s16 vscale[4];
+    s16 vtrans[4];
+} Vp_t;
+
+typedef union {
+    Vp_t vp;
+    u64 forceStructureAlignment[2];
+} Vp;
+
 #define NUMLIGHTS_7 7
 #define G_MOVEMEM 0x03
+#define G_MV_VIEWPORT 0x80
 #define G_MOVEWORD 0xBC
 #define G_MV_L0 0x86
 #define G_MV_LOOKATX 0x84
@@ -589,6 +600,13 @@ typedef struct {
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = ((u32)G_MOVEWORD << 24) | (G_MWO_NUMLIGHT << 8) | G_MW_NUMLIGHT;            \
         _g->words.w1 = NUML(count);                                                                \
+    }
+
+#define gSPViewport(packet, viewport)                                                              \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_MOVEMEM << 24) | ((u32)G_MV_VIEWPORT << 16) | sizeof(Vp);           \
+        _g->words.w1 = (u32)(unsigned long)(viewport);                                             \
     }
 
 #define gSPMatrix(packet, matrix, parameters)                                                      \

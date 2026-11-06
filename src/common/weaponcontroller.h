@@ -15,7 +15,7 @@ typedef struct {
     u32 flags;
     Lights7 lightSets[2];
     s32 ambientPlaneIndex;
-    u8 unrecoveredLightBookkeeping[4]; /* +0x11c */
+    s32 frameParity; /* +0x11c */
     s32 lightCounts[2];
     RacerState *racer;
     f32 deploymentOffset[3];

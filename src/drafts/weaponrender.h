@@ -87,12 +87,6 @@ extern const f32 g_flWeaponAimedNegativePivotZ;
 /** @ghidraAddress USA: 0x8009db90 */
 extern const f32 g_flWeaponAimedGlowScale;
 
-/** @ghidraAddress USA: 0x800a1d9c */
-extern void InterpolateTrackAmbientColorAtPosition(void *lighting, f32 x, f32 y, f32 z, s32 flags);
-
-/** @ghidraAddress USA: 0x800a13e8 */
-extern void SelectStrongestLocalPointLights(void *lighting, f32 x, f32 y, f32 z);
-
 /** @ghidraAddress USA: 0x801755a4 */
 extern s32 g_nSceneMatrixCount;
 

@@ -237,6 +237,7 @@ psyq
 pycache
 pyelftools
 pylock
+racehud
 racemodeselection
 racerai
 raceresults

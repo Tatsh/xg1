@@ -4,8 +4,6 @@
 #include "io.h"
 #include "raceviewport.h"
 
-/** @ghidraAddress USA: 0x8009567c */
-extern s32 g_nSplitScreenLayout;
 /** @ghidraAddress USA: 0x80106dd8 */
 extern const u8 g_abCameraViewportKinds[7][4];
 

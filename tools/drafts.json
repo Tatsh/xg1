@@ -14,6 +14,11 @@
     "function": "RenderPostRaceResultsScreen",
     "rodata_address": "0x8009e7a8"
   },
+  "src/drafts/racehud.c": {
+    "address": "0x8006dc64",
+    "function": "RenderRaceHudForViewportLayout",
+    "rodata_address": "0x8004c480"
+  },
   "src/drafts/racerai.c": {
     "address": "0x800acca4",
     "function": "GenerateRacerAiInput",
