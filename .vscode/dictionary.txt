@@ -349,6 +349,7 @@ segmentcollision
 selectionpanel
 seqfilenew
 seqgetloc
+seqmidimsg
 seqp
 seqpostnext
 seqpstoposc

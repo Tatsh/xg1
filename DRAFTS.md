@@ -57,6 +57,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderScaledTiledSpriteFrame](src/drafts/scaledsprite.c)                 | `0x80064c94` | 100.00%             | 5028           | 5028           | Yes         |
 | [ResolveSegmentAgainstTrackTriangleList](src/drafts/segmentcollision.c)   | `0x800afb14` | 96.01%              | 2616           | 2640           | No          |
 | [UpdateVehicleSelectionPanel](src/drafts/selectionpanel.c)                | `0x800e289c` | 93.72%              | 4780           | 4804           | No          |
+| [HandleStandardSequenceMidiMessage](src/drafts/seqmidimsg.c)              | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |
+| [HandleStandardSequencePlayerEvents](src/drafts/seqmidimsg.c)             | `0x8008360c` | 92.01%              | 1572           | 1556           | No          |
 | [RenderStaggeredShockwaveBurst](src/drafts/shockwaveburst.c)              | `0x800b8424` | 98.09%              | 2316           | 2304           | No          |
 | [HandleTextEntryFieldWidget](src/drafts/textentrywidget.c)                | `0x800dc724` | 95.78%              | 2244           | 2244           | No          |
 | [DrawTextRaceHudAndOverlays](src/drafts/textracehud.c)                    | `0x800c1c14` | 90.45%              | 2416           | 2416           | No          |

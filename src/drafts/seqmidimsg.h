@@ -1,0 +1,32 @@
+#ifndef XG1_SEQMIDIMSG_DRAFT_H
+#define XG1_SEQMIDIMSG_DRAFT_H
+
+#include "audio.h"
+
+#define SEQP_DEFAULT_MICROSECONDS_PER_QUARTER_NOTE 500000.0f
+
+enum {
+    SEQP_DEFAULT_MICROSECONDS_PER_TICK = 488,
+    SEQP_MINIMUM_ENVELOPE_RAMP_MICROSECONDS = 1000,
+    SEQP_STOP_RELEASE_MICROSECONDS = 50000,
+    SEQP_STOP_EVENT_DELAY = 0x7fffffff,
+    SEQP_PHASE_ATTACK = 0,
+    SEQP_PHASE_DECAY = 1,
+    SEQP_PHASE_NOTE_ON = 0,
+    SEQP_PHASE_SUSTAIN = 2,
+    SEQP_PHASE_RELEASE = 3,
+    SEQP_PHASE_SUSTAIN_RELEASE = 4,
+    SEQP_SUSTAIN_THRESHOLD = 64,
+    SEQP_PITCH_BEND_CENTER = 8192,
+    SEQP_PITCH_BEND_MSB_SHIFT = 7,
+    SEQP_CENTS_PER_SEMITONE = 100
+};
+
+/**
+ * @stub
+ * The private MIDI handler and original unit layout remain unfinished.
+ * @ghidraAddress USA: 0x8008360c
+ */
+s32 HandleStandardSequencePlayerEvents(void *clientData);
+
+#endif

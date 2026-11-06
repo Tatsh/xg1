@@ -134,7 +134,8 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 add_dependencies(xg1 xg1_sn64)
 
-set(ido_sources drafts/cspmidimsg.c libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/audio/auxbuspull.c
+set(ido_sources drafts/cspmidimsg.c drafts/seqmidimsg.c libultra/audio/allocparam.c
+                libultra/audio/auxbusnew.c libultra/audio/auxbuspull.c
                 libultra/audio/busparam.c
                 libultra/audio/close.c libultra/audio/copy.c
                 libultra/audio/cspplay.c libultra/audio/csppostnext.c
@@ -279,6 +280,7 @@ set_source_files_properties(libultra/audio/cspsetbank.c libultra/audio/cspsetchl
                             PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 set_source_files_properties(libultra/audio/synfreevoice.c libultra/audio/fxlowpass.c
                             drafts/cspmidimsg.c
+                            drafts/seqmidimsg.c
                             libultra/audio/auxbuspull.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 set_source_files_properties(libultra/libc/ldiv.c PROPERTIES XG1_IDO_OPTIMIZATION -O3)

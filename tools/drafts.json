@@ -189,6 +189,14 @@
     "function": "UpdateVehicleSelectionPanel",
     "rodata_address": "0x8009e334"
   },
+  "src/drafts/seqmidimsg.c": {
+    "functions": {
+      "HandleStandardSequenceMidiMessage": "0x80082dec",
+      "HandleStandardSequencePlayerEvents": "0x8008360c"
+    },
+    "rodata_address": "0x8004cc08",
+    "text_address": "0x80082dec"
+  },
   "src/drafts/shockwaveburst.c": {
     "address": "0x800b8424",
     "function": "RenderStaggeredShockwaveBurst",

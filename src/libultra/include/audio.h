@@ -211,6 +211,12 @@ typedef struct {
     u8 priority;
 } ALSequenceChannelPriorityPayload;
 
+typedef struct {
+    ALSeqMarker *start;
+    ALSeqMarker *end;
+    s32 count;
+} ALSequenceLoopPayload;
+
 typedef union {
     f32 pitch;
     s16 volume;
@@ -229,8 +235,10 @@ typedef union {
     ALSequenceVoiceRampPayload voiceRamp;
     ALSequenceOscillatorPayload oscillator;
     ALSequenceChannelPriorityPayload channelPriority;
+    ALSequenceLoopPayload loop;
     ALBank *bank;
     ALCSeq *sequence;
+    ALSeq *standardSequence;
     ALVoice *noteEndVoice;
     s16 volume;
     ALSoundEventPayload sound;
@@ -260,6 +268,7 @@ enum {
     AL_SEQP_META_EVT = 7,
     AL_SEQP_API_EVT = 9,
     AL_SEQP_VOL_EVT = 10,
+    AL_SEQP_LOOP_EVT = 11,
     AL_SEQP_PRIORITY_EVT = 12,
     AL_SEQP_SEQ_EVT = 13,
     AL_SEQP_BANK_EVT = 14,
@@ -272,6 +281,32 @@ enum {
     AL_CSP_NOTEOFF_EVT = 21,
     AL_TREM_OSC_EVT = 22,
     AL_VIB_OSC_EVT = 23
+};
+
+enum {
+    AL_MIDI_ChannelMask = 0x0f,
+    AL_MIDI_StatusMask = 0xf0,
+    AL_MIDI_NoteOff = 0x80,
+    AL_MIDI_NoteOn = 0x90,
+    AL_MIDI_PolyKeyPressure = 0xa0,
+    AL_MIDI_ControlChange = 0xb0,
+    AL_MIDI_ProgramChange = 0xc0,
+    AL_MIDI_ChannelPressure = 0xd0,
+    AL_MIDI_PitchBendChange = 0xe0,
+    AL_MIDI_VOLUME_CTRL = 7,
+    AL_MIDI_PAN_CTRL = 10,
+    AL_MIDI_PRIORITY_CTRL = 16,
+    AL_MIDI_FX_CTRL_0 = 20,
+    AL_MIDI_FX_CTRL_1 = 21,
+    AL_MIDI_FX_CTRL_2 = 22,
+    AL_MIDI_FX_CTRL_3 = 23,
+    AL_MIDI_FX_CTRL_4 = 24,
+    AL_MIDI_FX_CTRL_5 = 25,
+    AL_MIDI_FX_CTRL_6 = 26,
+    AL_MIDI_FX_CTRL_7 = 27,
+    AL_MIDI_SUSTAIN_CTRL = 64,
+    AL_MIDI_FX1_CTRL = 91,
+    AL_MIDI_FX3_CTRL = 93
 };
 
 enum {
@@ -394,6 +429,12 @@ void __postNextSeqEvent(ALSeqPlayer *player);
 
 /** @ghidraAddress USA: 0x800843a0 */
 s32 alSeqNextDelta(ALSeq *sequence, s32 *deltaTicks);
+
+/** @ghidraAddress USA: 0x80083fc4 */
+void alSeqNextEvent(ALSeq *sequence, ALAudioEvent *event);
+
+/** @ghidraAddress USA: 0x80082b4c */
+void __handleMetaMsg(ALAudioEvent *event, ALSeqPlayer *player);
 
 /** @ghidraAddress USA: 0x80080cac */
 char __alCSeqNextDelta(ALCSeq *sequence, s32 *deltaTicks);
