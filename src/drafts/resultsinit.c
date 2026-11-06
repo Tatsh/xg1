@@ -138,7 +138,7 @@ void InitializePostRaceResultsScreen(void *context) {
             for (index = 0; index < g_nPostRaceResultCount; index++) {
                 if (g_pPostRaceResults[index].profile->humanControlled) {
                     g_nPostRaceProgressionPortrait =
-                        g_pPostRaceResults[index].profile->portraitIndex;
+                        g_pPostRaceResults[index].profile->vehicleIndex;
                     if (g_pPostRaceResults[index].profile->points >= g_nPostRaceTargetPoints) {
                         g_nPostRaceCanContinue = 1;
                         break;
@@ -154,7 +154,7 @@ void InitializePostRaceResultsScreen(void *context) {
             g_nPostRaceCanContinue = 0;
             for (index = 0; index < 3; index++) {
                 if (g_adRankedPostRaceResults[index]->profile->humanControlled) {
-                    if (g_adRankedPostRaceResults[index]->profile->portraitIndex >= 8) {
+                    if (g_adRankedPostRaceResults[index]->profile->vehicleIndex >= 8) {
                         g_nPostRaceUnlockTextId = 204;
                         g_nPostRaceUnlockKind = 4;
                         for (cheatCount = 0; g_adCheatCodeNames[cheatCount]; cheatCount++) {
@@ -217,7 +217,7 @@ void InitializePostRaceResultsScreen(void *context) {
                         }
                     }
                     g_nPostRaceProgressionPortrait =
-                        g_adRankedPostRaceResults[index]->profile->portraitIndex;
+                        g_adRankedPostRaceResults[index]->profile->vehicleIndex;
                     g_nPostRaceProgressionResult = index == 0 ? 2 : 1;
                     break;
                 }
@@ -520,7 +520,7 @@ void InitializePostRaceResultsScreen(void *context) {
     }
     if (g_nPostRaceResultCount < 5 && g_pPostRaceResults[0].profile->humanControlled) {
         g_pPostRaceResultsModel =
-            LoadPrimaryRacerModel_8004E380(g_pPostRaceResults[0].profile->portraitIndex);
+            LoadPrimaryRacerModel_8004E380(g_pPostRaceResults[0].profile->vehicleIndex);
     } else {
         g_pPostRaceResultsModel = 0;
     }

@@ -4,6 +4,21 @@
 #include "ultratypes.h"
 
 typedef struct {
+    s32 connected;
+    s32 stickY;
+    s32 stickX;
+    u32 heldButtons;
+    u32 pressedButtons;
+    u32 repeatedButtons;
+    u32 previousButtons;
+    s32 repeatTicks;
+    s32 stickRepeatTicks;
+} MenuControllerInput;
+
+/** @ghidraAddress USA: 0x80096198 */
+extern s32 g_nFrontendActiveControllerPort;
+
+typedef struct {
     void *descriptor;
     u32 flags;
     s32 updateFrameCount;

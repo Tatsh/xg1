@@ -298,6 +298,7 @@ sceneplaylist
 sceneplaylistrelease
 schemafile
 scorepickup
+selectionpanel
 seqfilenew
 seqgetloc
 seqpostnext

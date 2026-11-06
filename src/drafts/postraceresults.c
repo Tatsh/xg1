@@ -82,7 +82,7 @@ void RenderPostRaceResultsScreen(void *context) {
                 }
                 if (DrawAnimatedResultsCell(144,
                                             g_wResultsResourceHandle,
-                                            g_pPostRaceResults[row].profile->portraitIndex,
+                                            g_pPostRaceResults[row].profile->vehicleIndex,
                                             40,
                                             -24,
                                             4,
@@ -109,7 +109,7 @@ void RenderPostRaceResultsScreen(void *context) {
                 if (g_adPostRaceResultRowStyles[row] == POST_RACE_ROW_FINISH_TIMES) {
                     if (DrawAnimatedResultsCell(98,
                                                 g_wResultsResourceHandle,
-                                                g_pPostRaceResults[row].profile->portraitIndex,
+                                                g_pPostRaceResults[row].profile->vehicleIndex,
                                                 26,
                                                 -8,
                                                 4,
@@ -151,7 +151,7 @@ void RenderPostRaceResultsScreen(void *context) {
                     if (DrawAnimatedResultsCell(
                             144,
                             g_wResultsResourceHandle,
-                            g_adRankedPostRaceResults[row]->profile->portraitIndex,
+                            g_adRankedPostRaceResults[row]->profile->vehicleIndex,
                             40,
                             -24,
                             4,
@@ -182,7 +182,7 @@ void RenderPostRaceResultsScreen(void *context) {
                         RenderFormattedStyledText(
                             &g_pGraphicsCommandWriteCursor, "Cd", 0x808080, row + 1);
                     }
-                    portrait = g_pPostRaceResults[row].profile->portraitIndex;
+                    portrait = g_pPostRaceResults[row].profile->vehicleIndex;
                     if (!g_pPostRaceResults[row].profile->humanControlled) {
                         portrait += 10;
                     }
@@ -300,7 +300,7 @@ void RenderPostRaceResultsScreen(void *context) {
                         RenderFormattedStyledText(
                             &g_pGraphicsCommandWriteCursor, "Cd", 0x808080, row + 1);
                     }
-                    portrait = g_adRankedPostRaceResults[row]->profile->portraitIndex;
+                    portrait = g_adRankedPostRaceResults[row]->profile->vehicleIndex;
                     if (!g_adRankedPostRaceResults[row]->profile->humanControlled) {
                         portrait += 10;
                     }

@@ -18,11 +18,11 @@
 typedef struct {
     s32 points;
     s32 controllerIndex;
-    s32 portraitIndex;
+    s32 vehicleIndex;
     u8 finishPlaceCounts[8];
     u8 resultRating;
     char name[11];
-    u8 unrecovered20[4]; /* +0x20 */
+    s32 nameConfirmed; /* +0x20 */
     s32 humanControlled;
 } ResultsDriverProfilePrefixCandidate;
 
