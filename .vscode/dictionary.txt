@@ -317,6 +317,7 @@ sceneplaylist
 sceneplaylistrelease
 schemafile
 scorepickup
+segmentcollision
 selectionpanel
 seqfilenew
 seqgetloc
