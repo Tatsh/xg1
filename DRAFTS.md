@@ -18,6 +18,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [DeserializeGameSave](src/drafts/gamesaveread.c)                      | `0x80067710` | 97.81%              | 3152           | 3160           | No          |
 | [RunGameTaskScheduler](src/drafts/gamescheduler.c)                    | `0x80053978` | 91.57%              | 3308           | 3332           | No          |
 | [LoadLevelResources](src/drafts/levelresources.c)                     | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |
+| [RenderLensFlareSourceForView](src/drafts/lensflarerender.c)          | `0x800ff98c` | 91.09%              | 2812           | 2720           | No          |
 | [RenderModeCategoryPanel](src/drafts/modecategory.c)                  | `0x800de0c0` | 93.89%              | 2928           | 2912           | No          |
 | [UpdatePortalTransitState](src/drafts/portaltransit.c)                | `0x800d5b00` | 90.70%              | 3440           | 3476           | No          |
 | [RenderPostRaceResultsScreen](src/drafts/postraceresults.c)           | `0x800ec31c` | 90.28%              | 7888           | 7800           | No          |

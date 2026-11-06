@@ -752,3 +752,6 @@ PROVIDE(g_dwPendingInterfaceStringTableSelection = 0x800961a8);
 PROVIDE(g_apModeCategoryDecorations = 0x8010caa4);
 PROVIDE(g_wRaceModeSelectionItemSpriteHandle = 0x8017a9c0);
 PROVIDE(g_nExpandedModeCategory = 0x8017a9c8);
+PROVIDE(g_sLensFlareGhostAtlas = 0x8014f440);
+PROVIDE(g_abLensFlareHaloTextures = 0x8014f9d8);
+PROVIDE(g_adLensFlareHaloVertices = 0x8010e028);

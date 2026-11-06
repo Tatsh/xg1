@@ -24,6 +24,11 @@
     "function": "RunGameTaskScheduler",
     "rodata_address": "0x8004bb98"
   },
+  "src/drafts/lensflarerender.c": {
+    "address": "0x800ff98c",
+    "function": "RenderLensFlareSourceForView",
+    "rodata_address": "0x8009f07c"
+  },
   "src/drafts/levelresources.c": {
     "address": "0x8004f954",
     "function": "LoadLevelResources",

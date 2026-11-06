@@ -24,6 +24,7 @@ chnl
 cleargeometrymode
 colc
 color
+colored
 colors
 combateffect
 contaddresscrc
@@ -147,6 +148,7 @@ ldblk
 ldflags
 ldiv
 lensflare
+lensflarerender
 leodiskinit
 leoresume
 levelgeometry
@@ -456,6 +458,7 @@ xfmf
 xfml
 xrefs
 yscale
+zbuffer
 zizmor
 zmode
 zsrcsel
