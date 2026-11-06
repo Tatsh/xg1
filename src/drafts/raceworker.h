@@ -87,8 +87,6 @@ void ProcessRacerWeaponControls(RacerPhysicsInput *input,
                                 const RacerPhysicsInputMapping *mapping);
 /** @ghidraAddress USA: 0x800ac38c */
 void IntegrateRacerTrackConstrainedMotion(RacerPhysicsStateCandidate *racer);
-/** @ghidraAddress USA: 0x800b8d30 */
-void *CreateSpinningAreaBlast(f32 position[3], f32 direction[4], s32 unusedOpacity, s32 kind);
 /** @ghidraAddress USA: 0x800a521c */
 void UpdateRacerProgressRankings(void);
 /** @ghidraAddress USA: 0x8006a3d8 */

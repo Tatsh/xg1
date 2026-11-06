@@ -114,6 +114,11 @@
     "function": "RenderScreenTransitionPattern",
     "rodata_address": "0x8009df38"
   },
+  "src/drafts/tripwire.c": {
+    "address": "0x800d2d5c",
+    "function": "UpdateTrackTripwireTrap",
+    "rodata_address": "0x8009dc80"
+  },
   "src/drafts/vehiclepreview.c": {
     "address": "0x800e3b48",
     "function": "RenderVehicleSelectionModelPreview",

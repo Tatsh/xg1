@@ -15,4 +15,10 @@ extern void *g_pActiveCombatEffects;
  */
 s32 CreateAreaExplosionWithDebris(f32 position[3], f32 direction[4], s32 excludedMask, s32 kind);
 
+/**
+ * The direction vector occupies elements one through three.
+ * @ghidraAddress USA: 0x800b8d30
+ */
+s32 CreateSpinningAreaBlast(f32 position[3], f32 direction[4], s32 unusedOpacity, s32 kind);
+
 #endif

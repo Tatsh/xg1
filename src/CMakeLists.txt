@@ -82,7 +82,7 @@ add_library(xg1_sn64 OBJECT common/matrixpack.c common/pooledshots.c common/weap
                            drafts/raceprogressstrip.c
                            drafts/raceworker.c drafts/resultsinit.c drafts/scaledsprite.c
                            drafts/selectionpanel.c drafts/trackcollisiongeometry.c
-                           drafts/transitionpattern.c
+                           drafts/transitionpattern.c drafts/tripwire.c
                            drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
                            drafts/weaponprojectile.c)
 target_include_directories(xg1_sn64 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/common"
@@ -99,7 +99,7 @@ if(CMAKE_CROSSCOMPILING)
   target_compile_options(xg1_sn64 PRIVATE -mcpu=4000 -fforce-addr)
   set_source_files_properties(drafts/followcamera.c drafts/racerai.c drafts/racerphysics.c
                               drafts/raceviewport.c drafts/weaponupdate.c drafts/weaponprojectile.c
-                              drafts/portaltransit.c drafts/chaseformation.c
+                              drafts/portaltransit.c drafts/chaseformation.c drafts/tripwire.c
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_property(SOURCE common/matrixpack.c common/pooledshots.c common/weapondisplacement.c
                       drafts/areaexplosion.c
@@ -111,7 +111,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/raceprogressstrip.c
                       drafts/raceworker.c drafts/resultsinit.c drafts/scaledsprite.c
                       drafts/selectionpanel.c drafts/trackcollisiongeometry.c
-                      drafts/transitionpattern.c
+                      drafts/transitionpattern.c drafts/tripwire.c
                       drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
                       drafts/weaponprojectile.c
     APPEND PROPERTY OBJECT_DEPENDS
