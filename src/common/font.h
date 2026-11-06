@@ -8,6 +8,7 @@
 #define FONT_MIN_SHADOW_OFFSET 1
 #define FONT_MAX_SHADOW_OFFSET 3
 #define FONT_ALIGN_LEFT 2
+#define FONT_ALIGN_CENTER 0
 #define FONT_OPAQUE_ALPHA 0xff000000U
 
 /** @ghidraAddress USA: 0x80062fe8 */

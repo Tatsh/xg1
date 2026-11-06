@@ -86,6 +86,7 @@ evtqnew
 evtqnext
 extraout
 extremeg
+fadingracestatus
 fbcoef
 fccoef
 fcntl

@@ -12,6 +12,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 
 | Function                                                          | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ----------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
+| [DrawFadingRaceStatusPanel](src/drafts/fadingracestatus.c)        | `0x800bd038` | 94.83%              | 3652           | 3664           | No          |
 | [UpdateRacerFollowCamera](src/drafts/followcamera.c)              | `0x800a2e38` | 90.48%              | 8956           | 8920           | No          |
 | [LoadLevelResources](src/drafts/levelresources.c)                 | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |
 | [RenderPostRaceResultsScreen](src/drafts/postraceresults.c)       | `0x800ec31c` | 90.28%              | 7888           | 7800           | No          |

@@ -6,6 +6,7 @@
 #include "localization.h"
 #include "math.h"
 #include "menuquad.h"
+#include "pausemenu.h"
 #include "raceresults.h"
 #include "racerphysics.h"
 #include "resource.h"
@@ -119,8 +120,6 @@ s32 DrawAnimatedResultsCell(s32 width,
 void EndAnimatedResultsRow(void);
 /** @ghidraAddress USA: 0x800eaa80 */
 void DrawResultsPanelBorder(void);
-/** @ghidraAddress USA: 0x800bd038 */
-void DrawFadingRaceStatusPanel(s32 x, s32 y, s32 first, s32 second);
 
 #define RESULTS_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define RESULTS_MAX(a, b) ((a) > (b) ? (a) : (b))
