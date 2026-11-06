@@ -9,8 +9,6 @@ extern const u8 g_abCameraViewportKinds[7][4];
 
 /** @ghidraAddress USA: 0x80177248 */
 extern OSContPad g_adRacerControlInputs[4];
-/** @ghidraAddress USA: 0x800956ec */
-extern RacerPhysicsInputMapping g_adRacerInputMappings[4];
 
 /** @ghidraAddress USA: 0x800a2244 */
 void InterpolateTrackFogAtCamera(RaceViewportCameraCandidate *camera);

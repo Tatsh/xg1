@@ -24,8 +24,12 @@ typedef struct {
     u32 boostButtonMask;
     u32 primaryFireMask;
     u32 weaponFireMask;
-    u32 unrecoveredActionBindings[2]; /* +0x1c */
+    u32 racerLabelDisplayMask;        /* +0x1c */
+    u32 unrecoveredActionBindings[1]; /* +0x20 */
 } RacerPhysicsInputMapping;
+
+/** @ghidraAddress USA: 0x800956d8 */
+extern RacerPhysicsInputMapping g_adRacerInputMappings[4];
 
 typedef struct {
     s32 activeSample;
