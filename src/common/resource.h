@@ -32,6 +32,12 @@ extern u32 g_dwResourceArchiveEntryCount;
 /** @ghidraAddress USA: 0x80061128 */
 void InitializeMovableResourceHeap(void);
 
+/** @ghidraAddress USA: 0x80061220 */
+u16 AllocateMovableResourceHandle(u32 size);
+
+/** @ghidraAddress USA: 0x8006171c */
+u16 LoadResourceWithMovableHandle(u32 index);
+
 /** @ghidraAddress USA: 0x80061644 */
 s32 DecodeResourceIntoBuffer(u32 index, void *destination);
 

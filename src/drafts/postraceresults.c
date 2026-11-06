@@ -16,7 +16,7 @@ void RenderPostRaceResultsScreen(void *context) {
 
     RenderStandaloneSceneAnimationPlayback();
     if (g_nPostRaceResultsTick > 0) {
-        if (g_nPostRaceResultsModelVisible) {
+        if (g_pPostRaceResultsModel) {
             RenderRotatingResultsModelPreview();
             gSPMatrix(g_pGraphicsCommandWriteCursor++,
                       &g_sMenuOrthographicProjection,
@@ -28,7 +28,7 @@ void RenderPostRaceResultsScreen(void *context) {
                 gDPPipeSync(g_pGraphicsCommandWriteCursor++);
                 gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_XLU_SURF, G_RM_NOOP2);
                 gDPSetCombineMode(g_pGraphicsCommandWriteCursor++, G_CC_SHADE, G_CC_SHADE);
-                if (g_nPostRaceResultsHalfWidth) {
+                if (g_nPostRaceCanContinue) {
                     QueueMenuTexturedQuadXY(
                         &g_pGraphicsCommandWriteCursor,
                         0,

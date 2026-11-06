@@ -44,7 +44,8 @@ typedef struct {
     u8 unrecoveredRaceFlags[8];        /* +0x47c */
     s32 score;                         /* +0x484 */
     u32 raceEventFlags;                /* +0x488 */
-    u8 unrecoveredWeaponInputState[8]; /* +0x48c */
+    u8 unrecoveredWeaponInputState[4]; /* +0x48c */
+    s32 overtakeCount;                 /* +0x490 */
     f32 boostStrength;                 /* +0x494 */
     s32 availableBoostCharges;         /* +0x498 */
     s32 boostTimerCount;               /* +0x49c */

@@ -10,6 +10,9 @@
 #define FONT_ALIGN_LEFT 2
 #define FONT_OPAQUE_ALPHA 0xff000000U
 
+/** @ghidraAddress USA: 0x80062fe8 */
+u16 CalculateFontTextWidth(const u16 *text);
+
 /** @ghidraAddress USA: 0x80064404 */
 s32 RenderFormattedStyledText(Gfx **displayList, const char *format, ...);
 

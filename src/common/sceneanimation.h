@@ -3,6 +3,9 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x800f1fd4 */
+void LoadMenuSceneAnimation(u32 resourceIndex);
+
 typedef struct SceneAnimationState SceneAnimationState;
 typedef struct SceneAnimationData SceneAnimationData;
 

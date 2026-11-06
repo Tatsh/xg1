@@ -3,6 +3,9 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x80059170 */
+void RequestMusicTrack(s32 index);
+
 typedef struct SoundEffectSlot SoundEffectSlot;
 typedef s32 SoundEffectSlotCallback(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2);
 

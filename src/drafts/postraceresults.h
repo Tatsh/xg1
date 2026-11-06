@@ -18,7 +18,8 @@ typedef struct {
     s32 points;
     s32 controllerIndex;
     s32 portraitIndex;
-    u8 unrecovered0c[9]; /* +0x0c */
+    u8 finishPlaceCounts[8];
+    u8 resultRating;
     char name[11];
     u8 unrecovered20[4]; /* +0x20 */
     s32 humanControlled;
@@ -45,9 +46,9 @@ extern s32 g_nPostRaceResultCount;
 /** @ghidraAddress USA: 0x8017aad8 */
 extern s32 g_nPostRaceResultsTick;
 /** @ghidraAddress USA: 0x8017aab8 */
-extern s32 g_nPostRaceResultsModelVisible;
+extern void *g_pPostRaceResultsModel;
 /** @ghidraAddress USA: 0x8017ab2c */
-extern s32 g_nPostRaceResultsHalfWidth;
+extern s32 g_nPostRaceCanContinue;
 /** @ghidraAddress USA: 0x8017aaf0 */
 extern s16 g_adPostRaceResultRowStyles[8];
 /** @ghidraAddress USA: 0x8017ab10 */
