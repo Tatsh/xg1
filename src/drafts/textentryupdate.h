@@ -28,8 +28,6 @@ enum {
 #define TEXT_ENTRY_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define TEXT_ENTRY_MAX(a, b) ((a) > (b) ? (a) : (b))
 
-typedef void (*TextEntryCompletionCallback)(s32 accepted, void *context);
-
 /** @ghidraAddress USA: 0x8017a950 */
 extern u8 g_szTextEntryBuffer[TEXT_ENTRY_BUFFER_CAPACITY];
 /** @ghidraAddress USA: 0x8017a990 */

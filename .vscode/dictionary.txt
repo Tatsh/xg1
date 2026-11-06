@@ -219,6 +219,7 @@ minode
 mktemp
 modecategory
 modelview
+modeselection
 modifyvtx
 modulateia
 mpal

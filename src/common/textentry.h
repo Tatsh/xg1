@@ -5,6 +5,17 @@
 
 enum { TEXT_ENTRY_FULL_SCREEN_KEY_Y_OFFSET = 10, TEXT_ENTRY_FULL_SCREEN_CONTROL_Y_OFFSET = 16 };
 
+typedef void (*TextEntryCompletionCallback)(s32 accepted, void *context);
+
+/** @ghidraAddress USA: 0x800dcfe8 */
+void OpenTextEntryDialog(u32 promptTextId,
+                         u32 maximumLength,
+                         u8 *destination,
+                         void *context,
+                         TextEntryCompletionCallback callback,
+                         s32 fullScreen,
+                         const u16 *promptArgument);
+
 /** @ghidraAddress USA: 0x800db1b8 */
 void InitializeTextEntryKeyboard(void *context);
 

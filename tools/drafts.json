@@ -99,6 +99,11 @@
     "function": "RenderModeCategoryPanel",
     "rodata_address": "0x8009e220"
   },
+  "src/drafts/modeselection.c": {
+    "address": "0x800dd368",
+    "function": "UpdateRaceModeSelectionMenu",
+    "rodata_address": "0x8009e1ac"
+  },
   "src/drafts/playlistentry.c": {
     "address": "0x800d982c",
     "function": "RenderScenePlaylistEntry",
