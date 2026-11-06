@@ -308,6 +308,7 @@ resampler
 resetglobalintmask
 resetperfchanstate
 resourceinit
+resultscell
 resultsinit
 resultsmodel
 rgbdither
@@ -492,6 +493,7 @@ xfml
 xrefs
 yscale
 zbuffer
+zclmr
 zizmor
 zmode
 zsrcsel

@@ -99,15 +99,19 @@ extern const char g_szResultsColorFormat[];
  */
 void RenderRotatingResultsModelPreview(void);
 /** @ghidraAddress USA: 0x800eace0 */
-s32 BeginAnimatedResultsRow(s32 row, s32 firstColumn, s32 lastColumn, s32 mode, u32 color);
-/** @ghidraAddress USA: 0x800eb0e0 */
+s32 BeginAnimatedResultsRow(
+    s32 row, s32 firstColumn, s32 lastColumn, s32 flipStartColumn, u32 color);
+/**
+ * @stub
+ * @ghidraAddress USA: 0x800eb0e0
+ */
 s32 DrawAnimatedResultsCell(s32 width,
                             u16 handle,
                             s32 spriteIndex,
-                            s32 imageHeight,
                             s32 spriteOffsetX,
+                            s32 textInset,
                             s32 alignment,
-                            s32 highlightOpacity);
+                            s32 opacityOverride);
 /** @ghidraAddress USA: 0x800eaf44 */
 void EndAnimatedResultsRow(void);
 /** @ghidraAddress USA: 0x800eaa80 */

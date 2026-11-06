@@ -144,6 +144,11 @@
     "function": "RunRaceSimulationWorkerThread",
     "rodata_address": "0x8004bb14"
   },
+  "src/drafts/resultscell.c": {
+    "address": "0x800eb0e0",
+    "function": "DrawAnimatedResultsCell",
+    "rodata_address": "0x8009e6f0"
+  },
   "src/drafts/resultsinit.c": {
     "address": "0x800e87bc",
     "function": "InitializePostRaceResultsScreen",

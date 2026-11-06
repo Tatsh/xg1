@@ -82,7 +82,7 @@ add_library(xg1_sn64 OBJECT common/matrixmultiply.c common/matrixpack.c common/p
                            drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
                            drafts/raceconfiguration.c drafts/raceinit.c drafts/projectilerender.c
                            drafts/raceprogressstrip.c drafts/racerimpact.c
-                           drafts/raceworker.c drafts/resultsinit.c drafts/resultsmodel.c
+                           drafts/raceworker.c drafts/resultscell.c drafts/resultsinit.c drafts/resultsmodel.c
                            drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c
                            drafts/segmentcollision.c drafts/selectionpanel.c
                            drafts/trackcollisiongeometry.c drafts/trackpickup.c
@@ -121,7 +121,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
                       drafts/raceconfiguration.c drafts/raceinit.c drafts/projectilerender.c
                       drafts/raceprogressstrip.c drafts/racerimpact.c
-                      drafts/raceworker.c drafts/resultsinit.c drafts/resultsmodel.c
+                      drafts/raceworker.c drafts/resultscell.c drafts/resultsinit.c drafts/resultsmodel.c
                       drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c
                       drafts/segmentcollision.c drafts/selectionpanel.c
                       drafts/trackcollisiongeometry.c drafts/trackpickup.c

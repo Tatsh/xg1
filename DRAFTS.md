@@ -41,6 +41,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [UpdateRacerPhysicsAndControl](src/drafts/racerphysics.c)                 | `0x800a71a4` | 90.23%              | 15888          | 15956          | No          |
 | [RenderRaceSceneViewport](src/drafts/raceviewport.c)                      | `0x8006b1ac` | 90.03%              | 9848           | 9844           | No          |
 | [RunRaceSimulationWorkerThread](src/drafts/raceworker.c)                  | `0x800524e8` | 92.64%              | 5108           | 5060           | No          |
+| [DrawAnimatedResultsCell](src/drafts/resultscell.c)                       | `0x800eb0e0` | 90.17%              | 2112           | 2072           | No          |
 | [InitializePostRaceResultsScreen](src/drafts/resultsinit.c)               | `0x800e87bc` | 94.91%              | 6188           | 6220           | No          |
 | [RenderRotatingResultsModelPreview](src/drafts/resultsmodel.c)            | `0x800eb970` | 99.67%              | 2476           | 2476           | No          |
 | [DrawScaledFontGlyph](src/drafts/scaledglyph.c)                           | `0x8006202c` | 91.94%              | 2324           | 2360           | No          |
