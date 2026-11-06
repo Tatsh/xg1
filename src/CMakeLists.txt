@@ -179,6 +179,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/io/pfsselectbank.c libultra/io/picreateaccessqueue.c libultra/io/pigetaccess.c
                 libultra/io/pfsfillpage.c libultra/io/pfscheckid.c libultra/io/pfsdeletefile.c
                 libultra/io/pfsgetinit.c libultra/io/pfsrequestdata.c libultra/io/pfsreadwritefile.c
+                libultra/io/pfsresizefile.c
                 libultra/io/pigetcmdq.c
                 libultra/io/pirawread.c libultra/io/pirawdma.c
                 libultra/io/pirelaccess.c libultra/io/sidevicebusy.c libultra/io/sirelaccess.c

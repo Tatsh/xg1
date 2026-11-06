@@ -1,6 +1,6 @@
 #include "io.h"
 
-s32 FillControllerPakPage(OSPfs *pfs, s32 page, u8 *buffer, u8 bank) {
+s32 __osClearPage(OSPfs *pfs, s32 page, u8 *buffer, u8 bank) {
     s32 block;
     s32 result = 0;
 

@@ -65,6 +65,7 @@ dbuild
 dcapstone
 dcmake
 debuginfod
+declear
 decompals
 dequeuethread
 destroythread
@@ -233,6 +234,7 @@ pfsfillpage
 pfsgetinit
 pfsreadwritefile
 pfsrequestdata
+pfsresizefile
 pfsselectbank
 physicalvoice
 pibyte

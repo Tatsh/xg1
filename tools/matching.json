@@ -690,7 +690,7 @@
     "__osBlockSum": "0x8008cfe8"
   },
   "src/libultra/io/pfsfillpage.c": {
-    "FillControllerPakPage": "0x8008b418"
+    "__osClearPage": "0x8008b418"
   },
   "src/libultra/io/pfsgetinit.c": {
     "__osPfsGetInitData": "0x8008dd2c"
@@ -700,6 +700,9 @@
   },
   "src/libultra/io/pfsrequestdata.c": {
     "__osPfsRequestData": "0x8008dc30"
+  },
+  "src/libultra/io/pfsresizefile.c": {
+    "osPfsReSizeFile": "0x8008e0a0"
   },
   "src/libultra/io/pfsselectbank.c": {
     "__osPfsSelectBank": "0x8008c6cc"

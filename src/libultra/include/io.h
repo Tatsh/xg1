@@ -12,12 +12,17 @@ void osCreatePiManager(OSPri priority, OSMesgQueue *queue, OSMesg *messages, s32
 #define PFS_BANK_SELECT_BLOCK 0x0400
 #define PFS_ONE_PAGE 8
 #define PFS_PRIMARY_BANK 0
+#define PFS_BANK_START_PAGE 1
 #define PFS_ID_BLOCK 1
 #define PFS_ERR_NEW_PACK 2
 #define PFS_ERR_INCONSISTENT 3
 #define PFS_ERR_INVALID 5
 #define PFS_READ 0
+#define PFS_WRITE 1
+#define PFS_INITIALIZED 1
+#define PFS_DATA_FULL 7
 #define PFS_EOF 1
+#define PFS_PAGE_NOT_USED 3
 #define PFS_INODE_SIZE_PER_PAGE 128
 
 typedef union {
@@ -31,6 +36,17 @@ typedef union {
 typedef struct {
     __OSInodeUnit inode_page[PFS_INODE_SIZE_PER_PAGE];
 } __OSInode;
+
+typedef struct {
+    u32 game_code;
+    u16 company_code;
+    __OSInodeUnit start_page;
+    u8 status;
+    s8 reserved; /* The Pak directory format requires this byte. */
+    u16 data_sum;
+    u8 ext_name[4];
+    u8 game_name[16];
+} __OSDir;
 
 typedef struct {
     s32 status;
@@ -67,7 +83,36 @@ s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 s32 __osContRamRead(OSMesgQueue *queue, s32 channel, u16 address, u8 *buffer);
 
 /** @ghidraAddress USA: 0x8008b418 */
-s32 FillControllerPakPage(OSPfs *pfs, s32 page, u8 *buffer, u8 bank);
+s32 __osClearPage(OSPfs *pfs, s32 page, u8 *buffer, u8 bank);
+
+/** @ghidraAddress USA: 0x8008b1b4 */
+s32 __osPfsDeclearPage(OSPfs *pfs,
+                       __OSInode *inode,
+                       s32 pages,
+                       s32 *firstPage,
+                       u8 bank,
+                       s32 *allocated,
+                       s32 *lastPage);
+
+/** @ghidraAddress USA: 0x8008cdb0 */
+s32 __osPfsReleasePages(OSPfs *pfs,
+                        __OSInode *inode,
+                        u8 startPage,
+                        u16 *sum,
+                        u8 bank,
+                        __OSInodeUnit *lastPage,
+                        s32 releaseFirst);
+
+/** @ghidraAddress USA: 0x8008d8d0 */
+s32 osPfsFindFile(
+    OSPfs *pfs, u16 companyCode, u32 gameCode, u8 *gameName, u8 *extensionName, s32 *fileNumber);
+
+/** @ghidraAddress USA: 0x8008de00 */
+s32 osPfsFreeBlocks(OSPfs *pfs, s32 *bytes);
+
+/** @ghidraAddress USA: 0x8008e0a0 */
+s32 osPfsReSizeFile(
+    OSPfs *pfs, u16 companyCode, u32 gameCode, u8 *gameName, u8 *extensionName, s32 byteCount);
 
 /** @ghidraAddress USA: 0x8008b4e0 */
 s32 __osContRamWrite(OSMesgQueue *queue, s32 channel, u16 address, u8 *buffer, s32 force);
