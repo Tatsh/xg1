@@ -75,6 +75,7 @@ target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
 add_library(xg1_sn64 OBJECT common/matrixpack.c common/pooledshots.c common/weapondisplacement.c
                            drafts/animationorientation.c drafts/areaexplosion.c
                            drafts/artworkpanel.c drafts/beamemitter.c drafts/chaseformation.c
+                           drafts/controllersettings.c
                            drafts/fadingracestatus.c drafts/followcamera.c drafts/gamescheduler.c
                            drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
                            drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
@@ -92,7 +93,8 @@ target_include_directories(xg1_sn64 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/common"
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(drafts/lensflarerender.c PROPERTIES COMPILE_OPTIONS
     "-fno-expensive-optimizations")
-  set_source_files_properties(drafts/modecategory.c PROPERTIES COMPILE_OPTIONS
+  set_source_files_properties(drafts/controllersettings.c drafts/modecategory.c
+                              PROPERTIES COMPILE_OPTIONS
     "-fno-strength-reduce")
   set_source_files_properties(drafts/segmentcollision.c PROPERTIES COMPILE_OPTIONS
     "-fno-cse-skip-blocks")
@@ -108,6 +110,7 @@ if(CMAKE_CROSSCOMPILING)
   set_property(SOURCE common/matrixpack.c common/pooledshots.c common/weapondisplacement.c
                       drafts/animationorientation.c drafts/areaexplosion.c
                       drafts/artworkpanel.c drafts/beamemitter.c drafts/chaseformation.c
+                      drafts/controllersettings.c
                       drafts/fadingracestatus.c drafts/followcamera.c drafts/gamescheduler.c
                       drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
                       drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c

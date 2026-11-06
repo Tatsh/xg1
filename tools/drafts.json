@@ -24,6 +24,11 @@
     "function": "UpdateSixRacerChaseFormation",
     "rodata_address": "0x8009bec8"
   },
+  "src/drafts/controllersettings.c": {
+    "address": "0x800e607c",
+    "function": "DrawVehicleSelectionControllerSettings",
+    "rodata_address": "0x8009e588"
+  },
   "src/drafts/fadingracestatus.c": {
     "address": "0x800bd038",
     "function": "DrawFadingRaceStatusPanel",

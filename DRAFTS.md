@@ -10,42 +10,43 @@ Assembly similarity is separate from exact ROM-byte equality. Drafts do not
 contribute to [exact-match progress](PROGRESS.md). Read-only compilation-unit
 layout, unresolved fields, and numeric state identifiers remain unfinished.
 
-| Function                                                                 | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
-| ------------------------------------------------------------------------ | ------------ | ------------------- | -------------- | -------------- | ----------- |
-| [UpdateSceneAnimationSlotOrientation](src/drafts/animationorientation.c) | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
-| [RenderAreaExplosionWithDebris](src/drafts/areaexplosion.c)              | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
-| [RenderAnimatedMenuArtworkPanel](src/drafts/artworkpanel.c)              | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
-| [UpdateDeployableBeamEmitter](src/drafts/beamemitter.c)                  | `0x800b4ca4` | 92.96%              | 2476           | 2476           | No          |
-| [UpdateSixRacerChaseFormation](src/drafts/chaseformation.c)              | `0x800ab8fc` | 92.55%              | 2704           | 2700           | No          |
-| [DrawFadingRaceStatusPanel](src/drafts/fadingracestatus.c)               | `0x800bd038` | 94.83%              | 3652           | 3664           | No          |
-| [UpdateRacerFollowCamera](src/drafts/followcamera.c)                     | `0x800a2e38` | 90.48%              | 8956           | 8920           | No          |
-| [DeserializeGameSave](src/drafts/gamesaveread.c)                         | `0x80067710` | 97.81%              | 3152           | 3160           | No          |
-| [RunGameTaskScheduler](src/drafts/gamescheduler.c)                       | `0x80053978` | 91.57%              | 3308           | 3332           | No          |
-| [RenderLensFlareSourceForView](src/drafts/lensflarerender.c)             | `0x800ff98c` | 91.09%              | 2812           | 2720           | No          |
-| [LoadLevelResources](src/drafts/levelresources.c)                        | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |
-| [RenderModeCategoryPanel](src/drafts/modecategory.c)                     | `0x800de0c0` | 93.89%              | 2928           | 2912           | No          |
-| [UpdatePooledRacerShots](src/drafts/pooledshotupdate.c)                  | `0x800c2618` | 91.76%              | 2504           | 2512           | No          |
-| [UpdatePortalTransitState](src/drafts/portaltransit.c)                   | `0x800d5b00` | 90.70%              | 3440           | 3476           | No          |
-| [RenderPostRaceResultsScreen](src/drafts/postraceresults.c)              | `0x800ec31c` | 90.28%              | 7888           | 7800           | No          |
-| [RenderRaceHudForViewportLayout](src/drafts/racehud.c)                   | `0x8006dc64` | 94.47%              | 5388           | 5308           | No          |
-| [DrawRaceProgressStrip](src/drafts/raceprogressstrip.c)                  | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
-| [GenerateRacerAiInput](src/drafts/racerai.c)                             | `0x800acca4` | 90.01%              | 6472           | 6508           | No          |
-| [UpdateRacerPhysicsAndControl](src/drafts/racerphysics.c)                | `0x800a71a4` | 90.23%              | 15888          | 15956          | No          |
-| [RenderRaceSceneViewport](src/drafts/raceviewport.c)                     | `0x8006b1ac` | 90.03%              | 9848           | 9844           | No          |
-| [RunRaceSimulationWorkerThread](src/drafts/raceworker.c)                 | `0x800524e8` | 92.64%              | 5108           | 5060           | No          |
-| [InitializePostRaceResultsScreen](src/drafts/resultsinit.c)              | `0x800e87bc` | 94.91%              | 6188           | 6220           | No          |
-| [RenderRotatingResultsModelPreview](src/drafts/resultsmodel.c)           | `0x800eb970` | 99.67%              | 2476           | 2476           | No          |
-| [RenderScaledTiledSpriteFrame](src/drafts/scaledsprite.c)                | `0x80064c94` | 100.00%             | 5028           | 5028           | Yes         |
-| [ResolveSegmentAgainstTrackTriangleList](src/drafts/segmentcollision.c)  | `0x800afb14` | 96.01%              | 2616           | 2640           | No          |
-| [UpdateVehicleSelectionPanel](src/drafts/selectionpanel.c)               | `0x800e289c` | 93.72%              | 4780           | 4804           | No          |
-| [TraverseTrackCollisionGeometry](src/drafts/trackcollisiongeometry.c)    | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
-| [RenderScreenTransitionPattern](src/drafts/transitionpattern.c)          | `0x800d8660` | 96.45%              | 3936           | 3884           | No          |
-| [UpdateTrackTripwireTrap](src/drafts/tripwire.c)                         | `0x800d2d5c` | 96.43%              | 2644           | 2628           | No          |
-| [TestTwoSidedTrackTriangleCrossings](src/drafts/twosidedcollision.c)     | `0x800b090c` | 93.27%              | 2528           | 2556           | No          |
-| [RenderVehicleSelectionModelPreview](src/drafts/vehiclepreview.c)        | `0x800e3b48` | 64.12%              | 8736           | 8700           | No          |
-| [UpdateRacerWeaponProjectile](src/drafts/weaponprojectile.c)             | `0x800c5180` | 90.75%              | 3612           | 3572           | No          |
-| [RenderRacerWeaponController](src/drafts/weaponrender.c)                 | `0x800c93a4` | 90.14%              | 32436          | 32616          | No          |
-| [UpdateRacerWeaponController](src/drafts/weaponupdate.c)                 | `0x800c6978` | 90.16%              | 10796          | 10816          | No          |
+| Function                                                                  | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
+| ------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
+| [UpdateSceneAnimationSlotOrientation](src/drafts/animationorientation.c)  | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
+| [RenderAreaExplosionWithDebris](src/drafts/areaexplosion.c)               | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
+| [RenderAnimatedMenuArtworkPanel](src/drafts/artworkpanel.c)               | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
+| [UpdateDeployableBeamEmitter](src/drafts/beamemitter.c)                   | `0x800b4ca4` | 92.96%              | 2476           | 2476           | No          |
+| [UpdateSixRacerChaseFormation](src/drafts/chaseformation.c)               | `0x800ab8fc` | 92.55%              | 2704           | 2700           | No          |
+| [DrawVehicleSelectionControllerSettings](src/drafts/controllersettings.c) | `0x800e607c` | 96.96%              | 2444           | 2428           | No          |
+| [DrawFadingRaceStatusPanel](src/drafts/fadingracestatus.c)                | `0x800bd038` | 94.83%              | 3652           | 3664           | No          |
+| [UpdateRacerFollowCamera](src/drafts/followcamera.c)                      | `0x800a2e38` | 90.48%              | 8956           | 8920           | No          |
+| [DeserializeGameSave](src/drafts/gamesaveread.c)                          | `0x80067710` | 97.81%              | 3152           | 3160           | No          |
+| [RunGameTaskScheduler](src/drafts/gamescheduler.c)                        | `0x80053978` | 91.57%              | 3308           | 3332           | No          |
+| [RenderLensFlareSourceForView](src/drafts/lensflarerender.c)              | `0x800ff98c` | 91.09%              | 2812           | 2720           | No          |
+| [LoadLevelResources](src/drafts/levelresources.c)                         | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |
+| [RenderModeCategoryPanel](src/drafts/modecategory.c)                      | `0x800de0c0` | 93.89%              | 2928           | 2912           | No          |
+| [UpdatePooledRacerShots](src/drafts/pooledshotupdate.c)                   | `0x800c2618` | 91.76%              | 2504           | 2512           | No          |
+| [UpdatePortalTransitState](src/drafts/portaltransit.c)                    | `0x800d5b00` | 90.70%              | 3440           | 3476           | No          |
+| [RenderPostRaceResultsScreen](src/drafts/postraceresults.c)               | `0x800ec31c` | 90.28%              | 7888           | 7800           | No          |
+| [RenderRaceHudForViewportLayout](src/drafts/racehud.c)                    | `0x8006dc64` | 94.47%              | 5388           | 5308           | No          |
+| [DrawRaceProgressStrip](src/drafts/raceprogressstrip.c)                   | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
+| [GenerateRacerAiInput](src/drafts/racerai.c)                              | `0x800acca4` | 90.01%              | 6472           | 6508           | No          |
+| [UpdateRacerPhysicsAndControl](src/drafts/racerphysics.c)                 | `0x800a71a4` | 90.23%              | 15888          | 15956          | No          |
+| [RenderRaceSceneViewport](src/drafts/raceviewport.c)                      | `0x8006b1ac` | 90.03%              | 9848           | 9844           | No          |
+| [RunRaceSimulationWorkerThread](src/drafts/raceworker.c)                  | `0x800524e8` | 92.64%              | 5108           | 5060           | No          |
+| [InitializePostRaceResultsScreen](src/drafts/resultsinit.c)               | `0x800e87bc` | 94.91%              | 6188           | 6220           | No          |
+| [RenderRotatingResultsModelPreview](src/drafts/resultsmodel.c)            | `0x800eb970` | 99.67%              | 2476           | 2476           | No          |
+| [RenderScaledTiledSpriteFrame](src/drafts/scaledsprite.c)                 | `0x80064c94` | 100.00%             | 5028           | 5028           | Yes         |
+| [ResolveSegmentAgainstTrackTriangleList](src/drafts/segmentcollision.c)   | `0x800afb14` | 96.01%              | 2616           | 2640           | No          |
+| [UpdateVehicleSelectionPanel](src/drafts/selectionpanel.c)                | `0x800e289c` | 93.72%              | 4780           | 4804           | No          |
+| [TraverseTrackCollisionGeometry](src/drafts/trackcollisiongeometry.c)     | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
+| [RenderScreenTransitionPattern](src/drafts/transitionpattern.c)           | `0x800d8660` | 96.45%              | 3936           | 3884           | No          |
+| [UpdateTrackTripwireTrap](src/drafts/tripwire.c)                          | `0x800d2d5c` | 96.43%              | 2644           | 2628           | No          |
+| [TestTwoSidedTrackTriangleCrossings](src/drafts/twosidedcollision.c)      | `0x800b090c` | 93.27%              | 2528           | 2556           | No          |
+| [RenderVehicleSelectionModelPreview](src/drafts/vehiclepreview.c)         | `0x800e3b48` | 64.12%              | 8736           | 8700           | No          |
+| [UpdateRacerWeaponProjectile](src/drafts/weaponprojectile.c)              | `0x800c5180` | 90.75%              | 3612           | 3572           | No          |
+| [RenderRacerWeaponController](src/drafts/weaponrender.c)                  | `0x800c93a4` | 90.14%              | 32436          | 32616          | No          |
+| [UpdateRacerWeaponController](src/drafts/weaponupdate.c)                  | `0x800c6978` | 90.16%              | 10796          | 10816          | No          |
 
 Regenerate with `.sbclaude-venv/bin/python tools/draft-score.py`.
 Detailed scores, linked objects, and assembly diffs are under `.wiswa-ci/drafts/`.

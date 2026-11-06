@@ -577,6 +577,7 @@ PROVIDE(g_nPostRaceResultsTick = 0x8017aad8);
 PROVIDE(g_pPostRaceResultsModel = 0x8017aab8);
 PROVIDE(g_dwSavedRuntimeFeatureFlags = 0x80095f6c);
 PROVIDE(g_sResultsModelLights = 0x8010d2d8);
+PROVIDE(g_adControllerSettingsTextIds = 0x8010d1b0);
 PROVIDE(g_nPostRaceCanContinue = 0x8017ab2c);
 PROVIDE(g_adPostRaceResultRowStyles = 0x8017aaf0);
 PROVIDE(g_anPostRaceRowFlipAngles = 0x8017ab10);

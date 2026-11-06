@@ -40,6 +40,7 @@ contreaddata
 controllerpak
 controllerpakfont
 controllerpakthread
+controllersettings
 contstartquery
 copyend
 coss
@@ -203,6 +204,7 @@ modelview
 modifyvtx
 modulateia
 mpal
+mrsa
 mrsad
 mrzcglsaa
 mrzcls
