@@ -38,6 +38,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [TraverseTrackCollisionGeometry](src/drafts/trackcollisiongeometry.c)    | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
 | [RenderScreenTransitionPattern](src/drafts/transitionpattern.c)          | `0x800d8660` | 96.45%              | 3936           | 3884           | No          |
 | [UpdateTrackTripwireTrap](src/drafts/tripwire.c)                         | `0x800d2d5c` | 96.43%              | 2644           | 2628           | No          |
+| [TestTwoSidedTrackTriangleCrossings](src/drafts/twosidedcollision.c)     | `0x800b090c` | 93.27%              | 2528           | 2556           | No          |
 | [RenderVehicleSelectionModelPreview](src/drafts/vehiclepreview.c)        | `0x800e3b48` | 64.12%              | 8736           | 8700           | No          |
 | [UpdateRacerWeaponProjectile](src/drafts/weaponprojectile.c)             | `0x800c5180` | 90.75%              | 3612           | 3572           | No          |
 | [RenderRacerWeaponController](src/drafts/weaponrender.c)                 | `0x800c93a4` | 90.14%              | 32436          | 32616          | No          |

@@ -765,3 +765,4 @@ PROVIDE(g_adAreaExplosionTripleShellSecond = 0x8013dde0);
 PROVIDE(g_adAreaExplosionTripleShellThird = 0x8013de50);
 PROVIDE(g_adAreaExplosionDebrisSetup = 0x801077f0);
 PROVIDE(g_nTrackSegmentTriangleListCalls = 0x80106ef4);
+PROVIDE(g_nTrackTwoSidedTriangleListCalls = 0x80106ef8);

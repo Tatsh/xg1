@@ -1,0 +1,264 @@
+#include "twosidedcollision.h"
+
+#include "gbi.h"
+
+static __inline__ s32 ProjectedCompactTrackTriangleContainsPoint(s16 (*vertices)[3],
+                                                                 s32 firstIndex,
+                                                                 s32 secondIndex,
+                                                                 s32 thirdIndex,
+                                                                 u32 projection,
+                                                                 f32 point[3]) {
+    s16 *first, *second, *third;
+    f32 firstU, secondU, thirdU;
+    f32 firstV, secondV, thirdV;
+    f32 slope, side;
+
+    ++g_nTrackCollisionProjectedTriangles;
+    first = vertices[firstIndex];
+    second = vertices[secondIndex];
+    third = vertices[thirdIndex];
+    if (projection & TRACK_COLLISION_PROJECT_FIRST_Y) {
+        firstU = first[1] - point[1];
+        secondU = second[1] - point[1];
+        thirdU = third[1] - point[1];
+    } else {
+        firstU = first[0] - point[0];
+        secondU = second[0] - point[0];
+        thirdU = third[0] - point[0];
+    }
+    if (projection & TRACK_COLLISION_PROJECT_SECOND_Y) {
+        firstV = first[1] - point[1];
+        secondV = second[1] - point[1];
+        thirdV = third[1] - point[1];
+    } else {
+        firstV = first[2] - point[2];
+        secondV = second[2] - point[2];
+        thirdV = third[2] - point[2];
+    }
+    if (((firstU > 0.0f) & (secondU > 0.0f)) && thirdU > 0.0f) {
+        return 0;
+    }
+    if (((firstU < 0.0f) & (secondU < 0.0f)) && thirdU < 0.0f) {
+        return 0;
+    }
+    if (((firstV > 0.0f) & (secondV > 0.0f)) && thirdV > 0.0f) {
+        return 0;
+    }
+    if (((firstV < 0.0f) & (secondV < 0.0f)) && thirdV < 0.0f) {
+        return 0;
+    }
+    if (firstV != secondV) {
+        slope = (secondU - firstU) / (secondV - firstV);
+        side = (firstU + -firstV * slope) * (thirdU + -thirdV * slope);
+    } else {
+        side = firstV * thirdV;
+    }
+    if (side > 0.0f) {
+        return 0;
+    }
+    if (secondV != thirdV) {
+        slope = (thirdU - secondU) / (thirdV - secondV);
+        side = (secondU + -secondV * slope) * (firstU + -firstV * slope);
+    } else {
+        side = secondV * firstV;
+    }
+    if (side > 0.0f) {
+        return 0;
+    }
+    if (thirdV != firstV) {
+        slope = (firstU - thirdU) / (firstV - thirdV);
+        side = (thirdU + -thirdV * slope) * (secondU + -secondV * slope);
+    } else {
+        side = thirdV * secondV;
+    }
+    return !(side > 0.0f);
+}
+
+static __inline__ s32 ProjectedTrackVertexTriangleContainsPoint(
+    Vtx *vertices, s32 firstIndex, s32 secondIndex, s32 thirdIndex, u32 projection, f32 point[3]) {
+    Vtx *first, *second, *third;
+    f32 firstU, secondU, thirdU;
+    f32 firstV, secondV, thirdV;
+    f32 slope, side;
+
+    ++g_nTrackCollisionProjectedTriangles;
+    first = &vertices[firstIndex];
+    second = &vertices[secondIndex];
+    third = &vertices[thirdIndex];
+    if (projection & TRACK_COLLISION_PROJECT_FIRST_Y) {
+        firstU = first->v.ob[1] - point[1];
+        secondU = second->v.ob[1] - point[1];
+        thirdU = third->v.ob[1] - point[1];
+    } else {
+        firstU = first->v.ob[0] - point[0];
+        secondU = second->v.ob[0] - point[0];
+        thirdU = third->v.ob[0] - point[0];
+    }
+    if (projection & TRACK_COLLISION_PROJECT_SECOND_Y) {
+        firstV = first->v.ob[1] - point[1];
+        secondV = second->v.ob[1] - point[1];
+        thirdV = third->v.ob[1] - point[1];
+    } else {
+        firstV = first->v.ob[2] - point[2];
+        secondV = second->v.ob[2] - point[2];
+        thirdV = third->v.ob[2] - point[2];
+    }
+    if (((firstU > 0.0f) & (secondU > 0.0f)) && thirdU > 0.0f) {
+        return 0;
+    }
+    if (((firstU < 0.0f) & (secondU < 0.0f)) && thirdU < 0.0f) {
+        return 0;
+    }
+    if (((firstV > 0.0f) & (secondV > 0.0f)) && thirdV > 0.0f) {
+        return 0;
+    }
+    if (((firstV < 0.0f) & (secondV < 0.0f)) && thirdV < 0.0f) {
+        return 0;
+    }
+    if (firstV != secondV) {
+        slope = (secondU - firstU) / (secondV - firstV);
+        side = (firstU + -firstV * slope) * (thirdU + -thirdV * slope);
+    } else {
+        side = firstV * thirdV;
+    }
+    if (side > 0.0f) {
+        return 0;
+    }
+    if (secondV != thirdV) {
+        slope = (thirdU - secondU) / (thirdV - secondV);
+        side = (secondU + -secondV * slope) * (firstU + -firstV * slope);
+    } else {
+        side = secondV * firstV;
+    }
+    if (side > 0.0f) {
+        return 0;
+    }
+    if (thirdV != firstV) {
+        slope = (firstU - thirdU) / (firstV - thirdV);
+        side = (thirdU + -thirdV * slope) * (secondU + -secondV * slope);
+    } else {
+        side = thirdV * secondV;
+    }
+    if (side > 0.0f) {
+        return 0;
+    }
+    return 1;
+}
+
+/* @stub Exact instruction matching remains unfinished. */
+s32 TestTwoSidedTrackTriangleCrossings(
+    u16 *stream, f32 position[3], f32 end[3], s32 wordCount, f32 normalSum[3]) {
+    f32 intersection[3];
+    f32 localPosition[3];
+    f32 localEnd[3];
+    f32 direction[3];
+    TrackCollisionTriangleCandidate *triangle;
+    LevelVertexBatchCandidate *group;
+    s32 translationX, translationY, translationZ;
+    u32 compact;
+    u32 vertexAddress;
+    s16 *vertices;
+    s16 *first;
+    f32 *normal;
+    s32 kind;
+    s32 firstIndex, secondIndex, thirdIndex;
+    s32 vertexOffset;
+    s32 remaining;
+    s32 inside;
+    f32 endDistance, startDistance, denominator;
+    s32 hit;
+
+    direction[0] = end[0] - position[0];
+    direction[1] = end[1] - position[1];
+    direction[2] = end[2] - position[2];
+    hit = 0;
+    if (direction[0] == 0.0f && direction[1] == 0.0f && direction[2] == 0.0f) {
+        return 0;
+    }
+    NormalizeVectorComponentsUnchecked(&direction[0], &direction[1], &direction[2]);
+    remaining = wordCount;
+    while (remaining > 0) {
+        if (*stream & TRACK_COLLISION_SPLIT) {
+            do {
+                ++stream;
+                --remaining;
+            } while (*stream & TRACK_COLLISION_SPLIT);
+        }
+        triangle = &g_pTrackCollisionTriangles[*stream];
+        group = &g_pTrackCollisionVertexBatches[triangle->groupIndex];
+        vertexAddress = group->vertexAddressAndFlags;
+        translationX = group->origin[0];
+        translationY = group->origin[1];
+        translationZ = group->origin[2];
+        localPosition[0] = position[0] - translationX;
+        localPosition[1] = position[1] - translationY;
+        localPosition[2] = position[2] - translationZ;
+        localEnd[0] = end[0] - translationX;
+        localEnd[1] = end[1] - translationY;
+        localEnd[2] = end[2] - translationZ;
+        compact = vertexAddress & TRACK_COLLISION_COMPACT_VERTICES;
+        vertexAddress |= TRACK_COLLISION_COMPACT_VERTICES;
+        vertices = (s16 *)(unsigned long)vertexAddress;
+        firstIndex = triangle->vertexIndices & TRACK_COLLISION_VERTEX_INDEX_MASK;
+        secondIndex = (triangle->vertexIndices >> TRACK_COLLISION_VERTEX_INDEX_BITS) &
+                      TRACK_COLLISION_VERTEX_INDEX_MASK;
+        thirdIndex = (triangle->vertexIndices >> (2 * TRACK_COLLISION_VERTEX_INDEX_BITS)) &
+                     TRACK_COLLISION_VERTEX_INDEX_MASK;
+        kind = triangle->projectionAndKind & TRACK_COLLISION_KIND_MASK;
+        normal = g_pTrackCollisionNormals[triangle->normalIndex];
+        if (compact) {
+            vertexOffset = firstIndex * 3 * sizeof(s16);
+        } else {
+            vertexOffset = firstIndex * TRACK_COLLISION_VERTEX_BYTES;
+        }
+        first = (s16 *)(unsigned long)(vertexAddress + vertexOffset);
+        intersection[0] = localEnd[0] - first[0];
+        intersection[1] = localEnd[1] - first[1];
+        intersection[2] = localEnd[2] - first[2];
+        endDistance =
+            intersection[0] * normal[0] + intersection[1] * normal[1] + intersection[2] * normal[2];
+        intersection[0] = localPosition[0] - first[0];
+        intersection[1] = localPosition[1] - first[1];
+        intersection[2] = localPosition[2] - first[2];
+        startDistance =
+            intersection[0] * normal[0] + intersection[1] * normal[1] + intersection[2] * normal[2];
+        if (startDistance * endDistance < 0.0f) {
+            denominator =
+                normal[0] * direction[0] + normal[1] * direction[1] + normal[2] * direction[2];
+            intersection[0] = localPosition[0] - direction[0] * startDistance / denominator;
+            intersection[1] = localPosition[1] - direction[1] * startDistance / denominator;
+            intersection[2] = localPosition[2] - direction[2] * startDistance / denominator;
+            if (compact) {
+                inside = ProjectedCompactTrackTriangleContainsPoint((s16(*)[3])vertices,
+                                                                    firstIndex,
+                                                                    secondIndex,
+                                                                    thirdIndex,
+                                                                    triangle->projectionAndKind,
+                                                                    intersection);
+            } else {
+                inside = ProjectedTrackVertexTriangleContainsPoint((Vtx *)vertices,
+                                                                   firstIndex,
+                                                                   secondIndex,
+                                                                   thirdIndex,
+                                                                   triangle->projectionAndKind,
+                                                                   intersection);
+            }
+            if (inside) {
+                hit = 1;
+                switch (kind) {
+                case TRACK_COLLISION_NORMAL_RANGE_MIN:
+                case TRACK_COLLISION_NORMAL_RANGE_MAX:
+                case TRACK_COLLISION_VELOCITY_CONTACT:
+                    normalSum[0] += normal[0];
+                    normalSum[1] += normal[1];
+                    normalSum[2] += normal[2];
+                    break;
+                }
+            }
+        }
+        ++stream;
+        --remaining;
+    }
+    ++g_nTrackTwoSidedTriangleListCalls;
+    return hit;
+}
