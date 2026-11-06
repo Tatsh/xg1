@@ -78,7 +78,7 @@ add_library(xg1_sn64 OBJECT common/gamesavewrite.c common/matrixmultiply.c commo
                            drafts/controllersettings.c drafts/collisiontrail.c
                            drafts/fadingracestatus.c drafts/followcamera.c drafts/fullracehud.c drafts/gamescheduler.c
                            drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
-                           drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
+                           drafts/playlistsound.c drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
                            drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
                            drafts/raceconfiguration.c drafts/raceinit.c drafts/projectilerender.c drafts/racershadow.c
                            drafts/raceprogressstrip.c drafts/racerimpact.c
@@ -105,7 +105,7 @@ if(CMAKE_CROSSCOMPILING)
   set_property(TARGET xg1_sn64 PROPERTY C_COMPILER_LAUNCHER
     "${PROJECT_SOURCE_DIR}/.sbclaude-venv/bin/python;${PROJECT_SOURCE_DIR}/tools/sn64.py")
   target_compile_options(xg1_sn64 PRIVATE -mcpu=4000 -fforce-addr)
-  set_source_files_properties(drafts/followcamera.c drafts/racerai.c drafts/racerphysics.c
+  set_source_files_properties(drafts/followcamera.c drafts/playlistsound.c drafts/racerai.c drafts/racerphysics.c
                               drafts/raceviewport.c drafts/weaponupdate.c drafts/weaponprojectile.c
                               drafts/beamemitter.c drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/chaseformation.c drafts/trackpickup.c drafts/tripwire.c drafts/racerimpact.c drafts/racershadow.c
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -117,7 +117,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/controllersettings.c drafts/collisiontrail.c
                       drafts/fadingracestatus.c drafts/followcamera.c drafts/fullracehud.c drafts/gamescheduler.c
                       drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
-                      drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
+                      drafts/playlistsound.c drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
                       drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
                       drafts/raceconfiguration.c drafts/raceinit.c drafts/projectilerender.c drafts/racershadow.c
                       drafts/raceprogressstrip.c drafts/racerimpact.c

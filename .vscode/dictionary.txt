@@ -266,6 +266,7 @@ pimgr
 pirawdma
 pirawread
 pirelaccess
+playlistsound
 pointlight
 pointlights
 polef
