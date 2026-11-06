@@ -537,9 +537,6 @@ void EmitRacerTriangleParticle(RacerTriangleParticleEmitter *emitter,
 /** @ghidraAddress USA: 0x800560bc */
 void BuildDirectionUpOrientationMatrixF(
     f32 matrix[4][4], f32 directionX, f32 directionY, f32 directionZ, f32 upX, f32 upY, f32 upZ);
-/** @ghidraAddress USA: 0x80054c54 */
-void MultiplyMatrices4x4AliasSafe(f32 first[4][4], f32 second[4][4], f32 result[4][4]);
-
 /** @ghidraAddress USA: 0x800a71a4 */
 void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                                   s32 racerIndex,

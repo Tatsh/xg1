@@ -43,6 +43,12 @@ void BuildTranslationMatrixF(f32 matrix[4][4], f32 x, f32 y, f32 z);
 /** @ghidraAddress USA: 0x80054c08 */
 void BuildScaleMatrix4x4(f32 matrix[4][4], f32 x, f32 y, f32 z);
 
+/**
+ * The destination may equal either input. Other overlaps retain direct writes.
+ * @ghidraAddress USA: 0x80054c54
+ */
+void MultiplyMatrices4x4AliasSafe(f32 first[4][4], f32 second[4][4], f32 result[4][4]);
+
 /** @ghidraAddress USA: 0x800554b8 */
 void TransformPointByAffineMatrix(f32 matrix[4][4], f32 point[3], f32 output[3]);
 

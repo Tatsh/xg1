@@ -96,6 +96,9 @@
   "src/common/matrix.c": {
     "UnpackRspFixedMatrixToFloat": "0x80055854"
   },
+  "src/common/matrixmultiply.c": {
+    "MultiplyMatrices4x4AliasSafe": "0x80054c54"
+  },
   "src/common/matrixpack.c": {
     "PackFloatMatrixToRspFixed": "0x80055644"
   },
