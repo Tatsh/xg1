@@ -86,6 +86,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRacerWeaponProjectile](src/drafts/weaponprojectile.c)              | `0x800c5180` | 90.75%              | 3612           | 3572           | No          |
 | [RenderRacerWeaponController](src/drafts/weaponrender.c)                  | `0x800c93a4` | 90.14%              | 32436          | 32616          | No          |
 | [UpdateRacerWeaponController](src/drafts/weaponupdate.c)                  | `0x800c6978` | 90.16%              | 10796          | 10816          | No          |
+| [RenderWideSplitRaceHud](src/drafts/wideracehud.c)                        | `0x800c06e4` | 94.38%              | 1840           | 1836           | No          |
 
 Regenerate with `.sbclaude-venv/bin/python tools/draft-score.py`.
 Detailed scores, linked objects, and assembly diffs are under `.wiswa-ci/drafts/`.

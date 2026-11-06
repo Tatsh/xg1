@@ -331,5 +331,10 @@
     "address": "0x800c6978",
     "function": "UpdateRacerWeaponController",
     "rodata_address": "0x8009ce5c"
+  },
+  "src/drafts/wideracehud.c": {
+    "address": "0x800c06e4",
+    "function": "RenderWideSplitRaceHud",
+    "rodata_address": "0x8009caf8"
   }
 }

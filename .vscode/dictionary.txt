@@ -514,6 +514,7 @@ werror
 wextra
 wibo
 wideformat
+wideracehud
 widestring
 wiswa
 worktrees
