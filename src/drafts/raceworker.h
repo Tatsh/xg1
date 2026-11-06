@@ -14,6 +14,7 @@
 #include "sound.h"
 #include "taskthread.h"
 #include "trackmotion.h"
+#include "weaponcontrols.h"
 
 /** @ghidraAddress USA: 0x80168820 */
 extern s32 g_nRaceSimulationRacerIndex;
@@ -81,11 +82,6 @@ extern const f32 g_flRaceAudioMaximumFade;
 void InitializeRaceSession(void);
 /** @ghidraAddress USA: 0x800ab8fc */
 void UpdateSixRacerChaseFormation(SixRacerChaseFormationState *state);
-/** @ghidraAddress USA: 0x800b6320 */
-void ProcessRacerWeaponControls(RacerPhysicsInput *input,
-                                RacerPhysicsStateCandidate *racer,
-                                u32 previousButtons,
-                                const RacerPhysicsInputMapping *mapping);
 /** @ghidraAddress USA: 0x800a521c */
 void UpdateRacerProgressRankings(void);
 /** @ghidraAddress USA: 0x8006a3d8 */

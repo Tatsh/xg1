@@ -150,7 +150,7 @@ typedef struct RacerPhysicsStateCandidate {
     s32 rearContactFrames;                                   /* +0x65c */
     s32 storedPortalProgress;                                /* +0x660 */
     u8 unrecoveredCollisionState[8];                         /* +0x664 */
-    s32 lastCollisionSoundTick;                              /* +0x66c */
+    s32 lastRateLimitedSoundTick;                            /* +0x66c */
     s32 nearbyPickupCount;                                   /* +0x670 */
     f32 nearbyPickupDistances[4];                            /* +0x674 */
     TrackPickupCandidate *nearbyPickups[4];                  /* +0x684 */
@@ -174,7 +174,8 @@ typedef struct RacerPhysicsStateCandidate {
     f32 modelHeightOffset[3];                           /* +0x6e8 */
     s32 aiWeaponDelayFrames;                            /* +0x6f4 */
     s32 controlMode;                                    /* +0x6f8 */
-    u8 unrecoveredFinishState[0x10];                    /* +0x6fc */
+    u8 unrecoveredFinishState[0xc];                     /* +0x6fc */
+    f32 primaryWeaponEnergyScale;                       /* +0x708 */
     f32 chaseLongitudinalCorrection;                    /* +0x70c, chase control mode */
     f32 chaseLateralCorrection;                         /* +0x710, chase control mode */
     s16 effectsInitialized;                             /* +0x714 */
@@ -190,7 +191,7 @@ typedef struct RacerPhysicsStateCandidate {
     f32 finishDriftSpeed;                               /* +0x748 */
     s32 finishDriftFrames;                              /* +0x74c */
     s32 finishMotionFlag;                               /* +0x750 */
-    u8 unrecoveredObjectTail[4];                        /* +0x754 */
+    s32 lastProjectileLaunchTick;                       /* +0x754 */
     s32 lastHitTick;                                    /* +0x758 */
     s32 impactFlashFrames;                              /* +0x75c */
     s32 weaponActiveFrames;                             /* +0x760 */

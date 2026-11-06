@@ -88,7 +88,7 @@ add_library(xg1_sn64 OBJECT common/gamesavewrite.c common/matrixmultiply.c commo
                            drafts/trackcollisiongeometry.c drafts/trackpickup.c drafts/trackmotion.c
                            drafts/textracehud.c drafts/textentrywidget.c
                            drafts/transitionpattern.c drafts/tripwire.c drafts/tripwirerender.c drafts/twosidedcollision.c
-                           drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
+                           drafts/vehiclepreview.c drafts/weaponcontrols.c drafts/weaponrender.c drafts/weaponupdate.c
                            drafts/weaponprojectile.c)
 target_include_directories(xg1_sn64 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/common"
                                           "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
@@ -127,7 +127,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/trackcollisiongeometry.c drafts/trackpickup.c drafts/trackmotion.c
                       drafts/textracehud.c drafts/textentrywidget.c
                       drafts/transitionpattern.c drafts/tripwire.c drafts/tripwirerender.c drafts/twosidedcollision.c
-                      drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
+                      drafts/vehiclepreview.c drafts/weaponcontrols.c drafts/weaponrender.c drafts/weaponupdate.c
                       drafts/weaponprojectile.c
     APPEND PROPERTY OBJECT_DEPENDS
     "${PROJECT_SOURCE_DIR}/tools/sn64.py")

@@ -8,6 +8,7 @@
 #include "vector.h"
 
 enum { RACER_WEAPON_MOUNT_COUNT = 5 };
+enum { RACER_WEAPON_UNEQUIPPED = 61 };
 
 enum {
     RACER_CONTROL_HUMAN = 0,
@@ -84,7 +85,8 @@ typedef struct {
     s32 frontContactFrames;                                  /* +0x658 */
     s32 rearContactFrames;                                   /* +0x65c */
     s32 storedPortalProgress;                                /* +0x660 */
-    u8 unrecoveredRaceStateAfterPortalProgress[0xc];         /* +0x664 */
+    u8 unrecoveredRaceStateAfterPortalProgress[8];           /* +0x664 */
+    s32 lastRateLimitedSoundTick;                            /* +0x66c */
     s32 nearbyPickupCount;                                   /* +0x670 */
     f32 nearbyPickupDistances[4];                            /* +0x674 */
     TrackPickupCandidate *nearbyPickups[4];                  /* +0x684 */
@@ -99,7 +101,8 @@ typedef struct {
     f32 modelHeightOffset[3];                           /* +0x6e8 */
     s32 aiWeaponDelayFrames;                            /* +0x6f4 */
     s32 controlMode;                                    /* +0x6f8 */
-    u8 unknownTravelTail[0x10];                         /* +0x6fc */
+    u8 unknownTravelTail[0xc];                          /* +0x6fc */
+    f32 primaryWeaponEnergyScale;                       /* +0x708 */
     f32 chaseLongitudinalCorrection;                    /* +0x70c, chase control mode */
     f32 chaseLateralCorrection;                         /* +0x710, chase control mode */
     s16 effectsInitialized;                             /* +0x714 */
@@ -108,7 +111,8 @@ typedef struct {
     struct SixRacerChaseFormationState *chaseFormation; /* +0x71c */
     s32 chaseMemberIndex;                               /* +0x720 */
     CameraFacingSceneBillboard *raceMarkerBillboard;    /* +0x724 */
-    u8 unknownTravelAfterBillboard[0x30];               /* +0x728 */
+    u8 unknownTravelAfterBillboard[0x2c];               /* +0x728 */
+    s32 lastProjectileLaunchTick;                       /* +0x754 */
     s32 lastHitTick;                                    /* +0x758 */
     s32 impactFlashFrames;                              /* +0x75c */
     s32 weaponActiveFrames;                             /* +0x760 */

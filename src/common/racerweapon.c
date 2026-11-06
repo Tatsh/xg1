@@ -5,5 +5,5 @@ void SetRacerPendingWeapon(RacerState *racer, s32 weapon) {
 }
 
 void SelectRacerWeaponCode61(RacerState *racer) {
-    racer->nWeaponCode = 61;
+    racer->nWeaponCode = RACER_WEAPON_UNEQUIPPED;
 }

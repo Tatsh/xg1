@@ -497,6 +497,7 @@ voicepan
 voicequeue
 voicevolume
 weaponcontroller
+weaponcontrols
 weapondisplacement
 weaponmount
 weaponprojectile

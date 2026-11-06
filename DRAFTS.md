@@ -77,6 +77,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderTrackTripwireTrap](src/drafts/tripwirerender.c)                    | `0x800d37b0` | 99.52%              | 2112           | 2112           | No          |
 | [TestTwoSidedTrackTriangleCrossings](src/drafts/twosidedcollision.c)      | `0x800b090c` | 93.27%              | 2528           | 2556           | No          |
 | [RenderVehicleSelectionModelPreview](src/drafts/vehiclepreview.c)         | `0x800e3b48` | 64.12%              | 8736           | 8700           | No          |
+| [ProcessRacerWeaponControls](src/drafts/weaponcontrols.c)                 | `0x800b6320` | 95.88%              | 1904           | 1904           | No          |
 | [UpdateRacerWeaponProjectile](src/drafts/weaponprojectile.c)              | `0x800c5180` | 90.75%              | 3612           | 3572           | No          |
 | [RenderRacerWeaponController](src/drafts/weaponrender.c)                  | `0x800c93a4` | 90.14%              | 32436          | 32616          | No          |
 | [UpdateRacerWeaponController](src/drafts/weaponupdate.c)                  | `0x800c6978` | 90.16%              | 10796          | 10816          | No          |

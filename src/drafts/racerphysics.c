@@ -415,7 +415,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                 response[2] = -direction[2];
                 ApplyRacerImpactDamage(other, direction, 0);
                 ApplyRacerImpactDamage(racer, response, 0);
-                if (racer->lastCollisionSoundTick <
+                if (racer->lastRateLimitedSoundTick <
                     g_nSimulationTick - RACER_COLLISION_SOUND_INTERVAL) {
                     volume = (contactDistance - separationLength) * RACER_COLLISION_SOUND_SCALE;
                     if (!(volume <= g_flCollisionSoundLimitTest)) {
@@ -430,7 +430,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                         soundVolume = (s32)volume;
                     }
                     PlayRacerSpatialSoundWithParameters(racer, RACER_COLLISION_SOUND, soundVolume);
-                    racer->lastCollisionSoundTick = g_nSimulationTick;
+                    racer->lastRateLimitedSoundTick = g_nSimulationTick;
                 }
             }
             racer->racerContactFlag = 1;
@@ -787,7 +787,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             }
             RequestRacerControllerRumble(racer, rumbleRequest, 0);
         }
-        if (racer->lastCollisionSoundTick < g_nSimulationTick - 5) {
+        if (racer->lastRateLimitedSoundTick < g_nSimulationTick - 5) {
             if (impactLength > g_flContactSoundImpactMaximum) {
                 impactLength = g_flContactSoundImpactMaximum;
             }
@@ -808,7 +808,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                     soundVolume = (s32)contactSoundVolume;
                 }
                 PlayRacerSpatialSoundWithParameters(racer, 8, soundVolume);
-                racer->lastCollisionSoundTick = g_nSimulationTick;
+                racer->lastRateLimitedSoundTick = g_nSimulationTick;
             } else if (impactLength > g_flDefaultContactSoundThreshold &&
                        racer->frontTrackContact.kind == 0) {
                 contactSoundVolume = (f64)(impactLength - g_flDefaultContactSoundThreshold) *
@@ -826,7 +826,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                     soundVolume = (s32)contactSoundVolume;
                 }
                 PlayRacerSpatialSoundWithParameters(racer, 9, soundVolume);
-                racer->lastCollisionSoundTick = g_nSimulationTick;
+                racer->lastRateLimitedSoundTick = g_nSimulationTick;
             }
         }
     }
