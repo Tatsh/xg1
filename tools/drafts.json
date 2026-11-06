@@ -24,6 +24,11 @@
     "function": "UpdateDeployableBeamEmitter",
     "rodata_address": "0x8009c2c8"
   },
+  "src/drafts/beamemitterrender.c": {
+    "address": "0x800b5650",
+    "function": "RenderDeployableBeamEmitter",
+    "rodata_address": "0x8009c358"
+  },
   "src/drafts/chaseformation.c": {
     "address": "0x800ab8fc",
     "function": "UpdateSixRacerChaseFormation",

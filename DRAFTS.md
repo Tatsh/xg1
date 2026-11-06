@@ -22,6 +22,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderAreaExplosionWithDebris](src/drafts/areaexplosion.c)               | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
 | [RenderAnimatedMenuArtworkPanel](src/drafts/artworkpanel.c)               | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
 | [UpdateDeployableBeamEmitter](src/drafts/beamemitter.c)                   | `0x800b4ca4` | 92.96%              | 2476           | 2476           | No          |
+| [RenderDeployableBeamEmitter](src/drafts/beamemitterrender.c)             | `0x800b5650` | 98.84%              | 2044           | 2036           | No          |
 | [UpdateSixRacerChaseFormation](src/drafts/chaseformation.c)               | `0x800ab8fc` | 92.55%              | 2704           | 2700           | No          |
 | [DrawVehicleSelectionControllerSettings](src/drafts/controllersettings.c) | `0x800e607c` | 96.96%              | 2444           | 2428           | No          |
 | [HandleCompressedSequenceMidiMessage](src/drafts/cspmidimsg.c)            | `0x800815dc` | 94.39%              | 2088           | 2072           | No          |

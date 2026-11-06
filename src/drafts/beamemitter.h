@@ -73,7 +73,7 @@ struct DeployableBeamEmitterPrefixCandidate {
     Gfx *displayListStart;
     u16 flags;
     s16 poolKind;
-    DeployableBeamEmitterPrefixCandidate *next;
+    void *next;
     void (*update)(DeployableBeamEmitterPrefixCandidate *object, void *previous);
     void (*render)(RacerCameraState *camera,
                    DeployableBeamEmitterPrefixCandidate *object,
@@ -82,7 +82,11 @@ struct DeployableBeamEmitterPrefixCandidate {
 
 /** @ghidraAddress USA: 0x800b4ca4 */
 void UpdateDeployableBeamEmitter(DeployableBeamEmitterPrefixCandidate *object, void *previous);
-/** @ghidraAddress USA: 0x800b5650 */
+/**
+ * @stub
+ * Exact instruction matching remains unfinished.
+ * @ghidraAddress USA: 0x800b5650
+ */
 void RenderDeployableBeamEmitter(RacerCameraState *camera,
                                  DeployableBeamEmitterPrefixCandidate *object,
                                  s32 bufferIndex);

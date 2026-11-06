@@ -1,4 +1,6 @@
 PROVIDE(g_pActiveCombatEffects = 0x8017b000);
+PROVIDE(g_adBeamEmitterFieldSetup = 0x80107850);
+PROVIDE(g_abBeamEmitterFieldTexture = 0x8014f240);
 PROVIDE(g_pTrackCollisionTriangles = 0x8017ecf8);
 PROVIDE(g_pTrackCollisionVertexBatches = 0x8017f150);
 PROVIDE(g_pTrackCollisionNormals = 0x801806f0);
