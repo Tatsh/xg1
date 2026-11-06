@@ -93,6 +93,8 @@ if(CMAKE_CROSSCOMPILING)
     "-fno-expensive-optimizations")
   set_source_files_properties(drafts/modecategory.c PROPERTIES COMPILE_OPTIONS
     "-fno-strength-reduce")
+  set_source_files_properties(drafts/segmentcollision.c PROPERTIES COMPILE_OPTIONS
+    "-fno-cse-skip-blocks")
   set_source_files_properties(drafts/gamescheduler.c PROPERTIES COMPILE_OPTIONS
     "-fno-force-addr;-fno-expensive-optimizations")
   set_property(TARGET xg1_sn64 PROPERTY C_COMPILER_LAUNCHER

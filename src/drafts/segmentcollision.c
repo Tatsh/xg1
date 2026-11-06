@@ -1,12 +1,22 @@
 #include "segmentcollision.h"
 
-static __inline__ s32 ProjectedTrackTriangleContainsPoint(
-    s16 *first, s16 *second, s16 *third, u32 projection, f32 point[3]) {
+#include "gbi.h"
+
+static __inline__ s32 ProjectedCompactTrackTriangleContainsPoint(s16 (*vertices)[3],
+                                                                 s32 firstIndex,
+                                                                 s32 secondIndex,
+                                                                 s32 thirdIndex,
+                                                                 u32 projection,
+                                                                 f32 point[3]) {
+    s16 *first, *second, *third;
     f32 firstU, secondU, thirdU;
     f32 firstV, secondV, thirdV;
     f32 slope, side;
 
     ++g_nTrackCollisionProjectedTriangles;
+    first = vertices[firstIndex];
+    second = vertices[secondIndex];
+    third = vertices[thirdIndex];
     if (projection & TRACK_COLLISION_PROJECT_FIRST_Y) {
         firstU = first[1] - point[1];
         secondU = second[1] - point[1];
@@ -37,28 +47,102 @@ static __inline__ s32 ProjectedTrackTriangleContainsPoint(
     if (((firstV < 0.0f) & (secondV < 0.0f)) && thirdV < 0.0f) {
         return 0;
     }
-    side = firstV * thirdV;
     if (firstV != secondV) {
         slope = (secondU - firstU) / (secondV - firstV);
         side = (firstU + -firstV * slope) * (thirdU + -thirdV * slope);
+    } else {
+        side = firstV * thirdV;
     }
     if (side > 0.0f) {
         return 0;
     }
-    side = secondV * firstV;
     if (secondV != thirdV) {
         slope = (thirdU - secondU) / (thirdV - secondV);
         side = (secondU + -secondV * slope) * (firstU + -firstV * slope);
+    } else {
+        side = secondV * firstV;
     }
     if (side > 0.0f) {
         return 0;
     }
-    side = thirdV * secondV;
     if (thirdV != firstV) {
         slope = (firstU - thirdU) / (firstV - thirdV);
         side = (thirdU + -thirdV * slope) * (secondU + -secondV * slope);
+    } else {
+        side = thirdV * secondV;
     }
     return !(side > 0.0f);
+}
+
+static __inline__ s32 ProjectedTrackVertexTriangleContainsPoint(
+    Vtx *vertices, s32 firstIndex, s32 secondIndex, s32 thirdIndex, u32 projection, f32 point[3]) {
+    Vtx *first, *second, *third;
+    f32 firstU, secondU, thirdU;
+    f32 firstV, secondV, thirdV;
+    f32 slope, side;
+
+    ++g_nTrackCollisionProjectedTriangles;
+    first = &vertices[firstIndex];
+    second = &vertices[secondIndex];
+    third = &vertices[thirdIndex];
+    if (projection & TRACK_COLLISION_PROJECT_FIRST_Y) {
+        firstU = first->v.ob[1] - point[1];
+        secondU = second->v.ob[1] - point[1];
+        thirdU = third->v.ob[1] - point[1];
+    } else {
+        firstU = first->v.ob[0] - point[0];
+        secondU = second->v.ob[0] - point[0];
+        thirdU = third->v.ob[0] - point[0];
+    }
+    if (projection & TRACK_COLLISION_PROJECT_SECOND_Y) {
+        firstV = first->v.ob[1] - point[1];
+        secondV = second->v.ob[1] - point[1];
+        thirdV = third->v.ob[1] - point[1];
+    } else {
+        firstV = first->v.ob[2] - point[2];
+        secondV = second->v.ob[2] - point[2];
+        thirdV = third->v.ob[2] - point[2];
+    }
+    if (((firstU > 0.0f) & (secondU > 0.0f)) && thirdU > 0.0f) {
+        return 0;
+    }
+    if (((firstU < 0.0f) & (secondU < 0.0f)) && thirdU < 0.0f) {
+        return 0;
+    }
+    if (((firstV > 0.0f) & (secondV > 0.0f)) && thirdV > 0.0f) {
+        return 0;
+    }
+    if (((firstV < 0.0f) & (secondV < 0.0f)) && thirdV < 0.0f) {
+        return 0;
+    }
+    if (firstV != secondV) {
+        slope = (secondU - firstU) / (secondV - firstV);
+        side = (firstU + -firstV * slope) * (thirdU + -thirdV * slope);
+    } else {
+        side = firstV * thirdV;
+    }
+    if (side > 0.0f) {
+        return 0;
+    }
+    if (secondV != thirdV) {
+        slope = (thirdU - secondU) / (thirdV - secondV);
+        side = (secondU + -secondV * slope) * (firstU + -firstV * slope);
+    } else {
+        side = secondV * firstV;
+    }
+    if (side > 0.0f) {
+        return 0;
+    }
+    if (thirdV != firstV) {
+        slope = (firstU - thirdU) / (firstV - thirdV);
+        side = (thirdU + -thirdV * slope) * (secondU + -secondV * slope);
+    } else {
+        side = thirdV * secondV;
+    }
+    if (side > 0.0f) {
+        return 0;
+    }
+    return 1;
 }
 
 /* @stub Exact instruction matching remains unfinished. */
@@ -75,12 +159,12 @@ s32 ResolveSegmentAgainstTrackTriangleList(
     u32 vertexAddress;
     s16 *vertices;
     s16 *first;
-    s16 *second;
-    s16 *third;
     f32 *normal;
     s32 firstIndex, secondIndex, thirdIndex;
+    s32 vertexOffset;
+    s32 remaining;
     s32 inside;
-    f32 startDistance, endDistance, denominator;
+    f32 endDistance, startDistance, denominator;
     s32 hit;
 
     direction[0] = end[0] - position[0];
@@ -91,16 +175,18 @@ s32 ResolveSegmentAgainstTrackTriangleList(
         return 0;
     }
     NormalizeVectorComponentsUnchecked(&direction[0], &direction[1], &direction[2]);
-    while (wordCount > 0) {
+    remaining = wordCount;
+    while (remaining > 0) {
         if (*stream & TRACK_COLLISION_SPLIT) {
             do {
                 ++stream;
-                --wordCount;
+                --remaining;
             } while (*stream & TRACK_COLLISION_SPLIT);
         }
         triangle = &g_pTrackCollisionTriangles[*stream];
         group = &g_pTrackCollisionVertexBatches[triangle->groupIndex];
         translationX = group->origin[0];
+        vertexAddress = group->vertexAddressAndFlags;
         translationY = group->origin[1];
         translationZ = group->origin[2];
         localPosition[0] = position[0] - translationX;
@@ -109,8 +195,8 @@ s32 ResolveSegmentAgainstTrackTriangleList(
         localEnd[0] = end[0] - translationX;
         localEnd[1] = end[1] - translationY;
         localEnd[2] = end[2] - translationZ;
-        compact = group->vertexAddressAndFlags & TRACK_COLLISION_COMPACT_VERTICES;
-        vertexAddress = group->vertexAddressAndFlags | TRACK_COLLISION_COMPACT_VERTICES;
+        compact = vertexAddress & TRACK_COLLISION_COMPACT_VERTICES;
+        vertexAddress |= TRACK_COLLISION_COMPACT_VERTICES;
         vertices = (s16 *)(unsigned long)vertexAddress;
         firstIndex = triangle->vertexIndices & TRACK_COLLISION_VERTEX_INDEX_MASK;
         secondIndex = (triangle->vertexIndices >> TRACK_COLLISION_VERTEX_INDEX_BITS) &
@@ -119,10 +205,11 @@ s32 ResolveSegmentAgainstTrackTriangleList(
                      TRACK_COLLISION_VERTEX_INDEX_MASK;
         normal = g_pTrackCollisionNormals[triangle->normalIndex];
         if (compact) {
-            first = vertices + firstIndex * 3;
+            vertexOffset = firstIndex * 3 * sizeof(s16);
         } else {
-            first = (s16 *)((u8 *)vertices + firstIndex * TRACK_COLLISION_VERTEX_BYTES);
+            vertexOffset = firstIndex * TRACK_COLLISION_VERTEX_BYTES;
         }
+        first = (s16 *)(unsigned long)(vertexAddress + vertexOffset);
         intersection[0] = localEnd[0] - first[0];
         intersection[1] = localEnd[1] - first[1];
         intersection[2] = localEnd[2] - first[2];
@@ -140,17 +227,19 @@ s32 ResolveSegmentAgainstTrackTriangleList(
             intersection[1] = localPosition[1] - direction[1] * startDistance / denominator;
             intersection[2] = localPosition[2] - direction[2] * startDistance / denominator;
             if (compact) {
-                first = vertices + firstIndex * 3;
-                second = vertices + secondIndex * 3;
-                third = vertices + thirdIndex * 3;
-                inside = ProjectedTrackTriangleContainsPoint(
-                    first, second, third, triangle->projectionAndKind, intersection);
+                inside = ProjectedCompactTrackTriangleContainsPoint((s16(*)[3])vertices,
+                                                                    firstIndex,
+                                                                    secondIndex,
+                                                                    thirdIndex,
+                                                                    triangle->projectionAndKind,
+                                                                    intersection);
             } else {
-                first = (s16 *)((u8 *)vertices + firstIndex * TRACK_COLLISION_VERTEX_BYTES);
-                second = (s16 *)((u8 *)vertices + secondIndex * TRACK_COLLISION_VERTEX_BYTES);
-                third = (s16 *)((u8 *)vertices + thirdIndex * TRACK_COLLISION_VERTEX_BYTES);
-                inside = ProjectedTrackTriangleContainsPoint(
-                    first, second, third, triangle->projectionAndKind, intersection);
+                inside = ProjectedTrackVertexTriangleContainsPoint((Vtx *)vertices,
+                                                                   firstIndex,
+                                                                   secondIndex,
+                                                                   thirdIndex,
+                                                                   triangle->projectionAndKind,
+                                                                   intersection);
             }
             if (inside) {
                 normalSum[0] += normal[0];
@@ -166,7 +255,7 @@ s32 ResolveSegmentAgainstTrackTriangleList(
         position[1] = localPosition[1] + translationY;
         position[2] = localPosition[2] + translationZ;
         ++stream;
-        --wordCount;
+        --remaining;
     }
     ++g_nTrackSegmentTriangleListCalls;
     return hit;
