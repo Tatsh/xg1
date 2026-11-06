@@ -209,6 +209,11 @@
     "function": "UpdateTrackTripwireTrap",
     "rodata_address": "0x8009dc80"
   },
+  "src/drafts/tripwirerender.c": {
+    "address": "0x800d37b0",
+    "function": "RenderTrackTripwireTrap",
+    "rodata_address": "0x8009dcf0"
+  },
   "src/drafts/twosidedcollision.c": {
     "address": "0x800b090c",
     "function": "TestTwoSidedTrackTriangleCrossings",

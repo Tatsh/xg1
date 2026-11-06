@@ -54,6 +54,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [UpdateTrackPickup](src/drafts/trackpickup.c)                             | `0x800a01d8` | 90.78%              | 2244           | 2260           | No          |
 | [RenderScreenTransitionPattern](src/drafts/transitionpattern.c)           | `0x800d8660` | 96.45%              | 3936           | 3884           | No          |
 | [UpdateTrackTripwireTrap](src/drafts/tripwire.c)                          | `0x800d2d5c` | 96.43%              | 2644           | 2628           | No          |
+| [RenderTrackTripwireTrap](src/drafts/tripwirerender.c)                    | `0x800d37b0` | 99.52%              | 2112           | 2112           | No          |
 | [TestTwoSidedTrackTriangleCrossings](src/drafts/twosidedcollision.c)      | `0x800b090c` | 93.27%              | 2528           | 2556           | No          |
 | [RenderVehicleSelectionModelPreview](src/drafts/vehiclepreview.c)         | `0x800e3b48` | 64.12%              | 8736           | 8700           | No          |
 | [UpdateRacerWeaponProjectile](src/drafts/weaponprojectile.c)              | `0x800c5180` | 90.75%              | 3612           | 3572           | No          |

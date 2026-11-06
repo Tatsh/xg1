@@ -70,4 +70,10 @@ struct TrackTripwireTrap {
 /** @ghidraAddress USA: 0x800d2d5c */
 void UpdateTrackTripwireTrap(TrackTripwireTrap *object, void *previous);
 
+/**
+ * @stub
+ * @ghidraAddress USA: 0x800d37b0
+ */
+void RenderTrackTripwireTrap(RacerCameraState *camera, TrackTripwireTrap *object, s32 bufferIndex);
+
 #endif

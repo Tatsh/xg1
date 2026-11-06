@@ -445,6 +445,7 @@ trackselection
 transitionpattern
 translatef
 tranx
+tripwirerender
 twosidedcollision
 ucode
 udvare

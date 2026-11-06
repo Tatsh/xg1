@@ -831,3 +831,5 @@ PROVIDE(g_pRaceColorBuffer = 0x80162ef0);
 PROVIDE(g_dwFullViewportHudDrawCount = 0x80109670);
 PROVIDE(g_adFullHudProjectionMatrix = 0x8017a7b0);
 PROVIDE(g_adFullHudScaleMatrix = 0x8017a770);
+PROVIDE(g_adTripwireEndpointSetup = 0x8010ab80);
+PROVIDE(g_adTripwireBeamSetup = 0x8010abe0);

@@ -87,7 +87,7 @@ add_library(xg1_sn64 OBJECT common/matrixmultiply.c common/matrixpack.c common/p
                            drafts/segmentcollision.c drafts/selectionpanel.c
                            drafts/trackcollisiongeometry.c drafts/trackpickup.c
                            drafts/textracehud.c drafts/textentrywidget.c
-                           drafts/transitionpattern.c drafts/tripwire.c drafts/twosidedcollision.c
+                           drafts/transitionpattern.c drafts/tripwire.c drafts/tripwirerender.c drafts/twosidedcollision.c
                            drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
                            drafts/weaponprojectile.c)
 target_include_directories(xg1_sn64 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/common"
@@ -126,7 +126,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/segmentcollision.c drafts/selectionpanel.c
                       drafts/trackcollisiongeometry.c drafts/trackpickup.c
                       drafts/textracehud.c drafts/textentrywidget.c
-                      drafts/transitionpattern.c drafts/tripwire.c drafts/twosidedcollision.c
+                      drafts/transitionpattern.c drafts/tripwire.c drafts/tripwirerender.c drafts/twosidedcollision.c
                       drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
                       drafts/weaponprojectile.c
     APPEND PROPERTY OBJECT_DEPENDS
