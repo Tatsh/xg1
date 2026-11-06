@@ -9,6 +9,11 @@
     "function": "UpdateRacerFollowCamera",
     "rodata_address": "0x8009b9f8"
   },
+  "src/drafts/gamescheduler.c": {
+    "address": "0x80053978",
+    "function": "RunGameTaskScheduler",
+    "rodata_address": "0x8004bb98"
+  },
   "src/drafts/levelresources.c": {
     "address": "0x8004f954",
     "function": "LoadLevelResources",

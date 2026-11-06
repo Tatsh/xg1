@@ -3,6 +3,9 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x80059218 */
+void SetMusicFadeDurations(s32 stopTicks, s32 startTicks);
+
 /** @ghidraAddress USA: 0x80059170 */
 void RequestMusicTrack(s32 index);
 

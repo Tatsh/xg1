@@ -14,6 +14,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | --------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
 | [DrawFadingRaceStatusPanel](src/drafts/fadingracestatus.c)            | `0x800bd038` | 94.83%              | 3652           | 3664           | No          |
 | [UpdateRacerFollowCamera](src/drafts/followcamera.c)                  | `0x800a2e38` | 90.48%              | 8956           | 8920           | No          |
+| [RunGameTaskScheduler](src/drafts/gamescheduler.c)                    | `0x80053978` | 91.57%              | 3308           | 3332           | No          |
 | [LoadLevelResources](src/drafts/levelresources.c)                     | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |
 | [UpdatePortalTransitState](src/drafts/portaltransit.c)                | `0x800d5b00` | 90.70%              | 3440           | 3476           | No          |
 | [RenderPostRaceResultsScreen](src/drafts/postraceresults.c)           | `0x800ec31c` | 90.28%              | 7888           | 7800           | No          |

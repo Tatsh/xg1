@@ -73,7 +73,8 @@ target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 
 add_library(xg1_sn64 OBJECT common/matrixpack.c common/pooledshots.c common/weapondisplacement.c
-                           drafts/fadingracestatus.c drafts/followcamera.c drafts/levelresources.c
+                           drafts/fadingracestatus.c drafts/followcamera.c drafts/gamescheduler.c
+                           drafts/levelresources.c
                            drafts/portaltransit.c drafts/postraceresults.c
                            drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
                            drafts/raceprogressstrip.c
@@ -85,6 +86,8 @@ add_library(xg1_sn64 OBJECT common/matrixpack.c common/pooledshots.c common/weap
 target_include_directories(xg1_sn64 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/common"
                                           "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(drafts/gamescheduler.c PROPERTIES COMPILE_OPTIONS
+    "-fno-force-addr;-fno-expensive-optimizations")
   set_property(TARGET xg1_sn64 PROPERTY C_COMPILER_LAUNCHER
     "${PROJECT_SOURCE_DIR}/.sbclaude-venv/bin/python;${PROJECT_SOURCE_DIR}/tools/sn64.py")
   target_compile_options(xg1_sn64 PRIVATE -mcpu=4000 -fforce-addr)
@@ -93,7 +96,8 @@ if(CMAKE_CROSSCOMPILING)
                               drafts/portaltransit.c
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_property(SOURCE common/matrixpack.c common/pooledshots.c common/weapondisplacement.c
-                      drafts/fadingracestatus.c drafts/followcamera.c drafts/levelresources.c
+                      drafts/fadingracestatus.c drafts/followcamera.c drafts/gamescheduler.c
+                      drafts/levelresources.c
                       drafts/portaltransit.c drafts/postraceresults.c
                       drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
                       drafts/raceprogressstrip.c

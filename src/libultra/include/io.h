@@ -317,6 +317,9 @@ typedef u32 OSYieldResult;
 #define OS_TASK_YIELDED 0x1
 #define OS_TASK_DP_WAIT 0x2
 
+/** @ghidraAddress USA: 0x8008928c */
+void osSpTaskLoad(OSTask *task);
+
 /** @ghidraAddress USA: 0x8008941c */
 void osSpTaskStartGo(OSTask *task);
 

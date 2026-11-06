@@ -88,6 +88,9 @@ void osViSetMode(OSViMode *mode);
 /** @ghidraAddress USA: 0x80089ec0 */
 void osViSetYScale(f32 scale);
 
+/** @ghidraAddress USA: 0x80089d90 */
+void osViSetXScale(f32 scale);
+
 /** @ghidraAddress USA: 0x80089f20 */
 void osViSwapBuffer(void *frameBuffer);
 

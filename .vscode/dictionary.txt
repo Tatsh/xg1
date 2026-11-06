@@ -114,6 +114,7 @@ fxparam
 gameevent
 gameoptions
 gamesave
+gamescheduler
 getthreadpri
 gettime
 ghidra
