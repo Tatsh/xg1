@@ -356,6 +356,7 @@ shellformat
 shiftt
 shndx
 shockwave
+shockwaveburst
 sicreateaccessqueue
 sidevicebusy
 sigetaccess

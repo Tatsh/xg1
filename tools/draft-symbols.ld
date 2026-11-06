@@ -789,3 +789,4 @@ PROVIDE(g_pCachedFontGlyph = 0x8015c8dc);
 PROVIDE(g_dwCachedImmediateFontColor = 0x8015c8e0);
 PROVIDE(g_nCachedFontGlyphPalette = 0x8015c8ec);
 PROVIDE(g_nFontDropShadowEnabled = 0x80168a90);
+PROVIDE(g_adShockwaveRingShell = 0x8013de90);
