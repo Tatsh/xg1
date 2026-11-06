@@ -145,12 +145,12 @@ void UpdatePortalTransitState(PortalTransitState *state,
                                   racer->frameDisplacement[2] * racer->frameDisplacement[2]);
                 }
                 racer->lighting = paired->lighting;
-                memcpy(racer->unrecoveredLightingTail,
-                       paired->unrecoveredLightingTail,
-                       sizeof(racer->unrecoveredLightingTail));
-                memcpy(racer->gravityAcceleration,
-                       paired->gravityAcceleration,
-                       sizeof(racer->gravityAcceleration));
+                memcpy(racer->gravity.unrecoveredLightingTail,
+                       paired->gravity.unrecoveredLightingTail,
+                       sizeof(racer->gravity.unrecoveredLightingTail));
+                memcpy(racer->gravity.acceleration,
+                       paired->gravity.acceleration,
+                       sizeof(racer->gravity.acceleration));
                 oldProgress = racer->trackProbe.path.progress;
                 racer->trackProbe.path = paired->path;
                 if (state->phase == PORTAL_READY) {

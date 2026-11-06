@@ -188,9 +188,9 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
     negativeFrontPosition[0] = -racer->chassisEndpoints[0][0];
     negativeFrontPosition[1] = -racer->chassisEndpoints[0][1];
     negativeFrontPosition[2] = -racer->chassisEndpoints[0][2];
-    gravityChange[0] = -racer->gravityAcceleration[0];
-    gravityChange[1] = -racer->gravityAcceleration[1];
-    gravityChange[2] = -racer->gravityAcceleration[2];
+    gravityChange[0] = -racer->gravity.acceleration[0];
+    gravityChange[1] = -racer->gravity.acceleration[1];
+    gravityChange[2] = -racer->gravity.acceleration[2];
     previousLapBits = (u32)racer->trackProbe.path.progress & 0xffff0000u;
     ResolveTrackPathProbeBranches(&racer->trackProbe.path, racer->chassisEndpoints[0], currentUp);
     lapDelta = previousLapBits - ((u32)racer->trackProbe.path.progress & 0xffff0000u);
@@ -280,7 +280,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             racer->weaponEnergy = g_flLapWeaponEnergyReset;
         }
     }
-    memcpy(racer->gravityAcceleration, currentUp, sizeof(f32) * 3);
+    memcpy(racer->gravity.acceleration, currentUp, sizeof(f32) * 3);
     currentUp[0] = -currentUp[0];
     currentUp[1] = -currentUp[1];
     currentUp[2] = -currentUp[2];
@@ -1051,9 +1051,9 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         NormalizeVectorComponentsUnchecked(
             &racer->upVector[0], &racer->upVector[1], &racer->upVector[2]);
         if (racer->frontTrackContact.kind == 3) {
-            response[0] = racer->gravityAcceleration[0];
-            response[1] = racer->gravityAcceleration[1];
-            response[2] = racer->gravityAcceleration[2];
+            response[0] = racer->gravity.acceleration[0];
+            response[1] = racer->gravity.acceleration[1];
+            response[2] = racer->gravity.acceleration[2];
             NormalizeVectorComponentsUnchecked(&response[0], &response[1], &response[2]);
             longitudinalSpeed = DotProduct3(response, racer->velocity);
             if (longitudinalSpeed > 0) {
@@ -1107,9 +1107,9 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         racer->previousVelocity[1] -= surfaceLateral[1] * lateralSpeed;
         racer->previousVelocity[2] -= surfaceLateral[2] * lateralSpeed;
         if (racer->rearTrackContact.kind == 3) {
-            response[0] = racer->gravityAcceleration[0];
-            response[1] = racer->gravityAcceleration[1];
-            response[2] = racer->gravityAcceleration[2];
+            response[0] = racer->gravity.acceleration[0];
+            response[1] = racer->gravity.acceleration[1];
+            response[2] = racer->gravity.acceleration[2];
             NormalizeVectorComponentsUnchecked(&response[0], &response[1], &response[2]);
             longitudinalSpeed = DotProduct3(response, racer->previousVelocity);
             if (longitudinalSpeed > 0) {
@@ -1176,17 +1176,17 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
     frontGravityScale = (f64)pitch * g_dFrontPitchGravityScale + g_dGravityUnit;
     rearGravityScale = (f64)pitch * g_dRearPitchGravityScale + g_dGravityUnit;
     racer->velocity[0] =
-        (f32)((f64)racer->velocity[0] + (f64)racer->gravityAcceleration[0] * frontGravityScale);
+        (f32)((f64)racer->velocity[0] + (f64)racer->gravity.acceleration[0] * frontGravityScale);
     racer->velocity[1] =
-        (f32)((f64)racer->velocity[1] + (f64)racer->gravityAcceleration[1] * frontGravityScale);
+        (f32)((f64)racer->velocity[1] + (f64)racer->gravity.acceleration[1] * frontGravityScale);
     racer->velocity[2] =
-        (f32)((f64)racer->velocity[2] + (f64)racer->gravityAcceleration[2] * frontGravityScale);
+        (f32)((f64)racer->velocity[2] + (f64)racer->gravity.acceleration[2] * frontGravityScale);
     racer->previousVelocity[0] = (f32)((f64)racer->previousVelocity[0] +
-                                       (f64)racer->gravityAcceleration[0] * rearGravityScale);
+                                       (f64)racer->gravity.acceleration[0] * rearGravityScale);
     racer->previousVelocity[1] = (f32)((f64)racer->previousVelocity[1] +
-                                       (f64)racer->gravityAcceleration[1] * rearGravityScale);
+                                       (f64)racer->gravity.acceleration[1] * rearGravityScale);
     racer->previousVelocity[2] = (f32)((f64)racer->previousVelocity[2] +
-                                       (f64)racer->gravityAcceleration[2] * rearGravityScale);
+                                       (f64)racer->gravity.acceleration[2] * rearGravityScale);
     direction[0] =
         racer->chassisEndpoints[0][0] - racer->upVector[0] * racer->pModelRoot->movementProbeRadius;
     direction[1] =
@@ -1338,9 +1338,9 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                       RACER_PARTICLE_RANDOM_CENTER;
         BuildZRotationMatrixDegrees(effectRotation, effectAngle);
         memcpy(direction, racer->weaponAimDirection, sizeof(f32) * 3);
-        response[0] = -racer->gravityAcceleration[0];
-        response[1] = -racer->gravityAcceleration[1];
-        response[2] = -racer->gravityAcceleration[2];
+        response[0] = -racer->gravity.acceleration[0];
+        response[1] = -racer->gravity.acceleration[1];
+        response[2] = -racer->gravity.acceleration[2];
         CrossProductWithXAxisFallback(direction, response, auxiliary);
         if ((f64)auxiliary[0] == 0 && (f64)auxiliary[1] == 0 && (f64)auxiliary[2] == 0) {
             direction[0] = (f32)((f64)direction[0] + g_dParticleDirectionPerturbation);
@@ -1376,9 +1376,9 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             (f32)((f64)racer->previousVelocity[1] + (f64)response[1] * g_dParticleUpVelocity);
         response[2] =
             (f32)((f64)racer->previousVelocity[2] + (f64)response[2] * g_dParticleUpVelocity);
-        auxiliary[0] = racer->gravityAcceleration[0] * g_flParticleGravityScale;
-        auxiliary[1] = racer->gravityAcceleration[1] * g_flParticleGravityScale;
-        auxiliary[2] = racer->gravityAcceleration[2] * g_flParticleGravityScale;
+        auxiliary[0] = racer->gravity.acceleration[0] * g_flParticleGravityScale;
+        auxiliary[1] = racer->gravity.acceleration[1] * g_flParticleGravityScale;
+        auxiliary[2] = racer->gravity.acceleration[2] * g_flParticleGravityScale;
         EmitRacerTriangleParticle(
             racer->particleEmitter, direction, response, auxiliary, movementEffectMode);
     }

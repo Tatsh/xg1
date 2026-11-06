@@ -13,6 +13,7 @@
 #include "sceneanimation.h"
 #include "sound.h"
 #include "taskthread.h"
+#include "trackmotion.h"
 
 /** @ghidraAddress USA: 0x80168820 */
 extern s32 g_nRaceSimulationRacerIndex;
@@ -87,8 +88,6 @@ void ProcessRacerWeaponControls(RacerPhysicsInput *input,
                                 RacerPhysicsStateCandidate *racer,
                                 u32 previousButtons,
                                 const RacerPhysicsInputMapping *mapping);
-/** @ghidraAddress USA: 0x800ac38c */
-void IntegrateRacerTrackConstrainedMotion(RacerPhysicsStateCandidate *racer);
 /** @ghidraAddress USA: 0x800a521c */
 void UpdateRacerProgressRankings(void);
 /** @ghidraAddress USA: 0x8006a3d8 */

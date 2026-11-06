@@ -3,6 +3,12 @@
 
 #include "ultratypes.h"
 
+/* Portal transfer copies the full record; the header semantics remain unfinished. */
+typedef struct {
+    u8 unrecoveredLightingTail[4];
+    f32 acceleration[3];
+} GravityVectorCandidate;
+
 /** @ghidraAddress USA: 0x8005587c */
 void CalculateFloatTriangleCrossProduct(f32 first[3], f32 second[3], f32 third[3], f32 result[3]);
 

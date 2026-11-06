@@ -5,6 +5,7 @@
 #include "scenebillboard.h"
 #include "trackpickup.h"
 #include "ultratypes.h"
+#include "vector.h"
 
 enum { RACER_WEAPON_MOUNT_COUNT = 5 };
 
@@ -16,6 +17,7 @@ enum {
 };
 
 struct RacerWeaponControllerCandidate;
+struct SixRacerChaseFormationState;
 typedef struct RacerPhysicsVehicleParametersCandidate RacerPhysicsVehicleParametersCandidate;
 
 typedef struct {
@@ -41,18 +43,17 @@ typedef struct {
     RacerPhysicsVehicleParametersCandidate *vehicleParameters; /* +0x300 */
     u8 unrecoveredVehicleContactState[0x44];                   /* +0x304 */
     PairedLightingState lighting;                              /* +0x348 */
-    u8 unknownLightingTail[4];                                 /* +0x448 */
-    f32 gravityAcceleration[3];
-    u8 unrecoveredStateBeforeScore[0x2c];    /* +0x458 */
-    s32 score;                               /* +0x484 */
-    u32 raceEventFlags;                      /* +0x488 */
-    u8 unrecoveredWeaponInputState[4];       /* +0x48c */
-    s32 overtakeCount;                       /* +0x490 */
-    u8 unrecoveredStateAfterOvertakes[0x1c]; /* +0x494 */
-    s32 impactPending;                       /* +0x4b0 */
-    f32 impactDirection[3];                  /* +0x4b4 */
-    s32 activeFieldMode;                     /* +0x4c0 */
-    f32 health;                              /* +0x4c4 */
+    GravityVectorCandidate gravity;                            /* +0x448 */
+    u8 unrecoveredStateBeforeScore[0x2c];                      /* +0x458 */
+    s32 score;                                                 /* +0x484 */
+    u32 raceEventFlags;                                        /* +0x488 */
+    u8 unrecoveredWeaponInputState[4];                         /* +0x48c */
+    s32 overtakeCount;                                         /* +0x490 */
+    u8 unrecoveredStateAfterOvertakes[0x1c];                   /* +0x494 */
+    s32 impactPending;                                         /* +0x4b0 */
+    f32 impactDirection[3];                                    /* +0x4b4 */
+    s32 activeFieldMode;                                       /* +0x4c0 */
+    f32 health;                                                /* +0x4c4 */
     s32 primaryWeaponType;
     f32 weaponEnergy;
     f32 primaryWeaponCooldown;
@@ -93,24 +94,27 @@ typedef struct {
     u8 screenFlashColor[4];
     u8 unknownEffectState[4]; /* +0x6B8 */
     s32 transparency;
-    s32 aiWeaponCooldownFrames;                      /* +0x6c0 */
-    u8 unknownTail[0x24];                            /* +0x6c4 */
-    f32 modelHeightOffset[3];                        /* +0x6e8 */
-    s32 aiWeaponDelayFrames;                         /* +0x6f4 */
-    s32 controlMode;                                 /* +0x6f8 */
-    u8 unknownTravelTail[0x10];                      /* +0x6fc */
-    f32 chaseLongitudinalCorrection;                 /* +0x70c, chase control mode */
-    f32 chaseLateralCorrection;                      /* +0x710, chase control mode */
-    s16 effectsInitialized;                          /* +0x714 */
-    u8 unrecoveredTravelControlTail[0xe];            /* +0x716 */
-    CameraFacingSceneBillboard *raceMarkerBillboard; /* +0x724 */
-    u8 unknownTravelAfterBillboard[0x30];            /* +0x728 */
-    s32 lastHitTick;                                 /* +0x758 */
-    s32 impactFlashFrames;                           /* +0x75c */
-    s32 weaponActiveFrames;                          /* +0x760 */
-    s32 weaponActivityFrames;                        /* +0x764 */
-    s32 aiPrimaryFireDecisionFrames;                 /* +0x768 */
-    s32 aiPrimaryFireEnabled;                        /* +0x76c */
+    s32 aiWeaponCooldownFrames;                         /* +0x6c0 */
+    u8 unknownTail[0x24];                               /* +0x6c4 */
+    f32 modelHeightOffset[3];                           /* +0x6e8 */
+    s32 aiWeaponDelayFrames;                            /* +0x6f4 */
+    s32 controlMode;                                    /* +0x6f8 */
+    u8 unknownTravelTail[0x10];                         /* +0x6fc */
+    f32 chaseLongitudinalCorrection;                    /* +0x70c, chase control mode */
+    f32 chaseLateralCorrection;                         /* +0x710, chase control mode */
+    s16 effectsInitialized;                             /* +0x714 */
+    u8 unrecoveredTravelControlTail[2];                 /* +0x716 */
+    s32 recoveryState;                                  /* +0x718 */
+    struct SixRacerChaseFormationState *chaseFormation; /* +0x71c */
+    s32 chaseMemberIndex;                               /* +0x720 */
+    CameraFacingSceneBillboard *raceMarkerBillboard;    /* +0x724 */
+    u8 unknownTravelAfterBillboard[0x30];               /* +0x728 */
+    s32 lastHitTick;                                    /* +0x758 */
+    s32 impactFlashFrames;                              /* +0x75c */
+    s32 weaponActiveFrames;                             /* +0x760 */
+    s32 weaponActivityFrames;                           /* +0x764 */
+    s32 aiPrimaryFireDecisionFrames;                    /* +0x768 */
+    s32 aiPrimaryFireEnabled;                           /* +0x76c */
 } RacerState;
 
 /** @ghidraAddress USA: 0x8010d988 */

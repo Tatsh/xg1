@@ -3,6 +3,7 @@
 
 #include "lighting.h"
 #include "trackpath.h"
+#include "vector.h"
 
 struct RacerPhysicsStateCandidate;
 
@@ -10,8 +11,7 @@ struct RacerPhysicsStateCandidate;
 typedef struct PortalTransitState {
     TrackPathProbeCandidate path;
     PairedLightingState lighting;
-    u8 unrecoveredLightingTail[4]; /* +0x1a8 */
-    f32 gravityAcceleration[3];
+    GravityVectorCandidate gravity;  /* +0x1a8 */
     u8 unrecoveredRenderState[0x54]; /* +0x1b8 */
     struct RacerPhysicsStateCandidate *racer;
     struct PortalTransitState *paired;

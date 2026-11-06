@@ -42,7 +42,7 @@ typedef struct SixRacerChaseFormationState {
     u8 unrecoveredControl[4]; /* +0xb0 */
     s32 memberCount;
     s32 remainingFollowFrames;
-    s32 attachedCount;
+    s32 defeatedCount;
     f32 targetGap;
     ChaseFormationMember members[CHASE_MEMBER_COUNT];
     s32 currentBranch;

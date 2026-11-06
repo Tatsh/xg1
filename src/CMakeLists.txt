@@ -85,7 +85,7 @@ add_library(xg1_sn64 OBJECT common/matrixmultiply.c common/matrixpack.c common/p
                            drafts/raceworker.c drafts/resultscell.c drafts/resultsinit.c drafts/resultsmodel.c
                            drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c
                            drafts/segmentcollision.c drafts/selectionpanel.c
-                           drafts/trackcollisiongeometry.c drafts/trackpickup.c
+                           drafts/trackcollisiongeometry.c drafts/trackpickup.c drafts/trackmotion.c
                            drafts/textracehud.c drafts/textentrywidget.c
                            drafts/transitionpattern.c drafts/tripwire.c drafts/tripwirerender.c drafts/twosidedcollision.c
                            drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
@@ -124,7 +124,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/raceworker.c drafts/resultscell.c drafts/resultsinit.c drafts/resultsmodel.c
                       drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c
                       drafts/segmentcollision.c drafts/selectionpanel.c
-                      drafts/trackcollisiongeometry.c drafts/trackpickup.c
+                      drafts/trackcollisiongeometry.c drafts/trackpickup.c drafts/trackmotion.c
                       drafts/textracehud.c drafts/textentrywidget.c
                       drafts/transitionpattern.c drafts/tripwire.c drafts/tripwirerender.c drafts/twosidedcollision.c
                       drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c

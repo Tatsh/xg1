@@ -595,9 +595,9 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
             controller->effect.beam.lengthScale[1] =
                 (f32)((f64)controller->effect.beam.lengthScale[1] + g_dSecondSweepLengthStep);
         }
-        impact[0] = racer->gravityAcceleration[0];
-        impact[1] = racer->gravityAcceleration[1];
-        impact[2] = racer->gravityAcceleration[2];
+        impact[0] = racer->gravity.acceleration[0];
+        impact[1] = racer->gravity.acceleration[1];
+        impact[2] = racer->gravity.acceleration[2];
         CrossProductWithXAxisFallback(racer->weaponAimDirection, impact, direction);
         NormalizeVectorComponentsOrZero(&direction[0], &direction[1], &direction[2]);
         origin[0] = (f32)((f64)(racer->position[0] + controller->addedOffset[0]) +
@@ -1320,16 +1320,16 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
         controller->deploymentOffset[1] += controller->detachmentVelocity[1];
         controller->deploymentOffset[2] += controller->detachmentVelocity[2];
         controller->detachmentVelocity[0] -=
-            racer->gravityAcceleration[0] * g_flWeaponDetachedGravityScale;
+            racer->gravity.acceleration[0] * g_flWeaponDetachedGravityScale;
         controller->detachmentVelocity[1] -=
-            racer->gravityAcceleration[1] * g_flWeaponDetachedGravityScale;
+            racer->gravity.acceleration[1] * g_flWeaponDetachedGravityScale;
         controller->detachmentVelocity[2] -=
-            racer->gravityAcceleration[2] * g_flWeaponDetachedGravityScale;
+            racer->gravity.acceleration[2] * g_flWeaponDetachedGravityScale;
         break;
     }
-    target[0] = -racer->gravityAcceleration[0];
-    target[1] = -racer->gravityAcceleration[1];
-    target[2] = -racer->gravityAcceleration[2];
+    target[0] = -racer->gravity.acceleration[0];
+    target[1] = -racer->gravity.acceleration[1];
+    target[2] = -racer->gravity.acceleration[2];
     NormalizeVectorComponentsUnchecked(&target[0], &target[1], &target[2]);
     target[0] = (f32)((f64)(target[0] - racer->upVector[0]) * g_dWeaponUpDirectionBlend +
                       (f64)racer->upVector[0]);

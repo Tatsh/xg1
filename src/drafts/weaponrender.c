@@ -615,9 +615,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             controller->renderable.position[0] += racer->position[0];
             controller->renderable.position[1] += racer->position[1];
             controller->renderable.position[2] += racer->position[2];
-            delta[0] = racer->gravityAcceleration[0];
-            delta[1] = racer->gravityAcceleration[1];
-            delta[2] = racer->gravityAcceleration[2];
+            delta[0] = racer->gravity.acceleration[0];
+            delta[1] = racer->gravity.acceleration[1];
+            delta[2] = racer->gravity.acceleration[2];
             NormalizeVectorComponentsUnchecked(&delta[0], &delta[1], &delta[2]);
             lateralOffset = (f32)((f64)DotProduct3(delta, racer->lateralDirection) *
                                   g_dWeaponTwinLateralResponse);
@@ -644,9 +644,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                                                direction[0],
                                                direction[1],
                                                direction[2],
-                                               -racer->gravityAcceleration[0],
-                                               -racer->gravityAcceleration[1],
-                                               -racer->gravityAcceleration[2]);
+                                               -racer->gravity.acceleration[0],
+                                               -racer->gravity.acceleration[1],
+                                               -racer->gravity.acceleration[2]);
             MultiplyMatrices4x4AliasSafe(localMatrix, controller->matrices[2], localMatrix);
             MultiplyMatrices4x4AliasSafe(rotation, controller->matrices[2], orientation);
             MultiplyMatrices4x4AliasSafe(
@@ -1068,9 +1068,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                                                direction[0],
                                                direction[1],
                                                direction[2],
-                                               -racer->gravityAcceleration[0],
-                                               -racer->gravityAcceleration[1],
-                                               -racer->gravityAcceleration[2]);
+                                               -racer->gravity.acceleration[0],
+                                               -racer->gravity.acceleration[1],
+                                               -racer->gravity.acceleration[2]);
             CopyMatrixWithAddedTranslation(
                 rotation,
                 controller->matrices[0],
@@ -1196,11 +1196,11 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             }
             gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
             direction[0] = racer->weaponAimDirection[0] * g_flWeaponLauncherGlowAimOffset -
-                           racer->gravityAcceleration[0] * g_flWeaponLauncherGlowGravityOffset;
+                           racer->gravity.acceleration[0] * g_flWeaponLauncherGlowGravityOffset;
             direction[1] = racer->weaponAimDirection[1] * g_flWeaponLauncherGlowAimOffset -
-                           racer->gravityAcceleration[1] * g_flWeaponLauncherGlowGravityOffset;
+                           racer->gravity.acceleration[1] * g_flWeaponLauncherGlowGravityOffset;
             direction[2] = racer->weaponAimDirection[2] * g_flWeaponLauncherGlowAimOffset -
-                           racer->gravityAcceleration[2] * g_flWeaponLauncherGlowGravityOffset;
+                           racer->gravity.acceleration[2] * g_flWeaponLauncherGlowGravityOffset;
             BuildScaleMatrix4x4(
                 rotation, g_flWeaponLauncherGlowScale, g_flWeaponLauncherGlowScale, 1);
             BuildDirectionUpOrientationMatrixF(

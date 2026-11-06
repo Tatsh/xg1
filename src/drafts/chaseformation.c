@@ -84,7 +84,7 @@ void UpdateSixRacerChaseFormation(SixRacerChaseFormationState *state) {
         }
         if (i == state->memberCount) {
             InitializeSixRacerChaseFormation(state);
-            if (state->attachedCount == state->memberCount) {
+            if (state->defeatedCount == state->memberCount) {
                 g_adRacerPhysicsStates[0].score += CHASE_COMPLETION_SCORE;
             }
         }

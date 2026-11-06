@@ -132,17 +132,17 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
         NormalizeVectorComponentsUnchecked(&desiredUp[0], &desiredUp[1], &desiredUp[2]);
         state->view.upVector[0] =
             (f32)((f64)state->view.upVector[0] +
-                  (f64)(desiredUp[0] - racer->gravityAcceleration[0] * CHASE_CAMERA_GRAVITY_SCALE -
+                  (f64)(desiredUp[0] - racer->gravity.acceleration[0] * CHASE_CAMERA_GRAVITY_SCALE -
                         state->view.upVector[0]) *
                       CHASE_CAMERA_UP_RESPONSE);
         state->view.upVector[1] =
             (f32)((f64)state->view.upVector[1] +
-                  (f64)(desiredUp[1] - racer->gravityAcceleration[1] * CHASE_CAMERA_GRAVITY_SCALE -
+                  (f64)(desiredUp[1] - racer->gravity.acceleration[1] * CHASE_CAMERA_GRAVITY_SCALE -
                         state->view.upVector[1]) *
                       CHASE_CAMERA_UP_RESPONSE);
         state->view.upVector[2] =
             (f32)((f64)state->view.upVector[2] +
-                  (f64)(desiredUp[2] - racer->gravityAcceleration[2] * CHASE_CAMERA_GRAVITY_SCALE -
+                  (f64)(desiredUp[2] - racer->gravity.acceleration[2] * CHASE_CAMERA_GRAVITY_SCALE -
                         state->view.upVector[2]) *
                       CHASE_CAMERA_UP_RESPONSE);
         eyeDelta[0] = state->view.upVector[0];
@@ -428,19 +428,19 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
         state->view.upVector[0] =
             (f32)((f64)state->view.upVector[0] +
                   (f64)(desiredUp[0] -
-                        racer->gravityAcceleration[0] * ALTERNATE_CHASE_CAMERA_GRAVITY_SCALE -
+                        racer->gravity.acceleration[0] * ALTERNATE_CHASE_CAMERA_GRAVITY_SCALE -
                         state->view.upVector[0]) *
                       ALTERNATE_CHASE_CAMERA_UP_RESPONSE);
         state->view.upVector[1] =
             (f32)((f64)state->view.upVector[1] +
                   (f64)(desiredUp[1] -
-                        racer->gravityAcceleration[1] * ALTERNATE_CHASE_CAMERA_GRAVITY_SCALE -
+                        racer->gravity.acceleration[1] * ALTERNATE_CHASE_CAMERA_GRAVITY_SCALE -
                         state->view.upVector[1]) *
                       ALTERNATE_CHASE_CAMERA_UP_RESPONSE);
         state->view.upVector[2] =
             (f32)((f64)state->view.upVector[2] +
                   (f64)(desiredUp[2] -
-                        racer->gravityAcceleration[2] * ALTERNATE_CHASE_CAMERA_GRAVITY_SCALE -
+                        racer->gravity.acceleration[2] * ALTERNATE_CHASE_CAMERA_GRAVITY_SCALE -
                         state->view.upVector[2]) *
                       ALTERNATE_CHASE_CAMERA_UP_RESPONSE);
         eyeDelta[0] = state->view.upVector[0];
