@@ -12,6 +12,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 
 | Function                                                                  | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
+| [RenderSceneAnimationResourceModel](src/drafts/animationmodel.c)          | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
 | [UpdateSceneAnimationSlotOrientation](src/drafts/animationorientation.c)  | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
 | [RenderAreaExplosionWithDebris](src/drafts/areaexplosion.c)               | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
 | [RenderAnimatedMenuArtworkPanel](src/drafts/artworkpanel.c)               | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |

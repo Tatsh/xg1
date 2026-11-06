@@ -8,6 +8,7 @@ aisetnextbuf
 alcs
 allocparam
 alphadither
+animationmodel
 animationorientation
 areaexplosion
 artworkpanel
@@ -322,6 +323,7 @@ scaledglyph
 scaledsprite
 scalef
 sceneanimation
+scenebillboard
 scenehooks
 sceneplaylist
 sceneplaylistrelease

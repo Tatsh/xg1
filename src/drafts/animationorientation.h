@@ -40,6 +40,11 @@ typedef union {
     f64 points[4][3];
 } SceneAnimationBezierPoints;
 
+typedef union {
+    u8 artworkVariant;
+    u8 alpha;
+} SceneAnimationKindParameter;
+
 /* Full 152-byte slot stride, including natural alignment gaps. */
 typedef struct SceneAnimationSlot {
     s32 active;
@@ -47,7 +52,7 @@ typedef struct SceneAnimationSlot {
     u16 frameEncoding;
     u16 inactiveFrames;
     u8 color[3];
-    u8 artworkVariant;
+    SceneAnimationKindParameter kindParameter;
     s32 orientationEnabled;
     f64 scale;
     f64 position[3];

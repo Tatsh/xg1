@@ -2,6 +2,7 @@
 #define XG1_RACER_H
 
 #include "lighting.h"
+#include "scenebillboard.h"
 #include "ultratypes.h"
 
 enum { RACER_WEAPON_MOUNT_COUNT = 5 };
@@ -15,7 +16,6 @@ enum {
 
 struct RacerWeaponControllerCandidate;
 typedef struct RacerPhysicsVehicleParametersCandidate RacerPhysicsVehicleParametersCandidate;
-typedef struct CameraFacingSceneBillboard CameraFacingSceneBillboard;
 
 typedef struct {
     f32 velocityCorrection[3];

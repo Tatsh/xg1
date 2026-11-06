@@ -1,4 +1,9 @@
 {
+  "src/drafts/animationmodel.c": {
+    "address": "0x800fa634",
+    "function": "RenderSceneAnimationResourceModel",
+    "rodata_address": "0x8009edd0"
+  },
   "src/drafts/animationorientation.c": {
     "address": "0x800f6818",
     "function": "UpdateSceneAnimationSlotOrientation",
