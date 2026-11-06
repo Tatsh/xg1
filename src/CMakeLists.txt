@@ -86,7 +86,7 @@ add_library(xg1_sn64 OBJECT common/gamesavewrite.c common/matrixmultiply.c commo
                            drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c drafts/shotdispatch.c drafts/soundeffectupdate.c drafts/spinningblast.c
                            drafts/segmentcollision.c drafts/selectionpanel.c drafts/selectionpanelrender.c drafts/scorepickupupdate.c
                            drafts/trackcollisiongeometry.c drafts/trackpickup.c drafts/trackmotion.c
-                           drafts/textracehud.c drafts/textentrywidget.c
+                           drafts/textracehud.c drafts/textentrywidget.c drafts/tournamentresults.c
                            drafts/transitionpattern.c drafts/tripwire.c drafts/tripwirerender.c drafts/twosidedcollision.c
                            drafts/vehiclepreview.c drafts/weaponcontrols.c drafts/weaponrender.c drafts/weaponupdate.c
                            drafts/weaponprojectile.c drafts/wideracehud.c)
@@ -128,7 +128,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c drafts/shotdispatch.c drafts/soundeffectupdate.c drafts/spinningblast.c
                       drafts/segmentcollision.c drafts/selectionpanel.c drafts/selectionpanelrender.c drafts/scorepickupupdate.c
                       drafts/trackcollisiongeometry.c drafts/trackpickup.c drafts/trackmotion.c
-                      drafts/textracehud.c drafts/textentrywidget.c
+                      drafts/textracehud.c drafts/textentrywidget.c drafts/tournamentresults.c
                       drafts/transitionpattern.c drafts/tripwire.c drafts/tripwirerender.c drafts/twosidedcollision.c
                       drafts/vehiclepreview.c drafts/weaponcontrols.c drafts/weaponrender.c drafts/weaponupdate.c
                       drafts/weaponprojectile.c drafts/wideracehud.c
