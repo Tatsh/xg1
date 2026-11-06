@@ -75,7 +75,7 @@ target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
 add_library(xg1_sn64 OBJECT common/gamesavewrite.c common/matrixmultiply.c common/matrixpack.c common/pooledshots.c common/weapondisplacement.c
                            drafts/animationmodel.c drafts/animationorientation.c drafts/areaexplosion.c
                            drafts/artworkpanel.c drafts/beamemitter.c drafts/beamemitterrender.c drafts/chaseformation.c
-                           drafts/controllersettings.c
+                           drafts/controllersettings.c drafts/collisiontrail.c
                            drafts/fadingracestatus.c drafts/followcamera.c drafts/fullracehud.c drafts/gamescheduler.c
                            drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
                            drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
@@ -114,7 +114,7 @@ if(CMAKE_CROSSCOMPILING)
   set_property(SOURCE common/gamesavewrite.c common/matrixmultiply.c common/matrixpack.c common/pooledshots.c common/weapondisplacement.c
                       drafts/animationmodel.c drafts/animationorientation.c drafts/areaexplosion.c
                       drafts/artworkpanel.c drafts/beamemitter.c drafts/beamemitterrender.c drafts/chaseformation.c
-                      drafts/controllersettings.c
+                      drafts/controllersettings.c drafts/collisiontrail.c
                       drafts/fadingracestatus.c drafts/followcamera.c drafts/fullracehud.c drafts/gamescheduler.c
                       drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
                       drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c

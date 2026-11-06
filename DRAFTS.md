@@ -24,6 +24,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateDeployableBeamEmitter](src/drafts/beamemitter.c)                   | `0x800b4ca4` | 92.96%              | 2476           | 2476           | No          |
 | [RenderDeployableBeamEmitter](src/drafts/beamemitterrender.c)             | `0x800b5650` | 98.84%              | 2044           | 2036           | No          |
 | [UpdateSixRacerChaseFormation](src/drafts/chaseformation.c)               | `0x800ab8fc` | 92.55%              | 2704           | 2700           | No          |
+| [RenderRacerCollisionTrail](src/drafts/collisiontrail.c)                  | `0x800f568c` | 96.54%              | 1992           | 1996           | No          |
 | [DrawVehicleSelectionControllerSettings](src/drafts/controllersettings.c) | `0x800e607c` | 96.96%              | 2444           | 2428           | No          |
 | [HandleCompressedSequenceMidiMessage](src/drafts/cspmidimsg.c)            | `0x800815dc` | 94.39%              | 2088           | 2072           | No          |
 | [HandleCompressedSequencePlayerEvents](src/drafts/cspmidimsg.c)           | `0x80081e0c` | 94.38%              | 1556           | 1536           | No          |

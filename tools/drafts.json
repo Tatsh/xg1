@@ -34,6 +34,11 @@
     "function": "UpdateSixRacerChaseFormation",
     "rodata_address": "0x8009bec8"
   },
+  "src/drafts/collisiontrail.c": {
+    "address": "0x800f568c",
+    "function": "RenderRacerCollisionTrail",
+    "rodata_address": "0x8009eae0"
+  },
   "src/drafts/controllersettings.c": {
     "address": "0x800e607c",
     "function": "DrawVehicleSelectionControllerSettings",
