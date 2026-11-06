@@ -32,7 +32,7 @@ class ProgressReportTest(unittest.TestCase):
     with tempfile.TemporaryDirectory(dir=scratch) as directory:
       root = Path(directory)
       with patch.object(progress, 'ROOT', root):
-        progress.render(self.inventory, matched, self.metadata)
+        progress.render(self.inventory, matched, self.metadata, {})
       summary = (root / 'PROGRESS.md').read_text()
       part = (root / 'progress/n64-usa-80050000.md').read_text()
       self.assertIn('1/2 (50.00%)', summary)
@@ -52,6 +52,59 @@ class ProgressReportTest(unittest.TestCase):
       progress.validate(self.inventory, self.matched * 2, self.manifest, self.metadata)
     with self.assertRaisesRegex(ValueError, 'omit manifest'):
       progress.validate(self.inventory, [], self.manifest, self.metadata)
+
+  def test_implementation_counts_include_drafts_without_adding_exact_bytes(self):
+    inventory = self.inventory + [
+        {'name': 'third', 'symbol': 'third', 'address': self.address + 12, 'size': 12},
+        {'name': 'fourth', 'symbol': 'fourth', 'address': self.address + 0x10000, 'size': 16},
+    ]
+    metadata = {item['address']: {**item, 'prototype': 'void routine(void)', 'xrefs': 0}
+                for item in inventory}
+    matched = progress.validate(inventory, self.matched, self.manifest, metadata)
+    manifest = {
+        'src/drafts/second.c': {'address': hex(self.address + 4), 'function': 'second'},
+        'src/drafts/fourth.c': {'address': hex(self.address + 0x10000), 'function': 'fourth'},
+    }
+    drafts = progress.validate_drafts(inventory, matched, manifest)
+    scratch = ROOT / '.wiswa-ci/tmp'
+    scratch.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=scratch) as directory:
+      root = Path(directory)
+      with patch.object(progress, 'ROOT', root):
+        progress.render(inventory, matched, metadata, drafts)
+      summary = (root / 'PROGRESS.md').read_text()
+      part = (root / 'progress/n64-usa-80050000.md').read_text()
+      other = (root / 'progress/n64-usa-80060000.md').read_text()
+      self.assertIn('Implemented functions', summary)
+      self.assertIn('3/4 (75.00%)', summary)
+      self.assertIn('1/4 (25.00%)', summary)
+      self.assertIn('4/40 (10.00%)', summary)
+      self.assertIn('2/3 (66.67%) routines', part)
+      self.assertIn('1 of 3 routines match every original byte.', part)
+      self.assertIn('1/1 (100.00%) routines', other)
+      self.assertIn('0 of 1 routines match every original byte.', other)
+      self.assertIn('🟡 C draft', part)
+      self.assertIn('[src/drafts/second.c](../src/drafts/second.c)', part)
+      self.assertLess(part.index('`third`'), part.index('`second`'))
+      self.assertLess(part.index('`second`'), part.index('`first`'))
+
+  def test_duplicate_stale_and_overlapping_drafts_fail(self):
+    matched = progress.validate(self.inventory, self.matched, self.manifest, self.metadata)
+    entry = {'address': hex(self.address + 4), 'function': 'second'}
+    with self.assertRaisesRegex(ValueError, 'Duplicate'):
+      progress.validate_drafts(self.inventory, matched, {
+          'src/drafts/second.c': entry, 'src/drafts/duplicate.c': entry})
+    with self.assertRaisesRegex(ValueError, 'Duplicate'):
+      progress.validate_drafts(self.inventory, matched, {
+          'src/drafts/first.c': {'address': hex(self.address), 'function': 'first'}})
+    with self.assertRaisesRegex(ValueError, 'identity'):
+      progress.validate_drafts(self.inventory, matched, {
+          'src/drafts/second.c': {**entry, 'function': 'wrong'}})
+    with self.assertRaisesRegex(ValueError, 'identity'):
+      progress.validate_drafts(self.inventory, matched, {
+          'src/drafts/second.c': {**entry, 'address': hex(self.address + 8)}})
+    with self.assertRaisesRegex(ValueError, 'requires a source'):
+      progress.validate_drafts(self.inventory, matched, {'src/common/second.c': entry})
 
   def test_stale_metadata_and_matching_sizes_fail(self):
     self.metadata[self.address]['size'] = 8

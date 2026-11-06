@@ -140,8 +140,9 @@ addresses in `tools/draft-symbols.ld`; compilation-unit data layout may still be
 
 ## Progress reports
 
-[Matching progress](PROGRESS.md) lists verified function and code-byte totals, source groups,
-and routine tables for each 64 KiB address block. Routine tables include exact match status,
+[Matching progress](PROGRESS.md) lists implemented functions against the ROM inventory and each
+64 KiB address block, with exact matches and partial C drafts counted separately. Drafts do not
+contribute verified code bytes. Routine tables include exact match status,
 references, length, address, the current Ghidra signature, and a source link.
 
 ```shell

@@ -4,6 +4,7 @@
 
 ### Added
 
+- Implemented-function totals alongside exact matches for the USA ROM and each address block.
 - Exact 3,368-byte pooled racer shot renderer and its 52-byte literal pool.
 - Reconstructed eighteen racer model ROM descriptors with exact data-byte verification.
 - Recovered ROM asset sizes and embedded relocation-header offsets in shared descriptor types.

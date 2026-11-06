@@ -101,22 +101,42 @@ def table(headers, rows):
             for row in rows]]
 
 
+def validate_drafts(inventory, matched, manifest):
+  functions = {item['address']: item for item in inventory}
+  drafts = {}
+  for source, entry in manifest.items():
+    address = int(entry['address'], 0)
+    if address in drafts or address in matched:
+      raise ValueError('Duplicate implemented function address')
+    if address not in functions or entry['function'] not in (
+        functions[address]['name'], functions[address]['symbol']):
+      raise ValueError('Draft identity differs from the ROM inventory')
+    if not source.startswith('src/drafts/'):
+      raise ValueError('Draft implementation requires a source under src/drafts')
+    drafts[address] = {**entry, 'source': source}
+  return drafts
+
+
 def ratio(count, total):
   return f'{count:,}/{total:,} ({count / total * 100:.2f}%)'
 
 
-def render(inventory, matched, metadata):
+def render(inventory, matched, metadata, drafts):
   directory = ROOT / 'progress'
   directory.mkdir(exist_ok=True)
   blocks = defaultdict(list)
   for item in inventory:
     blocks[item['address'] // BLOCK * BLOCK].append(item)
+  implemented = set(matched) | set(drafts)
   summary = [
       '# Progress', '',
       'The USA release is reconstructed from disassembly with GCC 2.7.2 and IDO 5.3.',
       'A green routine matches every original byte after linking all references to verified',
-      'addresses. Relocations and register differences are never masked. Unmeasured routines',
-      'contribute zero verified bytes. Partial candidate matches are not counted.', '',
+      'addresses. Relocations and register differences are never masked. Routines without',
+      'exact matches contribute zero verified bytes.', '',
+      'Implemented functions include exact matches and partial C drafts listed in',
+      '`tools/drafts.json`. Drafts remain unfinished and contribute only to implementation',
+      'counts, never exact-match totals or verified code bytes.', '',
       'Counts cover the current function inventory, including SDK routines. The inventory does',
       'not prove that every routine in the ROM has been identified. Matching code bytes count',
       'complete matched routines against the total length of inventoried routines.', '',
@@ -125,27 +145,32 @@ def render(inventory, matched, metadata):
       'is never requested.', '',
       '```shell', '.sbclaude-venv/bin/python .wiswa-ci/progress/progress.py', '```', '',
       '## All releases', '',
-      *table(['Release', 'Compiler', 'Matching functions', 'Unmeasured functions',
-              'Matching code bytes'], [[
+      *table(['Release', 'Compiler', 'Implemented functions', 'Matching functions', 'C drafts',
+              'Not implemented', 'Matching code bytes'], [[
           'Nintendo 64 USA', 'GCC 2.7.2 / IDO 5.3',
-          ratio(len(matched), len(inventory)), len(inventory) - len(matched),
+          ratio(len(implemented), len(inventory)), ratio(len(matched), len(inventory)),
+          len(drafts), len(inventory) - len(implemented),
           ratio(sum(item['size'] for item in matched.values()),
                 sum(item['size'] for item in inventory))]]), '',
       '## Nintendo 64', '',
       *table(['Measure', 'Count'], [
           ['Functions in the USA inventory', f'{len(inventory):,}'],
-          ['Matching functions', f'{len(matched):,}'],
-          ['Unmeasured functions', f'{len(inventory) - len(matched):,}']]), '',
+          ['Implemented functions', ratio(len(implemented), len(inventory))],
+          ['Matching functions', ratio(len(matched), len(inventory))],
+          ['Partial C drafts', f'{len(drafts):,}'],
+          ['Not implemented', f'{len(inventory) - len(implemented):,}']]), '',
       '### By component', '',
-      'Components below follow accepted source locations. Unmeasured routines are not assigned',
+      'Components below follow source locations. Unimplemented routines are not assigned',
       'a component from provisional function identifiers.', '',
   ]
   groups = [('Game code', 'src/common/'), ('N64 platform', 'src/n64/'),
             ('SDK (libultra)', 'src/libultra/')]
-  summary += table(['Component', 'Matching functions', 'Matching code bytes'], [
+  summary += table(['Component', 'Implemented functions', 'Matching functions',
+                    'Matching code bytes'], [
       [label, f'{sum(item["source"].startswith(prefix) for item in matched.values()):,}',
+       f'{sum(item["source"].startswith(prefix) for item in matched.values()):,}',
        f'{sum(item["size"] for item in matched.values() if item["source"].startswith(prefix)):,}']
-      for label, prefix in groups])
+      for label, prefix in groups] + [['Partial C drafts', f'{len(drafts):,}', '0', '0']])
   summary += ['', '## Parts', '',
               'Each part lists routines in a 64 KiB USA address block.', '']
   parts = []
@@ -153,36 +178,47 @@ def render(inventory, matched, metadata):
   for block, functions in sorted(blocks.items()):
     filename = f'n64-usa-{block:08x}.md'
     selected = [item for item in functions if item['address'] in matched]
+    implemented_count = sum(item['address'] in implemented for item in functions)
+    draft_count = sum(item['address'] in drafts for item in functions)
     parts.append([f'[{filename}](progress/{filename})',
                   f'`0x{block:08x}` to `0x{block + BLOCK:08x}`',
+                  ratio(implemented_count, len(functions)),
                   ratio(len(selected), len(functions)),
                   ratio(sum(item['size'] for item in selected),
                         sum(item['size'] for item in functions))])
     lines = [f'# Nintendo 64 USA code from 0x{block:08x} to 0x{block + BLOCK:08x}', '',
+             f'C implementations cover {ratio(implemented_count, len(functions))} routines,',
+             f'including {draft_count} partial C drafts.', '',
              f'{len(selected)} of {len(functions)} routines match every original byte.', '',
-             'Unmeasured routines appear first, followed by exact matches. Each group follows',
-             'ascending size and address. Ghidra signatures are preliminary metadata.', '',
+             'Unimplemented routines appear first, followed by C drafts and exact matches.',
+             'Each group follows ascending size and address.',
+             'Ghidra signatures are preliminary metadata.', '',
              '[Report summary](../PROGRESS.md)', '']
     rows = []
-    for item in sorted(functions, key=lambda f: (f['address'] in matched,
+    for item in sorted(functions, key=lambda f: (2 if f['address'] in matched else
+                                                1 if f['address'] in drafts else 0,
                                                 f['size'], f['address'])):
       address = item['address']
       info = metadata[address]
       result = matched.get(address)
+      draft = drafts.get(address)
+      source = result['source'] if result else draft['source'] if draft else None
       rows.append([f'`{item["name"]}`',
-                   f'🟢 {item["size"]}/{item["size"]} (100.00%)' if result else '❔ Unmeasured',
+                   f'🟢 {item["size"]}/{item["size"]} (100.00%)' if result else
+                   '🟡 C draft' if draft else '❔ Unmeasured',
                    info['xrefs'], item['size'], f'`0x{address:08x}`',
                    f'`{info["prototype"]}`',
-                   f'[{result["source"]}](../{result["source"]})' if result else 'Pending'])
+                   f'[{source}](../{source})' if source else 'Pending'])
     lines += table(['Function', 'USA match', 'References', 'Length', 'USA address',
                     'Signature', 'Source'], rows)
     path = directory / filename
     path.write_text('\n'.join(lines) + '\n')
     paths.append(path)
-  summary += table(['Part', 'Address range', 'Matching functions', 'Matching code bytes'], parts)
+  summary += table(['Part', 'Address range', 'Implemented functions', 'Matching functions',
+                    'Matching code bytes'], parts)
   index = directory / 'README.md'
-  index.write_text('# Progress reports\n\n[Matching progress](../PROGRESS.md) lists USA totals, '
-                   'components, and detailed routine tables.\n')
+  index.write_text('# Progress reports\n\n[Matching progress](../PROGRESS.md) lists implementation\n'
+                   'and exact-match totals for the USA ROM, components, and detailed routine tables.\n')
   progress = ROOT / 'PROGRESS.md'
   progress.write_text('\n'.join(summary) + '\n')
   return [index, progress, *paths]
@@ -196,9 +232,11 @@ def main():
   metadata = export()
   matched = validate(inventory, load(ROOT / '.wiswa-ci/matching/report.json'),
                      load(ROOT / 'tools/matching.json'), metadata)
-  paths = render(inventory, matched, metadata)
+  drafts = validate_drafts(inventory, matched, load(ROOT / 'tools/drafts.json'))
+  paths = render(inventory, matched, metadata, drafts)
   subprocess.run(['yarn', 'prettier', '--write', *map(str, paths)], cwd=ROOT, check=True)
-  print(f'{len(matched)}/{len(inventory)} functions match; report in PROGRESS.md')
+  print(f'{len(matched) + len(drafts)}/{len(inventory)} functions implemented; '
+        f'{len(matched)}/{len(inventory)} exact matches; report in PROGRESS.md')
 
 
 if __name__ == '__main__':
