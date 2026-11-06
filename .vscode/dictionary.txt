@@ -247,6 +247,7 @@ racermodeldata
 racerphysics
 racerweapon
 raceviewport
+raceworker
 ramarray
 randomnext
 ranlib

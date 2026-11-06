@@ -166,7 +166,7 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
             if (!racer->aiPrimaryFireEnabled) {
                 break;
             }
-            if (g_adRacerPhysicsStates[frontIndex].initialSpeedMode != 1) {
+            if (g_adRacerPhysicsStates[frontIndex].controlMode != 1) {
                 goto checkPrimaryAim;
             }
             if (GenerateBoundedGameRandom(100) >= 80) {

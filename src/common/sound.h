@@ -101,4 +101,10 @@ void SetMusicMasterVolume(s32 volume);
 /** @ghidraAddress USA: 0x80059868 */
 void SetGeneralSoundEffectVolumeScale(s32 volume);
 
+/** @ghidraAddress USA: 0x8005b7d8 */
+void SnapshotRacerAudioMotion(void);
+
+/** @ghidraAddress USA: 0x8005b3ac */
+void UpdateRacerContinuousSounds(void);
+
 #endif

@@ -115,7 +115,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         input = &generatedInput;
     } else {
         if (!racer->velocityInitialized) {
-            if (racer->initialSpeedMode == 1) {
+            if (racer->controlMode == 1) {
                 racer->forwardSpeed = (s16)GenerateBoundedGameRandom(70) + 50;
             }
             if (racer->forwardSpeed < g_flInitialVelocitySpeedLimit) {
@@ -305,7 +305,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         steering = g_flSteeringMaximum;
     }
     steering *= g_flSteeringNormalizationScale;
-    if (racer->initialSpeedMode == 0) {
+    if (racer->controlMode == 0) {
         steering = (f32)((f64)(steering * steering * steering) * g_dSteeringCurveWeight +
                          (f64)steering * g_dSteeringCurveWeight);
     }
@@ -464,7 +464,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                                                  ((f64)g_pRacerNeighborResponse->distanceResponse *
                                                   g_dRacerGapResponseScale));
         }
-        if (other->initialSpeedMode == 0 && progressGap < RACER_NEIGHBOR_RESPONSE_RANGE) {
+        if (other->controlMode == 0 && progressGap < RACER_NEIGHBOR_RESPONSE_RANGE) {
             otherSpeed = __builtin_sqrtf(other->velocity[0] * other->velocity[0] +
                                          other->velocity[1] * other->velocity[1] +
                                          other->velocity[2] * other->velocity[2]);
@@ -483,7 +483,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         if (progressGap < 0) {
             progressGap += RACER_LAP_PROGRESS_PERIOD;
         }
-        if (other->initialSpeedMode == 0 && progressGap < RACER_NEIGHBOR_RESPONSE_RANGE) {
+        if (other->controlMode == 0 && progressGap < RACER_NEIGHBOR_RESPONSE_RANGE) {
             currentSpeed = __builtin_sqrtf(racer->velocity[0] * racer->velocity[0] +
                                            racer->velocity[1] * racer->velocity[1] +
                                            racer->velocity[2] * racer->velocity[2]);

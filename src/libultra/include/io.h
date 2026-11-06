@@ -128,6 +128,13 @@ typedef struct {
     u8 error;
 } OSContPad;
 
+#define CONT_A 0x8000
+#define CONT_START 0x1000
+#define CONT_UP 0x0800
+#define CONT_DOWN 0x0400
+#define CONT_L 0x0020
+#define CONT_R 0x0010
+
 #define CHNL_ERR_MASK 0xC0
 #define CHNL_ERR(format) (((format).rxsize & CHNL_ERR_MASK) >> 4)
 

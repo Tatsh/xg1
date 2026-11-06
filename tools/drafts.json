@@ -34,6 +34,11 @@
     "function": "RenderRaceSceneViewport",
     "rodata_address": "0x8004c430"
   },
+  "src/drafts/raceworker.c": {
+    "address": "0x800524e8",
+    "function": "RunRaceSimulationWorkerThread",
+    "rodata_address": "0x8004bb14"
+  },
   "src/drafts/resultsinit.c": {
     "address": "0x800e87bc",
     "function": "InitializePostRaceResultsScreen",

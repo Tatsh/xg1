@@ -6,6 +6,13 @@
 
 enum { RACER_WEAPON_MOUNT_COUNT = 5 };
 
+enum {
+    RACER_CONTROL_HUMAN = 0,
+    RACER_CONTROL_AI = 1,
+    RACER_CONTROL_TRACK_MOTION = 2,
+    RACER_CONTROL_ELIMINATED = 4
+};
+
 struct RacerWeaponControllerCandidate;
 typedef struct CameraFacingSceneBillboard CameraFacingSceneBillboard;
 
@@ -71,7 +78,8 @@ typedef struct {
     u8 unknownTail[0x24];                            /* +0x6c4 */
     f32 modelHeightOffset[3];                        /* +0x6e8 */
     s32 aiWeaponDelayFrames;                         /* +0x6f4 */
-    u8 unknownTravelTail[0x2c];                      /* +0x6f8 */
+    s32 controlMode;                                 /* +0x6f8 */
+    u8 unknownTravelTail[0x28];                      /* +0x6fc */
     CameraFacingSceneBillboard *raceMarkerBillboard; /* +0x724 */
     u8 unknownTravelAfterBillboard[0x38];            /* +0x728 */
     s32 weaponActiveFrames;                          /* +0x760 */
@@ -85,6 +93,9 @@ extern u8 g_abRacerScreenFlashColors[4][4];
 
 /** @ghidraAddress USA: 0x800f4820 */
 void SetRacerScreenFlash(RacerState *racer, f32 intensity, f32 delayFrames, s32 colorIndex);
+
+/** @ghidraAddress USA: 0x800f49bc */
+void UpdateRacerScreenFlashDecay(void);
 
 /** @ghidraAddress USA: 0x800c6870 */
 void SetRacerPendingWeapon(RacerState *racer, s32 weapon);

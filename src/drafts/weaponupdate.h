@@ -101,7 +101,7 @@ typedef struct {
     f32 travelPhaseStep;                             /* +0x6e4 */
     f32 modelHeightOffset[3];                        /* +0x6e8 */
     s32 aiWeaponDelayFrames;                         /* +0x6f4 */
-    s32 initialSpeedMode;                            /* +0x6f8 */
+    s32 controlMode;                                 /* +0x6f8 */
     u8 unrecoveredFinishState[0x1c];                 /* +0x6fc */
     s32 recoveryState;                               /* +0x718 */
     u8 unrecoveredRecoveryState[8];                  /* +0x71c */

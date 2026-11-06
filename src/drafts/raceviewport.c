@@ -280,7 +280,7 @@ void RenderRaceSceneViewport(
                     break;
                 }
             }
-            switch (racer->initialSpeedMode) {
+            switch (racer->controlMode) {
             case VIEWPORT_STANDARD_RACER_MODE:
             case VIEWPORT_SECONDARY_RACER_MODE:
                 deltaX = racer->chassisEndpoints[0][0] - camera->view.eyePosition[0];

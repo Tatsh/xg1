@@ -52,7 +52,10 @@ void StartRaceSimulationThread(OSMesgQueue *replyQueue);
 /** @ghidraAddress USA: 0x8005c714 */
 void StartMenuTaskThread(OSMesgQueue *replyQueue);
 
-/** @ghidraAddress USA: 0x800524e8 */
+/**
+ * @stub
+ * @ghidraAddress USA: 0x800524e8
+ */
 void RunRaceSimulationWorkerThread(void *argument);
 
 /** @ghidraAddress USA: 0x8005c2e4 */
