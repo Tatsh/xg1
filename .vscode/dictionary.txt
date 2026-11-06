@@ -8,6 +8,7 @@ aisetnextbuf
 alcs
 allocparam
 alphadither
+artworkpanel
 auxbusnew
 auxbuspull
 badvaddr
@@ -197,6 +198,7 @@ modulateia
 mpal
 mrsad
 mrzcglsaa
+mrzcls
 mrzphcls
 mtxcatl
 mtxf

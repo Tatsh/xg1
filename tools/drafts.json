@@ -1,4 +1,9 @@
 {
+  "src/drafts/artworkpanel.c": {
+    "address": "0x800e0b3c",
+    "function": "RenderAnimatedMenuArtworkPanel",
+    "rodata_address": "0x8009e2a8"
+  },
   "src/drafts/fadingracestatus.c": {
     "address": "0x800bd038",
     "function": "DrawFadingRaceStatusPanel",

@@ -12,6 +12,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 
 | Function                                                              | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | --------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
+| [RenderAnimatedMenuArtworkPanel](src/drafts/artworkpanel.c)           | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
 | [DrawFadingRaceStatusPanel](src/drafts/fadingracestatus.c)            | `0x800bd038` | 94.83%              | 3652           | 3664           | No          |
 | [UpdateRacerFollowCamera](src/drafts/followcamera.c)                  | `0x800a2e38` | 90.48%              | 8956           | 8920           | No          |
 | [DeserializeGameSave](src/drafts/gamesaveread.c)                      | `0x80067710` | 97.81%              | 3152           | 3160           | No          |

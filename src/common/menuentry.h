@@ -21,6 +21,7 @@ typedef union {
     void (*applySliderValue)(s32 value);
     s32 textCursor;
     s32 trackIndex;
+    s32 spriteIndex;
 } MenuEntryOption;
 
 typedef union {
