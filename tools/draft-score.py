@@ -24,6 +24,26 @@ def configuration():
   )
 
 
+def draft_body(elf, name, address):
+  """Require one sized function followed only by ELF section-alignment padding."""
+  bodies = [symbol for symbol in elf.get_section_by_name('.symtab').iter_symbols()
+            if symbol['st_info']['type'] == 'STT_FUNC'
+            and isinstance(symbol['st_shndx'], int)]
+  if len(bodies) != 1 or bodies[0].name != name or bodies[0]['st_value'] != address:
+    raise ValueError('Draft requires one complete function at text offset zero')
+  body = bodies[0]
+  section = elf.get_section(body['st_shndx'])
+  size = body['st_size']
+  alignment = section['sh_addralign']
+  if (section.name != '.text' or section['sh_addr'] != address or size <= 0 or size % 4
+      or alignment not in (4, 8, 16) or size > section['sh_size']):
+    raise ValueError('Invalid draft function boundary')
+  padding = section.data()[size:]
+  if padding and (len(padding) != (-size) % alignment or any(padding)):
+    raise ValueError('Draft has code outside its function boundary')
+  return section.data()[:size]
+
+
 def main():
   scratch = ROOT / '.wiswa-ci'
   reference = scratch / 'reference/ram.bin'
@@ -53,11 +73,8 @@ def main():
     object_path = objects[(ROOT / source).resolve()]
     with object_path.open('rb') as stream:
       elf = ELFFile(stream)
-      symbols = list(elf.get_section_by_name('.symtab').iter_symbols())
-      bodies = [item for item in symbols if item['st_info']['type'] == 'STT_FUNC']
-      if (len(bodies) != 1 or bodies[0].name != name or bodies[0]['st_value'] != 0
-          or bodies[0]['st_size'] != elf.get_section_by_name('.text')['sh_size']):
-        raise ValueError('Draft requires one complete function at text offset zero')
+      compiled_size = len(draft_body(elf, name, 0))
+      text_size = elf.get_section_by_name('.text')['sh_size']
       definitions = [f'PROVIDE({item["symbol"]} = {item["address"]:#x});'
                      for item in functions if item['symbol'] != name]
     stem = output / name
@@ -78,7 +95,12 @@ def main():
         raise ValueError('Draft has unresolved references')
       if elf.get_section_by_name('.text')['sh_addr'] != address:
         raise ValueError('Draft entry differs from the original address')
-      code = elf.get_section_by_name('.text').data()
+      section = elf.get_section_by_name('.text')
+      symbols = elf.get_section_by_name('.symtab').get_symbol_by_name(name)
+      if (section['sh_size'] != text_size or any(section.data()[compiled_size:])
+          or not symbols or len(symbols) != 1 or symbols[0]['st_value'] != address):
+        raise ValueError('Linked draft differs from its validated function extent')
+      code = section.data()[:compiled_size]
     original = memory[address - BASE:address - BASE + function['size']]
     base_dump = subprocess.check_output([
         objdump, '-D', '--disassemble-zeroes', '-b', 'binary', '-m', 'mips:4000', '-EB',
@@ -86,7 +108,8 @@ def main():
         f'--stop-address={address + len(original):#x}', str(reference),
     ], text=True, stderr=subprocess.DEVNULL)
     current_dump = subprocess.check_output(
-        [objdump, '-d', '--disassemble-zeroes', str(executable)], text=True)
+        [objdump, '-d', '--disassemble-zeroes', f'--start-address={address:#x}',
+         f'--stop-address={address + len(code):#x}', str(executable)], text=True)
     base_lines = diff.process(base_dump, config)
     current_lines = diff.process(current_dump, config)
     if len(base_lines) * 4 != len(original) or len(current_lines) * 4 != len(code):

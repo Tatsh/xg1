@@ -34,6 +34,11 @@
     "function": "DrawVehicleSelectionControllerSettings",
     "rodata_address": "0x8009e588"
   },
+  "src/drafts/cspmidimsg.c": {
+    "address": "0x800815dc",
+    "function": "HandleCompressedSequenceMidiMessage",
+    "rodata_address": "0x8004c9c8"
+  },
   "src/drafts/fadingracestatus.c": {
     "address": "0x800bd038",
     "function": "DrawFadingRaceStatusPanel",

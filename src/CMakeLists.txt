@@ -134,7 +134,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 add_dependencies(xg1 xg1_sn64)
 
-set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/audio/auxbuspull.c
+set(ido_sources drafts/cspmidimsg.c libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/audio/auxbuspull.c
                 libultra/audio/busparam.c
                 libultra/audio/close.c libultra/audio/copy.c
                 libultra/audio/cspplay.c libultra/audio/csppostnext.c
@@ -213,7 +213,7 @@ set(ido_sources libultra/audio/allocparam.c libultra/audio/auxbusnew.c libultra/
                 libultra/vi/viblack.c
                 libultra/vi/visetevent.c libultra/vi/visetmode.c libultra/vi/visety.c
                 libultra/vi/viswapbuf.c)
-set_source_files_properties(libultra/audio/allocparam.c libultra/audio/auxbusnew.c
+set_source_files_properties(drafts/cspmidimsg.c libultra/audio/allocparam.c libultra/audio/auxbusnew.c
                             libultra/audio/evtqnext.c
                             libultra/audio/busparam.c libultra/audio/mainbusnew.c
                             libultra/audio/close.c libultra/audio/copy.c

@@ -108,6 +108,14 @@ typedef struct ALSynth ALSynth;
 typedef struct ALEnvelope ALEnvelope;
 typedef struct ALKeyMap ALKeyMap;
 
+struct ALEnvelope {
+    s32 attackTime;
+    s32 decayTime;
+    s32 releaseTime;
+    u8 attackVolume;
+    u8 decayVolume;
+};
+
 struct ALKeyMap {
     u8 velocityMin;
     u8 velocityMax;
@@ -408,6 +416,18 @@ struct ALVoice {
     s16 unityPitch;
 };
 
+typedef struct {
+    s16 priority;
+    s16 effectBus;
+    u8 unityPitch;
+} ALVoiceConfig;
+
+/** @ghidraAddress USA: 0x80093d50 */
+s32 alSynAllocVoice(ALSynth *synthesizer, ALVoice *voice, ALVoiceConfig *configuration);
+
+/** @ghidraAddress USA: 0x80088ee0 */
+f32 alCents2Ratio(s32 cents);
+
 struct ALSequenceVoice {
     ALSequenceVoice *next;
     ALVoice voice;
@@ -448,6 +468,9 @@ char __voiceNeedsNoteKill(ALSeqPlayer *player, ALVoice *voice, s32 killTime);
 
 /** @ghidraAddress USA: 0x80082780 */
 s32 __vsDelta(ALSequenceVoice *voice, s32 currentMicroseconds);
+
+/** @ghidraAddress USA: 0x8008282c */
+void __seqpReleaseVoice(ALSeqPlayer *player, ALVoice *voice, s32 microseconds);
 
 #define AL_PAN_LEFT 0
 #define AL_PAN_CENTER 64

@@ -1,6 +1,7 @@
 abicalls
 acmux
 activebank
+addralign
 addrs
 adpcm
 aidevicebusy
@@ -15,6 +16,7 @@ artworkpanel
 auxbusnew
 auxbuspull
 badvaddr
+balign
 bdbi
 bdbibi
 beamemitter
@@ -52,6 +54,7 @@ crosscompiling
 cseqgetloc
 cseqsectoticks
 cseqsetloc
+cspmidimsg
 cspplay
 csppostnext
 cspsetbank
