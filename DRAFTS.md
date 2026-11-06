@@ -73,11 +73,12 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateSoundEffectSlots](src/drafts/soundeffectupdate.c)                  | `0x80059898` | 91.68%              | 1952           | 1956           | No          |
 | [RenderSpinningAreaBlast](src/drafts/spinningblast.c)                     | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
 | [HandleTextEntryFieldWidget](src/drafts/textentrywidget.c)                | `0x800dc724` | 95.78%              | 2244           | 2244           | No          |
+| [RenderTallSplitRaceHud](src/drafts/tallracehud.c)                        | `0x800c0e14` | 93.89%              | 1832           | 1828           | No          |
 | [DrawTextRaceHudAndOverlays](src/drafts/textracehud.c)                    | `0x800c1c14` | 90.45%              | 2416           | 2416           | No          |
+| [RenderTournamentResultsScreen](src/drafts/tournamentresults.c)           | `0x800eeebc` | 93.89%              | 1840           | 1820           | No          |
 | [TraverseTrackCollisionGeometry](src/drafts/trackcollisiongeometry.c)     | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
 | [IntegrateRacerTrackConstrainedMotion](src/drafts/trackmotion.c)          | `0x800ac38c` | 99.83%              | 2060           | 2060           | No          |
 | [UpdateTrackPickup](src/drafts/trackpickup.c)                             | `0x800a01d8` | 90.78%              | 2244           | 2260           | No          |
-| [RenderTournamentResultsScreen](src/drafts/tournamentresults.c)           | `0x800eeebc` | 93.89%              | 1840           | 1820           | No          |
 | [RenderScreenTransitionPattern](src/drafts/transitionpattern.c)           | `0x800d8660` | 96.45%              | 3936           | 3884           | No          |
 | [UpdateTrackTripwireTrap](src/drafts/tripwire.c)                          | `0x800d2d5c` | 96.43%              | 2644           | 2628           | No          |
 | [RenderTrackTripwireTrap](src/drafts/tripwirerender.c)                    | `0x800d37b0` | 99.52%              | 2112           | 2112           | No          |

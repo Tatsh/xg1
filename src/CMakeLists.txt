@@ -86,7 +86,7 @@ add_library(xg1_sn64 OBJECT common/gamesavewrite.c common/matrixmultiply.c commo
                            drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c drafts/shotdispatch.c drafts/soundeffectupdate.c drafts/spinningblast.c
                            drafts/segmentcollision.c drafts/selectionpanel.c drafts/selectionpanelrender.c drafts/scorepickupupdate.c
                            drafts/trackcollisiongeometry.c drafts/trackpickup.c drafts/trackmotion.c
-                           drafts/textracehud.c drafts/textentrywidget.c drafts/tournamentresults.c
+                           drafts/tallracehud.c drafts/textracehud.c drafts/textentrywidget.c drafts/tournamentresults.c
                            drafts/transitionpattern.c drafts/tripwire.c drafts/tripwirerender.c drafts/twosidedcollision.c
                            drafts/vehiclepreview.c drafts/weaponcontrols.c drafts/weaponrender.c drafts/weaponupdate.c
                            drafts/weaponprojectile.c drafts/wideracehud.c)
@@ -94,6 +94,7 @@ target_include_directories(xg1_sn64 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/common"
                                           "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(drafts/wideracehud.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
+  set_source_files_properties(drafts/tallracehud.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(drafts/lzhufdecode.c PROPERTIES COMPILE_OPTIONS
     "-fno-force-addr")
   set_source_files_properties(drafts/lensflarerender.c PROPERTIES COMPILE_OPTIONS
@@ -128,7 +129,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c drafts/shotdispatch.c drafts/soundeffectupdate.c drafts/spinningblast.c
                       drafts/segmentcollision.c drafts/selectionpanel.c drafts/selectionpanelrender.c drafts/scorepickupupdate.c
                       drafts/trackcollisiongeometry.c drafts/trackpickup.c drafts/trackmotion.c
-                      drafts/textracehud.c drafts/textentrywidget.c drafts/tournamentresults.c
+                      drafts/tallracehud.c drafts/textracehud.c drafts/textentrywidget.c drafts/tournamentresults.c
                       drafts/transitionpattern.c drafts/tripwire.c drafts/tripwirerender.c drafts/twosidedcollision.c
                       drafts/vehiclepreview.c drafts/weaponcontrols.c drafts/weaponrender.c drafts/weaponupdate.c
                       drafts/weaponprojectile.c drafts/wideracehud.c

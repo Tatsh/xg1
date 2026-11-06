@@ -451,6 +451,7 @@ synsetvol
 synstartvoice
 synstartvoiceparams
 synstopvoice
+tallracehud
 taskthread
 texrect
 textentry
