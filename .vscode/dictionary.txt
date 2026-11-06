@@ -238,6 +238,7 @@ pycache
 pyelftools
 pylock
 racemodeselection
+racerai
 raceresults
 racerflash
 racermodel

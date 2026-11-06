@@ -121,6 +121,8 @@ enum {
     LEVEL_COMMAND_LAST_NOOP
 };
 
+/** @ghidraAddress USA: 0x8016f21c */
+extern LevelRuntimeCandidate *g_pLevelRuntime;
 /** @ghidraAddress USA: 0x8004b680 */
 extern u32 g_dwSharedLevelResourceRomAddress;
 /** @ghidraAddress USA: 0x8004b850 */
