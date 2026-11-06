@@ -76,7 +76,7 @@ add_library(xg1_sn64 OBJECT common/matrixmultiply.c common/matrixpack.c common/p
                            drafts/animationmodel.c drafts/animationorientation.c drafts/areaexplosion.c
                            drafts/artworkpanel.c drafts/beamemitter.c drafts/chaseformation.c
                            drafts/controllersettings.c
-                           drafts/fadingracestatus.c drafts/followcamera.c drafts/gamescheduler.c
+                           drafts/fadingracestatus.c drafts/followcamera.c drafts/fullracehud.c drafts/gamescheduler.c
                            drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
                            drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
                            drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
@@ -115,7 +115,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/animationmodel.c drafts/animationorientation.c drafts/areaexplosion.c
                       drafts/artworkpanel.c drafts/beamemitter.c drafts/chaseformation.c
                       drafts/controllersettings.c
-                      drafts/fadingracestatus.c drafts/followcamera.c drafts/gamescheduler.c
+                      drafts/fadingracestatus.c drafts/followcamera.c drafts/fullracehud.c drafts/gamescheduler.c
                       drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
                       drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
                       drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c

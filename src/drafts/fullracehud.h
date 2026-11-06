@@ -1,0 +1,92 @@
+#ifndef XG1_FULLRACEHUD_DRAFT_H
+#define XG1_FULLRACEHUD_DRAFT_H
+
+#include "raceconfiguration.h"
+#include "raceprogressstrip.h"
+#include "textracehud.h"
+
+enum {
+    FULL_HUD_FRAMEBUFFER_WIDTH = 320,
+    FULL_HUD_MODE_PAIR_COUNT = 2,
+    FULL_HUD_OFFSCREEN_MARKER_MODE = 0,
+    FULL_HUD_HORIZONTAL_PROGRESS = 0,
+    FULL_HUD_PICKUP_X = 28,
+    FULL_HUD_PICKUP_Y = 37,
+    FULL_HUD_COMPACT_PICKUP_Y = 18,
+    FULL_HUD_WEAPON_X = 268,
+    FULL_HUD_WEAPON_Y = 120,
+    FULL_HUD_TURN_X = 52,
+    FULL_HUD_TURN_Y = 120,
+    FULL_HUD_PROGRESS_X = 160,
+    FULL_HUD_PROGRESS_Y = 30,
+    FULL_HUD_CLOCK_X = 238,
+    FULL_HUD_CLOCK_Y = 18,
+    FULL_HUD_LAP_X = 244,
+    FULL_HUD_LAP_Y = 34,
+    FULL_HUD_LAP_TEXTURE_BASE = 2,
+    FULL_HUD_POSITION_X = 28,
+    FULL_HUD_POSITION_Y = 18,
+    FULL_HUD_POSITION_TEXTURE_BASE = 6,
+    FULL_HUD_FIRST_SUFFIX_TEXTURE = 17,
+    FULL_HUD_SECOND_SUFFIX_TEXTURE = 20,
+    FULL_HUD_THIRD_SUFFIX_TEXTURE = 18,
+    FULL_HUD_OTHER_SUFFIX_TEXTURE = 19,
+    FULL_HUD_SUFFIX_X = 8,
+    FULL_HUD_SUFFIX_Y = 4,
+    FULL_HUD_SPEED_X = 230,
+    FULL_HUD_GAUGE_Y = 195,
+    FULL_HUD_HEALTH_X = 28,
+    FULL_HUD_ENERGY_Y = 211,
+    FULL_HUD_RADAR_X = 160,
+    FULL_HUD_RADAR_Y = 180,
+    FULL_HUD_RADAR_WIDTH = 96,
+    FULL_HUD_RADAR_HEIGHT = 25,
+    FULL_HUD_RECORD_X = 160,
+    FULL_HUD_RECORD_Y = 203,
+    FULL_HUD_POPUP_X = 160,
+    FULL_HUD_POPUP_Y = 223,
+    FULL_HUD_FONT_HEIGHT = 16,
+    FULL_HUD_COLOR_MAXIMUM = 255
+};
+
+#define FULL_HUD_FIELD_OF_VIEW 60.0f
+#define FULL_HUD_ASPECT_RATIO (4.0f / 3.0f)
+#define FULL_HUD_NEAR_PLANE 160.0f
+#define FULL_HUD_PROJECTION_SCALE 0.2f
+#define FULL_HUD_WORLD_SCALE 1.0f
+#define FULL_HUD_WEAPON_SCALE 0.25f
+#define FULL_HUD_TURN_SCALE 0.25f
+
+/** @ghidraAddress USA: 0x80175fd4 */
+extern u16 *g_pRaceDepthBuffer;
+/** @ghidraAddress USA: 0x80162ef0 */
+extern u16 *g_pRaceColorBuffer;
+/** @ghidraAddress USA: 0x80109670 */
+extern u32 g_dwFullViewportHudDrawCount;
+/** @ghidraAddress USA: 0x8017a7b0 */
+extern Mtx g_adFullHudProjectionMatrix;
+/** @ghidraAddress USA: 0x8017a770 */
+extern Mtx g_adFullHudScaleMatrix;
+
+/** @ghidraAddress USA: 0x800ba4f8 */
+void DrawRacerPickupQueue(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
+/** @ghidraAddress USA: 0x800bad60 */
+void DrawTrackTurnDirectionIndicator(RaceViewportCameraCandidate *camera,
+                                     RacerPhysicsStateCandidate *racer,
+                                     s32 x,
+                                     s32 y,
+                                     f32 scale);
+/** @ghidraAddress USA: 0x800bb310 */
+void DrawRacerScoreDigits(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
+/** @ghidraAddress USA: 0x800bb47c */
+void DrawRacerElapsedRaceTime(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
+/** @ghidraAddress USA: 0x800b99b0 */
+void DrawPalettedTextureRectangle(Ci8Texture *texture, s32 x, s32 y);
+/** @ghidraAddress USA: 0x800bb93c */
+void DrawRacerSpeedometer(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
+/** @ghidraAddress USA: 0x800bc00c */
+void DrawRacerHealthGauge(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
+/** @ghidraAddress USA: 0x800bc40c */
+void DrawRacerWeaponEnergyGauge(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
+
+#endif

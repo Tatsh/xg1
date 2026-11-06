@@ -21,6 +21,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [DrawVehicleSelectionControllerSettings](src/drafts/controllersettings.c) | `0x800e607c` | 96.96%              | 2444           | 2428           | No          |
 | [DrawFadingRaceStatusPanel](src/drafts/fadingracestatus.c)                | `0x800bd038` | 94.83%              | 3652           | 3664           | No          |
 | [UpdateRacerFollowCamera](src/drafts/followcamera.c)                      | `0x800a2e38` | 90.48%              | 8956           | 8920           | No          |
+| [RenderFullViewportRaceHud](src/drafts/fullracehud.c)                     | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |
 | [DeserializeGameSave](src/drafts/gamesaveread.c)                          | `0x80067710` | 97.81%              | 3152           | 3160           | No          |
 | [RunGameTaskScheduler](src/drafts/gamescheduler.c)                        | `0x80053978` | 91.57%              | 3308           | 3332           | No          |
 | [RenderLensFlareSourceForView](src/drafts/lensflarerender.c)              | `0x800ff98c` | 91.09%              | 2812           | 2720           | No          |

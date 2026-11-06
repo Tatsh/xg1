@@ -115,6 +115,7 @@ framebuffertransition
 freeparam
 frontendexit
 frontendstartup
+fullracehud
 funcs
 fxamt
 fxlowpass
@@ -189,6 +190,7 @@ matrixpack
 matrixrotate
 matrixtranslate
 maxcontrollers
+maxfbz
 mcpu
 mdsft
 memcpy
@@ -345,6 +347,7 @@ seqsetloc
 serialevent
 setblendcolor
 setchannelinstrument
+setcimg
 seteventmesg
 setfogcolor
 setgeometrymode

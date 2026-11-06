@@ -44,6 +44,11 @@
     "function": "UpdateRacerFollowCamera",
     "rodata_address": "0x8009b9f8"
   },
+  "src/drafts/fullracehud.c": {
+    "address": "0x800bfea0",
+    "function": "RenderFullViewportRaceHud",
+    "rodata_address": "0x8009cac0"
+  },
   "src/drafts/gamesaveread.c": {
     "address": "0x80067710",
     "function": "DeserializeGameSave",

@@ -248,6 +248,17 @@ typedef struct {
 #define G_RM_NOOP RM_NOOP(1)
 #define G_RM_NOOP2 RM_NOOP(2)
 
+#define G_MAXFBZ 0x3fff
+#define GPACK_ZDZ(z, dz) ((z) << 2 | (dz))
+#define G_SETCIMG 0xff
+#define gDPSetColorImage(packet, format, size, width, image)                                       \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = ((u32)G_SETCIMG << 24) | (((u32)(format) & 7) << 21) |                      \
+                       (((u32)(size) & 3) << 19) | (((u32)(width) - 1U) & 4095);                   \
+        _g->words.w1 = (u32)(unsigned long)(image);                                                \
+    }
+
 #define GPACK_RGBA5551(red, green, blue, alpha)                                                    \
     ((((u32)(red) << 8) & 0xF800) | (((u32)(green) << 3) & 0x7C0) | (((blue) >> 2) & 0x3E) |       \
      ((u32)(alpha) & 1))
