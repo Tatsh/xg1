@@ -39,6 +39,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadLevelResources](src/drafts/levelresources.c)                         | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |
 | [DecodeLzhufStream](src/drafts/lzhufdecode.c)                             | `0x80057698` | 90.30%              | 1864           | 1864           | No          |
 | [RenderModeCategoryPanel](src/drafts/modecategory.c)                      | `0x800de0c0` | 93.89%              | 2928           | 2912           | No          |
+| [RenderScenePlaylistEntry](src/drafts/playlistentry.c)                    | `0x800d982c` | 90.30%              | 1796           | 1788           | No          |
 | [RenderScenePlaylistPresentation](src/drafts/playlistrender.c)            | `0x800d9f30` | 95.62%              | 1932           | 1936           | No          |
 | [UpdateScenePlaylistSpatialSoundParameters](src/drafts/playlistsound.c)   | `0x800da73c` | 91.23%              | 1980           | 1968           | No          |
 | [SelectStrongestLocalPointLights](src/drafts/pointlights.c)               | `0x800a13e8` | 93.74%              | 2252           | 2240           | No          |

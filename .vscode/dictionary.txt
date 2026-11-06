@@ -269,6 +269,7 @@ pimgr
 pirawdma
 pirawread
 pirelaccess
+playlistentry
 playlistrender
 playlistsound
 pointlight
