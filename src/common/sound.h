@@ -67,6 +67,12 @@ void RequestMusicStop(void);
 /** @ghidraAddress USA: 0x800596f4 */
 void ClearSoundEffectUserData(s32 identifier);
 
+/** @ghidraAddress USA: 0x80059770 */
+void SetSoundEffectUserData(s32 identifier, u32 userData1, u32 userData2);
+
+/** @ghidraAddress USA: 0x8005ac6c */
+void UpdateObjectEngineSfx(void *object);
+
 /** @ghidraAddress USA: 0x80095d24 */
 extern s32 g_nMusicPlaybackControllerState;
 

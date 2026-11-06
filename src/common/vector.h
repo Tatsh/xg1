@@ -9,6 +9,9 @@ void CalculateFloatTriangleCrossProduct(f32 first[3], f32 second[3], f32 third[3
 /** @ghidraAddress USA: 0x80054668 */
 void NormalizeVectorComponentsUnchecked(f32 *x, f32 *y, f32 *z);
 
+/** @ghidraAddress USA: 0x800546b0 */
+void NormalizeVectorComponentsOrZero(f32 *x, f32 *y, f32 *z);
+
 /** @ghidraAddress USA: 0x800f74b4 */
 void NormalizeVectorComponentsWithForwardFallback(f64 *x, f64 *y, f64 *z);
 

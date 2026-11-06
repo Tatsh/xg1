@@ -516,9 +516,6 @@ extern const f64 g_dWeaponRotatingBeamCenterGlowY;
 /** @ghidraAddress USA: 0x8005493c */
 extern void BuildClockwiseEulerZYXRotationMatrix(f32 matrix[4][4], f32 x, f32 y, f32 z);
 
-/** @ghidraAddress USA: 0x800546b0 */
-extern void NormalizeVectorComponentsOrZero(f32 *x, f32 *y, f32 *z);
-
 /** @ghidraAddress USA: 0x800560bc */
 extern void BuildDirectionUpOrientationMatrixF(
     f32 matrix[4][4], f32 directionX, f32 directionY, f32 directionZ, f32 upX, f32 upY, f32 upZ);

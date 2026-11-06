@@ -24,6 +24,7 @@ cleargeometrymode
 colc
 color
 colors
+combateffect
 contaddresscrc
 contdatacrc
 contgetinit
@@ -429,6 +430,7 @@ voicevolume
 weaponcontroller
 weapondisplacement
 weaponmount
+weaponprojectile
 weaponrender
 weaponupdate
 werror

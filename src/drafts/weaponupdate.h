@@ -210,8 +210,6 @@ void CreateBallisticRacerProjectile(WeaponUpdateRacerCandidate *racer,
                                     f32 angle);
 /** @ghidraAddress USA: 0x800b16f0 */
 s32 ResolveCurrentTrackSegmentCollision(f32 start[3], f32 end[3], f32 normal[3]);
-/** @ghidraAddress USA: 0x800546b0 */
-void NormalizeVectorComponentsOrZero(f32 *x, f32 *y, f32 *z);
 
 /** @ghidraAddress USA: 0x80106b04 */
 extern WeaponActivationConfigurationCandidate g_adWeaponActivationConfigurations[34];

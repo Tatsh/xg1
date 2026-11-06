@@ -79,7 +79,8 @@ add_library(xg1_sn64 OBJECT common/matrixpack.c common/weapondisplacement.c
                            drafts/raceprogressstrip.c
                            drafts/raceworker.c drafts/resultsinit.c drafts/scaledsprite.c
                            drafts/selectionpanel.c drafts/transitionpattern.c
-                           drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c)
+                           drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
+                           drafts/weaponprojectile.c)
 target_include_directories(xg1_sn64 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/common"
                                           "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 if(CMAKE_CROSSCOMPILING)
@@ -87,7 +88,7 @@ if(CMAKE_CROSSCOMPILING)
     "${PROJECT_SOURCE_DIR}/.sbclaude-venv/bin/python;${PROJECT_SOURCE_DIR}/tools/sn64.py")
   target_compile_options(xg1_sn64 PRIVATE -mcpu=4000 -fforce-addr)
   set_source_files_properties(drafts/followcamera.c drafts/racerai.c drafts/racerphysics.c
-                              drafts/raceviewport.c drafts/weaponupdate.c
+                              drafts/raceviewport.c drafts/weaponupdate.c drafts/weaponprojectile.c
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_property(SOURCE common/matrixpack.c common/weapondisplacement.c
                       drafts/fadingracestatus.c drafts/followcamera.c drafts/levelresources.c
@@ -97,6 +98,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/raceworker.c drafts/resultsinit.c drafts/scaledsprite.c
                       drafts/selectionpanel.c drafts/transitionpattern.c
                       drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
+                      drafts/weaponprojectile.c
     APPEND PROPERTY OBJECT_DEPENDS
     "${PROJECT_SOURCE_DIR}/tools/sn64.py")
 endif()

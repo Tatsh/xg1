@@ -5,6 +5,12 @@
 
 typedef struct LensFlareSource LensFlareSource;
 
+/** @ghidraAddress USA: 0x80100888 */
+void SetReusableLensFlarePosition(f32 position[3], s32 index);
+
+/** @ghidraAddress USA: 0x801008dc */
+void ReleaseReusableLensFlare(s32 index);
+
 enum { LENS_FLARE_SOURCE_CAPACITY = 32 };
 
 /** @ghidraAddress USA: 0x8017af70 */

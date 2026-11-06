@@ -1,6 +1,7 @@
 #ifndef XG1_RACEWORKER_DRAFT_H
 #define XG1_RACEWORKER_DRAFT_H
 
+#include "combateffect.h"
 #include "controller.h"
 #include "followcamera.h"
 #include "gameevent.h"
@@ -86,8 +87,6 @@ void ProcessRacerWeaponControls(RacerPhysicsInput *input,
                                 const RacerPhysicsInputMapping *mapping);
 /** @ghidraAddress USA: 0x800ac38c */
 void IntegrateRacerTrackConstrainedMotion(RacerPhysicsStateCandidate *racer);
-/** @ghidraAddress USA: 0x800b6a90 */
-void *CreateAreaExplosionWithDebris(f32 position[3], f32 direction[4], s32 opacity, s32 kind);
 /** @ghidraAddress USA: 0x800b8d30 */
 void *CreateSpinningAreaBlast(f32 position[3], f32 direction[4], s32 unusedOpacity, s32 kind);
 /** @ghidraAddress USA: 0x800a521c */

@@ -74,6 +74,11 @@
     "function": "RenderVehicleSelectionModelPreview",
     "rodata_address": "0x8009e478"
   },
+  "src/drafts/weaponprojectile.c": {
+    "address": "0x800c5180",
+    "function": "UpdateRacerWeaponProjectile",
+    "rodata_address": "0x8009cde8"
+  },
   "src/drafts/weaponrender.c": {
     "address": "0x800c93a4",
     "function": "RenderRacerWeaponController",
