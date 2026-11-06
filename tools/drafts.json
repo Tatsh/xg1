@@ -54,6 +54,11 @@
     "function": "UpdateVehicleSelectionPanel",
     "rodata_address": "0x8009e334"
   },
+  "src/drafts/transitionpattern.c": {
+    "address": "0x800d8660",
+    "function": "RenderScreenTransitionPattern",
+    "rodata_address": "0x8009df38"
+  },
   "src/drafts/vehiclepreview.c": {
     "address": "0x800e3b48",
     "function": "RenderVehicleSelectionModelPreview",

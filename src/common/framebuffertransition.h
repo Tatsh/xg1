@@ -3,6 +3,22 @@
 
 #include "gbi.h"
 
+/** @ghidraAddress USA: 0x8017a938 */
+extern s32 g_nScreenTransitionPattern;
+/** @ghidraAddress USA: 0x8017a934 */
+extern s32 g_nScreenTransitionProgressFixed16;
+/** @ghidraAddress USA: 0x8017a93c */
+extern s32 g_nScreenTransitionDepthOnly;
+/** @ghidraAddress USA: 0x8010b804 */
+extern const u8 g_aabScreenTransitionTileOrder[8][10];
+
+/** @ghidraAddress USA: 0x800d8040 */
+void DrawTopLeftDiagonalScreenWipe(s32 progress, s32 red, s32 green, s32 blue, s32 colorCorner);
+/** @ghidraAddress USA: 0x800d8348 */
+void DrawBottomRightDiagonalScreenWipe(s32 progress, s32 red, s32 green, s32 blue, s32 colorCorner);
+/** @ghidraAddress USA: 0x800d8660 */
+void RenderScreenTransitionPattern(s32 red, s32 green, s32 blue);
+
 enum { FRAMEBUFFER_FOLD_ALPHA_SHIFT = 8, FRAMEBUFFER_FOLD_MAX_ALPHA = 255 };
 
 typedef struct {

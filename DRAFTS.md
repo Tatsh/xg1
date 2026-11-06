@@ -23,6 +23,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [InitializePostRaceResultsScreen](src/drafts/resultsinit.c)       | `0x800e87bc` | 94.91%              | 6188           | 6220           | No          |
 | [RenderScaledTiledSpriteFrame](src/drafts/scaledsprite.c)         | `0x80064c94` | 100.00%             | 5028           | 5028           | Yes         |
 | [UpdateVehicleSelectionPanel](src/drafts/selectionpanel.c)        | `0x800e289c` | 93.72%              | 4780           | 4804           | No          |
+| [RenderScreenTransitionPattern](src/drafts/transitionpattern.c)   | `0x800d8660` | 96.45%              | 3936           | 3884           | No          |
 | [RenderVehicleSelectionModelPreview](src/drafts/vehiclepreview.c) | `0x800e3b48` | 64.12%              | 8736           | 8700           | No          |
 | [RenderRacerWeaponController](src/drafts/weaponrender.c)          | `0x800c93a4` | 90.14%              | 32436          | 32616          | No          |
 | [UpdateRacerWeaponController](src/drafts/weaponupdate.c)          | `0x800c6978` | 90.16%              | 10796          | 10816          | No          |

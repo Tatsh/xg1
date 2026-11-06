@@ -395,6 +395,7 @@ tlnext
 tlut
 tournamentbracket
 trackselection
+transitionpattern
 translatef
 tranx
 ucode

@@ -86,10 +86,6 @@ extern s32 g_nPostRaceTargetPoints;
 extern s32 g_nPostRaceProgressionResult;
 /** @ghidraAddress USA: 0x80095f44 */
 extern s32 g_nMenuWorkerFrameCounter;
-/** @ghidraAddress USA: 0x8016a138 */
-extern Mtx g_sMenuOrthographicProjection;
-/** @ghidraAddress USA: 0x801630e8 */
-extern Mtx g_sMenuIdentityMatrix;
 /** @ghidraAddress USA: 0x8016a500 */
 extern u32 g_dwMenuWidgetDefaultTextColorRgb;
 /** @ghidraAddress USA: 0x80175390 */

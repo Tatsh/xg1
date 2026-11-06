@@ -28,6 +28,12 @@ extern MenuGraphicsFrame *g_pMenuGraphicsFrameBuffer1;
 /** @ghidraAddress USA: 0x801689ec */
 extern Gfx *g_pGraphicsCommandWriteCursor;
 
+/** @ghidraAddress USA: 0x8016a138 */
+extern Mtx g_sMenuOrthographicProjection;
+
+/** @ghidraAddress USA: 0x801630e8 */
+extern Mtx g_sMenuIdentityMatrix;
+
 /** @ghidraAddress USA: 0x8016f2c8 */
 extern Gfx *g_pAlternateDisplayListCursor;
 

@@ -688,3 +688,7 @@ PROVIDE(g_nMultiplayerVerticalSplit = 0x80167bfc);
 PROVIDE(g_nThreePlayerWidePanel = 0x80167c00);
 PROVIDE(g_sPlayerControlResetMapping = 0x80167ebc);
 PROVIDE(g_aanVehicleSelectionStatistics = 0x8010ce78);
+PROVIDE(g_nScreenTransitionPattern = 0x8017a938);
+PROVIDE(g_nScreenTransitionProgressFixed16 = 0x8017a934);
+PROVIDE(g_nScreenTransitionDepthOnly = 0x8017a93c);
+PROVIDE(g_aabScreenTransitionTileOrder = 0x8010b804);
