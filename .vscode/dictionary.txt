@@ -190,12 +190,14 @@ mesg
 mfsread
 minode
 mktemp
+modecategory
 modelview
 modifyvtx
 modulateia
 mpal
 mrsad
 mrzcglsaa
+mrzphcls
 mtxcatl
 mtxf
 mtxident

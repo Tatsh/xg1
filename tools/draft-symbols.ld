@@ -749,3 +749,6 @@ PROVIDE(g_nExportScreenshotMessage = 0x80177280);
 PROVIDE(g_sLiveGameSave = 0x801676e0);
 PROVIDE(g_sSavedGameState = 0x80176080);
 PROVIDE(g_dwPendingInterfaceStringTableSelection = 0x800961a8);
+PROVIDE(g_apModeCategoryDecorations = 0x8010caa4);
+PROVIDE(g_wRaceModeSelectionItemSpriteHandle = 0x8017a9c0);
+PROVIDE(g_nExpandedModeCategory = 0x8017a9c8);

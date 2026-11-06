@@ -32,6 +32,9 @@ extern u32 g_dwSpriteBottomLeftColor;
 /** @ghidraAddress USA: 0x80064ae8 */
 void BeginSpriteRendering(Gfx **displayList);
 
+/** @ghidraAddress USA: 0x80064bb0 */
+void EnableBatchedSpriteQuadDrawing(Gfx **displayList, s32 depth);
+
 /** @ghidraAddress USA: 0x80064b64 */
 void UseSpriteTextureRectangleRendering(Gfx **displayList);
 

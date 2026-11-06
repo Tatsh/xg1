@@ -46,6 +46,7 @@ typedef union {
 
 typedef union {
     u16 choiceFade;
+    u16 panelTextId;
     u16 targetTextScrollOffset; /* Uses unsigned 12.4 pixel units. */
 } MenuEntryFade;
 

@@ -24,6 +24,11 @@
     "function": "LoadLevelResources",
     "rodata_address": "0x8004ba98"
   },
+  "src/drafts/modecategory.c": {
+    "address": "0x800de0c0",
+    "function": "RenderModeCategoryPanel",
+    "rodata_address": "0x8009e220"
+  },
   "src/drafts/portaltransit.c": {
     "address": "0x800d5b00",
     "function": "UpdatePortalTransitState",
