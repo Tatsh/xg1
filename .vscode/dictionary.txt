@@ -139,6 +139,7 @@ ldiv
 lensflare
 leodiskinit
 leoresume
+levelresources
 lhuf
 libc
 libultra
