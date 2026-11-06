@@ -28,18 +28,21 @@ void *LoadLevelResources(s32 levelIndex) {
     u32 romAddress;
     u32 objectHeadersRomAddress;
     s32 index;
-    s32 objectIndex;
+    s32 boundingVertexIndex;
+    u8 vertexIndex;
     LevelObjectRomHeaderCandidate objectHeader;
     RaceViewportTrackObjectCandidate *object;
     Gfx *displayLists;
-    s16 bounds[3][4];
+    s16 xBounds[2];
+    s16 yBounds[2];
+    s16 zBounds[2];
     s32 command;
     u8 count;
     u8 textureIndex;
     s32 highByte;
     s32 coordinateIndex;
-    s32 triangleA;
-    s32 triangleB;
+    s16 triangleA;
+    s16 triangleB;
     s32 red;
     s32 green;
     s32 blue;
@@ -119,8 +122,8 @@ void *LoadLevelResources(s32 levelIndex) {
     DecompressLzhufRomStream(
         romAddress + header.textureDataOffset, textureData, header.textureDataSize);
     for (index = 0; index < header.textureCount; ++index) {
-        textures[index].palette = (u16 *)(textureData + (unsigned long)textures[index].palette);
         textures[index].pixels = textureData + (unsigned long)textures[index].pixels;
+        textures[index].palette = (u16 *)(textureData + (unsigned long)textures[index].palette);
     }
     levelData = AllocateMainResourceArena(header.levelDataSize);
     DecompressLzhufRomStream(romAddress + header.levelDataOffset, levelData, header.levelDataSize);
@@ -149,7 +152,7 @@ void *LoadLevelResources(s32 levelIndex) {
     displayLists = GetWorkHeapCursor();
     cursor = displayLists;
     object = objects;
-    for (objectIndex = 0; objectIndex < header.objectCount; ++objectIndex) {
+    for (index = 0; index < header.objectCount; ++index) {
         cachedPalette = 0;
         DrainResourceStreamTransfers();
         ReadUnalignedRomDmaBlocking(objectHeadersRomAddress, &objectHeader, sizeof(objectHeader));
@@ -163,19 +166,20 @@ void *LoadLevelResources(s32 levelIndex) {
         object->maximum[0] = objectHeader.maximum[0];
         object->maximum[1] = objectHeader.maximum[1];
         object->maximum[2] = objectHeader.maximum[2];
-        bounds[0][0] = objectHeader.minimum[0] - objectHeader.origin[0];
-        bounds[0][1] = objectHeader.maximum[0] - objectHeader.origin[0];
-        bounds[1][0] = objectHeader.minimum[1] - objectHeader.origin[1];
-        bounds[1][1] = objectHeader.maximum[1] - objectHeader.origin[1];
-        bounds[2][0] = objectHeader.minimum[2] - objectHeader.origin[2];
-        bounds[2][1] = objectHeader.maximum[2] - objectHeader.origin[2];
         object->displayList = cursor;
+        xBounds[0] = objectHeader.minimum[0] - objectHeader.origin[0];
+        xBounds[1] = objectHeader.maximum[0] - objectHeader.origin[0];
+        yBounds[0] = objectHeader.minimum[1] - objectHeader.origin[1];
+        yBounds[1] = objectHeader.maximum[1] - objectHeader.origin[1];
+        zBounds[0] = objectHeader.minimum[2] - objectHeader.origin[2];
+        zBounds[1] = objectHeader.maximum[2] - objectHeader.origin[2];
         gSPVertex(cursor++, vertices, LEVEL_BOUNDING_BOX_VERTEX_COUNT, 0);
         gSPCullDisplayList(cursor++, 0, LEVEL_BOUNDING_BOX_VERTEX_COUNT);
-        for (index = 0; index < LEVEL_BOUNDING_BOX_VERTEX_COUNT; ++index) {
-            vertices->v.ob[0] = bounds[0][index & 1];
-            vertices->v.ob[1] = bounds[1][(index >> 1) & 1];
-            vertices->v.ob[2] = bounds[2][(index >> 2) & 1];
+        for (boundingVertexIndex = 0; boundingVertexIndex < LEVEL_BOUNDING_BOX_VERTEX_COUNT;
+             ++boundingVertexIndex) {
+            vertices->v.ob[0] = xBounds[boundingVertexIndex & 1];
+            vertices->v.ob[1] = yBounds[(boundingVertexIndex >> 1) & 1];
+            vertices->v.ob[2] = zBounds[(boundingVertexIndex >> 2) & 1];
             vertices->v.flag = 0;
             vertices->v.tc[0] = 0;
             vertices->v.tc[1] = 0;
@@ -187,6 +191,34 @@ void *LoadLevelResources(s32 levelIndex) {
         }
         while ((command = (u8)DecodeNextLzhufByte()) != LEVEL_COMMAND_END_OBJECT) {
             switch (command) {
+            case LEVEL_COMMAND_VERTICES:
+                count = (u8)DecodeNextLzhufByte();
+                gSPVertex(cursor++, vertices, count, 0);
+                vertexBatches->vertexAddressAndFlags =
+                    (u32)(unsigned long)vertices & ~LEVEL_POSITION_BATCH_FLAG;
+                vertexBatches->origin[0] = object->origin[0];
+                vertexBatches->origin[1] = object->origin[1];
+                vertexBatches->origin[2] = object->origin[2];
+                ++vertexBatches;
+                while (count != 0) {
+                    --count;
+                    highByte = (u8)DecodeNextLzhufByte() << 8;
+                    vertices->v.ob[0] = highByte | (u8)DecodeNextLzhufByte();
+                    highByte = (u8)DecodeNextLzhufByte() << 8;
+                    vertices->v.ob[1] = highByte | (u8)DecodeNextLzhufByte();
+                    highByte = (u8)DecodeNextLzhufByte() << 8;
+                    vertices->v.ob[2] = highByte | (u8)DecodeNextLzhufByte();
+                    vertices->v.flag = 0;
+                    coordinateIndex = (u8)DecodeNextLzhufByte();
+                    vertices->v.tc[0] = textureCoordinates[coordinateIndex][0];
+                    vertices->v.tc[1] = textureCoordinates[coordinateIndex][1];
+                    vertices->v.cn[0] = DecodeNextLzhufByte();
+                    vertices->v.cn[1] = DecodeNextLzhufByte();
+                    vertices->v.cn[2] = DecodeNextLzhufByte();
+                    vertices->v.cn[3] = 0;
+                    ++vertices;
+                }
+                break;
             case LEVEL_COMMAND_TEXTURE:
                 textureIndex = (u8)DecodeNextLzhufByte();
                 if (cachedPalette != textures[textureIndex].palette) {
@@ -232,33 +264,6 @@ void *LoadLevelResources(s32 levelIndex) {
                             0,
                             0);
                     }
-                }
-                break;
-            case LEVEL_COMMAND_VERTICES:
-                count = (u8)DecodeNextLzhufByte();
-                gSPVertex(cursor++, vertices, count, 0);
-                vertexBatches->vertexAddressAndFlags =
-                    (u32)(unsigned long)vertices & ~LEVEL_POSITION_BATCH_FLAG;
-                vertexBatches->origin[0] = object->origin[0];
-                vertexBatches->origin[1] = object->origin[1];
-                vertexBatches->origin[2] = object->origin[2];
-                ++vertexBatches;
-                while (count-- != 0) {
-                    highByte = (u8)DecodeNextLzhufByte() << 8;
-                    vertices->v.ob[0] = highByte | (u8)DecodeNextLzhufByte();
-                    highByte = (u8)DecodeNextLzhufByte() << 8;
-                    vertices->v.ob[1] = highByte | (u8)DecodeNextLzhufByte();
-                    highByte = (u8)DecodeNextLzhufByte() << 8;
-                    vertices->v.ob[2] = highByte | (u8)DecodeNextLzhufByte();
-                    vertices->v.flag = 0;
-                    coordinateIndex = (u8)DecodeNextLzhufByte();
-                    vertices->v.tc[0] = textureCoordinates[coordinateIndex][0];
-                    vertices->v.tc[1] = textureCoordinates[coordinateIndex][1];
-                    vertices->v.cn[0] = DecodeNextLzhufByte();
-                    vertices->v.cn[1] = DecodeNextLzhufByte();
-                    vertices->v.cn[2] = DecodeNextLzhufByte();
-                    vertices->v.cn[3] = 0;
-                    ++vertices;
                 }
                 break;
             case LEVEL_COMMAND_PRIMITIVE_COLOR:
@@ -311,7 +316,8 @@ void *LoadLevelResources(s32 levelIndex) {
                 vertexBatches->origin[1] = object->origin[1];
                 vertexBatches->origin[2] = object->origin[2];
                 ++vertexBatches;
-                while (count-- != 0) {
+                while (count != 0) {
+                    --count;
                     highByte = (u8)DecodeNextLzhufByte() << 8;
                     (*positionVertices)[0] = highByte | (u8)DecodeNextLzhufByte();
                     highByte = (u8)DecodeNextLzhufByte() << 8;
@@ -322,10 +328,10 @@ void *LoadLevelResources(s32 levelIndex) {
                 }
                 break;
             case LEVEL_COMMAND_TEXTURE_COORDINATES:
-                index = (u8)DecodeNextLzhufByte();
+                vertexIndex = (u8)DecodeNextLzhufByte();
                 coordinateIndex = (u8)DecodeNextLzhufByte();
                 gSPModifyVertex(cursor++,
-                                index,
+                                vertexIndex,
                                 G_MWO_POINT_ST,
                                 ((u32)(textureCoordinates[coordinateIndex][0] / 2) << 16) |
                                     (textureCoordinates[coordinateIndex][1] / 2));

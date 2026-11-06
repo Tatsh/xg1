@@ -130,11 +130,11 @@ typedef struct {
 #define G_TX_DXT_FRAC 11
 #define G_TEXTURE_IMAGE_FRAC 2
 #define TXL2WORDS(texels, bytesPerTexel)                                                           \
-    ((texels) * (bytesPerTexel) / 8 > 1 ? (texels) * (bytesPerTexel) / 8 : 1)
+    (1 > (texels) * (bytesPerTexel) / 8 ? 1 : (texels) * (bytesPerTexel) / 8)
 #define CALC_DXT(width, bytesPerTexel)                                                             \
     (((1 << G_TX_DXT_FRAC) + TXL2WORDS(width, bytesPerTexel) - 1) / TXL2WORDS(width, bytesPerTexel))
 
-#define TXL2WORDS_4b(texels) ((texels) / 16 > 1 ? (texels) / 16 : 1)
+#define TXL2WORDS_4b(texels) (1 > (texels) / 16 ? 1 : (texels) / 16)
 #define CALC_DXT_4b(width) (((1 << G_TX_DXT_FRAC) + TXL2WORDS_4b(width) - 1) / TXL2WORDS_4b(width))
 #define G_SETCOMBINE 0xFC
 #define G_SETPRIMCOLOR 0xFA

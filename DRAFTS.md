@@ -13,7 +13,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | Function                                                          | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ----------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
 | [UpdateRacerFollowCamera](src/drafts/followcamera.c)              | `0x800a2e38` | 90.48%              | 8956           | 8920           | No          |
-| [LoadLevelResources](src/drafts/levelresources.c)                 | `0x8004f954` | 77.76%              | 8272           | 8180           | No          |
+| [LoadLevelResources](src/drafts/levelresources.c)                 | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |
 | [UpdateRacerPhysicsAndControl](src/drafts/racerphysics.c)         | `0x800a71a4` | 90.23%              | 15888          | 15956          | No          |
 | [RenderRaceSceneViewport](src/drafts/raceviewport.c)              | `0x8006b1ac` | 90.03%              | 9848           | 9844           | No          |
 | [RenderVehicleSelectionModelPreview](src/drafts/vehiclepreview.c) | `0x800e3b48` | 64.12%              | 8736           | 8700           | No          |
