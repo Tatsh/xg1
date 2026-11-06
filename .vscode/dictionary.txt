@@ -318,6 +318,7 @@ savenew
 saveparam
 savepull
 sbclaude
+scaledglyph
 scaledsprite
 scalef
 sceneanimation

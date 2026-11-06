@@ -83,7 +83,7 @@ add_library(xg1_sn64 OBJECT common/matrixpack.c common/pooledshots.c common/weap
                            drafts/raceconfiguration.c
                            drafts/raceprogressstrip.c
                            drafts/raceworker.c drafts/resultsinit.c drafts/resultsmodel.c
-                           drafts/scaledsprite.c
+                           drafts/scaledglyph.c drafts/scaledsprite.c
                            drafts/segmentcollision.c drafts/selectionpanel.c
                            drafts/trackcollisiongeometry.c
                            drafts/textracehud.c
@@ -122,7 +122,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/raceconfiguration.c
                       drafts/raceprogressstrip.c
                       drafts/raceworker.c drafts/resultsinit.c drafts/resultsmodel.c
-                      drafts/scaledsprite.c
+                      drafts/scaledglyph.c drafts/scaledsprite.c
                       drafts/segmentcollision.c drafts/selectionpanel.c
                       drafts/trackcollisiongeometry.c
                       drafts/textracehud.c

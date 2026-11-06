@@ -37,6 +37,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [RunRaceSimulationWorkerThread](src/drafts/raceworker.c)                  | `0x800524e8` | 92.64%              | 5108           | 5060           | No          |
 | [InitializePostRaceResultsScreen](src/drafts/resultsinit.c)               | `0x800e87bc` | 94.91%              | 6188           | 6220           | No          |
 | [RenderRotatingResultsModelPreview](src/drafts/resultsmodel.c)            | `0x800eb970` | 99.67%              | 2476           | 2476           | No          |
+| [DrawScaledFontGlyph](src/drafts/scaledglyph.c)                           | `0x8006202c` | 91.94%              | 2324           | 2360           | No          |
 | [RenderScaledTiledSpriteFrame](src/drafts/scaledsprite.c)                 | `0x80064c94` | 100.00%             | 5028           | 5028           | Yes         |
 | [ResolveSegmentAgainstTrackTriangleList](src/drafts/segmentcollision.c)   | `0x800afb14` | 96.01%              | 2616           | 2640           | No          |
 | [UpdateVehicleSelectionPanel](src/drafts/selectionpanel.c)                | `0x800e289c` | 93.72%              | 4780           | 4804           | No          |

@@ -124,6 +124,11 @@
     "function": "RenderRotatingResultsModelPreview",
     "rodata_address": "0x8009e74c"
   },
+  "src/drafts/scaledglyph.c": {
+    "address": "0x8006202c",
+    "function": "DrawScaledFontGlyph",
+    "rodata_address": "0x0"
+  },
   "src/drafts/scaledsprite.c": {
     "address": "0x80064c94",
     "function": "RenderScaledTiledSpriteFrame",

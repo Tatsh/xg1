@@ -12,6 +12,30 @@
 #define FONT_ALIGN_CENTER 0
 #define FONT_OPAQUE_ALPHA 0xff000000U
 
+/* The font database relocates these descriptors at an eight-byte stride. */
+typedef struct {
+    u8 width;
+    u8 height;
+    u8 baselineOffset;
+    u8 *pixels;
+} FontGlyphCandidate;
+
+/** @ghidraAddress USA: 0x8015c8dc */
+extern FontGlyphCandidate *g_pCachedFontGlyph;
+/** @ghidraAddress USA: 0x8015c8e0 */
+extern u32 g_dwCachedImmediateFontColor;
+/** @ghidraAddress USA: 0x8015c8ec */
+extern s32 g_nCachedFontGlyphPalette;
+/** @ghidraAddress USA: 0x80168a90 */
+extern s32 g_nFontDropShadowEnabled;
+
+/**
+ * @stub
+ * @ghidraAddress USA: 0x8006202c
+ */
+u16 DrawScaledFontGlyph(
+    Gfx **displayList, FontGlyphCandidate *glyph, u32 scaleFixed16, s16 x, s16 y, u32 color);
+
 /** @ghidraAddress USA: 0x80062fe8 */
 u16 CalculateFontTextWidth(const u16 *text);
 
@@ -60,7 +84,7 @@ typedef struct {
 typedef struct {
     u32 firstGlyphIndex;
     u32 scaleFixed16;
-    void *glyph;
+    FontGlyphCandidate *glyph;
 } FontGlyphGroup;
 
 /** @ghidraAddress USA: 0x80061bcc */

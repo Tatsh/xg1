@@ -785,3 +785,7 @@ PROVIDE(g_nPreviousTwoPlayerViewportLayout = 0x80096800);
 PROVIDE(g_nDemoRaceSequenceIndex = 0x80168800);
 PROVIDE(g_sTrackSelectionScreen = 0x8010cab8);
 PROVIDE(g_sTournamentRosterScreen = 0x8010d378);
+PROVIDE(g_pCachedFontGlyph = 0x8015c8dc);
+PROVIDE(g_dwCachedImmediateFontColor = 0x8015c8e0);
+PROVIDE(g_nCachedFontGlyphPalette = 0x8015c8ec);
+PROVIDE(g_nFontDropShadowEnabled = 0x80168a90);
