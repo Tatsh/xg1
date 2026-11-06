@@ -84,7 +84,7 @@ add_library(xg1_sn64 OBJECT common/gamesavewrite.c common/matrixmultiply.c commo
                            drafts/raceprogressstrip.c drafts/racerimpact.c
                            drafts/raceworker.c drafts/resultscell.c drafts/resultsinit.c drafts/resultsmodel.c
                            drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c drafts/shotdispatch.c drafts/soundeffectupdate.c drafts/spinningblast.c
-                           drafts/segmentcollision.c drafts/selectionpanel.c
+                           drafts/segmentcollision.c drafts/selectionpanel.c drafts/scorepickupupdate.c
                            drafts/trackcollisiongeometry.c drafts/trackpickup.c drafts/trackmotion.c
                            drafts/textracehud.c drafts/textentrywidget.c
                            drafts/transitionpattern.c drafts/tripwire.c drafts/tripwirerender.c drafts/twosidedcollision.c
@@ -106,7 +106,7 @@ if(CMAKE_CROSSCOMPILING)
     "${PROJECT_SOURCE_DIR}/.sbclaude-venv/bin/python;${PROJECT_SOURCE_DIR}/tools/sn64.py")
   target_compile_options(xg1_sn64 PRIVATE -mcpu=4000 -fforce-addr)
   set_source_files_properties(drafts/followcamera.c drafts/playlistsound.c drafts/racerai.c drafts/racerphysics.c drafts/shotdispatch.c drafts/soundeffectupdate.c
-                              drafts/raceviewport.c drafts/weaponupdate.c drafts/weaponprojectile.c
+                              drafts/raceviewport.c drafts/scorepickupupdate.c drafts/weaponupdate.c drafts/weaponprojectile.c
                               drafts/beamemitter.c drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/chaseformation.c drafts/trackpickup.c drafts/tripwire.c drafts/racerimpact.c drafts/racershadow.c
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(drafts/textracehud.c PROPERTIES COMPILE_OPTIONS
@@ -123,7 +123,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/raceprogressstrip.c drafts/racerimpact.c
                       drafts/raceworker.c drafts/resultscell.c drafts/resultsinit.c drafts/resultsmodel.c
                       drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c drafts/shotdispatch.c drafts/soundeffectupdate.c drafts/spinningblast.c
-                      drafts/segmentcollision.c drafts/selectionpanel.c
+                      drafts/segmentcollision.c drafts/selectionpanel.c drafts/scorepickupupdate.c
                       drafts/trackcollisiongeometry.c drafts/trackpickup.c drafts/trackmotion.c
                       drafts/textracehud.c drafts/textentrywidget.c
                       drafts/transitionpattern.c drafts/tripwire.c drafts/tripwirerender.c drafts/twosidedcollision.c

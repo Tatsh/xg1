@@ -204,6 +204,11 @@
     "function": "RenderScaledTiledSpriteFrame",
     "rodata_address": "0x8004c430"
   },
+  "src/drafts/scorepickupupdate.c": {
+    "address": "0x80104b48",
+    "function": "UpdateScorePickupState",
+    "rodata_address": "0x8009f288"
+  },
   "src/drafts/segmentcollision.c": {
     "address": "0x800afb14",
     "function": "ResolveSegmentAgainstTrackTriangleList",

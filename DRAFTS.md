@@ -60,6 +60,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderRotatingResultsModelPreview](src/drafts/resultsmodel.c)            | `0x800eb970` | 99.67%              | 2476           | 2476           | No          |
 | [DrawScaledFontGlyph](src/drafts/scaledglyph.c)                           | `0x8006202c` | 91.94%              | 2324           | 2360           | No          |
 | [RenderScaledTiledSpriteFrame](src/drafts/scaledsprite.c)                 | `0x80064c94` | 100.00%             | 5028           | 5028           | Yes         |
+| [UpdateScorePickupState](src/drafts/scorepickupupdate.c)                  | `0x80104b48` | 96.86%              | 1892           | 1900           | No          |
 | [ResolveSegmentAgainstTrackTriangleList](src/drafts/segmentcollision.c)   | `0x800afb14` | 96.01%              | 2616           | 2640           | No          |
 | [UpdateVehicleSelectionPanel](src/drafts/selectionpanel.c)                | `0x800e289c` | 93.72%              | 4780           | 4804           | No          |
 | [HandleStandardSequenceMidiMessage](src/drafts/seqmidimsg.c)              | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |

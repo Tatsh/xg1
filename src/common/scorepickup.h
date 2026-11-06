@@ -3,11 +3,18 @@
 
 #include "camera.h"
 #include "graphicsmemory.h"
+#include "wavingartwork.h"
+
+struct RacerPhysicsStateCandidate;
 
 typedef struct {
-    u8 unknown[24]; /* +0x00 */
-    void *artwork;
-    u8 unknownTail[16]; /* +0x1C: full state size is 44 bytes. */
+    f32 forwardDirection[3];
+    f32 upVector[3];
+    WavingArtworkPanel *artwork;
+    s32 phase;
+    s32 phaseProgress;
+    struct RacerPhysicsStateCandidate *excludedRacer;
+    s32 exclusionFrames;
 } ScorePickupState;
 
 typedef struct {
@@ -42,14 +49,17 @@ void RenderStaticScoreCollectible(const RacerCameraState *camera,
                                   StaticScoreCollectible *object,
                                   s32 bufferIndex);
 
-/** @ghidraAddress USA: 0x80104b48 */
+/**
+ * @stub Exact instruction matching remains unfinished.
+ * @ghidraAddress USA: 0x80104b48
+ */
 void UpdateScorePickupState(ScorePickupState *state, f32 position[3]);
 
 /** @ghidraAddress USA: 0x80104914 */
 void UpdateStaticScoreCollectible(StaticScoreCollectible *object, void *previous);
 
 /** @ghidraAddress USA: 0x801101d0 */
-extern void *g_pSharedScorePickupArtwork;
+extern WavingArtworkPanel *g_pSharedScorePickupArtwork;
 
 /** @ghidraAddress USA: 0x801045d8 */
 void ResetSharedScorePickupArtwork(void);
