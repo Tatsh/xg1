@@ -1,3 +1,11 @@
+PROVIDE(g_pTrackCollisionTriangles = 0x8017ecf8);
+PROVIDE(g_pTrackCollisionVertexBatches = 0x8017f150);
+PROVIDE(g_pTrackCollisionNormals = 0x801806f0);
+PROVIDE(g_aflTrackCollisionDisplacement = 0x8017ed00);
+PROVIDE(g_sTrackCollisionContext = 0x8017ed10);
+PROVIDE(g_nTrackCollisionCulledWords = 0x80106ee4);
+PROVIDE(g_nTrackCollisionProjectedTriangles = 0x80106ee8);
+PROVIDE(g_nTrackCollisionTraversalCalls = 0x80106ef0);
 PROVIDE(g_flWeaponDeployUpOffset = 0x8009cecc);
 PROVIDE(g_flWeaponDeployForwardOffset = 0x8009ced0);
 PROVIDE(g_flWeaponDeployInitialUpWeight = 0x8009ced4);

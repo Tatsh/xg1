@@ -144,6 +144,7 @@ ldiv
 lensflare
 leodiskinit
 leoresume
+levelgeometry
 levelresources
 lhuf
 libc
@@ -397,6 +398,7 @@ timerservicesinit
 tlnext
 tlut
 tournamentbracket
+trackcollisiongeometry
 trackselection
 transitionpattern
 translatef

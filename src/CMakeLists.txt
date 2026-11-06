@@ -78,7 +78,8 @@ add_library(xg1_sn64 OBJECT common/matrixpack.c common/weapondisplacement.c
                            drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
                            drafts/raceprogressstrip.c
                            drafts/raceworker.c drafts/resultsinit.c drafts/scaledsprite.c
-                           drafts/selectionpanel.c drafts/transitionpattern.c
+                           drafts/selectionpanel.c drafts/trackcollisiongeometry.c
+                           drafts/transitionpattern.c
                            drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
                            drafts/weaponprojectile.c)
 target_include_directories(xg1_sn64 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/common"
@@ -96,7 +97,8 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
                       drafts/raceprogressstrip.c
                       drafts/raceworker.c drafts/resultsinit.c drafts/scaledsprite.c
-                      drafts/selectionpanel.c drafts/transitionpattern.c
+                      drafts/selectionpanel.c drafts/trackcollisiongeometry.c
+                      drafts/transitionpattern.c
                       drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
                       drafts/weaponprojectile.c
     APPEND PROPERTY OBJECT_DEPENDS

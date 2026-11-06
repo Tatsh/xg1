@@ -64,6 +64,11 @@
     "function": "UpdateVehicleSelectionPanel",
     "rodata_address": "0x8009e334"
   },
+  "src/drafts/trackcollisiongeometry.c": {
+    "address": "0x800ae828",
+    "function": "TraverseTrackCollisionGeometry",
+    "rodata_address": "0x8009c1d8"
+  },
   "src/drafts/transitionpattern.c": {
     "address": "0x800d8660",
     "function": "RenderScreenTransitionPattern",

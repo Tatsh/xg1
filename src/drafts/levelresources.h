@@ -1,6 +1,7 @@
 #ifndef XG1_LEVELRESOURCES_H
 #define XG1_LEVELRESOURCES_H
 
+#include "levelgeometry.h"
 #include "raceviewport.h"
 
 typedef struct {
@@ -55,11 +56,6 @@ typedef struct {
     u8 unrecovered04[4];
     LevelSharedTextureCandidate textures[1];
 } LevelSharedTextureBankPrefixCandidate;
-
-typedef struct {
-    u32 vertexAddressAndFlags;
-    s32 origin[3];
-} LevelVertexBatchCandidate;
 
 typedef struct {
     u8 unrecovered00[0x38]; /* +0x00 */
