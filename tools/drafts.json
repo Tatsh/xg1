@@ -267,6 +267,11 @@
     "function": "RenderTallSplitRaceHud",
     "rodata_address": "0x8009cb30"
   },
+  "src/drafts/textentryupdate.c": {
+    "address": "0x800db480",
+    "function": "UpdateTextEntryDialog",
+    "rodata_address": "0x8009e0e8"
+  },
   "src/drafts/textentrywidget.c": {
     "address": "0x800dc724",
     "function": "HandleTextEntryFieldWidget",

@@ -455,6 +455,7 @@ tallracehud
 taskthread
 texrect
 textentry
+textentryupdate
 textentrywidget
 textfilt
 textlut
