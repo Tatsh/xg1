@@ -1,4 +1,9 @@
 {
+  "src/drafts/animationorientation.c": {
+    "address": "0x800f6818",
+    "function": "UpdateSceneAnimationSlotOrientation",
+    "rodata_address": "0x8009eb58"
+  },
   "src/drafts/areaexplosion.c": {
     "address": "0x800b7300",
     "function": "RenderAreaExplosionWithDebris",

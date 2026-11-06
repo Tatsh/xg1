@@ -3,6 +3,9 @@
 
 #include "ultratypes.h"
 
+/** @ghidraAddress USA: 0x800f75ac */
+void EvaluateCubicBezierPosition(f64 controlPoints[4][3], f64 parameter, f64 result[3]);
+
 /** @ghidraAddress USA: 0x800f7784 */
 void CalculateBezierControlPointFromBlendedTangents(
     f64 result[3], f64 previous[3], f64 current[3], f64 next[3], f64 tangentScale, f64 blend);

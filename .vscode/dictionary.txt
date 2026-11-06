@@ -8,6 +8,7 @@ aisetnextbuf
 alcs
 allocparam
 alphadither
+animationorientation
 areaexplosion
 artworkpanel
 auxbusnew
