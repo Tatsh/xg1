@@ -17,8 +17,24 @@ enum {
     RACER_SHOT_CULL_MARGIN = 500,
     RACER_SHOT_FULL_TURN_DEGREES = 360,
     RACER_SHOT_TEXTURE_SCALE = 0x4000,
-    RACER_BEAM_ALPHA = 128
+    RACER_BEAM_ALPHA = 128,
+    RACER_BEAM_ACTIVE = 1,
+    RACER_BEAM_REFRESH_REQUESTED = 1,
+    RACER_BEAM_TARGET_TRANSPARENCY_LIMIT = 128,
+    RACER_SHOT_INPUT_EFFECT_FRAMES = 10,
+    RACER_SHOT_OPERATION_IMPACT = -1
 };
+
+#define RACER_BEAM_WORLD_LENGTH_SCALE 40.0
+#define RACER_BEAM_HIT_RADIUS 50.0
+#define RACER_BEAM_TARGET_ALIGNMENT 0.996f
+#define RACER_BEAM_LENGTH_FROM_DISTANCE 0.025
+#define RACER_BEAM_HIT_SPEED_SCALE 0.98f
+#define RACER_BEAM_MINIMUM_LENGTH 0.1f
+#define RACER_BEAM_DAMAGE (1.0f / 12.0f)
+#define RACER_SHOT_IMPACT_IMPULSE 10.0f
+#define RACER_SHOT_HIT_RADIUS 70.0
+#define RACER_SHOT_HIT_SPEED_SCALE 0.95f
 
 /* Recovered pool view; enclosing allocation boundaries remain unverified. */
 typedef struct {
@@ -46,6 +62,10 @@ typedef struct {
 extern RacerShotPoolCandidate g_sRacerShotPool;
 /** @ghidraAddress USA: 0x801806f8 */
 extern RacerBeamPoolPrefixCandidate g_sRacerBeamPool;
+/** @ghidraAddress USA: 0x801807a8 */
+extern s16 g_anUnrecoveredBeamResetState[RACER_BEAM_CAPACITY];
+/** @ghidraAddress USA: 0x801807b8 */
+extern s16 g_anRacerBeamRefreshRequests[RACER_BEAM_CAPACITY];
 /** @ghidraAddress USA: 0x80109678 */
 extern Gfx g_adRacerShotBaseSetup[];
 /** @ghidraAddress USA: 0x801097b8 */
@@ -72,5 +92,7 @@ extern u8 g_abRacerShotImpactAlpha[RACER_SHOT_IMPACT_STAGES];
 extern Gfx *g_apRacerShotImpactMeshes[RACER_SHOT_IMPACT_STAGES];
 /** @ghidraAddress USA: 0x800c2fe0 */
 void RenderPooledRacerShots(WeaponRenderCameraCandidate *camera, s32 bufferIndex);
+/** @ghidraAddress USA: 0x800c3d08 */
+s32 DispatchRacerShotOperation(RacerPhysicsStateCandidate *racer, f32 position[3], s32 operation);
 
 #endif

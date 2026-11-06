@@ -766,3 +766,5 @@ PROVIDE(g_adAreaExplosionTripleShellThird = 0x8013de50);
 PROVIDE(g_adAreaExplosionDebrisSetup = 0x801077f0);
 PROVIDE(g_nTrackSegmentTriangleListCalls = 0x80106ef4);
 PROVIDE(g_nTrackTwoSidedTriangleListCalls = 0x80106ef8);
+PROVIDE(g_anUnrecoveredBeamResetState = 0x801807a8);
+PROVIDE(g_anRacerBeamRefreshRequests = 0x801807b8);

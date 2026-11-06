@@ -23,6 +23,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [RenderLensFlareSourceForView](src/drafts/lensflarerender.c)             | `0x800ff98c` | 91.09%              | 2812           | 2720           | No          |
 | [LoadLevelResources](src/drafts/levelresources.c)                        | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |
 | [RenderModeCategoryPanel](src/drafts/modecategory.c)                     | `0x800de0c0` | 93.89%              | 2928           | 2912           | No          |
+| [UpdatePooledRacerShots](src/drafts/pooledshotupdate.c)                  | `0x800c2618` | 67.18%              | 2504           | 2496           | No          |
 | [UpdatePortalTransitState](src/drafts/portaltransit.c)                   | `0x800d5b00` | 90.70%              | 3440           | 3476           | No          |
 | [RenderPostRaceResultsScreen](src/drafts/postraceresults.c)              | `0x800ec31c` | 90.28%              | 7888           | 7800           | No          |
 | [RenderRaceHudForViewportLayout](src/drafts/racehud.c)                   | `0x8006dc64` | 94.47%              | 5388           | 5308           | No          |

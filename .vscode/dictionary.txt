@@ -250,6 +250,7 @@ pirawread
 pirelaccess
 polef
 pooledshots
+pooledshotupdate
 popmtx
 portaltransit
 postraceresults

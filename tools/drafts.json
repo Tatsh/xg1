@@ -54,6 +54,11 @@
     "function": "RenderModeCategoryPanel",
     "rodata_address": "0x8009e220"
   },
+  "src/drafts/pooledshotupdate.c": {
+    "address": "0x800c2618",
+    "function": "UpdatePooledRacerShots",
+    "rodata_address": "0x8009cc10"
+  },
   "src/drafts/portaltransit.c": {
     "address": "0x800d5b00",
     "function": "UpdatePortalTransitState",
