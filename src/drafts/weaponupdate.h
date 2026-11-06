@@ -41,7 +41,8 @@ typedef struct {
     s32 lapCrossingBalance;            /* +0x468 */
     s32 lastLapTicks;                  /* +0x46c */
     s32 lapTicks[3];                   /* +0x470 */
-    u8 unrecoveredRaceFlags[0xc];      /* +0x47c */
+    u8 unrecoveredRaceFlags[8];        /* +0x47c */
+    s32 score;                         /* +0x484 */
     u32 raceEventFlags;                /* +0x488 */
     u8 unrecoveredWeaponInputState[8]; /* +0x48c */
     f32 boostStrength;                 /* +0x494 */
@@ -49,7 +50,8 @@ typedef struct {
     s32 boostTimerCount;               /* +0x49c */
     s16 boostTimers[6];                /* +0x4a0 */
     s32 inputEffectFrames;             /* +0x4ac */
-    u8 unrecoveredWeaponTail[0x18];    /* +0x4b0 */
+    u8 unrecoveredWeaponTail[0x14];    /* +0x4b0 */
+    f32 health;                        /* +0x4c4 */
     s32 primaryWeaponType;
     f32 weaponEnergy;
     f32 primaryWeaponCooldown;

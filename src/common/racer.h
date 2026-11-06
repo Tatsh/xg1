@@ -24,7 +24,10 @@ typedef struct {
     PairedLightingState lighting;                /* +0x348 */
     u8 unknownLightingTail[4];                   /* +0x448 */
     f32 gravityAcceleration[3];
-    u8 unknownSimulationStateAfterGravity[0x70]; /* +0x458 */
+    u8 unrecoveredStateBeforeScore[0x2c]; /* +0x458 */
+    s32 score;                            /* +0x484 */
+    u8 unrecoveredStateAfterScore[0x3c];  /* +0x488 */
+    f32 health;                           /* +0x4c4 */
     s32 primaryWeaponType;
     f32 weaponEnergy;
     f32 primaryWeaponCooldown;
