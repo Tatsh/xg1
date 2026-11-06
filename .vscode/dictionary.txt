@@ -508,6 +508,7 @@ voicepan
 voicequeue
 voicevolume
 wavingartwork
+wavingpanelmesh
 weaponcontroller
 weaponcontrols
 weapondisplacement

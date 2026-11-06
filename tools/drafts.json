@@ -332,6 +332,11 @@
     "function": "RenderVehicleSelectionModelPreview",
     "rodata_address": "0x8009e478"
   },
+  "src/drafts/wavingpanelmesh.c": {
+    "address": "0x800fcf8c",
+    "function": "RenderWavingPanelMesh",
+    "rodata_address": "0x8009ef48"
+  },
   "src/drafts/weaponcontrols.c": {
     "address": "0x800b6320",
     "function": "ProcessRacerWeaponControls",
