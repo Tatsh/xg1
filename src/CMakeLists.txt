@@ -77,7 +77,7 @@ add_library(xg1_sn64 OBJECT common/gamesavewrite.c common/matrixmultiply.c commo
                            drafts/artworkpanel.c drafts/beamemitter.c drafts/beamemitterrender.c drafts/chaseformation.c
                            drafts/controllersettings.c drafts/collisiontrail.c
                            drafts/fadingracestatus.c drafts/followcamera.c drafts/fullracehud.c drafts/gamescheduler.c
-                           drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
+                           drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/lzhufdecode.c drafts/modecategory.c
                            drafts/playlistrender.c drafts/playlistsound.c drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
                            drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
                            drafts/raceconfiguration.c drafts/raceinit.c drafts/projectilerender.c drafts/racershadow.c
@@ -93,6 +93,8 @@ add_library(xg1_sn64 OBJECT common/gamesavewrite.c common/matrixmultiply.c commo
 target_include_directories(xg1_sn64 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/common"
                                           "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(drafts/lzhufdecode.c PROPERTIES COMPILE_OPTIONS
+    "-fno-force-addr")
   set_source_files_properties(drafts/lensflarerender.c PROPERTIES COMPILE_OPTIONS
     "-fno-expensive-optimizations")
   set_source_files_properties(drafts/controllersettings.c drafts/modecategory.c
@@ -116,7 +118,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/artworkpanel.c drafts/beamemitter.c drafts/beamemitterrender.c drafts/chaseformation.c
                       drafts/controllersettings.c drafts/collisiontrail.c
                       drafts/fadingracestatus.c drafts/followcamera.c drafts/fullracehud.c drafts/gamescheduler.c
-                      drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
+                      drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/lzhufdecode.c drafts/modecategory.c
                       drafts/playlistrender.c drafts/playlistsound.c drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
                       drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
                       drafts/raceconfiguration.c drafts/raceinit.c drafts/projectilerender.c drafts/racershadow.c

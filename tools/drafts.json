@@ -89,6 +89,11 @@
     "function": "LoadLevelResources",
     "rodata_address": "0x8004ba98"
   },
+  "src/drafts/lzhufdecode.c": {
+    "address": "0x80057698",
+    "function": "DecodeLzhufStream",
+    "rodata_address": "0x80095af8"
+  },
   "src/drafts/modecategory.c": {
     "address": "0x800de0c0",
     "function": "RenderModeCategoryPanel",

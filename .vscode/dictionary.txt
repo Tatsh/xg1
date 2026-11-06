@@ -187,6 +187,7 @@ lookupvoice
 loopunroll
 lshift
 lzhuf
+lzhufdecode
 lzss
 magicsq
 mainbusnew
