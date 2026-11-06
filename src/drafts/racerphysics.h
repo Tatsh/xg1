@@ -68,16 +68,17 @@ typedef struct {
     u8 unrecoveredProbeTail[4]; /* +0xb8 */
 } RacerTrackProbeCandidate;
 
-typedef struct {
+struct RacerPhysicsVehicleParametersCandidate {
     f32 acceleration;
     f32 longitudinalDrag;
     f32 directionResponseSpeedOffset;
     f32 directionResponseSpeedDivisor;
     u8 unrecoveredHandlingParameters[4]; /* +0x10 */
     f32 lateralFriction;                 /* +0x14 */
-    u8 unrecoveredGripParameters[0xc];   /* +0x18 */
+    u8 unrecoveredGripParameters[8];     /* +0x18 */
+    s32 vehicleIndex;                    /* +0x20 */
     f32 collisionWeight;
-} RacerPhysicsVehicleParametersCandidate;
+};
 
 typedef struct {
     f32 velocityCorrection[3];
@@ -203,7 +204,9 @@ typedef struct {
     f32 finishDriftSpeed;                            /* +0x748 */
     s32 finishDriftFrames;                           /* +0x74c */
     s32 finishMotionFlag;                            /* +0x750 */
-    u8 unrecoveredObjectTail[0xc];                   /* +0x754 */
+    u8 unrecoveredObjectTail[4];                     /* +0x754 */
+    s32 lastHitTick;                                 /* +0x758 */
+    u8 unrecoveredHitTail[4];                        /* +0x75c */
     s32 weaponActiveFrames;                          /* +0x760 */
     s32 weaponActivityFrames;                        /* +0x764 */
     s32 aiPrimaryFireDecisionFrames;                 /* +0x768 */

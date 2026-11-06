@@ -19,6 +19,11 @@
     "function": "RenderRaceHudForViewportLayout",
     "rodata_address": "0x8004c480"
   },
+  "src/drafts/raceprogressstrip.c": {
+    "address": "0x800beb40",
+    "function": "DrawRaceProgressStrip",
+    "rodata_address": "0x8009ca50"
+  },
   "src/drafts/racerai.c": {
     "address": "0x800acca4",
     "function": "GenerateRacerAiInput",

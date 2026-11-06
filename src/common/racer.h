@@ -14,6 +14,7 @@ enum {
 };
 
 struct RacerWeaponControllerCandidate;
+typedef struct RacerPhysicsVehicleParametersCandidate RacerPhysicsVehicleParametersCandidate;
 typedef struct CameraFacingSceneBillboard CameraFacingSceneBillboard;
 
 /* shortcut: incomplete pickup prefix, extend before allocating or traversing pickups. */
@@ -34,9 +35,11 @@ typedef struct {
     f32 upVector[3];
     u8 unknownSimulationStateAfterUp[0x18]; /* +0x2C4 */
     f32 lateralDirection[3];
-    u8 unknownSimulationStateAfterLateral[0x60]; /* +0x2e8 */
-    PairedLightingState lighting;                /* +0x348 */
-    u8 unknownLightingTail[4];                   /* +0x448 */
+    u8 unknownSimulationStateAfterLateral[0x18];               /* +0x2e8 */
+    RacerPhysicsVehicleParametersCandidate *vehicleParameters; /* +0x300 */
+    u8 unrecoveredVehicleContactState[0x44];                   /* +0x304 */
+    PairedLightingState lighting;                              /* +0x348 */
+    u8 unknownLightingTail[4];                                 /* +0x448 */
     f32 gravityAcceleration[3];
     u8 unrecoveredStateBeforeScore[0x2c];    /* +0x458 */
     s32 score;                               /* +0x484 */
@@ -81,7 +84,9 @@ typedef struct {
     s32 controlMode;                                 /* +0x6f8 */
     u8 unknownTravelTail[0x28];                      /* +0x6fc */
     CameraFacingSceneBillboard *raceMarkerBillboard; /* +0x724 */
-    u8 unknownTravelAfterBillboard[0x38];            /* +0x728 */
+    u8 unknownTravelAfterBillboard[0x30];            /* +0x728 */
+    s32 lastHitTick;                                 /* +0x758 */
+    u8 unrecoveredHitTail[4];                        /* +0x75c */
     s32 weaponActiveFrames;                          /* +0x760 */
     s32 weaponActivityFrames;                        /* +0x764 */
     s32 aiPrimaryFireDecisionFrames;                 /* +0x768 */

@@ -241,6 +241,7 @@ pyelftools
 pylock
 racehud
 racemodeselection
+raceprogressstrip
 racerai
 raceresults
 racerflash

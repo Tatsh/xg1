@@ -16,6 +16,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [LoadLevelResources](src/drafts/levelresources.c)                 | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |
 | [RenderPostRaceResultsScreen](src/drafts/postraceresults.c)       | `0x800ec31c` | 90.28%              | 7888           | 7800           | No          |
 | [RenderRaceHudForViewportLayout](src/drafts/racehud.c)            | `0x8006dc64` | 94.47%              | 5388           | 5308           | No          |
+| [DrawRaceProgressStrip](src/drafts/raceprogressstrip.c)           | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
 | [GenerateRacerAiInput](src/drafts/racerai.c)                      | `0x800acca4` | 90.01%              | 6472           | 6508           | No          |
 | [UpdateRacerPhysicsAndControl](src/drafts/racerphysics.c)         | `0x800a71a4` | 90.23%              | 15888          | 15956          | No          |
 | [RenderRaceSceneViewport](src/drafts/raceviewport.c)              | `0x8006b1ac` | 90.03%              | 9848           | 9844           | No          |

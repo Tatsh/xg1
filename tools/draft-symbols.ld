@@ -692,3 +692,5 @@ PROVIDE(g_nScreenTransitionPattern = 0x8017a938);
 PROVIDE(g_nScreenTransitionProgressFixed16 = 0x8017a934);
 PROVIDE(g_nScreenTransitionDepthOnly = 0x8017a93c);
 PROVIDE(g_aabScreenTransitionTileOrder = 0x8010b804);
+PROVIDE(g_pRaceHudTextures = 0x80169cac);
+PROVIDE(g_adRaceHudTextureSetup = 0x80109550);

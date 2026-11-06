@@ -113,7 +113,9 @@ typedef struct {
     f32 finishDriftSpeed;                            /* +0x748 */
     s32 finishDriftFrames;                           /* +0x74c */
     s32 finishMotionFlag;                            /* +0x750 */
-    u8 unrecoveredObjectTail[0xc];                   /* +0x754 */
+    u8 unrecoveredObjectTail[4];                     /* +0x754 */
+    s32 lastHitTick;                                 /* +0x758 */
+    u8 unrecoveredHitTail[4];                        /* +0x75c */
     s32 weaponActiveFrames;                          /* +0x760 */
     s32 weaponActivityFrames;                        /* +0x764 */
     s32 aiPrimaryFireDecisionFrames;                 /* +0x768 */
