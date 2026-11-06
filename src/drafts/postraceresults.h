@@ -52,7 +52,7 @@ extern s32 g_nPostRaceCanContinue;
 /** @ghidraAddress USA: 0x8017aaf0 */
 extern s16 g_adPostRaceResultRowStyles[8];
 /** @ghidraAddress USA: 0x8017ab10 */
-extern s16 g_nPostRaceResultsHeaderAngle;
+extern s16 g_anPostRaceRowFlipAngles[8];
 /** @ghidraAddress USA: 0x8017aadc */
 extern s32 g_nPostRacePointsNextTick;
 /** @ghidraAddress USA: 0x8017aae0 */
@@ -147,8 +147,8 @@ void DrawFadingRaceStatusPanel(s32 x, s32 y, s32 first, s32 second);
     (0xff000000U | RESULTS_CLAMP(r) | (RESULTS_CLAMP(g) << 8) | (RESULTS_CLAMP(b) << 16))
 #define RESULTS_HEADER_OPACITY                                                                     \
     (RESULTS_MIN(g_nPostRaceResultsTick * 4, 255) *                                                \
-     (g_nPostRaceResultsHeaderAngle <= 180 ? 90 - g_nPostRaceResultsHeaderAngle :                  \
-                                             g_nPostRaceResultsHeaderAngle - 270) /                \
+     (g_anPostRaceRowFlipAngles[0] <= 180 ? 90 - g_anPostRaceRowFlipAngles[0] :                    \
+                                            g_anPostRaceRowFlipAngles[0] - 270) /                  \
      90)
 
 enum { POST_RACE_ROW_FINISH_TIMES, POST_RACE_ROW_LAP_TIMES, POST_RACE_ROW_POINTS };

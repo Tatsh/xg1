@@ -68,7 +68,12 @@ struct MenuEntry {
     s32 textScrollPosition;
 };
 
-enum { MENU_ENTRY_SELECTED = 1, MENU_ENTRY_HIDDEN = 4, MENU_ENTRY_NOT_FOUND = -1 };
+enum {
+    MENU_ENTRY_SELECTED = 1,
+    MENU_ENTRY_DISABLED = 2,
+    MENU_ENTRY_HIDDEN = 4,
+    MENU_ENTRY_NOT_FOUND = -1
+};
 
 /**
  * Screen context is ignored; entry callbacks receive null.
