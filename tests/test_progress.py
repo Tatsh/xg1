@@ -106,6 +106,18 @@ class ProgressReportTest(unittest.TestCase):
     with self.assertRaisesRegex(ValueError, 'requires a source'):
       progress.validate_drafts(self.inventory, matched, {'src/common/second.c': entry})
 
+  def test_compilation_unit_counts_each_function_without_exact_bytes(self):
+    drafts = progress.validate_drafts(self.inventory, {}, {
+        'src/drafts/unit.c': {'functions': {
+            'first': hex(self.address), 'second': hex(self.address + 4)}}})
+    self.assertEqual(set(drafts), {self.address, self.address + 4})
+    self.assertEqual(drafts[self.address]['function'], 'first')
+    self.assertEqual(drafts[self.address + 4]['function'], 'second')
+    with self.assertRaisesRegex(ValueError, 'Duplicate'):
+      progress.validate_drafts(self.inventory, {}, {
+          'src/drafts/unit.c': {'functions': {
+              'first': hex(self.address), 'second': hex(self.address)}}})
+
   def test_stale_metadata_and_matching_sizes_fail(self):
     self.metadata[self.address]['size'] = 8
     with self.assertRaisesRegex(ValueError, 'identity or boundary'):

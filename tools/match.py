@@ -168,6 +168,17 @@ def reference_data(memory, name, address, size, functions):
   return memory[address - BASE:address - BASE + size]
 
 
+def draft_functions(entry):
+  if 'functions' in entry:
+    if ('function' in entry or 'address' in entry or not isinstance(entry['functions'], dict)
+        or not entry['functions']):
+      raise ValueError('Compilation-unit drafts require an unambiguous function map')
+    return entry['functions']
+  if not entry.get('function') or not entry.get('address'):
+    raise ValueError('Draft sources require a function identity and address')
+  return {entry['function']: entry['address']}
+
+
 def classified_sources(manifest, drafts, data=None):
   data = data or {}
   if set(manifest) & set(drafts):
@@ -192,13 +203,22 @@ def classified_sources(manifest, drafts, data=None):
         raise ValueError('Data object ranges cannot overlap')
       data_names.add(name)
       data_ranges.append((address, address + size))
+  draft_names = set()
+  draft_addresses = set()
   for source, entry in drafts.items():
-    if not source.startswith('src/drafts/') or not entry.get('function'):
+    if not source.startswith('src/drafts/'):
       raise ValueError('Draft sources require a function identity under src/drafts')
-    if (entry['function'] in exact_functions or int(entry['address'], 0) in exact_addresses
-        or entry['function'] in data_names
-        or any(start <= int(entry['address'], 0) < end for start, end in data_ranges)):
-      raise ValueError('A draft cannot duplicate an exact function or data object')
+    for name, text_address in draft_functions(entry).items():
+      address = int(text_address, 0)
+      if not name:
+        raise ValueError('Draft sources require a function identity under src/drafts')
+      if (name in exact_functions or address in exact_addresses or name in data_names
+          or any(start <= address < end for start, end in data_ranges)):
+        raise ValueError('A draft cannot duplicate an exact function or data object')
+      if name in draft_names or address in draft_addresses:
+        raise ValueError('A draft cannot duplicate another draft function')
+      draft_names.add(name)
+      draft_addresses.add(address)
   return set(manifest) | set(drafts) | set(data)
 
 

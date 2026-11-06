@@ -82,6 +82,7 @@ doublewords
 dsdx
 dtdy
 ebmip
+ecoff
 egcs
 elfclass
 elffile
@@ -98,6 +99,7 @@ evtq
 evtqflush
 evtqnew
 evtqnext
+extern
 extraout
 extremeg
 fadingracestatus
@@ -195,6 +197,7 @@ matrixtranslate
 maxcontrollers
 maxfbz
 mcpu
+mdebug
 mdsft
 memcpy
 memfill
@@ -229,6 +232,7 @@ nobits
 nolod
 noone
 noreorder
+noteoff
 numl
 numlight
 numlights

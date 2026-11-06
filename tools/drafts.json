@@ -35,9 +35,14 @@
     "rodata_address": "0x8009e588"
   },
   "src/drafts/cspmidimsg.c": {
-    "address": "0x800815dc",
-    "function": "HandleCompressedSequenceMidiMessage",
-    "rodata_address": "0x8004c9c8"
+    "functions": {
+      "HandleCompressedSequenceMidiMessage": "0x800815dc",
+      "HandleCompressedSequencePlayerEvents": "0x80081e0c",
+      "HandleCompressedSequenceTempoEvent": "0x8008140c",
+      "SetSequencePlayerTempo": "0x800813d0"
+    },
+    "rodata_address": "0x8004c9c8",
+    "text_address": "0x800813d0"
   },
   "src/drafts/fadingracestatus.c": {
     "address": "0x800bd038",

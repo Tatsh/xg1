@@ -214,7 +214,7 @@ set(ido_sources drafts/cspmidimsg.c libultra/audio/allocparam.c libultra/audio/a
                 libultra/vi/viblack.c
                 libultra/vi/visetevent.c libultra/vi/visetmode.c libultra/vi/visety.c
                 libultra/vi/viswapbuf.c)
-set_source_files_properties(drafts/cspmidimsg.c libultra/audio/allocparam.c libultra/audio/auxbusnew.c
+set_source_files_properties(libultra/audio/allocparam.c libultra/audio/auxbusnew.c
                             libultra/audio/evtqnext.c
                             libultra/audio/busparam.c libultra/audio/mainbusnew.c
                             libultra/audio/close.c libultra/audio/copy.c
@@ -278,6 +278,7 @@ set_source_files_properties(libultra/audio/cspsetbank.c libultra/audio/cspsetchl
                             libultra/audio/sndpsetpan.c libultra/audio/sndpsetvol.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 set_source_files_properties(libultra/audio/synfreevoice.c libultra/audio/fxlowpass.c
+                            drafts/cspmidimsg.c
                             libultra/audio/auxbuspull.c
                             PROPERTIES XG1_IDO_OPTIMIZATION -O3)
 set_source_files_properties(libultra/libc/ldiv.c PROPERTIES XG1_IDO_OPTIMIZATION -O3)

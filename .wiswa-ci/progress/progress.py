@@ -12,6 +12,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PROGRAM = 'extreme-g.extended.z64'
 BLOCK = 0x10000
+sys.path.insert(0, str(ROOT / 'tools'))
+from match import draft_functions
 
 
 def unique(pairs):
@@ -105,15 +107,16 @@ def validate_drafts(inventory, matched, manifest):
   functions = {item['address']: item for item in inventory}
   drafts = {}
   for source, entry in manifest.items():
-    address = int(entry['address'], 0)
-    if address in drafts or address in matched:
-      raise ValueError('Duplicate implemented function address')
-    if address not in functions or entry['function'] not in (
-        functions[address]['name'], functions[address]['symbol']):
-      raise ValueError('Draft identity differs from the ROM inventory')
     if not source.startswith('src/drafts/'):
       raise ValueError('Draft implementation requires a source under src/drafts')
-    drafts[address] = {**entry, 'source': source}
+    for name, text_address in draft_functions(entry).items():
+      address = int(text_address, 0)
+      if address in drafts or address in matched:
+        raise ValueError('Duplicate implemented function address')
+      if address not in functions or name not in (
+          functions[address]['name'], functions[address]['symbol']):
+        raise ValueError('Draft identity differs from the ROM inventory')
+      drafts[address] = {'function': name, 'address': text_address, 'source': source}
   return drafts
 
 

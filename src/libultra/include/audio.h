@@ -251,13 +251,25 @@ enum { AL_EVENT_QUEUE_EMPTY = -1 };
 
 enum {
     AL_SEQ_REF_EVT = 0,
+    AL_SEQ_MIDI_EVT = 1,
+    AL_SEQP_MIDI_EVT = 2,
+    AL_TEMPO_EVT = 3,
+    AL_SEQ_END_EVT = 4,
     AL_NOTE_END_EVT = 5,
+    AL_SEQP_ENV_EVT = 6,
+    AL_SEQP_META_EVT = 7,
+    AL_SEQP_API_EVT = 9,
     AL_SEQP_VOL_EVT = 10,
     AL_SEQP_PRIORITY_EVT = 12,
     AL_SEQP_SEQ_EVT = 13,
     AL_SEQP_BANK_EVT = 14,
     AL_SEQP_PLAY_EVT = 15,
+    AL_SEQP_STOP_EVT = 16,
     AL_SEQP_STOPPING_EVT = 17,
+    AL_TRACK_END = 18,
+    AL_CSP_LOOPSTART = 19,
+    AL_CSP_LOOPEND = 20,
+    AL_CSP_NOTEOFF_EVT = 21,
     AL_TREM_OSC_EVT = 22,
     AL_VIB_OSC_EVT = 23
 };
@@ -368,6 +380,9 @@ void alCSPPlay(ALCSPlayer *player);
 
 /** @ghidraAddress USA: 0x80081330 */
 void alCSPStop(ALCSPlayer *player);
+
+/** @ghidraAddress USA: 0x800805c4 */
+void alCSeqNextEvent(ALCSeq *sequence, ALAudioEvent *event);
 
 /** @ghidraAddress USA: 0x80081360 */
 void __CSPPostNextSeqEvent(ALCSPlayer *player);
@@ -631,6 +646,7 @@ typedef struct {
 } ALSndPlayer;
 
 #define AL_STOPPED 0
+#define AL_STOPPING 2
 #define AL_PLAYING 1
 #define AL_SNDP_INVALID_ID (-1)
 

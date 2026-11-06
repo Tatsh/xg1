@@ -10,6 +10,11 @@ Assembly similarity is separate from exact ROM-byte equality. Drafts do not
 contribute to [exact-match progress](PROGRESS.md). Read-only compilation-unit
 layout, unresolved fields, and numeric state identifiers remain unfinished.
 
+Compilation-unit drafts preserve their compiled layout and internal calls. Function
+boundaries follow compiler ELF or ECOFF records, including unreachable instructions.
+Only proven trailing section-alignment bytes are excluded. Compiled addresses can
+differ from ROM addresses while a draft layout remains unfinished.
+
 | Function                                                                  | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
 | [RenderSceneAnimationResourceModel](src/drafts/animationmodel.c)          | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
@@ -19,7 +24,10 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [UpdateDeployableBeamEmitter](src/drafts/beamemitter.c)                   | `0x800b4ca4` | 92.96%              | 2476           | 2476           | No          |
 | [UpdateSixRacerChaseFormation](src/drafts/chaseformation.c)               | `0x800ab8fc` | 92.55%              | 2704           | 2700           | No          |
 | [DrawVehicleSelectionControllerSettings](src/drafts/controllersettings.c) | `0x800e607c` | 96.96%              | 2444           | 2428           | No          |
-| [HandleCompressedSequenceMidiMessage](src/drafts/cspmidimsg.c)            | `0x800815dc` | 65.67%              | 2088           | 2228           | No          |
+| [HandleCompressedSequenceMidiMessage](src/drafts/cspmidimsg.c)            | `0x800815dc` | 94.39%              | 2088           | 2072           | No          |
+| [HandleCompressedSequencePlayerEvents](src/drafts/cspmidimsg.c)           | `0x80081e0c` | 94.38%              | 1556           | 1536           | No          |
+| [HandleCompressedSequenceTempoEvent](src/drafts/cspmidimsg.c)             | `0x8008140c` | 94.40%              | 464            | 452            | No          |
+| [SetSequencePlayerTempo](src/drafts/cspmidimsg.c)                         | `0x800813d0` | 99.23%              | 52             | 52             | No          |
 | [DrawFadingRaceStatusPanel](src/drafts/fadingracestatus.c)                | `0x800bd038` | 94.83%              | 3652           | 3664           | No          |
 | [UpdateRacerFollowCamera](src/drafts/followcamera.c)                      | `0x800a2e38` | 90.48%              | 8956           | 8920           | No          |
 | [RenderFullViewportRaceHud](src/drafts/fullracehud.c)                     | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |

@@ -3,7 +3,17 @@
 
 #include "audio.h"
 
+#define CSP_DEFAULT_MICROSECONDS_PER_QUARTER_NOTE 500000.0f
+
 enum {
+    CSP_DEFAULT_MICROSECONDS_PER_TICK = 488,
+    CSP_STOP_RELEASE_MICROSECONDS = 50000,
+    CSP_STOP_EVENT_DELAY = 0x7fffffff,
+    CSP_META_STATUS = 0xff,
+    CSP_TEMPO_META_TYPE = 0x51,
+    CSP_TEMPO_HIGH_SHIFT = 16,
+    CSP_TEMPO_MIDDLE_SHIFT = 8,
+    CSP_PHASE_DECAY = 1,
     CSP_MIDI_COMMAND_MASK = 0xf0,
     CSP_MIDI_CHANNEL_MASK = 0x0f,
     CSP_MIDI_NOTE_OFF = 0x80,
@@ -37,9 +47,9 @@ enum {
 
 /**
  * @stub
- * The original private calling convention requires reconstruction of its containing unit.
- * @ghidraAddress USA: 0x800815dc
+ * Private handlers are compiled together; original instruction layout remains unfinished.
+ * @ghidraAddress USA: 0x80081e0c
  */
-void HandleCompressedSequenceMidiMessage(ALCSPlayer *player, ALAudioEvent *event);
+s32 HandleCompressedSequencePlayerEvents(void *clientData);
 
 #endif
