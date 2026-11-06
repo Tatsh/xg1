@@ -222,6 +222,11 @@
     "function": "RenderStaggeredShockwaveBurst",
     "rodata_address": "0x8009c838"
   },
+  "src/drafts/shotdispatch.c": {
+    "address": "0x800c3d08",
+    "function": "DispatchRacerShotOperation",
+    "rodata_address": "0x8009cc88"
+  },
   "src/drafts/textentrywidget.c": {
     "address": "0x800dc724",
     "function": "HandleTextEntryFieldWidget",

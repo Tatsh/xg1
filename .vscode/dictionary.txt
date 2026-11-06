@@ -384,6 +384,7 @@ shiftt
 shndx
 shockwave
 shockwaveburst
+shotdispatch
 sicreateaccessqueue
 sidevicebusy
 sigetaccess
