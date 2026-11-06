@@ -5,6 +5,13 @@
 
 typedef struct MenuScreenDescriptor MenuScreenDescriptor;
 
+enum {
+    MENU_STICK_RIGHT = 0x10000,
+    MENU_STICK_LEFT = 0x20000,
+    MENU_STICK_DOWN = 0x40000,
+    MENU_STICK_UP = 0x80000
+};
+
 typedef struct {
     s32 connected;
     s32 stickY;

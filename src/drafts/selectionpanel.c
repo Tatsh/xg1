@@ -25,7 +25,7 @@ s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
                 if (input[g_nFrontendActiveControllerPort].pressedButtons & CONT_START) {
                     goto closeControls;
                 }
-                if (input[g_nFrontendActiveControllerPort].repeatedButtons & MENU_STICK_RIGHT) {
+                if (input[g_nFrontendActiveControllerPort].repeatedButtons & MENU_STICK_UP) {
                     if (panel->controlsRow > SELECT_CONTROL_NAME) {
                         QueueSoundEffectWithControls(SELECTION_ROW_SOUND,
                                                      1.0f,
@@ -35,7 +35,7 @@ s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
                         panel->controlsRow--;
                     }
                 } else if (input[g_nFrontendActiveControllerPort].repeatedButtons &
-                           MENU_STICK_LEFT) {
+                           MENU_STICK_DOWN) {
                     if (panel->controlsRow < SELECT_CONTROL_CLOSE) {
                         QueueSoundEffectWithControls(SELECTION_ROW_SOUND,
                                                      1.0f,

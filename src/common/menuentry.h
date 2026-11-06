@@ -1,6 +1,7 @@
 #ifndef XG1_MENUENTRY_H
 #define XG1_MENUENTRY_H
 
+#include "menu.h"
 #include "ultratypes.h"
 
 typedef struct MenuEntry MenuEntry;
@@ -104,6 +105,9 @@ void ReleaseMenuEntryCallbacks(MenuEntry *entries, void *context);
  * @ghidraAddress USA: 0x8006f28c
  */
 void InitializeMenuSelectionCallbacks(MenuEntry *entries, void *context);
+
+/** @ghidraAddress USA: 0x8006f8c0 */
+s32 UpdateMenuEntryInput(MenuEntry *entries, MenuControllerInput *input, s32 active);
 
 /** @ghidraAddress USA: 0x8007033c */
 s32 ScoreMenuCandidateUpRight(s32 x, s32 y, const MenuEntry *entry);

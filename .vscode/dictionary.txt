@@ -328,6 +328,7 @@ respawn
 resultscell
 resultsinit
 resultsmodel
+resultsupdate
 rgbdither
 ripgreprc
 rodata

@@ -16,10 +16,6 @@
                           SELECTION_SOUND_PAN_MAX),                                                \
                0)
 enum {
-    MENU_STICK_UP = 0x10000,
-    MENU_STICK_DOWN = 0x20000,
-    MENU_STICK_LEFT = 0x40000,
-    MENU_STICK_RIGHT = 0x80000,
     SELECT_PANEL_HIDDEN = 0,
     SELECT_PANEL_BROWSING = 1,
     SELECT_PANEL_READY = 2,
