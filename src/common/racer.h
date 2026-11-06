@@ -48,7 +48,10 @@ typedef struct {
     u32 raceEventFlags;                      /* +0x488 */
     u8 unrecoveredWeaponInputState[4];       /* +0x48c */
     s32 overtakeCount;                       /* +0x490 */
-    u8 unrecoveredStateAfterOvertakes[0x30]; /* +0x494 */
+    u8 unrecoveredStateAfterOvertakes[0x1c]; /* +0x494 */
+    s32 impactPending;                       /* +0x4b0 */
+    f32 impactDirection[3];                  /* +0x4b4 */
+    s32 activeFieldMode;                     /* +0x4c0 */
     f32 health;                              /* +0x4c4 */
     s32 primaryWeaponType;
     f32 weaponEnergy;
@@ -103,7 +106,7 @@ typedef struct {
     CameraFacingSceneBillboard *raceMarkerBillboard; /* +0x724 */
     u8 unknownTravelAfterBillboard[0x30];            /* +0x728 */
     s32 lastHitTick;                                 /* +0x758 */
-    u8 unrecoveredHitTail[4];                        /* +0x75c */
+    s32 impactFlashFrames;                           /* +0x75c */
     s32 weaponActiveFrames;                          /* +0x760 */
     s32 weaponActivityFrames;                        /* +0x764 */
     s32 aiPrimaryFireDecisionFrames;                 /* +0x768 */

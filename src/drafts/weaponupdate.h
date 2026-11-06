@@ -51,7 +51,9 @@ typedef struct {
     s32 boostTimerCount;               /* +0x49c */
     s16 boostTimers[6];                /* +0x4a0 */
     s32 inputEffectFrames;             /* +0x4ac */
-    u8 unrecoveredWeaponTail[0x14];    /* +0x4b0 */
+    s32 impactPending;                 /* +0x4b0 */
+    f32 impactDirection[3];            /* +0x4b4 */
+    s32 activeFieldMode;               /* +0x4c0 */
     f32 health;                        /* +0x4c4 */
     s32 primaryWeaponType;
     f32 weaponEnergy;
@@ -116,7 +118,7 @@ typedef struct {
     s32 finishMotionFlag;                            /* +0x750 */
     u8 unrecoveredObjectTail[4];                     /* +0x754 */
     s32 lastHitTick;                                 /* +0x758 */
-    u8 unrecoveredHitTail[4];                        /* +0x75c */
+    s32 impactFlashFrames;                           /* +0x75c */
     s32 weaponActiveFrames;                          /* +0x760 */
     s32 weaponActivityFrames;                        /* +0x764 */
     s32 aiPrimaryFireDecisionFrames;                 /* +0x768 */

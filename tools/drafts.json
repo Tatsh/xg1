@@ -119,6 +119,11 @@
     "function": "GenerateRacerAiInput",
     "rodata_address": "0x8009bf58"
   },
+  "src/drafts/racerimpact.c": {
+    "address": "0x800b3b44",
+    "function": "UpdateRacerImpactAndAreaField",
+    "rodata_address": "0x8009c270"
+  },
   "src/drafts/racerphysics.c": {
     "address": "0x800a71a4",
     "function": "UpdateRacerPhysicsAndControl",

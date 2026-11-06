@@ -824,3 +824,5 @@ PROVIDE(g_adRaceMarkerExtents = 0x8004bae4);
 PROVIDE(g_abRaceMarkerRed = 0x80095ad8);
 PROVIDE(g_abRaceMarkerGreen = 0x80095ae0);
 PROVIDE(g_abRaceMarkerBlue = 0x80095ae8);
+PROVIDE(g_adProtectiveRacerFieldSetup = 0x80107430);
+PROVIDE(g_adAreaDamageRacerFieldSetup = 0x801074f0);

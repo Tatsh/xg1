@@ -276,6 +276,7 @@ raceprogressstrip
 racerai
 raceresults
 racerflash
+racerimpact
 racermodel
 racermodeldata
 racerphysics
