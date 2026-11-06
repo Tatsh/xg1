@@ -84,6 +84,11 @@
     "function": "RenderPostRaceResultsScreen",
     "rodata_address": "0x8009e7a8"
   },
+  "src/drafts/projectilerender.c": {
+    "address": "0x800c5f9c",
+    "function": "RenderRacerWeaponProjectile",
+    "rodata_address": "0x8009ce40"
+  },
   "src/drafts/raceconfiguration.c": {
     "address": "0x80068360",
     "function": "ConfigureRaceModeAndEntrants",

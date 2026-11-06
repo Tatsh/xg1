@@ -29,6 +29,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [UpdatePooledRacerShots](src/drafts/pooledshotupdate.c)                   | `0x800c2618` | 91.76%              | 2504           | 2512           | No          |
 | [UpdatePortalTransitState](src/drafts/portaltransit.c)                    | `0x800d5b00` | 90.70%              | 3440           | 3476           | No          |
 | [RenderPostRaceResultsScreen](src/drafts/postraceresults.c)               | `0x800ec31c` | 90.28%              | 7888           | 7800           | No          |
+| [RenderRacerWeaponProjectile](src/drafts/projectilerender.c)              | `0x800c5f9c` | 97.57%              | 2256           | 2268           | No          |
 | [ConfigureRaceModeAndEntrants](src/drafts/raceconfiguration.c)            | `0x80068360` | 94.74%              | 2332           | 2312           | No          |
 | [RenderRaceHudForViewportLayout](src/drafts/racehud.c)                    | `0x8006dc64` | 94.47%              | 5388           | 5308           | No          |
 | [DrawRaceProgressStrip](src/drafts/raceprogressstrip.c)                   | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
