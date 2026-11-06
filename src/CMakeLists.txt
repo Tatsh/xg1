@@ -86,7 +86,7 @@ add_library(xg1_sn64 OBJECT common/matrixpack.c common/pooledshots.c common/weap
                            drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c
                            drafts/segmentcollision.c drafts/selectionpanel.c
                            drafts/trackcollisiongeometry.c drafts/trackpickup.c
-                           drafts/textracehud.c
+                           drafts/textracehud.c drafts/textentrywidget.c
                            drafts/transitionpattern.c drafts/tripwire.c drafts/twosidedcollision.c
                            drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
                            drafts/weaponprojectile.c)
@@ -125,7 +125,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c
                       drafts/segmentcollision.c drafts/selectionpanel.c
                       drafts/trackcollisiongeometry.c drafts/trackpickup.c
-                      drafts/textracehud.c
+                      drafts/textracehud.c drafts/textentrywidget.c
                       drafts/transitionpattern.c drafts/tripwire.c drafts/twosidedcollision.c
                       drafts/vehiclepreview.c drafts/weaponrender.c drafts/weaponupdate.c
                       drafts/weaponprojectile.c

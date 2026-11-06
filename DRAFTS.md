@@ -45,6 +45,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [ResolveSegmentAgainstTrackTriangleList](src/drafts/segmentcollision.c)   | `0x800afb14` | 96.01%              | 2616           | 2640           | No          |
 | [UpdateVehicleSelectionPanel](src/drafts/selectionpanel.c)                | `0x800e289c` | 93.72%              | 4780           | 4804           | No          |
 | [RenderStaggeredShockwaveBurst](src/drafts/shockwaveburst.c)              | `0x800b8424` | 98.09%              | 2316           | 2304           | No          |
+| [HandleTextEntryFieldWidget](src/drafts/textentrywidget.c)                | `0x800dc724` | 95.78%              | 2244           | 2244           | No          |
 | [DrawTextRaceHudAndOverlays](src/drafts/textracehud.c)                    | `0x800c1c14` | 90.45%              | 2416           | 2416           | No          |
 | [TraverseTrackCollisionGeometry](src/drafts/trackcollisiongeometry.c)     | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
 | [UpdateTrackPickup](src/drafts/trackpickup.c)                             | `0x800a01d8` | 90.78%              | 2244           | 2260           | No          |

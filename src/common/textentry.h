@@ -23,4 +23,20 @@ extern MenuEntry g_adTextEntryKeyboardEntries[];
 /** @ghidraAddress USA: 0x8017a9b4 */
 extern s32 g_nTextEntryFullScreenLayout;
 
+/** @ghidraAddress USA: 0x8017a940 */
+extern s32 g_nTextEntryCursorWidth;
+/** @ghidraAddress USA: 0x8017a944 */
+extern s32 g_nTextEntryTextWidth;
+/** @ghidraAddress USA: 0x8017a948 */
+extern s32 g_nTextEntryCharacterWidth;
+/** @ghidraAddress USA: 0x8017a9b0 */
+extern s32 g_nTextEntryOpacity;
+
+/**
+ * @stub
+ * @ghidraAddress USA: 0x800dc724
+ */
+s32 HandleTextEntryFieldWidget(
+    MenuEntry *entries, s32 index, s32 event, u32 buttons, void *context);
+
 #endif

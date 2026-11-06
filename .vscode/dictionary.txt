@@ -421,6 +421,7 @@ synstopvoice
 taskthread
 texrect
 textentry
+textentrywidget
 textfilt
 textlut
 textpersp
