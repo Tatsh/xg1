@@ -114,6 +114,8 @@ fxparam
 gameevent
 gameoptions
 gamesave
+gamesaveread
+gamesavestate
 gamescheduler
 getthreadpri
 gettime

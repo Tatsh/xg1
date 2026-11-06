@@ -6,16 +6,6 @@
 #include "racerphysics.h"
 #include "vehicleselection.h"
 
-typedef union {
-    RacerPhysicsInputMapping actions;
-    u32 buttons[9];
-} SelectionControlBindings;
-/* shortcut: profile fields beyond this prefix remain unfinished; do not stride profiles. */
-struct SelectionProfilePrefixCandidate {
-    ResultsDriverProfilePrefixCandidate identity;
-    SelectionControlBindings bindings;
-};
-
 #define SELECT_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define SELECT_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define SELECT_ABS(a) __builtin_fabsf(a)

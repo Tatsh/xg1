@@ -7,6 +7,7 @@
 #include "random.h"
 #include "scene.h"
 #include "trackpath.h"
+#include "trackrecords.h"
 #include "vector.h"
 
 typedef struct RacerTriangleParticleEmitter RacerTriangleParticleEmitter;
@@ -229,17 +230,6 @@ typedef struct {
     s32 racerIndex;
     s32 tick;
 } RacerFinishRecordCandidate;
-
-typedef struct {
-    u8 unrecoveredName[4];
-    s32 ticks;
-    u8 unrecoveredRecordState[8];
-} RacerLapRecordCandidate;
-
-typedef struct {
-    RacerLapRecordCandidate lapRecords[3];
-    u8 unrecoveredTrackRecords[0x34];
-} RacerTrackRecordCandidate;
 
 typedef struct {
     s32 mode;

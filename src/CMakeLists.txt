@@ -74,7 +74,7 @@ target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
 
 add_library(xg1_sn64 OBJECT common/matrixpack.c common/pooledshots.c common/weapondisplacement.c
                            drafts/fadingracestatus.c drafts/followcamera.c drafts/gamescheduler.c
-                           drafts/levelresources.c
+                           drafts/gamesaveread.c drafts/levelresources.c
                            drafts/portaltransit.c drafts/postraceresults.c
                            drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
                            drafts/raceprogressstrip.c
@@ -97,7 +97,7 @@ if(CMAKE_CROSSCOMPILING)
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_property(SOURCE common/matrixpack.c common/pooledshots.c common/weapondisplacement.c
                       drafts/fadingracestatus.c drafts/followcamera.c drafts/gamescheduler.c
-                      drafts/levelresources.c
+                      drafts/gamesaveread.c drafts/levelresources.c
                       drafts/portaltransit.c drafts/postraceresults.c
                       drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
                       drafts/raceprogressstrip.c

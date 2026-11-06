@@ -10,22 +10,11 @@
 #include "raceresults.h"
 #include "racerphysics.h"
 #include "resource.h"
+#include "saveprofile.h"
 #include "sceneanimation.h"
 #include "sound.h"
 #include "sprite.h"
 #include "widestring.h"
-
-/* shortcut: incomplete profile prefix, extend before allocating or traversing profiles. */
-typedef struct {
-    s32 points;
-    s32 controllerIndex;
-    s32 vehicleIndex;
-    u8 finishPlaceCounts[8];
-    u8 resultRating;
-    char name[11];
-    s32 nameConfirmed; /* +0x20 */
-    s32 humanControlled;
-} ResultsDriverProfilePrefixCandidate;
 
 typedef struct {
     s32 racerIndex;

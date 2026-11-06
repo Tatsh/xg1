@@ -2,6 +2,7 @@
 #define XG1_RESULTSINIT_DRAFT_H
 
 #include "controllerpak.h"
+#include "gamesavestate.h"
 #include "memory.h"
 #include "menu.h"
 #include "postraceresults.h"
@@ -20,13 +21,6 @@ typedef struct {
     s32 targetPoints;
     f32 accelerationScale;
 } RaceProgressionStageCandidate;
-
-typedef struct {
-    s32 secondSeriesUnlocked;
-    s32 thirdSeriesUnlocked;
-    s32 secretRacerUnlocked;
-    s32 secretRacerLevel;
-} RaceProgressionUnlockCandidate;
 
 /** @ghidraAddress USA: 0x801687c0 */
 extern ResultsDriverProfilePrefixCandidate *g_adActiveRaceEntrantProfiles[];
