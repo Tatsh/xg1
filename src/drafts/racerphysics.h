@@ -36,9 +36,9 @@ extern RacerPhysicsInputMapping g_adRacerInputMappings[4];
 typedef struct {
     s32 position[3];
     s16 upVector[3];
-    u8 unrecovered12[2]; /* +0x12 */
+    u16 progress;
     u16 attributeIndex;
-    u8 unrecovered16[2]; /* +0x16 */
+    u16 branchAttributes;
     u16 branchLink;
     u8 negativeSideWidth;
     u8 positiveSideWidth;
@@ -179,7 +179,10 @@ typedef struct RacerPhysicsStateCandidate {
     f32 modelHeightOffset[3];                        /* +0x6e8 */
     s32 aiWeaponDelayFrames;                         /* +0x6f4 */
     s32 controlMode;                                 /* +0x6f8 */
-    u8 unrecoveredFinishState[0x1c];                 /* +0x6fc */
+    u8 unrecoveredFinishState[0x10];                 /* +0x6fc */
+    f32 chaseLongitudinalCorrection;                 /* +0x70c, chase control mode */
+    f32 chaseLateralCorrection;                      /* +0x710, chase control mode */
+    u8 unrecoveredChaseControlTail[4];               /* +0x714 */
     s32 recoveryState;                               /* +0x718 */
     u8 unrecoveredRecoveryState[8];                  /* +0x71c */
     CameraFacingSceneBillboard *raceMarkerBillboard; /* +0x724 */

@@ -84,7 +84,10 @@ typedef struct {
     f32 modelHeightOffset[3];                        /* +0x6e8 */
     s32 aiWeaponDelayFrames;                         /* +0x6f4 */
     s32 controlMode;                                 /* +0x6f8 */
-    u8 unknownTravelTail[0x28];                      /* +0x6fc */
+    u8 unknownTravelTail[0x10];                      /* +0x6fc */
+    f32 chaseLongitudinalCorrection;                 /* +0x70c, chase control mode */
+    f32 chaseLateralCorrection;                      /* +0x710, chase control mode */
+    u8 unrecoveredTravelControlTail[0x10];           /* +0x714 */
     CameraFacingSceneBillboard *raceMarkerBillboard; /* +0x724 */
     u8 unknownTravelAfterBillboard[0x30];            /* +0x728 */
     s32 lastHitTick;                                 /* +0x758 */

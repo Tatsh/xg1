@@ -4,6 +4,11 @@
     "function": "RenderAnimatedMenuArtworkPanel",
     "rodata_address": "0x8009e2a8"
   },
+  "src/drafts/chaseformation.c": {
+    "address": "0x800ab8fc",
+    "function": "UpdateSixRacerChaseFormation",
+    "rodata_address": "0x8009bec8"
+  },
   "src/drafts/fadingracestatus.c": {
     "address": "0x800bd038",
     "function": "DrawFadingRaceStatusPanel",

@@ -20,6 +20,7 @@ busparam
 cartrominit
 ccmux
 cflags
+chaseformation
 chnl
 cleargeometrymode
 colc
