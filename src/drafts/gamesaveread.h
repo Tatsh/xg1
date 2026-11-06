@@ -7,8 +7,6 @@
 #include "sound.h"
 
 enum {
-    GAME_SAVE_SIGNATURE = ('X' << 8) | 'G',
-    GAME_SAVE_MINIMUM_VERSION = ('0' << 8) | '1',
     GAME_SAVE_FULL_VOLUME = 0x10000,
     GAME_SAVE_MAX_LABEL_MODE = 2,
     GAME_SAVE_MAX_DIFFICULTY = 2,

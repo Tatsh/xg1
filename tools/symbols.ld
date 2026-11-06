@@ -1,4 +1,6 @@
 /* Addresses recovered from the USA ROM disassembly. */
+g_sLiveGameSave = 0x801676E0;
+g_sSavedGameState = 0x80176080;
 g_sRacerShotPool = 0x801827D8;
 g_nSceneMatrixCount = 0x801755A4;
 g_sRacerBeamPool = 0x801806F8;

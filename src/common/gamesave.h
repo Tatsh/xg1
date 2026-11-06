@@ -3,6 +3,8 @@
 
 #include "ultratypes.h"
 
+enum { GAME_SAVE_SIGNATURE = ('X' << 8) | 'G', GAME_SAVE_MINIMUM_VERSION = ('0' << 8) | '1' };
+
 /** @ghidraAddress USA: 0x80066ad4 */
 u32 SerializeGameSaveSnapshot(u8 *destination);
 

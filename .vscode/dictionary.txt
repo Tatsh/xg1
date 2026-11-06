@@ -132,6 +132,7 @@ gameoptions
 gamesave
 gamesaveread
 gamesavestate
+gamesavewrite
 gamescheduler
 getthreadpri
 gettime

@@ -61,6 +61,9 @@
     "ExportGameSaveSnapshot": "0x800672f8",
     "GetSerializedGameSaveSize": "0x800672d8"
   },
+  "src/common/gamesavewrite.c": {
+    "SerializeGameSaveSnapshot": "0x80066ad4"
+  },
   "src/common/graphicsmemory.c": {
     "AllocateGraphicsFrameContexts": "0x800519a8",
     "AllocateSceneMatrixBuffer": "0x8004eabc"
