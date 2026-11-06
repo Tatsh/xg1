@@ -84,7 +84,7 @@ add_library(xg1_sn64 OBJECT common/gamesavewrite.c common/matrixmultiply.c commo
                            drafts/raceprogressstrip.c drafts/racerimpact.c
                            drafts/raceworker.c drafts/resultscell.c drafts/resultsinit.c drafts/resultsmodel.c drafts/resultsupdate.c
                            drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c drafts/shotdispatch.c drafts/soundeffectupdate.c drafts/spinningblast.c
-                           drafts/segmentcollision.c drafts/selectionpanel.c drafts/scorepickupupdate.c
+                           drafts/segmentcollision.c drafts/selectionpanel.c drafts/selectionpanelrender.c drafts/scorepickupupdate.c
                            drafts/trackcollisiongeometry.c drafts/trackpickup.c drafts/trackmotion.c
                            drafts/textracehud.c drafts/textentrywidget.c
                            drafts/transitionpattern.c drafts/tripwire.c drafts/tripwirerender.c drafts/twosidedcollision.c
@@ -125,7 +125,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/raceprogressstrip.c drafts/racerimpact.c
                       drafts/raceworker.c drafts/resultscell.c drafts/resultsinit.c drafts/resultsmodel.c drafts/resultsupdate.c
                       drafts/scaledglyph.c drafts/scaledsprite.c drafts/shockwaveburst.c drafts/shotdispatch.c drafts/soundeffectupdate.c drafts/spinningblast.c
-                      drafts/segmentcollision.c drafts/selectionpanel.c drafts/scorepickupupdate.c
+                      drafts/segmentcollision.c drafts/selectionpanel.c drafts/selectionpanelrender.c drafts/scorepickupupdate.c
                       drafts/trackcollisiongeometry.c drafts/trackpickup.c drafts/trackmotion.c
                       drafts/textracehud.c drafts/textentrywidget.c
                       drafts/transitionpattern.c drafts/tripwire.c drafts/tripwirerender.c drafts/twosidedcollision.c

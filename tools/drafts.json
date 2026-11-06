@@ -229,6 +229,11 @@
     "function": "UpdateVehicleSelectionPanel",
     "rodata_address": "0x8009e334"
   },
+  "src/drafts/selectionpanelrender.c": {
+    "address": "0x800e6a08",
+    "function": "RenderVehicleSelectionPanel",
+    "rodata_address": "0x8009e654"
+  },
   "src/drafts/seqmidimsg.c": {
     "functions": {
       "HandleStandardSequenceMidiMessage": "0x80082dec",

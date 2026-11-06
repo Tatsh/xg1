@@ -359,6 +359,7 @@ scorepickup
 scorepickupupdate
 segmentcollision
 selectionpanel
+selectionpanelrender
 seqfilenew
 seqgetloc
 seqmidimsg

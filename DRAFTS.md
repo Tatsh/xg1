@@ -65,6 +65,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateScorePickupState](src/drafts/scorepickupupdate.c)                  | `0x80104b48` | 96.86%              | 1892           | 1900           | No          |
 | [ResolveSegmentAgainstTrackTriangleList](src/drafts/segmentcollision.c)   | `0x800afb14` | 96.01%              | 2616           | 2640           | No          |
 | [UpdateVehicleSelectionPanel](src/drafts/selectionpanel.c)                | `0x800e289c` | 93.72%              | 4780           | 4804           | No          |
+| [RenderVehicleSelectionPanel](src/drafts/selectionpanelrender.c)          | `0x800e6a08` | 99.96%              | 1852           | 1852           | No          |
 | [HandleStandardSequenceMidiMessage](src/drafts/seqmidimsg.c)              | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |
 | [HandleStandardSequencePlayerEvents](src/drafts/seqmidimsg.c)             | `0x8008360c` | 92.01%              | 1572           | 1556           | No          |
 | [RenderStaggeredShockwaveBurst](src/drafts/shockwaveburst.c)              | `0x800b8424` | 98.09%              | 2316           | 2304           | No          |
