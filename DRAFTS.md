@@ -15,6 +15,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [UpdateSceneAnimationSlotOrientation](src/drafts/animationorientation.c) | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
 | [RenderAreaExplosionWithDebris](src/drafts/areaexplosion.c)              | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
 | [RenderAnimatedMenuArtworkPanel](src/drafts/artworkpanel.c)              | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
+| [UpdateDeployableBeamEmitter](src/drafts/beamemitter.c)                  | `0x800b4ca4` | 92.96%              | 2476           | 2476           | No          |
 | [UpdateSixRacerChaseFormation](src/drafts/chaseformation.c)              | `0x800ab8fc` | 92.55%              | 2704           | 2700           | No          |
 | [DrawFadingRaceStatusPanel](src/drafts/fadingracestatus.c)               | `0x800bd038` | 94.83%              | 3652           | 3664           | No          |
 | [UpdateRacerFollowCamera](src/drafts/followcamera.c)                     | `0x800a2e38` | 90.48%              | 8956           | 8920           | No          |

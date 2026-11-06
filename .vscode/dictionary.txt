@@ -16,6 +16,7 @@ auxbuspull
 badvaddr
 bdbi
 bdbibi
+beamemitter
 bezierbuild
 binutils
 busparam
@@ -348,6 +349,7 @@ shellcheck
 shellformat
 shiftt
 shndx
+shockwave
 sicreateaccessqueue
 sidevicebusy
 sigetaccess
