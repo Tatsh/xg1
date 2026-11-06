@@ -78,7 +78,7 @@ add_library(xg1_sn64 OBJECT common/gamesavewrite.c common/matrixmultiply.c commo
                            drafts/controllersettings.c drafts/collisiontrail.c
                            drafts/fadingracestatus.c drafts/followcamera.c drafts/fullracehud.c drafts/gamescheduler.c
                            drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/lzhufdecode.c drafts/modecategory.c
-                           drafts/playlistentry.c drafts/playlistrender.c drafts/playlistsound.c drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
+                           common/pathframe.c drafts/playlistentry.c drafts/playlistrender.c drafts/playlistsound.c drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
                            drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
                            drafts/raceconfiguration.c drafts/raceinit.c drafts/projectilerender.c drafts/racershadow.c
                            drafts/raceprogressstrip.c drafts/racerimpact.c
@@ -121,7 +121,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/controllersettings.c drafts/collisiontrail.c
                       drafts/fadingracestatus.c drafts/followcamera.c drafts/fullracehud.c drafts/gamescheduler.c
                       drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/lzhufdecode.c drafts/modecategory.c
-                      drafts/playlistentry.c drafts/playlistrender.c drafts/playlistsound.c drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
+                      common/pathframe.c drafts/playlistentry.c drafts/playlistrender.c drafts/playlistsound.c drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
                       drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
                       drafts/raceconfiguration.c drafts/raceinit.c drafts/projectilerender.c drafts/racershadow.c
                       drafts/raceprogressstrip.c drafts/racerimpact.c

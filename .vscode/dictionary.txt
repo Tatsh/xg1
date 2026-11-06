@@ -247,6 +247,7 @@ objcopy
 objdump
 packedgeometry
 paletted
+pathframe
 persp
 perspnorm
 pfscheckid

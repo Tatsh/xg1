@@ -4,12 +4,23 @@
 #include "ultratypes.h"
 
 typedef struct {
+    s32 position[3];
+    s16 upVector[3];
+    u16 progress;
+    u16 attributeIndex;
+    u16 branchAttributes;
+    u16 branchLink;
+    u8 negativeSideWidth;
+    u8 positiveSideWidth;
+} TrackPathNodeCandidate;
+
+typedef struct {
     s32 activeSample;
     s32 nodeIndices[2];
     f32 samplePositions[2][3];          /* +0xc */
     f32 sampleSideOffsets[2];           /* +0x24 */
     f32 sampleSegmentFractions[2];      /* +0x2c */
-    f32 sampleLongitudinalDistances[2]; /* +0x34 */
+    f32 sampleAbsoluteSideDistances[2]; /* +0x34; projection onto averaged segment sides. */
     f32 sampleUpVectors[2][3];          /* +0x3c */
     f32 initialPosition[3];             /* +0x54 */
     f32 sampleLateralDirections[2][3];

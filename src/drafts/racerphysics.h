@@ -34,17 +34,6 @@ typedef struct {
 extern RacerPhysicsInputMapping g_adRacerInputMappings[4];
 
 typedef struct {
-    s32 position[3];
-    s16 upVector[3];
-    u16 progress;
-    u16 attributeIndex;
-    u16 branchAttributes;
-    u16 branchLink;
-    u8 negativeSideWidth;
-    u8 positiveSideWidth;
-} TrackPathNodeCandidate;
-
-typedef struct {
     TrackPathProbeCandidate path;
     u8 unrecoveredTrackState[8]; /* +0xa4 */
     s32 racePosition;

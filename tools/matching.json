@@ -173,6 +173,9 @@
     "ReadPackedGeometryDecodedByte": "0x8004f850",
     "ReadPackedGeometryDecodedWord": "0x8004f870"
   },
+  "src/common/pathframe.c": {
+    "InterpolateTrackPathProbeFrame": "0x800a5760"
+  },
   "src/common/pooledshots.c": {
     "RenderPooledRacerShots": "0x800c2fe0"
   },
