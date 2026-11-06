@@ -4,7 +4,8 @@
 #define MAX(a, b) ((a) <= (b) ? (b) : (a))
 
 void UpdateScenePlaylistSpatialSoundParameters(ScenePlaylistAnimationPrefixCandidate *animation,
-                                               ScenePlaylistSoundChannel *channels) {
+                                               ScenePlaylistSoundChannel *channels,
+                                               s32 unusedBlendFixed16) {
     f32 cameraPosition[3];
     f32 cameraForward[3];
     f32 cameraUp[3];

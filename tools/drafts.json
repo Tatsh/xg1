@@ -94,6 +94,11 @@
     "function": "RenderModeCategoryPanel",
     "rodata_address": "0x8009e220"
   },
+  "src/drafts/playlistrender.c": {
+    "address": "0x800d9f30",
+    "function": "RenderScenePlaylistPresentation",
+    "rodata_address": "0x8009df74"
+  },
   "src/drafts/playlistsound.c": {
     "address": "0x800da73c",
     "function": "UpdateScenePlaylistSpatialSoundParameters",

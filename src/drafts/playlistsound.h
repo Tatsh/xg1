@@ -68,10 +68,12 @@ typedef struct {
 #define PLAYLIST_SOUND_FADE_STEP 1024.0f
 
 /**
+ * Callers pass a blend fraction in the unused third argument.
  * @stub Exact instruction matching remains unfinished.
  * @ghidraAddress USA: 0x800da73c
  */
 void UpdateScenePlaylistSpatialSoundParameters(ScenePlaylistAnimationPrefixCandidate *animation,
-                                               ScenePlaylistSoundChannel *channels);
+                                               ScenePlaylistSoundChannel *channels,
+                                               s32 unusedBlendFixed16);
 
 #endif

@@ -38,6 +38,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderLensFlareSourceForView](src/drafts/lensflarerender.c)              | `0x800ff98c` | 91.09%              | 2812           | 2720           | No          |
 | [LoadLevelResources](src/drafts/levelresources.c)                         | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |
 | [RenderModeCategoryPanel](src/drafts/modecategory.c)                      | `0x800de0c0` | 93.89%              | 2928           | 2912           | No          |
+| [RenderScenePlaylistPresentation](src/drafts/playlistrender.c)            | `0x800d9f30` | 95.62%              | 1932           | 1936           | No          |
 | [UpdateScenePlaylistSpatialSoundParameters](src/drafts/playlistsound.c)   | `0x800da73c` | 91.23%              | 1980           | 1968           | No          |
 | [SelectStrongestLocalPointLights](src/drafts/pointlights.c)               | `0x800a13e8` | 93.74%              | 2252           | 2240           | No          |
 | [UpdatePooledRacerShots](src/drafts/pooledshotupdate.c)                   | `0x800c2618` | 91.76%              | 2504           | 2512           | No          |
