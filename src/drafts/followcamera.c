@@ -777,7 +777,7 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
         oldEye[2] = state->view.eyePosition[2];
         probe = &state->pathTracking;
         CrossProductWithXAxisFallback(probe->sampleDirections[probe->activeSample],
-                                      probe->sampleTangents[probe->activeSample],
+                                      probe->sampleLateralDirections[probe->activeSample],
                                       eyeDelta);
         NormalizeVectorComponentsUnchecked(&eyeDelta[0], &eyeDelta[1], &eyeDelta[2]);
         desiredEye[0] = state->view.targetPosition[0] - state->view.eyePosition[0];

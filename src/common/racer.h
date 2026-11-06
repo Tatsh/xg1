@@ -8,6 +8,12 @@ enum { RACER_WEAPON_MOUNT_COUNT = 5 };
 
 struct RacerWeaponControllerCandidate;
 
+/* shortcut: incomplete pickup prefix, extend before allocating or traversing pickups. */
+typedef struct {
+    u8 unrecovered00[0xc4]; /* +0x00 */
+    f32 trackSideOffset;
+} TrackPickupPrefixCandidate;
+
 typedef struct {
     f32 position[3];
     u8 unknown[0x24];                 /* +0xc */
@@ -40,21 +46,32 @@ typedef struct {
     s32 weaponFireEvent;
     f32 weaponMountPositions[RACER_WEAPON_MOUNT_COUNT][3];
     struct RacerWeaponControllerCandidate *weaponController; /* +0x534 */
-    u8 unknownRaceState[0xbc];                               /* +0x538 */
+    u8 unknownRaceStateBeforeLateralDirections[0x70];        /* +0x538 */
+    f32 trackLateralDirections[2][3];                        /* +0x5a8 */
+    f32 trackSideWidths[2];                                  /* +0x5c0 */
+    u8 unknownRaceStateAfterSideWidths[0x2c];                /* +0x5c8 */
     s32 racePosition;                                        /* +0x5f4 */
     s32 lapProgressOrderIndex;                               /* +0x5f8 */
-    u8 unknownRaceStateTail[0xb0];                           /* +0x5fc */
+    s32 aiPassSide;                                          /* +0x5fc */
+    u8 unknownRaceStateBeforePickups[0x70];                  /* +0x600 */
+    s32 nearbyPickupCount;                                   /* +0x670 */
+    f32 nearbyPickupDistances[4];                            /* +0x674 */
+    TrackPickupPrefixCandidate *nearbyPickups[4];            /* +0x684 */
+    u8 unknownRaceStateAfterPickups[0x18];                   /* +0x694 */
     f32 screenFlashIntensity;
     f32 screenFlashDelayFrames;
     u8 screenFlashColor[4];
     u8 unknownEffectState[4]; /* +0x6B8 */
     s32 transparency;
-    u8 unknownTail[0x28];       /* +0x6c0 */
-    f32 modelHeightOffset[3];   /* +0x6e8 */
-    u8 unknownTravelTail[0x6c]; /* +0x6f4 */
-    s32 weaponActiveFrames;     /* +0x760 */
-    s32 weaponActivityFrames;   /* +0x764 */
-    u8 unknownRacerTail[8];     /* +0x768 */
+    s32 aiWeaponCooldownFrames;      /* +0x6c0 */
+    u8 unknownTail[0x24];            /* +0x6c4 */
+    f32 modelHeightOffset[3];        /* +0x6e8 */
+    s32 aiWeaponDelayFrames;         /* +0x6f4 */
+    u8 unknownTravelTail[0x68];      /* +0x6f8 */
+    s32 weaponActiveFrames;          /* +0x760 */
+    s32 weaponActivityFrames;        /* +0x764 */
+    s32 aiPrimaryFireDecisionFrames; /* +0x768 */
+    s32 aiPrimaryFireEnabled;        /* +0x76c */
 } RacerState;
 
 /** @ghidraAddress USA: 0x8010d988 */

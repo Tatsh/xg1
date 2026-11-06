@@ -211,7 +211,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             racer->trackProbe.path.sampleDirections[racer->trackProbe.path.activeSample][2];
         CrossProductWithXAxisFallback(
             racer->finishDriftDirection,
-            racer->trackProbe.path.sampleTangents[racer->trackProbe.path.activeSample],
+            racer->trackProbe.path.sampleLateralDirections[racer->trackProbe.path.activeSample],
             racer->finishTurnAxis);
         NormalizeVectorComponentsUnchecked(
             &racer->finishTurnAxis[0], &racer->finishTurnAxis[1], &racer->finishTurnAxis[2]);
@@ -505,7 +505,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                                         direction[2] * direction[2]);
         CrossProductWithXAxisFallback(
             racer->trackProbe.path.sampleDirections[racer->trackProbe.path.activeSample],
-            racer->trackProbe.path.sampleTangents[racer->trackProbe.path.activeSample],
+            racer->trackProbe.path.sampleLateralDirections[racer->trackProbe.path.activeSample],
             auxiliary);
         NormalizeVectorComponentsUnchecked(&auxiliary[0], &auxiliary[1], &auxiliary[2]);
         chassisProjection = DotProduct3(direction, auxiliary);
@@ -910,15 +910,15 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                     }
                     racer->velocity[0] +=
                         racer->trackProbe.path
-                            .sampleTangents[racer->trackProbe.path.activeSample][0] *
+                            .sampleLateralDirections[racer->trackProbe.path.activeSample][0] *
                         sideNudge;
                     racer->velocity[1] +=
                         racer->trackProbe.path
-                            .sampleTangents[racer->trackProbe.path.activeSample][1] *
+                            .sampleLateralDirections[racer->trackProbe.path.activeSample][1] *
                         sideNudge;
                     racer->velocity[2] +=
                         racer->trackProbe.path
-                            .sampleTangents[racer->trackProbe.path.activeSample][2] *
+                            .sampleLateralDirections[racer->trackProbe.path.activeSample][2] *
                         sideNudge;
                 }
             }
@@ -1382,5 +1382,5 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         EmitRacerTriangleParticle(
             racer->particleEmitter, direction, response, auxiliary, movementEffectMode);
     }
-    racer->pendingMovementEffect = 0;
+    racer->nearbyPickupCount = 0;
 }

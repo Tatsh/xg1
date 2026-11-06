@@ -62,8 +62,9 @@ typedef struct {
 } LevelVertexBatchCandidate;
 
 typedef struct {
-    /* Only the vertex-batch pointer at 0x44 has been traced. */
-    u8 unrecovered00[0x44];
+    u8 unrecovered00[0x38]; /* +0x00 */
+    TrackPathNodeCandidate *pathNodes;
+    u8 unrecovered3c[8]; /* +0x3c */
     LevelVertexBatchCandidate *vertexBatches;
 } LevelDataRootPrefixCandidate;
 

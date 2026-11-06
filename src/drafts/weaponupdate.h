@@ -78,8 +78,9 @@ typedef struct {
     s32 unrecoveredStoredTrackProgress;                    /* +0x660 */
     u8 unrecoveredCollisionState[8];                       /* +0x664 */
     s32 lastCollisionSoundTick;                            /* +0x66c */
-    s32 pendingMovementEffect;                             /* +0x670 */
-    u8 unrecoveredRaceEffects[0x20];                       /* +0x674 */
+    s32 nearbyPickupCount;                                 /* +0x670 */
+    f32 nearbyPickupDistances[4];                          /* +0x674 */
+    TrackPickupPrefixCandidate *nearbyPickups[4];          /* +0x684 */
     f32 lastFrontProbePosition[3];                         /* +0x694 */
     f32 lastRearProbePosition[3];                          /* +0x6a0 */
     f32 screenFlashIntensity;
@@ -87,7 +88,7 @@ typedef struct {
     u8 screenFlashColor[4];
     f32 steeringDisruption; /* +0x6b8 */
     s32 transparency;
-    u8 unrecoveredEffectTail[4];      /* +0x6c0 */
+    s32 aiWeaponCooldownFrames;       /* +0x6c0 */
     s32 soundRacerIndex;              /* +0x6c4 */
     s32 velocityInitialized;          /* +0x6c8 */
     RacerCameraState *camera;         /* +0x6cc */
@@ -98,7 +99,7 @@ typedef struct {
     f32 travelPhase;                  /* +0x6e0 */
     f32 travelPhaseStep;              /* +0x6e4 */
     f32 modelHeightOffset[3];         /* +0x6e8 */
-    u8 unrecoveredTravelState[4];     /* +0x6f4 */
+    s32 aiWeaponDelayFrames;          /* +0x6f4 */
     s32 initialSpeedMode;             /* +0x6f8 */
     u8 unrecoveredFinishState[0x1c];  /* +0x6fc */
     s32 recoveryState;                /* +0x718 */
@@ -113,7 +114,8 @@ typedef struct {
     u8 unrecoveredObjectTail[0xc];    /* +0x754 */
     s32 weaponActiveFrames;           /* +0x760 */
     s32 weaponActivityFrames;         /* +0x764 */
-    u8 unrecoveredRacerTail[8];       /* +0x768 */
+    s32 aiPrimaryFireDecisionFrames;  /* +0x768 */
+    s32 aiPrimaryFireEnabled;         /* +0x76c */
 } WeaponUpdateRacerCandidate;
 
 typedef union {
