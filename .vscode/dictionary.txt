@@ -8,6 +8,7 @@ aisetnextbuf
 alcs
 allocparam
 alphadither
+areaexplosion
 artworkpanel
 auxbusnew
 auxbuspull

@@ -73,6 +73,7 @@ target_include_directories(xg1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}"
                                     "${CMAKE_CURRENT_SOURCE_DIR}/libultra/include")
 
 add_library(xg1_sn64 OBJECT common/matrixpack.c common/pooledshots.c common/weapondisplacement.c
+                           drafts/areaexplosion.c
                            drafts/artworkpanel.c drafts/chaseformation.c
                            drafts/fadingracestatus.c drafts/followcamera.c drafts/gamescheduler.c
                            drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
@@ -101,6 +102,7 @@ if(CMAKE_CROSSCOMPILING)
                               drafts/portaltransit.c drafts/chaseformation.c
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_property(SOURCE common/matrixpack.c common/pooledshots.c common/weapondisplacement.c
+                      drafts/areaexplosion.c
                       drafts/artworkpanel.c drafts/chaseformation.c
                       drafts/fadingracestatus.c drafts/followcamera.c drafts/gamescheduler.c
                       drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
