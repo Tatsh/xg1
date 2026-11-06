@@ -21,6 +21,7 @@ layout, unresolved fields, and numeric state identifiers remain unfinished.
 | [RenderRaceSceneViewport](src/drafts/raceviewport.c)              | `0x8006b1ac` | 90.03%              | 9848           | 9844           | No          |
 | [RunRaceSimulationWorkerThread](src/drafts/raceworker.c)          | `0x800524e8` | 92.64%              | 5108           | 5060           | No          |
 | [InitializePostRaceResultsScreen](src/drafts/resultsinit.c)       | `0x800e87bc` | 94.91%              | 6188           | 6220           | No          |
+| [RenderScaledTiledSpriteFrame](src/drafts/scaledsprite.c)         | `0x80064c94` | 100.00%             | 5028           | 5028           | Yes         |
 | [RenderVehicleSelectionModelPreview](src/drafts/vehiclepreview.c) | `0x800e3b48` | 64.12%              | 8736           | 8700           | No          |
 | [RenderRacerWeaponController](src/drafts/weaponrender.c)          | `0x800c93a4` | 90.14%              | 32436          | 32616          | No          |
 | [UpdateRacerWeaponController](src/drafts/weaponupdate.c)          | `0x800c6978` | 90.16%              | 10796          | 10816          | No          |

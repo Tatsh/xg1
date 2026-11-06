@@ -178,6 +178,7 @@ memorymove
 menubackground
 menuentry
 menuhooks
+menuquad
 mesg
 mfsread
 minode
@@ -197,6 +198,7 @@ mzcl
 nege
 neighbor
 nobits
+nolod
 noone
 noreorder
 numl
@@ -288,6 +290,7 @@ savenew
 saveparam
 savepull
 sbclaude
+scaledsprite
 scalef
 sceneanimation
 scenehooks

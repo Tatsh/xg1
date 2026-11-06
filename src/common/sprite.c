@@ -13,14 +13,14 @@ void BeginSpriteRendering(Gfx **displayList) {
     gSPDisplayList((*displayList)++, g_adSpriteDrawingSetupDisplayList);
     g_pCachedSpritePalette = 0;
     g_nSpriteQuadBatchEnabled = 0;
-    g_nSpriteQuadBatchArgument = 0;
+    g_nSpriteQuadVertexDepth = 0;
 }
 
 void UseSpriteTextureRectangleRendering(Gfx **displayList) {
     gDPPipeSync((*displayList)++);
     gDPSetTexturePersp((*displayList)++, G_TP_NONE);
     g_nSpriteQuadBatchEnabled = 0;
-    g_nSpriteQuadBatchArgument = 0;
+    g_nSpriteQuadVertexDepth = 0;
 }
 
 void RenderSpriteWithAxisScales(Gfx **displayList,

@@ -18,7 +18,16 @@ extern u16 *g_pCachedSpritePalette;
 extern s32 g_nSpriteQuadBatchEnabled;
 
 /** @ghidraAddress USA: 0x8015d360 */
-extern s32 g_nSpriteQuadBatchArgument;
+extern s32 g_nSpriteQuadVertexDepth;
+
+/** @ghidraAddress USA: 0x8016a534 */
+extern u32 g_dwSpriteTopLeftColor;
+/** @ghidraAddress USA: 0x8016a538 */
+extern u32 g_dwSpriteTopRightColor;
+/** @ghidraAddress USA: 0x8016a53c */
+extern u32 g_dwSpriteBottomRightColor;
+/** @ghidraAddress USA: 0x8016a540 */
+extern u32 g_dwSpriteBottomLeftColor;
 
 /** @ghidraAddress USA: 0x80064ae8 */
 void BeginSpriteRendering(Gfx **displayList);

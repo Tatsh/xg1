@@ -5,6 +5,7 @@
 #include "graphicsmemory.h"
 #include "localization.h"
 #include "math.h"
+#include "menuquad.h"
 #include "raceresults.h"
 #include "racerphysics.h"
 #include "resource.h"
@@ -108,21 +109,6 @@ extern const char g_szResultsColorFormat[];
 
 /** @ghidraAddress USA: 0x800eb970 */
 void RenderRotatingResultsModelPreview(void);
-/** @ghidraAddress USA: 0x8005c858 */
-void QueueMenuTexturedQuadXY(Gfx **displayList,
-                             s32 x,
-                             s32 y,
-                             s32 width,
-                             s32 height,
-                             s32 textureX,
-                             s32 textureY,
-                             s32 texture,
-                             u32 topLeft,
-                             u32 topRight,
-                             u32 bottomRight,
-                             u32 bottomLeft);
-/** @ghidraAddress USA: 0x8005d12c */
-void FlushMenuQuadBatch(Gfx **displayList);
 /** @ghidraAddress USA: 0x800eace0 */
 s32 BeginAnimatedResultsRow(s32 row, s32 firstColumn, s32 lastColumn, s32 mode, u32 color);
 /** @ghidraAddress USA: 0x800eb0e0 */

@@ -674,3 +674,7 @@ PROVIDE(g_nRaceExitRequestedMessage = 0x8016a528);
 PROVIDE(g_szRaceScreenshotName = 0x8004bb08);
 PROVIDE(g_flRaceAudioInitialFade = 0x8004bb14);
 PROVIDE(g_flRaceAudioMaximumFade = 0x8004bb38);
+PROVIDE(g_dwSpriteTopLeftColor = 0x8016a534);
+PROVIDE(g_dwSpriteTopRightColor = 0x8016a538);
+PROVIDE(g_dwSpriteBottomRightColor = 0x8016a53c);
+PROVIDE(g_dwSpriteBottomLeftColor = 0x8016a540);

@@ -119,6 +119,7 @@ typedef struct {
 #define G_LOADTLUT 0xF0
 #define G_TX_LOADTILE 7
 #define G_IM_FMT_RGBA 0
+#define G_IM_FMT_CI 2
 #define G_SETSCISSOR 0xed
 #define G_SC_NON_INTERLACE 0
 #define G_IM_FMT_I 4
@@ -137,6 +138,8 @@ typedef struct {
 #define G_IM_SIZ_16b_LINE_BYTES 2
 #define G_TX_CLAMP 2
 #define G_TX_WRAP 0
+#define G_TX_NOMASK 0
+#define G_TX_NOLOD 0
 #define G_TX_LDBLK_MAX_TXL 2047
 #define G_TX_DXT_FRAC 11
 #define G_TEXTURE_IMAGE_FRAC 2
@@ -853,17 +856,22 @@ typedef struct {
         _g->words.w1 = (mode);                                                                     \
     }
 
-#define gSPTextureRectangle(packet, xl, yl, xh, yh, tile, s, t, dsdx, dtdy)                        \
+#define gDisplayListWords(packet, word0, word1)                                                    \
     {                                                                                              \
         Gfx *_g = (packet);                                                                        \
-        _g->words.w0 = ((u32)G_TEXRECT << 24) | (((xh) & 0xfff) << 12) | ((yh) & 0xfff);           \
-        _g->words.w1 = ((tile) << 24) | (((xl) & 0xfff) << 12) | ((yl) & 0xfff);                   \
-        _g = (packet);                                                                             \
-        _g->words.w0 = (u32)G_RDPHALF_1 << 24;                                                     \
-        _g->words.w1 = (((s) & 0xffff) << 16) | ((t) & 0xffff);                                    \
-        _g = (packet);                                                                             \
-        _g->words.w0 = (u32)G_RDPHALF_2 << 24;                                                     \
-        _g->words.w1 = (((dsdx) & 0xffff) << 16) | ((dtdy) & 0xffff);                              \
+        _g->words.w0 = (word0);                                                                    \
+        _g->words.w1 = (word1);                                                                    \
+    }
+
+#define gSPTextureRectangle(packet, xl, yl, xh, yh, tile, s, t, dsdx, dtdy)                        \
+    {                                                                                              \
+        gDisplayListWords(packet,                                                                  \
+                          ((u32)G_TEXRECT << 24) | (((xh) & 0xfff) << 12) | ((yh) & 0xfff),        \
+                          ((tile) << 24) | (((xl) & 0xfff) << 12) | ((yl) & 0xfff));               \
+        gDisplayListWords(                                                                         \
+            packet, (u32)G_RDPHALF_1 << 24, (((s) & 0xffff) << 16) | ((t) & 0xffff));              \
+        gDisplayListWords(                                                                         \
+            packet, (u32)G_RDPHALF_2 << 24, (((dsdx) & 0xffff) << 16) | ((dtdy) & 0xffff));        \
     }
 
 #endif
