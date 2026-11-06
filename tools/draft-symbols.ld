@@ -862,3 +862,4 @@ PROVIDE(g_nScenePlaylistTextClockFixed16 = 0x8017a914);
 PROVIDE(g_nScenePlaylistCurrentSoundChannelOffset = 0x8017a92c);
 PROVIDE(g_nScenePlaylistOutgoingSoundChannelOffset = 0x8017a930);
 PROVIDE(g_anRandomRefillWeaponChoices = 0x801078c0);
+PROVIDE(g_adSpinningAreaBlastShell = 0x8013dff8);

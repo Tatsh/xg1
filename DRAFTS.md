@@ -67,6 +67,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderStaggeredShockwaveBurst](src/drafts/shockwaveburst.c)              | `0x800b8424` | 98.09%              | 2316           | 2304           | No          |
 | [DispatchRacerShotOperation](src/drafts/shotdispatch.c)                   | `0x800c3d08` | 99.71%              | 1964           | 1964           | No          |
 | [UpdateSoundEffectSlots](src/drafts/soundeffectupdate.c)                  | `0x80059898` | 91.68%              | 1952           | 1956           | No          |
+| [RenderSpinningAreaBlast](src/drafts/spinningblast.c)                     | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
 | [HandleTextEntryFieldWidget](src/drafts/textentrywidget.c)                | `0x800dc724` | 95.78%              | 2244           | 2244           | No          |
 | [DrawTextRaceHudAndOverlays](src/drafts/textracehud.c)                    | `0x800c1c14` | 90.45%              | 2416           | 2416           | No          |
 | [TraverseTrackCollisionGeometry](src/drafts/trackcollisiongeometry.c)     | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |

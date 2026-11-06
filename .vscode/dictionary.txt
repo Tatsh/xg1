@@ -412,6 +412,7 @@ soundslots
 spdevicebusy
 spgetstatus
 spimdisasm
+spinningblast
 spinningeffect
 sprawdma
 sprintf

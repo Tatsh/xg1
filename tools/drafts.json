@@ -237,6 +237,11 @@
     "function": "UpdateSoundEffectSlots",
     "rodata_address": "0x8004bd28"
   },
+  "src/drafts/spinningblast.c": {
+    "address": "0x800b9244",
+    "function": "RenderSpinningAreaBlast",
+    "rodata_address": "0x8009c8b8"
+  },
   "src/drafts/textentrywidget.c": {
     "address": "0x800dc724",
     "function": "HandleTextEntryFieldWidget",
