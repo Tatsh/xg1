@@ -253,6 +253,8 @@ pimgr
 pirawdma
 pirawread
 pirelaccess
+pointlight
+pointlights
 polef
 pooledshots
 pooledshotupdate

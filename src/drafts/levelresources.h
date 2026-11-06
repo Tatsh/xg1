@@ -2,6 +2,7 @@
 #define XG1_LEVELRESOURCES_H
 
 #include "levelgeometry.h"
+#include "pointlighttypes.h"
 #include "raceviewport.h"
 
 typedef struct {
@@ -58,7 +59,13 @@ typedef struct {
 } LevelSharedTextureBankPrefixCandidate;
 
 typedef struct {
-    u8 unrecovered00[0x38]; /* +0x00 */
+    u8 unrecovered00[4]; /* +0x00 */
+    s32 spatialCellSize;
+    s32 spatialCellsX;
+    s32 spatialCellsZ;
+    s32 spatialOrigin[3];
+    LevelSpatialCellCandidate **spatialCells;
+    u8 unrecovered20[0x18]; /* +0x20; ambient, fog, and scene records remain unfinished. */
     TrackPathNodeCandidate *pathNodes;
     u8 unrecovered3c[8]; /* +0x3c */
     LevelVertexBatchCandidate *vertexBatches;

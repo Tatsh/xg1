@@ -804,3 +804,4 @@ PROVIDE(g_adProjectileHaloQuad = 0x80109d08);
 PROVIDE(g_abProjectileHaloTexture = 0x801359e8);
 PROVIDE(g_adProjectileTrailBatchTriangles = 0x8010da80);
 PROVIDE(g_adProjectileTrailFinalTriangles = 0x8010db30);
+PROVIDE(g_nSelectedPointLightCount = 0x80106dd4);

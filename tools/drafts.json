@@ -69,6 +69,11 @@
     "function": "RenderModeCategoryPanel",
     "rodata_address": "0x8009e220"
   },
+  "src/drafts/pointlights.c": {
+    "address": "0x800a13e8",
+    "function": "SelectStrongestLocalPointLights",
+    "rodata_address": "0x8009b9e0"
+  },
   "src/drafts/pooledshotupdate.c": {
     "address": "0x800c2618",
     "function": "UpdatePooledRacerShots",

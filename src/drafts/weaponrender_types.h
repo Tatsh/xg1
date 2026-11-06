@@ -46,10 +46,7 @@ typedef union {
 
 typedef struct RacerWeaponControllerCandidate {
     RenderableSceneObjectCandidate renderable;
-    Lights7 lightSets[2];
-    s32 ambientPlaneIndex;
-    s32 frameParity; /* +0x11c */
-    s32 lightCounts[2];
+    PairedLightingState lighting;
     RacerState *racer;
     f32 deploymentOffset[3];
     f32 upVector[3];

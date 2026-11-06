@@ -78,7 +78,7 @@ add_library(xg1_sn64 OBJECT common/matrixpack.c common/pooledshots.c common/weap
                            drafts/controllersettings.c
                            drafts/fadingracestatus.c drafts/followcamera.c drafts/gamescheduler.c
                            drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
-                           drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
+                           drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
                            drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
                            drafts/raceconfiguration.c drafts/projectilerender.c
                            drafts/raceprogressstrip.c
@@ -107,7 +107,7 @@ if(CMAKE_CROSSCOMPILING)
   target_compile_options(xg1_sn64 PRIVATE -mcpu=4000 -fforce-addr)
   set_source_files_properties(drafts/followcamera.c drafts/racerai.c drafts/racerphysics.c
                               drafts/raceviewport.c drafts/weaponupdate.c drafts/weaponprojectile.c
-                              drafts/beamemitter.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/chaseformation.c drafts/tripwire.c
+                              drafts/beamemitter.c drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/chaseformation.c drafts/tripwire.c
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(drafts/textracehud.c PROPERTIES COMPILE_OPTIONS
     "-ffast-math;-fno-expensive-optimizations")
@@ -117,7 +117,7 @@ if(CMAKE_CROSSCOMPILING)
                       drafts/controllersettings.c
                       drafts/fadingracestatus.c drafts/followcamera.c drafts/gamescheduler.c
                       drafts/gamesaveread.c drafts/levelresources.c drafts/lensflarerender.c drafts/modecategory.c
-                      drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
+                      drafts/pointlights.c drafts/pooledshotupdate.c drafts/portaltransit.c drafts/postraceresults.c
                       drafts/racerai.c drafts/racerphysics.c drafts/racehud.c drafts/raceviewport.c
                       drafts/raceconfiguration.c drafts/projectilerender.c
                       drafts/raceprogressstrip.c

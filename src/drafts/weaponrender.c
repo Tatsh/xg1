@@ -83,17 +83,17 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
         culled = 1;
     }
     if (!culled && controller->phase != 0) {
-        InterpolateTrackAmbientColorAtPosition(&controller->lightSets,
+        InterpolateTrackAmbientColorAtPosition(&controller->lighting,
                                                controller->renderable.position[0],
                                                controller->renderable.position[1],
                                                controller->renderable.position[2],
                                                0);
-        SelectStrongestLocalPointLights(&controller->lightSets,
+        SelectStrongestLocalPointLights(&controller->lighting,
                                         controller->renderable.position[0],
                                         controller->renderable.position[1],
                                         controller->renderable.position[2]);
         cursor = CalculateWeaponAttachmentDisplacement(&controller->renderable.scene);
-        gSPSetLights7(cursor++, controller->lightSets[bufferIndex]);
+        gSPSetLights7(cursor++, controller->lighting.lightSets[bufferIndex]);
         direction[0] = racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0];
         direction[1] = racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1];
         direction[2] = racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2];

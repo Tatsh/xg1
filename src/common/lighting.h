@@ -24,7 +24,10 @@ void InitializePairedLightSets(PairedLightingState *state);
  */
 void InterpolateTrackAmbientColorAtPosition(void *lighting, f32 x, f32 y, f32 z, void *unusedRacer);
 
-/** @ghidraAddress USA: 0x800a13e8 */
-void SelectStrongestLocalPointLights(void *lighting, f32 x, f32 y, f32 z);
+/**
+ * @stub
+ * @ghidraAddress USA: 0x800a13e8
+ */
+void SelectStrongestLocalPointLights(PairedLightingState *lighting, f32 x, f32 y, f32 z);
 
 #endif
