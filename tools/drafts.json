@@ -64,6 +64,11 @@
     "function": "UpdateSixRacerChaseFormation",
     "rodata_address": "0x8009bec8"
   },
+  "src/n64/drafts/choicewidget.c": {
+    "address": "0x8006fe70",
+    "function": "HandleMenuCyclingChoiceEvent",
+    "rodata_address": "0x8004c4ac"
+  },
   "src/n64/drafts/collisiontrail.c": {
     "address": "0x800f568c",
     "function": "RenderRacerCollisionTrail",

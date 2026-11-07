@@ -40,6 +40,7 @@ centered
 cflags
 chaseformation
 chnl
+choicewidget
 cleargeometrymode
 codemodel
 colc
@@ -66,6 +67,7 @@ countdownsprite
 coveragerc
 createmesgqueue
 crosscompiling
+crossfade
 cseqgetloc
 cseqsectoticks
 cseqsetloc
@@ -614,6 +616,7 @@ xstdio
 yscale
 zbuffer
 zclmr
+zhmclrs
 zizmor
 zmode
 zsrcsel
