@@ -298,6 +298,7 @@ popmtx
 portaltransit
 postraceresults
 preapproved
+preparedtext
 progbits
 projectilerender
 psyq

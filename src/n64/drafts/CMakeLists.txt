@@ -86,6 +86,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   playlistrender.c
   playlistsound.c
   pointlights.c
+  preparedtext.c
   pooledshotupdate.c
   portaltransit.c
   postraceresults.c

@@ -17,6 +17,10 @@
 #define FONT_ALIGN_RIGHT 4
 /** Layout flag value selecting centred alignment. */
 #define FONT_ALIGN_CENTER 0
+/** Layout flag value selecting justified alignment when a line permits it. */
+#define FONT_ALIGN_JUSTIFIED 6
+/** Mask selecting the two horizontal-alignment flag bits. */
+#define FONT_ALIGNMENT_MASK (FONT_ALIGN_LEFT | FONT_ALIGN_RIGHT)
 /** Packed ARGB mask for fully opaque alpha. */
 #define FONT_OPAQUE_ALPHA 0xff000000U
 
@@ -177,6 +181,19 @@ extern s32 g_nFontQuadVertexDepth;
  * @ghidraAddress USA: 0x80062ea0
  */
 void FlushFontGlyphBatch(Gfx **displayList);
+
+/**
+ * Queue one positioned glyph for deferred drawing, or accept a culled glyph without storage.
+ * Buffer limits are 1,024 glyphs, 64 bitmap/scale groups, and sixteen colours.
+ * @param[in] glyph Nonnull relocated glyph bitmap descriptor.
+ * @param[in] scaleFixed16 Glyph scale in unsigned 16.16 fixed point.
+ * @param[in] x Horizontal drawing coordinate in pixels.
+ * @param[in] y Vertical drawing coordinate in pixels.
+ * @param[in] color Packed ARGB glyph colour.
+ * @return Nonzero if queued or culled, zero if a required queue resource is full.
+ * @ghidraAddress USA: 0x80062940
+ */
+s32 QueueDeferredFontGlyph(FontGlyphCandidate *glyph, u32 scaleFixed16, s16 x, s16 y, u32 color);
 
 /** One positioned glyph record in the deferred drawing queue. */
 typedef struct {

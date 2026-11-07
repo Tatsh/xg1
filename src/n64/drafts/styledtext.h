@@ -12,10 +12,15 @@ typedef struct {
     u32 color;                       /*!< Per-character colour in packed ARGB format. */
 } PreparedFontGlyph;
 
-/** Temporary string size and prepared-line flush limit from the original instructions. */
+/** Text buffers, fixed-point precision, and prepared-line layout limits. */
 enum {
-    STYLED_TEXT_BUFFER_LENGTH = 128,  /*!< Code units in the temporary formatting buffer. */
-    STYLED_TEXT_FLUSH_THRESHOLD = 121 /*!< Prepared count triggering a flush after a command. */
+    STYLED_TEXT_BUFFER_LENGTH = 128,   /*!< Code units in the temporary formatting buffer. */
+    STYLED_TEXT_FLUSH_THRESHOLD = 121, /*!< Prepared count triggering a flush after a command. */
+    STYLED_TEXT_FIXED_SHIFT = 16,      /*!< Fractional bits in a prepared glyph scale. */
+    STYLED_TEXT_MISSING_ADVANCE = 6,   /*!< Base width in pixels for a missing glyph. */
+    STYLED_TEXT_MISSING_HEIGHT_DIVISOR = 4, /*!< Height divisor for missing-glyph width. */
+    STYLED_TEXT_JUSTIFY_WORD_DIVISOR = 4, /*!< Fraction of spare width distributed across spaces. */
+    STYLED_TEXT_CURSOR_Y_LIMIT = 255 /*!< Lines at or below this pixel coordinate are discarded. */
 };
 
 /** Secondary-colour sentinel disabling two-colour rendering. */
@@ -75,6 +80,12 @@ extern u8 g_bFontLayoutFlags;
  *
  * Advances cursor X after drawing and clears the prepared count.
  * Clipped lines clear the count without advancing the cursor.
+ * Width measurement excludes final character spacing, but cursor advancement includes it.
+ * Missing glyphs use six pixels plus one quarter of the font height. Justification distributes
+ * a quarter of spare width across missing glyphs, then spreads the remainder across all records.
+ * Right and justified layout finish at region X plus region width. A rejected deferred glyph
+ * is drawn immediately; a companion glyph has its own deferred/immediate fallback.
+ * Width measurement interprets the prepared count as signed, then drawing uses its unsigned value.
  * @param[in,out] displayList Writable display-list cursor with sufficient command storage.
  * @param[in] glyphs Prepared records; at least the current count must be readable.
  * @param[in] justify Nonzero permits full justification when alignment flags request it.
