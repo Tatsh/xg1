@@ -72,6 +72,7 @@ target_link_libraries(xg1_n64 PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64)
 
 if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(spatialsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(speedometer.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   target_sources(xg1_n64 PRIVATE racermodeldata.c vehiclepreviewdata.c)
 endif()
@@ -124,6 +125,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_sn64_sources(xg1_n64
+  spatialsound.c
   rotatingbeam.c
   guidedprojectilerender.c
   menuquadbatch.c

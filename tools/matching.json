@@ -875,6 +875,9 @@
     "ClearSoundEffectUserData": "0x800596f4",
     "StopSoundEffectRequest": "0x800597e8"
   },
+  "src/n64/spatialsound.c": {
+    "CalculateSpatialSoundParameters": "0x8005a038"
+  },
   "src/n64/speedometer.c": {
     "DrawRacerSpeedometer": "0x800bb93c"
   },

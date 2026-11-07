@@ -4,6 +4,7 @@
 #include "math.h"
 #include "matrix.h"
 #include "n64/drafts/pathresolve.h"
+#include "n64/spatialsound.h"
 #include "racer.h"
 #include "random.h"
 #include "recoveryportal.h"
@@ -237,8 +238,6 @@ extern s32 g_nFinishDetectionDisabled;
 extern s32 g_nFinishRecordCount;
 /** @ghidraAddress USA: 0x80168a98 */
 extern RacerFinishRecordCandidate g_adRaceFinishRecords[];
-/** @ghidraAddress USA: 0x801771b0 */
-extern s32 g_nLapSoundRacerLimit;
 /** @ghidraAddress USA: 0x80168814 */
 extern s32 g_nPhysicsRacerCount;
 /** @ghidraAddress USA: 0x801687a4 */

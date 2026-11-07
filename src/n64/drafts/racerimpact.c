@@ -81,7 +81,7 @@ void UpdateRacerImpactAndAreaField(RacerImpactEffectCandidate *effect, SceneObje
                 effect->phase = RACER_IMPACT_FAST_FADE;
             }
         }
-        if (effect->soundEffectHandle < 0 && racer->soundRacerIndex < g_nLapSoundRacerLimit) {
+        if (effect->soundEffectHandle < 0 && racer->soundRacerIndex < g_nActiveRaceViewportCount) {
             effect->soundEffectHandle = QueueCallbackSoundEffect(
                 RACER_IMPACT_SOUND, HandleRacerImpactSoundEvent, (u32)effect, 0);
         }

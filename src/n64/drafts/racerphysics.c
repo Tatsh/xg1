@@ -232,7 +232,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                 elapsed = g_nSimulationTick - racer->lastLapStartTick;
                 racer->lastLapTicks = elapsed;
                 racer->lapTicks[(racer->trackProbe.path.progress >> 16) - 2] = elapsed;
-                if (racer->soundRacerIndex < g_nLapSoundRacerLimit) {
+                if (racer->soundRacerIndex < g_nActiveRaceViewportCount) {
                     PlayRacerSpatialSound(racer, 15);
                 }
                 if ((racer->trackProbe.path.progress >> 16) == 2 &&
@@ -763,7 +763,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
     if ((racer->frontTrackContact.velocityCorrection[0] != 0 ||
          racer->frontTrackContact.velocityCorrection[1] != 0 ||
          racer->frontTrackContact.velocityCorrection[2] != 0) &&
-        racer->soundRacerIndex < g_nLapSoundRacerLimit) {
+        racer->soundRacerIndex < g_nActiveRaceViewportCount) {
         impactLength = __builtin_sqrtf(racer->frontTrackContact.velocityCorrection[0] *
                                            racer->frontTrackContact.velocityCorrection[0] +
                                        racer->frontTrackContact.velocityCorrection[1] *

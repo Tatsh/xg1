@@ -190,7 +190,7 @@ void UpdateTrackPickup(TrackPickupCandidate *object, SceneObject *previous) {
                 if (racer->health > TRACK_PICKUP_FULL_HEALTH) {
                     racer->health = TRACK_PICKUP_FULL_HEALTH;
                 }
-                if (i < g_nLapSoundRacerLimit) {
+                if (i < g_nActiveRaceViewportCount) {
                     PlayRacerSpatialSound(racer, TRACK_PICKUP_REPAIR_SOUND);
                 }
                 racer->raceEventFlags |= TRACK_PICKUP_COLLECTED_EVENT;
@@ -211,7 +211,7 @@ void UpdateTrackPickup(TrackPickupCandidate *object, SceneObject *previous) {
                 break;
             default:
                 SetRacerPendingWeapon((RacerState *)racer, object->variants[object->variantIndex]);
-                if (i < g_nLapSoundRacerLimit) {
+                if (i < g_nActiveRaceViewportCount) {
                     PlayRacerSpatialSound(racer, TRACK_PICKUP_WEAPON_SOUND);
                 }
                 racer->raceEventFlags |= TRACK_PICKUP_COLLECTED_EVENT;

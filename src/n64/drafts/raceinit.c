@@ -21,17 +21,17 @@ void InitializeRaceSession(void) {
     } else {
         g_nFinishDetectionDisabled = 1;
     }
-    g_nLapSoundRacerLimit = g_nPhysicsRacerCount;
+    g_nActiveRaceViewportCount = g_nPhysicsRacerCount;
     if (g_nPhysicsRacerCount == 0) {
         if (g_nDemoRaceSequenceIndex % RACE_SESSION_DEMO_TWO_VIEW_PERIOD != 0) {
-            g_nLapSoundRacerLimit = 1;
+            g_nActiveRaceViewportCount = 1;
         } else if (g_nDemoRaceSequenceIndex % RACE_SESSION_DEMO_FOUR_VIEW_PERIOD != 0) {
-            g_nLapSoundRacerLimit = 2;
+            g_nActiveRaceViewportCount = 2;
         } else {
-            g_nLapSoundRacerLimit = MAXCONTROLLERS;
+            g_nActiveRaceViewportCount = MAXCONTROLLERS;
         }
     }
-    switch (g_nLapSoundRacerLimit) {
+    switch (g_nActiveRaceViewportCount) {
     case 0:
     case 1:
         g_nSplitScreenLayout = RACE_VIEWPORT_SINGLE;
@@ -116,7 +116,7 @@ void InitializeRaceSession(void) {
     ResetSharedScorePickupArtwork();
     LoadSceneObjectStream(g_pLevelRuntime->dataRoot->sceneObjectStream);
     LoadScheduledSceneAnimationSequences(g_nLoadedRaceTrackIndex);
-    for (index = 0; index < g_nLapSoundRacerLimit; index++) {
+    for (index = 0; index < g_nActiveRaceViewportCount; index++) {
         InitializeRacerCamera(&g_adRaceViewportCameras[index], &g_adRacerPhysicsStates[index]);
     }
     ConfigureSplitScreenViewports();
@@ -175,7 +175,7 @@ void InitializeRaceSession(void) {
     }
     SnapshotRacerAudioMotion();
     InitializeRacerContinuousSoundSlots();
-    if (g_nLapSoundRacerLimit >= 3) {
+    if (g_nActiveRaceViewportCount >= 3) {
         g_pExtraViewportMatrixBuffer =
             AllocateMainResourceArena(sizeof(SceneMatrixPair) * SCENE_MATRIX_CAPACITY);
     }
