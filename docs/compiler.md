@@ -5,7 +5,7 @@ The working hypothesis is GCC game objects linked with an IDO-built libultra arc
 instruction matches support the selected compilers; original build files and precise vendor
 distributions remain unconfirmed. No recovered game routine currently requires IDO.
 
-[`DrawRacerWeaponEnergyText`](../src/common/hudweaponenergy.c) matches all 256 bytes with GCC 2.7.2
+[`DrawRacerWeaponEnergyText`](../src/n64/hudweaponenergy.c) matches all 256 bytes with GCC 2.7.2
 and binutils 2.9.5 using `-mcpu=4300 -mips2 -g -32` assembler options. The default binutils 2.6
 assembler inserts three floating-point transfer NOPs. Binutils 2.9.5 models R4300 coprocessor
 interlocks without these NOPs and preserves the original 32-bit move and address macros.
@@ -19,14 +19,14 @@ produce sixteen bytes with an additional address-construction instruction. IDO e
 original `t6` base register and memory access in the return delay slot.
 
 The SDK evidence extends beyond small accessors. The same C source for
-[`__osPfsGetNextPage`](../src/libultra/io/pfsreadwritefile.c) at `0x8008d0e0` produces all 252 original
+[`__osPfsGetNextPage`](../src/n64/libultra/io/pfsreadwritefile.c) at `0x8008d0e0` produces all 252 original
 bytes with IDO `-O1`. GCC 2.7.2 with the current `-O2` options produces 204 bytes with different
 register allocation, argument stores, and control flow. The comparison links both objects against
 the same XG1 addresses and compares every byte without masks. This comparison does not exclude every
 GCC version or option combination.
 
-[`__osBlockSum`](../src/libultra/io/pfsdeletefile.c) and
-[`osDestroyThread`](../src/libultra/os/destroythread.c) also match all 240 and 248 bytes with IDO
+[`__osBlockSum`](../src/n64/libultra/io/pfsdeletefile.c) and
+[`osDestroyThread`](../src/n64/libultra/os/destroythread.c) also match all 240 and 248 bytes with IDO
 `-O1`. Graphics, audio, operating system, and Controller Pak routines provide further independent
 matches. [The matching report](../PROGRESS.md) records accepted sources and exact-byte results.
 
@@ -112,13 +112,13 @@ converter preserves relocations for normal linking; ASN64 produces PsyQ objects 
 ./tools/setup-sn64.sh
 ```
 
-[`CalculateWeaponAttachmentDisplacement`](../src/common/weapondisplacement.c) matches all 540
+[`CalculateWeaponAttachmentDisplacement`](../src/n64/weapondisplacement.c) matches all 540
 original bytes with SN build `0001` and ASN64 2.56. Stock GCC 2.7.2 with `-mcpu=4000` produces
 identical linked bytes when assembled with ASN64. The match supports this assembler behaviour
 but does not identify a unique compiler vendor. Computing the three arc components before the
 transition fraction reproduces the original floating-point register allocation without hints.
 
-[`PackFloatMatrixToRspFixed`](../src/common/matrixpack.c) also matches all 528 original bytes
+[`PackFloatMatrixToRspFixed`](../src/n64/matrixpack.c) also matches all 528 original bytes
 with the same SN compiler and assembler settings. Its four rows are explicit C operations,
 matching the original straight-line code. Each row converts four signed fixed-point components
 before storing the integer and fractional word planes. The scale at `0x8004bc74` is `65536.0f`.
@@ -143,14 +143,14 @@ Build `0006` with external scalar declarations produced 32,024 instruction bytes
 Those complete instruction comparisons failed. Ordered call targets agreed, but call order and size
 similarity do not establish a match. The renderer retains incomplete controller types and phase
 definitions.
-The [renderer draft](../src/drafts/weaponrender.c) now compiles through CMake with build `0001`
+The [renderer draft](../src/n64/drafts/weaponrender.c) now compiles through CMake with build `0001`
 and ASN64, producing 32,616 instruction bytes. Its assembly similarity is 90.14% with the pinned
 [asm-differ](https://github.com/simonlindholm/asm-differ) defaults, as recorded in
 [partial draft progress](../DRAFTS.md). Exact instruction equality still fails, so the renderer
 does not count towards matched totals. Register spills, original compilation-unit data layout,
 controller fields, and state identifiers remain unfinished.
 
-The [physics/control draft](../src/drafts/racerphysics.c) produces 15,956 instruction bytes
+The [physics/control draft](../src/n64/drafts/racerphysics.c) produces 15,956 instruction bytes
 against 15,888 original bytes, with 90.23% assembly similarity under the same defaults.
 It uses build `0001`, ASN64, and `-ffast-math` for hardware square-root instructions.
 Register allocation, stack layout, two compiler-generated floating literals, contact kinds,

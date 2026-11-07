@@ -239,6 +239,7 @@ nege
 neighbor
 nobits
 nolod
+nondegenerate
 noone
 noreorder
 noteoff

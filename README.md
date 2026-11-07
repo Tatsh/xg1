@@ -5,20 +5,23 @@ byte against the decompressed USA ROM.
 
 ## Layout
 
-| Path                 | Purpose                                         |
-| -------------------- | ----------------------------------------------- |
-| `src/common/`        | Reconstructed game subsystems                   |
-| `src/n64/`           | Nintendo 64 platform code                       |
-| `src/libultra/`      | Reconstructed SDK sources and headers           |
-| `asm/us/`            | Original assembly and unconverted data          |
-| `cmake/`             | Cross toolchains and build modules              |
-| `tools/common/`      | Shared host-tool code                           |
-| `tools/splat/`       | ROM splitting configuration and symbol maps     |
-| `tests/`             | Host tests and console layout checks            |
-| `3rdparty/`          | Imported dependencies and licences              |
-| `docs/`, `progress/` | Research documentation and progress reports     |
-| `.claude/`           | Shared assistant rules, agents, and skills      |
-| `.wiswa-ci/`         | Ignored research, toolchains, and scratch files |
+| Path                   | Purpose                                         |
+| ---------------------- | ----------------------------------------------- |
+| `src/common/`          | Portable game code shared with future ports     |
+| `src/common/drafts/`   | Partial portable game reconstructions           |
+| `src/n64/`             | Nintendo 64 game and platform code              |
+| `src/n64/drafts/`      | Partial Nintendo 64 game reconstructions        |
+| `src/common/libultra/` | Portable SDK code and headers                   |
+| `src/n64/libultra/`    | Nintendo 64 SDK code and hardware headers       |
+| `asm/us/`              | Original assembly and unconverted data          |
+| `cmake/`               | Cross toolchains and build modules              |
+| `tools/common/`        | Shared host-tool code                           |
+| `tools/splat/`         | ROM splitting configuration and symbol maps     |
+| `tests/`               | Host tests and console layout checks            |
+| `3rdparty/`            | Imported dependencies and licences              |
+| `docs/`, `progress/`   | Research documentation and progress reports     |
+| `.claude/`             | Shared assistant rules, agents, and skills      |
+| `.wiswa-ci/`           | Ignored research, toolchains, and scratch files |
 
 ## Development
 
@@ -146,7 +149,10 @@ match when the remaining work looks straightforward. Otherwise, commit the parti
 continue with the next largest routine. [Partial drafts](DRAFTS.md) record measured similarity
 separately from exact-match progress.
 
-Drafts are under `src/drafts/`, compiled by CMake, and listed in `tools/drafts.json`.
+Drafts are under `src/common/drafts/` or `src/n64/drafts/`, compiled by CMake, and listed in
+`tools/drafts.json`. SDK drafts use the corresponding `libultra/drafts/` directory. Shared game
+and SDK sources compile without Nintendo 64 headers. Rendering, hardware access, and code bound
+to Nintendo 64 state layouts remain under `src/n64/` until portable interfaces are recovered.
 Run `.sbclaude-venv/bin/python tools/draft-score.py` to regenerate their scores and assembly diffs.
 The pinned asm-differ dependency uses its default penalty weights. Draft globals have verified
 addresses in `tools/draft-symbols.ld`; compilation-unit data layout may still be provisional.

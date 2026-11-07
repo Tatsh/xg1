@@ -104,11 +104,11 @@ class DataMatchingTest(unittest.TestCase):
 
   def test_data_sources_remain_disjoint_and_objects_cannot_overlap(self):
     exact = {'src/common/routine.c': {'routine': '0x80002000'}}
-    drafts = {'src/drafts/pending.c': {'function': 'pending', 'address': '0x80003000'}}
+    drafts = {'src/n64/drafts/pending.c': {'function': 'pending', 'address': '0x80003000'}}
     data = {'src/n64/data.c': self.entries}
     self.assertEqual(classified_sources(exact, drafts, data),
                      set(exact) | set(drafts) | set(data))
-    for source in ('src/common/routine.c', 'src/drafts/pending.c'):
+    for source in ('src/common/routine.c', 'src/n64/drafts/pending.c'):
       with self.assertRaisesRegex(ValueError, 'separate classification'):
         classified_sources(exact, drafts, {source: self.entries})
     with self.assertRaisesRegex(ValueError, 'object identities'):

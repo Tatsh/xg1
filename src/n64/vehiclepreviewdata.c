@@ -1,4 +1,4 @@
-#include "common/vehiclepreviewdata.h"
+#include "n64/vehiclepreviewdata.h"
 
 Vtx g_adVehiclePreviewScanVertices[8] = {
     {{{-100, -100, 16}, 0, {0, 0}, {255, 255, 255, 255}}},

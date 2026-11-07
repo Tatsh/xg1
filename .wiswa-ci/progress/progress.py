@@ -13,7 +13,7 @@ ROOT = HERE.parents[1]
 PROGRAM = 'extreme-g.extended.z64'
 BLOCK = 0x10000
 sys.path.insert(0, str(ROOT / 'tools'))
-from match import draft_functions
+from match import draft_functions, is_draft_source
 
 
 def unique(pairs):
@@ -107,8 +107,8 @@ def validate_drafts(inventory, matched, manifest):
   functions = {item['address']: item for item in inventory}
   drafts = {}
   for source, entry in manifest.items():
-    if not source.startswith('src/drafts/'):
-      raise ValueError('Draft implementation requires a source under src/drafts')
+    if not is_draft_source(source):
+      raise ValueError('Draft implementation requires a source in a platform or shared draft directory')
     for name, text_address in draft_functions(entry).items():
       address = int(text_address, 0)
       if address in drafts or address in matched:
@@ -166,14 +166,18 @@ def render(inventory, matched, metadata, drafts):
       'Components below follow source locations. Unimplemented routines are not assigned',
       'a component from provisional function identifiers.', '',
   ]
-  groups = [('Game code', 'src/common/'), ('N64 platform', 'src/n64/'),
-            ('SDK (libultra)', 'src/libultra/')]
+  groups = [('Shared game code', 'src/common/', False),
+            ('N64 game/platform', 'src/n64/', False),
+            ('SDK (shared)', 'src/common/libultra/', True),
+            ('SDK (N64)', 'src/n64/libultra/', True)]
+  def component(item, prefix, sdk):
+    return item['source'].startswith(prefix) and (sdk or '/libultra/' not in item['source'])
   summary += table(['Component', 'Implemented functions', 'Matching functions',
                     'Matching code bytes'], [
-      [label, f'{sum(item["source"].startswith(prefix) for item in matched.values()):,}',
-       f'{sum(item["source"].startswith(prefix) for item in matched.values()):,}',
-       f'{sum(item["size"] for item in matched.values() if item["source"].startswith(prefix)):,}']
-      for label, prefix in groups] + [['Partial C drafts', f'{len(drafts):,}', '0', '0']])
+      [label, f'{sum(component(item, prefix, sdk) for item in matched.values()):,}',
+       f'{sum(component(item, prefix, sdk) for item in matched.values()):,}',
+       f'{sum(item["size"] for item in matched.values() if component(item, prefix, sdk)):,}']
+      for label, prefix, sdk in groups] + [['Partial C drafts', f'{len(drafts):,}', '0', '0']])
   summary += ['', '## Parts', '',
               'Each part lists routines in a 64 KiB USA address block.', '']
   parts = []

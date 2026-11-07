@@ -56,6 +56,8 @@
 
 ### Fixed
 
+- Separate portable and Nintendo 64 game, SDK, and draft sources, with matching-tool and editor paths.
+
 - Configure VS Code IntelliSense with Libdragon GCC and reconstructed source include directories.
 - Install GCC 2.7.2 standard headers during toolchain setup and use the SN64 size type when
   preprocessing SDK memory declarations.

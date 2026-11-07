@@ -16,8 +16,15 @@ sits above, narrates the block below it, describes the edit itself (`// changed 
 `// now handles`, `// new`), or is commented-out code. Also delete it if the surrounding file
 deliberately has none — match the file's existing comment density rather than raising it.
 
-Doc comments (docstrings, etc) follow the file's convention and cover the public surface only.
-Document behaviour, invariants, units, and error conditions.
+Document every public identifier in new or substantively edited headers with complete Doxygen
+documentation. Cover functions, parameters, return values, globals, typedefs, macros, structures,
+unions, enumerations, and every member and enumerator. Document behaviour, invariants, units,
+valid ranges, pointer requirements, and error conditions where applicable. Derive descriptions
+from verified implementation and binary evidence; do not invent unresolved semantics.
+
+Use `/** ... */` for documentation blocks. Use only same-line `/*!< ... */` comments for structure
+and union members and enumeration values. Do not use `///`, `//!`, or `///<` documentation.
+Public documentation is required even when a file otherwise has few implementation comments.
 
 If a correction is being made, a comment mentioning the prior state is not worth having because the
 commit message mentioning why the change was made will suffice.

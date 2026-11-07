@@ -12,6 +12,11 @@ from elftools.elf.elffile import ELFFile
 from reference import BASE, RAM_SHA256, ROOT
 
 
+def is_draft_source(source):
+  return source.startswith(('src/common/drafts/', 'src/n64/drafts/',
+                            'src/common/libultra/drafts/', 'src/n64/libultra/drafts/'))
+
+
 def compare(actual, expected, name):
   if actual != expected:
     difference = next((index for index, pair in enumerate(zip(actual, expected))
@@ -206,12 +211,12 @@ def classified_sources(manifest, drafts, data=None):
   draft_names = set()
   draft_addresses = set()
   for source, entry in drafts.items():
-    if not source.startswith('src/drafts/'):
-      raise ValueError('Draft sources require a function identity under src/drafts')
+    if not is_draft_source(source):
+      raise ValueError('Draft sources require a platform or shared draft directory')
     for name, text_address in draft_functions(entry).items():
       address = int(text_address, 0)
       if not name:
-        raise ValueError('Draft sources require a function identity under src/drafts')
+        raise ValueError('Draft sources require a function identity')
       if (name in exact_functions or address in exact_addresses or name in data_names
           or any(start <= address < end for start, end in data_ranges)):
         raise ValueError('A draft cannot duplicate an exact function or data object')

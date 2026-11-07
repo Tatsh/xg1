@@ -42,7 +42,9 @@ largest routine to the smallest; partial progress is not completion of the game.
   At 90%, make a short attempt at 100% when the remaining differences look straightforward.
   Otherwise, commit the partial draft and move to the next largest routine. Record the remaining
   differences so the exact match can be finished later.
-- Keep partial C under `src/drafts/` and list it in `tools/drafts.json`. Compile drafts with CMake
+- Keep partial C under `src/common/drafts/` or `src/n64/drafts/` and list it in
+  `tools/drafts.json`. SDK drafts belong under the corresponding `libultra/drafts/` directory.
+  Compile drafts with CMake
   and measure them with `tools/draft-score.py`, using the pinned asm-differ defaults. Do not change
   penalty weights or omit instructions to reach the threshold. Assembly similarity is not exact
   byte equality, and drafts never count towards exact-match totals.
@@ -62,15 +64,23 @@ largest routine to the smallest; partial progress is not completion of the game.
 ## Source and layout
 
 - Use C89 with declarations at the start of blocks, block comments, ordinary control flow, and
-  the libultra types in `src/libultra/include/ultratypes.h`.
+  the libultra types in `src/common/libultra/include/ultratypes.h`.
 - Write readable C expressions and actual structures. Do not encode instruction sequences as
   register-shaped C, raw opcodes, inline assembly, or `INCLUDE_ASM` merely to obtain a match.
-- Put game code in `src/common`, N64 platform code in `src/n64`, and SDK code in `src/libultra`.
+- Put portable shared game code in `src/common` and N64-specific game/platform code in `src/n64`.
+  Place portable SDK code and headers in `src/common/libultra`, and N64 SDK implementations and
+  hardware headers in `src/n64/libultra`. Apply the same separation to drafts. Shared sources must
+  compile without N64 headers; target-bound state layouts and rendering remain in `src/n64` until
+  their portable interfaces are recovered. Do not create duplicate implementations for a future port.
   Put imported host-tool dependencies under `.wiswa-ci/` or licensed dependencies in `3rdparty`.
 - Prefer original compilation-unit boundaries when evidence identifies them. List sources
   explicitly in CMake. Do not introduce wrappers or helpers solely to manipulate code generation.
 - Put includes first. Declare shared functions, data, and types in associated headers. Do not
   duplicate declarations in callers or define static free-function bodies in headers.
+- Resolve headers through configured include roots. Do not use parent-directory or other
+  file-relative include paths. Give every header a unique include guard, including headers with
+  the same basename in shared, N64, SDK, and draft directories. Use an unambiguous include-root
+  path when basenames collide.
 - Use `g_` and the bridge-required Hungarian type prefix for globals, such as `g_pWorkHeapCursor`
   and `g_dwMenuLocalizationIdentifier`. Keep source declarations, symbol mappings, and Ghidra names
   consistent. Apply verified global names, types, and comments with the atomic `set_global` endpoint.
@@ -93,6 +103,9 @@ largest routine to the smallest; partial progress is not completion of the game.
 - Complete reconstruction requires zero unknown fields, including renamed placeholders such as
   opaque byte ranges or generic reserved storage without evidence. Recover semantic fields and
   nested types; do not invent meanings or relabel unresolved bytes as padding to satisfy the goal.
+- Fully document public header identifiers, including all structure and union members and enum
+  values. Use `/** ... */` blocks, except same-line `/*!< ... */` comments for members and enum
+  values. Follow [comments.md](comments.md) for documentation content and scope.
 - Record each declaration's verified address in its header Doxygen block as
   `@ghidraAddress USA: 0x80000000`, replacing the example with the actual address.
 - Mark an incomplete placeholder body with `@stub` and exclude it from matched-C counts. A proven

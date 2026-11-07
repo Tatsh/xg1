@@ -2,214 +2,58 @@
   "src/common/bezierbuild.c": {
     "BuildCubicBezierControlPointsFromNeighbors": "0x800f7a88"
   },
-  "src/common/bootstrap.c": {
-    "BootstrapGameThreads": "0x8004dcec",
-    "StartBootstrapThread": "0x8004dc8c"
-  },
   "src/common/checksum.c": {
     "CalculateScrambledByteChecksum": "0x800708bc"
   },
-  "src/common/controller.c": {
-    "InitializeControllersAndFindConnectedPort": "0x8004e224"
+  "src/common/libultra/gu/mtxxfmf.c": {
+    "guMtxXFMF": "0x8007d210"
   },
-  "src/common/controllerpak.c": {
-    "CalculateControllerPakFileSize": "0x80070934",
-    "FindUsableControllerPakPort": "0x800713fc",
-    "ReleaseControllerPakDialogScreen": "0x80073bc4",
-    "ReleaseControllerPakFileManagerScreen": "0x8007426c"
+  "src/common/libultra/gu/normalize.c": {
+    "guNormalize": "0x8007d4e0"
   },
-  "src/common/controllerpakfont.c": {
-    "DecodeControllerPakFontCharacter": "0x800706d0",
-    "EncodeControllerPakNameGlyph": "0x800707bc"
+  "src/common/libultra/gu/scalef.c": {
+    "guScaleF": "0x8007dd50"
   },
-  "src/common/controllerpakthread.c": {
-    "ControllerPakWorkerThreadMain": "0x800750a8"
+  "src/common/libultra/gu/sqrt.c": {
+    "sqrtf": "0x8007c600"
   },
-  "src/common/font.c": {
-    "AllocateFontBatchBuffers": "0x80061bcc",
-    "EndFontRendering": "0x80062c80",
-    "SetFontBatchingEnabled": "0x80061cf4",
-    "SetFontCharacterSpacing": "0x80061ca0",
-    "SetFontFamily": "0x80061c04",
-    "SetFontLineSpacing": "0x80061cb8",
-    "SetFontQuadRenderMode": "0x80062d70",
-    "SetFontRectangleRenderMode": "0x80062ce0",
-    "SetFontTextColor": "0x80061ccc",
-    "SetTextBatchRenderMode": "0x80062e14"
+  "src/common/libultra/gu/translatef.c": {
+    "guTranslateF": "0x8007e020"
   },
-  "src/common/fontheight.c": {
-    "SetFontPixelHeight": "0x80061c28"
+  "src/common/libultra/libc/copy.c": {
+    "memcpy": "0x80092100"
   },
-  "src/common/framebuffer.c": {
-    "ClearFramebufferToRgb": "0x800519d4"
+  "src/common/libultra/libc/copyend.c": {
+    "CopyBytesAndReturnEnd": "0x80092080"
   },
-  "src/common/framebuffertransition.c": {
-    "SelectFramebufferTileTransition": "0x800ef650",
-    "SetFramebufferFoldFade": "0x800f005c"
+  "src/common/libultra/libc/ldiv.c": {
+    "ldiv": "0x80093200",
+    "lldiv": "0x80093100"
   },
-  "src/common/frontendexit.c": {
-    "BeginRaceInterfacePresentation": "0x8005e50c"
+  "src/common/libultra/libc/ll.c": {
+    "__ll_div": "0x80091ecc",
+    "__ll_lshift": "0x80091e64",
+    "__ll_mod": "0x80091fb8",
+    "__ll_mul": "0x80091f28",
+    "__ll_rshift": "0x80092054",
+    "__ull_div": "0x80091e28",
+    "__ull_rem_80091DEC": "0x80091dec",
+    "__ull_rem_80091E90": "0x80091e90",
+    "__ull_rshift": "0x80091dc0"
   },
-  "src/common/frontendstartup.c": {
-    "AdvanceStartupMenuStage": "0x8006110c",
-    "InitializeFrontendStartupStages": "0x80060e88"
+  "src/common/libultra/libc/strchr.c": {
+    "strchr": "0x80092154"
   },
-  "src/common/gameoptions.c": {
-    "ReleaseGameOptionsMenu": "0x80069854"
-  },
-  "src/common/gamesave.c": {
-    "ExportGameSaveSnapshot": "0x800672f8",
-    "GetSerializedGameSaveSize": "0x800672d8"
-  },
-  "src/common/gamesavewrite.c": {
-    "SerializeGameSaveSnapshot": "0x80066ad4"
-  },
-  "src/common/graphicsmemory.c": {
-    "AllocateGraphicsFrameContexts": "0x800519a8",
-    "AllocateSceneMatrixBuffer": "0x8004eabc"
-  },
-  "src/common/hooks.c": {
-    "SkipFirstMainStateDispatchHook": "0x8006a3c0",
-    "SkipRuntimeInitializationHook": "0x8004e21c",
-    "SkipSecondMainStateDispatchHook": "0x8006a3c8",
-    "SkipThirdMainStateDispatchHook": "0x8006a3d0"
-  },
-  "src/common/hudvertex.c": {
-    "SetHudSpriteVertex": "0x800beb1c"
-  },
-  "src/common/hudweaponenergy.c": {
-    "DrawRacerWeaponEnergyText": "0x800c1a18"
-  },
-  "src/common/lensflare.c": {
-    "RenderLensFlaresForView": "0x80100488",
-    "ResetLensFlareSourceRegistry": "0x800fefa8"
-  },
-  "src/common/lighting.c": {
-    "InitializeSevenDirectionalLights": "0x8004e420"
-  },
-  "src/common/localization.c": {
-    "ResolveLocalizedMenuText": "0x8005d840"
-  },
-  "src/common/lzhuf.c": {
-    "DecompressLzhufRomStream": "0x80058574"
-  },
-  "src/common/lzss.c": {
-    "DecompressLzssRomStream": "0x80058594"
-  },
-  "src/common/matrix.c": {
-    "UnpackRspFixedMatrixToFloat": "0x80055854"
-  },
-  "src/common/matrixmultiply.c": {
-    "MultiplyMatrices4x4AliasSafe": "0x80054c54"
-  },
-  "src/common/matrixpack.c": {
-    "PackFloatMatrixToRspFixed": "0x80055644"
-  },
-  "src/common/matrixrotate.c": {
-    "BuildXRotationMatrixDegrees": "0x8005472c",
-    "BuildYRotationMatrixDegrees": "0x800547dc",
-    "BuildZRotationMatrixDegrees": "0x8005488c"
-  },
-  "src/common/matrixtranslate.c": {
-    "CopyMatrixWithAddedTranslation": "0x80054b64"
+  "src/common/libultra/libc/strlen.c": {
+    "strlen": "0x8009212c"
   },
   "src/common/memfill.c": {
     "FillMemoryWithByte_8005DC08": "0x8005dc08",
     "FillMemoryWithByte_8005DC2C": "0x8005dc2c",
     "FillMemoryWords": "0x8005dc50"
   },
-  "src/common/memory.c": {
-    "CompareMemoryBytes": "0x8005dc74",
-    "GetWorkHeapCursor": "0x8004d36c",
-    "RestoreHeapCheckpoint": "0x8004d32c",
-    "SaveHeapCheckpoint": "0x8004d314"
-  },
   "src/common/memorymove.c": {
     "MoveOverlappingMemory": "0x8005db1c"
-  },
-  "src/common/menu.c": {
-    "AdvanceMenuScreenCloseCountdowns": "0x8005f0a4",
-    "FocusMenuScreen": "0x8005e6f4",
-    "GetCurrentMenuScreen": "0x8005e8dc",
-    "GetFocusedMenuScreen": "0x8005e910",
-    "GetMenuLocalizationIdentifier": "0x8005d830",
-    "GetMenuScreenCount": "0x8005e80c",
-    "InitializeMenuFadeTransition": "0x8005f114",
-    "IsFrontendScreenClosing": "0x8005e7a4",
-    "IsMenuScreenPresent": "0x8005e754",
-    "RequestMenuScreenClose": "0x8005e690",
-    "SetMenuTransitionParameters": "0x8005f9f4"
-  },
-  "src/common/menubackground.c": {
-    "DrawAnimatedMenuBackground": "0x800f1d70",
-    "InitializeAnimatedTriangleState": "0x800f09fc",
-    "ReleaseProceduralMenuBackground": "0x800f0f74",
-    "UpdateAnimatedTriangleState": "0x800f0a64"
-  },
-  "src/common/menuentry.c": {
-    "GetSelectedMenuEntryIndex": "0x8006f1f8",
-    "ReleaseMenuEntryCallbacks": "0x8006f390",
-    "ScoreCardinalMenuCandidateDown": "0x800705fc",
-    "ScoreCardinalMenuCandidateLeft": "0x80070594",
-    "ScoreCardinalMenuCandidateRight": "0x8007052c",
-    "ScoreCardinalMenuCandidateUp": "0x80070664",
-    "ScoreMenuCandidateDownLeft": "0x800704b0",
-    "ScoreMenuCandidateDownRight": "0x80070434",
-    "ScoreMenuCandidateUpLeft": "0x800703b8",
-    "ScoreMenuCandidateUpRight": "0x8007033c",
-    "SelectMenuEntryByIndex": "0x8006f230"
-  },
-  "src/common/menuhooks.c": {
-    "SkipFrontendStartupCleanup": "0x80060e98",
-    "SkipMenuFadeTransitionHook": "0x8005f14c",
-    "SkipPakOperationLayerCleanup": "0x8007094c",
-    "SkipPakOperationLayerInitialization": "0x80070944",
-    "SkipPakOperationLayerRendering": "0x80070b40",
-    "SkipTransientMessageCleanup": "0x80060b1c",
-    "SkipTransientMessageInitialization": "0x80060b14"
-  },
-  "src/common/packedgeometry.c": {
-    "InitializePackedGeometryByteDecoder": "0x8004f830",
-    "ReadPackedGeometryDecodedByte": "0x8004f850",
-    "ReadPackedGeometryDecodedWord": "0x8004f870"
-  },
-  "src/common/pathframe.c": {
-    "InterpolateTrackPathProbeFrame": "0x800a5760"
-  },
-  "src/common/pooledshots.c": {
-    "RenderPooledRacerShots": "0x800c2fe0"
-  },
-  "src/common/portal.c": {
-    "UpdateTrackPortalEndpoint": "0x800d58d8"
-  },
-  "src/common/presentation.c": {
-    "ReleaseResultNotificationPresentation": "0x800ee680",
-    "ReleaseResultOutcomePresentation": "0x800ee2b4",
-    "RenderResultOutcomePresentation": "0x800ee494",
-    "ReturnInactivePresentationStatus": "0x800f5e58",
-    "SkipTournamentBackgroundUpdate": "0x800f42dc"
-  },
-  "src/common/racemodeselection.c": {
-    "ReleaseRaceModeSelectionMenu": "0x800dd2f8"
-  },
-  "src/common/raceresults.c": {
-    "AdvanceRaceResultsSavePromptStage": "0x800ef5ec",
-    "FinishResultsCellText": "0x800eb920",
-    "ReleasePostRaceResultsScreen": "0x800e9fe8",
-    "ReleaseTournamentResultsScreen": "0x800eeda4"
-  },
-  "src/common/racerflash.c": {
-    "SetRacerScreenFlash": "0x800f4820"
-  },
-  "src/common/racermodel.c": {
-    "AttachPrimaryRacerModel_8004E340": "0x8004e340",
-    "AttachPrimaryRacerModel_8004E3B0": "0x8004e3b0",
-    "LoadPrimaryRacerModel_8004E380": "0x8004e380",
-    "LoadPrimaryRacerModel_8004E3F0": "0x8004e3f0"
-  },
-  "src/common/racerweapon.c": {
-    "SelectRacerWeaponCode61": "0x800c6878",
-    "SetRacerPendingWeapon": "0x800c6870"
   },
   "src/common/random.c": {
     "SeedMixed64RandomGenerator": "0x8005da70"
@@ -217,107 +61,9 @@
   "src/common/randomnext.c": {
     "NextMixed64RandomValue": "0x8005da90"
   },
-  "src/common/resource.c": {
-    "AllocatePermanentResourceBytes": "0x80061318",
-    "DecodeResourceIntoBuffer": "0x80061644",
-    "FreeMovableResourceHandle": "0x80061398",
-    "GetResourceDecodedSize": "0x80061628",
-    "GetResourceHandleAllocationSize": "0x800615fc",
-    "GetResourceHandlePointer": "0x800615dc",
-    "GetResourceHeapFreeSpaceStatistics": "0x80061580"
-  },
-  "src/common/resourceinit.c": {
-    "InitializeMovableResourceHeap": "0x80061128"
-  },
-  "src/common/resourcestream.c": {
-    "DrainResourceStreamTransfers": "0x80056d1c"
-  },
-  "src/common/scene.c": {
-    "MoveSceneObjectSuccessors": "0x8009fc40",
-    "UpdateSceneObjectList": "0x8009f630"
-  },
-  "src/common/sceneanimation.c": {
-    "PlaySceneAnimationSoundEvent": "0x800f8a50"
-  },
-  "src/common/scenehooks.c": {
-    "SkipCameraFacingBillboardUpdate": "0x801019f4",
-    "SkipSceneAnimationSlotReuseCleanup": "0x800f8a48",
-    "SkipTrackCollisionHook": "0x800b1988",
-    "SkipWeaponFormationControllerRendering": "0x800c4dc4",
-    "UpdateReusableLensFlarePoolNoOp": "0x80100818"
-  },
-  "src/common/sceneplaylist.c": {
-    "StopScenePlaylistSounds": "0x800da6bc"
-  },
-  "src/common/sceneplaylistrelease.c": {
-    "ReleaseScenePlaylistPresentation": "0x800d7a68"
-  },
-  "src/common/scorepickup.c": {
-    "RenderDroppedRacerScorePickup": "0x80104b18",
-    "RenderStaticScoreCollectible": "0x8010493c",
-    "ResetSharedScorePickupArtwork": "0x801045d8",
-    "UpdateStaticScoreCollectible": "0x80104914"
-  },
-  "src/common/serialevent.c": {
-    "RunSerialEventRelayThread": "0x8004ddfc"
-  },
-  "src/common/sound.c": {
-    "PlaySpatialSound": "0x8005a4e8",
-    "RequestMusicStop": "0x800591c0",
-    "RequestStopAllSoundEffects": "0x80059884",
-    "SetGeneralSoundEffectVolumeScale": "0x80059868",
-    "SetMusicMasterVolume": "0x800591fc"
-  },
-  "src/common/soundslots.c": {
-    "ClearSoundEffectUserData": "0x800596f4",
-    "StopSoundEffectRequest": "0x800597e8"
-  },
-  "src/common/spinningeffect.c": {
-    "AdvanceSpinningTrackEffect": "0x8010401c"
-  },
-  "src/common/sprite.c": {
-    "BeginSpriteRendering": "0x80064ae8",
-    "EndSpriteRendering": "0x80064b28",
-    "RenderSpriteWithAxisScales": "0x80066038",
-    "RenderSpriteWithUniformScale": "0x80066078",
-    "UseSpriteTextureRectangleRendering": "0x80064b64",
-    "WriteInterfaceRenderMode": "0x80064c04"
-  },
-  "src/common/standaloneanimation.c": {
-    "StopStandaloneSceneAnimationPlayback": "0x800f2058",
-    "UpdateStandaloneSceneAnimationPlayback": "0x800f20b0"
-  },
   "src/common/stringutil.c": {
     "CompareAsciiStringsIgnoringCase": "0x800db2c4",
     "GetStringSizeIncludingTerminator": "0x80075d94"
-  },
-  "src/common/taskthread.c": {
-    "StartMenuTaskThread": "0x8005c714",
-    "StartRaceSimulationThread": "0x800538dc"
-  },
-  "src/common/textentry.c": {
-    "InitializeTextEntryKeyboard": "0x800db1b8",
-    "ReleaseTextEntryKeyboard": "0x800db24c"
-  },
-  "src/common/texturequad.c": {
-    "DrawPalettedTextureOrientedQuad": "0x800b9c80"
-  },
-  "src/common/texturescroll.c": {
-    "AdvanceTrackEffectTextureScroll": "0x80105994",
-    "AdvanceTwoLayerDecorationScroll": "0x801043bc"
-  },
-  "src/common/textureutil.c": {
-    "GetTextureDimensionPowerOfTwoExponent": "0x8004f8a8"
-  },
-  "src/common/tournamentbracket.c": {
-    "AdvanceTournamentRosterEntrantCount": "0x800f4760",
-    "CollectTournamentBracketLeafEntrants": "0x800f22a0",
-    "LoadTournamentBracketBackgroundModel": "0x800f42a4",
-    "RefreshTournamentRosterMenuSelection": "0x800f47ac",
-    "ReleaseTournamentBracketScreen": "0x800f3680"
-  },
-  "src/common/trackselection.c": {
-    "ReleaseTrackSelectionMenu": "0x800df938"
   },
   "src/common/vector.c": {
     "CalculateFloatTriangleCrossProduct": "0x8005587c",
@@ -327,21 +73,6 @@
   },
   "src/common/vectordouble.c": {
     "NormalizeVectorComponentsWithForwardFallback": "0x800f74b4"
-  },
-  "src/common/vehicleselection.c": {
-    "ReleaseVehicleSelectionScreen": "0x800e743c"
-  },
-  "src/common/viewoverlay.c": {
-    "DrawFourViewportDividers": "0x8006a7f4",
-    "DrawHorizontalSplitAndLowerDivider": "0x8006aa68",
-    "DrawHorizontalViewportDivider": "0x8006a6a0",
-    "DrawVerticalSplitAndRightDivider": "0x8006a99c",
-    "DrawVerticalViewportDivider": "0x8006a748",
-    "MaskUnusedLowerRightViewport": "0x8006a8bc",
-    "SetCameraViewOverlayColor": "0x8006b184"
-  },
-  "src/common/weapondisplacement.c": {
-    "CalculateWeaponAttachmentDisplacement": "0x800d1258"
   },
   "src/common/wideformat.c": {
     "FormatWideHexInteger": "0x80063298",
@@ -356,534 +87,647 @@
     "SubstituteThreeWideStringArguments": "0x8005da50",
     "SubstituteTwoWideStringArguments": "0x8005da30"
   },
-  "src/libultra/audio/allocparam.c": {
+  "src/n64/bootstrap.c": {
+    "BootstrapGameThreads": "0x8004dcec",
+    "StartBootstrapThread": "0x8004dc8c"
+  },
+  "src/n64/controller.c": {
+    "InitializeControllersAndFindConnectedPort": "0x8004e224"
+  },
+  "src/n64/controllerpak.c": {
+    "CalculateControllerPakFileSize": "0x80070934",
+    "FindUsableControllerPakPort": "0x800713fc",
+    "ReleaseControllerPakDialogScreen": "0x80073bc4",
+    "ReleaseControllerPakFileManagerScreen": "0x8007426c"
+  },
+  "src/n64/controllerpakfont.c": {
+    "DecodeControllerPakFontCharacter": "0x800706d0",
+    "EncodeControllerPakNameGlyph": "0x800707bc"
+  },
+  "src/n64/controllerpakthread.c": {
+    "ControllerPakWorkerThreadMain": "0x800750a8"
+  },
+  "src/n64/font.c": {
+    "AllocateFontBatchBuffers": "0x80061bcc",
+    "EndFontRendering": "0x80062c80",
+    "SetFontBatchingEnabled": "0x80061cf4",
+    "SetFontCharacterSpacing": "0x80061ca0",
+    "SetFontFamily": "0x80061c04",
+    "SetFontLineSpacing": "0x80061cb8",
+    "SetFontQuadRenderMode": "0x80062d70",
+    "SetFontRectangleRenderMode": "0x80062ce0",
+    "SetFontTextColor": "0x80061ccc",
+    "SetTextBatchRenderMode": "0x80062e14"
+  },
+  "src/n64/fontheight.c": {
+    "SetFontPixelHeight": "0x80061c28"
+  },
+  "src/n64/framebuffer.c": {
+    "ClearFramebufferToRgb": "0x800519d4"
+  },
+  "src/n64/framebuffertransition.c": {
+    "SelectFramebufferTileTransition": "0x800ef650",
+    "SetFramebufferFoldFade": "0x800f005c"
+  },
+  "src/n64/frontendexit.c": {
+    "BeginRaceInterfacePresentation": "0x8005e50c"
+  },
+  "src/n64/frontendstartup.c": {
+    "AdvanceStartupMenuStage": "0x8006110c",
+    "InitializeFrontendStartupStages": "0x80060e88"
+  },
+  "src/n64/gameoptions.c": {
+    "ReleaseGameOptionsMenu": "0x80069854"
+  },
+  "src/n64/gamesave.c": {
+    "ExportGameSaveSnapshot": "0x800672f8",
+    "GetSerializedGameSaveSize": "0x800672d8"
+  },
+  "src/n64/gamesavewrite.c": {
+    "SerializeGameSaveSnapshot": "0x80066ad4"
+  },
+  "src/n64/graphicsmemory.c": {
+    "AllocateGraphicsFrameContexts": "0x800519a8",
+    "AllocateSceneMatrixBuffer": "0x8004eabc"
+  },
+  "src/n64/hooks.c": {
+    "SkipFirstMainStateDispatchHook": "0x8006a3c0",
+    "SkipRuntimeInitializationHook": "0x8004e21c",
+    "SkipSecondMainStateDispatchHook": "0x8006a3c8",
+    "SkipThirdMainStateDispatchHook": "0x8006a3d0"
+  },
+  "src/n64/hudvertex.c": {
+    "SetHudSpriteVertex": "0x800beb1c"
+  },
+  "src/n64/hudweaponenergy.c": {
+    "DrawRacerWeaponEnergyText": "0x800c1a18"
+  },
+  "src/n64/interrupt.c": {
+    "__osDisableInt": "0x800750d0",
+    "__osRestoreInt": "0x80075108"
+  },
+  "src/n64/lensflare.c": {
+    "RenderLensFlaresForView": "0x80100488",
+    "ResetLensFlareSourceRegistry": "0x800fefa8"
+  },
+  "src/n64/libultra/audio/allocparam.c": {
     "__allocParam": "0x80085110"
   },
-  "src/libultra/audio/auxbusnew.c": {
+  "src/n64/libultra/audio/auxbusnew.c": {
     "alAuxBusNew": "0x80085778"
   },
-  "src/libultra/audio/auxbuspull.c": {
+  "src/n64/libultra/audio/auxbuspull.c": {
     "alAuxBusPull": "0x80086a00"
   },
-  "src/libultra/audio/busparam.c": {
+  "src/n64/libultra/audio/busparam.c": {
     "alAuxBusParam": "0x800869d0",
     "alMainBusParam": "0x80087760"
   },
-  "src/libultra/audio/close.c": {
+  "src/n64/libultra/audio/close.c": {
     "alClose": "0x800802b4"
   },
-  "src/libultra/audio/copy.c": {
+  "src/n64/libultra/audio/copy.c": {
     "alCopy": "0x800811a0"
   },
-  "src/libultra/audio/cseqgetloc.c": {
+  "src/n64/libultra/audio/cseqgetloc.c": {
     "alCSeqGetLoc": "0x80080360"
   },
-  "src/libultra/audio/cseqsectoticks.c": {
+  "src/n64/libultra/audio/cseqsectoticks.c": {
     "alCSeqSecToTicks": "0x80080b44"
   },
-  "src/libultra/audio/cseqsetloc.c": {
+  "src/n64/libultra/audio/cseqsetloc.c": {
     "alCSeqSetLoc": "0x80080400"
   },
-  "src/libultra/audio/cspplay.c": {
+  "src/n64/libultra/audio/cspplay.c": {
     "alCSPPlay": "0x80080e30"
   },
-  "src/libultra/audio/csppostnext.c": {
+  "src/n64/libultra/audio/csppostnext.c": {
     "__CSPPostNextSeqEvent": "0x80081360"
   },
-  "src/libultra/audio/cspsetbank.c": {
+  "src/n64/libultra/audio/cspsetbank.c": {
     "alCSPSetBank": "0x80081220"
   },
-  "src/libultra/audio/cspsetchlpriority.c": {
+  "src/n64/libultra/audio/cspsetchlpriority.c": {
     "alCSPSetChlPriority": "0x80081260"
   },
-  "src/libultra/audio/cspsetseq.c": {
+  "src/n64/libultra/audio/cspsetseq.c": {
     "alCSPSetSeq": "0x800812b0"
   },
-  "src/libultra/audio/cspsetvol.c": {
+  "src/n64/libultra/audio/cspsetvol.c": {
     "alCSPSetVol": "0x800812f0"
   },
-  "src/libultra/audio/cspstop.c": {
+  "src/n64/libultra/audio/cspstop.c": {
     "alCSPStop": "0x80081330"
   },
-  "src/libultra/audio/envmixernew.c": {
+  "src/n64/libultra/audio/envmixernew.c": {
     "alEnvmixerNew": "0x800858fc"
   },
-  "src/libultra/audio/envmixerparam.c": {
+  "src/n64/libultra/audio/envmixerparam.c": {
     "alEnvmixerParam": "0x80086bf4"
   },
-  "src/libultra/audio/evtqflush.c": {
+  "src/n64/libultra/audio/evtqflush.c": {
     "alEvtqFlush": "0x80080f0c",
     "alEvtqFlushType": "0x80080e60"
   },
-  "src/libultra/audio/evtqnew.c": {
+  "src/n64/libultra/audio/evtqnew.c": {
     "alEvtqNew": "0x8008112c"
   },
-  "src/libultra/audio/evtqnext.c": {
+  "src/n64/libultra/audio/evtqnext.c": {
     "alEvtqNextEvent": "0x800810a0"
   },
-  "src/libultra/audio/filternew.c": {
+  "src/n64/libultra/audio/filternew.c": {
     "alFilterNew": "0x80087740"
   },
-  "src/libultra/audio/freeparam.c": {
+  "src/n64/libultra/audio/freeparam.c": {
     "__freeParam": "0x800850f8"
   },
-  "src/libultra/audio/fxlowpass.c": {
+  "src/n64/libultra/audio/fxlowpass.c": {
     "AppendEffectLowPassCommands": "0x80087c58"
   },
-  "src/libultra/audio/fxmodulation.c": {
+  "src/n64/libultra/audio/fxmodulation.c": {
     "AdvanceEffectTriangleModulation": "0x80087bb0"
   },
-  "src/libultra/audio/fxparam.c": {
+  "src/n64/libultra/audio/fxparam.c": {
     "alFxParam": "0x800884a4"
   },
-  "src/libultra/audio/heapalloc.c": {
+  "src/n64/libultra/audio/heapalloc.c": {
     "alHeapDBAlloc": "0x80082590"
   },
-  "src/libultra/audio/heapinit.c": {
+  "src/n64/libultra/audio/heapinit.c": {
     "alHeapInit": "0x80080320"
   },
-  "src/libultra/audio/init.c": {
+  "src/n64/libultra/audio/init.c": {
     "alInit": "0x800802ec"
   },
-  "src/libultra/audio/initchanstate.c": {
+  "src/n64/libultra/audio/initchanstate.c": {
     "__initChanState": "0x80083d34"
   },
-  "src/libultra/audio/initfrombank.c": {
+  "src/n64/libultra/audio/initfrombank.c": {
     "__initFromBank": "0x800826c4"
   },
-  "src/libultra/audio/link.c": {
+  "src/n64/libultra/audio/link.c": {
     "alLink": "0x80080290"
   },
-  "src/libultra/audio/loadnew.c": {
+  "src/n64/libultra/audio/loadnew.c": {
     "alLoadNew": "0x80085854"
   },
-  "src/libultra/audio/lookupsoundquick.c": {
+  "src/n64/libultra/audio/lookupsoundquick.c": {
     "__lookupSoundQuick": "0x80082cf0"
   },
-  "src/libultra/audio/lookupvoice.c": {
+  "src/n64/libultra/audio/lookupvoice.c": {
     "__lookupVoice": "0x80082c0c"
   },
-  "src/libultra/audio/mainbusnew.c": {
+  "src/n64/libultra/audio/mainbusnew.c": {
     "alMainBusNew": "0x80085724"
   },
-  "src/libultra/audio/mapvoice.c": {
+  "src/n64/libultra/audio/mapvoice.c": {
     "__mapVoice": "0x80082c80"
   },
-  "src/libultra/audio/physicalvoice.c": {
+  "src/n64/libultra/audio/physicalvoice.c": {
     "SelectPhysicalSynthVoiceForPriority": "0x80093ea0"
   },
-  "src/libultra/audio/resamplenew.c": {
+  "src/n64/libultra/audio/resamplenew.c": {
     "alResampleNew": "0x800857cc"
   },
-  "src/libultra/audio/resampleparam.c": {
+  "src/n64/libultra/audio/resampleparam.c": {
     "alResampleParam": "0x800878b0"
   },
-  "src/libultra/audio/resetperfchanstate.c": {
+  "src/n64/libultra/audio/resetperfchanstate.c": {
     "__resetPerfChanState": "0x80082644"
   },
-  "src/libultra/audio/savenew.c": {
+  "src/n64/libultra/audio/savenew.c": {
     "alSaveNew": "0x800856e0"
   },
-  "src/libultra/audio/saveparam.c": {
+  "src/n64/libultra/audio/saveparam.c": {
     "alSaveParam": "0x80088800"
   },
-  "src/libultra/audio/savepull.c": {
+  "src/n64/libultra/audio/savepull.c": {
     "alSavePull": "0x80088834"
   },
-  "src/libultra/audio/seqfilenew.c": {
+  "src/n64/libultra/audio/seqfilenew.c": {
     "alSeqFileNew": "0x80080218"
   },
-  "src/libultra/audio/seqgetloc.c": {
+  "src/n64/libultra/audio/seqgetloc.c": {
     "alSeqGetLoc": "0x80083f30"
   },
-  "src/libultra/audio/seqpostnext.c": {
+  "src/n64/libultra/audio/seqpostnext.c": {
     "__postNextSeqEvent": "0x80082a70"
   },
-  "src/libultra/audio/seqpstoposc.c": {
+  "src/n64/libultra/audio/seqpstoposc.c": {
     "__seqpStopOsc": "0x80083c30"
   },
-  "src/libultra/audio/seqsectoticks.c": {
+  "src/n64/libultra/audio/seqsectoticks.c": {
     "alSeqSecToTicks": "0x80084268"
   },
-  "src/libultra/audio/seqsetloc.c": {
+  "src/n64/libultra/audio/seqsetloc.c": {
     "alSeqSetLoc": "0x80083f4c"
   },
-  "src/libultra/audio/sequence.c": {
+  "src/n64/libultra/audio/sequence.c": {
     "ClearAudioSynthPlayers": "0x800888c0",
     "GetSequencePlayerState": "0x80080e20",
     "alCSeqGetTicks": "0x80080b3c",
     "alSeqGetTicks": "0x80083f68"
   },
-  "src/libultra/audio/setchannelinstrument.c": {
+  "src/n64/libultra/audio/setchannelinstrument.c": {
     "__setInstChanState": "0x800825f0"
   },
-  "src/libultra/audio/sndpallocate.c": {
+  "src/n64/libultra/audio/sndpallocate.c": {
     "alSndpAllocate": "0x80084c60"
   },
-  "src/libultra/audio/sndpdeallocate.c": {
+  "src/n64/libultra/audio/sndpdeallocate.c": {
     "alSndpDeallocate": "0x80084d00"
   },
-  "src/libultra/audio/sndpgetstate.c": {
+  "src/n64/libultra/audio/sndpgetstate.c": {
     "alSndpGetState": "0x80084e30"
   },
-  "src/libultra/audio/sndpplay.c": {
+  "src/n64/libultra/audio/sndpplay.c": {
     "alSndpPlay": "0x80084d70"
   },
-  "src/libultra/audio/sndpsetfxmix.c": {
+  "src/n64/libultra/audio/sndpsetfxmix.c": {
     "alSndpSetFXMix": "0x80084fa0"
   },
-  "src/libultra/audio/sndpsetpan.c": {
+  "src/n64/libultra/audio/sndpsetpan.c": {
     "alSndpSetPan": "0x80084f40"
   },
-  "src/libultra/audio/sndpsetpitch.c": {
+  "src/n64/libultra/audio/sndpsetpitch.c": {
     "alSndpSetPitch": "0x80084e50"
   },
-  "src/libultra/audio/sndpsetpriority.c": {
+  "src/n64/libultra/audio/sndpsetpriority.c": {
     "alSndpSetPriority": "0x80084eb0"
   },
-  "src/libultra/audio/sndpsetsound.c": {
+  "src/n64/libultra/audio/sndpsetsound.c": {
     "alSndpSetSound": "0x80084d50"
   },
-  "src/libultra/audio/sndpsetvol.c": {
+  "src/n64/libultra/audio/sndpsetvol.c": {
     "alSndpSetVol": "0x80084ee0"
   },
-  "src/libultra/audio/sndpstop.c": {
+  "src/n64/libultra/audio/sndpstop.c": {
     "alSndpStop": "0x80084de0"
   },
-  "src/libultra/audio/synaddplayer.c": {
+  "src/n64/libultra/audio/synaddplayer.c": {
     "alSynAddPlayer": "0x800888d0"
   },
-  "src/libultra/audio/synfreevoice.c": {
+  "src/n64/libultra/audio/synfreevoice.c": {
     "alSynFreeVoice": "0x80088920"
   },
-  "src/libultra/audio/synsetfxmix.c": {
+  "src/n64/libultra/audio/synsetfxmix.c": {
     "alSynSetFXMix": "0x80088d00"
   },
-  "src/libultra/audio/synsetpan.c": {
+  "src/n64/libultra/audio/synsetpan.c": {
     "alSynSetPan": "0x80088da0"
   },
-  "src/libultra/audio/synsetpitch.c": {
+  "src/n64/libultra/audio/synsetpitch.c": {
     "alSynSetPitch": "0x80088bd0"
   },
-  "src/libultra/audio/synsetpriority.c": {
+  "src/n64/libultra/audio/synsetpriority.c": {
     "alSynSetPriority": "0x80088e30"
   },
-  "src/libultra/audio/synsetvol.c": {
+  "src/n64/libultra/audio/synsetvol.c": {
     "alSynSetVol": "0x80088c60"
   },
-  "src/libultra/audio/synstartvoice.c": {
+  "src/n64/libultra/audio/synstartvoice.c": {
     "alSynStartVoice": "0x80088a50"
   },
-  "src/libultra/audio/synstartvoiceparams.c": {
+  "src/n64/libultra/audio/synstartvoiceparams.c": {
     "alSynStartVoiceParams": "0x80088ae0"
   },
-  "src/libultra/audio/synstopvoice.c": {
+  "src/n64/libultra/audio/synstopvoice.c": {
     "alSynStopVoice": "0x800889d0"
   },
-  "src/libultra/audio/unlink.c": {
+  "src/n64/libultra/audio/unlink.c": {
     "alUnlink": "0x80080260"
   },
-  "src/libultra/audio/unmapvoice.c": {
+  "src/n64/libultra/audio/unmapvoice.c": {
     "__unmapVoice": "0x80082a00"
   },
-  "src/libultra/audio/voiceeventdelay.c": {
+  "src/n64/libultra/audio/voiceeventdelay.c": {
     "__vsDelta": "0x80082780"
   },
-  "src/libultra/audio/voiceneedsnotekill.c": {
+  "src/n64/libultra/audio/voiceneedsnotekill.c": {
     "__voiceNeedsNoteKill": "0x80082958"
   },
-  "src/libultra/audio/voicepan.c": {
+  "src/n64/libultra/audio/voicepan.c": {
     "__vsPan": "0x80082bc4"
   },
-  "src/libultra/audio/voicequeue.c": {
+  "src/n64/libultra/audio/voicequeue.c": {
     "_collectPVoices": "0x80085098",
     "_freePVoice": "0x80085060"
   },
-  "src/libultra/audio/voicevolume.c": {
+  "src/n64/libultra/audio/voicevolume.c": {
     "__vsVol": "0x800827a4"
   },
-  "src/libultra/gu/align.c": {
+  "src/n64/libultra/gu/align.c": {
     "guAlign": "0x8007c5b0"
   },
-  "src/libultra/gu/coss.c": {
+  "src/n64/libultra/gu/coss.c": {
     "coss": "0x8007c780"
   },
-  "src/libultra/gu/lookat.c": {
+  "src/n64/libultra/gu/lookat.c": {
     "guLookAt": "0x8007ca68"
   },
-  "src/libultra/gu/lookatreflect.c": {
+  "src/n64/libultra/gu/lookatreflect.c": {
     "guLookAtReflect": "0x8007cf20"
   },
-  "src/libultra/gu/mtxcatl.c": {
+  "src/n64/libultra/gu/mtxcatl.c": {
     "guMtxCatL": "0x8007d480"
   },
-  "src/libultra/gu/mtxf2l.c": {
+  "src/n64/libultra/gu/mtxf2l.c": {
     "guMtxF2L": "0x8007cfa0"
   },
-  "src/libultra/gu/mtxident.c": {
+  "src/n64/libultra/gu/mtxident.c": {
     "guMtxIdent": "0x8007d128",
     "guMtxIdentF": "0x8007d0a0"
   },
-  "src/libultra/gu/mtxxfmf.c": {
-    "guMtxXFMF": "0x8007d210"
-  },
-  "src/libultra/gu/mtxxfml.c": {
+  "src/n64/libultra/gu/mtxxfml.c": {
     "guMtxXFML": "0x8007d420"
   },
-  "src/libultra/gu/normalize.c": {
-    "guNormalize": "0x8007d4e0"
-  },
-  "src/libultra/gu/ortho.c": {
+  "src/n64/libultra/gu/ortho.c": {
     "guOrtho": "0x8007d6c4"
   },
-  "src/libultra/gu/perspective.c": {
+  "src/n64/libultra/gu/perspective.c": {
     "guPerspective": "0x8007d960"
   },
-  "src/libultra/gu/position.c": {
+  "src/n64/libultra/gu/position.c": {
     "guPosition": "0x8007e270"
   },
-  "src/libultra/gu/rotate.c": {
+  "src/n64/libultra/gu/rotate.c": {
     "guRotate": "0x8007db54"
   },
-  "src/libultra/gu/rotaterpy.c": {
+  "src/n64/libultra/gu/rotaterpy.c": {
     "guRotateRPY": "0x8007dcfc"
   },
-  "src/libultra/gu/scale.c": {
+  "src/n64/libultra/gu/scale.c": {
     "guScale": "0x8007dda4"
   },
-  "src/libultra/gu/scalef.c": {
-    "guScaleF": "0x8007dd50"
-  },
-  "src/libultra/gu/sins.c": {
+  "src/n64/libultra/gu/sins.c": {
     "sins": "0x8007dfb0"
   },
-  "src/libultra/gu/sqrt.c": {
-    "sqrtf": "0x8007c600"
-  },
-  "src/libultra/gu/translatef.c": {
-    "guTranslateF": "0x8007e020"
-  },
-  "src/libultra/io/aidevicebusy.c": {
+  "src/n64/libultra/io/aidevicebusy.c": {
     "__osAiDeviceBusy": "0x80089140"
   },
-  "src/libultra/io/aisetnextbuf.c": {
+  "src/n64/libultra/io/aisetnextbuf.c": {
     "osAiSetNextBuffer": "0x80089090"
   },
-  "src/libultra/io/contaddresscrc.c": {
+  "src/n64/libultra/io/contaddresscrc.c": {
     "__osContAddressCrc": "0x8008b860"
   },
-  "src/libultra/io/contdatacrc.c": {
+  "src/n64/libultra/io/contdatacrc.c": {
     "__osContDataCrc": "0x8008b910"
   },
-  "src/libultra/io/contgetinit.c": {
+  "src/n64/libultra/io/contgetinit.c": {
     "__osContGetInitData": "0x8008aa88"
   },
-  "src/libultra/io/contgetquery.c": {
+  "src/n64/libultra/io/contgetquery.c": {
     "osContGetQuery": "0x8008a494"
   },
-  "src/libultra/io/contpackrequest.c": {
+  "src/n64/libultra/io/contpackrequest.c": {
     "__osPackRequestData": "0x8008ab58"
   },
-  "src/libultra/io/contreaddata.c": {
+  "src/n64/libultra/io/contreaddata.c": {
     "__osPackReadData": "0x8008a79c",
     "osContGetReadData": "0x8008a6f4",
     "osContStartReadData": "0x8008a630"
   },
-  "src/libultra/io/contstartquery.c": {
+  "src/n64/libultra/io/contstartquery.c": {
     "osContStartQuery": "0x8008a410"
   },
-  "src/libultra/io/idchecksum.c": {
+  "src/n64/libultra/io/idchecksum.c": {
     "__osIdCheckSum": "0x8008ba3c"
   },
-  "src/libultra/io/pfscheckid.c": {
+  "src/n64/libultra/io/pfscheckid.c": {
     "__osCheckId": "0x8008c2b0"
   },
-  "src/libultra/io/pfsdeletefile.c": {
+  "src/n64/libultra/io/pfsdeletefile.c": {
     "__osBlockSum": "0x8008cfe8"
   },
-  "src/libultra/io/pfsfillpage.c": {
+  "src/n64/libultra/io/pfsfillpage.c": {
     "__osClearPage": "0x8008b418"
   },
-  "src/libultra/io/pfsgetinit.c": {
+  "src/n64/libultra/io/pfsgetinit.c": {
     "__osPfsGetInitData": "0x8008dd2c"
   },
-  "src/libultra/io/pfsreadwritefile.c": {
+  "src/n64/libultra/io/pfsreadwritefile.c": {
     "__osPfsGetNextPage": "0x8008d0e0"
   },
-  "src/libultra/io/pfsrequestdata.c": {
+  "src/n64/libultra/io/pfsrequestdata.c": {
     "__osPfsRequestData": "0x8008dc30"
   },
-  "src/libultra/io/pfsresizefile.c": {
+  "src/n64/libultra/io/pfsresizefile.c": {
     "osPfsReSizeFile": "0x8008e0a0"
   },
-  "src/libultra/io/pfsselectbank.c": {
+  "src/n64/libultra/io/pfsselectbank.c": {
     "__osPfsSelectBank": "0x8008c6cc"
   },
-  "src/libultra/io/picreateaccessqueue.c": {
+  "src/n64/libultra/io/picreateaccessqueue.c": {
     "__osPiCreateAccessQueue": "0x800916c0"
   },
-  "src/libultra/io/pigetaccess.c": {
+  "src/n64/libultra/io/pigetaccess.c": {
     "__osPiGetAccess": "0x80091710"
   },
-  "src/libultra/io/pigetcmdq.c": {
+  "src/n64/libultra/io/pigetcmdq.c": {
     "osPiGetCmdQueue": "0x800919e0"
   },
-  "src/libultra/io/pirawdma.c": {
+  "src/n64/libultra/io/pirawdma.c": {
     "osPiRawStartDma": "0x80090310"
   },
-  "src/libultra/io/pirawread.c": {
+  "src/n64/libultra/io/pirawread.c": {
     "osPiRawReadIo": "0x80090120"
   },
-  "src/libultra/io/pirelaccess.c": {
+  "src/n64/libultra/io/pirelaccess.c": {
     "__osPiRelAccess": "0x80091754"
   },
-  "src/libultra/io/sicreateaccessqueue.c": {
+  "src/n64/libultra/io/sicreateaccessqueue.c": {
     "__osSiCreateAccessQueue": "0x8008a570"
   },
-  "src/libultra/io/sidevicebusy.c": {
+  "src/n64/libultra/io/sidevicebusy.c": {
     "__osSiDeviceBusy": "0x8008a390"
   },
-  "src/libultra/io/sigetaccess.c": {
+  "src/n64/libultra/io/sigetaccess.c": {
     "__osSiGetAccess": "0x8008a5c0"
   },
-  "src/libultra/io/sirawdma.c": {
+  "src/n64/libultra/io/sirawdma.c": {
     "__osSiRawStartDma": "0x8008a4c0"
   },
-  "src/libultra/io/sirawread.c": {
+  "src/n64/libultra/io/sirawread.c": {
     "__osSiRawReadIo": "0x8008a340"
   },
-  "src/libultra/io/sirawwrite.c": {
+  "src/n64/libultra/io/sirawwrite.c": {
     "__osSiRawWriteIo": "0x8008a3c0"
   },
-  "src/libultra/io/sirelaccess.c": {
+  "src/n64/libultra/io/sirelaccess.c": {
     "__osSiRelAccess": "0x8008a604"
   },
-  "src/libultra/io/spdevicebusy.c": {
+  "src/n64/libultra/io/spdevicebusy.c": {
     "__osSpDeviceBusy": "0x80089460"
   },
-  "src/libultra/io/spgetstatus.c": {
+  "src/n64/libultra/io/spgetstatus.c": {
     "__osSpGetStatus": "0x80089610"
   },
-  "src/libultra/io/sprawdma.c": {
+  "src/n64/libultra/io/sprawdma.c": {
     "__osSpRawStartDma": "0x800894e0"
   },
-  "src/libultra/io/spsetpc.c": {
+  "src/n64/libultra/io/spsetpc.c": {
     "__osSpSetPc": "0x800894a0"
   },
-  "src/libultra/io/spsetstatus.c": {
+  "src/n64/libultra/io/spsetstatus.c": {
     "__osSpSetStatus": "0x80089490"
   },
-  "src/libultra/io/sptaskstartgo.c": {
+  "src/n64/libultra/io/sptaskstartgo.c": {
     "osSpTaskStartGo": "0x8008941c"
   },
-  "src/libultra/io/sptaskyield.c": {
+  "src/n64/libultra/io/sptaskyield.c": {
     "osSpTaskYield": "0x80089570"
   },
-  "src/libultra/io/sptaskyielded.c": {
+  "src/n64/libultra/io/sptaskyielded.c": {
     "osSpTaskYielded": "0x80089590"
   },
-  "src/libultra/io/sumcalc.c": {
+  "src/n64/libultra/io/sumcalc.c": {
     "__osSumcalc": "0x8008b9e0"
   },
-  "src/libultra/libc/copy.c": {
-    "memcpy": "0x80092100"
-  },
-  "src/libultra/libc/copyend.c": {
-    "CopyBytesAndReturnEnd": "0x80092080"
-  },
-  "src/libultra/libc/ldiv.c": {
-    "ldiv": "0x80093200",
-    "lldiv": "0x80093100"
-  },
-  "src/libultra/libc/ll.c": {
-    "__ll_div": "0x80091ecc",
-    "__ll_lshift": "0x80091e64",
-    "__ll_mod": "0x80091fb8",
-    "__ll_mul": "0x80091f28",
-    "__ll_rshift": "0x80092054",
-    "__ull_div": "0x80091e28",
-    "__ull_rem_80091DEC": "0x80091dec",
-    "__ull_rem_80091E90": "0x80091e90",
-    "__ull_rshift": "0x80091dc0"
-  },
-  "src/libultra/libc/sprintf.c": {
+  "src/n64/libultra/libc/sprintf.c": {
     "sprintf": "0x800920a4"
   },
-  "src/libultra/libc/strchr.c": {
-    "strchr": "0x80092154"
-  },
-  "src/libultra/libc/strlen.c": {
-    "strlen": "0x8009212c"
-  },
-  "src/libultra/os/cartrominit.c": {
+  "src/n64/libultra/os/cartrominit.c": {
     "osCartRomInit": "0x80090620"
   },
-  "src/libultra/os/createmesgqueue.c": {
+  "src/n64/libultra/os/createmesgqueue.c": {
     "osCreateMesgQueue": "0x8007e520"
   },
-  "src/libultra/os/dequeuethread.c": {
+  "src/n64/libultra/os/dequeuethread.c": {
     "__osDequeueThread": "0x8007fa80"
   },
-  "src/libultra/os/destroythread.c": {
+  "src/n64/libultra/os/destroythread.c": {
     "osDestroyThread": "0x8007f090"
   },
-  "src/libultra/os/getthreadpri.c": {
+  "src/n64/libultra/os/getthreadpri.c": {
     "osGetThreadPri": "0x80089980"
   },
-  "src/libultra/os/gettime.c": {
+  "src/n64/libultra/os/gettime.c": {
     "osGetTime": "0x8007f190"
   },
-  "src/libultra/os/leodiskinit.c": {
+  "src/n64/libultra/os/leodiskinit.c": {
     "osLeoDiskInit": "0x80090710"
   },
-  "src/libultra/os/leoresume.c": {
+  "src/n64/libultra/os/leoresume.c": {
     "__osLeoResume": "0x80090f9c"
   },
-  "src/libultra/os/resetglobalintmask.c": {
+  "src/n64/libultra/os/resetglobalintmask.c": {
     "__osResetGlobalIntMask": "0x80091520"
   },
-  "src/libultra/os/seteventmesg.c": {
+  "src/n64/libultra/os/seteventmesg.c": {
     "osSetEventMesg": "0x8007f7e0"
   },
-  "src/libultra/os/setglobalintmask.c": {
+  "src/n64/libultra/os/setglobalintmask.c": {
     "__osSetGlobalIntMask": "0x80091580"
   },
-  "src/libultra/os/setthreadpri.c": {
+  "src/n64/libultra/os/setthreadpri.c": {
     "osSetThreadPri": "0x8007f850"
   },
-  "src/libultra/os/settimer.c": {
+  "src/n64/libultra/os/settimer.c": {
     "osSetTimer": "0x8008ac50"
   },
-  "src/libultra/os/settimerintr.c": {
+  "src/n64/libultra/os/settimerintr.c": {
     "__osSetTimerIntr": "0x8007fcc4"
   },
-  "src/libultra/os/timerservicesinit.c": {
+  "src/n64/libultra/os/timerservicesinit.c": {
     "__osTimerServicesInit": "0x8007fac0"
   },
-  "src/libultra/os/virtualtophysical.c": {
+  "src/n64/libultra/os/virtualtophysical.c": {
     "osVirtualToPhysical": "0x8007fed0"
   },
-  "src/libultra/vi/viblack.c": {
+  "src/n64/libultra/vi/viblack.c": {
     "osViBlack": "0x8008a2d0"
   },
-  "src/libultra/vi/vigetcontext.c": {
+  "src/n64/libultra/vi/vigetcontext.c": {
     "__osViGetCurrentContext": "0x80089ae0"
   },
-  "src/libultra/vi/visetevent.c": {
+  "src/n64/libultra/vi/visetevent.c": {
     "osViSetEvent": "0x80089af0"
   },
-  "src/libultra/vi/visetmode.c": {
+  "src/n64/libultra/vi/visetmode.c": {
     "osViSetMode": "0x80089b60"
   },
-  "src/libultra/vi/visety.c": {
+  "src/n64/libultra/vi/visety.c": {
     "osViSetYScale": "0x80089ec0"
   },
-  "src/libultra/vi/viswapbuf.c": {
+  "src/n64/libultra/vi/viswapbuf.c": {
     "osViSwapBuffer": "0x80089f20"
   },
-  "src/n64/interrupt.c": {
-    "__osDisableInt": "0x800750d0",
-    "__osRestoreInt": "0x80075108"
+  "src/n64/lighting.c": {
+    "InitializeSevenDirectionalLights": "0x8004e420"
+  },
+  "src/n64/localization.c": {
+    "ResolveLocalizedMenuText": "0x8005d840"
+  },
+  "src/n64/lzhuf.c": {
+    "DecompressLzhufRomStream": "0x80058574"
+  },
+  "src/n64/lzss.c": {
+    "DecompressLzssRomStream": "0x80058594"
+  },
+  "src/n64/matrix.c": {
+    "UnpackRspFixedMatrixToFloat": "0x80055854"
+  },
+  "src/n64/matrixmultiply.c": {
+    "MultiplyMatrices4x4AliasSafe": "0x80054c54"
+  },
+  "src/n64/matrixpack.c": {
+    "PackFloatMatrixToRspFixed": "0x80055644"
+  },
+  "src/n64/matrixrotate.c": {
+    "BuildXRotationMatrixDegrees": "0x8005472c",
+    "BuildYRotationMatrixDegrees": "0x800547dc",
+    "BuildZRotationMatrixDegrees": "0x8005488c"
+  },
+  "src/n64/matrixtranslate.c": {
+    "CopyMatrixWithAddedTranslation": "0x80054b64"
+  },
+  "src/n64/memory.c": {
+    "CompareMemoryBytes": "0x8005dc74",
+    "GetWorkHeapCursor": "0x8004d36c",
+    "RestoreHeapCheckpoint": "0x8004d32c",
+    "SaveHeapCheckpoint": "0x8004d314"
+  },
+  "src/n64/menu.c": {
+    "AdvanceMenuScreenCloseCountdowns": "0x8005f0a4",
+    "FocusMenuScreen": "0x8005e6f4",
+    "GetCurrentMenuScreen": "0x8005e8dc",
+    "GetFocusedMenuScreen": "0x8005e910",
+    "GetMenuLocalizationIdentifier": "0x8005d830",
+    "GetMenuScreenCount": "0x8005e80c",
+    "InitializeMenuFadeTransition": "0x8005f114",
+    "IsFrontendScreenClosing": "0x8005e7a4",
+    "IsMenuScreenPresent": "0x8005e754",
+    "RequestMenuScreenClose": "0x8005e690",
+    "SetMenuTransitionParameters": "0x8005f9f4"
+  },
+  "src/n64/menubackground.c": {
+    "DrawAnimatedMenuBackground": "0x800f1d70",
+    "InitializeAnimatedTriangleState": "0x800f09fc",
+    "ReleaseProceduralMenuBackground": "0x800f0f74",
+    "UpdateAnimatedTriangleState": "0x800f0a64"
+  },
+  "src/n64/menuentry.c": {
+    "GetSelectedMenuEntryIndex": "0x8006f1f8",
+    "ReleaseMenuEntryCallbacks": "0x8006f390",
+    "ScoreCardinalMenuCandidateDown": "0x800705fc",
+    "ScoreCardinalMenuCandidateLeft": "0x80070594",
+    "ScoreCardinalMenuCandidateRight": "0x8007052c",
+    "ScoreCardinalMenuCandidateUp": "0x80070664",
+    "ScoreMenuCandidateDownLeft": "0x800704b0",
+    "ScoreMenuCandidateDownRight": "0x80070434",
+    "ScoreMenuCandidateUpLeft": "0x800703b8",
+    "ScoreMenuCandidateUpRight": "0x8007033c",
+    "SelectMenuEntryByIndex": "0x8006f230"
+  },
+  "src/n64/menuhooks.c": {
+    "SkipFrontendStartupCleanup": "0x80060e98",
+    "SkipMenuFadeTransitionHook": "0x8005f14c",
+    "SkipPakOperationLayerCleanup": "0x8007094c",
+    "SkipPakOperationLayerInitialization": "0x80070944",
+    "SkipPakOperationLayerRendering": "0x80070b40",
+    "SkipTransientMessageCleanup": "0x80060b1c",
+    "SkipTransientMessageInitialization": "0x80060b14"
   },
   "src/n64/mfs.c": {
     "StoreByteThroughAlignedRamWord": "0x80075310",
@@ -892,6 +736,14 @@
   "src/n64/mfsread.c": {
     "BusyWaitIterations": "0x800751ac",
     "ReadMfsCmdReg": "0x80075170"
+  },
+  "src/n64/packedgeometry.c": {
+    "InitializePackedGeometryByteDecoder": "0x8004f830",
+    "ReadPackedGeometryDecodedByte": "0x8004f850",
+    "ReadPackedGeometryDecodedWord": "0x8004f870"
+  },
+  "src/n64/pathframe.c": {
+    "InterpolateTrackPathProbeFrame": "0x800a5760"
   },
   "src/n64/pibyte.c": {
     "ReadPiMappedByte": "0x800751f4",
@@ -905,8 +757,156 @@
   "src/n64/pibytefill.c": {
     "FillPiMappedMemoryBytes": "0x800755c4"
   },
+  "src/n64/pooledshots.c": {
+    "RenderPooledRacerShots": "0x800c2fe0"
+  },
+  "src/n64/portal.c": {
+    "UpdateTrackPortalEndpoint": "0x800d58d8"
+  },
+  "src/n64/presentation.c": {
+    "ReleaseResultNotificationPresentation": "0x800ee680",
+    "ReleaseResultOutcomePresentation": "0x800ee2b4",
+    "RenderResultOutcomePresentation": "0x800ee494",
+    "ReturnInactivePresentationStatus": "0x800f5e58",
+    "SkipTournamentBackgroundUpdate": "0x800f42dc"
+  },
+  "src/n64/racemodeselection.c": {
+    "ReleaseRaceModeSelectionMenu": "0x800dd2f8"
+  },
+  "src/n64/raceresults.c": {
+    "AdvanceRaceResultsSavePromptStage": "0x800ef5ec",
+    "FinishResultsCellText": "0x800eb920",
+    "ReleasePostRaceResultsScreen": "0x800e9fe8",
+    "ReleaseTournamentResultsScreen": "0x800eeda4"
+  },
+  "src/n64/racerflash.c": {
+    "SetRacerScreenFlash": "0x800f4820"
+  },
+  "src/n64/racermodel.c": {
+    "AttachPrimaryRacerModel_8004E340": "0x8004e340",
+    "AttachPrimaryRacerModel_8004E3B0": "0x8004e3b0",
+    "LoadPrimaryRacerModel_8004E380": "0x8004e380",
+    "LoadPrimaryRacerModel_8004E3F0": "0x8004e3f0"
+  },
+  "src/n64/racerweapon.c": {
+    "SelectRacerWeaponCode61": "0x800c6878",
+    "SetRacerPendingWeapon": "0x800c6870"
+  },
+  "src/n64/resource.c": {
+    "AllocatePermanentResourceBytes": "0x80061318",
+    "DecodeResourceIntoBuffer": "0x80061644",
+    "FreeMovableResourceHandle": "0x80061398",
+    "GetResourceDecodedSize": "0x80061628",
+    "GetResourceHandleAllocationSize": "0x800615fc",
+    "GetResourceHandlePointer": "0x800615dc",
+    "GetResourceHeapFreeSpaceStatistics": "0x80061580"
+  },
+  "src/n64/resourceinit.c": {
+    "InitializeMovableResourceHeap": "0x80061128"
+  },
+  "src/n64/resourcestream.c": {
+    "DrainResourceStreamTransfers": "0x80056d1c"
+  },
   "src/n64/romdma.c": {
     "LoadLzhufResourceToBuffer": "0x8004d714",
     "ReadRomDmaBlocking": "0x8004d128"
+  },
+  "src/n64/scene.c": {
+    "MoveSceneObjectSuccessors": "0x8009fc40",
+    "UpdateSceneObjectList": "0x8009f630"
+  },
+  "src/n64/sceneanimation.c": {
+    "PlaySceneAnimationSoundEvent": "0x800f8a50"
+  },
+  "src/n64/scenehooks.c": {
+    "SkipCameraFacingBillboardUpdate": "0x801019f4",
+    "SkipSceneAnimationSlotReuseCleanup": "0x800f8a48",
+    "SkipTrackCollisionHook": "0x800b1988",
+    "SkipWeaponFormationControllerRendering": "0x800c4dc4",
+    "UpdateReusableLensFlarePoolNoOp": "0x80100818"
+  },
+  "src/n64/sceneplaylist.c": {
+    "StopScenePlaylistSounds": "0x800da6bc"
+  },
+  "src/n64/sceneplaylistrelease.c": {
+    "ReleaseScenePlaylistPresentation": "0x800d7a68"
+  },
+  "src/n64/scorepickup.c": {
+    "RenderDroppedRacerScorePickup": "0x80104b18",
+    "RenderStaticScoreCollectible": "0x8010493c",
+    "ResetSharedScorePickupArtwork": "0x801045d8",
+    "UpdateStaticScoreCollectible": "0x80104914"
+  },
+  "src/n64/serialevent.c": {
+    "RunSerialEventRelayThread": "0x8004ddfc"
+  },
+  "src/n64/sound.c": {
+    "PlaySpatialSound": "0x8005a4e8",
+    "RequestMusicStop": "0x800591c0",
+    "RequestStopAllSoundEffects": "0x80059884",
+    "SetGeneralSoundEffectVolumeScale": "0x80059868",
+    "SetMusicMasterVolume": "0x800591fc"
+  },
+  "src/n64/soundslots.c": {
+    "ClearSoundEffectUserData": "0x800596f4",
+    "StopSoundEffectRequest": "0x800597e8"
+  },
+  "src/n64/spinningeffect.c": {
+    "AdvanceSpinningTrackEffect": "0x8010401c"
+  },
+  "src/n64/sprite.c": {
+    "BeginSpriteRendering": "0x80064ae8",
+    "EndSpriteRendering": "0x80064b28",
+    "RenderSpriteWithAxisScales": "0x80066038",
+    "RenderSpriteWithUniformScale": "0x80066078",
+    "UseSpriteTextureRectangleRendering": "0x80064b64",
+    "WriteInterfaceRenderMode": "0x80064c04"
+  },
+  "src/n64/standaloneanimation.c": {
+    "StopStandaloneSceneAnimationPlayback": "0x800f2058",
+    "UpdateStandaloneSceneAnimationPlayback": "0x800f20b0"
+  },
+  "src/n64/taskthread.c": {
+    "StartMenuTaskThread": "0x8005c714",
+    "StartRaceSimulationThread": "0x800538dc"
+  },
+  "src/n64/textentry.c": {
+    "InitializeTextEntryKeyboard": "0x800db1b8",
+    "ReleaseTextEntryKeyboard": "0x800db24c"
+  },
+  "src/n64/texturequad.c": {
+    "DrawPalettedTextureOrientedQuad": "0x800b9c80"
+  },
+  "src/n64/texturescroll.c": {
+    "AdvanceTrackEffectTextureScroll": "0x80105994",
+    "AdvanceTwoLayerDecorationScroll": "0x801043bc"
+  },
+  "src/n64/textureutil.c": {
+    "GetTextureDimensionPowerOfTwoExponent": "0x8004f8a8"
+  },
+  "src/n64/tournamentbracket.c": {
+    "AdvanceTournamentRosterEntrantCount": "0x800f4760",
+    "CollectTournamentBracketLeafEntrants": "0x800f22a0",
+    "LoadTournamentBracketBackgroundModel": "0x800f42a4",
+    "RefreshTournamentRosterMenuSelection": "0x800f47ac",
+    "ReleaseTournamentBracketScreen": "0x800f3680"
+  },
+  "src/n64/trackselection.c": {
+    "ReleaseTrackSelectionMenu": "0x800df938"
+  },
+  "src/n64/vehicleselection.c": {
+    "ReleaseVehicleSelectionScreen": "0x800e743c"
+  },
+  "src/n64/viewoverlay.c": {
+    "DrawFourViewportDividers": "0x8006a7f4",
+    "DrawHorizontalSplitAndLowerDivider": "0x8006aa68",
+    "DrawHorizontalViewportDivider": "0x8006a6a0",
+    "DrawVerticalSplitAndRightDivider": "0x8006a99c",
+    "DrawVerticalViewportDivider": "0x8006a748",
+    "MaskUnusedLowerRightViewport": "0x8006a8bc",
+    "SetCameraViewOverlayColor": "0x8006b184"
+  },
+  "src/n64/weapondisplacement.c": {
+    "CalculateWeaponAttachmentDisplacement": "0x800d1258"
   }
 }

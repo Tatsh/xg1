@@ -13,14 +13,25 @@ from split import make_segments
 
 
 class MatchingToolsTest(unittest.TestCase):
+  def test_shared_platform_and_sdk_draft_roots(self):
+    for root in ('src/common/drafts/', 'src/n64/drafts/',
+                 'src/common/libultra/drafts/', 'src/n64/libultra/drafts/'):
+      source = root + 'pending.c'
+      drafts = {source: {'function': 'Pending', 'address': '0x80002000'}}
+      self.assertEqual(classified_sources({}, drafts), {source})
+    for source in ('src/drafts/pending.c', 'src/libultra/drafts/pending.c',
+                   'src/n64/pending.c', 'src/common/pending.c'):
+      with self.assertRaises(ValueError):
+        classified_sources({}, {source: {'function': 'Pending', 'address': '0x80002000'}})
+
   def test_drafts_remain_separate_from_exact_sources(self):
     exact = {'src/common/exact.c': {'Exact': '0x80001000'}}
-    drafts = {'src/drafts/pending.c': {'function': 'Pending', 'address': '0x80002000'}}
+    drafts = {'src/n64/drafts/pending.c': {'function': 'Pending', 'address': '0x80002000'}}
     self.assertEqual(classified_sources(exact, drafts), set(exact) | set(drafts))
     for invalid in (
         {'src/common/exact.c': {'function': 'Pending', 'address': '0x80002000'}},
-        {'src/drafts/pending.c': {'function': 'Exact', 'address': '0x80002000'}},
-        {'src/drafts/pending.c': {'function': 'Pending', 'address': '0x80001000'}},
+        {'src/n64/drafts/pending.c': {'function': 'Exact', 'address': '0x80002000'}},
+        {'src/n64/drafts/pending.c': {'function': 'Pending', 'address': '0x80001000'}},
         {'src/common/pending.c': {'function': 'Pending', 'address': '0x80002000'}},
     ):
       with self.assertRaises(ValueError):

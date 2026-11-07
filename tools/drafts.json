@@ -1,50 +1,355 @@
 {
-  "src/drafts/animationmodel.c": {
-    "address": "0x800fa634",
-    "function": "RenderSceneAnimationResourceModel",
-    "rodata_address": "0x8009edd0"
-  },
-  "src/drafts/animationorientation.c": {
+  "src/common/drafts/animationorientation.c": {
     "address": "0x800f6818",
     "function": "UpdateSceneAnimationSlotOrientation",
     "rodata_address": "0x8009eb58"
   },
-  "src/drafts/areaexplosion.c": {
+  "src/n64/drafts/animationmodel.c": {
+    "address": "0x800fa634",
+    "function": "RenderSceneAnimationResourceModel",
+    "rodata_address": "0x8009edd0"
+  },
+  "src/n64/drafts/areaexplosion.c": {
     "address": "0x800b7300",
     "function": "RenderAreaExplosionWithDebris",
     "rodata_address": "0x8009c7b4"
   },
-  "src/drafts/artworkpanel.c": {
+  "src/n64/drafts/artworkpanel.c": {
     "address": "0x800e0b3c",
     "function": "RenderAnimatedMenuArtworkPanel",
     "rodata_address": "0x8009e2a8"
   },
-  "src/drafts/beamemitter.c": {
+  "src/n64/drafts/beamemitter.c": {
     "address": "0x800b4ca4",
     "function": "UpdateDeployableBeamEmitter",
     "rodata_address": "0x8009c2c8"
   },
-  "src/drafts/beamemitterrender.c": {
+  "src/n64/drafts/beamemitterrender.c": {
     "address": "0x800b5650",
     "function": "RenderDeployableBeamEmitter",
     "rodata_address": "0x8009c358"
   },
-  "src/drafts/chaseformation.c": {
+  "src/n64/drafts/chaseformation.c": {
     "address": "0x800ab8fc",
     "function": "UpdateSixRacerChaseFormation",
     "rodata_address": "0x8009bec8"
   },
-  "src/drafts/collisiontrail.c": {
+  "src/n64/drafts/collisiontrail.c": {
     "address": "0x800f568c",
     "function": "RenderRacerCollisionTrail",
     "rodata_address": "0x8009eae0"
   },
-  "src/drafts/controllersettings.c": {
+  "src/n64/drafts/controllersettings.c": {
     "address": "0x800e607c",
     "function": "DrawVehicleSelectionControllerSettings",
     "rodata_address": "0x8009e588"
   },
-  "src/drafts/cspmidimsg.c": {
+  "src/n64/drafts/fadingracestatus.c": {
+    "address": "0x800bd038",
+    "function": "DrawFadingRaceStatusPanel",
+    "rodata_address": "0x8009c9ac"
+  },
+  "src/n64/drafts/followcamera.c": {
+    "address": "0x800a2e38",
+    "function": "UpdateRacerFollowCamera",
+    "rodata_address": "0x8009b9f8"
+  },
+  "src/n64/drafts/fullracehud.c": {
+    "address": "0x800bfea0",
+    "function": "RenderFullViewportRaceHud",
+    "rodata_address": "0x8009cac0"
+  },
+  "src/n64/drafts/gamesaveread.c": {
+    "address": "0x80067710",
+    "function": "DeserializeGameSave",
+    "rodata_address": "0x8004c298"
+  },
+  "src/n64/drafts/gamescheduler.c": {
+    "address": "0x80053978",
+    "function": "RunGameTaskScheduler",
+    "rodata_address": "0x8004bb98"
+  },
+  "src/n64/drafts/lensflarerender.c": {
+    "address": "0x800ff98c",
+    "function": "RenderLensFlareSourceForView",
+    "rodata_address": "0x8009f07c"
+  },
+  "src/n64/drafts/levelresources.c": {
+    "address": "0x8004f954",
+    "function": "LoadLevelResources",
+    "rodata_address": "0x8004ba98"
+  },
+  "src/n64/drafts/lzhufdecode.c": {
+    "address": "0x80057698",
+    "function": "DecodeLzhufStream",
+    "rodata_address": "0x80095af8"
+  },
+  "src/n64/drafts/modecategory.c": {
+    "address": "0x800de0c0",
+    "function": "RenderModeCategoryPanel",
+    "rodata_address": "0x8009e220"
+  },
+  "src/n64/drafts/modeselection.c": {
+    "address": "0x800dd368",
+    "function": "UpdateRaceModeSelectionMenu",
+    "rodata_address": "0x8009e1ac"
+  },
+  "src/n64/drafts/playlistentry.c": {
+    "address": "0x800d982c",
+    "function": "RenderScenePlaylistEntry",
+    "rodata_address": "0x8009df5c"
+  },
+  "src/n64/drafts/playlistrender.c": {
+    "address": "0x800d9f30",
+    "function": "RenderScenePlaylistPresentation",
+    "rodata_address": "0x8009df74"
+  },
+  "src/n64/drafts/playlistsound.c": {
+    "address": "0x800da73c",
+    "function": "UpdateScenePlaylistSpatialSoundParameters",
+    "rodata_address": "0x8009df98"
+  },
+  "src/n64/drafts/pointlights.c": {
+    "address": "0x800a13e8",
+    "function": "SelectStrongestLocalPointLights",
+    "rodata_address": "0x8009b9e0"
+  },
+  "src/n64/drafts/pooledshotupdate.c": {
+    "address": "0x800c2618",
+    "function": "UpdatePooledRacerShots",
+    "rodata_address": "0x8009cc10"
+  },
+  "src/n64/drafts/portaltransit.c": {
+    "address": "0x800d5b00",
+    "function": "UpdatePortalTransitState",
+    "rodata_address": "0x8009de08"
+  },
+  "src/n64/drafts/postraceresults.c": {
+    "address": "0x800ec31c",
+    "function": "RenderPostRaceResultsScreen",
+    "rodata_address": "0x8009e7a8"
+  },
+  "src/n64/drafts/projectilerender.c": {
+    "address": "0x800c5f9c",
+    "function": "RenderRacerWeaponProjectile",
+    "rodata_address": "0x8009ce40"
+  },
+  "src/n64/drafts/raceconfiguration.c": {
+    "address": "0x80068360",
+    "function": "ConfigureRaceModeAndEntrants",
+    "rodata_address": "0x8004c298"
+  },
+  "src/n64/drafts/racehud.c": {
+    "address": "0x8006dc64",
+    "function": "RenderRaceHudForViewportLayout",
+    "rodata_address": "0x8004c480"
+  },
+  "src/n64/drafts/raceinit.c": {
+    "address": "0x80051c28",
+    "function": "InitializeRaceSession",
+    "rodata_address": "0x8004baf0"
+  },
+  "src/n64/drafts/raceprogressstrip.c": {
+    "address": "0x800beb40",
+    "function": "DrawRaceProgressStrip",
+    "rodata_address": "0x8009ca50"
+  },
+  "src/n64/drafts/racerai.c": {
+    "address": "0x800acca4",
+    "function": "GenerateRacerAiInput",
+    "rodata_address": "0x8009bf58"
+  },
+  "src/n64/drafts/racerimpact.c": {
+    "address": "0x800b3b44",
+    "function": "UpdateRacerImpactAndAreaField",
+    "rodata_address": "0x8009c270"
+  },
+  "src/n64/drafts/racerphysics.c": {
+    "address": "0x800a71a4",
+    "function": "UpdateRacerPhysicsAndControl",
+    "rodata_address": "0x8009bb9c"
+  },
+  "src/n64/drafts/racershadow.c": {
+    "address": "0x800d4174",
+    "function": "RenderRacerProjectedShadow",
+    "rodata_address": "0x8009dd18"
+  },
+  "src/n64/drafts/raceviewport.c": {
+    "address": "0x8006b1ac",
+    "function": "RenderRaceSceneViewport",
+    "rodata_address": "0x8004c430"
+  },
+  "src/n64/drafts/raceworker.c": {
+    "address": "0x800524e8",
+    "function": "RunRaceSimulationWorkerThread",
+    "rodata_address": "0x8004bb14"
+  },
+  "src/n64/drafts/resultscell.c": {
+    "address": "0x800eb0e0",
+    "function": "DrawAnimatedResultsCell",
+    "rodata_address": "0x8009e6f0"
+  },
+  "src/n64/drafts/resultsinit.c": {
+    "address": "0x800e87bc",
+    "function": "InitializePostRaceResultsScreen",
+    "rodata_address": "0x8009e6a8"
+  },
+  "src/n64/drafts/resultsmodel.c": {
+    "address": "0x800eb970",
+    "function": "RenderRotatingResultsModelPreview",
+    "rodata_address": "0x8009e74c"
+  },
+  "src/n64/drafts/resultsupdate.c": {
+    "address": "0x800ea33c",
+    "function": "UpdatePostRaceResultsScreen",
+    "rodata_address": "0x8009e694"
+  },
+  "src/n64/drafts/scaledglyph.c": {
+    "address": "0x8006202c",
+    "function": "DrawScaledFontGlyph",
+    "rodata_address": "0x0"
+  },
+  "src/n64/drafts/scaledsprite.c": {
+    "address": "0x80064c94",
+    "function": "RenderScaledTiledSpriteFrame",
+    "rodata_address": "0x8004c430"
+  },
+  "src/n64/drafts/scorepickupupdate.c": {
+    "address": "0x80104b48",
+    "function": "UpdateScorePickupState",
+    "rodata_address": "0x8009f288"
+  },
+  "src/n64/drafts/segmentcollision.c": {
+    "address": "0x800afb14",
+    "function": "ResolveSegmentAgainstTrackTriangleList",
+    "rodata_address": "0x8009c1d8"
+  },
+  "src/n64/drafts/selectionpanel.c": {
+    "address": "0x800e289c",
+    "function": "UpdateVehicleSelectionPanel",
+    "rodata_address": "0x8009e334"
+  },
+  "src/n64/drafts/selectionpanelrender.c": {
+    "address": "0x800e6a08",
+    "function": "RenderVehicleSelectionPanel",
+    "rodata_address": "0x8009e654"
+  },
+  "src/n64/drafts/shockwaveburst.c": {
+    "address": "0x800b8424",
+    "function": "RenderStaggeredShockwaveBurst",
+    "rodata_address": "0x8009c838"
+  },
+  "src/n64/drafts/shotdispatch.c": {
+    "address": "0x800c3d08",
+    "function": "DispatchRacerShotOperation",
+    "rodata_address": "0x8009cc88"
+  },
+  "src/n64/drafts/soundeffectupdate.c": {
+    "address": "0x80059898",
+    "function": "UpdateSoundEffectSlots",
+    "rodata_address": "0x8004bd28"
+  },
+  "src/n64/drafts/spinningblast.c": {
+    "address": "0x800b9244",
+    "function": "RenderSpinningAreaBlast",
+    "rodata_address": "0x8009c8b8"
+  },
+  "src/n64/drafts/tallracehud.c": {
+    "address": "0x800c0e14",
+    "function": "RenderTallSplitRaceHud",
+    "rodata_address": "0x8009cb30"
+  },
+  "src/n64/drafts/textentryupdate.c": {
+    "address": "0x800db480",
+    "function": "UpdateTextEntryDialog",
+    "rodata_address": "0x8009e0e8"
+  },
+  "src/n64/drafts/textentrywidget.c": {
+    "address": "0x800dc724",
+    "function": "HandleTextEntryFieldWidget",
+    "rodata_address": "0x8009e180"
+  },
+  "src/n64/drafts/textracehud.c": {
+    "address": "0x800c1c14",
+    "function": "DrawTextRaceHudAndOverlays",
+    "rodata_address": "0x8009cbc0"
+  },
+  "src/n64/drafts/tournamentresults.c": {
+    "address": "0x800eeebc",
+    "function": "RenderTournamentResultsScreen",
+    "rodata_address": "0x8009e8d4"
+  },
+  "src/n64/drafts/trackcollisiongeometry.c": {
+    "address": "0x800ae828",
+    "function": "TraverseTrackCollisionGeometry",
+    "rodata_address": "0x8009c1d8"
+  },
+  "src/n64/drafts/trackmotion.c": {
+    "address": "0x800ac38c",
+    "function": "IntegrateRacerTrackConstrainedMotion",
+    "rodata_address": "0x8009bf20"
+  },
+  "src/n64/drafts/trackpickup.c": {
+    "address": "0x800a01d8",
+    "function": "UpdateTrackPickup",
+    "rodata_address": "0x8009b8b0"
+  },
+  "src/n64/drafts/transitionpattern.c": {
+    "address": "0x800d8660",
+    "function": "RenderScreenTransitionPattern",
+    "rodata_address": "0x8009df38"
+  },
+  "src/n64/drafts/tripwire.c": {
+    "address": "0x800d2d5c",
+    "function": "UpdateTrackTripwireTrap",
+    "rodata_address": "0x8009dc80"
+  },
+  "src/n64/drafts/tripwirerender.c": {
+    "address": "0x800d37b0",
+    "function": "RenderTrackTripwireTrap",
+    "rodata_address": "0x8009dcf0"
+  },
+  "src/n64/drafts/twosidedcollision.c": {
+    "address": "0x800b090c",
+    "function": "TestTwoSidedTrackTriangleCrossings",
+    "rodata_address": "0x8009c1d8"
+  },
+  "src/n64/drafts/vehiclepreview.c": {
+    "address": "0x800e3b48",
+    "function": "RenderVehicleSelectionModelPreview",
+    "rodata_address": "0x8009e478"
+  },
+  "src/n64/drafts/wavingpanelmesh.c": {
+    "address": "0x800fcf8c",
+    "function": "RenderWavingPanelMesh",
+    "rodata_address": "0x8009ef48"
+  },
+  "src/n64/drafts/weaponcontrols.c": {
+    "address": "0x800b6320",
+    "function": "ProcessRacerWeaponControls",
+    "rodata_address": "0x8009c3b0"
+  },
+  "src/n64/drafts/weaponprojectile.c": {
+    "address": "0x800c5180",
+    "function": "UpdateRacerWeaponProjectile",
+    "rodata_address": "0x8009cde8"
+  },
+  "src/n64/drafts/weaponrender.c": {
+    "address": "0x800c93a4",
+    "function": "RenderRacerWeaponController",
+    "rodata_address": "0x8009d8ac"
+  },
+  "src/n64/drafts/weaponupdate.c": {
+    "address": "0x800c6978",
+    "function": "UpdateRacerWeaponController",
+    "rodata_address": "0x8009ce5c"
+  },
+  "src/n64/drafts/wideracehud.c": {
+    "address": "0x800c06e4",
+    "function": "RenderWideSplitRaceHud",
+    "rodata_address": "0x8009caf8"
+  },
+  "src/n64/libultra/drafts/audio/cspmidimsg.c": {
     "functions": {
       "HandleCompressedSequenceMidiMessage": "0x800815dc",
       "HandleCompressedSequencePlayerEvents": "0x80081e0c",
@@ -54,317 +359,12 @@
     "rodata_address": "0x8004c9c8",
     "text_address": "0x800813d0"
   },
-  "src/drafts/fadingracestatus.c": {
-    "address": "0x800bd038",
-    "function": "DrawFadingRaceStatusPanel",
-    "rodata_address": "0x8009c9ac"
-  },
-  "src/drafts/followcamera.c": {
-    "address": "0x800a2e38",
-    "function": "UpdateRacerFollowCamera",
-    "rodata_address": "0x8009b9f8"
-  },
-  "src/drafts/fullracehud.c": {
-    "address": "0x800bfea0",
-    "function": "RenderFullViewportRaceHud",
-    "rodata_address": "0x8009cac0"
-  },
-  "src/drafts/gamesaveread.c": {
-    "address": "0x80067710",
-    "function": "DeserializeGameSave",
-    "rodata_address": "0x8004c298"
-  },
-  "src/drafts/gamescheduler.c": {
-    "address": "0x80053978",
-    "function": "RunGameTaskScheduler",
-    "rodata_address": "0x8004bb98"
-  },
-  "src/drafts/lensflarerender.c": {
-    "address": "0x800ff98c",
-    "function": "RenderLensFlareSourceForView",
-    "rodata_address": "0x8009f07c"
-  },
-  "src/drafts/levelresources.c": {
-    "address": "0x8004f954",
-    "function": "LoadLevelResources",
-    "rodata_address": "0x8004ba98"
-  },
-  "src/drafts/lzhufdecode.c": {
-    "address": "0x80057698",
-    "function": "DecodeLzhufStream",
-    "rodata_address": "0x80095af8"
-  },
-  "src/drafts/modecategory.c": {
-    "address": "0x800de0c0",
-    "function": "RenderModeCategoryPanel",
-    "rodata_address": "0x8009e220"
-  },
-  "src/drafts/modeselection.c": {
-    "address": "0x800dd368",
-    "function": "UpdateRaceModeSelectionMenu",
-    "rodata_address": "0x8009e1ac"
-  },
-  "src/drafts/playlistentry.c": {
-    "address": "0x800d982c",
-    "function": "RenderScenePlaylistEntry",
-    "rodata_address": "0x8009df5c"
-  },
-  "src/drafts/playlistrender.c": {
-    "address": "0x800d9f30",
-    "function": "RenderScenePlaylistPresentation",
-    "rodata_address": "0x8009df74"
-  },
-  "src/drafts/playlistsound.c": {
-    "address": "0x800da73c",
-    "function": "UpdateScenePlaylistSpatialSoundParameters",
-    "rodata_address": "0x8009df98"
-  },
-  "src/drafts/pointlights.c": {
-    "address": "0x800a13e8",
-    "function": "SelectStrongestLocalPointLights",
-    "rodata_address": "0x8009b9e0"
-  },
-  "src/drafts/pooledshotupdate.c": {
-    "address": "0x800c2618",
-    "function": "UpdatePooledRacerShots",
-    "rodata_address": "0x8009cc10"
-  },
-  "src/drafts/portaltransit.c": {
-    "address": "0x800d5b00",
-    "function": "UpdatePortalTransitState",
-    "rodata_address": "0x8009de08"
-  },
-  "src/drafts/postraceresults.c": {
-    "address": "0x800ec31c",
-    "function": "RenderPostRaceResultsScreen",
-    "rodata_address": "0x8009e7a8"
-  },
-  "src/drafts/projectilerender.c": {
-    "address": "0x800c5f9c",
-    "function": "RenderRacerWeaponProjectile",
-    "rodata_address": "0x8009ce40"
-  },
-  "src/drafts/raceconfiguration.c": {
-    "address": "0x80068360",
-    "function": "ConfigureRaceModeAndEntrants",
-    "rodata_address": "0x8004c298"
-  },
-  "src/drafts/racehud.c": {
-    "address": "0x8006dc64",
-    "function": "RenderRaceHudForViewportLayout",
-    "rodata_address": "0x8004c480"
-  },
-  "src/drafts/raceinit.c": {
-    "address": "0x80051c28",
-    "function": "InitializeRaceSession",
-    "rodata_address": "0x8004baf0"
-  },
-  "src/drafts/raceprogressstrip.c": {
-    "address": "0x800beb40",
-    "function": "DrawRaceProgressStrip",
-    "rodata_address": "0x8009ca50"
-  },
-  "src/drafts/racerai.c": {
-    "address": "0x800acca4",
-    "function": "GenerateRacerAiInput",
-    "rodata_address": "0x8009bf58"
-  },
-  "src/drafts/racerimpact.c": {
-    "address": "0x800b3b44",
-    "function": "UpdateRacerImpactAndAreaField",
-    "rodata_address": "0x8009c270"
-  },
-  "src/drafts/racerphysics.c": {
-    "address": "0x800a71a4",
-    "function": "UpdateRacerPhysicsAndControl",
-    "rodata_address": "0x8009bb9c"
-  },
-  "src/drafts/racershadow.c": {
-    "address": "0x800d4174",
-    "function": "RenderRacerProjectedShadow",
-    "rodata_address": "0x8009dd18"
-  },
-  "src/drafts/raceviewport.c": {
-    "address": "0x8006b1ac",
-    "function": "RenderRaceSceneViewport",
-    "rodata_address": "0x8004c430"
-  },
-  "src/drafts/raceworker.c": {
-    "address": "0x800524e8",
-    "function": "RunRaceSimulationWorkerThread",
-    "rodata_address": "0x8004bb14"
-  },
-  "src/drafts/resultscell.c": {
-    "address": "0x800eb0e0",
-    "function": "DrawAnimatedResultsCell",
-    "rodata_address": "0x8009e6f0"
-  },
-  "src/drafts/resultsinit.c": {
-    "address": "0x800e87bc",
-    "function": "InitializePostRaceResultsScreen",
-    "rodata_address": "0x8009e6a8"
-  },
-  "src/drafts/resultsmodel.c": {
-    "address": "0x800eb970",
-    "function": "RenderRotatingResultsModelPreview",
-    "rodata_address": "0x8009e74c"
-  },
-  "src/drafts/resultsupdate.c": {
-    "address": "0x800ea33c",
-    "function": "UpdatePostRaceResultsScreen",
-    "rodata_address": "0x8009e694"
-  },
-  "src/drafts/scaledglyph.c": {
-    "address": "0x8006202c",
-    "function": "DrawScaledFontGlyph",
-    "rodata_address": "0x0"
-  },
-  "src/drafts/scaledsprite.c": {
-    "address": "0x80064c94",
-    "function": "RenderScaledTiledSpriteFrame",
-    "rodata_address": "0x8004c430"
-  },
-  "src/drafts/scorepickupupdate.c": {
-    "address": "0x80104b48",
-    "function": "UpdateScorePickupState",
-    "rodata_address": "0x8009f288"
-  },
-  "src/drafts/segmentcollision.c": {
-    "address": "0x800afb14",
-    "function": "ResolveSegmentAgainstTrackTriangleList",
-    "rodata_address": "0x8009c1d8"
-  },
-  "src/drafts/selectionpanel.c": {
-    "address": "0x800e289c",
-    "function": "UpdateVehicleSelectionPanel",
-    "rodata_address": "0x8009e334"
-  },
-  "src/drafts/selectionpanelrender.c": {
-    "address": "0x800e6a08",
-    "function": "RenderVehicleSelectionPanel",
-    "rodata_address": "0x8009e654"
-  },
-  "src/drafts/seqmidimsg.c": {
+  "src/n64/libultra/drafts/audio/seqmidimsg.c": {
     "functions": {
       "HandleStandardSequenceMidiMessage": "0x80082dec",
       "HandleStandardSequencePlayerEvents": "0x8008360c"
     },
     "rodata_address": "0x8004cc08",
     "text_address": "0x80082dec"
-  },
-  "src/drafts/shockwaveburst.c": {
-    "address": "0x800b8424",
-    "function": "RenderStaggeredShockwaveBurst",
-    "rodata_address": "0x8009c838"
-  },
-  "src/drafts/shotdispatch.c": {
-    "address": "0x800c3d08",
-    "function": "DispatchRacerShotOperation",
-    "rodata_address": "0x8009cc88"
-  },
-  "src/drafts/soundeffectupdate.c": {
-    "address": "0x80059898",
-    "function": "UpdateSoundEffectSlots",
-    "rodata_address": "0x8004bd28"
-  },
-  "src/drafts/spinningblast.c": {
-    "address": "0x800b9244",
-    "function": "RenderSpinningAreaBlast",
-    "rodata_address": "0x8009c8b8"
-  },
-  "src/drafts/tallracehud.c": {
-    "address": "0x800c0e14",
-    "function": "RenderTallSplitRaceHud",
-    "rodata_address": "0x8009cb30"
-  },
-  "src/drafts/textentryupdate.c": {
-    "address": "0x800db480",
-    "function": "UpdateTextEntryDialog",
-    "rodata_address": "0x8009e0e8"
-  },
-  "src/drafts/textentrywidget.c": {
-    "address": "0x800dc724",
-    "function": "HandleTextEntryFieldWidget",
-    "rodata_address": "0x8009e180"
-  },
-  "src/drafts/textracehud.c": {
-    "address": "0x800c1c14",
-    "function": "DrawTextRaceHudAndOverlays",
-    "rodata_address": "0x8009cbc0"
-  },
-  "src/drafts/tournamentresults.c": {
-    "address": "0x800eeebc",
-    "function": "RenderTournamentResultsScreen",
-    "rodata_address": "0x8009e8d4"
-  },
-  "src/drafts/trackcollisiongeometry.c": {
-    "address": "0x800ae828",
-    "function": "TraverseTrackCollisionGeometry",
-    "rodata_address": "0x8009c1d8"
-  },
-  "src/drafts/trackmotion.c": {
-    "address": "0x800ac38c",
-    "function": "IntegrateRacerTrackConstrainedMotion",
-    "rodata_address": "0x8009bf20"
-  },
-  "src/drafts/trackpickup.c": {
-    "address": "0x800a01d8",
-    "function": "UpdateTrackPickup",
-    "rodata_address": "0x8009b8b0"
-  },
-  "src/drafts/transitionpattern.c": {
-    "address": "0x800d8660",
-    "function": "RenderScreenTransitionPattern",
-    "rodata_address": "0x8009df38"
-  },
-  "src/drafts/tripwire.c": {
-    "address": "0x800d2d5c",
-    "function": "UpdateTrackTripwireTrap",
-    "rodata_address": "0x8009dc80"
-  },
-  "src/drafts/tripwirerender.c": {
-    "address": "0x800d37b0",
-    "function": "RenderTrackTripwireTrap",
-    "rodata_address": "0x8009dcf0"
-  },
-  "src/drafts/twosidedcollision.c": {
-    "address": "0x800b090c",
-    "function": "TestTwoSidedTrackTriangleCrossings",
-    "rodata_address": "0x8009c1d8"
-  },
-  "src/drafts/vehiclepreview.c": {
-    "address": "0x800e3b48",
-    "function": "RenderVehicleSelectionModelPreview",
-    "rodata_address": "0x8009e478"
-  },
-  "src/drafts/wavingpanelmesh.c": {
-    "address": "0x800fcf8c",
-    "function": "RenderWavingPanelMesh",
-    "rodata_address": "0x8009ef48"
-  },
-  "src/drafts/weaponcontrols.c": {
-    "address": "0x800b6320",
-    "function": "ProcessRacerWeaponControls",
-    "rodata_address": "0x8009c3b0"
-  },
-  "src/drafts/weaponprojectile.c": {
-    "address": "0x800c5180",
-    "function": "UpdateRacerWeaponProjectile",
-    "rodata_address": "0x8009cde8"
-  },
-  "src/drafts/weaponrender.c": {
-    "address": "0x800c93a4",
-    "function": "RenderRacerWeaponController",
-    "rodata_address": "0x8009d8ac"
-  },
-  "src/drafts/weaponupdate.c": {
-    "address": "0x800c6978",
-    "function": "UpdateRacerWeaponController",
-    "rodata_address": "0x8009ce5c"
-  },
-  "src/drafts/wideracehud.c": {
-    "address": "0x800c06e4",
-    "function": "RenderWideSplitRaceHud",
-    "rodata_address": "0x8009caf8"
   }
 }

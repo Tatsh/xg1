@@ -42,12 +42,13 @@ is never requested.
 Components below follow source locations. Unimplemented routines are not assigned
 a component from provisional function identifiers.
 
-| Component        | Implemented functions | Matching functions | Matching code bytes |
-| ---------------- | --------------------- | ------------------ | ------------------- |
-| Game code        | 199                   | 199                | 26,788              |
-| N64 platform     | 14                    | 14                 | 1,584               |
-| SDK (libultra)   | 187                   | 187                | 22,904              |
-| Partial C drafts | 76                    | 0                  | 0                   |
+| Component         | Implemented functions | Matching functions | Matching code bytes |
+| ----------------- | --------------------- | ------------------ | ------------------- |
+| Shared game code  | 24                    | 24                 | 2,056               |
+| N64 game/platform | 189                   | 189                | 26,316              |
+| SDK (shared)      | 20                    | 20                 | 1,636               |
+| SDK (N64)         | 167                   | 167                | 21,268              |
+| Partial C drafts  | 76                    | 0                  | 0                   |
 
 ## Parts
 

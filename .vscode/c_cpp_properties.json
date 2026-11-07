@@ -6,9 +6,13 @@
       "compilerPath": "mips64-libdragon-elf-gcc",
       "includePath": [
         "${workspaceFolder}/src",
+        "${workspaceFolder}/src/n64",
         "${workspaceFolder}/src/common",
-        "${workspaceFolder}/src/drafts",
-        "${workspaceFolder}/src/libultra/include"
+        "${workspaceFolder}/src/n64/drafts",
+        "${workspaceFolder}/src/common/drafts",
+        "${workspaceFolder}/src/n64/libultra/include",
+        "${workspaceFolder}/src/common/libultra/include",
+        "${workspaceFolder}/src/n64/libultra/drafts/audio"
       ],
       "intelliSenseMode": "linux-gcc-x86",
       "name": "N64"

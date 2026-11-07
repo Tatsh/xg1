@@ -102,12 +102,12 @@ class IdoProcedureTest(unittest.TestCase):
       score.unit_extents(self.elf(binary), self.entries)
 
   def test_unit_classification_rejects_duplicate_and_exact_functions(self):
-    source = 'src/drafts/unit.c'
+    source = 'src/n64/drafts/unit.c'
     draft = {'functions': self.entries}
     self.assertEqual(classified_sources({}, {source: draft}), {source})
     for exact, drafts in (
         ({'src/common/exact.c': {'public': '0x80002000'}}, {source: draft}),
-        ({}, {source: draft, 'src/drafts/other.c': {
+        ({}, {source: draft, 'src/n64/drafts/other.c': {
             'function': 'other', 'address': '0x80002000'}}),
         ({}, {source: {**draft, 'function': 'public'}}),
         ({}, {source: {'functions': {}}}),

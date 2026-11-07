@@ -1,11 +1,26 @@
 {
   "src/n64/racermodeldata.c": {
-    "g_adRacerModelAssetDescriptors": { "address": "0x8004b6e8", "size": 288 }
+    "g_adRacerModelAssetDescriptors": {
+      "address": "0x8004b6e8",
+      "size": 288
+    }
   },
   "src/n64/vehiclepreviewdata.c": {
-    "g_adVehiclePreviewScanPlanes": { "address": "0x8010d108", "size": 32 },
-    "g_adVehiclePreviewScanVertices": { "address": "0x8010d088", "size": 128 },
-    "g_adVehiclePreviewTexturedScanPlane": { "address": "0x8010d168", "size": 24 },
-    "g_adVehiclePreviewTexturedScanVertices": { "address": "0x8010d128", "size": 64 }
+    "g_adVehiclePreviewScanPlanes": {
+      "address": "0x8010d108",
+      "size": 32
+    },
+    "g_adVehiclePreviewScanVertices": {
+      "address": "0x8010d088",
+      "size": 128
+    },
+    "g_adVehiclePreviewTexturedScanPlane": {
+      "address": "0x8010d168",
+      "size": 24
+    },
+    "g_adVehiclePreviewTexturedScanVertices": {
+      "address": "0x8010d128",
+      "size": 64
+    }
   }
 }

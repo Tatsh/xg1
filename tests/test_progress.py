@@ -12,6 +12,18 @@ SPEC.loader.exec_module(progress)
 
 
 class ProgressReportTest(unittest.TestCase):
+  def test_shared_platform_and_sdk_draft_roots(self):
+    for root in ('src/common/drafts/', 'src/n64/drafts/',
+                 'src/common/libultra/drafts/', 'src/n64/libultra/drafts/'):
+      source = root + 'second.c'
+      drafts = progress.validate_drafts(self.inventory, {}, {
+          source: {'function': 'second', 'address': hex(self.address + 4)}})
+      self.assertEqual(drafts[self.address + 4]['source'], source)
+    for source in ('src/drafts/second.c', 'src/libultra/drafts/second.c'):
+      with self.assertRaises(ValueError):
+        progress.validate_drafts(self.inventory, {}, {
+            source: {'function': 'second', 'address': hex(self.address + 4)}})
+
   def setUp(self):
     self.address = 0x80050000
     self.inventory = [
@@ -62,8 +74,8 @@ class ProgressReportTest(unittest.TestCase):
                 for item in inventory}
     matched = progress.validate(inventory, self.matched, self.manifest, metadata)
     manifest = {
-        'src/drafts/second.c': {'address': hex(self.address + 4), 'function': 'second'},
-        'src/drafts/fourth.c': {'address': hex(self.address + 0x10000), 'function': 'fourth'},
+        'src/n64/drafts/second.c': {'address': hex(self.address + 4), 'function': 'second'},
+        'src/n64/drafts/fourth.c': {'address': hex(self.address + 0x10000), 'function': 'fourth'},
     }
     drafts = progress.validate_drafts(inventory, matched, manifest)
     scratch = ROOT / '.wiswa-ci/tmp'
@@ -84,7 +96,7 @@ class ProgressReportTest(unittest.TestCase):
       self.assertIn('1/1 (100.00%) routines', other)
       self.assertIn('0 of 1 routines match every original byte.', other)
       self.assertIn('🟡 C draft', part)
-      self.assertIn('[src/drafts/second.c](../src/drafts/second.c)', part)
+      self.assertIn('[src/n64/drafts/second.c](../src/n64/drafts/second.c)', part)
       self.assertLess(part.index('`third`'), part.index('`second`'))
       self.assertLess(part.index('`second`'), part.index('`first`'))
 
@@ -93,29 +105,29 @@ class ProgressReportTest(unittest.TestCase):
     entry = {'address': hex(self.address + 4), 'function': 'second'}
     with self.assertRaisesRegex(ValueError, 'Duplicate'):
       progress.validate_drafts(self.inventory, matched, {
-          'src/drafts/second.c': entry, 'src/drafts/duplicate.c': entry})
+          'src/n64/drafts/second.c': entry, 'src/n64/drafts/duplicate.c': entry})
     with self.assertRaisesRegex(ValueError, 'Duplicate'):
       progress.validate_drafts(self.inventory, matched, {
-          'src/drafts/first.c': {'address': hex(self.address), 'function': 'first'}})
+          'src/n64/drafts/first.c': {'address': hex(self.address), 'function': 'first'}})
     with self.assertRaisesRegex(ValueError, 'identity'):
       progress.validate_drafts(self.inventory, matched, {
-          'src/drafts/second.c': {**entry, 'function': 'wrong'}})
+          'src/n64/drafts/second.c': {**entry, 'function': 'wrong'}})
     with self.assertRaisesRegex(ValueError, 'identity'):
       progress.validate_drafts(self.inventory, matched, {
-          'src/drafts/second.c': {**entry, 'address': hex(self.address + 8)}})
+          'src/n64/drafts/second.c': {**entry, 'address': hex(self.address + 8)}})
     with self.assertRaisesRegex(ValueError, 'requires a source'):
       progress.validate_drafts(self.inventory, matched, {'src/common/second.c': entry})
 
   def test_compilation_unit_counts_each_function_without_exact_bytes(self):
     drafts = progress.validate_drafts(self.inventory, {}, {
-        'src/drafts/unit.c': {'functions': {
+        'src/n64/drafts/unit.c': {'functions': {
             'first': hex(self.address), 'second': hex(self.address + 4)}}})
     self.assertEqual(set(drafts), {self.address, self.address + 4})
     self.assertEqual(drafts[self.address]['function'], 'first')
     self.assertEqual(drafts[self.address + 4]['function'], 'second')
     with self.assertRaisesRegex(ValueError, 'Duplicate'):
       progress.validate_drafts(self.inventory, {}, {
-          'src/drafts/unit.c': {'functions': {
+          'src/n64/drafts/unit.c': {'functions': {
               'first': hex(self.address), 'second': hex(self.address)}}})
 
   def test_stale_metadata_and_matching_sizes_fail(self):

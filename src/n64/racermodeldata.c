@@ -1,4 +1,4 @@
-#include "common/racermodel.h"
+#include "n64/racermodel.h"
 
 RomAssetDescriptor g_adRacerModelAssetDescriptors[RACER_MODEL_ASSET_COUNT] = {
     {0x00092f70, 0x7010, 0, RACER_MODEL_SEGMENT},

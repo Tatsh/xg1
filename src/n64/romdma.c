@@ -1,7 +1,7 @@
 #include "romdma.h"
 
-#include "common/lzhuf.h"
-#include "common/resource.h"
+#include "n64/lzhuf.h"
+#include "n64/resource.h"
 
 enum { LZHUF_SIZE_DMA_BYTES = 16 };
 
