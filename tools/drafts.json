@@ -59,6 +59,11 @@
     "function": "UpdateRacerFollowCamera",
     "rodata_address": "0x8009b9f8"
   },
+  "src/n64/drafts/framebuffertiles.c": {
+    "address": "0x800ef808",
+    "function": "RenderFramebufferTileTransition",
+    "rodata_address": "0x8009e8e0"
+  },
   "src/n64/drafts/fullracehud.c": {
     "address": "0x800bfea0",
     "function": "RenderFullViewportRaceHud",

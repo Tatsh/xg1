@@ -251,6 +251,21 @@ typedef struct {
 #define G_MAXFBZ 0x3fff
 #define GPACK_ZDZ(z, dz) ((z) << 2 | (dz))
 #define G_SETCIMG 0xff
+/** RDP opcode for the depth-image address command. */
+#define G_SETZIMG 0xfe
+
+/**
+ * Set the RDP depth-image address.
+ * @param packet Writable graphics command pointer, evaluated once.
+ * @param image Depth-image address in the RDP address space.
+ */
+#define gDPSetDepthImage(packet, image)                                                            \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = (u32)G_SETZIMG << 24;                                                       \
+        _g->words.w1 = (u32)(unsigned long)(image);                                                \
+    }
+
 #define gDPSetColorImage(packet, format, size, width, image)                                       \
     {                                                                                              \
         Gfx *_g = (packet);                                                                        \

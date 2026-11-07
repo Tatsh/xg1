@@ -123,6 +123,7 @@ followcamera
 fontheight
 foxundermoon
 fpcsr
+framebuffertiles
 framebuffertransition
 freeparam
 frontendexit
@@ -405,6 +406,7 @@ settilesize
 settimer
 settimerintr
 settimg
+setzimg
 sgidefs
 shellcheck
 shellformat

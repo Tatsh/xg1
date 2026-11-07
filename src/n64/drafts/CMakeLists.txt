@@ -71,6 +71,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   collisiontrail.c
   fadingracestatus.c
   followcamera.c
+  framebuffertiles.c
   rearradar.c
   fullracehud.c
   gamescheduler.c

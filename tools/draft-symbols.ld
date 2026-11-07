@@ -872,3 +872,6 @@ PROVIDE(g_sRaceModeSelectionScreen = 0x8010c4a0);
 PROVIDE(AdvanceProceduralMenuPatterns = 0x800f0ff0);
 PROVIDE(g_szPrintfSpaces = 0x8009b818);
 PROVIDE(g_szPrintfZeros = 0x8009b83c);
+PROVIDE(g_aavFramebufferTransitionVertices = 0x801807d0);
+PROVIDE(g_sMenuPerspectiveViewProjection = 0x801630a8);
+PROVIDE(g_wMenuPerspectiveNormalization = 0x80175fd0);
