@@ -503,3 +503,4 @@ PROVIDE(g_dSpatialSoundPitchMinimum = 0x8004bdb0);
 PROVIDE(g_flSpatialSoundPitchMinimum = 0x8004bdb8);
 PROVIDE(g_flSpatialSoundPanScale = 0x8004bdbc);
 PROVIDE(g_flSpatialSoundPanMaximum = 0x8004bdc0);
+PROVIDE(g_adMenuOrthographicProjection = 0x8016a138);

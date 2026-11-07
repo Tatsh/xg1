@@ -100,7 +100,7 @@ void RenderLensFlareSourceForView(LensFlareSource *source, s32 viewIndex, s32 *i
                 PackFloatMatrixToRspFixed(
                     transform, &g_pSceneMatrixBuffer[g_nSceneMatrixCount][g_nViewportMatrixBank]);
                 gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                          &g_sMenuOrthographicProjection,
+                          &g_adMenuOrthographicProjection,
                           G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_PUSH);
                 gSPMatrix(g_pGraphicsCommandWriteCursor++,
                           &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][g_nViewportMatrixBank],

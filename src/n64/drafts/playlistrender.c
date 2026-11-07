@@ -58,7 +58,7 @@ void RenderScenePlaylistPresentation(void) {
         secondOffset = secondOffset >= 0.0f ? secondOffset : 0.0f;
         secondOffset = secondOffset * secondOffset * secondOffset * PLAYLIST_TEXT_CUBIC_SCALE;
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                  &g_sMenuOrthographicProjection,
+                  &g_adMenuOrthographicProjection,
                   G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
                   &g_sMenuIdentityMatrix,
@@ -101,7 +101,7 @@ void RenderScenePlaylistPresentation(void) {
         pair += pair == PLAYLIST_TEXT_SKIPPED_PAIR;
         alpha = MAX(MIN(TEXT_FADE(phase), PLAYLIST_TEXT_OPAQUE), 0);
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                  &g_sMenuOrthographicProjection,
+                  &g_adMenuOrthographicProjection,
                   G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
                   &g_sMenuIdentityMatrix,

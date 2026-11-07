@@ -755,6 +755,9 @@
   "src/n64/multipartmodel.c": {
     "RenderSceneAnimationMultipartModel": "0x800f9c60"
   },
+  "src/n64/orientedquad.c": {
+    "DrawCi8TextureOrientedQuad": "0x800b9d5c"
+  },
   "src/n64/packedgeometry.c": {
     "InitializePackedGeometryByteDecoder": "0x8004f830",
     "ReadPackedGeometryDecodedByte": "0x8004f850",

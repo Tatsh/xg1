@@ -184,7 +184,7 @@ void DrawRaceProgressStrip(RacerPhysicsStateCandidate *racer,
     g_pAlternateDisplayListCursor =
         (Gfx *)((Vtx *)g_pAlternateDisplayListCursor + PROGRESS_STRIP_VERTICES);
     gSPMatrix(g_pGraphicsCommandWriteCursor++,
-              &g_sMenuOrthographicProjection,
+              &g_adMenuOrthographicProjection,
               G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_PUSH);
     gSPMatrix(g_pGraphicsCommandWriteCursor++,
               &g_sMenuIdentityMatrix,

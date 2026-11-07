@@ -91,7 +91,7 @@ void DrawTrackTurnDirectionIndicator(RaceViewportCameraCandidate *camera,
         PackFloatMatrixToRspFixed(
             rotation, &g_pSceneMatrixBuffer[g_nSceneMatrixCount][g_nViewportMatrixBank]);
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                  &g_sMenuOrthographicProjection,
+                  &g_adMenuOrthographicProjection,
                   G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
                   &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][g_nViewportMatrixBank],

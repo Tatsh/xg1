@@ -1,6 +1,7 @@
 #ifndef XG1_WEAPONRENDER_DRAFT_H
 #define XG1_WEAPONRENDER_DRAFT_H
 
+#include "n64/matrix.h"
 #include "weaponrender_types.h"
 
 /** @ghidraAddress USA: 0x8012a428 */
@@ -506,10 +507,6 @@ extern const f64 g_dWeaponRotatingBeamCenterGlowY;
 
 /** @ghidraAddress USA: 0x8005493c */
 extern void BuildClockwiseEulerZYXRotationMatrix(f32 matrix[4][4], f32 x, f32 y, f32 z);
-
-/** @ghidraAddress USA: 0x800560bc */
-extern void BuildDirectionUpOrientationMatrixF(
-    f32 matrix[4][4], f32 directionX, f32 directionY, f32 directionZ, f32 upX, f32 upY, f32 upZ);
 
 /** @ghidraAddress USA: 0x800c93a4 */
 void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,

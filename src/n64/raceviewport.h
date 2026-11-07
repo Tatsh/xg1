@@ -30,6 +30,11 @@ typedef struct {
  */
 extern s32 g_nSplitScreenLayout;
 
+/** Current graphics matrix bank, zero or one, shared by viewport and HUD rendering.
+ * @ghidraAddress USA: 0x80095690
+ */
+extern s32 g_nViewportMatrixBank;
+
 /**
  * Screen rectangles and projected-coordinate parameters for at least four viewports.
  * Unused entries preserve their previous values when the layout changes.

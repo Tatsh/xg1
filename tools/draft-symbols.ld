@@ -644,7 +644,6 @@ PROVIDE(g_nPostRaceMenuOpacity = 0x8017ab44);
 PROVIDE(g_nPostRaceSpriteOpacity = 0x8017ab40);
 PROVIDE(g_nPostRacePasswordVisible = 0x8017aad4);
 PROVIDE(g_nMenuWorkerFrameCounter = 0x80095f44);
-PROVIDE(g_sMenuOrthographicProjection = 0x8016a138);
 PROVIDE(g_sMenuIdentityMatrix = 0x801630e8);
 PROVIDE(g_dwMenuWidgetDefaultTextColorRgb = 0x8016a500);
 PROVIDE(g_dwMenuWidgetSecondaryTextColorRgb = 0x80175390);

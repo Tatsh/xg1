@@ -22,7 +22,7 @@ void DrawTrackHighScorePreview(s32 trackIndex, s32 opacity, s32 stationary) {
         tipY = TRACK_PREVIEW_THIRD_TIP_Y;
     }
     gSPMatrix(g_pGraphicsCommandWriteCursor++,
-              &g_sMenuOrthographicProjection,
+              &g_adMenuOrthographicProjection,
               G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
     gSPMatrix(g_pGraphicsCommandWriteCursor++,
               &g_sMenuIdentityMatrix,

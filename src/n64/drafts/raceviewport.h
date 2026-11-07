@@ -50,11 +50,6 @@ typedef struct {
  */
 extern RaceViewportCameraCandidate g_adRaceViewportCameras[];
 /**
- * Current graphics bank, zero or one.
- * @ghidraAddress USA: 0x80095690
- */
-extern s32 g_nViewportMatrixBank;
-/**
  * Shared fixed-point identity transformation.
  * @ghidraAddress USA: 0x8015d730
  */

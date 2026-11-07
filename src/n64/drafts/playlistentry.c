@@ -29,7 +29,7 @@ void RenderScenePlaylistEntry(SceneAnimationState *animation,
             gSPTexture(g_pGraphicsCommandWriteCursor++, 0xffff, 0xffff, 0, G_TX_RENDERTILE, G_ON);
             gSPClearGeometryMode(g_pGraphicsCommandWriteCursor++, G_FOG | G_LIGHTING);
             gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                      &g_sMenuOrthographicProjection,
+                      &g_adMenuOrthographicProjection,
                       G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
             gSPMatrix(g_pGraphicsCommandWriteCursor++,
                       &g_sMenuIdentityMatrix,
@@ -116,7 +116,7 @@ void RenderScenePlaylistEntry(SceneAnimationState *animation,
             gSPTexture(g_pGraphicsCommandWriteCursor++, 0xffff, 0xffff, 0, G_TX_RENDERTILE, G_ON);
             gSPClearGeometryMode(g_pGraphicsCommandWriteCursor++, G_FOG | G_LIGHTING);
             gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                      &g_sMenuOrthographicProjection,
+                      &g_adMenuOrthographicProjection,
                       G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
             gSPMatrix(g_pGraphicsCommandWriteCursor++,
                       &g_sMenuIdentityMatrix,

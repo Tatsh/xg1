@@ -17,7 +17,7 @@ void RenderProceduralMenuBackground(s32 red, s32 green, s32 blue, s32 opacity) {
     gDPSetCycleType(g_pGraphicsCommandWriteCursor++, G_CYC_1CYCLE);
     gDPSetTextureLUT(g_pGraphicsCommandWriteCursor++, G_TT_RGBA16);
     gSPMatrix(g_pGraphicsCommandWriteCursor++,
-              osVirtualToPhysical(&g_sMenuOrthographicProjection),
+              osVirtualToPhysical(&g_adMenuOrthographicProjection),
               G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
     gSPMatrix(g_pGraphicsCommandWriteCursor++,
               osVirtualToPhysical(&g_sMenuIdentityMatrix),

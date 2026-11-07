@@ -269,7 +269,7 @@ void RenderScreenTransitionPattern(s32 red, s32 green, s32 blue) {
         break;
     case TRANSITION_DIAGONAL_CORNERS:
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                  &g_sMenuOrthographicProjection,
+                  &g_adMenuOrthographicProjection,
                   G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
                   &g_sMenuIdentityMatrix,
@@ -282,7 +282,7 @@ void RenderScreenTransitionPattern(s32 red, s32 green, s32 blue) {
         break;
     case TRANSITION_DIAGONAL_FIRST_CORNER:
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                  &g_sMenuOrthographicProjection,
+                  &g_adMenuOrthographicProjection,
                   G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
                   &g_sMenuIdentityMatrix,
@@ -307,7 +307,7 @@ void RenderScreenTransitionPattern(s32 red, s32 green, s32 blue) {
         break;
     case TRANSITION_DIAGONAL_SECOND_CORNER:
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                  &g_sMenuOrthographicProjection,
+                  &g_adMenuOrthographicProjection,
                   G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
                   &g_sMenuIdentityMatrix,

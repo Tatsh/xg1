@@ -287,6 +287,7 @@ objdump
 offscreen
 opponentmarkers
 orderedanimation
+orientedquad
 packedgeometry
 paletted
 pathframe
