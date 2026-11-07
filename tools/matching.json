@@ -494,6 +494,9 @@
   "src/n64/libultra/io/idchecksum.c": {
     "__osIdCheckSum": "0x8008ba3c"
   },
+  "src/n64/libultra/io/leointerrupt.c": {
+    "__osLeoInterrupt": "0x80090810"
+  },
   "src/n64/libultra/io/pfschecker.c": {
     "osPfsChecker": "0x8008ed30"
   },

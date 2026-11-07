@@ -12,6 +12,7 @@ xg1_add_ido_sources(xg1_n64_libultra_io
   contpackrequest.c
   contdatacrc.c
   idchecksum.c
+  leointerrupt.c
   contstartquery.c
   pfsselectbank.c
   picreateaccessqueue.c

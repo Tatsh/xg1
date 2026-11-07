@@ -14,6 +14,7 @@ animationorientation
 areaexplosion
 argn
 artworkpanel
+asic
 auxbusnew
 auxbuspull
 badvaddr
@@ -170,6 +171,7 @@ ldiv
 lensflare
 lensflarerender
 leodiskinit
+leointerrupt
 leoresume
 levelgeometry
 levelresources
