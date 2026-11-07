@@ -89,6 +89,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   pointlights.c
   preparedtext.c
   pooledshotupdate.c
+  portalmembrane.c
   portaltransit.c
   postraceresults.c
   racerai.c

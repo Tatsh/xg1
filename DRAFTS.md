@@ -43,6 +43,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateScenePlaylistSpatialSoundParameters](src/n64/drafts/playlistsound.c)        | `0x800da73c` | 91.23%              | 1980           | 1968           | No          |
 | [SelectStrongestLocalPointLights](src/n64/drafts/pointlights.c)                    | `0x800a13e8` | 93.74%              | 2252           | 2240           | No          |
 | [UpdatePooledRacerShots](src/n64/drafts/pooledshotupdate.c)                        | `0x800c2618` | 91.76%              | 2504           | 2512           | No          |
+| [RenderPortalMembrane](src/n64/drafts/portalmembrane.c)                            | `0x800d6918` | 90.26%              | 1612           | 1640           | No          |
 | [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                         | `0x800d5b00` | 90.70%              | 3440           | 3476           | No          |
 | [RenderPostRaceResultsScreen](src/n64/drafts/postraceresults.c)                    | `0x800ec31c` | 90.28%              | 7888           | 7800           | No          |
 | [RenderPreparedTextLine](src/n64/drafts/preparedtext.c)                            | `0x80063820` | 91.48%              | 1624           | 1644           | No          |

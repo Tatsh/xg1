@@ -84,6 +84,12 @@ typedef struct {
     Light l[1];
 } Lights1;
 
+/** Ambient colour and two directional lights in the RSP memory format. */
+typedef struct {
+    Ambient a;  /*!< Ambient RGB and its duplicate, in an eight-byte slot. */
+    Light l[2]; /*!< Two directional RGB and signed normal records, sixteen bytes each. */
+} Lights2;
+
 typedef struct {
     Ambient a;
     Light l[NUMLIGHTS_7];
