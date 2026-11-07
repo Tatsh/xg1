@@ -18,6 +18,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | Function                                                                           | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ---------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)    | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
+| [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                      | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)               | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
 | [RenderAreaExplosionWithDebris](src/n64/drafts/areaexplosion.c)                    | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
 | [RenderAnimatedMenuArtworkPanel](src/n64/drafts/artworkpanel.c)                    | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
@@ -120,12 +121,12 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleCompressedSequencePlayerEvents](src/n64/libultra/drafts/audio/cspmidimsg.c) | `0x80081e0c` | 94.38%              | 1556           | 1536           | No          |
 | [HandleCompressedSequenceTempoEvent](src/n64/libultra/drafts/audio/cspmidimsg.c)   | `0x8008140c` | 94.40%              | 464            | 452            | No          |
 | [SetSequencePlayerTempo](src/n64/libultra/drafts/audio/cspmidimsg.c)               | `0x800813d0` | 99.23%              | 52             | 52             | No          |
-| [HandleStandardSequenceMidiMessage](src/n64/libultra/drafts/audio/seqmidimsg.c)    | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |
-| [HandleStandardSequencePlayerEvents](src/n64/libultra/drafts/audio/seqmidimsg.c)   | `0x8008360c` | 92.01%              | 1572           | 1556           | No          |
 | [AppendEnvelopeMixCommands](src/n64/libultra/drafts/audio/envmixer.c)              | `0x80086ea4` | 96.45%              | 664            | 664            | No          |
 | [CalculateEnvelopeRateFixed16](src/n64/libultra/drafts/audio/envmixer.c)           | `0x80086cd4` | 80.60%              | 464            | 428            | No          |
 | [ScaleEnvelopeGainForSamples](src/n64/libultra/drafts/audio/envmixer.c)            | `0x8008713c` | 100.00%             | 176            | 176            | Yes         |
 | [alEnvmixerPull](src/n64/libultra/drafts/audio/envmixer.c)                         | `0x800871ec` | 91.42%              | 1352           | 1356           | No          |
+| [HandleStandardSequenceMidiMessage](src/n64/libultra/drafts/audio/seqmidimsg.c)    | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |
+| [HandleStandardSequencePlayerEvents](src/n64/libultra/drafts/audio/seqmidimsg.c)   | `0x8008360c` | 92.01%              | 1572           | 1556           | No          |
 | [HandleSoundPlayerEvent](src/n64/libultra/drafts/audio/sndplayer.c)                | `0x800845d4` | 100.00%             | 8              | 8              | Yes         |
 | [ProcessSoundPlayerEvents](src/n64/libultra/drafts/audio/sndplayer.c)              | `0x800845dc` | 94.44%              | 1352           | 1364           | No          |
 | [RemoveAudioEventsForVoice](src/n64/libultra/drafts/audio/sndplayer.c)             | `0x80084550` | 100.00%             | 124            | 124            | Yes         |

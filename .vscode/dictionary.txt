@@ -9,6 +9,7 @@ aisetnextbuf
 alcs
 allocparam
 alphadither
+animationcamera
 animationmodel
 animationorientation
 areaexplosion
