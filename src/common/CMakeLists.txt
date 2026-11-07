@@ -1,0 +1,38 @@
+add_library(xg1_common STATIC
+  bezierbuild.c
+  checksum.c
+  memfill.c
+  memorymove.c
+  random.c
+  randomnext.c
+  stringutil.c
+  vector.c
+  vectordouble.c
+  wideformat.c
+  widestring.c)
+target_link_libraries(xg1_common PRIVATE xg1_options)
+set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_common)
+
+if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(
+    bezierbuild.c
+    PROPERTIES
+      COMPILE_OPTIONS "-mcpu=r4000")
+  set_source_files_properties(
+    wideformat.c
+    randomnext.c
+    PROPERTIES
+      COMPILE_OPTIONS "-fforce-addr;-Wa,-O2")
+  set_source_files_properties(
+    vector.c
+    PROPERTIES
+      COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(
+    vectordouble.c
+    PROPERTIES
+      COMPILE_OPTIONS "-ffast-math;-fno-delayed-branch")
+endif()
+
+add_subdirectory(drafts)
+
+add_subdirectory(libultra)

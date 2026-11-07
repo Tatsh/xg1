@@ -1,0 +1,48 @@
+add_library(xg1_n64_libultra_gu STATIC)
+target_link_libraries(xg1_n64_libultra_gu PRIVATE xg1_options)
+set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_gu)
+
+if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(
+    coss.c
+    mtxcatl.c
+    mtxident.c
+    sins.c
+    mtxxfml.c
+    PROPERTIES
+      XG1_IDO_OPTIMIZATION "-O2")
+  set_source_files_properties(
+    align.c
+    lookat.c
+    ortho.c
+    lookatreflect.c
+    perspective.c
+    position.c
+    rotate.c
+    rotaterpy.c
+    scale.c
+    PROPERTIES
+      XG1_IDO_OPTIMIZATION "-O3")
+  set_source_files_properties(
+    mtxf2l.c
+    PROPERTIES
+      XG1_IDO_OPTIMIZATION "-O3"
+      XG1_IDO_OPTIONS "-Wab,-r4300_mul")
+endif()
+
+xg1_add_ido_sources(xg1_n64_libultra_gu
+  align.c
+  coss.c
+  lookat.c
+  lookatreflect.c
+  mtxcatl.c
+  mtxident.c
+  mtxf2l.c
+  mtxxfml.c
+  ortho.c
+  perspective.c
+  position.c
+  rotate.c
+  rotaterpy.c
+  scale.c
+  sins.c)

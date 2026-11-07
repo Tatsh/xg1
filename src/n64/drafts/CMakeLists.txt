@@ -1,0 +1,126 @@
+add_library(xg1_n64_drafts STATIC)
+target_link_libraries(xg1_n64_drafts PRIVATE xg1_options)
+set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_drafts)
+
+if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(
+    wideracehud.c
+    tallracehud.c
+    lzhufdecode.c
+    PROPERTIES
+      COMPILE_OPTIONS "-fno-force-addr")
+  set_source_files_properties(
+    lensflarerender.c
+    PROPERTIES
+      COMPILE_OPTIONS "-fno-expensive-optimizations")
+  set_source_files_properties(
+    controllersettings.c
+    modecategory.c
+    PROPERTIES
+      COMPILE_OPTIONS "-fno-strength-reduce")
+  set_source_files_properties(
+    segmentcollision.c
+    PROPERTIES
+      COMPILE_OPTIONS "-fno-cse-skip-blocks")
+  set_source_files_properties(
+    gamescheduler.c
+    PROPERTIES
+      COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
+  set_source_files_properties(
+    followcamera.c
+    playlistsound.c
+    racerai.c
+    racerphysics.c
+    shotdispatch.c
+    soundeffectupdate.c
+    raceviewport.c
+    scorepickupupdate.c
+    weaponupdate.c
+    weaponprojectile.c
+    beamemitter.c
+    pointlights.c
+    pooledshotupdate.c
+    portaltransit.c
+    chaseformation.c
+    trackpickup.c
+    tripwire.c
+    racerimpact.c
+    racershadow.c
+    PROPERTIES
+      COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(
+    textracehud.c
+    PROPERTIES
+      COMPILE_OPTIONS "-ffast-math;-fno-expensive-optimizations")
+endif()
+
+xg1_add_sn64_sources(xg1_n64_drafts
+  animationmodel.c
+  areaexplosion.c
+  artworkpanel.c
+  beamemitter.c
+  beamemitterrender.c
+  chaseformation.c
+  controllersettings.c
+  collisiontrail.c
+  fadingracestatus.c
+  followcamera.c
+  fullracehud.c
+  gamescheduler.c
+  gamesaveread.c
+  levelresources.c
+  lensflarerender.c
+  lzhufdecode.c
+  modecategory.c
+  modeselection.c
+  playlistentry.c
+  playlistrender.c
+  playlistsound.c
+  pointlights.c
+  pooledshotupdate.c
+  portaltransit.c
+  postraceresults.c
+  racerai.c
+  racerphysics.c
+  racehud.c
+  raceviewport.c
+  raceconfiguration.c
+  raceinit.c
+  projectilerender.c
+  racershadow.c
+  raceprogressstrip.c
+  racerimpact.c
+  raceworker.c
+  resultscell.c
+  resultsinit.c
+  resultsmodel.c
+  resultsupdate.c
+  scaledglyph.c
+  scaledsprite.c
+  shockwaveburst.c
+  shotdispatch.c
+  soundeffectupdate.c
+  spinningblast.c
+  segmentcollision.c
+  selectionpanel.c
+  selectionpanelrender.c
+  scorepickupupdate.c
+  trackcollisiongeometry.c
+  trackpickup.c
+  trackmotion.c
+  tallracehud.c
+  textracehud.c
+  textentryupdate.c
+  textentrywidget.c
+  tournamentresults.c
+  transitionpattern.c
+  tripwire.c
+  tripwirerender.c
+  twosidedcollision.c
+  vehiclepreview.c
+  weaponcontrols.c
+  weaponrender.c
+  weaponupdate.c
+  wavingpanelmesh.c
+  weaponprojectile.c
+  wideracehud.c)

@@ -1,0 +1,28 @@
+add_library(xg1_n64_libultra_os STATIC)
+target_link_libraries(xg1_n64_libultra_os PRIVATE xg1_options)
+set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_os)
+
+if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(
+    getthreadpri.c
+    PROPERTIES
+      XG1_IDO_OPTIMIZATION "-O2")
+endif()
+
+xg1_add_ido_sources(xg1_n64_libultra_os
+  cartrominit.c
+  createmesgqueue.c
+  dequeuethread.c
+  destroythread.c
+  getthreadpri.c
+  gettime.c
+  leodiskinit.c
+  leoresume.c
+  timerservicesinit.c
+  settimer.c
+  setthreadpri.c
+  resetglobalintmask.c
+  seteventmesg.c
+  setglobalintmask.c
+  settimerintr.c
+  virtualtophysical.c)

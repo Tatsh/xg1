@@ -12,6 +12,7 @@ alphadither
 animationmodel
 animationorientation
 areaexplosion
+argn
 artworkpanel
 auxbusnew
 auxbuspull
@@ -31,6 +32,7 @@ cflags
 chaseformation
 chnl
 cleargeometrymode
+codemodel
 colc
 collisiontrail
 color
@@ -91,6 +93,7 @@ elffile
 elftools
 enddl
 endforeach
+endfunction
 entsize
 envmix
 envmixer

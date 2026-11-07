@@ -154,6 +154,14 @@ Drafts are under `src/common/drafts/` or `src/n64/drafts/`, compiled by CMake, a
 and SDK sources compile without Nintendo 64 headers. Rendering, hardware access, and code bound
 to Nintendo 64 state layouts remain under `src/n64/` until portable interfaces are recovered.
 Run `.sbclaude-venv/bin/python tools/draft-score.py` to regenerate their scores and assembly diffs.
+
+Each directory with C sources lists its files in its own `CMakeLists.txt` and builds a static
+library. Parent directories add their children. The `xg1` target builds all directory archives.
+For matching builds, IDO sources compile into external objects archived with their directory's
+GCC objects. SN64 sources use a separate object target with their compiler launcher before
+archiving. Host builds use the host compiler for all sources. Per-unit flags remain local to
+the source directory; the matching tools verify individual compiled objects.
+
 The pinned asm-differ dependency uses its default penalty weights. Draft globals have verified
 addresses in `tools/draft-symbols.ld`; compilation-unit data layout may still be provisional.
 

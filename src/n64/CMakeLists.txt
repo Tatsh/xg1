@@ -1,0 +1,135 @@
+add_library(xg1_n64 STATIC
+  bootstrap.c
+  controllerpak.c
+  controller.c
+  controllerpakfont.c
+  controllerpakthread.c
+  font.c
+  fontheight.c
+  framebuffer.c
+  framebuffertransition.c
+  frontendexit.c
+  frontendstartup.c
+  gameoptions.c
+  gamesave.c
+  graphicsmemory.c
+  hooks.c
+  hudvertex.c
+  hudweaponenergy.c
+  lensflare.c
+  lighting.c
+  localization.c
+  lzhuf.c
+  lzss.c
+  matrix.c
+  matrixrotate.c
+  matrixtranslate.c
+  memory.c
+  menu.c
+  resourceinit.c
+  menubackground.c
+  menuentry.c
+  menuhooks.c
+  packedgeometry.c
+  racerflash.c
+  portal.c
+  presentation.c
+  raceresults.c
+  racerweapon.c
+  racermodel.c
+  racemodeselection.c
+  resource.c
+  resourcestream.c
+  scene.c
+  sceneanimation.c
+  scenehooks.c
+  serialevent.c
+  scorepickup.c
+  sceneplaylist.c
+  sceneplaylistrelease.c
+  sound.c
+  soundslots.c
+  spinningeffect.c
+  sprite.c
+  standaloneanimation.c
+  taskthread.c
+  textentry.c
+  texturescroll.c
+  textureutil.c
+  texturequad.c
+  tournamentbracket.c
+  trackselection.c
+  viewoverlay.c
+  vehicleselection.c
+  interrupt.c
+  mfs.c
+  mfsread.c
+  pibyte.c
+  pibytecopy.c
+  pibytefill.c
+  romdma.c)
+target_link_libraries(xg1_n64 PRIVATE xg1_options)
+set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64)
+
+if(CMAKE_CROSSCOMPILING)
+  target_sources(xg1_n64 PRIVATE racermodeldata.c vehiclepreviewdata.c)
+endif()
+
+if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(
+    hudweaponenergy.c
+    PROPERTIES
+      COMPILE_OPTIONS "-B${XG1_R4300_BINUTILS}/;-Wa,-mcpu=4300,-mips2,-32")
+  set_source_files_properties(
+    controller.c
+    resourceinit.c
+    soundslots.c
+    framebuffer.c
+    framebuffertransition.c
+    frontendexit.c
+    frontendstartup.c
+    menu.c
+    menubackground.c
+    racermodel.c
+    raceresults.c
+    racerflash.c
+    racemodeselection.c
+    resourcestream.c
+    lensflare.c
+    texturequad.c
+    presentation.c
+    standaloneanimation.c
+    sceneplaylist.c
+    sceneplaylistrelease.c
+    viewoverlay.c
+    PROPERTIES
+      COMPILE_OPTIONS "-fforce-addr")
+  set_source_files_properties(
+    fontheight.c
+    PROPERTIES
+      COMPILE_OPTIONS "-fforce-addr;-fno-schedule-insns")
+  set_source_files_properties(
+    matrixtranslate.c
+    PROPERTIES
+      COMPILE_OPTIONS "-fno-schedule-insns;-Wa,-O2")
+  set_source_files_properties(
+    matrixrotate.c
+    PROPERTIES
+      COMPILE_OPTIONS "-Wa,-O00")
+  set_source_files_properties(
+    mfs.c
+    PROPERTIES
+      COMPILE_OPTIONS "-Wa,-O2")
+endif()
+
+xg1_add_sn64_sources(xg1_n64
+  gamesavewrite.c
+  matrixmultiply.c
+  matrixpack.c
+  pooledshots.c
+  weapondisplacement.c
+  pathframe.c)
+
+add_subdirectory(drafts)
+
+add_subdirectory(libultra)
