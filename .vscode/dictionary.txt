@@ -411,6 +411,7 @@ sbclaude
 scaledglyph
 scaledsprite
 scalef
+scatteredtile
 sceneanimation
 scenebillboard
 sceneemitter

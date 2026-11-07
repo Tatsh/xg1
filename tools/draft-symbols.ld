@@ -1,3 +1,5 @@
+PROVIDE(g_qwFramebufferScatterSeed = 0x8017abf0);
+PROVIDE(g_flFramebufferScatterMatrixScale = 0x8009e930);
 PROVIDE(g_pActiveCombatEffects = 0x8017b000);
 PROVIDE(g_szBracketMatchTextFormat = 0x8009e9cc);
 PROVIDE(g_szBracketMatchUndecidedEntrant = 0x8009e9d8);
