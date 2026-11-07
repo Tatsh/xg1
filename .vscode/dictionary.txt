@@ -257,6 +257,7 @@ paletted
 pathframe
 persp
 perspnorm
+pfschecker
 pfscheckid
 pfsdeletefile
 pfsfillpage

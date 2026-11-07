@@ -494,6 +494,9 @@
   "src/n64/libultra/io/idchecksum.c": {
     "__osIdCheckSum": "0x8008ba3c"
   },
+  "src/n64/libultra/io/pfschecker.c": {
+    "osPfsChecker": "0x8008ed30"
+  },
   "src/n64/libultra/io/pfscheckid.c": {
     "__osCheckId": "0x8008c2b0"
   },
