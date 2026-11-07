@@ -321,6 +321,7 @@ racerlabels
 racermodel
 racermodeldata
 racerphysics
+racerreset
 racershadow
 racerweapon
 raceviewport

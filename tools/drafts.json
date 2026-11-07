@@ -199,6 +199,11 @@
     "function": "UpdateRacerPhysicsAndControl",
     "rodata_address": "0x8009bb9c"
   },
+  "src/n64/drafts/racerreset.c": {
+    "address": "0x8004ee58",
+    "function": "InitializeRacerRaceState",
+    "rodata_address": "0x8004ba78"
+  },
   "src/n64/drafts/racershadow.c": {
     "address": "0x800d4174",
     "function": "RenderRacerProjectedShadow",

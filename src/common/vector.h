@@ -5,7 +5,7 @@
 
 /* Portal transfer copies the full record; the header semantics remain unfinished. */
 typedef struct {
-    u8 unrecoveredLightingTail[4];
+    s32 unrecoveredLightingTail[1]; /*!< Reset to one; remaining header semantics are unfinished. */
     f32 acceleration[3];
 } GravityVectorCandidate;
 

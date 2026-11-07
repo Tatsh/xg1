@@ -48,13 +48,13 @@ typedef struct {
     u8 unrecoveredStateBeforeScore[0x2c];                      /* +0x458 */
     s32 score;                                                 /* +0x484 */
     u32 raceEventFlags;                                        /* +0x488 */
-    u8 unrecoveredWeaponInputState[4];                         /* +0x48c */
-    s32 overtakeCount;                                         /* +0x490 */
-    u8 unrecoveredStateAfterOvertakes[0x1c];                   /* +0x494 */
-    s32 impactPending;                                         /* +0x4b0 */
-    f32 impactDirection[3];                                    /* +0x4b4 */
-    s32 activeFieldMode;                                       /* +0x4c0 */
-    f32 health;                                                /* +0x4c4 */
+    s32 lastScoreDropTick; /*!< Tick of the last successful dropped-score allocation, at 0x48c. */
+    s32 overtakeCount;     /* +0x490 */
+    u8 unrecoveredStateAfterOvertakes[0x1c]; /* +0x494 */
+    s32 impactPending;                       /* +0x4b0 */
+    f32 impactDirection[3];                  /* +0x4b4 */
+    s32 activeFieldMode;                     /* +0x4c0 */
+    f32 health;                              /* +0x4c4 */
     s32 primaryWeaponType;
     f32 weaponEnergy;
     f32 primaryWeaponCooldown;
@@ -85,12 +85,13 @@ typedef struct {
     s32 frontContactFrames;                                  /* +0x658 */
     s32 rearContactFrames;                                   /* +0x65c */
     s32 storedPortalProgress;                                /* +0x660 */
-    u8 unrecoveredRaceStateAfterPortalProgress[8];           /* +0x664 */
-    s32 lastRateLimitedSoundTick;                            /* +0x66c */
-    s32 nearbyPickupCount;                                   /* +0x670 */
-    f32 nearbyPickupDistances[4];                            /* +0x674 */
-    TrackPickupCandidate *nearbyPickups[4];                  /* +0x684 */
-    u8 unknownRaceStateAfterPickups[0x18];                   /* +0x694 */
+    s32 requestedWeaponSoundCode;           /*!< Requested weapon sound code, or -1, at 0x664. */
+    s32 sustainedWeaponSoundCode;           /*!< Queued sustained sound code, or -1, at 0x668. */
+    s32 lastRateLimitedSoundTick;           /* +0x66c */
+    s32 nearbyPickupCount;                  /* +0x670 */
+    f32 nearbyPickupDistances[4];           /* +0x674 */
+    TrackPickupCandidate *nearbyPickups[4]; /* +0x684 */
+    u8 unknownRaceStateAfterPickups[0x18];  /* +0x694 */
     f32 screenFlashIntensity;
     f32 screenFlashDelayFrames;
     u8 screenFlashColor[4];

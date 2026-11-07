@@ -31,6 +31,7 @@ if(CMAKE_CROSSCOMPILING)
     playlistsound.c
     racerai.c
     racerphysics.c
+    racerreset.c
     shotdispatch.c
     soundeffectupdate.c
     raceviewport.c
@@ -94,6 +95,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   postraceresults.c
   racerai.c
   racerphysics.c
+  racerreset.c
   racehud.c
   raceviewport.c
   raceconfiguration.c
