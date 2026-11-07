@@ -91,6 +91,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderFormattedStyledText](src/n64/drafts/styledtext.c)                           | `0x80064404` | 92.24%              | 1764           | 1740           | No          |
 | [QuerySweptTrackCollision](src/n64/drafts/sweptcollision.c)                        | `0x800af5a4` | 76.14%              | 1392           | 1388           | No          |
 | [RenderTallSplitRaceHud](src/n64/drafts/tallracehud.c)                             | `0x800c0e14` | 93.89%              | 1832           | 1828           | No          |
+| [HandleTextEntryCharacterKey](src/n64/drafts/textentrycharacter.c)                 | `0x800dc1d8` | 97.43%              | 1356           | 1352           | No          |
 | [RenderTextEntryDialog](src/n64/drafts/textentryrender.c)                          | `0x800dbb88` | 98.76%              | 1616           | 1616           | No          |
 | [UpdateTextEntryDialog](src/n64/drafts/textentryupdate.c)                          | `0x800db480` | 90.23%              | 1800           | 1824           | No          |
 | [HandleTextEntryFieldWidget](src/n64/drafts/textentrywidget.c)                     | `0x800dc724` | 95.78%              | 2244           | 2244           | No          |

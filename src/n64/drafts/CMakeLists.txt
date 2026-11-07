@@ -56,6 +56,7 @@ if(CMAKE_CROSSCOMPILING)
     diagonalbarwipe.c
     speedsiphon.c
     racerlabels.c
+    textentrycharacter.c
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(
@@ -149,6 +150,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   tallracehud.c
   textracehud.c
   textentryrender.c
+  textentrycharacter.c
   textentryupdate.c
   textentrywidget.c
   tournamentresults.c

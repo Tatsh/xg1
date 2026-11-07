@@ -369,6 +369,11 @@
     "function": "RenderTallSplitRaceHud",
     "rodata_address": "0x8009cb30"
   },
+  "src/n64/drafts/textentrycharacter.c": {
+    "address": "0x800dc1d8",
+    "function": "HandleTextEntryCharacterKey",
+    "rodata_address": "0x8009e130"
+  },
   "src/n64/drafts/textentryrender.c": {
     "address": "0x800dbb88",
     "function": "RenderTextEntryDialog",

@@ -905,3 +905,5 @@ PROVIDE(g_adPrintfDecimalPowers = 0x8004d0c8);
 PROVIDE(g_szPrintfNaN = 0x8004d110);
 PROVIDE(g_szPrintfInfinity = 0x8004d114);
 PROVIDE(g_szPrintfFloatingZero = 0x8004d118);
+PROVIDE(g_dwTextEntryMaximumLength = 0x8017a9a4);
+PROVIDE(g_szTextEntryCharacterFormat = 0x8009e128);

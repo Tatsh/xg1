@@ -503,6 +503,7 @@ tallracehud
 taskthread
 texrect
 textentry
+textentrycharacter
 textentryrender
 textentryupdate
 textentrywidget
