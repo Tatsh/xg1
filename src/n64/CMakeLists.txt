@@ -128,6 +128,7 @@ xg1_add_sn64_sources(xg1_n64
   speedometer.c
   splitscreen.c
   recoveryportal.c
+  countdownsprite.c
   gamesavewrite.c
   matrixmultiply.c
   matrixpack.c

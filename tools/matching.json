@@ -107,6 +107,9 @@
   "src/n64/controllerpakthread.c": {
     "ControllerPakWorkerThreadMain": "0x800750a8"
   },
+  "src/n64/countdownsprite.c": {
+    "DrawAnimatedCountdownSprite": "0x800bc720"
+  },
   "src/n64/font.c": {
     "AllocateFontBatchBuffers": "0x80061bcc",
     "EndFontRendering": "0x80062c80",

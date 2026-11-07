@@ -371,6 +371,9 @@ SECTIONS {
   .rdata.recoveryportal 0x8009DDF0 : SUBALIGN(4) {
     *recoveryportal.c.obj(.rdata)
   }
+  .rdata.countdownsprite 0x8009C950 : SUBALIGN(4) {
+    *countdownsprite.c.obj(.rdata)
+  }
   .rodata.resampleparam 0x8004CF28 : SUBALIGN(4) {
     *libultra_audio_resampleparam.c.o(.rodata)
   }
@@ -393,6 +396,9 @@ ASSERT(SIZEOF(.rdata.splitscreen) == 0 || SIZEOF(.rdata.splitscreen) == 172,
 
 ASSERT(SIZEOF(.rdata.recoveryportal) == 0 || SIZEOF(.rdata.recoveryportal) == 16,
        "Recovery portal literal section extent differs");
+
+ASSERT(SIZEOF(.rdata.countdownsprite) == 0 || SIZEOF(.rdata.countdownsprite) == 68,
+       "Countdown sprite literal section extent differs");
 
 ASSERT(SIZEOF(.rodata.resampleparam) == 0 || SIZEOF(.rodata.resampleparam) == 48,
        "Resampler parameter table section extent differs");

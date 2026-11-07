@@ -53,6 +53,7 @@ controllersettings
 contstartquery
 copyend
 coss
+countdownsprite
 coveragerc
 createmesgqueue
 crosscompiling
