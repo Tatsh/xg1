@@ -749,6 +749,9 @@
     "BusyWaitIterations": "0x800751ac",
     "ReadMfsCmdReg": "0x80075170"
   },
+  "src/n64/multipartmodel.c": {
+    "RenderSceneAnimationMultipartModel": "0x800f9c60"
+  },
   "src/n64/packedgeometry.c": {
     "InitializePackedGeometryByteDecoder": "0x8004f830",
     "ReadPackedGeometryDecodedByte": "0x8004f850",

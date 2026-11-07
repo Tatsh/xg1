@@ -354,6 +354,14 @@ g_pLastAllocatedSceneObject = 0x80106414;
 g_nFreeCombatEffectSlots = 0x8017F558;
 g_apRecoveryPortalMembraneVertices = 0x801833A0;
 PROVIDE(g_pLevelRuntime = 0x8016F21C);
+PROVIDE(g_nViewportReflectionCount = 0x801755a0);
+PROVIDE(g_adViewportReflections = 0x80175648);
+PROVIDE(g_adSceneAnimationReflectionEye = 0x8017aea0);
+PROVIDE(g_adSceneAnimationReflectionUp = 0x8017aeac);
+PROVIDE(g_adSceneAnimationReflectionTarget = 0x8017aeb8);
+PROVIDE(g_apSceneAnimationRacerModels = 0x8017ac18);
+PROVIDE(g_nSceneAnimationSelectedModel = 0x8010dbc8);
+PROVIDE(g_pDeferredSceneAnimationModel = 0x8017ae9c);
 g_pTimerListSentinel = 0x8009A618;
 PROVIDE(g_dwViRetraceCounter = 0x8015F634);
 PROVIDE(g_piCartridgeHandle = 0x80161DA8);
@@ -373,6 +381,9 @@ SECTIONS {
   }
   .rdata.countdownsprite 0x8009C950 : SUBALIGN(4) {
     *countdownsprite.c.obj(.rdata)
+  }
+  .rdata.multipartmodel 0x8009EDA8 : SUBALIGN(4) {
+    *multipartmodel.c.obj(.rdata)
   }
   .rodata.resampleparam 0x8004CF28 : SUBALIGN(4) {
     *libultra_audio_resampleparam.c.o(.rodata)
@@ -399,6 +410,9 @@ ASSERT(SIZEOF(.rdata.recoveryportal) == 0 || SIZEOF(.rdata.recoveryportal) == 16
 
 ASSERT(SIZEOF(.rdata.countdownsprite) == 0 || SIZEOF(.rdata.countdownsprite) == 68,
        "Countdown sprite literal section extent differs");
+
+ASSERT(SIZEOF(.rdata.multipartmodel) == 0 || SIZEOF(.rdata.multipartmodel) == 12,
+       "Multipart model literal section extent differs");
 
 ASSERT(SIZEOF(.rodata.resampleparam) == 0 || SIZEOF(.rodata.resampleparam) == 48,
        "Resampler parameter table section extent differs");
