@@ -154,6 +154,8 @@ typedef struct {
 #define G_IM_SIZ_16b_LINE_BYTES 2
 #define G_TX_CLAMP 2
 #define G_TX_WRAP 0
+/** Mirror alternate repetitions along a wrapped texture axis. */
+#define G_TX_MIRROR 1
 #define G_TX_NOMASK 0
 #define G_TX_NOLOD 0
 #define G_TX_LDBLK_MAX_TXL 2047
@@ -179,6 +181,8 @@ typedef struct {
 #define G_CCMUX_ENVIRONMENT 5
 #define G_CCMUX_ENV_ALPHA 12
 #define G_CCMUX_PRIMITIVE_ALPHA 10
+/** Colour-combiner multiplier selector for interpolated vertex alpha. */
+#define G_CCMUX_SHADE_ALPHA 11
 #define G_CCMUX_0 31
 #define G_ACMUX_TEXEL0 1
 #define G_ACMUX_TEXEL1 2

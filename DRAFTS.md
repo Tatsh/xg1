@@ -48,6 +48,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                         | `0x800d5b00` | 90.70%              | 3440           | 3476           | No          |
 | [RenderPostRaceResultsScreen](src/n64/drafts/postraceresults.c)                    | `0x800ec31c` | 90.28%              | 7888           | 7800           | No          |
 | [RenderPreparedTextLine](src/n64/drafts/preparedtext.c)                            | `0x80063820` | 91.48%              | 1624           | 1644           | No          |
+| [RenderProceduralMenuBackground](src/n64/drafts/proceduralbackground.c)            | `0x800f14f0` | 98.72%              | 1544           | 1544           | No          |
 | [RenderRacerWeaponProjectile](src/n64/drafts/projectilerender.c)                   | `0x800c5f9c` | 97.57%              | 2256           | 2268           | No          |
 | [ConfigureRaceModeAndEntrants](src/n64/drafts/raceconfiguration.c)                 | `0x80068360` | 94.74%              | 2332           | 2312           | No          |
 | [RenderRaceHudForViewportLayout](src/n64/drafts/racehud.c)                         | `0x8006dc64` | 94.47%              | 5388           | 5308           | No          |
@@ -67,9 +68,9 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [InitializePostRaceResultsScreen](src/n64/drafts/resultsinit.c)                    | `0x800e87bc` | 94.91%              | 6188           | 6220           | No          |
 | [RenderRotatingResultsModelPreview](src/n64/drafts/resultsmodel.c)                 | `0x800eb970` | 99.67%              | 2476           | 2476           | No          |
 | [UpdatePostRaceResultsScreen](src/n64/drafts/resultsupdate.c)                      | `0x800ea33c` | 99.96%              | 1860           | 1860           | No          |
-| [RenderEightParticleSceneEmitter](src/n64/drafts/sceneemitter.c)                   | `0x800b2b8c` | 98.60%              | 1544           | 1544           | No          |
 | [DrawScaledFontGlyph](src/n64/drafts/scaledglyph.c)                                | `0x8006202c` | 91.94%              | 2324           | 2360           | No          |
 | [RenderScaledTiledSpriteFrame](src/n64/drafts/scaledsprite.c)                      | `0x80064c94` | 100.00%             | 5028           | 5028           | Yes         |
+| [RenderEightParticleSceneEmitter](src/n64/drafts/sceneemitter.c)                   | `0x800b2b8c` | 98.60%              | 1544           | 1544           | No          |
 | [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                       | `0x80104b48` | 96.86%              | 1892           | 1900           | No          |
 | [ResolveSegmentAgainstTrackTriangleList](src/n64/drafts/segmentcollision.c)        | `0x800afb14` | 96.01%              | 2616           | 2640           | No          |
 | [UpdateVehicleSelectionPanel](src/n64/drafts/selectionpanel.c)                     | `0x800e289c` | 93.72%              | 4780           | 4804           | No          |

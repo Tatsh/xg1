@@ -154,6 +154,11 @@
     "function": "RenderPreparedTextLine",
     "rodata_address": "0x8004c098"
   },
+  "src/n64/drafts/proceduralbackground.c": {
+    "address": "0x800f14f0",
+    "function": "RenderProceduralMenuBackground",
+    "rodata_address": "0x8009e98c"
+  },
   "src/n64/drafts/projectilerender.c": {
     "address": "0x800c5f9c",
     "function": "RenderRacerWeaponProjectile",

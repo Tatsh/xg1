@@ -96,6 +96,43 @@ void QueueMenuTexturedQuadXY(Gfx **displayList,
                              u32 bottomLeft);
 
 /**
+ * Append an XY quad with explicit texture coordinates and an optional cyclic vertex order.
+ * Geometry and UV values narrow to signed 16 bits. Vertex colours use low-byte red, followed
+ * by green, blue, and alpha. Capacity exhaustion flushes the batch after appending geometry.
+ * @param displayList Nonnull writable cursor with room for an automatic batch flush.
+ * @param x Left edge in vertex coordinate units.
+ * @param y Top edge in vertex coordinate units.
+ * @param width Horizontal vertex extent.
+ * @param height Vertical vertex extent.
+ * @param depth Z coordinate, read as an unsigned halfword and stored in signed vertex storage.
+ * @param textureLeft Left S coordinate with five fractional bits.
+ * @param textureTop Top T coordinate with five fractional bits.
+ * @param textureRight Right S coordinate with five fractional bits.
+ * @param textureBottom Bottom T coordinate with five fractional bits.
+ * @param topLeft Packed top-left colour.
+ * @param topRight Packed top-right colour.
+ * @param bottomRight Packed bottom-right colour.
+ * @param bottomLeft Packed bottom-left colour.
+ * @param rotateVertices Nonzero cyclically rotates the four vertices by one position.
+ * @ghidraAddress USA: 0x8005cd68
+ */
+void QueueMenuTexturedQuadWithUv(Gfx **displayList,
+                                 s32 x,
+                                 s32 y,
+                                 s32 width,
+                                 s32 height,
+                                 u16 depth,
+                                 s32 textureLeft,
+                                 s32 textureTop,
+                                 s32 textureRight,
+                                 s32 textureBottom,
+                                 u32 topLeft,
+                                 u32 topRight,
+                                 u32 bottomRight,
+                                 u32 bottomLeft,
+                                 s32 rotateVertices);
+
+/**
  * Emit queued vertices, texture changes, and two triangles per quad.
  * A nonzero vertex count resets the vertex pointer and both counts after emission.
  * Every call clears the pixels pointer in all records, including an empty flush.
