@@ -24,6 +24,11 @@
     "function": "RenderBallisticRacerProjectile",
     "rodata_address": "0x8009dc64"
   },
+  "src/n64/drafts/ballisticupdate.c": {
+    "address": "0x800d2080",
+    "function": "UpdateBallisticRacerProjectile",
+    "rodata_address": "0x8009dc48"
+  },
   "src/n64/drafts/beamemitter.c": {
     "address": "0x800b4ca4",
     "function": "UpdateDeployableBeamEmitter",

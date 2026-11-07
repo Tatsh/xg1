@@ -20,6 +20,7 @@ auxbuspull
 badvaddr
 balign
 ballisticrender
+ballisticupdate
 bdbi
 bdbibi
 beamemitter
