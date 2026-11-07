@@ -99,6 +99,11 @@
     "function": "RunGameTaskScheduler",
     "rodata_address": "0x8004bb98"
   },
+  "src/n64/drafts/lensflareghost.c": {
+    "address": "0x800ff45c",
+    "function": "RenderLensFlareGhostSprite",
+    "rodata_address": "0x8009f050"
+  },
   "src/n64/drafts/lensflarerender.c": {
     "address": "0x800ff98c",
     "function": "RenderLensFlareSourceForView",

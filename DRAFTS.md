@@ -37,6 +37,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderFullViewportRaceHud](src/n64/drafts/fullracehud.c)                          | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |
 | [DeserializeGameSave](src/n64/drafts/gamesaveread.c)                               | `0x80067710` | 97.81%              | 3152           | 3160           | No          |
 | [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                             | `0x80053978` | 91.57%              | 3308           | 3332           | No          |
+| [RenderLensFlareGhostSprite](src/n64/drafts/lensflareghost.c)                      | `0x800ff45c` | 98.46%              | 1328           | 1324           | No          |
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                   | `0x800ff98c` | 91.09%              | 2812           | 2720           | No          |
 | [LoadLevelResources](src/n64/drafts/levelresources.c)                              | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |
 | [DecodeNextLzhufByte](src/n64/drafts/lzhufbyte.c)                                  | `0x80057f48` | 88.09%              | 1580           | 1592           | No          |
@@ -102,10 +103,10 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderTournamentRosterScreen](src/n64/drafts/tournamentrosterrender.c)            | `0x800f2dcc` | 92.66%              | 1472           | 1484           | No          |
 | [HandleTrackCategoryMenuItem](src/n64/drafts/trackcategory.c)                      | `0x800e1654` | 92.47%              | 1448           | 1452           | No          |
 | [TraverseTrackCollisionGeometry](src/n64/drafts/trackcollisiongeometry.c)          | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
-| [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                   | `0x800dfe94` | 85.68%              | 1332           | 1284           | No          |
 | [IntegrateRacerTrackConstrainedMotion](src/n64/drafts/trackmotion.c)               | `0x800ac38c` | 99.83%              | 2060           | 2060           | No          |
 | [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                  | `0x800a01d8` | 90.78%              | 2244           | 2260           | No          |
 | [LoadTrackPickup](src/n64/drafts/trackpickupload.c)                                | `0x8009fc50` | 93.15%              | 1416           | 1424           | No          |
+| [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                   | `0x800dfe94` | 85.68%              | 1332           | 1284           | No          |
 | [RenderScreenTransitionPattern](src/n64/drafts/transitionpattern.c)                | `0x800d8660` | 96.45%              | 3936           | 3884           | No          |
 | [UpdateTrackTripwireTrap](src/n64/drafts/tripwire.c)                               | `0x800d2d5c` | 96.43%              | 2644           | 2628           | No          |
 | [RenderTrackTripwireTrap](src/n64/drafts/tripwirerender.c)                         | `0x800d37b0` | 99.52%              | 2112           | 2112           | No          |

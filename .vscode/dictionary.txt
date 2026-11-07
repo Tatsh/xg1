@@ -177,6 +177,7 @@ ldflags
 ldiv
 ldtob
 lensflare
+lensflareghost
 lensflarerender
 leodiskinit
 leointerrupt

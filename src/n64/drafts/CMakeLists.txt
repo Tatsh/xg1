@@ -93,6 +93,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   gamesaveread.c
   levelresources.c
   lensflarerender.c
+  lensflareghost.c
   lzhufdecode.c
   lzhufbyte.c
   modecategory.c
