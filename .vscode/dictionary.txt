@@ -379,6 +379,7 @@ scaledsprite
 scalef
 sceneanimation
 scenebillboard
+sceneemitter
 scenehooks
 sceneplaylist
 sceneplaylistrelease

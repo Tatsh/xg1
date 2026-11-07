@@ -259,6 +259,11 @@
     "function": "RenderScaledTiledSpriteFrame",
     "rodata_address": "0x8004c430"
   },
+  "src/n64/drafts/sceneemitter.c": {
+    "address": "0x800b2b8c",
+    "function": "RenderEightParticleSceneEmitter",
+    "rodata_address": "0x8009c218"
+  },
   "src/n64/drafts/scorepickupupdate.c": {
     "address": "0x80104b48",
     "function": "UpdateScorePickupState",

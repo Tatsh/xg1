@@ -67,6 +67,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [InitializePostRaceResultsScreen](src/n64/drafts/resultsinit.c)                    | `0x800e87bc` | 94.91%              | 6188           | 6220           | No          |
 | [RenderRotatingResultsModelPreview](src/n64/drafts/resultsmodel.c)                 | `0x800eb970` | 99.67%              | 2476           | 2476           | No          |
 | [UpdatePostRaceResultsScreen](src/n64/drafts/resultsupdate.c)                      | `0x800ea33c` | 99.96%              | 1860           | 1860           | No          |
+| [RenderEightParticleSceneEmitter](src/n64/drafts/sceneemitter.c)                   | `0x800b2b8c` | 98.60%              | 1544           | 1544           | No          |
 | [DrawScaledFontGlyph](src/n64/drafts/scaledglyph.c)                                | `0x8006202c` | 91.94%              | 2324           | 2360           | No          |
 | [RenderScaledTiledSpriteFrame](src/n64/drafts/scaledsprite.c)                      | `0x80064c94` | 100.00%             | 5028           | 5028           | Yes         |
 | [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                       | `0x80104b48` | 96.86%              | 1892           | 1900           | No          |
