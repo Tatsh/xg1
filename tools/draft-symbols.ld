@@ -896,3 +896,4 @@ PROVIDE(g_nExpandedTrackCategory = 0x8017a9f4);
 PROVIDE(g_adBallisticProjectileModelSetup = 0x8010aa40);
 PROVIDE(g_adBallisticProjectileTrailSetup = 0x8010aa98);
 PROVIDE(g_adBallisticProjectileTrailTextures = 0x8010ab00);
+PROVIDE(g_apTrackPickupVariantSets = 0x80106994);

@@ -399,6 +399,11 @@
     "function": "UpdateTrackPickup",
     "rodata_address": "0x8009b8b0"
   },
+  "src/n64/drafts/trackpickupload.c": {
+    "address": "0x8009fc50",
+    "function": "LoadTrackPickup",
+    "rodata_address": "0x8009b898"
+  },
   "src/n64/drafts/transitionpattern.c": {
     "address": "0x800d8660",
     "function": "RenderScreenTransitionPattern",
