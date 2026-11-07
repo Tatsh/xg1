@@ -48,6 +48,7 @@ if(CMAKE_CROSSCOMPILING)
     portaltransit.c
     chaseformation.c
     trackpickup.c
+    turnindicator.c
     tripwire.c
     racerimpact.c
     racershadow.c
@@ -147,6 +148,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   tripwire.c
   tripwirerender.c
   twosidedcollision.c
+  turnindicator.c
   vehiclepreview.c
   weaponcontrols.c
   weaponrender.c

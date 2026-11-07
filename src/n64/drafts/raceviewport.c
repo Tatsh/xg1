@@ -1,5 +1,7 @@
 #include "raceviewport.h"
 
+#include "n64/drafts/levelresources.h"
+
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))
 #define MAX(a, b) ((a) <= (b) ? (b) : (a))
 
@@ -211,8 +213,8 @@ void RenderRaceSceneViewport(
         gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, VIEWPORT_POINT_FILTER_RENDER_MODE, 0);
     }
     camera = &g_adRaceViewportCameras[cameraIndex];
-    object = g_pViewportLevel->objects;
-    objectCount = g_pViewportLevel->objectCount;
+    object = g_pLevelRuntime->objects;
+    objectCount = g_pLevelRuntime->objectCount;
     lookDirection[0] = camera->view.targetPosition[0] - camera->view.eyePosition[0];
     lookDirection[1] = camera->view.targetPosition[1] - camera->view.eyePosition[1];
     lookDirection[2] = camera->view.targetPosition[2] - camera->view.eyePosition[2];

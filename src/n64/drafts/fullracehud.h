@@ -1,6 +1,7 @@
 #ifndef XG1_FULLRACEHUD_DRAFT_H
 #define XG1_FULLRACEHUD_DRAFT_H
 
+#include "n64/drafts/turnindicator.h"
 #include "raceconfiguration.h"
 #include "raceprogressstrip.h"
 #include "speedometer.h"
@@ -71,12 +72,6 @@ extern Mtx g_adFullHudScaleMatrix;
 
 /** @ghidraAddress USA: 0x800ba4f8 */
 void DrawRacerPickupQueue(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
-/** @ghidraAddress USA: 0x800bad60 */
-void DrawTrackTurnDirectionIndicator(RaceViewportCameraCandidate *camera,
-                                     RacerPhysicsStateCandidate *racer,
-                                     s32 x,
-                                     s32 y,
-                                     f32 scale);
 /** @ghidraAddress USA: 0x800bb310 */
 void DrawRacerScoreDigits(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 /** @ghidraAddress USA: 0x800bb47c */

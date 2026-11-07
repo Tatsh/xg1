@@ -419,7 +419,7 @@ void *LoadLevelResources(s32 levelIndex) {
     }
     DrainResourceStreamTransfers();
     AllocateMainResourceArena((u8 *)cursor - (u8 *)displayLists);
-    g_pViewportLevel = (RaceViewportLevelCandidate *)level;
+    g_pLevelRuntime = level;
     RelocateLevelPointers(level->dataRoot, levelData);
     return GetWorkHeapCursor();
 }

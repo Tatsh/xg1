@@ -97,6 +97,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderScreenTransitionPattern](src/n64/drafts/transitionpattern.c)                | `0x800d8660` | 96.45%              | 3936           | 3884           | No          |
 | [UpdateTrackTripwireTrap](src/n64/drafts/tripwire.c)                               | `0x800d2d5c` | 96.43%              | 2644           | 2628           | No          |
 | [RenderTrackTripwireTrap](src/n64/drafts/tripwirerender.c)                         | `0x800d37b0` | 99.52%              | 2112           | 2112           | No          |
+| [DrawTrackTurnDirectionIndicator](src/n64/drafts/turnindicator.c)                  | `0x800bad60` | 97.35%              | 1456           | 1456           | No          |
 | [TestTwoSidedTrackTriangleCrossings](src/n64/drafts/twosidedcollision.c)           | `0x800b090c` | 93.27%              | 2528           | 2556           | No          |
 | [RenderVehicleSelectionModelPreview](src/n64/drafts/vehiclepreview.c)              | `0x800e3b48` | 64.12%              | 8736           | 8700           | No          |
 | [RenderWavingPanelMesh](src/n64/drafts/wavingpanelmesh.c)                          | `0x800fcf8c` | 92.13%              | 1792           | 1772           | No          |

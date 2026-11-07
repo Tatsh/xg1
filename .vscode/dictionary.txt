@@ -517,6 +517,7 @@ transitionpattern
 translatef
 tranx
 tripwirerender
+turnindicator
 twosidedcollision
 ucode
 udvare
