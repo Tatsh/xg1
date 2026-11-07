@@ -269,6 +269,11 @@
     "function": "UpdateSoundEffectSlots",
     "rodata_address": "0x8004bd28"
   },
+  "src/n64/drafts/speedsiphon.c": {
+    "address": "0x800fd950",
+    "function": "UpdateRacerSpeedSiphonBeam",
+    "rodata_address": "0x8009ef64"
+  },
   "src/n64/drafts/spinningblast.c": {
     "address": "0x800b9244",
     "function": "RenderSpinningAreaBlast",

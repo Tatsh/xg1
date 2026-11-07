@@ -437,6 +437,7 @@ sndpstop
 soundeffectupdate
 soundslots
 spdevicebusy
+speedsiphon
 spgetstatus
 spimdisasm
 spinningblast
