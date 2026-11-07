@@ -851,6 +851,9 @@
     "ClearSoundEffectUserData": "0x800596f4",
     "StopSoundEffectRequest": "0x800597e8"
   },
+  "src/n64/speedometer.c": {
+    "DrawRacerSpeedometer": "0x800bb93c"
+  },
   "src/n64/spinningeffect.c": {
     "AdvanceSpinningTrackEffect": "0x8010401c"
   },

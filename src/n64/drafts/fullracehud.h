@@ -3,6 +3,7 @@
 
 #include "raceconfiguration.h"
 #include "raceprogressstrip.h"
+#include "speedometer.h"
 #include "textracehud.h"
 
 enum {
@@ -82,8 +83,6 @@ void DrawRacerScoreDigits(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 void DrawRacerElapsedRaceTime(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 /** @ghidraAddress USA: 0x800b99b0 */
 void DrawPalettedTextureRectangle(Ci8Texture *texture, s32 x, s32 y);
-/** @ghidraAddress USA: 0x800bb93c */
-void DrawRacerSpeedometer(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 /** @ghidraAddress USA: 0x800bc00c */
 void DrawRacerHealthGauge(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 /** @ghidraAddress USA: 0x800bc40c */
