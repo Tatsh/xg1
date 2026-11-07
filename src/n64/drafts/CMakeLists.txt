@@ -48,6 +48,7 @@ if(CMAKE_CROSSCOMPILING)
     racershadow.c
     diagonalbarwipe.c
     speedsiphon.c
+    racerlabels.c
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(
@@ -100,6 +101,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   racershadow.c
   raceprogressstrip.c
   racerimpact.c
+  racerlabels.c
   racerimpactrender.c
   raceworker.c
   resultscell.c

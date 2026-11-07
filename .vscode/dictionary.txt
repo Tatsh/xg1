@@ -316,6 +316,7 @@ raceresults
 racerflash
 racerimpact
 racerimpactrender
+racerlabels
 racermodel
 racermodeldata
 racerphysics

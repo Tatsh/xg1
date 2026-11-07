@@ -2,6 +2,7 @@
 #define XG1_RACEVIEWPORT_CANDIDATE_H
 
 #include "graphicsmemory.h"
+#include "n64/drafts/racerlabels.h"
 #include "n64/raceviewport.h"
 #include "racerphysics.h"
 #include "viewoverlay.h"
@@ -206,8 +207,6 @@ enum {
 void RenderAndActivateScheduledSceneAnimations(RaceViewportCameraCandidate *camera);
 /** @ghidraAddress USA: 0x8009f690 */
 void RenderVisibleSceneObjects(RaceViewportCameraCandidate *camera, s32 bank);
-/** @ghidraAddress USA: 0x8006ab30 */
-void RenderProjectedRacerLabels(s32 cameraIndex);
 /** @ghidraAddress USA: 0x80100488 */
 void RenderLensFlaresForView(s32 cameraIndex);
 /** @ghidraAddress USA: 0x800f4a74 */
