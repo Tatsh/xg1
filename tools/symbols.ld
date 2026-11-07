@@ -394,6 +394,9 @@ SECTIONS {
   .rdata.splitscreen 0x8004B9A0 : SUBALIGN(4) {
     *splitscreen.c.obj(.rdata)
   }
+  .rdata.rotatingbeam 0x8009EE78 : SUBALIGN(8) {
+    *rotatingbeam.c.obj(.rdata)
+  }
   .rdata.pooledshots 0x8009CC54 : SUBALIGN(4) {
     *pooledshots.c.obj(.rdata)
   }
@@ -428,6 +431,8 @@ SECTIONS {
 
 ASSERT(SIZEOF(.rdata.splitscreen) == 0 || SIZEOF(.rdata.splitscreen) == 172,
        "Split-screen jump table and literal section extent differs");
+ASSERT(SIZEOF(.rdata.rotatingbeam) == 0 || SIZEOF(.rdata.rotatingbeam) == 24,
+       "Rotating beam literal section extent differs");
 
 ASSERT(SIZEOF(.rdata.recoveryportal) == 0 || SIZEOF(.rdata.recoveryportal) == 16,
        "Recovery portal literal section extent differs");
@@ -474,3 +479,8 @@ g_adTrackPickupModelSetup = 0x80106418;
 g_adTrackPickupHaloTextures = 0x80106478;
 g_adTrackPickupHaloQuad = 0x801064F0;
 g_adAreaExplosionDebrisSpin = 0x80108F50;
+g_adRotatingCollisionBeamBaseMaterial = 0x8010DCC8;
+g_adRotatingCollisionBeamMesh = 0x8010DE20;
+g_adRotatingCollisionBeamFlare = 0x8010DDB0;
+g_adWeaponGlowSetup = 0x8010A070;
+g_adWeaponRotatingBeamCenter = 0x80120F08;

@@ -387,6 +387,7 @@ ripgreprc
 rodata
 romdma
 rotaterpy
+rotatingbeam
 rpyf
 rsdelta
 rsgain

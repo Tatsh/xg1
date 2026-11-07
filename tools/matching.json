@@ -832,6 +832,9 @@
     "LoadLzhufResourceToBuffer": "0x8004d714",
     "ReadRomDmaBlocking": "0x8004d128"
   },
+  "src/n64/rotatingbeam.c": {
+    "RenderRotatingCollisionBeam": "0x800fc518"
+  },
   "src/n64/scene.c": {
     "MoveSceneObjectSuccessors": "0x8009fc40",
     "UpdateSceneObjectList": "0x8009f630"
