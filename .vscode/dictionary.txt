@@ -445,6 +445,7 @@ sndp
 sndpallocate
 sndpdeallocate
 sndpgetstate
+sndplayer
 sndpplay
 sndpsetfxmix
 sndpsetpan

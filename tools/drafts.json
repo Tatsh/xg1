@@ -512,6 +512,16 @@
     "rodata_address": "0x8004cc08",
     "text_address": "0x80082dec"
   },
+  "src/n64/libultra/drafts/audio/sndplayer.c": {
+    "functions": {
+      "HandleSoundPlayerEvent": "0x800845d4",
+      "ProcessSoundPlayerEvents": "0x800845dc",
+      "RemoveAudioEventsForVoice": "0x80084550",
+      "ScaleSoundEnvelopeTime": "0x800845cc"
+    },
+    "rodata_address": "0x8004ce58",
+    "text_address": "0x80084550"
+  },
   "src/n64/libultra/drafts/libc/xldtob.c": {
     "functions": {
       "AssemblePrintfFloatingField": "0x80093290",
