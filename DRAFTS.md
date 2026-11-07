@@ -77,6 +77,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderSpinningAreaBlast](src/n64/drafts/spinningblast.c)                          | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
 | [RenderFormattedStyledText](src/n64/drafts/styledtext.c)                           | `0x80064404` | 92.24%              | 1764           | 1740           | No          |
 | [RenderTallSplitRaceHud](src/n64/drafts/tallracehud.c)                             | `0x800c0e14` | 93.89%              | 1832           | 1828           | No          |
+| [RenderTextEntryDialog](src/n64/drafts/textentryrender.c)                          | `0x800dbb88` | 98.76%              | 1616           | 1616           | No          |
 | [UpdateTextEntryDialog](src/n64/drafts/textentryupdate.c)                          | `0x800db480` | 90.23%              | 1800           | 1824           | No          |
 | [HandleTextEntryFieldWidget](src/n64/drafts/textentrywidget.c)                     | `0x800dc724` | 95.78%              | 2244           | 2244           | No          |
 | [DrawTextRaceHudAndOverlays](src/n64/drafts/textracehud.c)                         | `0x800c1c14` | 90.45%              | 2416           | 2416           | No          |
