@@ -6,6 +6,8 @@ addrs
 adpcm
 aidevicebusy
 aisetnextbuf
+aladpc
+aladpcm
 alcs
 allocparam
 alphadither

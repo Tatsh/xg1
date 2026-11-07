@@ -134,6 +134,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderRacerWeaponController](src/n64/drafts/weaponrender.c)                       | `0x800c93a4` | 90.14%              | 32436          | 32616          | No          |
 | [UpdateRacerWeaponController](src/n64/drafts/weaponupdate.c)                       | `0x800c6978` | 90.16%              | 10796          | 10816          | No          |
 | [RenderWideSplitRaceHud](src/n64/drafts/wideracehud.c)                             | `0x800c06e4` | 94.38%              | 1840           | 1836           | No          |
+| [AppendAdpcmDecodeCommands](src/n64/libultra/drafts/audio/adpcm.c)                 | `0x80086400` | 100.00%             | 300            | 300            | Yes         |
+| [alAdpcmPull](src/n64/libultra/drafts/audio/adpcm.c)                               | `0x8008652c` | 90.12%              | 1184           | 1172           | No          |
 | [HandleCompressedSequenceMidiMessage](src/n64/libultra/drafts/audio/cspmidimsg.c)  | `0x800815dc` | 94.39%              | 2088           | 2072           | No          |
 | [HandleCompressedSequencePlayerEvents](src/n64/libultra/drafts/audio/cspmidimsg.c) | `0x80081e0c` | 94.38%              | 1556           | 1536           | No          |
 | [HandleCompressedSequenceTempoEvent](src/n64/libultra/drafts/audio/cspmidimsg.c)   | `0x8008140c` | 94.40%              | 464            | 452            | No          |

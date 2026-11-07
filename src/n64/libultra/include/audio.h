@@ -778,9 +778,6 @@ typedef struct {
 /** @ghidraAddress USA: 0x80085854 */
 void alLoadNew(ALLoadFilter *filter, ALDmaFactory *dmaFactory, ALHeap *heap);
 
-/** @ghidraAddress USA: 0x8008652c */
-Acmd *alAdpcmPull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
-
 /** @ghidraAddress USA: 0x80085e80 */
 s32 alLoadParam(void *filter, s32 parameter, void *value);
 

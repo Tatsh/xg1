@@ -584,6 +584,14 @@
     "function": "RenderWideSplitRaceHud",
     "rodata_address": "0x8009caf8"
   },
+  "src/n64/libultra/drafts/audio/adpcm.c": {
+    "functions": {
+      "AppendAdpcmDecodeCommands": "0x80086400",
+      "alAdpcmPull": "0x8008652c"
+    },
+    "rodata_address": "0x8004b400",
+    "text_address": "0x80086400"
+  },
   "src/n64/libultra/drafts/audio/cspmidimsg.c": {
     "functions": {
       "HandleCompressedSequenceMidiMessage": "0x800815dc",

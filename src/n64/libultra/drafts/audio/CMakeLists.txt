@@ -4,6 +4,7 @@ set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_drafts_audio)
 
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(
+    adpcm.c
     cspmidimsg.c
     envmixer.c
     seqmidimsg.c
@@ -14,6 +15,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_drafts_audio
+  adpcm.c
   cspmidimsg.c
   envmixer.c
   seqmidimsg.c
