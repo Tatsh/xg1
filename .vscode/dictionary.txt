@@ -560,6 +560,7 @@ virtualtophysical
 visetevent
 visetmode
 visety
+visiblescene
 viswapbuf
 voiceeventdelay
 voiceneedsnotekill

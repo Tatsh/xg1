@@ -479,6 +479,11 @@
     "function": "RenderVehicleSelectionModelPreview",
     "rodata_address": "0x8009e478"
   },
+  "src/n64/drafts/visiblescene.c": {
+    "address": "0x8009f690",
+    "function": "RenderVisibleSceneObjects",
+    "rodata_address": "0x8009b898"
+  },
   "src/n64/drafts/wavingpanelmesh.c": {
     "address": "0x800fcf8c",
     "function": "RenderWavingPanelMesh",
