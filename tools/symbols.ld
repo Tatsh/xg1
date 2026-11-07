@@ -351,6 +351,9 @@ g_wTrackSelectionExtraTrackItemSpriteHandle = 0x8017A9F2;
 g_pSceneObjectListRoot = 0x801833A8;
 g_nSceneObjectDetachedAllocation = 0x80106410;
 g_pLastAllocatedSceneObject = 0x80106414;
+g_nFreeCombatEffectSlots = 0x8017F558;
+g_apRecoveryPortalMembraneVertices = 0x801833A0;
+PROVIDE(g_pLevelRuntime = 0x8016F21C);
 g_pTimerListSentinel = 0x8009A618;
 PROVIDE(g_dwViRetraceCounter = 0x8015F634);
 PROVIDE(g_piCartridgeHandle = 0x80161DA8);
@@ -364,6 +367,9 @@ SECTIONS {
   }
   .rdata.pooledshots 0x8009CC54 : SUBALIGN(4) {
     *pooledshots.c.obj(.rdata)
+  }
+  .rdata.recoveryportal 0x8009DDF0 : SUBALIGN(4) {
+    *recoveryportal.c.obj(.rdata)
   }
   .rodata.resampleparam 0x8004CF28 : SUBALIGN(4) {
     *libultra_audio_resampleparam.c.o(.rodata)
@@ -384,6 +390,9 @@ SECTIONS {
 
 ASSERT(SIZEOF(.rdata.splitscreen) == 0 || SIZEOF(.rdata.splitscreen) == 172,
        "Split-screen jump table and literal section extent differs");
+
+ASSERT(SIZEOF(.rdata.recoveryportal) == 0 || SIZEOF(.rdata.recoveryportal) == 16,
+       "Recovery portal literal section extent differs");
 
 ASSERT(SIZEOF(.rodata.resampleparam) == 0 || SIZEOF(.rodata.resampleparam) == 48,
        "Resampler parameter table section extent differs");

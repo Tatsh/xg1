@@ -20,13 +20,13 @@ typedef struct PortalTransitState {
     struct RacerPhysicsStateCandidate *racer; /*!< Associated racer, or null for track portals. */
     struct PortalTransitState *paired;        /*!< Opposite endpoint transit state. */
     s32 phase;                                /*!< Phase from the PORTAL phase constants. */
-    s32 kind;              /*!< Endpoint role from the PORTAL source and destination constants. */
-    s32 remainingTicks;    /*!< Phase countdown in simulation ticks. */
-    s32 textureScroll;     /*!< Horizontal tile origin; low twelve bits apply. */
-    f32 widthScale;        /*!< Full width scale from path side widths. */
-    f32 openingWeight;     /*!< Interpolation weight, normally zero through 4096. */
-    s32 soundHandle;       /*!< Idle sound handle, or PORTAL_SOUND_NONE. */
-    u8 unrecoveredTail[8]; /*!< Unfinished bytes at 0x230..0x237. */
+    s32 kind;               /*!< Endpoint role from the PORTAL source and destination constants. */
+    s32 remainingTicks;     /*!< Phase countdown in simulation ticks. */
+    s32 textureScroll;      /*!< Horizontal tile origin; low twelve bits apply. */
+    f32 widthScale;         /*!< Full width scale from path side widths. */
+    f32 openingWeight;      /*!< Interpolation weight, normally zero through 4096. */
+    s32 soundHandle;        /*!< Idle sound handle, or PORTAL_SOUND_NONE. */
+    s32 unrecoveredTail[2]; /*!< Word zero starts at render frame minus one; meaning unfinished. */
 } PortalTransitState;
 
 /** Track endpoint scene allocation with a naturally aligned transit view at offset 0x28. */

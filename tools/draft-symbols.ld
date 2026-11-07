@@ -623,7 +623,6 @@ PROVIDE(g_nPostRaceTournamentSavePending = 0x8017ab4c);
 PROVIDE(g_nPostRaceProgressSavePending = 0x8017ab50);
 PROVIDE(g_nPostRaceTargetPoints = 0x8017aad0);
 PROVIDE(g_nPostRaceProgressionResult = 0x8017aac0);
-PROVIDE(g_pLevelRuntime = 0x8016f21c);
 PROVIDE(g_nRaceDifficulty = 0x80167c18);
 PROVIDE(g_flAiLookAheadSpeedScale = 0x8009bf4c);
 PROVIDE(g_flAiLookAheadInitialDistance = 0x8009bf50);

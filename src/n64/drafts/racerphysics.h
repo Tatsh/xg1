@@ -5,6 +5,7 @@
 #include "matrix.h"
 #include "racer.h"
 #include "random.h"
+#include "recoveryportal.h"
 #include "scene.h"
 #include "trackpath.h"
 #include "trackrecords.h"
@@ -517,8 +518,6 @@ void RunActiveTrackMovementProbe(f32 *previous,
 void QueryCurrentTrackTwoSidedCrossings(f32 *front, f32 *rear, f32 *correction);
 /** @ghidraAddress USA: 0x8007500c */
 void RequestRacerControllerRumble(RacerPhysicsStateCandidate *racer, s32 strength, s32 mode);
-/** @ghidraAddress USA: 0x800d5298 */
-void CreateRacerRecoveryPortalPair(RacerPhysicsStateCandidate *racer);
 /** @ghidraAddress USA: 0x80101704 */
 void EmitRacerTriangleParticle(RacerTriangleParticleEmitter *emitter,
                                f32 *position,

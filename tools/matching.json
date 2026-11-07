@@ -801,6 +801,9 @@
     "SelectRacerWeaponCode61": "0x800c6878",
     "SetRacerPendingWeapon": "0x800c6870"
   },
+  "src/n64/recoveryportal.c": {
+    "CreateRacerRecoveryPortalPair": "0x800d5298"
+  },
   "src/n64/resource.c": {
     "AllocatePermanentResourceBytes": "0x80061318",
     "DecodeResourceIntoBuffer": "0x80061644",

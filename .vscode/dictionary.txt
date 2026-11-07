@@ -338,6 +338,7 @@ rdppipesync
 rdptilesync
 rearradar
 recomp
+recoveryportal
 reflow
 renderable
 rendermode
