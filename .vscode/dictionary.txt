@@ -169,6 +169,7 @@ jsonschema
 ldblk
 ldflags
 ldiv
+ldtob
 lensflare
 lensflarerender
 leodiskinit
@@ -181,6 +182,7 @@ libc
 libdragon
 libultra
 libyaml
+litob
 lldiv
 loadadpcm
 loadnew
@@ -298,6 +300,7 @@ preapproved
 progbits
 projectilerender
 psyq
+putfld
 pycache
 pyelftools
 pylock
@@ -543,7 +546,9 @@ wiswa
 worktrees
 xfmf
 xfml
+xprintf
 xrefs
+xstdio
 yscale
 zbuffer
 zclmr

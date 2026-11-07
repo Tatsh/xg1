@@ -391,5 +391,13 @@
     },
     "rodata_address": "0x8004cc08",
     "text_address": "0x80082dec"
+  },
+  "src/n64/libultra/drafts/libc/xprintf.c": {
+    "functions": {
+      "_Printf": "0x80092810",
+      "_Putfld": "0x800921a0"
+    },
+    "rodata_address": "0x8004cfc8",
+    "text_address": "0x800921a0"
   }
 }

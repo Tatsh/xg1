@@ -6,7 +6,7 @@ s32 sprintf(char *destination, const char *format, ...) {
     s32 length;
 
     va_start(arguments, format);
-    length = FormatToOutputCallback(CopyBytesAndReturnEnd, (u8 *)destination, format, arguments);
+    length = _Printf(CopyBytesAndReturnEnd, (u8 *)destination, format, arguments);
     va_end(arguments);
     if (length >= 0) {
         destination[length] = 0;

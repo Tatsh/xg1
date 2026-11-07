@@ -98,6 +98,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [SetSequencePlayerTempo](src/n64/libultra/drafts/audio/cspmidimsg.c)               | `0x800813d0` | 99.23%              | 52             | 52             | No          |
 | [HandleStandardSequenceMidiMessage](src/n64/libultra/drafts/audio/seqmidimsg.c)    | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |
 | [HandleStandardSequencePlayerEvents](src/n64/libultra/drafts/audio/seqmidimsg.c)   | `0x8008360c` | 92.01%              | 1572           | 1556           | No          |
+| [_Printf](src/n64/libultra/drafts/libc/xprintf.c)                                  | `0x80092810` | 98.17%              | 1608           | 1600           | No          |
+| [_Putfld](src/n64/libultra/drafts/libc/xprintf.c)                                  | `0x800921a0` | 99.99%              | 1648           | 1648           | No          |
 
 Regenerate with `.sbclaude-venv/bin/python tools/draft-score.py`.
 Detailed scores, linked objects, and assembly diffs are under `.wiswa-ci/drafts/`.

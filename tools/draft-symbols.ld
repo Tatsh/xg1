@@ -870,3 +870,5 @@ PROVIDE(g_nTournamentRosterMainVisibility = 0x8017ac08);
 PROVIDE(g_nTournamentRosterListVisibility = 0x8017ac0c);
 PROVIDE(g_sRaceModeSelectionScreen = 0x8010c4a0);
 PROVIDE(AdvanceProceduralMenuPatterns = 0x800f0ff0);
+PROVIDE(g_szPrintfSpaces = 0x8009b818);
+PROVIDE(g_szPrintfZeros = 0x8009b83c);

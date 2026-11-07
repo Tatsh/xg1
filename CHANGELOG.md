@@ -4,6 +4,7 @@
 
 ### Added
 
+- Reconstructed printf parser and field-helper drafts with complete N64 field-state declarations.
 - Exact 1,744-byte racer speedometer with generated gauge palettes and cached finish speed.
 - Implemented-function totals alongside exact matches for the USA ROM and each address block.
 - Exact 3,368-byte pooled racer shot renderer and its 52-byte literal pool.
@@ -57,6 +58,7 @@
 
 ### Fixed
 
+- Use canonical `_Printf`, `_Litob`, and `_Ldtob` identifiers for the recovered SDK interfaces.
 - Separate portable and Nintendo 64 game, SDK, and draft sources, with matching-tool and editor paths.
 
 - Configure VS Code IntelliSense with Libdragon GCC and reconstructed source include directories.
