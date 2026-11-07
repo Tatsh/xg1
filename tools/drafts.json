@@ -254,6 +254,11 @@
     "function": "RenderSpinningAreaBlast",
     "rodata_address": "0x8009c8b8"
   },
+  "src/n64/drafts/styledtext.c": {
+    "address": "0x80064404",
+    "function": "RenderFormattedStyledText",
+    "rodata_address": "0x8004c098"
+  },
   "src/n64/drafts/tallracehud.c": {
     "address": "0x800c0e14",
     "function": "RenderTallSplitRaceHud",

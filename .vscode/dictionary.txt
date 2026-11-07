@@ -445,6 +445,7 @@ stdint
 stdlib
 strchr
 stringutil
+styledtext
 subalign
 sumcalc
 sustrel
