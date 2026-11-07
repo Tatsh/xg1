@@ -2,6 +2,7 @@
 #define XG1_TEXTRACEHUD_DRAFT_H
 
 #include "hud.h"
+#include "n64/drafts/opponentmarkers.h"
 #include "printf.h"
 #include "racehud.h"
 #include "rearradar.h"
@@ -98,10 +99,5 @@ void DrawRacerHealthText(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 void DrawRacerLapTimePopup(RacerPhysicsStateCandidate *racer, s32 x, s32 y, s32 fontHeight);
 /** @ghidraAddress USA: 0x800ba9e0 */
 void DrawRacerWeaponHudModel(RacerPhysicsStateCandidate *racer, s32 x, s32 y, f32 scale);
-/** @ghidraAddress USA: 0x800be51c */
-void DrawOffscreenOpponentMarkers(RacerPhysicsStateCandidate *racer,
-                                  RaceViewportRectangleCandidate *viewport,
-                                  RaceViewportCameraCandidate *camera,
-                                  s32 mode);
 
 #endif

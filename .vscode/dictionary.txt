@@ -262,6 +262,8 @@ numlights
 numpydoc
 objcopy
 objdump
+offscreen
+opponentmarkers
 packedgeometry
 paletted
 pathframe

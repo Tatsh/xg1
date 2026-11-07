@@ -109,6 +109,11 @@
     "function": "UpdateRaceModeSelectionMenu",
     "rodata_address": "0x8009e1ac"
   },
+  "src/n64/drafts/opponentmarkers.c": {
+    "address": "0x800be51c",
+    "function": "DrawOffscreenOpponentMarkers",
+    "rodata_address": "0x8009ca28"
+  },
   "src/n64/drafts/playlistentry.c": {
     "address": "0x800d982c",
     "function": "RenderScenePlaylistEntry",

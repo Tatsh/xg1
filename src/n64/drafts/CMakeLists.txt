@@ -10,6 +10,8 @@ if(CMAKE_CROSSCOMPILING)
     lzhufbyte.c
     PROPERTIES
       COMPILE_OPTIONS "-fno-force-addr")
+  set_source_files_properties(opponentmarkers.c PROPERTIES
+    COMPILE_OPTIONS "-fno-force-addr;-fno-rerun-cse-after-loop")
   set_source_files_properties(
     lensflarerender.c
     PROPERTIES
@@ -86,6 +88,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   lzhufbyte.c
   modecategory.c
   modeselection.c
+  opponentmarkers.c
   playlistentry.c
   playlistrender.c
   playlistsound.c
