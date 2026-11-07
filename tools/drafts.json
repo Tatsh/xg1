@@ -94,6 +94,11 @@
     "function": "DrawFadingRaceStatusPanel",
     "rodata_address": "0x8009c9ac"
   },
+  "src/n64/drafts/fixedorientation.c": {
+    "address": "0x80055be8",
+    "function": "BuildFixedOrientationFromDirectionAndUp",
+    "rodata_address": "0x8004bc7c"
+  },
   "src/n64/drafts/followcamera.c": {
     "address": "0x800a2e38",
     "function": "UpdateRacerFollowCamera",

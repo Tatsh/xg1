@@ -12,6 +12,8 @@ if(CMAKE_CROSSCOMPILING)
       COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(opponentmarkers.c PROPERTIES
     COMPILE_OPTIONS "-fno-force-addr;-fno-rerun-cse-after-loop")
+  set_source_files_properties(fixedorientation.c PROPERTIES
+    COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(
     lensflarerender.c
     sweptcollision.c
@@ -91,6 +93,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   collisiontrail.c
   collisiontrailupdate.c
   fadingracestatus.c
+  fixedorientation.c
   followcamera.c
   framebuffertiles.c
   rearradar.c

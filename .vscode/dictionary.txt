@@ -131,6 +131,7 @@ ffcoef
 fforce
 fgain
 filternew
+fixedorientation
 followcamera
 fontheight
 foxundermoon
