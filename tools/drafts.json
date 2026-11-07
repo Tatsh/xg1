@@ -54,6 +54,11 @@
     "function": "RenderDeployableBeamEmitter",
     "rodata_address": "0x8009c358"
   },
+  "src/n64/drafts/bracketbackground.c": {
+    "address": "0x800f42e4",
+    "function": "RenderTournamentBracketBackgroundModel",
+    "rodata_address": "0x8009ea14"
+  },
   "src/n64/drafts/bracketmatch.c": {
     "address": "0x800f37a0",
     "function": "DrawTournamentBracketMatchBox",

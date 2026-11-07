@@ -1,4 +1,16 @@
 PROVIDE(g_qwFramebufferScatterSeed = 0x8017abf0);
+PROVIDE(g_flTournamentBracketCenterX = 0x8009ea14);
+PROVIDE(g_flTournamentBracketFarPlane = 0x8009ea18);
+PROVIDE(g_flTournamentBracketProjectionScale = 0x8009ea1c);
+PROVIDE(g_flTournamentBracketCenterY = 0x8009ea20);
+PROVIDE(g_flTournamentBracketEyeZ = 0x8009ea24);
+PROVIDE(g_flTournamentBracketUpY = 0x8009ea28);
+PROVIDE(g_dTournamentBracketSwayRate = 0x8009ea30);
+PROVIDE(g_dTournamentBracketSpinRate = 0x8009ea38);
+PROVIDE(g_dTournamentBracketSwayAmplitude = 0x8009ea40);
+PROVIDE(g_flTournamentBracketModelScale = 0x8009ea48);
+PROVIDE(g_flTournamentBracketModelY = 0x8009ea4c);
+PROVIDE(g_adTournamentBracketBackgroundLights = 0x8010d8a8);
 PROVIDE(g_flFramebufferScatterMatrixScale = 0x8009e930);
 PROVIDE(g_pActiveCombatEffects = 0x8017b000);
 PROVIDE(g_szBracketMatchTextFormat = 0x8009e9cc);

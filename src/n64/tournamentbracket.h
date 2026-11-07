@@ -4,6 +4,7 @@
 #include "lzss.h"
 #include "menu.h"
 #include "menuentry.h"
+#include "n64/libultra/include/gbi.h"
 
 /**
  * Tournament entrant editing screen descriptor.
@@ -87,10 +88,10 @@ void RefreshTournamentRosterMenuSelection(s32 accepted, void *context);
 extern RomAssetDescriptor g_adTournamentBracketBackgroundAssets[1];
 
 /**
- * First model from the relocated tournament background asset.
+ * First RSP display list from the relocated tournament background asset.
  * @ghidraAddress USA: 0x8017ac10
  */
-extern void *g_pTournamentBracketBackgroundModel;
+extern Gfx *g_pTournamentBracketBackgroundModel;
 
 /**
  * Load and relocate the tournament background asset, then select its first model.

@@ -3,6 +3,7 @@
 
 #include "gamesavestate.h"
 #include "menubackground.h"
+#include "n64/drafts/bracketbackground.h"
 #include "postraceresults.h"
 #include "tournamentbracket.h"
 
@@ -28,9 +29,6 @@ extern const char g_szTournamentHistoryMissingOpponent[];
 extern const char g_szTournamentHistoryRoundFormat[];
 /** @ghidraAddress USA: 0x8009e8d8 */
 extern const char g_szTournamentHistoryTitleFormat[];
-
-/** @ghidraAddress USA: 0x800f42e4 */
-void RenderTournamentBracketBackgroundModel(void);
 
 /** @ghidraAddress USA: 0x800f236c */
 void ResolveTournamentMatchBranches(s32 entrantCount,

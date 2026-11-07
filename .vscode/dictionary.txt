@@ -33,6 +33,7 @@ beamemitterrender
 bezierbuild
 binutils
 bnkf
+bracketbackground
 bracketmatch
 busparam
 busses
