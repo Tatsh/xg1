@@ -3,6 +3,7 @@
 
 #include "math.h"
 #include "matrix.h"
+#include "n64/drafts/pathresolve.h"
 #include "racer.h"
 #include "random.h"
 #include "recoveryportal.h"
@@ -499,8 +500,6 @@ enum {
     RACER_PARTICLE_RANDOM_CENTER = 5
 };
 
-/** @ghidraAddress USA: 0x800a63cc */
-s32 ResolveTrackPathProbeBranches(TrackPathProbeCandidate *probe, f32 *position, f32 *upVector);
 /** @ghidraAddress USA: 0x8005a63c */
 void PlayRacerSpatialSound(RacerPhysicsStateCandidate *racer, s32 sample);
 /** @ghidraAddress USA: 0x800a2e38 */

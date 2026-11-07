@@ -93,6 +93,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   modecategory.c
   modeselection.c
   opponentmarkers.c
+  pathresolve.c
   playlistentry.c
   playlistrender.c
   playlistsound.c

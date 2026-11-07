@@ -124,6 +124,11 @@
     "function": "DrawOffscreenOpponentMarkers",
     "rodata_address": "0x8009ca28"
   },
+  "src/n64/drafts/pathresolve.c": {
+    "address": "0x800a63cc",
+    "function": "ResolveTrackPathProbeBranches",
+    "rodata_address": "0x8009bb7c"
+  },
   "src/n64/drafts/playlistentry.c": {
     "address": "0x800d982c",
     "function": "RenderScenePlaylistEntry",
