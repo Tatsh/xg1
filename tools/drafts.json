@@ -504,6 +504,11 @@
     "function": "DrawTrackHighScorePreview",
     "rodata_address": "0x8009e290"
   },
+  "src/n64/drafts/trackselectionupdate.c": {
+    "address": "0x800df9bc",
+    "function": "UpdateTrackSelectionMenu",
+    "rodata_address": "0x8009e270"
+  },
   "src/n64/drafts/transitionpattern.c": {
     "address": "0x800d8660",
     "function": "RenderScreenTransitionPattern",

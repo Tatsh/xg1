@@ -118,6 +118,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadTrackPickup](src/n64/drafts/trackpickupload.c)                                | `0x8009fc50` | 93.15%              | 1416           | 1424           | No          |
 | [RenderTrackPickup](src/n64/drafts/trackpickuprender.c)                            | `0x800a0a9c` | 93.57%              | 1304           | 1308           | No          |
 | [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                   | `0x800dfe94` | 85.68%              | 1332           | 1284           | No          |
+| [UpdateTrackSelectionMenu](src/n64/drafts/trackselectionupdate.c)                  | `0x800df9bc` | 99.92%              | 1240           | 1240           | No          |
 | [RenderScreenTransitionPattern](src/n64/drafts/transitionpattern.c)                | `0x800d8660` | 96.45%              | 3936           | 3884           | No          |
 | [UpdateTrackTripwireTrap](src/n64/drafts/tripwire.c)                               | `0x800d2d5c` | 96.43%              | 2644           | 2628           | No          |
 | [RenderTrackTripwireTrap](src/n64/drafts/tripwirerender.c)                         | `0x800d37b0` | 99.52%              | 2112           | 2112           | No          |

@@ -547,6 +547,7 @@ trackpickupload
 trackpickuprender
 trackrecordpreview
 trackselection
+trackselectionupdate
 transitionpattern
 translatef
 tranx
