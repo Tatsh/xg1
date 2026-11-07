@@ -83,6 +83,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   ballisticupdate.c
   beamemitter.c
   beamemitterrender.c
+  bracketmatch.c
   chaseformation.c
   controllersettings.c
   diagonalbarwipe.c

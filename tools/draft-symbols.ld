@@ -1,4 +1,9 @@
 PROVIDE(g_pActiveCombatEffects = 0x8017b000);
+PROVIDE(g_szBracketMatchTextFormat = 0x8009e9cc);
+PROVIDE(g_szBracketMatchUndecidedEntrant = 0x8009e9d8);
+PROVIDE(g_dBracketMatchPulseRate = 0x8009e9e0);
+PROVIDE(g_dBracketMatchPulseAmplitude = 0x8009e9e8);
+PROVIDE(g_dBracketMatchPulseBias = 0x8009e9f0);
 PROVIDE(g_aabPickupQueuePaletteColors = 0x80109100);
 PROVIDE(g_aawPickupQueuePaletteBuffers = 0x801801d0);
 PROVIDE(g_dPickupQueueCountdownWeightScale = 0x8009c8d0);
