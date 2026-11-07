@@ -1,4 +1,7 @@
 PROVIDE(g_pActiveCombatEffects = 0x8017b000);
+PROVIDE(g_aabPickupQueuePaletteColors = 0x80109100);
+PROVIDE(g_aawPickupQueuePaletteBuffers = 0x801801d0);
+PROVIDE(g_dPickupQueueCountdownWeightScale = 0x8009c8d0);
 PROVIDE(g_nLzhufMatchSourceIndex = 0x80158b60);
 PROVIDE(g_nLzhufMatchLength = 0x80158b62);
 PROVIDE(g_nLzhufMatchBytesEmitted = 0x80158b64);

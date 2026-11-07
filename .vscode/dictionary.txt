@@ -300,6 +300,7 @@ physicalvoice
 pibyte
 pibytecopy
 pibytefill
+pickupqueue
 picreateaccessqueue
 pifstatus
 pigetaccess

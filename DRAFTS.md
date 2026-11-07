@@ -51,6 +51,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                   | `0x800be51c` | 82.50%              | 1536           | 1548           | No          |
 | [RenderOrderedSceneAnimationSlots](src/n64/drafts/orderedanimation.c)              | `0x800fb15c` | 97.00%              | 1292           | 1276           | No          |
 | [ResolveTrackPathProbeBranches](src/n64/drafts/pathresolve.c)                      | `0x800a63cc` | 91.14%              | 1424           | 1368           | No          |
+| [DrawRacerPickupQueue](src/n64/drafts/pickupqueue.c)                               | `0x800ba4f8` | 87.20%              | 1256           | 1280           | No          |
 | [RenderScenePlaylistEntry](src/n64/drafts/playlistentry.c)                         | `0x800d982c` | 90.30%              | 1796           | 1788           | No          |
 | [RenderScenePlaylistPresentation](src/n64/drafts/playlistrender.c)                 | `0x800d9f30` | 95.62%              | 1932           | 1936           | No          |
 | [UpdateScenePlaylistSpatialSoundParameters](src/n64/drafts/playlistsound.c)        | `0x800da73c` | 91.23%              | 1980           | 1968           | No          |

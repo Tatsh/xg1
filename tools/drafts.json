@@ -169,6 +169,11 @@
     "function": "ResolveTrackPathProbeBranches",
     "rodata_address": "0x8009bb7c"
   },
+  "src/n64/drafts/pickupqueue.c": {
+    "address": "0x800ba4f8",
+    "function": "DrawRacerPickupQueue",
+    "rodata_address": "0x8009c8d0"
+  },
   "src/n64/drafts/playlistentry.c": {
     "address": "0x800d982c",
     "function": "RenderScenePlaylistEntry",
