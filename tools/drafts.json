@@ -189,6 +189,11 @@
     "function": "RunRaceSimulationWorkerThread",
     "rodata_address": "0x8004bb14"
   },
+  "src/n64/drafts/rearradar.c": {
+    "address": "0x800bde7c",
+    "function": "DrawRearRacerRadar",
+    "rodata_address": "0x8009c9d0"
+  },
   "src/n64/drafts/resultscell.c": {
     "address": "0x800eb0e0",
     "function": "DrawAnimatedResultsCell",

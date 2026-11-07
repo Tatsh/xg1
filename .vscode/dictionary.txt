@@ -245,6 +245,7 @@ neighbor
 nobits
 nolod
 nondegenerate
+nonpositive
 noone
 noreorder
 noteoff
@@ -325,6 +326,7 @@ rdphalf
 rdploadsync
 rdppipesync
 rdptilesync
+rearradar
 recomp
 reflow
 renderable

@@ -188,13 +188,13 @@ void RenderWideSplitRaceHud(RacerPhysicsStateCandidate *racer,
         s32 x, y;
         x = shakeX + FULL_HUD_RADAR_X;
         y = yOffset + WIDE_HUD_RADAR_Y;
-        DrawForwardRacerRadar(racer,
-                              viewport,
-                              camera,
-                              (f32)(viewport->left + x),
-                              (f32)(viewport->top + y + shakeY),
-                              FULL_HUD_RADAR_WIDTH,
-                              WIDE_HUD_RADAR_HEIGHT);
+        DrawRearRacerRadar(racer,
+                           viewport,
+                           camera,
+                           (f32)(viewport->left + x),
+                           (f32)(viewport->top + y + shakeY),
+                           FULL_HUD_RADAR_HALF_WIDTH,
+                           WIDE_HUD_RADAR_TEXTURE);
     }
     if ((g_sPhysicsRaceConfiguration.mode != TEXT_HUD_SINGLE_HIGH_SCORE_MODE) &
         (g_sPhysicsRaceConfiguration.mode != TEXT_HUD_SCORE_RANKING_MODE)) {

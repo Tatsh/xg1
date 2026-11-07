@@ -16,8 +16,8 @@ enum {
     TALL_HUD_HEALTH_X = 32,
     TALL_HUD_RADAR_X = 100,
     TALL_HUD_RADAR_Y = 196,
-    TALL_HUD_RADAR_WIDTH = 26,
-    TALL_HUD_RADAR_HEIGHT = 28,
+    TALL_HUD_RADAR_HALF_WIDTH = 26, /*!< Horizontal radar limit from its centre, in pixels. */
+    TALL_HUD_RADAR_TEXTURE = 28,    /*!< HUD atlas descriptor index for tall-split radar markers. */
     TALL_HUD_RECORD_X = 99,
     TALL_HUD_RECORD_Y = 88,
     TALL_HUD_POPUP_X = 99,

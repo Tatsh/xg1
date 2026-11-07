@@ -40,8 +40,8 @@ enum {
     FULL_HUD_ENERGY_Y = 211,
     FULL_HUD_RADAR_X = 160,
     FULL_HUD_RADAR_Y = 180,
-    FULL_HUD_RADAR_WIDTH = 96,
-    FULL_HUD_RADAR_HEIGHT = 25,
+    FULL_HUD_RADAR_HALF_WIDTH = 96, /*!< Horizontal radar limit from its centre, in pixels. */
+    FULL_HUD_RADAR_TEXTURE = 25,    /*!< HUD atlas descriptor index for full-size radar markers. */
     FULL_HUD_RECORD_X = 160,
     FULL_HUD_RECORD_Y = 203,
     FULL_HUD_POPUP_X = 160,

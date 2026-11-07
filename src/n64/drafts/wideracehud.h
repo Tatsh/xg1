@@ -10,7 +10,7 @@ enum {
     WIDE_HUD_GAUGE_Y = 88,
     WIDE_HUD_ENERGY_Y = 104,
     WIDE_HUD_RADAR_Y = 120,
-    WIDE_HUD_RADAR_HEIGHT = 28,
+    WIDE_HUD_RADAR_TEXTURE = 28, /*!< HUD atlas descriptor index for wide-split radar markers. */
     WIDE_HUD_RECORD_Y = 96,
     WIDE_HUD_POPUP_Y = 116
 };

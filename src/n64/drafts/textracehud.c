@@ -261,12 +261,12 @@ void DrawTextRaceHudAndOverlays(RacerPhysicsStateCandidate *racer,
     if (g_nFinishDetectionDisabled) {
         DrawOffscreenOpponentMarkers(racer, viewport, camera, TEXT_HUD_OFFSCREEN_MARKER_MODE);
     } else {
-        DrawForwardRacerRadar(racer,
-                              viewport,
-                              camera,
-                              viewport->left + (xOffset + TEXT_HUD_RADAR_X) + shakeX,
-                              viewport->top + (yOffset + TEXT_HUD_RADAR_Y) + shakeY,
-                              TEXT_HUD_RADAR_WIDTH,
-                              TEXT_HUD_RADAR_HEIGHT);
+        DrawRearRacerRadar(racer,
+                           viewport,
+                           camera,
+                           viewport->left + (xOffset + TEXT_HUD_RADAR_X) + shakeX,
+                           viewport->top + (yOffset + TEXT_HUD_RADAR_Y) + shakeY,
+                           TEXT_HUD_RADAR_HALF_WIDTH,
+                           TEXT_HUD_RADAR_TEXTURE);
     }
 }

@@ -49,6 +49,10 @@ if(CMAKE_CROSSCOMPILING)
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(
+    rearradar.c
+    PROPERTIES
+      COMPILE_OPTIONS "-ffast-math;-fno-force-addr;-fno-rerun-cse-after-loop")
+  set_source_files_properties(
     textracehud.c
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math;-fno-expensive-optimizations")
@@ -65,6 +69,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   collisiontrail.c
   fadingracestatus.c
   followcamera.c
+  rearradar.c
   fullracehud.c
   gamescheduler.c
   gamesaveread.c

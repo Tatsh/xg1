@@ -228,13 +228,13 @@ void RenderFullViewportRaceHud(RacerPhysicsStateCandidate *racer,
     if (g_nFinishDetectionDisabled) {
         DrawOffscreenOpponentMarkers(racer, viewport, camera, FULL_HUD_OFFSCREEN_MARKER_MODE);
     } else {
-        DrawForwardRacerRadar(racer,
-                              viewport,
-                              camera,
-                              (f32)(shakeX + FULL_HUD_RADAR_X),
-                              (f32)(shakeY + FULL_HUD_RADAR_Y),
-                              FULL_HUD_RADAR_WIDTH,
-                              FULL_HUD_RADAR_HEIGHT);
+        DrawRearRacerRadar(racer,
+                           viewport,
+                           camera,
+                           (f32)(shakeX + FULL_HUD_RADAR_X),
+                           (f32)(shakeY + FULL_HUD_RADAR_Y),
+                           FULL_HUD_RADAR_HALF_WIDTH,
+                           FULL_HUD_RADAR_TEXTURE);
     }
     if ((g_sPhysicsRaceConfiguration.mode != TEXT_HUD_SINGLE_HIGH_SCORE_MODE) &
         (g_sPhysicsRaceConfiguration.mode != TEXT_HUD_SCORE_RANKING_MODE)) {

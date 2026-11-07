@@ -4,6 +4,7 @@
 #include "hud.h"
 #include "printf.h"
 #include "racehud.h"
+#include "rearradar.h"
 
 enum {
     TEXT_HUD_SINGLE_HIGH_SCORE_MODE = 2,
@@ -44,8 +45,8 @@ enum {
     TEXT_HUD_WEAPON_Y = 70,
     TEXT_HUD_RADAR_X = 90,
     TEXT_HUD_RADAR_Y = 118,
-    TEXT_HUD_RADAR_WIDTH = 26,
-    TEXT_HUD_RADAR_HEIGHT = 28,
+    TEXT_HUD_RADAR_HALF_WIDTH = 26, /*!< Horizontal radar limit from its centre, in pixels. */
+    TEXT_HUD_RADAR_TEXTURE = 28,    /*!< HUD atlas descriptor index for compact radar markers. */
     TEXT_HUD_PULSE_PHASE_MASK = 15,
     TEXT_HUD_PULSE_DIRECTION_BIT = 16,
     TEXT_HUD_PULSE_FRACTION_SHIFT = 8,
@@ -102,13 +103,5 @@ void DrawOffscreenOpponentMarkers(RacerPhysicsStateCandidate *racer,
                                   RaceViewportRectangleCandidate *viewport,
                                   RaceViewportCameraCandidate *camera,
                                   s32 mode);
-/** @ghidraAddress USA: 0x800bde7c */
-void DrawForwardRacerRadar(RacerPhysicsStateCandidate *racer,
-                           RaceViewportRectangleCandidate *viewport,
-                           RaceViewportCameraCandidate *camera,
-                           f32 x,
-                           f32 y,
-                           s32 width,
-                           s32 height);
 
 #endif
