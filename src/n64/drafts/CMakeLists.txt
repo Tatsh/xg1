@@ -39,6 +39,7 @@ if(CMAKE_CROSSCOMPILING)
     soundeffectupdate.c
     raceviewport.c
     scorepickupupdate.c
+    collisiontrailupdate.c
     weaponupdate.c
     weaponprojectile.c
     beamemitter.c
@@ -75,6 +76,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   controllersettings.c
   diagonalbarwipe.c
   collisiontrail.c
+  collisiontrailupdate.c
   fadingracestatus.c
   followcamera.c
   framebuffertiles.c

@@ -25,6 +25,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderDeployableBeamEmitter](src/n64/drafts/beamemitterrender.c)                  | `0x800b5650` | 98.84%              | 2044           | 2036           | No          |
 | [UpdateSixRacerChaseFormation](src/n64/drafts/chaseformation.c)                    | `0x800ab8fc` | 92.55%              | 2704           | 2700           | No          |
 | [RenderRacerCollisionTrail](src/n64/drafts/collisiontrail.c)                       | `0x800f568c` | 96.54%              | 1992           | 1996           | No          |
+| [UpdateRacerCollisionTrail](src/n64/drafts/collisiontrailupdate.c)                 | `0x800f5090` | 95.26%              | 1532           | 1544           | No          |
 | [DrawVehicleSelectionControllerSettings](src/n64/drafts/controllersettings.c)      | `0x800e607c` | 96.96%              | 2444           | 2428           | No          |
 | [DrawDiagonalRotatingBarWipe](src/n64/drafts/diagonalbarwipe.c)                    | `0x8005fba8` | 90.39%              | 1648           | 1636           | No          |
 | [DrawFadingRaceStatusPanel](src/n64/drafts/fadingracestatus.c)                     | `0x800bd038` | 94.83%              | 3652           | 3664           | No          |
@@ -39,6 +40,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DecodeLzhufStream](src/n64/drafts/lzhufdecode.c)                                  | `0x80057698` | 90.30%              | 1864           | 1864           | No          |
 | [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                           | `0x800de0c0` | 93.89%              | 2928           | 2912           | No          |
 | [UpdateRaceModeSelectionMenu](src/n64/drafts/modeselection.c)                      | `0x800dd368` | 96.65%              | 1784           | 1756           | No          |
+| [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                   | `0x800be51c` | 82.50%              | 1536           | 1548           | No          |
 | [RenderScenePlaylistEntry](src/n64/drafts/playlistentry.c)                         | `0x800d982c` | 90.30%              | 1796           | 1788           | No          |
 | [RenderScenePlaylistPresentation](src/n64/drafts/playlistrender.c)                 | `0x800d9f30` | 95.62%              | 1932           | 1936           | No          |
 | [UpdateScenePlaylistSpatialSoundParameters](src/n64/drafts/playlistsound.c)        | `0x800da73c` | 91.23%              | 1980           | 1968           | No          |
@@ -48,7 +50,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                         | `0x800d5b00` | 90.70%              | 3440           | 3476           | No          |
 | [RenderPostRaceResultsScreen](src/n64/drafts/postraceresults.c)                    | `0x800ec31c` | 90.28%              | 7888           | 7800           | No          |
 | [RenderPreparedTextLine](src/n64/drafts/preparedtext.c)                            | `0x80063820` | 91.48%              | 1624           | 1644           | No          |
-| [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                   | `0x800be51c` | 82.50%              | 1536           | 1548           | No          |
 | [RenderProceduralMenuBackground](src/n64/drafts/proceduralbackground.c)            | `0x800f14f0` | 98.72%              | 1544           | 1544           | No          |
 | [RenderRacerWeaponProjectile](src/n64/drafts/projectilerender.c)                   | `0x800c5f9c` | 97.57%              | 2256           | 2268           | No          |
 | [ConfigureRaceModeAndEntrants](src/n64/drafts/raceconfiguration.c)                 | `0x80068360` | 94.74%              | 2332           | 2312           | No          |
