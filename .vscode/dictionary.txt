@@ -161,6 +161,7 @@ graphicsmemory
 handoff
 heapalloc
 heapinit
+hingedstripwipe
 hudvertex
 hudweaponenergy
 idchecksum

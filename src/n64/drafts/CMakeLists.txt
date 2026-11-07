@@ -94,6 +94,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   fullracehud.c
   gamescheduler.c
   gamesaveread.c
+  hingedstripwipe.c
   levelresources.c
   lensflarerender.c
   lensflareghost.c
