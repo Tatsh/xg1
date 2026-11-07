@@ -49,6 +49,7 @@ if(CMAKE_CROSSCOMPILING)
     portaltransit.c
     chaseformation.c
     trackpickup.c
+    trackrecordpreview.c
     turnindicator.c
     tripwire.c
     racerimpact.c
@@ -146,6 +147,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   trackcollisiongeometry.c
   trackcategory.c
   trackpickup.c
+  trackrecordpreview.c
   trackpickupload.c
   trackmotion.c
   tallracehud.c

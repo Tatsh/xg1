@@ -528,6 +528,7 @@ trackcollisiongeometry
 trackmotion
 trackpickup
 trackpickupload
+trackrecordpreview
 trackselection
 transitionpattern
 translatef
