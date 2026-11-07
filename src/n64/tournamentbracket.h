@@ -5,55 +5,104 @@
 #include "menu.h"
 #include "menuentry.h"
 
-/** @ghidraAddress USA: 0x8010d378 */
+/**
+ * Tournament entrant editing screen descriptor.
+ * @ghidraAddress USA: 0x8010d378
+ */
 extern MenuScreenDescriptor g_sTournamentRosterScreen;
 
+/** Maximum number of entrants stored in a tournament roster. */
 #define TOURNAMENT_MAX_ENTRANTS 16
 
-enum { TOURNAMENT_MATCH_NONE = -1 };
+/** Sentinel for a bracket node without a match. */
+enum { TOURNAMENT_MATCH_NONE = -1 /*!< The node represents an entrant rather than a match. */ };
 
-/** @ghidraAddress USA: 0x800f22a0 */
+/**
+ * Append the leaf entrants below a tournament bracket node in traversal order.
+ * @param entrantCount Number of leaf nodes before the match-node indices.
+ * @param node Leaf index, or entrantCount plus the zero-based match index.
+ * @param count Nonnull output count, incremented for each appended entrant.
+ * @param entrants Output array with space for every leaf below node.
+ * @param match Optional output for the root match index or TOURNAMENT_MATCH_NONE.
+ * @ghidraAddress USA: 0x800f22a0
+ */
 void CollectTournamentBracketLeafEntrants(
     s32 entrantCount, s32 node, s32 *count, s32 *entrants, s32 *match);
 
+/** Main-menu entry indices used by roster editing. */
 enum {
-    TOURNAMENT_ROSTER_ENTRY_ADD_PLAYER = 0,
-    TOURNAMENT_ROSTER_ENTRY_DELETE_PLAYER = 1,
-    TOURNAMENT_ROSTER_ENTRY_RENAME_PLAYER = 2,
-    TOURNAMENT_ROSTER_ENTRY_START_CUP = 4
+    TOURNAMENT_ROSTER_ENTRY_ADD_PLAYER = 0,    /*!< Open text entry for another entrant. */
+    TOURNAMENT_ROSTER_ENTRY_DELETE_PLAYER = 1, /*!< Select an entrant for removal. */
+    TOURNAMENT_ROSTER_ENTRY_RENAME_PLAYER = 2, /*!< Select an entrant for text entry. */
+    TOURNAMENT_ROSTER_ENTRY_START_CUP = 4      /*!< Start the configured tournament. */
 };
 
+/** Current operation of the entrant selection list. */
 enum {
-    TOURNAMENT_ROSTER_EDIT_NONE = 0,
-    TOURNAMENT_ROSTER_EDIT_DELETE_PLAYER = 1,
-    TOURNAMENT_ROSTER_EDIT_RENAME_PLAYER = 2
+    TOURNAMENT_ROSTER_EDIT_NONE = 0,          /*!< Process the main menu. */
+    TOURNAMENT_ROSTER_EDIT_DELETE_PLAYER = 1, /*!< Remove the selected entrant. */
+    TOURNAMENT_ROSTER_EDIT_RENAME_PLAYER = 2  /*!< Edit the selected entrant name. */
 };
 
-/** @ghidraAddress USA: 0x801682d0 */
+/**
+ * Active tournament entrant count, from zero to TOURNAMENT_MAX_ENTRANTS.
+ * @ghidraAddress USA: 0x801682d0
+ */
 extern s32 g_nTournamentEntrantCount;
 
-/** @ghidraAddress USA: 0x8017ac00 */
+/**
+ * Current roster operation, one of the TOURNAMENT_ROSTER_EDIT values.
+ * @ghidraAddress USA: 0x8017ac00
+ */
 extern s32 g_nTournamentRosterEditAction;
 
-/** @ghidraAddress USA: 0x8010d39c */
+/**
+ * Main roster menu entries, terminated by a null callback.
+ * @ghidraAddress USA: 0x8010d39c
+ */
 extern MenuEntry g_adTournamentRosterMenuEntries[];
 
-/** @ghidraAddress USA: 0x800f4760 */
-void AdvanceTournamentRosterEntrantCount(s32 accepted);
+/**
+ * Accept a new entrant after its text entry dialog finishes.
+ * A full roster selects the start-cup entry. The caller ensures a free slot.
+ * @param accepted Nonzero to increment the active entrant count; zero to cancel.
+ * @param context Unused text entry callback context.
+ * @ghidraAddress USA: 0x800f4760
+ */
+void AdvanceTournamentRosterEntrantCount(s32 accepted, void *context);
 
-/** @ghidraAddress USA: 0x800f47ac */
-void RefreshTournamentRosterMenuSelection(void);
+/**
+ * Return from entrant text entry to the corresponding main-menu operation.
+ * An empty roster selects add-player. The edit action is reset to NONE.
+ * @param accepted Unused text entry completion status, including cancellation.
+ * @param context Unused text entry callback context.
+ * @ghidraAddress USA: 0x800f47ac
+ */
+void RefreshTournamentRosterMenuSelection(s32 accepted, void *context);
 
-/** @ghidraAddress USA: 0x8004b688 */
+/**
+ * Single relocated LZSS asset for the tournament background model.
+ * @ghidraAddress USA: 0x8004b688
+ */
 extern RomAssetDescriptor g_adTournamentBracketBackgroundAssets[1];
 
-/** @ghidraAddress USA: 0x8017ac10 */
+/**
+ * First model from the relocated tournament background asset.
+ * @ghidraAddress USA: 0x8017ac10
+ */
 extern void *g_pTournamentBracketBackgroundModel;
 
-/** @ghidraAddress USA: 0x800f42a4 */
+/**
+ * Load and relocate the tournament background asset, then select its first model.
+ * @ghidraAddress USA: 0x800f42a4
+ */
 void LoadTournamentBracketBackgroundModel(void);
 
-/** @ghidraAddress USA: 0x800f3680 */
+/**
+ * Release the procedural background and restore the screen heap checkpoint.
+ * @param context Unused screen context.
+ * @ghidraAddress USA: 0x800f3680
+ */
 void ReleaseTournamentBracketScreen(void *context);
 
 #endif

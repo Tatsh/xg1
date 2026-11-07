@@ -1,0 +1,83 @@
+#ifndef XG1_N64_DRAFTS_TOURNAMENTROSTER_H
+#define XG1_N64_DRAFTS_TOURNAMENTROSTER_H
+
+#include "saveprofile.h"
+#include "tournamentbracket.h"
+
+/** Roster input, dialogue, sound, and transition parameters. */
+enum {
+    TOURNAMENT_ROSTER_ENTRY_RACE_TYPE = 3,        /*!< Race type selector in the main menu. */
+    TOURNAMENT_ROSTER_ENTRY_CANCEL = 5,           /*!< Return to race mode selection. */
+    TOURNAMENT_ROSTER_MIN_ENTRANTS = 2,           /*!< Minimum entrant count for a cup. */
+    TOURNAMENT_ROSTER_ADD_PROMPT = 0x58,          /*!< Localised prompt for a new entrant. */
+    TOURNAMENT_ROSTER_RENAME_PROMPT = 0x5e,       /*!< Localised prompt for an existing entrant. */
+    TOURNAMENT_ROSTER_VISIBILITY_FULL = 256,      /*!< Fully visible animation weight. */
+    TOURNAMENT_ROSTER_VISIBILITY_STEP = 32,       /*!< Animation weight change per update. */
+    TOURNAMENT_ROSTER_SOUND_VOLUME = 0xa000,      /*!< Cancel sound volume. */
+    TOURNAMENT_ROSTER_SOUND_PAN_CENTER = 64,      /*!< Cancel sound centre pan. */
+    TOURNAMENT_ROSTER_OPEN_STYLE = 5,             /*!< Opening transition style on return. */
+    TOURNAMENT_ROSTER_OPEN_STEP = 6,              /*!< Opening transition step on return. */
+    TOURNAMENT_ROSTER_CLOSE_STYLE = 3,            /*!< Closing transition style on return. */
+    TOURNAMENT_ROSTER_CLOSE_STEP = 4,             /*!< Closing transition step on return. */
+    TOURNAMENT_ROSTER_TRANSITION_WHITE = 0xffffff /*!< Transition RGB colour. */
+};
+
+/**
+ * Selectable entrant rows, followed by one null-callback terminator.
+ * @ghidraAddress USA: 0x8010d508
+ */
+extern MenuEntry g_adTournamentRosterEntrantEntries[TOURNAMENT_MAX_ENTRANTS + 1];
+
+/**
+ * Saved entrant profiles, including inactive slots after the active entrant count.
+ * @ghidraAddress USA: 0x801682e0
+ */
+extern DriverSaveProfileCandidate g_adTournamentEntrantProfiles[TOURNAMENT_MAX_ENTRANTS];
+
+/**
+ * Edit action retained for the entrant-list heading during its closing animation.
+ * @ghidraAddress USA: 0x8017ac04
+ */
+extern s32 g_nTournamentRosterLastEditAction;
+
+/**
+ * Main-menu visibility weight from 0 to 256, also used for colour and position.
+ * @ghidraAddress USA: 0x8017ac08
+ */
+extern s32 g_nTournamentRosterMainVisibility;
+
+/**
+ * Entrant-list visibility weight from 0 to 256, also used for colour and position.
+ * @ghidraAddress USA: 0x8017ac0c
+ */
+extern s32 g_nTournamentRosterListVisibility;
+
+/**
+ * Tournament race type copied from the main-menu selector when starting a cup.
+ * @ghidraAddress USA: 0x801682d8
+ */
+extern s32 g_nTournamentRaceType;
+
+/**
+ * Race mode selection screen used when exiting roster editing.
+ * @ghidraAddress USA: 0x8010c4a0
+ */
+extern MenuScreenDescriptor g_sRaceModeSelectionScreen;
+
+/**
+ * Advance the procedural menu background animation by one update.
+ * @ghidraAddress USA: 0x800f0ff0
+ */
+void AdvanceProceduralMenuPatterns(void);
+
+/**
+ * Update roster availability, editing, and animation for one menu frame.
+ * Deleting an entrant rotates its complete profile to the final inactive slot.
+ * Animation and background updates also execute when input is inactive.
+ * @param input Controller input array indexed by the active frontend port.
+ * @param active Nonzero to process controller input; zero to animate only.
+ * @ghidraAddress USA: 0x800f273c
+ */
+void UpdateTournamentRosterScreen(MenuControllerInput *input, s32 active);
+
+#endif

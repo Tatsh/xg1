@@ -24,7 +24,7 @@ void CollectTournamentBracketLeafEntrants(
     }
 }
 
-void AdvanceTournamentRosterEntrantCount(s32 accepted) {
+void AdvanceTournamentRosterEntrantCount(s32 accepted, void *context) {
     if (accepted) {
         g_nTournamentEntrantCount = (s32)((u32)g_nTournamentEntrantCount + 1);
         if (g_nTournamentEntrantCount == TOURNAMENT_MAX_ENTRANTS) {
@@ -34,7 +34,7 @@ void AdvanceTournamentRosterEntrantCount(s32 accepted) {
     }
 }
 
-void RefreshTournamentRosterMenuSelection(void) {
+void RefreshTournamentRosterMenuSelection(s32 accepted, void *context) {
     if (g_nTournamentEntrantCount > 0) {
         if (g_nTournamentRosterEditAction == TOURNAMENT_ROSTER_EDIT_DELETE_PLAYER) {
             SelectMenuEntryByIndex(g_adTournamentRosterMenuEntries,

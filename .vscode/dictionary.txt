@@ -485,6 +485,7 @@ tlnext
 tlut
 tournamentbracket
 tournamentresults
+tournamentroster
 trackcollisiongeometry
 trackmotion
 trackpickup

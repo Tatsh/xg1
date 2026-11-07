@@ -120,6 +120,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   textentryupdate.c
   textentrywidget.c
   tournamentresults.c
+  tournamentroster.c
   transitionpattern.c
   tripwire.c
   tripwirerender.c
