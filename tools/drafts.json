@@ -29,6 +29,11 @@
     "function": "RenderAnimatedMenuArtworkPanel",
     "rodata_address": "0x8009e2a8"
   },
+  "src/n64/drafts/audioinit.c": {
+    "address": "0x80058890",
+    "function": "InitializeGameAudioRuntime",
+    "rodata_address": "0x8004bce8"
+  },
   "src/n64/drafts/ballisticrender.c": {
     "address": "0x800d25ec",
     "function": "RenderBallisticRacerProjectile",

@@ -1,0 +1,85 @@
+#ifndef XG1_N64_LIBULTRA_AUDIOINIT_H
+#define XG1_N64_LIBULTRA_AUDIOINIT_H
+
+#include "audio.h"
+
+/** Synthesiser resources and output format; the N64 layout occupies 36 bytes. */
+struct ALSynConfig {
+    s32 maxVVoices;  /*!< Maximum virtual voices; unused by this synthesiser version. */
+    s32 maxPVoices;  /*!< Number of physical voices allocated from heap. */
+    s32 maxUpdates;  /*!< Number of pending synthesiser parameter updates allocated. */
+    s32 maxFXBusses; /*!< Requested effect buses; this version always creates one auxiliary bus. */
+    ALDmaFactory *dmaproc; /*!< Factory for each physical voice's sample DMA callback. */
+    ALHeap *heap;   /*!< Initialised heap with sufficient storage for all requested resources. */
+    s32 outputRate; /*!< Actual hardware output frequency in samples per second. */
+    u8 fxType;      /*!< Effect selector; zero bypasses the effect filter. */
+    s32 *params;    /*!< Custom effect parameters, used only for a custom effect selector. */
+};
+
+/** Sequence-player resource limits and optional vibrato/tremolo callbacks, occupying 28 bytes. */
+typedef struct {
+    s32 maxVoices;  /*!< Maximum simultaneous sequence voices allocated from heap. */
+    s32 maxEvents;  /*!< Number of pending sequence events allocated from heap. */
+    u8 maxChannels; /*!< MIDI channel count; channel storage uses sixteen bytes per channel. */
+    u8 debugFlags;  /*!< SDK diagnostic flags; unused by this release constructor. */
+    ALHeap *heap;   /*!< Initialised audio heap with sufficient storage for requested resources. */
+    ALSequenceOscillatorInit
+        *initOsc; /*!< Oscillator initialiser, or null to disable oscillators. */
+    ALSequenceOscillatorUpdate *updateOsc; /*!< Update callback paired with initOsc, or null. */
+    ALSequenceOscillatorStop *stopOsc;     /*!< Release callback paired with initOsc, or null. */
+} ALSeqpConfig;
+
+/** Sound-player resource limits, occupying twelve bytes on N64. */
+typedef struct {
+    s32 maxSounds; /*!< Maximum simultaneous allocated sounds. */
+    s32 maxEvents; /*!< Number of pending sound events allocated from heap. */
+    ALHeap *heap;  /*!< Initialised audio heap with sufficient storage for requested resources. */
+} ALSndpConfig;
+
+/** Bank-file header followed by bankCount bank pointers; pointer offsets require relocation. */
+typedef struct {
+    s16 revision;     /*!< Bank format revision from the control file. */
+    s16 bankCount;    /*!< Number of trailing bank pointers. */
+    ALBank *banks[1]; /*!< Variable-length bank table beginning four bytes after the header. */
+} ALBankFile;
+
+/**
+ * Allocate a compressed MIDI player's channels, voices, and event queue, then register its handler.
+ * @param player Writable player storage, valid for the lifetime of synthesiser registration.
+ * @param config Resource limits and initialised heap; allocation failure is not handled.
+ * @ghidraAddress USA: 0x80082420
+ */
+void alCSPNew(ALCSPlayer *player, ALSeqpConfig *config);
+
+/**
+ * Allocate sound states and an event queue, then register the sound player with the synthesiser.
+ * @param player Writable player storage, valid for the lifetime of synthesiser registration.
+ * @param config Resource limits and initialised heap; allocation failure is not handled.
+ * @ghidraAddress USA: 0x80084b24
+ */
+void alSndpNew(ALSndPlayer *player, ALSndpConfig *config);
+
+/**
+ * Relocate bank control pointers in place and add the sample ROM base to wavetable addresses.
+ * @param file Writable complete bank control file with revision 0x4231. Other revisions are
+ * ignored; previously relocated banks are skipped.
+ * @param sampleRomAddress ROM byte offset of the associated sample table.
+ * @ghidraAddress USA: 0x80080114
+ */
+void alBnkfNew(ALBankFile *file, u32 sampleRomAddress);
+
+/**
+ * Write every dirty data-cache line to memory before PI DMA or RSP submission.
+ * @ghidraAddress USA: 0x8007e4f0
+ */
+void osWritebackDCacheAll(void);
+
+/**
+ * Configure AI divisors using the video clock and requested frequency.
+ * @param frequency Requested frequency in hertz; unsupported divisors fail.
+ * @return Actual output frequency in hertz, or -1 for an unsupported divisor.
+ * @ghidraAddress USA: 0x80088f30
+ */
+s32 osAiSetFrequency(u32 frequency);
+
+#endif

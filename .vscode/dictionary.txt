@@ -17,6 +17,7 @@ areaexplosionupdate
 argn
 artworkpanel
 asic
+audioinit
 auxbusnew
 auxbuspull
 badvaddr
@@ -29,7 +30,9 @@ beamemitter
 beamemitterrender
 bezierbuild
 binutils
+bnkf
 busparam
+busses
 cartrominit
 ccmux
 centered
@@ -90,6 +93,7 @@ destroythread
 diagonalbarwipe
 dialog
 directionalquad
+dmaproc
 docstrings
 doublewords
 dsdx
@@ -595,6 +599,7 @@ wideracehud
 widestring
 wiswa
 worktrees
+writeback
 xfmf
 xfml
 xldtob
