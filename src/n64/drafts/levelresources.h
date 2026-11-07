@@ -64,7 +64,7 @@ typedef struct {
  * Incomplete relocated level-root prefix through 0x47; never allocate or stride full roots with it.
  * Interior ranges remain unfinished. Relocation visits lastIndex plus two field records.
  */
-typedef struct {
+typedef struct LevelDataRootPrefixCandidate {
     u8 unrecovered00[4];  /*!< Unresolved root word at zero, not proven padding. */
     s32 spatialCellSize;  /*!< World-space cell edge length used by spatial queries. */
     s32 spatialCellsX;    /*!< Number of cells along the X axis. */

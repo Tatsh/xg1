@@ -354,6 +354,11 @@
     "function": "RenderFormattedStyledText",
     "rodata_address": "0x8004c098"
   },
+  "src/n64/drafts/sweptcollision.c": {
+    "address": "0x800af5a4",
+    "function": "QuerySweptTrackCollision",
+    "rodata_address": "0x8009bf18"
+  },
   "src/n64/drafts/tallracehud.c": {
     "address": "0x800c0e14",
     "function": "RenderTallSplitRaceHud",

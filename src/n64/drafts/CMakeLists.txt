@@ -14,6 +14,7 @@ if(CMAKE_CROSSCOMPILING)
     COMPILE_OPTIONS "-fno-force-addr;-fno-rerun-cse-after-loop")
   set_source_files_properties(
     lensflarerender.c
+    sweptcollision.c
     PROPERTIES
       COMPILE_OPTIONS "-fno-expensive-optimizations")
   set_source_files_properties(
@@ -136,6 +137,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   selectionpanelrender.c
   scorepickupupdate.c
   spatialfield.c
+  sweptcollision.c
   spriteparticles.c
   styledtext.c
   trackcollisiongeometry.c

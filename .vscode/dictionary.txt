@@ -483,6 +483,7 @@ styledtext
 subalign
 sumcalc
 sustrel
+sweptcollision
 syms
 symtab
 synaddplayer
