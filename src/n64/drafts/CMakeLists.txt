@@ -71,6 +71,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   animationmodel.c
   areaexplosion.c
   artworkpanel.c
+  ballisticrender.c
   beamemitter.c
   beamemitterrender.c
   chaseformation.c

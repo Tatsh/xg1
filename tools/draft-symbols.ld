@@ -893,3 +893,6 @@ PROVIDE(g_szTournamentRosterHeadingFormat = 0x8009e9c0);
 PROVIDE(g_adTurnIndicatorSetup = 0x801095d0);
 PROVIDE(g_adTurnIndicatorModel = 0x80109488);
 PROVIDE(g_nExpandedTrackCategory = 0x8017a9f4);
+PROVIDE(g_adBallisticProjectileModelSetup = 0x8010aa40);
+PROVIDE(g_adBallisticProjectileTrailSetup = 0x8010aa98);
+PROVIDE(g_adBallisticProjectileTrailTextures = 0x8010ab00);
