@@ -18,7 +18,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | Function                                                                           | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ---------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)    | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
-| [DrawAlternatingHingedStripWipe](src/n64/drafts/hingedstripwipe.c)                 | `0x80060218` | 98.42%              | 1292           | 1288           | No          |
+| [UpdateStaggeredShockwaveBurst](src/n64/drafts/shockwaveupdate.c)                  | `0x800b7f18` | 92.34%              | 1292           | 1260           | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                      | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)               | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
 | [RenderAreaExplosionWithDebris](src/n64/drafts/areaexplosion.c)                    | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
@@ -40,6 +40,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderFullViewportRaceHud](src/n64/drafts/fullracehud.c)                          | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |
 | [DeserializeGameSave](src/n64/drafts/gamesaveread.c)                               | `0x80067710` | 97.81%              | 3152           | 3160           | No          |
 | [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                             | `0x80053978` | 91.57%              | 3308           | 3332           | No          |
+| [DrawAlternatingHingedStripWipe](src/n64/drafts/hingedstripwipe.c)                 | `0x80060218` | 98.42%              | 1292           | 1288           | No          |
 | [RenderLensFlareGhostSprite](src/n64/drafts/lensflareghost.c)                      | `0x800ff45c` | 98.46%              | 1328           | 1324           | No          |
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                   | `0x800ff98c` | 91.09%              | 2812           | 2720           | No          |
 | [LoadLevelResources](src/n64/drafts/levelresources.c)                              | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |

@@ -33,6 +33,7 @@ if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(
     followcamera.c
     areaexplosionupdate.c
+    shockwaveupdate.c
     playlistsound.c
     racerai.c
     racerphysics.c
@@ -137,6 +138,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   scaledsprite.c
   sceneemitter.c
   shockwaveburst.c
+  shockwaveupdate.c
   shotdispatch.c
   speedsiphon.c
   soundeffectupdate.c

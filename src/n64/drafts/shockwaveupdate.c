@@ -1,0 +1,108 @@
+#include "n64/drafts/shockwaveupdate.h"
+
+#include "n64/drafts/weaponupdate.h"
+
+void UpdateStaggeredShockwaveBurst(StaggeredShockwaveBurstPrefixCandidate *object, void *previous) {
+    f32 displacement[3], gravity[3], axis[3];
+    f32 radius, distance, falloff, impulse, damage, damping;
+    s32 i, active;
+    u32 angle;
+    RacerPhysicsStateCandidate *racer;
+
+    active = 0;
+    for (i = 0; i < SHOCKWAVE_PULSE_COUNT; i++) {
+        switch (object->pulsePhases[i]) {
+        case SHOCKWAVE_PULSE_WAITING:
+            active = 1;
+            if (object->pulseDelays[i] != 0.0f) {
+                object->pulseDelays[i] -= SHOCK_UPDATE_DELAY_STEP;
+            }
+            if (object->pulseDelays[i] == 0.0f) {
+                object->pulsePhases[i] = SHOCKWAVE_PULSE_EXPANDING;
+                object->pulseWeights[i] = 0;
+            }
+            break;
+        case SHOCKWAVE_PULSE_EXPANDING:
+            active = 1;
+            object->pulseWeights[i] += SHOCK_UPDATE_EXPANSION_STEP;
+            if (object->pulseWeights[i] >= SHOCK_UPDATE_WEIGHT_LIMIT) {
+                object->pulseWeights[i] = SHOCK_UPDATE_FINAL_WEIGHT;
+                object->pulsePhases[i] = SHOCKWAVE_PULSE_FINISHED;
+            }
+            object->pulseScales[i] = InterpolateFloatWith4096Weight(
+                0, object->pulseMaximumScales[i], object->pulseWeights[i]);
+            if (object->pulseWeights[i] > SHOCK_UPDATE_FADE_WEIGHT) {
+                object->pulseOpacities[i] = InterpolateFloatWith4096Weight(
+                    SHOCK_UPDATE_EXPANSION_ALPHA, 0, object->pulseWeights[i]);
+            }
+            break;
+        case SHOCKWAVE_PULSE_OSCILLATING:
+            active = 1;
+            object->pulseWeights[i] += SHOCK_UPDATE_OSCILLATION_STEP;
+            if (object->pulseWeights[i] >= SHOCK_UPDATE_WEIGHT_LIMIT) {
+                object->pulseWeights[i] = SHOCK_UPDATE_FINAL_WEIGHT;
+                object->pulsePhases[i] = SHOCKWAVE_PULSE_FINISHED;
+            }
+            angle = InterpolateFloatWith4096Weight(
+                SHOCK_UPDATE_ANGLE_FIRST, SHOCK_UPDATE_ANGLE_LAST, object->pulseWeights[i]);
+            object->pulseScales[i] =
+                sins(angle) * object->pulseMaximumScales[i] * SHOCK_UPDATE_SINE_SCALE;
+            object->pulseOpacities[i] = InterpolateFloatWith4096Weight(
+                SHOCK_UPDATE_OSCILLATION_ALPHA, 0, object->pulseWeights[i]);
+            break;
+        }
+    }
+    if (object->impactPending) {
+        radius = object->pulseMaximumScales[0] * SHOCK_UPDATE_RADIUS_SCALE;
+        for (i = 0; i < g_nCollisionRacerLimit; i++) {
+            racer = &g_adRacerPhysicsStates[i];
+            displacement[0] = racer->position[0] - object->position[0];
+            displacement[1] = racer->position[1] - object->position[1];
+            displacement[2] = racer->position[2] - object->position[2];
+            distance = __builtin_sqrtf(displacement[0] * displacement[0] +
+                                       displacement[1] * displacement[1] +
+                                       displacement[2] * displacement[2]);
+            if (distance <= radius) {
+                falloff = SHOCK_UPDATE_FALLOFF_FULL - distance / radius;
+                impulse = falloff * SHOCK_UPDATE_IMPULSE_RANGE + SHOCK_UPDATE_IMPULSE_BASE;
+                damage = (object->maximumDamage - object->minimumDamage) * falloff +
+                         object->minimumDamage;
+                gravity[0] = racer->gravity.acceleration[0];
+                gravity[1] = racer->gravity.acceleration[1];
+                gravity[2] = racer->gravity.acceleration[2];
+                CrossProductWithXAxisFallback(racer->weaponAimDirection, gravity, axis);
+                if (DotProduct3(displacement, axis) < 0.0) {
+                    impulse = -impulse;
+                }
+                impulse *=
+                    (f32)(SHOCK_UPDATE_MASS_SCALE /
+                          (racer->vehicleParameters->collisionWeight + SHOCK_UPDATE_MASS_OFFSET));
+                displacement[0] = axis[0] * impulse;
+                displacement[1] = axis[1] * impulse;
+                displacement[2] = axis[2] * impulse;
+                gravity[0] = -displacement[0];
+                gravity[1] = -displacement[1];
+                gravity[2] = -displacement[2];
+                ApplyRacerImpactDamage(racer, gravity, damage);
+                damping = racer->health * SHOCK_UPDATE_HEALTH_DAMPING;
+                racer->velocity[0] *= damping;
+                racer->velocity[1] *= damping;
+                racer->velocity[2] *= damping;
+                racer->previousVelocity[0] *= damping;
+                racer->previousVelocity[1] *= damping;
+                racer->previousVelocity[2] *= damping;
+                racer->velocity[0] += displacement[0];
+                racer->velocity[1] += displacement[1];
+                racer->velocity[2] += displacement[2];
+                racer->previousVelocity[0] += displacement[0];
+                racer->previousVelocity[1] += displacement[1];
+                racer->previousVelocity[2] += displacement[2];
+                racer->inputEffectFrames = SHOCK_UPDATE_INPUT_FRAMES;
+            }
+        }
+        object->impactPending = 0;
+    }
+    if (!active) {
+        g_nCombatEffectRemovalRequested = SHOCK_UPDATE_REMOVE;
+    }
+}
