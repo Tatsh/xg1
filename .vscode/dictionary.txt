@@ -462,6 +462,7 @@ spinningeffect
 splitscreen
 sprawdma
 sprintf
+spriteparticles
 spsetpc
 spsetstatus
 sptaskstartgo

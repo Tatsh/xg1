@@ -85,6 +85,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateSoundEffectSlots](src/n64/drafts/soundeffectupdate.c)                       | `0x80059898` | 91.68%              | 1952           | 1956           | No          |
 | [UpdateRacerSpeedSiphonBeam](src/n64/drafts/speedsiphon.c)                         | `0x800fd950` | 92.26%              | 1640           | 1648           | No          |
 | [RenderSpinningAreaBlast](src/n64/drafts/spinningblast.c)                          | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
+| [RenderAnimatedSpriteParticles](src/n64/drafts/spriteparticles.c)                  | `0x80102500` | 98.73%              | 1400           | 1400           | No          |
 | [RenderFormattedStyledText](src/n64/drafts/styledtext.c)                           | `0x80064404` | 92.24%              | 1764           | 1740           | No          |
 | [RenderTallSplitRaceHud](src/n64/drafts/tallracehud.c)                             | `0x800c0e14` | 93.89%              | 1832           | 1828           | No          |
 | [RenderTextEntryDialog](src/n64/drafts/textentryrender.c)                          | `0x800dbb88` | 98.76%              | 1616           | 1616           | No          |
