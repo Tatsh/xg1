@@ -18,7 +18,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | Function                                                                           | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ---------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)    | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
-| [RenderTrackPickup](src/n64/drafts/trackpickuprender.c)                            | `0x800a0a9c` | 93.57%              | 1304           | 1308           | No          |
+| [UpdateAreaExplosionWithDebris](src/n64/drafts/areaexplosionupdate.c)              | `0x800b6de8` | 85.41%              | 1304           | 1272           | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                      | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)               | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
 | [RenderAreaExplosionWithDebris](src/n64/drafts/areaexplosion.c)                    | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
@@ -108,6 +108,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [IntegrateRacerTrackConstrainedMotion](src/n64/drafts/trackmotion.c)               | `0x800ac38c` | 99.83%              | 2060           | 2060           | No          |
 | [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                  | `0x800a01d8` | 90.78%              | 2244           | 2260           | No          |
 | [LoadTrackPickup](src/n64/drafts/trackpickupload.c)                                | `0x8009fc50` | 93.15%              | 1416           | 1424           | No          |
+| [RenderTrackPickup](src/n64/drafts/trackpickuprender.c)                            | `0x800a0a9c` | 93.57%              | 1304           | 1308           | No          |
 | [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                   | `0x800dfe94` | 85.68%              | 1332           | 1284           | No          |
 | [RenderScreenTransitionPattern](src/n64/drafts/transitionpattern.c)                | `0x800d8660` | 96.45%              | 3936           | 3884           | No          |
 | [UpdateTrackTripwireTrap](src/n64/drafts/tripwire.c)                               | `0x800d2d5c` | 96.43%              | 2644           | 2628           | No          |

@@ -19,6 +19,11 @@
     "function": "RenderAreaExplosionWithDebris",
     "rodata_address": "0x8009c7b4"
   },
+  "src/n64/drafts/areaexplosionupdate.c": {
+    "address": "0x800b6de8",
+    "function": "UpdateAreaExplosionWithDebris",
+    "rodata_address": "0x8009c750"
+  },
   "src/n64/drafts/artworkpanel.c": {
     "address": "0x800e0b3c",
     "function": "RenderAnimatedMenuArtworkPanel",

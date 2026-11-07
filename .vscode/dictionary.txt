@@ -13,6 +13,7 @@ animationcamera
 animationmodel
 animationorientation
 areaexplosion
+areaexplosionupdate
 argn
 artworkpanel
 asic
@@ -546,6 +547,7 @@ unaccessed
 unistd
 unmapvoice
 unmodelled
+unnormalised
 unrecovered
 unstarted
 vectordouble

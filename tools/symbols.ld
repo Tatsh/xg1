@@ -461,3 +461,4 @@ g_adDirectionalQuadVertices = 0x801071F8;
 g_adTrackPickupModelSetup = 0x80106418;
 g_adTrackPickupHaloTextures = 0x80106478;
 g_adTrackPickupHaloQuad = 0x801064F0;
+g_adAreaExplosionDebrisSpin = 0x80108F50;

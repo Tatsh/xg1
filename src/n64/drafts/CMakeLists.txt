@@ -32,6 +32,7 @@ if(CMAKE_CROSSCOMPILING)
       COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
   set_source_files_properties(
     followcamera.c
+    areaexplosionupdate.c
     playlistsound.c
     racerai.c
     racerphysics.c
@@ -74,6 +75,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   animationcamera.c
   animationmodel.c
   areaexplosion.c
+  areaexplosionupdate.c
   artworkpanel.c
   ballisticrender.c
   ballisticupdate.c
