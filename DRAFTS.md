@@ -35,6 +35,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                             | `0x80053978` | 91.57%              | 3308           | 3332           | No          |
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                   | `0x800ff98c` | 91.09%              | 2812           | 2720           | No          |
 | [LoadLevelResources](src/n64/drafts/levelresources.c)                              | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |
+| [DecodeNextLzhufByte](src/n64/drafts/lzhufbyte.c)                                  | `0x80057f48` | 88.09%              | 1580           | 1592           | No          |
 | [DecodeLzhufStream](src/n64/drafts/lzhufdecode.c)                                  | `0x80057698` | 90.30%              | 1864           | 1864           | No          |
 | [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                           | `0x800de0c0` | 93.89%              | 2928           | 2912           | No          |
 | [UpdateRaceModeSelectionMenu](src/n64/drafts/modeselection.c)                      | `0x800dd368` | 96.65%              | 1784           | 1756           | No          |

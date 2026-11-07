@@ -1,4 +1,9 @@
 PROVIDE(g_pActiveCombatEffects = 0x8017b000);
+PROVIDE(g_nLzhufMatchSourceIndex = 0x80158b60);
+PROVIDE(g_nLzhufMatchLength = 0x80158b62);
+PROVIDE(g_nLzhufMatchBytesEmitted = 0x80158b64);
+PROVIDE(g_nLzhufDictionaryWriteIndex = 0x80158b66);
+PROVIDE(g_abLzhufByteWindow = 0x80158b70);
 PROVIDE(g_pSoundEffectsPlayer = 0x80095d18);
 PROVIDE(g_pSoundEffectInstrument = 0x8015b4fc);
 PROVIDE(g_awSoundEffectSampleRates = 0x80095d86);

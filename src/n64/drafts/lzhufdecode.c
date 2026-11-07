@@ -1,19 +1,4 @@
-#include "lzhufdecode.h"
-
-#define REFILL_LZHUF_BITS(byteType)                                                                \
-    while (g_bLzhufInputBitCount <= 8) {                                                           \
-        s32 inputByte;                                                                             \
-        ResourceStreamState *input = g_pLzhufStreamTransferState;                                  \
-        if (input->cursor >= input->availableSize) {                                               \
-            inputByte = ReadLzssStreamByte(input);                                                 \
-        } else {                                                                                   \
-            inputByte = g_abResourceStreamDmaBuffers[input->bank][input->cursor++];                \
-        }                                                                                          \
-        inputByte = (byteType)inputByte;                                                           \
-        inputByte = (s16)inputByte == RESOURCE_STREAM_END ? 0 : inputByte;                         \
-        g_wLzhufInputBitBuffer |= (s16)inputByte << (8 - g_bLzhufInputBitCount);                   \
-        g_bLzhufInputBitCount += 8;                                                                \
-    }
+#include "lzhufbits.h"
 
 void DecodeLzhufStream(u32 romAddress, void *destination, u32 decodedSize) {
     u8 window[LZHUF_WINDOW_SIZE + LZHUF_MAX_MATCH - 1];

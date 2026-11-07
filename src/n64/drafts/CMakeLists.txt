@@ -7,6 +7,7 @@ if(CMAKE_CROSSCOMPILING)
     wideracehud.c
     tallracehud.c
     lzhufdecode.c
+    lzhufbyte.c
     PROPERTIES
       COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(
@@ -82,6 +83,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   levelresources.c
   lensflarerender.c
   lzhufdecode.c
+  lzhufbyte.c
   modecategory.c
   modeselection.c
   playlistentry.c
