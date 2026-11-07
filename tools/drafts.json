@@ -69,6 +69,11 @@
     "function": "DrawDiagonalRotatingBarWipe",
     "rodata_address": "0x8004bfb0"
   },
+  "src/n64/drafts/directionalquad.c": {
+    "address": "0x800b1990",
+    "function": "RenderDirectionalTexturedSceneQuad",
+    "rodata_address": "0x8009c1fc"
+  },
   "src/n64/drafts/fadingracestatus.c": {
     "address": "0x800bd038",
     "function": "DrawFadingRaceStatusPanel",

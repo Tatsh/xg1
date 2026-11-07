@@ -456,3 +456,5 @@ PROVIDE(g_dwMenuQuadBatchQuadCount = 0x80095f50);
 PROVIDE(g_pMenuQuadBatchEntries = 0x8015c248);
 g_nSceneEmitterDepthComparison = 0x80107238;
 g_adSceneEmitterSetup = 0x80107240;
+g_adDirectionalQuadSetup = 0x80107188;
+g_adDirectionalQuadVertices = 0x801071F8;

@@ -18,7 +18,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | Function                                                                           | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ---------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)    | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
-| [RenderVisibleSceneObjects](src/n64/drafts/visiblescene.c)                         | `0x8009f690` | 99.50%              | 1320           | 1320           | No          |
+| [RenderDirectionalTexturedSceneQuad](src/n64/drafts/directionalquad.c)             | `0x800b1990` | 97.29%              | 1308           | 1308           | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                      | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)               | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
 | [RenderAreaExplosionWithDebris](src/n64/drafts/areaexplosion.c)                    | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
@@ -114,6 +114,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawTrackTurnDirectionIndicator](src/n64/drafts/turnindicator.c)                  | `0x800bad60` | 97.35%              | 1456           | 1456           | No          |
 | [TestTwoSidedTrackTriangleCrossings](src/n64/drafts/twosidedcollision.c)           | `0x800b090c` | 93.27%              | 2528           | 2556           | No          |
 | [RenderVehicleSelectionModelPreview](src/n64/drafts/vehiclepreview.c)              | `0x800e3b48` | 64.12%              | 8736           | 8700           | No          |
+| [RenderVisibleSceneObjects](src/n64/drafts/visiblescene.c)                         | `0x8009f690` | 99.50%              | 1320           | 1320           | No          |
 | [RenderWavingPanelMesh](src/n64/drafts/wavingpanelmesh.c)                          | `0x800fcf8c` | 92.13%              | 1792           | 1772           | No          |
 | [ProcessRacerWeaponControls](src/n64/drafts/weaponcontrols.c)                      | `0x800b6320` | 95.88%              | 1904           | 1904           | No          |
 | [UpdateRacerWeaponProjectile](src/n64/drafts/weaponprojectile.c)                   | `0x800c5180` | 90.75%              | 3612           | 3572           | No          |
