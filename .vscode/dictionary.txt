@@ -453,6 +453,7 @@ sndpsetvol
 sndpstop
 soundeffectupdate
 soundslots
+spatialfield
 spdevicebusy
 speedsiphon
 spgetstatus

@@ -83,6 +83,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderStaggeredShockwaveBurst](src/n64/drafts/shockwaveburst.c)                   | `0x800b8424` | 98.09%              | 2316           | 2304           | No          |
 | [DispatchRacerShotOperation](src/n64/drafts/shotdispatch.c)                        | `0x800c3d08` | 99.71%              | 1964           | 1964           | No          |
 | [UpdateSoundEffectSlots](src/n64/drafts/soundeffectupdate.c)                       | `0x80059898` | 91.68%              | 1952           | 1956           | No          |
+| [SampleTrackSpatialVectorField](src/n64/drafts/spatialfield.c)                     | `0x800a28b4` | 96.30%              | 1396           | 1404           | No          |
 | [UpdateRacerSpeedSiphonBeam](src/n64/drafts/speedsiphon.c)                         | `0x800fd950` | 92.26%              | 1640           | 1648           | No          |
 | [RenderSpinningAreaBlast](src/n64/drafts/spinningblast.c)                          | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
 | [RenderAnimatedSpriteParticles](src/n64/drafts/spriteparticles.c)                  | `0x80102500` | 98.73%              | 1400           | 1400           | No          |
