@@ -81,6 +81,7 @@ declear
 decompals
 dequeuethread
 destroythread
+diagonalbarwipe
 dialog
 docstrings
 doublewords

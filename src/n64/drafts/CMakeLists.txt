@@ -46,6 +46,7 @@ if(CMAKE_CROSSCOMPILING)
     tripwire.c
     racerimpact.c
     racershadow.c
+    diagonalbarwipe.c
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(
@@ -66,6 +67,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   beamemitterrender.c
   chaseformation.c
   controllersettings.c
+  diagonalbarwipe.c
   collisiontrail.c
   fadingracestatus.c
   followcamera.c

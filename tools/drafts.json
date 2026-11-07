@@ -44,6 +44,11 @@
     "function": "DrawVehicleSelectionControllerSettings",
     "rodata_address": "0x8009e588"
   },
+  "src/n64/drafts/diagonalbarwipe.c": {
+    "address": "0x8005fba8",
+    "function": "DrawDiagonalRotatingBarWipe",
+    "rodata_address": "0x8004bfb0"
+  },
   "src/n64/drafts/fadingracestatus.c": {
     "address": "0x800bd038",
     "function": "DrawFadingRaceStatusPanel",
