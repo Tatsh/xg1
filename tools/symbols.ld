@@ -385,6 +385,9 @@ SECTIONS {
   .rdata.multipartmodel 0x8009EDA8 : SUBALIGN(4) {
     *multipartmodel.c.obj(.rdata)
   }
+  .rdata.spriteparticleupdate 0x8009F148 : SUBALIGN(4) {
+    *spriteparticleupdate.c.obj(.rdata)
+  }
   .rodata.resampleparam 0x8004CF28 : SUBALIGN(4) {
     *libultra_audio_resampleparam.c.o(.rodata)
   }
@@ -413,6 +416,9 @@ ASSERT(SIZEOF(.rdata.countdownsprite) == 0 || SIZEOF(.rdata.countdownsprite) == 
 
 ASSERT(SIZEOF(.rdata.multipartmodel) == 0 || SIZEOF(.rdata.multipartmodel) == 12,
        "Multipart model literal section extent differs");
+
+ASSERT(SIZEOF(.rdata.spriteparticleupdate) == 0 || SIZEOF(.rdata.spriteparticleupdate) == 64,
+       "Animated particle updater literal section extent differs");
 
 ASSERT(SIZEOF(.rodata.resampleparam) == 0 || SIZEOF(.rodata.resampleparam) == 48,
        "Resampler parameter table section extent differs");

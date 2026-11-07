@@ -130,6 +130,7 @@ xg1_add_sn64_sources(xg1_n64
   recoveryportal.c
   countdownsprite.c
   multipartmodel.c
+  spriteparticleupdate.c
   gamesavewrite.c
   matrixmultiply.c
   matrixpack.c

@@ -886,6 +886,9 @@
     "UseSpriteTextureRectangleRendering": "0x80064b64",
     "WriteInterfaceRenderMode": "0x80064c04"
   },
+  "src/n64/spriteparticleupdate.c": {
+    "UpdateAnimatedSpriteParticles": "0x80101fa0"
+  },
   "src/n64/standaloneanimation.c": {
     "StopStandaloneSceneAnimationPlayback": "0x800f2058",
     "UpdateStandaloneSceneAnimationPlayback": "0x800f20b0"

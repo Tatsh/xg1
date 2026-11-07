@@ -257,6 +257,7 @@ neighbor
 nobits
 nolod
 nondegenerate
+nondirectional
 nonpositive
 noone
 noreorder
@@ -465,6 +466,7 @@ splitscreen
 sprawdma
 sprintf
 spriteparticles
+spriteparticleupdate
 spsetpc
 spsetstatus
 sptaskstartgo
