@@ -364,6 +364,11 @@
     "function": "UpdateTournamentRosterScreen",
     "rodata_address": "0x8009e9a0"
   },
+  "src/n64/drafts/tournamentrosterrender.c": {
+    "address": "0x800f2dcc",
+    "function": "RenderTournamentRosterScreen",
+    "rodata_address": "0x8009e9b8"
+  },
   "src/n64/drafts/trackcollisiongeometry.c": {
     "address": "0x800ae828",
     "function": "TraverseTrackCollisionGeometry",

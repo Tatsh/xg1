@@ -80,4 +80,27 @@ void AdvanceProceduralMenuPatterns(void);
  */
 void UpdateTournamentRosterScreen(MenuControllerInput *input, s32 active);
 
+/**
+ * Zero-terminated shadow, text-region, alignment, font-height, and opaque RGB commands.
+ * @ghidraAddress USA: 0x8009e9b8
+ */
+extern const char g_szTournamentRosterHeadingStyle[6];
+
+/**
+ * Zero-terminated alpha and wide-string commands for each visible heading.
+ * @ghidraAddress USA: 0x8009e9c0
+ */
+extern const char g_szTournamentRosterHeadingFormat[3];
+
+/**
+ * Draw the background, both roster menus, visible headings, separators, and panel borders.
+ * Menu colours and opacity follow their visibility weights. Heading opacity saturates at 255.
+ * Shared widget style describes the entrant list after rendering.
+ * @param context Screen callback context forwarded to both menu-layer render calls.
+ * @pre Visibility weights are from zero through 256. Menu, font, background, graphics, and
+ * quad-batch storage must be initialised with sufficient writable capacity for the frame.
+ * @ghidraAddress USA: 0x800f2dcc
+ */
+void RenderTournamentRosterScreen(void *context);
+
 #endif

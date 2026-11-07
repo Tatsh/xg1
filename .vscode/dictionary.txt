@@ -508,6 +508,7 @@ tlut
 tournamentbracket
 tournamentresults
 tournamentroster
+tournamentrosterrender
 trackcollisiongeometry
 trackmotion
 trackpickup

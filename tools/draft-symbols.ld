@@ -894,3 +894,5 @@ PROVIDE(g_flSpeedSiphonDirectionWeight = 0x8009efa8);
 PROVIDE(g_szProjectedLabelSetupFormat = 0x8004c3a0);
 PROVIDE(g_szProjectedLabelPositionFormat = 0x8004c3a8);
 PROVIDE(g_szProjectedLabelNameFormat = 0x8004c3ac);
+PROVIDE(g_szTournamentRosterHeadingStyle = 0x8009e9b8);
+PROVIDE(g_szTournamentRosterHeadingFormat = 0x8009e9c0);
