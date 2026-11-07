@@ -184,6 +184,7 @@ g_adActiveSoundEffectSlots = 0x8015B518;
 g_adPendingSoundEffectSlots = 0x8015B818;
 g_nRequestedMusicSequenceIndex = 0x80095D2C;
 g_pAudioDriver = 0x8009A628;
+g_asAudioEqualPowerTable = 0x8009A7C8;
 g_pCachedFontCharacterRange = 0x8015C8D4;
 g_pCachedFontFaceStrike = 0x8015C8D8;
 g_pQueuedTextGlyphRecords = 0x8015C8F0;

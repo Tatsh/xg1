@@ -504,6 +504,16 @@
     "rodata_address": "0x8004c9c8",
     "text_address": "0x800813d0"
   },
+  "src/n64/libultra/drafts/audio/envmixer.c": {
+    "functions": {
+      "AppendEnvelopeMixCommands": "0x80086ea4",
+      "CalculateEnvelopeRateFixed16": "0x80086cd4",
+      "ScaleEnvelopeGainForSamples": "0x8008713c",
+      "alEnvmixerPull": "0x800871ec"
+    },
+    "rodata_address": "0x8004cec8",
+    "text_address": "0x80086cd4"
+  },
   "src/n64/libultra/drafts/audio/seqmidimsg.c": {
     "functions": {
       "HandleStandardSequenceMidiMessage": "0x80082dec",

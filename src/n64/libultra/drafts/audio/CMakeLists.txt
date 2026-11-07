@@ -5,13 +5,16 @@ set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_drafts_audio)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(
     cspmidimsg.c
+    envmixer.c
     seqmidimsg.c
     sndplayer.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O3")
+  set_source_files_properties(envmixer.c PROPERTIES XG1_IDO_OPTIONS "-Wab,-r4300_mul")
 endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_drafts_audio
   cspmidimsg.c
+  envmixer.c
   seqmidimsg.c
   sndplayer.c)

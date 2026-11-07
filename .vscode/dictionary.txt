@@ -563,6 +563,7 @@ voiceneedsnotekill
 voicepan
 voicequeue
 voicevolume
+wavetable
 wavingartwork
 wavingpanelmesh
 weaponcontroller

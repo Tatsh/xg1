@@ -122,10 +122,14 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [SetSequencePlayerTempo](src/n64/libultra/drafts/audio/cspmidimsg.c)               | `0x800813d0` | 99.23%              | 52             | 52             | No          |
 | [HandleStandardSequenceMidiMessage](src/n64/libultra/drafts/audio/seqmidimsg.c)    | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |
 | [HandleStandardSequencePlayerEvents](src/n64/libultra/drafts/audio/seqmidimsg.c)   | `0x8008360c` | 92.01%              | 1572           | 1556           | No          |
-| [RemoveAudioEventsForVoice](src/n64/libultra/drafts/audio/sndplayer.c)             | `0x80084550` | 100.00%             | 124            | 124            | Yes         |
-| [ScaleSoundEnvelopeTime](src/n64/libultra/drafts/audio/sndplayer.c)                | `0x800845cc` | 100.00%             | 8              | 8              | Yes         |
+| [AppendEnvelopeMixCommands](src/n64/libultra/drafts/audio/envmixer.c)              | `0x80086ea4` | 96.45%              | 664            | 664            | No          |
+| [CalculateEnvelopeRateFixed16](src/n64/libultra/drafts/audio/envmixer.c)           | `0x80086cd4` | 80.60%              | 464            | 428            | No          |
+| [ScaleEnvelopeGainForSamples](src/n64/libultra/drafts/audio/envmixer.c)            | `0x8008713c` | 100.00%             | 176            | 176            | Yes         |
+| [alEnvmixerPull](src/n64/libultra/drafts/audio/envmixer.c)                         | `0x800871ec` | 91.42%              | 1352           | 1356           | No          |
 | [HandleSoundPlayerEvent](src/n64/libultra/drafts/audio/sndplayer.c)                | `0x800845d4` | 100.00%             | 8              | 8              | Yes         |
 | [ProcessSoundPlayerEvents](src/n64/libultra/drafts/audio/sndplayer.c)              | `0x800845dc` | 94.44%              | 1352           | 1364           | No          |
+| [RemoveAudioEventsForVoice](src/n64/libultra/drafts/audio/sndplayer.c)             | `0x80084550` | 100.00%             | 124            | 124            | Yes         |
+| [ScaleSoundEnvelopeTime](src/n64/libultra/drafts/audio/sndplayer.c)                | `0x800845cc` | 100.00%             | 8              | 8              | Yes         |
 | [AssemblePrintfFloatingField](src/n64/libultra/drafts/libc/xldtob.c)               | `0x80093290` | 97.93%              | 1384           | 1384           | No          |
 | [ClassifyPrintfFloatingValue](src/n64/libultra/drafts/libc/xldtob.c)               | `0x800937f8` | 100.00%             | 8              | 8              | Yes         |
 | [_Ldtob](src/n64/libultra/drafts/libc/xldtob.c)                                    | `0x80093800` | 96.34%              | 1356           | 1352           | No          |
