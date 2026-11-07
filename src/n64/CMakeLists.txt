@@ -127,6 +127,7 @@ endif()
 xg1_add_sn64_sources(xg1_n64
   pakdialogframe.c
   orientedquad.c
+  triangleparticles.c
   spatialsound.c
   rotatingbeam.c
   guidedprojectilerender.c

@@ -391,6 +391,9 @@ PROVIDE(g_pDiskInterruptHandle = 0x80161E9C);
 g_pRegisteredPiHandleList = 0x8009B7F4;
 
 SECTIONS {
+  .rdata.triangleparticles 0x8009F10C : SUBALIGN(4) {
+    *triangleparticles.c.obj(.rdata)
+  }
   .rodata.devmgr 0x8004CFA8 : SUBALIGN(4) {
     *n64_libultra_io_devmgr.c.o(.rodata)
   }
@@ -434,6 +437,8 @@ SECTIONS {
 
 ASSERT(SIZEOF(.rodata.devmgr) == 0 || SIZEOF(.rodata.devmgr) == 32,
        "PI manager jump table size differs");
+ASSERT(SIZEOF(.rdata.triangleparticles) == 0 || SIZEOF(.rdata.triangleparticles) == 24,
+       "Triangle particle texture coordinate literals differ");
 ASSERT(SIZEOF(.rdata.splitscreen) == 0 || SIZEOF(.rdata.splitscreen) == 172,
        "Split-screen jump table and literal section extent differs");
 ASSERT(SIZEOF(.rdata.rotatingbeam) == 0 || SIZEOF(.rdata.rotatingbeam) == 24,
@@ -509,3 +514,5 @@ PROVIDE(g_flSpatialSoundPitchMinimum = 0x8004bdb8);
 PROVIDE(g_flSpatialSoundPanScale = 0x8004bdbc);
 PROVIDE(g_flSpatialSoundPanMaximum = 0x8004bdc0);
 PROVIDE(g_adMenuOrthographicProjection = 0x8016a138);
+PROVIDE(g_awRacerTriangleParticleRing = 0x8017f560);
+PROVIDE(g_adRacerTriangleParticleMaterial = 0x8010e1d8);

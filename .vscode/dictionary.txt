@@ -572,6 +572,7 @@ trackselectionupdate
 transitionpattern
 translatef
 tranx
+triangleparticles
 tripwirerender
 turnindicator
 twosidedcollision

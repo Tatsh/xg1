@@ -1,0 +1,83 @@
+#ifndef XG1_N64_TRIANGLEPARTICLES_H
+#define XG1_N64_TRIANGLEPARTICLES_H
+
+#include "n64/drafts/racerphysics.h"
+#include "n64/graphicsmemory.h"
+
+/** Racer triangle geometry and storage dimensions. */
+enum {
+    RACER_TRIANGLE_SLOT_COUNT = 15,  /*!< Particle records in one emitter allocation. */
+    RACER_TRIANGLE_VERTEX_COUNT = 3, /*!< Vertices allocated for each active particle. */
+    RACER_TRIANGLE_RING_POINTS = 30, /*!< Shared sine/cosine positions around the local ring. */
+    RACER_TRIANGLE_RING_STEP = 10,   /*!< Ring samples between successive triangle corners. */
+    RACER_TRIANGLE_MATERIAL_COMMANDS = 21 /*!< Setup commands including the end marker. */
+};
+
+/** Particle update phases; rendering accepts every nonzero phase value. */
+typedef enum {
+    RACER_TRIANGLE_INACTIVE = 0, /*!< Slot does not render or integrate motion. */
+    RACER_TRIANGLE_STEADY = 1,   /*!< Initial lifetime before the final sixteen fade ticks. */
+    RACER_TRIANGLE_FADING = 2    /*!< Opacity falls by eight each update until expiry. */
+} RacerTriangleParticlePhase;
+
+/** Complete forty-eight-byte particle record, updated independently of its rendered vertices. */
+typedef struct {
+    f32 position[3];     /*!< World centre integrated by velocity each update. */
+    f32 velocity[3];     /*!< Per-tick displacement, then incremented by acceleration. */
+    f32 acceleration[3]; /*!< Per-tick velocity increment. */
+    u8 color[4];         /*!< Primitive red, green, blue, and alpha components. */
+    s16 phase;           /*!< RacerTriangleParticlePhase; zero marks an available slot. */
+    s16 remainingTicks;  /*!< Phase timer; fade expiry decrements emitter activeCount. */
+    f32 scale;           /*!< Multiplier of the shared local ring coordinates. */
+} RacerTriangleParticle;
+
+/** Complete 0x300-byte allocation with an unfinished common scene-header range at 0x24. */
+struct RacerTriangleParticleEmitter {
+    SceneObject scene; /*!< Scene callbacks and list prefix; its inherited range remains partial. */
+    f32 position[3];   /*!< Emitter origin, refreshed from the racer's second chassis endpoint. */
+    Gfx *displayListStart; /*!< Private display list generated after the reserved vertices. */
+    u32 renderFlags;       /*!< Construction enables deferred scene rendering with bit zero. */
+    u8 unrecoveredSceneHeaderTail[4]; /*!< Unresolved scene bytes at 0x24, not proven padding. */
+    RacerTriangleParticle particles[RACER_TRIANGLE_SLOT_COUNT]; /*!< Fifteen motion records. */
+    RacerPhysicsStateCandidate *racer; /*!< Source of the currently selected track frame. */
+    s16 activeCount;      /*!< Number of nonzero particle phases, from zero through fifteen. */
+    s16 emissionCooldown; /*!< Two-tick delay after an emission, decremented by the updater. */
+};
+
+/** Signed local ring pair; index zero is sine-derived X and index one is cosine-derived Y. */
+typedef s16 RacerTriangleRingPoint[2];
+
+/** Shared local ring, generated as signed sine/cosine times 25 with fifteen fractional bits.
+ * Construction fills thirty positions using unsigned SDK angle increments of 0x888.
+ * @ghidraAddress USA: 0x8017f560
+ */
+extern RacerTriangleRingPoint g_awRacerTriangleParticleRing[RACER_TRIANGLE_RING_POINTS];
+
+/** Material and 32-by-32 intensity texture setup for primitive-coloured triangle particles.
+ * @ghidraAddress USA: 0x8010e1d8
+ */
+extern Gfx g_adRacerTriangleParticleMaterial[RACER_TRIANGLE_MATERIAL_COMMANDS];
+
+/** Generate a private display list and camera-facing geometry for racer triangle particles.
+ * Zero activeCount emits only an end marker. Otherwise three vertices per active particle are
+ * reserved before commands. The selected racer track direction crossed with its lateral vector
+ * supplies the normalised, negated orientation up vector. A separate camera-relative emitter
+ * translation consumes one scene matrix in the supplied bank. Each nonzero particle phase draws
+ * a randomly rotated triangle using three ring positions ten samples apart, scaled and oriented
+ * around its world centre. Position conversion truncates before narrowing to signed halfwords.
+ * Only vertex XYZ and ST change; flags and vertex colour remain untouched. Primitive colour
+ * supplies the particle RGBA, and the display list ends after all fifteen slots are examined.
+ * @param camera Readable camera eye and target vectors with a nondegenerate view direction.
+ * @param emitter Writable complete emitter with valid racer and initialised shared ring.
+ * @param bank Scene matrix bank, zero or one.
+ * @pre activeCount equals the number of nonzero phases. The alternate graphics arena has room
+ * for activeCount times three vertices, three commands per active particle, and three additional
+ * commands. A zero-count emitter requires one command. One scene matrix is free when nonempty.
+ * Track sample index is zero or one. Coordinates are finite and conversions fit signed 32 bits.
+ * @ghidraAddress USA: 0x80101298
+ */
+void RenderRacerTriangleParticles(RacerCameraState *camera,
+                                  RacerTriangleParticleEmitter *emitter,
+                                  s32 bank);
+
+#endif
