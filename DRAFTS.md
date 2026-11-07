@@ -91,6 +91,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderTournamentResultsScreen](src/n64/drafts/tournamentresults.c)                | `0x800eeebc` | 93.89%              | 1840           | 1820           | No          |
 | [UpdateTournamentRosterScreen](src/n64/drafts/tournamentroster.c)                  | `0x800f273c` | 91.88%              | 1680           | 1676           | No          |
 | [RenderTournamentRosterScreen](src/n64/drafts/tournamentrosterrender.c)            | `0x800f2dcc` | 92.66%              | 1472           | 1484           | No          |
+| [HandleTrackCategoryMenuItem](src/n64/drafts/trackcategory.c)                      | `0x800e1654` | 92.47%              | 1448           | 1452           | No          |
 | [TraverseTrackCollisionGeometry](src/n64/drafts/trackcollisiongeometry.c)          | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
 | [IntegrateRacerTrackConstrainedMotion](src/n64/drafts/trackmotion.c)               | `0x800ac38c` | 99.83%              | 2060           | 2060           | No          |
 | [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                  | `0x800a01d8` | 90.78%              | 2244           | 2260           | No          |

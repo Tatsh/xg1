@@ -134,6 +134,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   scorepickupupdate.c
   styledtext.c
   trackcollisiongeometry.c
+  trackcategory.c
   trackpickup.c
   trackmotion.c
   tallracehud.c

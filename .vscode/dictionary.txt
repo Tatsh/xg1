@@ -224,6 +224,7 @@ memorymove
 menubackground
 menuentry
 menuhooks
+menupanel
 menuquad
 menuquadbatch
 mesg
@@ -510,6 +511,7 @@ tournamentbracket
 tournamentresults
 tournamentroster
 tournamentrosterrender
+trackcategory
 trackcollisiongeometry
 trackmotion
 trackpickup

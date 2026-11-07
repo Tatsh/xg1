@@ -892,3 +892,4 @@ PROVIDE(g_szTournamentRosterHeadingStyle = 0x8009e9b8);
 PROVIDE(g_szTournamentRosterHeadingFormat = 0x8009e9c0);
 PROVIDE(g_adTurnIndicatorSetup = 0x801095d0);
 PROVIDE(g_adTurnIndicatorModel = 0x80109488);
+PROVIDE(g_nExpandedTrackCategory = 0x8017a9f4);
