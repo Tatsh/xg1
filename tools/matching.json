@@ -735,6 +735,9 @@
     "SkipTransientMessageCleanup": "0x80060b1c",
     "SkipTransientMessageInitialization": "0x80060b14"
   },
+  "src/n64/menuquadbatch.c": {
+    "FlushMenuQuadBatch": "0x8005d12c"
+  },
   "src/n64/mfs.c": {
     "StoreByteThroughAlignedRamWord": "0x80075310",
     "WriteMfsCmdReg": "0x80075138"

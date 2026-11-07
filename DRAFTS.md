@@ -76,6 +76,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleTextEntryFieldWidget](src/n64/drafts/textentrywidget.c)                     | `0x800dc724` | 95.78%              | 2244           | 2244           | No          |
 | [DrawTextRaceHudAndOverlays](src/n64/drafts/textracehud.c)                         | `0x800c1c14` | 90.45%              | 2416           | 2416           | No          |
 | [RenderTournamentResultsScreen](src/n64/drafts/tournamentresults.c)                | `0x800eeebc` | 93.89%              | 1840           | 1820           | No          |
+| [UpdateTournamentRosterScreen](src/n64/drafts/tournamentroster.c)                  | `0x800f273c` | 91.88%              | 1680           | 1676           | No          |
 | [TraverseTrackCollisionGeometry](src/n64/drafts/trackcollisiongeometry.c)          | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
 | [IntegrateRacerTrackConstrainedMotion](src/n64/drafts/trackmotion.c)               | `0x800ac38c` | 99.83%              | 2060           | 2060           | No          |
 | [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                  | `0x800a01d8` | 90.78%              | 2244           | 2260           | No          |
@@ -83,7 +84,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateTrackTripwireTrap](src/n64/drafts/tripwire.c)                               | `0x800d2d5c` | 96.43%              | 2644           | 2628           | No          |
 | [RenderTrackTripwireTrap](src/n64/drafts/tripwirerender.c)                         | `0x800d37b0` | 99.52%              | 2112           | 2112           | No          |
 | [TestTwoSidedTrackTriangleCrossings](src/n64/drafts/twosidedcollision.c)           | `0x800b090c` | 93.27%              | 2528           | 2556           | No          |
-| [UpdateTournamentRosterScreen](src/n64/drafts/tournamentroster.c)                  | `0x800f273c` | 91.88%              | 1680           | 1676           | No          |
 | [RenderVehicleSelectionModelPreview](src/n64/drafts/vehiclepreview.c)              | `0x800e3b48` | 64.12%              | 8736           | 8700           | No          |
 | [RenderWavingPanelMesh](src/n64/drafts/wavingpanelmesh.c)                          | `0x800fcf8c` | 92.13%              | 1792           | 1772           | No          |
 | [ProcessRacerWeaponControls](src/n64/drafts/weaponcontrols.c)                      | `0x800b6320` | 95.88%              | 1904           | 1904           | No          |

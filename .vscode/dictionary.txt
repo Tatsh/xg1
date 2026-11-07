@@ -218,6 +218,7 @@ menubackground
 menuentry
 menuhooks
 menuquad
+menuquadbatch
 mesg
 mfsread
 minode

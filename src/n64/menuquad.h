@@ -3,7 +3,60 @@
 
 #include "gbi.h"
 
-/** @ghidraAddress USA: 0x8005c7b0 */
+/** Menu quad record capacity and supported texture depths. */
+enum {
+    MENU_QUAD_BATCH_CAPACITY = 32,   /*!< Texture and vertex-index records allocated per batch. */
+    MENU_QUAD_TEXTURE_INDEXED_4 = 4, /*!< Four-bit colour-indexed or intensity texels. */
+    MENU_QUAD_TEXTURE_INDEXED_8 = 8, /*!< Eight-bit colour-indexed or intensity texels. */
+    MENU_QUAD_TEXTURE_RGBA_16 = 16   /*!< Sixteen-bit RGBA texels. */
+};
+
+/** Texture change and two-triangle vertex indices for one queued quad. */
+typedef struct {
+    const void *pixels; /*!< Texture pixels, or null to retain the preceding texture state. */
+    u16 width;          /*!< Texture width in texels. */
+    u16 height;         /*!< Texture height in texels. */
+    u16 paletteIndex;   /*!< Palette bank; only the low four bits enter the render tile. */
+    u8 bitsPerPixel;    /*!< Texture depth, one of the MENU_QUAD_TEXTURE values. */
+    u8 intensityOnly;   /*!< Nonzero selects intensity instead of indexed texels at depth 4 or 8. */
+    u8 vertices[4];     /*!< RSP vertex indices for triangles (0,1,2) and (2,3,0). */
+} MenuQuadBatchEntry;
+
+/**
+ * First queued vertex, or null before the batch receives geometry.
+ * @ghidraAddress USA: 0x80095f48
+ */
+extern Vtx *g_pMenuQuadBatchVertices;
+
+/**
+ * Number of vertices loaded into the RSP cache on the next flush, normally at most 32.
+ * @ghidraAddress USA: 0x80095f4c
+ */
+extern u32 g_dwMenuQuadBatchVertexCount;
+
+/**
+ * Number of quad records consumed on the next nonempty flush, at most MENU_QUAD_BATCH_CAPACITY.
+ * @ghidraAddress USA: 0x80095f50
+ */
+extern u32 g_dwMenuQuadBatchQuadCount;
+
+/**
+ * Allocated array of MENU_QUAD_BATCH_CAPACITY texture and vertex-index records.
+ * @ghidraAddress USA: 0x8015c248
+ */
+extern MenuQuadBatchEntry *g_pMenuQuadBatchEntries;
+
+/**
+ * Configure the texture change for the next queued quad without emitting commands.
+ * @param displayList Unused display-list cursor.
+ * @param pixels Texture pixels, or null to retain the preceding texture on flush.
+ * @param bitsPerPixel Texture depth, stored as an unsigned byte.
+ * @param intensityOnly Nonzero for intensity texels at depth 4 or 8; stored as a byte.
+ * @param width Texture width in texels.
+ * @param height Texture height in texels.
+ * @param paletteIndex Palette bank, truncated to four bits during flush.
+ * @ghidraAddress USA: 0x8005c7b0
+ */
 void SetMenuQuadTexture(Gfx **displayList,
                         const void *pixels,
                         s32 bitsPerPixel,
@@ -12,7 +65,23 @@ void SetMenuQuadTexture(Gfx **displayList,
                         u16 height,
                         u16 paletteIndex);
 
-/** @ghidraAddress USA: 0x8005c858 */
+/**
+ * Append an XY quad and flush when the vertex cache or record capacity is exhausted.
+ * Coordinates and texture extents are stored as 16-bit vertex components.
+ * @param displayList Nonnull cursor with space for commands emitted by an automatic flush.
+ * @param x Left edge in vertex coordinate units.
+ * @param y Top edge in vertex coordinate units.
+ * @param width Horizontal vertex extent.
+ * @param height Vertical vertex extent.
+ * @param depth Z coordinate of all four vertices.
+ * @param textureWidth Horizontal texture extent in texels, converted to five fractional bits.
+ * @param textureHeight Vertical texture extent in texels, converted to five fractional bits.
+ * @param topLeft Packed colour of the top-left vertex.
+ * @param topRight Packed colour of the top-right vertex.
+ * @param bottomRight Packed colour of the bottom-right vertex.
+ * @param bottomLeft Packed colour of the bottom-left vertex.
+ * @ghidraAddress USA: 0x8005c858
+ */
 void QueueMenuTexturedQuadXY(Gfx **displayList,
                              s32 x,
                              s32 y,
@@ -26,7 +95,14 @@ void QueueMenuTexturedQuadXY(Gfx **displayList,
                              u32 bottomRight,
                              u32 bottomLeft);
 
-/** @ghidraAddress USA: 0x8005d12c */
+/**
+ * Emit queued vertices, texture changes, and two triangles per quad.
+ * A nonzero vertex count resets the vertex pointer and both counts after emission.
+ * Every call clears the pixels pointer in all records, including an empty flush.
+ * Other record fields remain unchanged. Unsupported depths omit the texture change.
+ * @param displayList Nonnull writable cursor with space for all emitted commands.
+ * @ghidraAddress USA: 0x8005d12c
+ */
 void FlushMenuQuadBatch(Gfx **displayList);
 
 #endif

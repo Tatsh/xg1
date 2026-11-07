@@ -384,3 +384,7 @@ ASSERT(g_qwOsCurrentTime == 0x8015F628, "System time address differs");
 ASSERT(g_dwOsBaseCounter == 0x8015F630, "Base counter address differs");
 ASSERT(g_dwViRetraceCounter == 0x8015F634, "VI counter address differs");
 ASSERT(SIZEOF(.bss.osTime) == 0 || SIZEOF(.bss.osTime) == 16, "System time storage extent differs");
+PROVIDE(g_pMenuQuadBatchVertices = 0x80095f48);
+PROVIDE(g_dwMenuQuadBatchVertexCount = 0x80095f4c);
+PROVIDE(g_dwMenuQuadBatchQuadCount = 0x80095f50);
+PROVIDE(g_pMenuQuadBatchEntries = 0x8015c248);
