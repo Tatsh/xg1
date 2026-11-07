@@ -125,6 +125,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_sn64_sources(xg1_n64
+  pakdialogframe.c
   orientedquad.c
   spatialsound.c
   rotatingbeam.c

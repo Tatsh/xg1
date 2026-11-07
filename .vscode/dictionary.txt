@@ -291,6 +291,7 @@ opponentmarkers
 orderedanimation
 orientedquad
 packedgeometry
+pakdialogframe
 paletted
 pathframe
 pathresolve
