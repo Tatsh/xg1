@@ -297,6 +297,7 @@ pathframe
 pathresolve
 persp
 perspnorm
+pfsallocatefile
 pfschecker
 pfscheckid
 pfsdeletefile

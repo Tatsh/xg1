@@ -503,6 +503,9 @@
   "src/n64/libultra/io/leointerrupt.c": {
     "__osLeoInterrupt": "0x80090810"
   },
+  "src/n64/libultra/io/pfsallocatefile.c": {
+    "osPfsAllocateFile": "0x8008ad30"
+  },
   "src/n64/libultra/io/pfschecker.c": {
     "osPfsChecker": "0x8008ed30"
   },
