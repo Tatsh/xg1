@@ -153,6 +153,9 @@
     "AllocateGraphicsFrameContexts": "0x800519a8",
     "AllocateSceneMatrixBuffer": "0x8004eabc"
   },
+  "src/n64/guidedprojectilerender.c": {
+    "RenderTrackGuidedAreaProjectile": "0x800feaa4"
+  },
   "src/n64/hooks.c": {
     "SkipFirstMainStateDispatchHook": "0x8006a3c0",
     "SkipRuntimeInitializationHook": "0x8004e21c",

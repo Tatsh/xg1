@@ -17,7 +17,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 
 | Function                                                                           | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ---------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
-| [RenderOrderedSceneAnimationSlots](src/n64/drafts/orderedanimation.c)              | `0x800fb15c` | 97.00%              | 1292           | 1276           | No          |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)    | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                      | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)               | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
@@ -49,6 +48,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                           | `0x800de0c0` | 93.89%              | 2928           | 2912           | No          |
 | [UpdateRaceModeSelectionMenu](src/n64/drafts/modeselection.c)                      | `0x800dd368` | 96.65%              | 1784           | 1756           | No          |
 | [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                   | `0x800be51c` | 82.50%              | 1536           | 1548           | No          |
+| [RenderOrderedSceneAnimationSlots](src/n64/drafts/orderedanimation.c)              | `0x800fb15c` | 97.00%              | 1292           | 1276           | No          |
 | [ResolveTrackPathProbeBranches](src/n64/drafts/pathresolve.c)                      | `0x800a63cc` | 91.14%              | 1424           | 1368           | No          |
 | [RenderScenePlaylistEntry](src/n64/drafts/playlistentry.c)                         | `0x800d982c` | 90.30%              | 1796           | 1788           | No          |
 | [RenderScenePlaylistPresentation](src/n64/drafts/playlistrender.c)                 | `0x800d9f30` | 95.62%              | 1932           | 1936           | No          |

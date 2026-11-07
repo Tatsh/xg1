@@ -158,6 +158,7 @@ gpack
 gprof
 gprofng
 graphicsmemory
+guidedprojectilerender
 handoff
 heapalloc
 heapinit

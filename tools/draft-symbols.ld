@@ -235,8 +235,6 @@ PROVIDE(g_flEvenLauncherRetractionReset = 0x8009d4f8);
 PROVIDE(g_adWeaponActivationConfigurations = 0x80106b04);
 /* Verified USA addresses used by partial drafts. */
 PROVIDE(g_abWeaponFlareTexture = 0x8012afe0);
-PROVIDE(g_abWeaponImpactAlphaFrames = 0x8012bbe0);
-PROVIDE(g_abWeaponImpactColorFrames = 0x8012c5e0);
 PROVIDE(g_abWeaponLauncherCoverTexture = 0x8012b9e0);
 PROVIDE(g_abWeaponSpinningColorFrames = 0x8012ede0);
 PROVIDE(g_adWeaponAimedBody = 0x80123958);
