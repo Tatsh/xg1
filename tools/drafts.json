@@ -507,6 +507,15 @@
     "rodata_address": "0x8004cc08",
     "text_address": "0x80082dec"
   },
+  "src/n64/libultra/drafts/libc/xldtob.c": {
+    "functions": {
+      "AssemblePrintfFloatingField": "0x80093290",
+      "ClassifyPrintfFloatingValue": "0x800937f8",
+      "_Ldtob": "0x80093800"
+    },
+    "rodata_address": "0x8004d120",
+    "text_address": "0x80093290"
+  },
   "src/n64/libultra/drafts/libc/xprintf.c": {
     "functions": {
       "_Printf": "0x80092810",

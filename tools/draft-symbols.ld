@@ -901,3 +901,7 @@ PROVIDE(g_sAnimatedParticleTexture = 0x80151a18);
 PROVIDE(g_sDirectionalParticleTexture = 0x80152398);
 PROVIDE(g_adAnimatedParticleFrames = 0x8010e330);
 PROVIDE(g_adAnimatedParticleSetup = 0x8010e530);
+PROVIDE(g_adPrintfDecimalPowers = 0x8004d0c8);
+PROVIDE(g_szPrintfNaN = 0x8004d110);
+PROVIDE(g_szPrintfInfinity = 0x8004d114);
+PROVIDE(g_szPrintfFloatingZero = 0x8004d118);

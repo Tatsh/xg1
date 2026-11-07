@@ -67,8 +67,13 @@ void _Litob(_Pft *field, char code);
 
 /**
  * Convert a floating scalar into digits and numeric padding segments.
- * @param field Nonnull field state with v, s, prec, width, flags, and n0 initialised.
- * @param code Floating conversion character, including exponent case.
+ * Normal input changes the exponent bits in field->v. Zero and subnormal input produce zero;
+ * infinities and NaNs produce three bytes without a terminator or field-width zero padding.
+ * Negative precision selects six digits, and zero general precision selects one digit.
+ * The caller emits the resulting n1/nz1/n2/nz2 segments and any nz0 prefix padding separately.
+ * @param field Nonnull field with v, prec, width, flags, and n0 initialised, all other segment
+ *              counts zero, and s pointing to at least PRINTF_FIELD_BUFFER_BYTES writable bytes.
+ * @param code One of f, e, E, g, or G, including exponent case.
  * @ghidraAddress USA: 0x80093800
  */
 void _Ldtob(_Pft *field, char code);
