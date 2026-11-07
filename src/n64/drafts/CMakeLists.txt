@@ -90,6 +90,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   racershadow.c
   raceprogressstrip.c
   racerimpact.c
+  racerimpactrender.c
   raceworker.c
   resultscell.c
   resultsinit.c

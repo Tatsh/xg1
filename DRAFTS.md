@@ -50,6 +50,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawRaceProgressStrip](src/n64/drafts/raceprogressstrip.c)                        | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
 | [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                   | `0x800acca4` | 90.01%              | 6472           | 6508           | No          |
 | [UpdateRacerImpactAndAreaField](src/n64/drafts/racerimpact.c)                      | `0x800b3b44` | 99.78%              | 2196           | 2196           | No          |
+| [RenderRacerImpactAndAreaField](src/n64/drafts/racerimpactrender.c)                | `0x800b43d8` | 97.00%              | 1704           | 1688           | No          |
 | [UpdateRacerPhysicsAndControl](src/n64/drafts/racerphysics.c)                      | `0x800a71a4` | 90.23%              | 15888          | 15956          | No          |
 | [RenderRacerProjectedShadow](src/n64/drafts/racershadow.c)                         | `0x800d4174` | 95.92%              | 2036           | 2016           | No          |
 | [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                           | `0x8006b1ac` | 90.03%              | 9848           | 9844           | No          |

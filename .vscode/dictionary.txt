@@ -305,6 +305,7 @@ racerai
 raceresults
 racerflash
 racerimpact
+racerimpactrender
 racermodel
 racermodeldata
 racerphysics
