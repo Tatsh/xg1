@@ -17,8 +17,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 
 | Function                                                                           | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ---------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
+| [RenderOrderedSceneAnimationSlots](src/n64/drafts/orderedanimation.c)              | `0x800fb15c` | 97.00%              | 1292           | 1276           | No          |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)    | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
-| [UpdateStaggeredShockwaveBurst](src/n64/drafts/shockwaveupdate.c)                  | `0x800b7f18` | 92.34%              | 1292           | 1260           | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                      | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)               | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
 | [RenderAreaExplosionWithDebris](src/n64/drafts/areaexplosion.c)                    | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
@@ -88,6 +88,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateVehicleSelectionPanel](src/n64/drafts/selectionpanel.c)                     | `0x800e289c` | 93.72%              | 4780           | 4804           | No          |
 | [RenderVehicleSelectionPanel](src/n64/drafts/selectionpanelrender.c)               | `0x800e6a08` | 99.96%              | 1852           | 1852           | No          |
 | [RenderStaggeredShockwaveBurst](src/n64/drafts/shockwaveburst.c)                   | `0x800b8424` | 98.09%              | 2316           | 2304           | No          |
+| [UpdateStaggeredShockwaveBurst](src/n64/drafts/shockwaveupdate.c)                  | `0x800b7f18` | 92.34%              | 1292           | 1260           | No          |
 | [DispatchRacerShotOperation](src/n64/drafts/shotdispatch.c)                        | `0x800c3d08` | 99.71%              | 1964           | 1964           | No          |
 | [UpdateSoundEffectSlots](src/n64/drafts/soundeffectupdate.c)                       | `0x80059898` | 91.68%              | 1952           | 1956           | No          |
 | [SampleTrackSpatialVectorField](src/n64/drafts/spatialfield.c)                     | `0x800a28b4` | 96.30%              | 1396           | 1404           | No          |

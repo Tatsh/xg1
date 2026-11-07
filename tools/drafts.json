@@ -154,6 +154,11 @@
     "function": "DrawOffscreenOpponentMarkers",
     "rodata_address": "0x8009ca28"
   },
+  "src/n64/drafts/orderedanimation.c": {
+    "address": "0x800fb15c",
+    "function": "RenderOrderedSceneAnimationSlots",
+    "rodata_address": "0x8009b898"
+  },
   "src/n64/drafts/pathresolve.c": {
     "address": "0x800a63cc",
     "function": "ResolveTrackPathProbeBranches",

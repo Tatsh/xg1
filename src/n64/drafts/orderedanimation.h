@@ -1,0 +1,125 @@
+#ifndef XG1_N64_DRAFTS_ORDEREDANIMATION_H
+#define XG1_N64_DRAFTS_ORDEREDANIMATION_H
+
+#include "n64/drafts/animationcamera.h"
+#include "n64/drafts/playlistsound.h"
+#include "n64/multipartmodel.h"
+
+/** Sorted slot groups and deferred presentation selections used by animation rendering. */
+enum {
+    ORDERED_ANIMATION_SKIP_KIND = 0,   /*!< Initial non-rendering slot group. */
+    ORDERED_ANIMATION_CAMERA_KIND = 1, /*!< Camera slots applied before lights and models. */
+    ORDERED_ANIMATION_TARGET_KIND = 2, /*!< Orientation targets skipped during rendering. */
+    ORDERED_ANIMATION_FIRST_LIGHT = 3, /*!< Ambient-light slot kind. */
+    ORDERED_ANIMATION_LIGHT_COUNT = 8, /*!< Ambient record followed by seven directional records. */
+    ORDERED_ANIMATION_FIRST_MULTIPART = 11,   /*!< Selected or fixed primary racer-model group. */
+    ORDERED_ANIMATION_MULTIPART_COUNT = 11,   /*!< Kind 11 plus ten fixed racer models. */
+    ORDERED_ANIMATION_SPINNING_KIND = 22,     /*!< Spinning-mesh slot group. */
+    ORDERED_ANIMATION_FIRST_RESOURCE = 23,    /*!< First resource-backed model kind. */
+    ORDERED_ANIMATION_RESOURCE_COUNT = 15,    /*!< Resource-backed kinds 23 through 37. */
+    ORDERED_ANIMATION_SCROLLING_KIND = 38,    /*!< Scrolling-texture mesh group. */
+    ORDERED_ANIMATION_BILLBOARD_KIND = 39,    /*!< Camera-facing billboard group. */
+    ORDERED_ANIMATION_EMITTER_KIND = 40,      /*!< Eight-particle emitter group. */
+    ORDERED_ANIMATION_DIRECTIONAL_KIND = 41,  /*!< Directional textured-quad group. */
+    ORDERED_ANIMATION_FLARE_KIND = 42,        /*!< Lens-flare source group. */
+    ORDERED_ANIMATION_LAYERED_SELECTION = 10, /*!< Deferred layered-image presentation. */
+    ORDERED_ANIMATION_CHEAT_SELECTION = 11,   /*!< Deferred cheat-code label presentation. */
+    ORDERED_ANIMATION_COLOR_MAXIMUM = 255,   /*!< Initial ambient RGB and emitter pass threshold. */
+    ORDERED_ANIMATION_TEXTURE_SCALE = 0x8000 /*!< Texture scale in units of 1/65536. */
+};
+
+/** Six-byte intermediate light record; colour follows signed animation-space direction. */
+typedef struct {
+    s8 direction[3]; /*!< Signed direction copied to directional RSP records after axis conversion.
+                      */
+    u8 color[3];     /*!< RGB copied to both RSP colour triplets; record zero is ambient. */
+} SceneAnimationRenderLight;
+
+/** Complete 3912-byte animation allocation, including two RSP lighting banks. */
+typedef struct {
+    ScenePlaylistAnimationPrefixCandidate animation; /*!< Header and twenty-four animation slots. */
+    Lights7
+        lightSets[SCENE_MATRIX_BANK_COUNT]; /*!< RSP light records for the two graphics banks. */
+} SceneAnimationRenderState;
+
+/** Intermediate ambient/directional records reset for each ordered render pass.
+ * @ghidraAddress USA: 0x8017ae68
+ */
+extern SceneAnimationRenderLight g_adSceneAnimationRenderLights[ORDERED_ANIMATION_LIGHT_COUNT];
+/** Two-bank lighting storage selected from the current animation allocation.
+ * @ghidraAddress USA: 0x8017ae60
+ */
+extern Lights7 *g_pSceneAnimationLightSets;
+/** Nonzero after ApplySceneAnimationLighting emits the current intermediate light records.
+ * @ghidraAddress USA: 0x8017ae98
+ */
+extern s32 g_nSceneAnimationLightingApplied;
+
+/**
+ * Reset render state and consume successive groups from an already sorted slot list.
+ * Always append six setup commands, copy the frame, select lighting storage, clear deferred
+ * selection and lighting-applied status, and initialise white ambient and black directional lights.
+ * Groups progress through kinds 0, 1, 2, 3..10, 11..21, 22, and 23..37. A deferred model causes
+ * kind-40 emitters with green below 255 in the remaining suffix to render before the selected
+ * special model. Remaining groups are 38, 39, 40, 41, and 42. The deferred emitter prepass tests
+ * the slot's green byte, not alpha; the later emitter pass skips green values below 255 while a
+ * deferred pointer is nonnull. Unexpected kinds can prevent consumption of the remaining list.
+ * @param state Complete writable animation allocation with its header and lighting banks.
+ * @param slots Readable list of nonnull complete slot pointers sorted by signed kind.
+ * @param count Slot-pointer count; nonpositive values perform setup without reading slots.
+ * @pre Graphics command capacity includes setup and every selected renderer. Renderers preserve
+ * valid global pointers and slot storage. Slot and selected-model changes made by renderers are
+ * observed by later tests; count is a value argument and does not change during the pass.
+ * @ghidraAddress USA: 0x800fb15c
+ */
+void RenderOrderedSceneAnimationSlots(SceneAnimationRenderState *state,
+                                      SceneAnimationSlot **slots,
+                                      s32 count);
+
+/** Update one intermediate light from a kind-3..10 slot.
+ * @param slot Readable complete light slot with finite direction and RGB.
+ * @ghidraAddress USA: 0x800f963c
+ */
+void UpdateSceneAnimationLight(SceneAnimationSlot *slot);
+/** Render a spinning-mesh slot through the active animation graphics state.
+ * @param slot Writable complete kind-22 slot with valid bound mesh resources.
+ * @ghidraAddress USA: 0x800fa20c
+ */
+void RenderSceneAnimationSpinningMesh(SceneAnimationSlot *slot);
+/** Render the deferred layered-image presentation.
+ * @param slot Writable complete model slot with valid transform and image resources.
+ * @ghidraAddress USA: 0x800f9798
+ */
+void RenderSceneAnimationLayeredImage(SceneAnimationSlot *slot);
+/** Render the deferred cheat-code label presentation.
+ * @param slot Writable complete model slot with valid transform and text resources.
+ * @ghidraAddress USA: 0x800f99f8
+ */
+void RenderAnimatedCheatCodeLabel(SceneAnimationSlot *slot);
+/** Render the scrolling-texture mesh group.
+ * @param slot Writable complete kind-38 slot with valid bound mesh resources.
+ * @ghidraAddress USA: 0x800faf2c
+ */
+void RenderSceneAnimationScrollingTextureMesh(SceneAnimationSlot *slot);
+/** Render the camera-facing billboard group.
+ * @param slot Writable complete kind-39 slot with valid bound billboard resources.
+ * @ghidraAddress USA: 0x800f8018
+ */
+void RenderAnimatedCameraFacingBillboard(SceneAnimationSlot *slot);
+/** Render an eight-particle emitter in the selected ordering pass.
+ * @param slot Writable complete kind-40 slot with valid bound emitter resources.
+ * @ghidraAddress USA: 0x800f8194
+ */
+void RenderAnimatedEightParticleEmitter(SceneAnimationSlot *slot);
+/** Render a directional textured quad.
+ * @param slot Writable complete kind-41 slot with valid bound quad resources.
+ * @ghidraAddress USA: 0x800f8390
+ */
+void RenderAnimatedDirectionalTexturedQuad(SceneAnimationSlot *slot);
+/** Render an animated lens-flare source.
+ * @param slot Writable complete kind-42 slot with valid bound flare resources.
+ * @ghidraAddress USA: 0x800f8620
+ */
+void RenderAnimatedLensFlareSource(SceneAnimationSlot *slot);
+
+#endif

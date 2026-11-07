@@ -275,6 +275,7 @@ objcopy
 objdump
 offscreen
 opponentmarkers
+orderedanimation
 packedgeometry
 paletted
 pathframe
