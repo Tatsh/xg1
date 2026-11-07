@@ -866,6 +866,9 @@
   "src/n64/spinningeffect.c": {
     "AdvanceSpinningTrackEffect": "0x8010401c"
   },
+  "src/n64/splitscreen.c": {
+    "ConfigureSplitScreenViewports": "0x8004e47c"
+  },
   "src/n64/sprite.c": {
     "BeginSpriteRendering": "0x80064ae8",
     "EndSpriteRendering": "0x80064b28",

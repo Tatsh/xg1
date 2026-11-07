@@ -126,6 +126,7 @@ endif()
 xg1_add_sn64_sources(xg1_n64
   menuquadbatch.c
   speedometer.c
+  splitscreen.c
   gamesavewrite.c
   matrixmultiply.c
   matrixpack.c

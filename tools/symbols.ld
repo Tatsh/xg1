@@ -3,6 +3,8 @@ g_sLiveGameSave = 0x801676E0;
 g_sSavedGameState = 0x80176080;
 g_sRacerShotPool = 0x801827D8;
 g_nSceneMatrixCount = 0x801755A4;
+g_nSplitScreenLayout = 0x8009567C;
+g_adRaceViewportRectangles = 0x801771C8;
 g_sRacerBeamPool = 0x801806F8;
 g_adRacerShotBaseSetup = 0x80109678;
 g_adRacerShotLargeMeshSetup = 0x801097B8;
@@ -357,6 +359,9 @@ PROVIDE(g_pDiskInterruptHandle = 0x80161E9C);
 g_pRegisteredPiHandleList = 0x8009B7F4;
 
 SECTIONS {
+  .rdata.splitscreen 0x8004B9A0 : SUBALIGN(4) {
+    *splitscreen.c.obj(.rdata)
+  }
   .rdata.pooledshots 0x8009CC54 : SUBALIGN(4) {
     *pooledshots.c.obj(.rdata)
   }
@@ -376,6 +381,9 @@ SECTIONS {
     *libultra_os_timerservicesinit.c.o(.bss)
   }
 }
+
+ASSERT(SIZEOF(.rdata.splitscreen) == 0 || SIZEOF(.rdata.splitscreen) == 172,
+       "Split-screen jump table and literal section extent differs");
 
 ASSERT(SIZEOF(.rodata.resampleparam) == 0 || SIZEOF(.rodata.resampleparam) == 48,
        "Resampler parameter table section extent differs");

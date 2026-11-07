@@ -35,15 +35,6 @@ typedef struct {
 } RaceViewportCameraCandidate;
 
 typedef struct {
-    s32 left;
-    s32 top;
-    s32 width;
-    s32 height;
-    f32 projectionScale[2];
-    f32 projectionOffset[2];
-} RaceViewportRectangleCandidate;
-
-typedef struct {
     s32 origin[3];
     s32 minimum[3];
     s32 maximum[3];
@@ -58,8 +49,6 @@ typedef struct {
 
 /** @ghidraAddress USA: 0x80094b80 */
 extern RaceViewportCameraCandidate g_adRaceViewportCameras[];
-/** @ghidraAddress USA: 0x801771c8 */
-extern RaceViewportRectangleCandidate g_adRaceViewportRectangles[];
 /** @ghidraAddress USA: 0x80095690 */
 extern s32 g_nViewportMatrixBank;
 /** @ghidraAddress USA: 0x8015d730 */

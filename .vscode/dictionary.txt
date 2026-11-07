@@ -445,6 +445,7 @@ spgetstatus
 spimdisasm
 spinningblast
 spinningeffect
+splitscreen
 sprawdma
 sprintf
 spsetpc
