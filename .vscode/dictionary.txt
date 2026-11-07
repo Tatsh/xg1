@@ -533,6 +533,7 @@ tournamentroster
 tournamentrosterrender
 trackcategory
 trackcollisiongeometry
+trackitem
 trackmotion
 trackpickup
 trackpickupload

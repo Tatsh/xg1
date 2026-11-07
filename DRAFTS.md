@@ -17,7 +17,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 
 | Function                                                                           | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ---------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
-| [UpdateScenePlaylistPresentation](src/n64/drafts/playlistupdate.c)                 | `0x800d7b4c` | 96.55%              | 1268           | 1260           | No          |
+| [HandleTrackSelectionItem](src/n64/drafts/trackitem.c)                             | `0x800e1bfc` | 99.97%              | 1264           | 1264           | No          |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)    | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                      | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)               | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
@@ -54,6 +54,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderScenePlaylistEntry](src/n64/drafts/playlistentry.c)                         | `0x800d982c` | 90.30%              | 1796           | 1788           | No          |
 | [RenderScenePlaylistPresentation](src/n64/drafts/playlistrender.c)                 | `0x800d9f30` | 95.62%              | 1932           | 1936           | No          |
 | [UpdateScenePlaylistSpatialSoundParameters](src/n64/drafts/playlistsound.c)        | `0x800da73c` | 91.23%              | 1980           | 1968           | No          |
+| [UpdateScenePlaylistPresentation](src/n64/drafts/playlistupdate.c)                 | `0x800d7b4c` | 96.55%              | 1268           | 1260           | No          |
 | [SelectStrongestLocalPointLights](src/n64/drafts/pointlights.c)                    | `0x800a13e8` | 93.74%              | 2252           | 2240           | No          |
 | [UpdatePooledRacerShots](src/n64/drafts/pooledshotupdate.c)                        | `0x800c2618` | 91.76%              | 2504           | 2512           | No          |
 | [RenderPortalMembrane](src/n64/drafts/portalmembrane.c)                            | `0x800d6918` | 90.26%              | 1612           | 1640           | No          |
