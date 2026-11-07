@@ -17,6 +17,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 
 | Function                                                                           | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ---------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
+| [UpdateScenePlaylistPresentation](src/n64/drafts/playlistupdate.c)                 | `0x800d7b4c` | 96.55%              | 1268           | 1260           | No          |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)    | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                      | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)               | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |

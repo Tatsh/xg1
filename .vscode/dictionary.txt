@@ -307,6 +307,7 @@ pirelaccess
 playlistentry
 playlistrender
 playlistsound
+playlistupdate
 pointlight
 pointlights
 polef

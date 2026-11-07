@@ -179,6 +179,11 @@
     "function": "UpdateScenePlaylistSpatialSoundParameters",
     "rodata_address": "0x8009df98"
   },
+  "src/n64/drafts/playlistupdate.c": {
+    "address": "0x800d7b4c",
+    "function": "UpdateScenePlaylistPresentation",
+    "rodata_address": "0x8009df34"
+  },
   "src/n64/drafts/pointlights.c": {
     "address": "0x800a13e8",
     "function": "SelectStrongestLocalPointLights",
