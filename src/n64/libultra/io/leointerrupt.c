@@ -159,7 +159,7 @@ s32 __osLeoInterrupt(void) {
         }
         return 1;
     }
-    block->errStatus = LEO_TRANSFER_INVALID_COMMAND;
+    block->errStatus = LEO_TRANSFER_COMMAND_ERROR;
     __osLeoAbnormalResume();
     return 1;
 }

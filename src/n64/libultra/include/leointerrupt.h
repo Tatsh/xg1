@@ -3,6 +3,14 @@
 
 #include "io.h"
 
+/** Physical disk status address passed to handle-based raw I/O. */
+#define LEO_STATUS_ADDRESS 0x05000508U
+/** Physical disk buffer-manager control address passed to handle-based raw I/O. */
+#define LEO_BM_CONTROL_ADDRESS 0x05000510U
+/** Buffer-manager command that begins the configured transfer. */
+#define LEO_BM_CONTROL_START 0x80000000U
+/** Buffer-manager reset command combined with the saved control register. */
+#define LEO_BM_CONTROL_RESET 0x10000000U
 /** Uncached disk ASIC status register; reading acknowledges its buffer-manager interrupt. */
 #define LEO_STATUS_REG (*(volatile u32 *)0xA5000508)
 /** Uncached buffer-manager status register. */
@@ -55,8 +63,8 @@
 #define LEO_SECTOR_BEFORE_FIRST (-1)
 /** Sector count allowed beyond the number of recorded C1 errors in sector mode. */
 #define LEO_SECTOR_C1_WINDOW 17
-/** Error status for an unsupported transfer command. */
-#define LEO_TRANSFER_INVALID_COMMAND 4
+/** Command failure after an unsupported command or a reset following DMA overlap. */
+#define LEO_TRANSFER_COMMAND_ERROR 4
 /** Error status used for a buffer-manager failure and a pending second-block transfer. */
 #define LEO_TRANSFER_BM_ERROR 22
 /** Error status for missing data requests or too many C1 records. */

@@ -229,6 +229,13 @@ void __osSetGlobalIntMask(u32 mask);
 /** @ghidraAddress USA: 0x80091520 */
 void __osResetGlobalIntMask(u32 mask);
 
+/** Yield the running thread to the scheduler while preserving its interrupt mask.
+ * The thread becomes runnable and rejoins the run queue before dispatch.
+ * @pre Called from a running OS thread.
+ * @ghidraAddress USA: 0x800915d0
+ */
+void osYieldThread(void);
+
 /** @ghidraAddress USA: 0x8007f550 */
 s32 osRecvMesg(OSMesgQueue *queue, OSMesg *message, s32 flags);
 
@@ -247,39 +254,44 @@ extern OSMesg g_pPiAccessTokenMessage;
 /** @ghidraAddress USA: 0x8007f690 */
 s32 osSendMesg(OSMesgQueue *queue, OSMesg message, s32 flags);
 
+/** PI device handle with timing parameters and disk transfer state. */
 typedef struct OSPiHandle OSPiHandle;
 
+/** Disk block DMA addresses and error-correction results for one transfer block. */
 typedef struct {
-    u32 errStatus;
-    void *dramAddr;
-    void *C2Addr;
-    u32 sectorSize;
-    u32 C1ErrNum;
-    u32 C1ErrSector[4];
+    u32 errStatus;      /*!< Disk transfer result or intermediate buffer-manager status. */
+    void *dramAddr;     /*!< Current data-sector buffer, advanced by sectorSize during transfers. */
+    void *C2Addr;       /*!< Aligned C2 correction buffer used after the block data sectors. */
+    u32 sectorSize;     /*!< Bytes per sector in data and C2 DMA requests. */
+    u32 C1ErrNum;       /*!< Number of recorded C1 errors, possibly exceeding the array capacity. */
+    u32 C1ErrSector[4]; /*!< Sector positions for the first four recorded C1 errors. */
 } __OSBlockInfo;
 
+/** Disk buffer-manager command and two-block transfer state shared with the interrupt handler. */
 typedef struct {
-    u32 cmdType;
-    u16 transferMode;
-    u16 blockNum;
-    s32 sectorNum;
-    u32 devAddr;
-    u32 bmCtlShadow;
-    u32 seqCtlShadow;
-    __OSBlockInfo block[2];
+    u32 cmdType;            /*!< Read, write, or completed command state. */
+    u16 transferMode;       /*!< Disk block, two-block track, or individual-sector transfer mode. */
+    u16 blockNum;           /*!< Active block index, zero or one. */
+    s32 sectorNum;          /*!< Current sector position; minus one precedes the first sector. */
+    u32 devAddr;            /*!< Device address for the active disk transfer. */
+    u32 bmCtlShadow;        /*!< Saved buffer-manager control bits combined with command bits. */
+    u32 seqCtlShadow;       /*!< Saved disk sequencer control register. */
+    __OSBlockInfo block[2]; /*!< Data and correction results for the two possible track blocks. */
 } __OSTranxInfo;
 
+/** Linked PI device descriptor with bus timing and disk-specific transfer storage. */
 struct OSPiHandle {
-    OSPiHandle *next;
-    u8 type;
-    u8 latency;
-    u8 pageSize;
-    u8 relDuration;
-    u8 pulse;
-    u8 domain;
-    u32 baseAddress;
-    u32 speed;
-    __OSTranxInfo transferInfo;
+    OSPiHandle *next; /*!< Next registered PI device handle. */
+    u8 type;          /*!< PI device type, including cartridge ROM and disk hardware. */
+    u8 latency;       /*!< PI latency register value. */
+    u8 pageSize;      /*!< PI page-size register value. */
+    u8 relDuration;   /*!< PI release-duration register value. */
+    u8 pulse;         /*!< PI pulse-width register value. */
+    u8 domain;        /*!< PI timing domain selector. */
+    u32 baseAddress;  /*!< Physical device base combined with request device addresses. */
+    u32 speed;        /*!< Device transfer speed parameter. */
+    __OSTranxInfo
+        transferInfo; /*!< Disk transfer state shared by manager and interrupt routines. */
 };
 
 /** @ghidraAddress USA: 0x80161da8 */
@@ -288,19 +300,21 @@ extern OSPiHandle g_piCartridgeHandle;
 /** @ghidraAddress USA: 0x8009b7f4 */
 extern OSPiHandle *g_pRegisteredPiHandleList;
 
+/** Common header for device-manager requests and completion notification. */
 typedef struct {
-    u16 type;
-    u8 priority;
-    u8 status;
-    OSMesgQueue *returnQueue;
+    u16 type;                 /*!< Request type used by device-manager dispatch. */
+    u8 priority;              /*!< Normal or high message priority. */
+    u8 status;                /*!< Request status byte preserved by the PI manager. */
+    OSMesgQueue *returnQueue; /*!< Queue receiving the request pointer on completion. */
 } OSIoMesgHdr;
 
+/** PI DMA request with optional handle-based device selection. */
 typedef struct {
-    OSIoMesgHdr header;
-    void *dramAddress;
-    u32 deviceAddress;
-    u32 size;
-    OSPiHandle *piHandle;
+    OSIoMesgHdr header;   /*!< Dispatch type, priority, status, and completion queue. */
+    void *dramAddress;    /*!< RDRAM source or destination for ordinary DMA. */
+    u32 deviceAddress;    /*!< Device address passed to the selected DMA callback. */
+    u32 size;             /*!< Transfer length in bytes. */
+    OSPiHandle *piHandle; /*!< Optional PI device handle; disk requests require this handle. */
 } OSIoMesg;
 
 /** @ghidraAddress USA: 0x80091780 */
@@ -318,15 +332,22 @@ void osInvalDCache(void *address, s32 size);
 /** @ghidraAddress USA: 0x8007e470 */
 void osWritebackDCache(void *address, s32 size);
 
+/** Device-manager thread, queues, and raw DMA entry points. */
 typedef struct {
-    s32 active;
-    OSThread *thread;
-    OSMesgQueue *commandQueue;
-    OSMesgQueue *eventQueue;
-    OSMesgQueue *accessQueue;
-    s32 (*dma)(s32 direction, u32 deviceAddress, void *dramAddress, u32 size);
-    s32 (*extendedDma)(
-        OSPiHandle *handle, s32 direction, u32 deviceAddress, void *dramAddress, u32 size);
+    s32 active;                /*!< Nonzero after the manager has been initialised. */
+    OSThread *thread;          /*!< Thread running the device manager. */
+    OSMesgQueue *commandQueue; /*!< Queue of OSIoMesg request pointers. */
+    OSMesgQueue *eventQueue;   /*!< Queue receiving hardware completion events. */
+    OSMesgQueue *accessQueue;  /*!< Single-token queue serialising device access. */
+    s32 (*dma)(s32 direction,
+               u32 deviceAddress,
+               void *dramAddress,
+               u32 size); /*!< Default-device DMA start; zero requests event-based completion. */
+    s32 (*extendedDma)(OSPiHandle *handle,
+                       s32 direction,
+                       u32 deviceAddress,
+                       void *dramAddress,
+                       u32 size); /*!< Handle-based DMA start; zero requests event completion. */
 } OSDevMgr;
 
 /** @ghidraAddress USA: 0x8009b7d8 */

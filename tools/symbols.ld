@@ -391,6 +391,9 @@ PROVIDE(g_pDiskInterruptHandle = 0x80161E9C);
 g_pRegisteredPiHandleList = 0x8009B7F4;
 
 SECTIONS {
+  .rodata.devmgr 0x8004CFA8 : SUBALIGN(4) {
+    *n64_libultra_io_devmgr.c.o(.rodata)
+  }
   .rdata.splitscreen 0x8004B9A0 : SUBALIGN(4) {
     *splitscreen.c.obj(.rdata)
   }
@@ -429,6 +432,8 @@ SECTIONS {
   }
 }
 
+ASSERT(SIZEOF(.rodata.devmgr) == 0 || SIZEOF(.rodata.devmgr) == 32,
+       "PI manager jump table size differs");
 ASSERT(SIZEOF(.rdata.splitscreen) == 0 || SIZEOF(.rdata.splitscreen) == 172,
        "Split-screen jump table and literal section extent differs");
 ASSERT(SIZEOF(.rdata.rotatingbeam) == 0 || SIZEOF(.rdata.rotatingbeam) == 24,

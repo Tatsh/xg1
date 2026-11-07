@@ -280,6 +280,23 @@ s32 __osSpRawStartDma(s32 direction, u32 spAddress, void *dramAddress, u32 size)
 /** @ghidraAddress USA: 0x8009a908 */
 extern u8 g_bAiDmaAddressAdjustmentPending;
 
+/** Read a word from a PI device after polling until DMA and I/O are idle.
+ * @param handle Valid PI handle supplying the physical device base address.
+ * @param deviceAddress Word-aligned address combined with the handle base and uncached segment.
+ * @param data Writable destination for the device word.
+ * @return Zero after the read. Polling has no timeout.
+ * @ghidraAddress USA: 0x80091620
+ */
+s32 osEPiRawReadIo(OSPiHandle *handle, u32 deviceAddress, u32 *data);
+/** Write a word to a PI device after polling until DMA and I/O are idle.
+ * @param handle Valid PI handle supplying the physical device base address.
+ * @param deviceAddress Word-aligned address combined with the handle base and uncached segment.
+ * @param data Word written to the device register.
+ * @return Zero after the write. Polling has no timeout.
+ * @ghidraAddress USA: 0x80091670
+ */
+s32 osEPiRawWriteIo(OSPiHandle *handle, u32 deviceAddress, u32 data);
+
 #define PI_STATUS_REG (*(volatile u32 *)0xA4600010)
 #define PI_DRAM_ADDR_REG (*(volatile u32 *)0xA4600000)
 #define PI_CART_ADDR_REG (*(volatile u32 *)0xA4600004)

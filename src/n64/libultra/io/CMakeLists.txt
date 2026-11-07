@@ -10,6 +10,7 @@ xg1_add_ido_sources(xg1_n64_libultra_io
   contaddresscrc.c
   contgetinit.c
   contpackrequest.c
+  devmgr.c
   contdatacrc.c
   idchecksum.c
   leointerrupt.c
