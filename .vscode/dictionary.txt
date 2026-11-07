@@ -530,6 +530,7 @@ trackcollisiongeometry
 trackmotion
 trackpickup
 trackpickupload
+trackpickuprender
 trackrecordpreview
 trackselection
 transitionpattern

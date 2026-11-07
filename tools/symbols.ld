@@ -458,3 +458,6 @@ g_nSceneEmitterDepthComparison = 0x80107238;
 g_adSceneEmitterSetup = 0x80107240;
 g_adDirectionalQuadSetup = 0x80107188;
 g_adDirectionalQuadVertices = 0x801071F8;
+g_adTrackPickupModelSetup = 0x80106418;
+g_adTrackPickupHaloTextures = 0x80106478;
+g_adTrackPickupHaloQuad = 0x801064F0;

@@ -18,7 +18,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | Function                                                                           | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ---------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)    | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
-| [RenderDirectionalTexturedSceneQuad](src/n64/drafts/directionalquad.c)             | `0x800b1990` | 97.29%              | 1308           | 1308           | No          |
+| [RenderTrackPickup](src/n64/drafts/trackpickuprender.c)                            | `0x800a0a9c` | 93.57%              | 1304           | 1308           | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                      | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)               | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
 | [RenderAreaExplosionWithDebris](src/n64/drafts/areaexplosion.c)                    | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
@@ -32,6 +32,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRacerCollisionTrail](src/n64/drafts/collisiontrailupdate.c)                 | `0x800f5090` | 95.26%              | 1532           | 1544           | No          |
 | [DrawVehicleSelectionControllerSettings](src/n64/drafts/controllersettings.c)      | `0x800e607c` | 96.96%              | 2444           | 2428           | No          |
 | [DrawDiagonalRotatingBarWipe](src/n64/drafts/diagonalbarwipe.c)                    | `0x8005fba8` | 90.39%              | 1648           | 1636           | No          |
+| [RenderDirectionalTexturedSceneQuad](src/n64/drafts/directionalquad.c)             | `0x800b1990` | 97.29%              | 1308           | 1308           | No          |
 | [DrawFadingRaceStatusPanel](src/n64/drafts/fadingracestatus.c)                     | `0x800bd038` | 94.83%              | 3652           | 3664           | No          |
 | [UpdateRacerFollowCamera](src/n64/drafts/followcamera.c)                           | `0x800a2e38` | 90.48%              | 8956           | 8920           | No          |
 | [RenderFramebufferTileTransition](src/n64/drafts/framebuffertiles.c)               | `0x800ef808` | 90.34%              | 1648           | 1632           | No          |
