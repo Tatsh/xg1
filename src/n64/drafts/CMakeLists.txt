@@ -176,6 +176,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   soundeffectupdate.c
   spinningblast.c
   spinningblastupdate.c
+  menufade.c
   segmentcollision.c
   selectionpanel.c
   selectionpanelrender.c

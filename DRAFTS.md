@@ -57,6 +57,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadLevelResources](src/n64/drafts/levelresources.c)                              | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |
 | [DecodeNextLzhufByte](src/n64/drafts/lzhufbyte.c)                                  | `0x80057f48` | 88.09%              | 1580           | 1592           | No          |
 | [DecodeLzhufStream](src/n64/drafts/lzhufdecode.c)                                  | `0x80057698` | 90.30%              | 1864           | 1864           | No          |
+| [UpdateMenuScreenFadeTransition](src/n64/drafts/menufade.c)                        | `0x8005f154` | 87.06%              | 980            | 964            | No          |
 | [AnimateMenuPanelTransformAndFade](src/n64/drafts/menupanel.c)                     | `0x800e0734` | 77.21%              | 1032           | 916            | No          |
 | [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                           | `0x800de0c0` | 93.89%              | 2928           | 2912           | No          |
 | [UpdateRaceModeSelectionMenu](src/n64/drafts/modeselection.c)                      | `0x800dd368` | 96.65%              | 1784           | 1756           | No          |
@@ -117,8 +118,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [SampleTrackSpatialVectorField](src/n64/drafts/spatialfield.c)                     | `0x800a28b4` | 96.30%              | 1396           | 1404           | No          |
 | [UpdateRacerSpeedSiphonBeam](src/n64/drafts/speedsiphon.c)                         | `0x800fd950` | 92.26%              | 1640           | 1648           | No          |
 | [RenderRacerSpeedSiphonBeam](src/n64/drafts/speedsiphonrender.c)                   | `0x800fdfb8` | 99.78%              | 1116           | 1116           | No          |
-| [UpdateSpinningAreaBlast](src/n64/drafts/spinningblastupdate.c)                    | `0x800b8e64` | 93.77%              | 992            | 980            | No          |
 | [RenderSpinningAreaBlast](src/n64/drafts/spinningblast.c)                          | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
+| [UpdateSpinningAreaBlast](src/n64/drafts/spinningblastupdate.c)                    | `0x800b8e64` | 93.77%              | 992            | 980            | No          |
 | [RenderAnimatedSpriteParticles](src/n64/drafts/spriteparticles.c)                  | `0x80102500` | 98.73%              | 1400           | 1400           | No          |
 | [RenderFormattedStyledText](src/n64/drafts/styledtext.c)                           | `0x80064404` | 92.24%              | 1764           | 1740           | No          |
 | [RenderSwayingTrackProp](src/n64/drafts/swayproprender.c)                          | `0x80103a6c` | 91.54%              | 1036           | 1020           | No          |

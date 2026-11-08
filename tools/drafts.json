@@ -199,6 +199,11 @@
     "function": "DecodeLzhufStream",
     "rodata_address": "0x80095af8"
   },
+  "src/n64/drafts/menufade.c": {
+    "address": "0x8005f154",
+    "function": "UpdateMenuScreenFadeTransition",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/menupanel.c": {
     "address": "0x800e0734",
     "function": "AnimateMenuPanelTransformAndFade",
