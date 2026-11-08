@@ -592,6 +592,7 @@ vectordouble
 vehiclepreview
 vehiclepreviewdata
 vehicleselection
+vehicleselectionupdate
 vendored
 venv
 viblack

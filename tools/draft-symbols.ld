@@ -1,4 +1,10 @@
 PROVIDE(g_qwFramebufferScatterSeed = 0x8017abf0);
+PROVIDE(g_pVehicleSelectionPanels = 0x8017aa14);
+PROVIDE(g_nVehicleSelectionJoinHintTicks = 0x8017aa30);
+PROVIDE(g_nVehicleSelectionControlsHintTicks = 0x8017aa34);
+PROVIDE(g_nVehicleSelectionUnusedPanelOpacity = 0x8017aa44);
+PROVIDE(InitializeRaceEntrantRoster = 0x8006916c);
+PROVIDE(StartAnimatedLocalizedTextBanner = 0x80060a48);
 PROVIDE(g_adSpeedSiphonMuzzleOffset = 0x8009efac);
 PROVIDE(g_dSpeedSiphonTextureWeightScale = 0x8009efb8);
 PROVIDE(g_flSpeedSiphonTextureStart = 0x8009efc0);
