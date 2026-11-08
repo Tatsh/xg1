@@ -298,6 +298,8 @@ g_adSecondProgressionStages = 0x80096674;
 g_adThirdProgressionStages = 0x800966E0;
 g_sTournamentBracketScreen = 0x8010D87C;
 g_sGameOptionsScreen = 0x80096824;
+g_pMenuGraphicsFrame = 0x80095F54;
+g_dRaceModeTitleFixedToFloatScale = 0x8009E1E8;
 g_nRaceModeTitleYFixed16 = 0x8017A9CC;
 g_nRaceModeSelectionFrame = 0x8017A9D0;
 g_nRaceModeScrollingTextSpan = 0x8017A9D4;
@@ -398,6 +400,9 @@ PROVIDE(g_pDiskInterruptHandle = 0x80161E9C);
 g_pRegisteredPiHandleList = 0x8009B7F4;
 
 SECTIONS {
+  .rdata.racemoderender 0x8009E1DC : SUBALIGN(4) {
+    *racemoderender.c.obj(.rdata)
+  }
   .rdata.menuworker 0x8004BEA0 : SUBALIGN(8) {
     *menuworker.c.obj(.rdata)
   }
@@ -454,6 +459,8 @@ SECTIONS {
   }
 }
 
+ASSERT(SIZEOF(.rdata.racemoderender) == 0 || SIZEOF(.rdata.racemoderender) == 9,
+       "Race mode renderer format string section extent differs");
 ASSERT(SIZEOF(.rdata.healthgauge) == 0 || SIZEOF(.rdata.healthgauge) == 24,
        "Health gauge literal section extent differs");
 ASSERT(SIZEOF(.rdata.menuworker) == 0 || SIZEOF(.rdata.menuworker) == 104,

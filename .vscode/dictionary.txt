@@ -368,6 +368,7 @@ raceconfiguration
 racehud
 raceinit
 racemodeitem
+racemoderender
 racemodeselection
 raceprogressstrip
 racerai
