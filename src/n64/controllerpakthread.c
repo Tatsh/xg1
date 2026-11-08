@@ -1,4 +1,4 @@
-#include "controllerpak.h"
+#include "n64/drafts/pakdispatcher.h"
 
 void ControllerPakWorkerThreadMain(void *argument) {
     for (;;) {

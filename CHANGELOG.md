@@ -4,6 +4,7 @@
 
 ### Added
 
+- Controller Pak dispatcher draft with nested requests and scheduler SI ownership handoff.
 - Swaying track prop update draft with nearest-racer repulsion and attached-effect motion.
 - Exact 916-byte eight-particle emitter updater with wrapped phase counters and shared drift.
 - Position and target frame draft with verified axis conventions and fixed-matrix composition.

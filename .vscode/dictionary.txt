@@ -108,6 +108,7 @@ destroythread
 devmgr
 diagonalbarwipe
 dialog
+dialogs
 directionalquad
 dmaproc
 dmaread
@@ -323,6 +324,7 @@ orientationmatrix
 orientedquad
 packedgeometry
 pakdialogframe
+pakdispatcher
 paks
 paletted
 pathframe

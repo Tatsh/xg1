@@ -150,6 +150,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   orderedanimation.c
   pickupqueue.c
   pathresolve.c
+  pakdispatcher.c
   postracesave.c
   playlistentry.c
   playlistrender.c

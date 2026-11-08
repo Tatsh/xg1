@@ -1,0 +1,171 @@
+#ifndef XG1_N64_DRAFTS_PAKDISPATCHER_H
+#define XG1_N64_DRAFTS_PAKDISPATCHER_H
+
+#include "n64/controllerpak.h"
+#include "n64/drafts/rumbleupdate.h"
+
+/** Request stack dimensions and minimum frontend input settling interval. */
+enum {
+    PAK_OPERATION_STACK_CAPACITY = 6,       /*!< Records before the stack index. */
+    PAK_OPERATION_INPUT_SETTLE_UPDATES = 9, /*!< Minimum unsigned frontend update count. */
+    PAK_OPERATION_FIRST_IO = 1,             /*!< First request handled by the I/O dispatcher. */
+    PAK_OPERATION_IO_LIMIT = 8              /*!< Exclusive bound of I/O request codes. */
+};
+
+/** Request codes; frontend callbacks service dialog and file-manager requests. */
+typedef enum {
+    PAK_OPERATION_SCAN = 1,         /*!< Identify controller accessories. */
+    PAK_OPERATION_POLL = 2,         /*!< Refresh accessory status. */
+    PAK_OPERATION_LIST = 3,         /*!< Read a port's directory. */
+    PAK_OPERATION_DELETE = 4,       /*!< Delete a file with optional confirmation. */
+    PAK_OPERATION_CAPACITY = 5,     /*!< Check save capacity. */
+    PAK_OPERATION_LOAD = 6,         /*!< Read and deserialize a checksummed save. */
+    PAK_OPERATION_WRITE = 7,        /*!< Serialize and write a checksummed save. */
+    PAK_OPERATION_DIALOG = 10,      /*!< Display a nested localized dialog. */
+    PAK_OPERATION_FILE_MANAGER = 11 /*!< Display the nested file manager. */
+} ControllerPakOperationKind;
+
+/** Offset-eight argument interpreted according to the request code. */
+typedef union {
+    s32 fileIndex;    /*!< Directory slot for deletion. */
+    u32 payloadBytes; /*!< Payload size before page rounding and checksum overhead. */
+    u32 textId;       /*!< Localized dialog body identifier. */
+} ControllerPakOperationArgument;
+
+/** Offset-twelve argument shared by deletion and dialog button configuration. */
+typedef union {
+    s32 confirmDeletion; /*!< Nonzero requests deletion confirmation. */
+    u32 buttonTextId;    /*!< First dialog button text identifier. */
+} ControllerPakOperationPrompt;
+
+/** Offset-twenty-eight payload callback or dialog substitution argument. */
+typedef union {
+    s32 (*load)(void *payload,
+                void *payloadEnd); /*!< Nonzero accepts payload ending before checksum. */
+    void (*save)(
+        void *payload); /*!< Populate writable payload; caller ignores the return register. */
+    const u16 *text;    /*!< Second substitution after the generated port-number string. */
+} ControllerPakOperationCallback;
+
+/**
+ * Full forty-four-byte record with unfinished words at offsets 24 and 36.
+ * Producer and dialog-reader searches do not classify these words as fields or padding.
+ */
+typedef struct {
+    s32 operation; /*!< Request code or frontend-managed state. */
+    s32 port;      /*!< Zero-based controller port, formatted as port plus one in dialogs. */
+    ControllerPakOperationArgument argument; /*!< File index, payload size, or body text. */
+    ControllerPakOperationPrompt prompt;     /*!< Confirmation flag or first button text. */
+    u32 secondButtonTextId;                  /*!< Second button text identifier. */
+    u32 thirdButtonTextId;                   /*!< Third button text identifier. */
+    u8 unrecoveredBeforeCallback[4]; /*!< Unclassified word at offset 24, not proven padding. */
+    ControllerPakOperationCallback callback; /*!< Payload callback or dialog string. */
+    const u16 *thirdTextArgument;            /*!< Third substitution string. */
+    u8 unrecoveredBeforeResult[4]; /*!< Unclassified word at offset 36, not proven padding. */
+    s32 dialogResult; /*!< Selected response, initially minus one for nested dialogs. */
+} ControllerPakOperation;
+
+/** Full request-stack region ending at the accessory PFS records. */
+typedef struct {
+    ControllerPakOperation requests[PAK_OPERATION_STACK_CAPACITY]; /*!< Nested requests. */
+    s32 stackIndex; /*!< Current record or minus one when idle; producers push and helpers pop. */
+    s32 foundThisScan;      /*!< A usable Pak was identified during the latest scan. */
+    s32 operationSucceeded; /*!< Result supplied to the session callback. */
+    s32 sessionComplete;    /*!< UI completion prevents further I/O dispatch. */
+    void (*completion)(void *context, s32 succeeded); /*!< Optional session completion callback. */
+    void *previousFocus; /*!< Frontend descriptor restored when the operation layer closes. */
+} ControllerPakOperationState;
+
+/** Request stack and session state. @ghidraAddress USA: 0x8016ec28 */
+extern ControllerPakOperation g_adControllerPakOperations[PAK_OPERATION_STACK_CAPACITY];
+/** Current request stack index, or minus one when idle. @ghidraAddress USA: 0x8016ed30 */
+extern s32 g_nPakOperationRequestStackIndex;
+/** Completed frontend session prevents further dispatch. @ghidraAddress USA: 0x8016ed3c */
+extern s32 g_nControllerPakSessionComplete;
+/** Nonzero starts below all existing requests; cleared on entry.
+ * @ghidraAddress USA: 0x800975b0
+ */
+extern s32 g_nControllerPakRestartOperationScan;
+/** Frontend update count tested as unsigned before I/O.
+ * @ghidraAddress USA: 0x800961a4
+ */
+extern s32 g_nFrontendInputUpdateCount;
+/** Four controller records with thirty-six-byte stride.
+ * @ghidraAddress USA: 0x8016a470
+ */
+extern MenuControllerInput g_adFrontendControllerInputs[CONTROLLER_PORT_COUNT];
+
+/**
+ * Dispatch nested requests while transferring SI ownership between scheduler and pak work.
+ * Snapshot the current stack index unless restart requests a lower bound of minus one.
+ * Wait for an eligible I/O request and settled frontend input. A request below the snapshot
+ * also waits while the supplied screen exists. Notification waits publish the worker flags.
+ * Release the bus request, wait for the scheduler yield indication to clear, then redirect
+ * SI completion to the pak queue. Return when the stack reaches the entry bound; otherwise
+ * dispatch a valid I/O request unless the session has completed. Helpers may push nested
+ * dialogs or pop requests. Restore the previous SI queue at the start of each iteration;
+ * return still has the pak queue installed, matching the original scheduler protocol.
+ * @param screen Frontend screen descriptor, or the worker's minus-one pointer sentinel.
+ * @pre Live stack indices address the six request records. Message queues and scheduler
+ * notifications are initialized. Other threads eventually supply requests and release
+ * the bus. Operation-specific ports, files, buffers, and callbacks are valid.
+ * @ghidraAddress USA: 0x80070b48
+ */
+void ProcessControllerPakOperations(void *screen);
+
+/** Scan accessories and update shared completion state.
+ * @param inputs Four frontend controller records.
+ * @ghidraAddress USA: 0x80071f68
+ */
+void ScanControllerPakPorts(MenuControllerInput *inputs);
+/** Refresh accessory status and complete the request.
+ * @param inputs Four frontend controller records.
+ * @ghidraAddress USA: 0x800721c0
+ */
+void PollControllerPakPortStatus(MenuControllerInput *inputs);
+/** Read a port directory.
+ * @param inputs Four frontend controller records.
+ * @param port Valid zero-based controller port.
+ * @ghidraAddress USA: 0x800722f0
+ */
+void ListControllerPakFiles(MenuControllerInput *inputs, s32 port);
+/** Delete a directory entry.
+ * @param inputs Four frontend controller records.
+ * @param port Valid zero-based controller port.
+ * @param fileIndex Valid directory slot.
+ * @param confirm Nonzero requests a confirmation dialog.
+ * @ghidraAddress USA: 0x8007261c
+ */
+void DeleteControllerPakFileWithPrompt(MenuControllerInput *inputs,
+                                       s32 port,
+                                       s32 fileIndex,
+                                       s32 confirm);
+/** Check save capacity.
+ * @param inputs Four frontend controller records.
+ * @param port Valid zero-based controller port.
+ * @param payloadBytes Size before page rounding and checksum overhead.
+ * @ghidraAddress USA: 0x80072a20
+ */
+void EnsureControllerPakSaveCapacity(MenuControllerInput *inputs, s32 port, u32 payloadBytes);
+/** Load a checksummed payload.
+ * @param inputs Four frontend controller records.
+ * @param port Valid zero-based controller port.
+ * @param load Callback accepting payload start and end, returning nonzero on acceptance.
+ * @ghidraAddress USA: 0x80072cac
+ */
+void LoadChecksummedControllerPakSave(MenuControllerInput *inputs,
+                                      s32 port,
+                                      s32 (*load)(void *payload, void *payloadEnd));
+/** Write a checksummed payload.
+ * @param inputs Four frontend controller records.
+ * @param port Valid zero-based controller port.
+ * @param payloadBytes Size before page rounding and checksum overhead.
+ * @param save Callback populating the writable payload.
+ * @ghidraAddress USA: 0x80073004
+ */
+void WriteChecksummedControllerPakSave(MenuControllerInput *inputs,
+                                       s32 port,
+                                       u32 payloadBytes,
+                                       void (*save)(void *payload));
+
+#endif
