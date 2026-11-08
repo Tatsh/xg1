@@ -472,6 +472,7 @@ sceneemitterupdate
 scenehooks
 sceneplaylist
 sceneplaylistrelease
+scheduledanimationload
 schemafile
 scorepickup
 scorepickupupdate

@@ -118,6 +118,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderScaledTiledSpriteFrame](src/n64/drafts/scaledsprite.c)                      | `0x80064c94` | 100.00%             | 5028           | 5028           | Yes         |
 | [RenderScatteredFramebufferTile](src/n64/drafts/scatteredtile.c)                   | `0x800f0260` | 94.17%              | 1180           | 1176           | No          |
 | [RenderEightParticleSceneEmitter](src/n64/drafts/sceneemitter.c)                   | `0x800b2b8c` | 98.60%              | 1544           | 1544           | No          |
+| [LoadScheduledSceneAnimationSequences](src/n64/drafts/scheduledanimationload.c)    | `0x800fb668` | 100.00%             | 904            | 904            | Yes         |
 | [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                       | `0x80104b48` | 96.86%              | 1892           | 1900           | No          |
 | [ResolveSegmentAgainstTrackTriangleList](src/n64/drafts/segmentcollision.c)        | `0x800afb14` | 96.01%              | 2616           | 2640           | No          |
 | [ResolveSegmentThroughTrackCollisionGrid](src/n64/drafts/segmentgrid.c)            | `0x800b054c` | 94.23%              | 960            | 940            | No          |

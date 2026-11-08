@@ -82,8 +82,6 @@ extern const u8 g_abRaceMarkerBlue[];
 void ResetIndexedObjectPointerCache(void);
 /** @ghidraAddress USA: 0x8009f310 */
 void LoadSceneObjectStream(const void *stream);
-/** @ghidraAddress USA: 0x800fb668 */
-void LoadScheduledSceneAnimationSequences(s32 trackIndex);
 /** @ghidraAddress USA: 0x8004eca0 */
 void InitializeRacerCamera(RaceViewportCameraCandidate *camera, RacerPhysicsStateCandidate *racer);
 /** @ghidraAddress USA: 0x8004e47c */
