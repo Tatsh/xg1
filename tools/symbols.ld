@@ -598,3 +598,6 @@ PROVIDE(g_flRotatingBeamMinimumExtent = 0x8009ee34);
 PROVIDE(g_dRotatingBeamRadiusFraction = 0x8009ee38);
 PROVIDE(g_flRotatingBeamInitialScale = 0x8009ee40);
 PROVIDE(g_nFinishDetectionDisabled = 0x801771b8);
+PROVIDE(g_flPositionTargetFrameRightFallbackX = 0x8004bcc8);
+PROVIDE(g_flPositionTargetFrameUpFallbackX = 0x8004bccc);
+PROVIDE(g_flPositionTargetFrameFixedScale = 0x8004bcd0);

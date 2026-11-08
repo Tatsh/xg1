@@ -14,6 +14,8 @@ if(CMAKE_CROSSCOMPILING)
     COMPILE_OPTIONS "-fno-force-addr;-fno-rerun-cse-after-loop")
   set_source_files_properties(fixedorientation.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(positiontargetframe.c PROPERTIES
+    COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(rotatingbeamupdate.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
   set_source_files_properties(rumbleupdate.c PROPERTIES
@@ -152,6 +154,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   playlistsound.c
   playlistupdate.c
   pointlights.c
+  positiontargetframe.c
   preparedtext.c
   proceduralbackground.c
   pooledshotupdate.c
