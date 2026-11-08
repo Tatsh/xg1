@@ -1085,3 +1085,4 @@ PROVIDE(g_nControllerPakSessionComplete = 0x8016ed3c);
 PROVIDE(g_nControllerPakRestartOperationScan = 0x800975b0);
 PROVIDE(g_nFrontendInputUpdateCount = 0x800961a4);
 PROVIDE(g_adFrontendControllerInputs = 0x8016a470);
+PROVIDE(g_awPostRaceRecordPrompt = 0x8017ab70);

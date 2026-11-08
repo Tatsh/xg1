@@ -194,6 +194,11 @@
     "function": "DrawAlternatingHingedStripWipe",
     "rodata_address": "0x8004bfe8"
   },
+  "src/n64/drafts/laprecords.c": {
+    "address": "0x800e82a0",
+    "function": "UpdatePostRaceLapRecords",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/lensflareghost.c": {
     "address": "0x800ff45c",
     "function": "RenderLensFlareGhostSprite",

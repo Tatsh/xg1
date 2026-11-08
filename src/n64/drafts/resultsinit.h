@@ -5,6 +5,7 @@
 #include "gamesavestate.h"
 #include "memory.h"
 #include "menu.h"
+#include "n64/drafts/laprecords.h"
 #include "postraceresults.h"
 #include "racerai.h"
 #include "racermodel.h"
@@ -83,8 +84,6 @@ extern s32 g_nPauseConfirmationSelection;
 
 /** @ghidraAddress USA: 0x800ae5ec */
 void RankRacersByProjectedFinishTime(void);
-/** @ghidraAddress USA: 0x800e82a0 */
-void UpdatePostRaceLapRecords(s32 updateProgress);
 /** @ghidraAddress USA: 0x800e8604 */
 void InsertRaceHighScoreAndPromptName(void);
 /** @ghidraAddress USA: 0x800660b8 */

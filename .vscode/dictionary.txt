@@ -46,6 +46,7 @@ busses
 cartrominit
 ccmux
 centered
+centiseconds
 cflags
 chaseformation
 chaseformationinit
@@ -211,6 +212,7 @@ iwyu
 jinja
 jsonnet
 jsonschema
+laprecords
 ldblk
 ldflags
 ldiv
