@@ -4,6 +4,7 @@
 
 ### Added
 
+- Controller Pak port-recovery draft with retry, repair, and Rumble Pak identification paths.
 - Byte-exact intermittent flash renderer draft and recovered camera flash-selection fields.
 - Linked track portal loader draft with paired endpoints and allocation-failure behaviour.
 - Area-explosion constructor draft with family-specific damage and ten-piece debris initialization.

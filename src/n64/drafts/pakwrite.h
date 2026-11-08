@@ -43,10 +43,17 @@ extern u8 g_adPakSaveGameName[16];
 
 /**
  * Identify a port and recover from accessory errors through nested dialogs.
+ * Clear its five rumble parameters once on entry. Every retry clears all four captured
+ * file-manager requests. Successful storage verification publishes the ready state and
+ * found-this-scan flag; a new-Pak notice is suppressed if an earlier port already has storage.
+ * Missing, changed, other-device, and fatal-identity errors select distinct recovery paths.
+ * For fatal-identity errors, probe for a Rumble Pak before offering repair. Ignore the repair
+ * result and identify again after a repair request. Nested frontend mutations remain visible.
  * @param inputs Frontend input records supplied by the dispatcher; unused by this helper.
  * @param port Valid zero-based controller port.
  * @param recoveryMode PAK_RECOVERY_REQUIRE_STORAGE for save operations, with their caller-owned
  * failure warning and a retry/cancel dialog when a Rumble Pak is identified.
+ * Other values suppress that Rumble Pak prompt and enable the helper's failure warning.
  * @pre Port state, SI queue, nested request capacity, and frontend services are initialised.
  * @ghidraAddress USA: 0x80071c18
  */

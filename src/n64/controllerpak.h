@@ -39,6 +39,12 @@ u8 EncodeControllerPakNameGlyph(u16 character);
 /** @ghidraAddress USA: 0x8016eee8 */
 extern s32 g_anControllerAccessoryTypes[CONTROLLER_PORT_COUNT];
 
+/** Nonzero after a usable Controller Pak is found during accessory scanning.
+ * Port identification sets the flag on success; retries and cancellation do not clear it.
+ * @ghidraAddress USA: 0x8016ed34
+ */
+extern s32 g_nControllerPakFoundThisScan;
+
 /** @ghidraAddress USA: 0x800713fc */
 s32 FindUsableControllerPakPort(void);
 

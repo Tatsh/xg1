@@ -45,8 +45,6 @@ extern s32 g_nPauseFrontendTransitionRequested;
 extern const char *g_adCheatCodeNames[];
 /** @ghidraAddress USA: 0x8010b898 */
 extern u32 g_adTextEntryScreenDescriptor[5];
-/** @ghidraAddress USA: 0x8016ed34 */
-extern s32 g_nControllerPakFoundThisScan;
 /** @ghidraAddress USA: 0x8017aabc */
 extern s32 g_nPostRaceProgressionPortrait;
 /** @ghidraAddress USA: 0x8017aac4 */

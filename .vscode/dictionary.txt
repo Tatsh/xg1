@@ -335,6 +335,7 @@ pakdialogframe
 pakdispatcher
 pakfilemanager
 pakfilerow
+pakport
 pakread
 paks
 pakwrite
@@ -350,6 +351,7 @@ pfsdeletefile
 pfsfilestate
 pfsfillpage
 pfsgetinit
+pfsidentify
 pfsreadwritefile
 pfsrepairpackid
 pfsrequestdata
