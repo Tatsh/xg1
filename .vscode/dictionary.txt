@@ -360,6 +360,7 @@ preapproved
 preparedtext
 proceduralbackground
 progbits
+projectileformation
 projectilerender
 psyq
 putfld

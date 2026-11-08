@@ -108,6 +108,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   driversavewrite.c
   driversaveread.c
   racerpathplacement.c
+  projectileformation.c
   collisiontrail.c
   collisiontrailupdate.c
   fadingracestatus.c
