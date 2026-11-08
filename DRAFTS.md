@@ -18,6 +18,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | Function                                                                           | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ---------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)    | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
+| [BuildDirectionUpOrientationMatrixF](src/common/drafts/orientationmatrix.c)        | `0x800560bc` | 93.55%              | 992            | 1048           | No          |
 | [InterpolateTrackAmbientColorAtPosition](src/n64/drafts/ambientcolor.c)            | `0x800a1d9c` | 99.86%              | 1116           | 1116           | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                      | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)               | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
@@ -76,8 +77,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [QueuePostRaceSaveSnapshot](src/n64/drafts/postracesave.c)                         | `0x800e7ba8` | 97.78%              | 1408           | 1404           | No          |
 | [RenderPreparedTextLine](src/n64/drafts/preparedtext.c)                            | `0x80063820` | 91.48%              | 1624           | 1644           | No          |
 | [RenderProceduralMenuBackground](src/n64/drafts/proceduralbackground.c)            | `0x800f14f0` | 98.72%              | 1544           | 1544           | No          |
-| [RenderRacerWeaponProjectile](src/n64/drafts/projectilerender.c)                   | `0x800c5f9c` | 97.57%              | 2256           | 2268           | No          |
 | [UpdateTrackGuidedProjectileFormation](src/n64/drafts/projectileformation.c)       | `0x800c49e0` | 96.59%              | 996            | 976            | No          |
+| [RenderRacerWeaponProjectile](src/n64/drafts/projectilerender.c)                   | `0x800c5f9c` | 97.57%              | 2256           | 2268           | No          |
 | [ConfigureRaceModeAndEntrants](src/n64/drafts/raceconfiguration.c)                 | `0x80068360` | 94.74%              | 2332           | 2312           | No          |
 | [RenderRaceHudForViewportLayout](src/n64/drafts/racehud.c)                         | `0x8006dc64` | 94.47%              | 5388           | 5308           | No          |
 | [InitializeRaceSession](src/n64/drafts/raceinit.c)                                 | `0x80051c28` | 91.20%              | 2240           | 2216           | No          |

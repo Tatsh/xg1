@@ -1,6 +1,7 @@
 #ifndef XG1_MATRIX_H
 #define XG1_MATRIX_H
 
+#include "common/drafts/orientationmatrix.h"
 #include "gu.h"
 
 /** Build an X-axis rotation with no translation or scale.
@@ -129,24 +130,6 @@ void PackFloatMatrixToRspFixed(f32 source[4][4], Mtx *destination);
  * @ghidraAddress USA: 0x80055854
  */
 void UnpackRspFixedMatrixToFloat(const u32 source[16], f32 destination[4][4]);
-
-/** Build a floating-point direction/up orientation with zero translation.
- * Both vectors are negated. Zero direction substitutes positive Z, zero up substitutes positive Y,
- * and zero cross products substitute positive X. Recomputed up is direction crossed with right.
- * Each basis row is normalised separately. Degenerate input can produce repeated basis axes.
- * @param matrix Writable storage for sixteen floating-point elements.
- * @param directionX Direction X component.
- * @param directionY Direction Y component.
- * @param directionZ Direction Z component.
- * @param upX Up-vector X component.
- * @param upY Up-vector Y component.
- * @param upZ Up-vector Z component.
- * @pre Input and intermediate values are finite; squared lengths after fallback neither
- * overflow nor underflow to zero.
- * @ghidraAddress USA: 0x800560bc
- */
-void BuildDirectionUpOrientationMatrixF(
-    f32 matrix[4][4], f32 directionX, f32 directionY, f32 directionZ, f32 upX, f32 upY, f32 upZ);
 
 /** Build a normalised direction/up basis and pack the basis as an RSP matrix.
  * Both input vectors are negated. An exactly zero direction receives positive Z, and an exactly

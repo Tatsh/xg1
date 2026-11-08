@@ -309,6 +309,7 @@ objdump
 offscreen
 opponentmarkers
 orderedanimation
+orientationmatrix
 orientedquad
 packedgeometry
 pakdialogframe
