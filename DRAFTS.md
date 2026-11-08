@@ -65,6 +65,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdatePooledRacerShots](src/n64/drafts/pooledshotupdate.c)                        | `0x800c2618` | 91.76%              | 2504           | 2512           | No          |
 | [RenderPortalMembrane](src/n64/drafts/portalmembrane.c)                            | `0x800d6918` | 90.26%              | 1612           | 1640           | No          |
 | [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                         | `0x800d5b00` | 90.70%              | 3440           | 3476           | No          |
+| [UpdatePortalMembraneWaves](src/n64/drafts/portalwaves.c)                          | `0x800d704c` | 93.30%              | 1096           | 1100           | No          |
 | [RenderPostRaceResultsScreen](src/n64/drafts/postraceresults.c)                    | `0x800ec31c` | 90.28%              | 7888           | 7800           | No          |
 | [QueuePostRaceSaveSnapshot](src/n64/drafts/postracesave.c)                         | `0x800e7ba8` | 97.78%              | 1408           | 1404           | No          |
 | [RenderPreparedTextLine](src/n64/drafts/preparedtext.c)                            | `0x80063820` | 91.48%              | 1624           | 1644           | No          |

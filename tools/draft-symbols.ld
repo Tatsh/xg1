@@ -1,4 +1,11 @@
 PROVIDE(g_qwFramebufferScatterSeed = 0x8017abf0);
+PROVIDE(g_flPortalWavePositiveImpulse = 0x8009deec);
+PROVIDE(g_flPortalWaveNegativeImpulse = 0x8009def0);
+PROVIDE(g_flPortalWaveNeighborImpulseScale = 0x8009def4);
+PROVIDE(g_dPortalWaveRestoringScale = 0x8009def8);
+PROVIDE(g_dPortalWaveDiagonalWeight = 0x8009df00);
+PROVIDE(g_dPortalWaveAxialWeight = 0x8009df08);
+PROVIDE(g_dPortalWaveFilterDamping = 0x8009df10);
 PROVIDE(g_pVehicleSelectionPanels = 0x8017aa14);
 PROVIDE(g_nVehicleSelectionJoinHintTicks = 0x8017aa30);
 PROVIDE(g_nVehicleSelectionControlsHintTicks = 0x8017aa34);
