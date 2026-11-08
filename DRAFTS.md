@@ -107,6 +107,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderRotatingResultsModelPreview](src/n64/drafts/resultsmodel.c)                 | `0x800eb970` | 99.67%              | 2476           | 2476           | No          |
 | [UpdatePostRaceResultsScreen](src/n64/drafts/resultsupdate.c)                      | `0x800ea33c` | 99.96%              | 1860           | 1860           | No          |
 | [UpdateRotatingCollisionBeam](src/n64/drafts/rotatingbeamupdate.c)                 | `0x800fc14c` | 97.61%              | 972            | 960            | No          |
+| [UpdateControllerRumbleMotors](src/n64/drafts/rumbleupdate.c)                      | `0x80074c44` | 88.18%              | 968            | 928            | No          |
 | [DrawScaledFontGlyph](src/n64/drafts/scaledglyph.c)                                | `0x8006202c` | 91.94%              | 2324           | 2360           | No          |
 | [RenderScaledTiledSpriteFrame](src/n64/drafts/scaledsprite.c)                      | `0x80064c94` | 100.00%             | 5028           | 5028           | Yes         |
 | [RenderScatteredFramebufferTile](src/n64/drafts/scatteredtile.c)                   | `0x800f0260` | 94.17%              | 1180           | 1176           | No          |

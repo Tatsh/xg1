@@ -449,6 +449,11 @@
     "function": "UpdateRotatingCollisionBeam",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/rumbleupdate.c": {
+    "address": "0x80074c44",
+    "function": "UpdateControllerRumbleMotors",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/scaledglyph.c": {
     "address": "0x8006202c",
     "function": "DrawScaledFontGlyph",

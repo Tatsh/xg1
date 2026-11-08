@@ -95,8 +95,19 @@ s32 UpdateMenuScreenStack(void);
  * @ghidraAddress USA: 0x8005e81c
  */
 MenuScreenDescriptor *GetMenuScreenAtIndex(s32 index, u32 *flags);
-/** Update controller rumble according to current effects and suppression.
- * @param blackout Nonzero suppresses motors during the scheduler shutdown blackout.
+/**
+ * Update effects on four ports identified as ready Rumble Paks, with temporary SI event routing.
+ * Nonzero suppression initialises motors when the preceding suppression value was zero and sends
+ * three stop requests per eligible port. Otherwise, positive unpaused durations advance random or
+ * decaying activation and decrement. Failed motors retry identification at poll counter sixty,
+ * with at most one shared controller query per call. Successful identification defers motor
+ * transitions to a later update. Start errors still store the running indication; stop errors
+ * preserve it. Increment the recovery counter, wrapping values above sixty to zero, snapshot
+ * suppression, and restore the prior SI queue before return.
+ * @param blackout Nonzero assigns suppression one; zero does not clear existing suppression.
+ * @pre Controller and accessory queues, PFS records, and status storage are initialised. Duration
+ * decrements and counter increments fit signed 32 bits. Random callbacks preserve nonzero unsigned
+ * divisors after their return. Calls have exclusive access to controller transactions.
  * @ghidraAddress USA: 0x80074c44
  */
 void UpdateControllerRumbleMotors(s32 blackout);

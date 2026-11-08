@@ -318,6 +318,7 @@ orientationmatrix
 orientedquad
 packedgeometry
 pakdialogframe
+paks
 paletted
 pathframe
 pathresolve
@@ -442,6 +443,7 @@ rsgain
 rshift
 rsinc
 rsval
+rumbleupdate
 rxsize
 rzls
 savenew
