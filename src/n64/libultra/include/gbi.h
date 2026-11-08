@@ -184,6 +184,8 @@ typedef struct {
 /** Colour-combiner multiplier selector for interpolated vertex alpha. */
 #define G_CCMUX_SHADE_ALPHA 11
 #define G_CCMUX_0 31
+/** Unit colour input for the RDP combiner colour A and D selectors. */
+#define G_CCMUX_1 6
 #define G_ACMUX_TEXEL0 1
 #define G_ACMUX_TEXEL1 2
 #define G_ACMUX_COMBINED 0

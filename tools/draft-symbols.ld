@@ -352,7 +352,6 @@ PROVIDE(g_dEvenLauncherCoverOpenLimitTest = 0x8009d4e8);
 PROVIDE(g_flEvenLauncherCoverOpenLimit = 0x8009d4f0);
 PROVIDE(g_flOddLauncherRetractionReset = 0x8009d4f4);
 PROVIDE(g_flEvenLauncherRetractionReset = 0x8009d4f8);
-PROVIDE(g_adWeaponActivationConfigurations = 0x80106b04);
 /* Verified USA addresses used by partial drafts. */
 PROVIDE(g_abWeaponFlareTexture = 0x8012afe0);
 PROVIDE(g_abWeaponLauncherCoverTexture = 0x8012b9e0);
@@ -1035,7 +1034,6 @@ PROVIDE(g_szProjectedLabelPositionFormat = 0x8004c3a8);
 PROVIDE(g_szProjectedLabelNameFormat = 0x8004c3ac);
 PROVIDE(g_szTournamentRosterHeadingStyle = 0x8009e9b8);
 PROVIDE(g_szTournamentRosterHeadingFormat = 0x8009e9c0);
-PROVIDE(g_adTurnIndicatorSetup = 0x801095d0);
 PROVIDE(g_adTurnIndicatorModel = 0x80109488);
 PROVIDE(g_nExpandedTrackCategory = 0x8017a9f4);
 PROVIDE(g_adBallisticProjectileModelSetup = 0x8010aa40);

@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import re
 import shlex
 import subprocess
 
@@ -49,7 +50,32 @@ def function_bytes(binary, name, size, address=None):
   return section.data()[start:end]
 
 
-def function_link_script(binary, entries, name, functions, bindings=None):
+def readonly_sections(binary, bindings):
+  """Validate complete read-only sections at explicit reference extents."""
+  elf = ELFFile(io.BytesIO(binary))
+  result = []
+  for name, entry in bindings.items():
+    section = elf.get_section_by_name(name)
+    address, size = int(entry['address'], 0), entry['size']
+    if (not re.fullmatch(r'\.[A-Za-z0-9_.]+', name) or section is None
+        or section['sh_type'] != 'SHT_PROGBITS' or section['sh_flags'] & 7 != 2
+        or not isinstance(size, int) or size <= 0 or section['sh_size'] != size
+        or address < BASE or address + size > 0x100000000
+        or address % max(1, section['sh_addralign'])):
+      raise ValueError(f'{name}: invalid read-only section binding')
+    result.append((name, address, size, section))
+  return result
+
+
+def verify_readonly_sections(binary, bindings, memory):
+  """Compare every bound section byte after linking, including relocated jump entries."""
+  for name, address, size, section in readonly_sections(binary, bindings):
+    if section['sh_addr'] != address or address + size > BASE + len(memory):
+      raise ValueError(f'{name}: linked section differs from the reference extent')
+    compare(section.data(), memory[address - BASE:address - BASE + size], name)
+
+
+def function_link_script(binary, entries, name, functions, bindings=None, sections=None):
   """Resolve a function at its ROM address and preserve local jump destinations."""
   elf = ELFFile(io.BytesIO(binary))
   symbols = elf.get_section_by_name('.symtab')
@@ -94,7 +120,10 @@ def function_link_script(binary, entries, name, functions, bindings=None):
     if canonical in undefined:
       definitions.append(f'PROVIDE({canonical} = {address:#x});')
   definitions = '\n'.join(definitions)
-  return definitions + f'\nSECTIONS {{ .text {base:#x} : SUBALIGN(4) {{ *(.text) }} }}\n'
+  placements = ''.join(f' {section} {address:#x} : SUBALIGN(4) {{ *({section}) }}\n'
+                       for section, address, _, _ in readonly_sections(binary, sections or {}))
+  return (definitions + f'\nSECTIONS {{ .text {base:#x} : SUBALIGN(4) {{ *(.text) }}\n'
+          + placements + '}\n')
 
 
 def build_objects(build):
@@ -239,6 +268,9 @@ def main():
   data = json.loads((ROOT / 'tools/matching-data.json').read_text())
   sources = classified_sources(manifest, drafts, data)
   bindings = json.loads((ROOT / 'tools/function-bindings.json').read_text())
+  sections = json.loads((ROOT / 'tools/section-bindings.json').read_text())
+  if not set(sections) <= set(manifest):
+    raise ValueError('Section bindings refer to an unlisted source')
   if not set(bindings['sources']) <= set(manifest):
     raise ValueError('Function bindings refer to an unlisted source')
   if sources != {str(path.relative_to(ROOT)) for path in (ROOT / 'src').rglob('*.c')}:
@@ -266,12 +298,16 @@ def main():
       function_bytes(object_bytes, name, size)
       script = output / (stem + '_' + name + '.ld')
       targets = {**bindings['default'], **bindings['sources'].get(source, {})}
-      script.write_text(function_link_script(object_bytes, entries, name, functions, targets))
+      section_bindings = sections.get(source, {})
+      script.write_text(function_link_script(
+          object_bytes, entries, name, functions, targets, section_bindings))
       executable = script.with_suffix('.elf')
       subprocess.run([str(linker), '-T', str(script),
                       '-T', str(ROOT / 'tools/symbols.ld'),
                       str(object_path), '-o', str(executable)], cwd=ROOT, check=True)
-      actual = function_bytes(executable.read_bytes(), name, size, address)
+      linked = executable.read_bytes()
+      verify_readonly_sections(linked, section_bindings, memory)
+      actual = function_bytes(linked, name, size, address)
       expected = memory[address - BASE:address - BASE + size]
       compare(actual, expected, name)
       matched.append({'name': name, 'address': address, 'size': size, 'source': source})

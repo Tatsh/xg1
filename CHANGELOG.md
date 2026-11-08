@@ -4,6 +4,8 @@
 
 ### Added
 
+- Exact 896-byte weapon HUD renderer with transition fades and activity tint.
+- Complete byte checks for compiler-generated read-only sections and relocated jump tables.
 - Controller Pak dispatcher draft with nested requests and scheduler SI ownership handoff.
 - Swaying track prop update draft with nearest-racer repulsion and attached-effect motion.
 - Exact 916-byte eight-particle emitter updater with wrapped phase counters and shared drift.

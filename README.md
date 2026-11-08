@@ -134,6 +134,11 @@ MIPS linker, and compares all original function bytes. A byte difference, an unk
 an unresolved symbol, or a function crossing the original boundary fails the check.
 Reports go under `.wiswa-ci/matching/`.
 
+`tools/section-bindings.json` places compiler-generated read-only sections, including local jump
+tables, at verified ROM addresses and sizes. The checker rejects writable or executable section
+bindings, requires the complete compiled section extent, and compares every linked section byte
+against the reference image as well as every function byte.
+
 `tools/matching-data.json` records addresses and sizes for reconstructed initialised data objects.
 The same checker links their CMake objects without changing internal section layout and compares
 every object byte, including resolved pointers. Data results go into `data-report.json` separately

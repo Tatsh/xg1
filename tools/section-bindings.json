@@ -1,0 +1,8 @@
+{
+  "src/n64/weaponhud.c": {
+    ".rdata": {
+      "address": "0x8009c8d8",
+      "size": 24
+    }
+  }
+}

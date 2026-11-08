@@ -671,6 +671,7 @@ wavingpanelmesh
 weaponcontroller
 weaponcontrols
 weapondisplacement
+weaponhud
 weaponmount
 weaponprojectile
 weaponrender
@@ -683,6 +684,7 @@ wideracehud
 widestring
 wiswa
 worktrees
+writable
 writeback
 xfmf
 xfml

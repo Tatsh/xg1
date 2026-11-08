@@ -8,11 +8,66 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 
 from match import build_objects, classified_sources, compare, function_bytes, function_link_script
+from match import verify_readonly_sections
 from reference import BASE, ROOT, query
 from split import make_segments
 
 
 class MatchingToolsTest(unittest.TestCase):
+  def test_readonly_jump_table_placement_checks_every_byte_and_extent(self):
+    assembler = ROOT / '.wiswa-ci/toolchains/gcc-2.7.2/as'
+    linker = ROOT / '.wiswa-ci/toolchains/bin/mips-ld'
+    scratch = ROOT / '.wiswa-ci/tmp'
+    scratch.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=scratch) as directory:
+      directory = Path(directory)
+      assembly = directory / 'table.s'
+      assembly.write_text(
+          '.text\n.set noreorder\n.globl first\n.type first,@function\n.ent first\n'
+          'first:\n lui $2,%hi(table)\n lw $2,%lo(table)($2)\n jr $31\n nop\n'
+          '.end first\n.size first,.-first\n'
+          '.rdata\n.align 3\ntable:\n.word first,first+4,0x11223344,0xaabbccdd\n'
+          '.data\n.align 3\n.space 16\n.bss\n.align 3\n.space 16\n')
+      obj = directory / 'table.o'
+      subprocess.run([str(assembler), '-mips2', str(assembly), '-o', str(obj)], check=True)
+      binary = obj.read_bytes()
+      start, address = BASE + 0x100, BASE + 0x8000
+      entries = {'first': hex(start)}
+      functions = [{'name': 'first', 'symbol': 'first', 'address': start}]
+      bindings = {'.rodata': {'address': hex(address), 'size': 16}}
+      script = directory / 'table.ld'
+      script.write_text(function_link_script(binary, entries, 'first', functions,
+                                             sections=bindings))
+      executable = directory / 'table.elf'
+      subprocess.run([str(linker), '-T', str(script), str(obj), '-o', str(executable)],
+                     check=True)
+      linked = executable.read_bytes()
+      expected = start.to_bytes(4, 'big') + (start + 4).to_bytes(4, 'big')
+      expected += bytes.fromhex('11223344aabbccdd')
+      memory = bytes(0x8000) + expected
+      verify_readonly_sections(linked, bindings, memory)
+      self.assertEqual(function_bytes(linked, 'first', 16, start),
+                       bytes.fromhex('3c0280058c42340003e0000800000000'))
+      for index in range(16):
+        changed = bytearray(memory)
+        changed[0x8000 + index] ^= 1
+        with self.assertRaisesRegex(ValueError, 'byte mismatch'):
+          verify_readonly_sections(linked, bindings, changed)
+      for name, value, size in (
+          ('.rodata', address, 8), ('.rodata', address, 20), ('.rodata', address + 1, 16),
+          ('.text', address, 16), ('.data', address, 16), ('.bss', address, 16),
+          ('.missing', address, 16), ('.rodata);}', address, 16),
+      ):
+        with self.assertRaisesRegex(ValueError, 'invalid read-only section'):
+          function_link_script(binary, entries, 'first', functions,
+                               sections={name: {'address': hex(value), 'size': size}})
+      with self.assertRaisesRegex(ValueError, 'reference extent'):
+        verify_readonly_sections(linked, bindings, memory[:-1])
+      with self.assertRaisesRegex(ValueError, 'reference extent'):
+        verify_readonly_sections(linked,
+                                 {'.rodata': {'address': hex(address + 16), 'size': 16}},
+                                 memory + bytes(16))
+
   def test_shared_platform_and_sdk_draft_roots(self):
     for root in ('src/common/drafts/', 'src/n64/drafts/',
                  'src/common/libultra/drafts/', 'src/n64/libultra/drafts/'):

@@ -999,5 +999,8 @@
   },
   "src/n64/weapondisplacement.c": {
     "CalculateWeaponAttachmentDisplacement": "0x800d1258"
+  },
+  "src/n64/weaponhud.c": {
+    "DrawRacerWeaponHudModel": "0x800ba9e0"
   }
 }
