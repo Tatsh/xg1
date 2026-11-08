@@ -635,7 +635,6 @@ PROVIDE(g_flTrackCrossingVelocityScale = 0x8009bc74);
 PROVIDE(g_flTrackDirectionNudge = 0x8009bd18);
 PROVIDE(g_flTravelPhasePeriod = 0x8009bdd8);
 PROVIDE(g_nCollisionRacerLimit = 0x80095340);
-PROVIDE(g_nFinishDetectionDisabled = 0x801771b8);
 PROVIDE(g_nFinishRecordCount = 0x80171300);
 PROVIDE(g_nRaceLocalPlayerCount = 0x80168814);
 PROVIDE(g_nLoadedRaceTrackIndex = 0x80095688);

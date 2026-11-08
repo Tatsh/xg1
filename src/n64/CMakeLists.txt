@@ -131,6 +131,7 @@ xg1_add_sn64_sources(xg1_n64
   triangleparticles.c
   spatialsound.c
   rotatingbeam.c
+  rotatingbeamcreate.c
   guidedprojectilerender.c
   menuquadbatch.c
   speedometer.c

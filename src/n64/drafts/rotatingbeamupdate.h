@@ -13,7 +13,7 @@ typedef struct RotatingCollisionBeamUpdateView RotatingCollisionBeamUpdateView;
  */
 struct RotatingCollisionBeamUpdateView {
     RotatingCollisionBeamPrefix beam; /*!< Beam payload and alternate display-list pointer. */
-    u16 flags;    /*!< Shared rendering flags; construction sets the low two bits. */
+    u16 flags;    /*!< Shared rendering flags; construction sets the deferred-rendering bit. */
     s16 poolKind; /*!< Shared combat-effect discriminator. */
     void *next;   /*!< Next object in the active combat-effect list. */
     void (*update)(RotatingCollisionBeamUpdateView *object,

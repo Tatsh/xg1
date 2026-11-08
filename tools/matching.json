@@ -875,6 +875,9 @@
   "src/n64/rotatingbeam.c": {
     "RenderRotatingCollisionBeam": "0x800fc518"
   },
+  "src/n64/rotatingbeamcreate.c": {
+    "SpawnSurfaceAlignedRotatingBeam": "0x800fbdb0"
+  },
   "src/n64/savedpathframe.c": {
     "RefreshTrackProbeFrameAtSavedFraction": "0x800a5e60"
   },

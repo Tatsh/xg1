@@ -1,5 +1,6 @@
 #include "weaponupdate.h"
 
+#include "n64/rotatingbeamcreate.h"
 #include "portal.h"
 
 /*

@@ -199,10 +199,6 @@ void CreateRacerSpeedSiphonBeam(WeaponUpdateRacerCandidate *racer);
 s32 InterpolateIntegersFixed12(s32 first, s32 second, s32 weight);
 /** @ghidraAddress USA: 0x800d1ac8 */
 void UpdateVerticallySeparatedWeaponMounts(WeaponUpdateControllerCandidate *controller);
-/** @ghidraAddress USA: 0x800fbdb0 */
-void SpawnSurfaceAlignedRotatingBeam(WeaponUpdateRacerCandidate *racer,
-                                     f32 firstMount[3],
-                                     f32 secondMount[3]);
 /**
  * Allocate a ballistic projectile and initialise its movement, trail, and attached flare.
  * Allocation failure returns without modifying the racer or either input vector.
