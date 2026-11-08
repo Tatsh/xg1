@@ -129,6 +129,7 @@ envmix
 envmixer
 envmixernew
 envmixerparam
+errck
 esbenp
 evtq
 evtqflush
@@ -318,6 +319,7 @@ pfsdeletefile
 pfsfillpage
 pfsgetinit
 pfsreadwritefile
+pfsrepairpackid
 pfsrequestdata
 pfsresizefile
 pfsselectbank

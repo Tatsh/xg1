@@ -26,6 +26,7 @@ xg1_add_ido_sources(xg1_n64_libultra_io
   pfsgetinit.c
   pfsrequestdata.c
   pfsreadwritefile.c
+  pfsrepairpackid.c
   pfsresizefile.c
   pigetcmdq.c
   pirawread.c
