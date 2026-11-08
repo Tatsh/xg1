@@ -17,7 +17,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 
 | Function                                                                           | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ---------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
-| [ResolveSegmentThroughTrackCollisionGrid](src/n64/drafts/segmentgrid.c)            | `0x800b054c` | 94.23%              | 960            | 940            | No          |
+| [QueryTwoSidedCrossingsInTrackGrid](src/n64/drafts/twosidedgrid.c)                 | `0x800b12ec` | 94.23%              | 960            | 940            | No          |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)    | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
 | [BuildDirectionUpOrientationMatrixF](src/common/drafts/orientationmatrix.c)        | `0x800560bc` | 93.55%              | 992            | 1048           | No          |
 | [InterpolateTrackAmbientColorAtPosition](src/n64/drafts/ambientcolor.c)            | `0x800a1d9c` | 99.86%              | 1116           | 1116           | No          |
@@ -116,6 +116,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderEightParticleSceneEmitter](src/n64/drafts/sceneemitter.c)                   | `0x800b2b8c` | 98.60%              | 1544           | 1544           | No          |
 | [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                       | `0x80104b48` | 96.86%              | 1892           | 1900           | No          |
 | [ResolveSegmentAgainstTrackTriangleList](src/n64/drafts/segmentcollision.c)        | `0x800afb14` | 96.01%              | 2616           | 2640           | No          |
+| [ResolveSegmentThroughTrackCollisionGrid](src/n64/drafts/segmentgrid.c)            | `0x800b054c` | 94.23%              | 960            | 940            | No          |
 | [UpdateVehicleSelectionPanel](src/n64/drafts/selectionpanel.c)                     | `0x800e289c` | 93.72%              | 4780           | 4804           | No          |
 | [RenderVehicleSelectionPanel](src/n64/drafts/selectionpanelrender.c)               | `0x800e6a08` | 99.96%              | 1852           | 1852           | No          |
 | [RenderStaggeredShockwaveBurst](src/n64/drafts/shockwaveburst.c)                   | `0x800b8424` | 98.09%              | 2316           | 2304           | No          |

@@ -219,6 +219,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   tripwire.c
   tripwirerender.c
   twosidedcollision.c
+  twosidedgrid.c
   turnindicator.c
   vehiclepreview.c
   visiblescene.c
