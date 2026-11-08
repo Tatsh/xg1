@@ -110,6 +110,7 @@ dmaread
 dmawrite
 docstrings
 doublewords
+driversavewrite
 dsdx
 dtdy
 ebmip

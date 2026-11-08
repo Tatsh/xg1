@@ -104,6 +104,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   continuoussound.c
   diagonalbarwipe.c
   directionalquad.c
+  driversavewrite.c
   collisiontrail.c
   collisiontrailupdate.c
   fadingracestatus.c

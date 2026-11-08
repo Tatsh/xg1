@@ -41,6 +41,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawVehicleSelectionControllerSettings](src/n64/drafts/controllersettings.c)      | `0x800e607c` | 96.96%              | 2444           | 2428           | No          |
 | [DrawDiagonalRotatingBarWipe](src/n64/drafts/diagonalbarwipe.c)                    | `0x8005fba8` | 90.39%              | 1648           | 1636           | No          |
 | [RenderDirectionalTexturedSceneQuad](src/n64/drafts/directionalquad.c)             | `0x800b1990` | 97.29%              | 1308           | 1308           | No          |
+| [SerializeDriverSaveRecord](src/n64/drafts/driversavewrite.c)                      | `0x800666b4` | 91.53%              | 1056           | 1056           | No          |
 | [DrawFadingRaceStatusPanel](src/n64/drafts/fadingracestatus.c)                     | `0x800bd038` | 94.83%              | 3652           | 3664           | No          |
 | [BuildFixedOrientationFromDirectionAndUp](src/n64/drafts/fixedorientation.c)       | `0x80055be8` | 86.94%              | 1236           | 1300           | No          |
 | [UpdateRacerFollowCamera](src/n64/drafts/followcamera.c)                           | `0x800a2e38` | 90.48%              | 8956           | 8920           | No          |
