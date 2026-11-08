@@ -504,6 +504,11 @@
     "function": "RenderSpinningAreaBlast",
     "rodata_address": "0x8009c8b8"
   },
+  "src/n64/drafts/spinningblastupdate.c": {
+    "address": "0x800b8e64",
+    "function": "UpdateSpinningAreaBlast",
+    "rodata_address": "0x8009c864"
+  },
   "src/n64/drafts/spriteparticles.c": {
     "address": "0x80102500",
     "function": "RenderAnimatedSpriteParticles",

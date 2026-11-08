@@ -35,6 +35,7 @@ if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(
     followcamera.c
     areaexplosionupdate.c
+    spinningblastupdate.c
     shockwaveupdate.c
     playlistsound.c
     racerai.c
@@ -174,6 +175,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   speedsiphon.c
   soundeffectupdate.c
   spinningblast.c
+  spinningblastupdate.c
   segmentcollision.c
   selectionpanel.c
   selectionpanelrender.c

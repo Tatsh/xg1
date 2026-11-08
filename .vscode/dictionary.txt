@@ -526,6 +526,7 @@ speedsiphonrender
 spgetstatus
 spimdisasm
 spinningblast
+spinningblastupdate
 spinningeffect
 splitscreen
 sprawdma
