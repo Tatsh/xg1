@@ -328,6 +328,7 @@ orientedquad
 packedgeometry
 pakdialogframe
 pakdispatcher
+pakfilemanager
 paks
 pakwrite
 paletted

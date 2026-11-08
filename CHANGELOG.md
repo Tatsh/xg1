@@ -4,6 +4,7 @@
 
 ### Added
 
+- Controller Pak file-manager update draft with refresh, confirmed deletion, and fade completion.
 - Checksummed Controller Pak save writer draft with file creation, resizing, and recovery retries.
 - Byte-exact contact-effect renderer draft with cached orientation and random highlight palettes.
 - Exact 884-byte articulated weapon mount updater with two-sided hinge composition.

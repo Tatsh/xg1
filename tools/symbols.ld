@@ -644,3 +644,7 @@ PROVIDE(g_wPakSaveCompanyCode = 0x80097578);
 PROVIDE(g_dwPakSaveGameCode = 0x8009757c);
 PROVIDE(g_adPakSaveExtensionName = 0x80097580);
 PROVIDE(g_adPakSaveGameName = 0x80097584);
+PROVIDE(g_nPakFileManagerOpacity = 0x80097a94);
+PROVIDE(g_nPakFileManagerOpacityStep = 0x80097a98);
+PROVIDE(g_nPakFileManagerPort = 0x80097a9c);
+PROVIDE(g_adControllerPakOperationState = 0x8016ec28);
