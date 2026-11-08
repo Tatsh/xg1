@@ -15,11 +15,14 @@ enum {
 #define BALLISTIC_MODEL_X_ROTATION -90.0f
 
 /**
- * Incomplete ballistic effect prefix through offset 0x257 of a 0x270-byte pool slot.
+ * Incomplete ballistic effect prefix through offset 0x267 of a 0x270-byte pool slot.
  * Trail positions are relative to the projectile position. Do not allocate or stride slots
  * with this prefix. Bytes 0x21c..0x21d, 0x22c..0x247, and the remaining suffix are unfinished.
  */
-typedef struct {
+typedef struct BallisticProjectilePrefix BallisticProjectilePrefix;
+
+/** Ballistic trail storage and the verified common combat-effect callbacks. */
+struct BallisticProjectilePrefix {
     ProjectileVector3 velocity; /*!< World displacement per update. */
     ProjectileVector3 trailUp;  /*!< Up direction for model orientation and trail normals. */
     Vtx *cachedTrailVertices;   /*!< Last generated 64-vertex trail allocation. */
@@ -46,7 +49,14 @@ typedef struct {
     u8 unrecovered22c[28];      /*!< Unrecovered bytes at 0x22c..0x247, not proven padding. */
     ProjectileVector3 position; /*!< World position used by the common effect prefix. */
     Gfx *displayList;           /*!< Alternate display list generated for the current view. */
-} BallisticProjectilePrefix;
+    u16 flags;                  /*!< Scene visibility and deferred rendering flags. */
+    s16 poolKind;               /*!< Combat-effect subtype supplied to the allocator. */
+    void *next;                 /*!< Following slot in the active or free combat-effect list. */
+    void (*update)(BallisticProjectilePrefix *, void *); /*!< Per-update lifecycle callback. */
+    void (*render)(RacerCameraState *,
+                   BallisticProjectilePrefix *,
+                   s32); /*!< Per-view display-list callback. */
+};
 
 /**
  * Opaque-model render setup, including depth buffering and geometry modes.

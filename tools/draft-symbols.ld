@@ -1,3 +1,9 @@
+PROVIDE(g_dBallisticInheritedSpeedLimit = 0x8009dc18);
+PROVIDE(g_flBallisticInheritedSpeedLimit = 0x8009dc20);
+PROVIDE(g_flBallisticDirectionSample = 0x8009dc24);
+PROVIDE(g_flBallisticInitialTrailRadius = 0x8009dc30);
+PROVIDE(g_dBallisticTrailRestartFraction = 0x8009dc38);
+PROVIDE(g_flBallisticInitialRadiusStep = 0x8009dc40);
 PROVIDE(g_qwFramebufferScatterSeed = 0x8017abf0);
 PROVIDE(g_nResultNotificationTextFullyVisible = 0x8017abdc);
 PROVIDE(g_szResultNotificationHeadingFormat = 0x8009e8c0);

@@ -39,6 +39,11 @@
     "function": "InitializeGameAudioRuntime",
     "rodata_address": "0x8004bce8"
   },
+  "src/n64/drafts/ballisticcreate.c": {
+    "address": "0x800d1c48",
+    "function": "CreateBallisticRacerProjectile",
+    "rodata_address": "0x8009dc28"
+  },
   "src/n64/drafts/ballisticrender.c": {
     "address": "0x800d25ec",
     "function": "RenderBallisticRacerProjectile",

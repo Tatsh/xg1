@@ -25,6 +25,7 @@ auxbusnew
 auxbuspull
 badvaddr
 balign
+ballisticcreate
 ballisticrender
 ballisticupdate
 bdbi

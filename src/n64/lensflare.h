@@ -5,6 +5,15 @@
 
 typedef struct LensFlareSource LensFlareSource;
 
+/**
+ * Acquire the first available reusable lens flare and assign its world position.
+ * @param position Readable three-component world-space position copied into the source.
+ * @return Acquired index from zero through fifteen, or -1 if no slot is available.
+ * @pre The reusable flare pool and source pointers are initialised.
+ * @ghidraAddress USA: 0x80100820
+ */
+s32 AcquireReusableLensFlareAtPosition(f32 position[3]);
+
 /** @ghidraAddress USA: 0x80100888 */
 void SetReusableLensFlarePosition(f32 position[3], s32 index);
 

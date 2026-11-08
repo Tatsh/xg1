@@ -25,6 +25,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateAreaExplosionWithDebris](src/n64/drafts/areaexplosionupdate.c)              | `0x800b6de8` | 85.41%              | 1304           | 1272           | No          |
 | [RenderAnimatedMenuArtworkPanel](src/n64/drafts/artworkpanel.c)                    | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
 | [InitializeGameAudioRuntime](src/n64/drafts/audioinit.c)                           | `0x80058890` | 99.81%              | 1260           | 1260           | No          |
+| [CreateBallisticRacerProjectile](src/n64/drafts/ballisticcreate.c)                 | `0x800d1c48` | 88.50%              | 1080           | 1068           | No          |
 | [RenderBallisticRacerProjectile](src/n64/drafts/ballisticrender.c)                 | `0x800d25ec` | 95.78%              | 1436           | 1436           | No          |
 | [UpdateBallisticRacerProjectile](src/n64/drafts/ballisticupdate.c)                 | `0x800d2080` | 97.46%              | 1388           | 1372           | No          |
 | [UpdateDeployableBeamEmitter](src/n64/drafts/beamemitter.c)                        | `0x800b4ca4` | 92.96%              | 2476           | 2476           | No          |

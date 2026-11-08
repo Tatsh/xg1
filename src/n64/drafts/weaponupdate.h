@@ -208,7 +208,17 @@ void UpdateVerticallySeparatedWeaponMounts(WeaponUpdateControllerCandidate *cont
 void SpawnSurfaceAlignedRotatingBeam(WeaponUpdateRacerCandidate *racer,
                                      f32 firstMount[3],
                                      f32 secondMount[3]);
-/** @ghidraAddress USA: 0x800d1c48 */
+/**
+ * Allocate a ballistic projectile and initialise its movement, trail, and attached flare.
+ * Allocation failure returns without modifying the racer or either input vector.
+ * @param racer Readable racer with initialised chassis, gravity, movement, and track state.
+ * @param origin Readable world-space launch origin with three floating-point components.
+ * @param offset Readable model-space launch offset with three floating-point components.
+ * @param angle Hinge angle supplied by the caller, ignored in favour of a fixed -75 degrees.
+ * @pre Vectors and racer do not overlap the allocated effect slot. Matrix, random, combat-effect,
+ * and reusable flare services are initialised. Normalisation inputs are finite and nonzero.
+ * @ghidraAddress USA: 0x800d1c48
+ */
 void CreateBallisticRacerProjectile(WeaponUpdateRacerCandidate *racer,
                                     f32 origin[3],
                                     f32 offset[3],

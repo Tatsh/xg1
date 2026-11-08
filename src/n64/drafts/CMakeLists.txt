@@ -39,6 +39,7 @@ if(CMAKE_CROSSCOMPILING)
     playlistsound.c
     racerai.c
     racerphysics.c
+    ballisticcreate.c
     racerreset.c
     shotdispatch.c
     soundeffectupdate.c
@@ -82,6 +83,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   areaexplosionupdate.c
   artworkpanel.c
   audioinit.c
+  ballisticcreate.c
   ballisticrender.c
   ballisticupdate.c
   beamemitter.c
