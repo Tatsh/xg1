@@ -1,3 +1,11 @@
+PROVIDE(g_adAudioRacerSnapshots = 0x8015bb18);
+PROVIDE(g_anRacerSoundListeners = 0x8015bfb8);
+PROVIDE(g_anRacerEngineSoundRequested = 0x8015bfd8);
+PROVIDE(g_anRacerEngineSoundEnabled = 0x8015bff8);
+PROVIDE(g_anRacerWindSoundRequested = 0x8015c018);
+PROVIDE(g_anVehicleEngineSoundSamples = 0x80095f18);
+PROVIDE(g_flContinuousSoundRankingDistance = 0x8004be78);
+PROVIDE(g_flContinuousSoundListenerDistance = 0x8004be7c);
 PROVIDE(g_dBallisticInheritedSpeedLimit = 0x8009dc18);
 PROVIDE(g_flBallisticInheritedSpeedLimit = 0x8009dc20);
 PROVIDE(g_flBallisticDirectionSample = 0x8009dc24);

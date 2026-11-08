@@ -189,11 +189,6 @@ typedef struct {
     s32 unrecoveredWeaponParameter;
 } WeaponActivationConfigurationCandidate;
 
-/** @ghidraAddress USA: 0x8005963c */
-s32 QueueCallbackSoundEffect(s32 sample,
-                             SoundEffectSlotCallback *callback,
-                             u32 userData1,
-                             u32 userData2);
 /** @ghidraAddress USA: 0x8005a8e8 */
 SoundEffectSlotCallback HandleTrackedSourceSpatialSound;
 /** @ghidraAddress USA: 0x8005a95c */

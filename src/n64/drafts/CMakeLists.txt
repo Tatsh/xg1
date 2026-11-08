@@ -40,6 +40,7 @@ if(CMAKE_CROSSCOMPILING)
     racerai.c
     racerphysics.c
     ballisticcreate.c
+    continuoussound.c
     racerreset.c
     shotdispatch.c
     soundeffectupdate.c
@@ -100,6 +101,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   chaseformation.c
   choicewidget.c
   controllersettings.c
+  continuoussound.c
   diagonalbarwipe.c
   directionalquad.c
   collisiontrail.c

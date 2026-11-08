@@ -99,6 +99,11 @@
     "function": "UpdateRacerCollisionTrail",
     "rodata_address": "0x8009eaa8"
   },
+  "src/n64/drafts/continuoussound.c": {
+    "address": "0x8005b3ac",
+    "function": "UpdateRacerContinuousSounds",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/controllersettings.c": {
     "address": "0x800e607c",
     "function": "DrawVehicleSelectionControllerSettings",

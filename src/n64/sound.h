@@ -129,7 +129,35 @@ extern s32 g_nConfiguredSoundEffectVolume;
 /** @ghidraAddress USA: 0x80059898 */
 void UpdateSoundEffectSlots(void);
 
-/** @ghidraAddress USA: 0x8005b3ac */
+/**
+ * Request local engine and wind slots and rank nearby nonlocal engines.
+ * Finished local racers select nearest-listener search without new sound requests.
+ * Strict distance ties favour earlier listeners and racers. Ranking uses a four-engine budget
+ * after subtracting local racers. Queue failure preserves the outstanding flag.
+ * The original clears only four temporary eligibility entries; unselected indices above three
+ * can receive stale stack values. This unfinished draft preserves the partial initialisation.
+ * @pre Racer count is zero through eight, listener count is zero through four and does not
+ * exceed racer count, and the active audio bank is zero or one. Local profiles select valid
+ * engine sample entries. Snapshots, racers, sound arrays, and request services are initialised.
+ * Distance arithmetic is finite and squared lengths do not overflow.
+ * @ghidraAddress USA: 0x8005b3ac
+ */
 void UpdateRacerContinuousSounds(void);
+
+/** Queue a sound with lifecycle callback and two unchanged payload words.
+ * The first free pending slot receives default controls and a clamped sample index, zero through
+ * 48. The callback is dispatched later. Queue failure does not invoke the callback.
+ * @param sample Requested sound effect sample, clamped to the supported range.
+ * @param callback Slot lifecycle callback forwarded to the pending request.
+ * @param userData1 First unchanged callback payload word.
+ * @param userData2 Second unchanged callback payload word.
+ * @return Allocated request token, or -1 when all sixteen pending slots are occupied.
+ * @pre Pending slot storage and the request-token counter are initialised.
+ * @ghidraAddress USA: 0x8005963c
+ */
+s32 QueueCallbackSoundEffect(s32 sample,
+                             SoundEffectSlotCallback *callback,
+                             u32 userData1,
+                             u32 userData2);
 
 #endif
