@@ -17,6 +17,7 @@ animationmodel
 animationorientation
 apfn
 areaexplosion
+areaexplosioncreate
 areaexplosionupdate
 argn
 articulatedmounts
