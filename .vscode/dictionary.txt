@@ -302,6 +302,7 @@ nondegenerate
 nondirectional
 nonoverlapping
 nonpositive
+nonterminal
 noone
 noreorder
 noteoff
@@ -446,6 +447,7 @@ rsval
 rumbleupdate
 rxsize
 rzls
+savedpathframe
 savenew
 saveparam
 savepull

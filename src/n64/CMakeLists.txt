@@ -150,7 +150,8 @@ xg1_add_sn64_sources(xg1_n64
   textwrap.c
   pooledshots.c
   weapondisplacement.c
-  pathframe.c)
+  pathframe.c
+  savedpathframe.c)
 
 add_subdirectory(drafts)
 

@@ -437,6 +437,9 @@ SECTIONS {
   .rdata.rotatingbeam 0x8009EE78 : SUBALIGN(8) {
     *rotatingbeam.c.obj(.rdata)
   }
+  .rdata.savedpathframe 0x8009BB74 : SUBALIGN(4) {
+    *savedpathframe.c.obj(.rdata)
+  }
   .rdata.pooledshots 0x8009CC54 : SUBALIGN(4) {
     *pooledshots.c.obj(.rdata)
   }
@@ -490,6 +493,8 @@ ASSERT(SIZEOF(.rdata.triangleparticles) == 0 || SIZEOF(.rdata.triangleparticles)
        "Triangle particle texture coordinate literals differ");
 ASSERT(SIZEOF(.rdata.splitscreen) == 0 || SIZEOF(.rdata.splitscreen) == 172,
        "Split-screen jump table and literal section extent differs");
+ASSERT(SIZEOF(.rdata.savedpathframe) == 0 || SIZEOF(.rdata.savedpathframe) == 8,
+       "Saved path frame constants must retain their original eight-byte extent");
 ASSERT(SIZEOF(.rdata.rotatingbeam) == 0 || SIZEOF(.rdata.rotatingbeam) == 24,
        "Rotating beam literal section extent differs");
 
