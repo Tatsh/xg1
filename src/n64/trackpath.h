@@ -3,32 +3,45 @@
 
 #include "ultratypes.h"
 
+/**
+ * N64 path node of 28 bytes used by frame interpolation and branch traversal.
+ * Consecutive nodes define forward segments. Branch links can select alternate nodes or
+ * terminate traversal. Width bytes are scaled when an interpolated frame is calculated.
+ * The interpretation of attributeIndex remains provisional.
+ */
 typedef struct {
-    s32 position[3];
-    s16 upVector[3];
-    u16 progress;
-    u16 attributeIndex;
-    u16 branchAttributes;
-    u16 branchLink;
-    u8 negativeSideWidth;
-    u8 positiveSideWidth;
+    s32 position[3];      /*!< Integer world coordinates of the node. */
+    s16 upVector[3];      /*!< Packed orientation components scaled during frame interpolation. */
+    u16 progress;         /*!< Within-lap progress; zero identifies the lap boundary. */
+    u16 attributeIndex;   /*!< Word at 0x14 whose attribute-index interpretation is unfinished. */
+    u16 branchAttributes; /*!< Transition flags and branch discriminator above bit ten. */
+    u16 branchLink;       /*!< Alternate node or marked link; 0xffff terminates traversal. */
+    u8 negativeSideWidth; /*!< Packed width decoded into the negative-side corridor bound. */
+    u8 positiveSideWidth; /*!< Packed width decoded into the positive-side corridor bound. */
 } TrackPathNodeCandidate;
 
+/**
+ * Complete N64 path frame probe of 164 bytes with two alternative branch samples.
+ * activeSample selects index zero or one in the paired sample arrays. A node index of
+ * negative one marks an absent alternative. Frame producers update positions, projections,
+ * axes, and fractions per sample; sideWidths and progress are shared across both samples.
+ * This record forms the first 164 bytes of the racer's path tracking region at 0x548.
+ */
 typedef struct {
-    s32 activeSample;
-    s32 nodeIndices[2];
-    f32 samplePositions[2][3];          /* +0xc */
-    f32 sampleSideOffsets[2];           /* +0x24 */
-    f32 sampleSegmentFractions[2];      /* +0x2c */
-    f32 sampleAbsoluteSideDistances[2]; /* +0x34; projection onto averaged segment sides. */
-    f32 sampleUpVectors[2][3];          /* +0x3c */
-    f32 initialPosition[3];             /* +0x54 */
-    f32 sampleLateralDirections[2][3];
-    f32 sideWidths[2]; /* +0x78 */
-    f32 sampleDirections[2][3];
-    s32 progress;
-    s32 transitionNodeIndex; /* +0x9c */
-    u16 branchAttributes[2]; /* +0xa0 */
+    s32 activeSample;   /*!< Selected branch sample, zero or one. */
+    s32 nodeIndices[2]; /*!< Current node for each alternative, or negative one when absent. */
+    f32 samplePositions[2][3]; /*!< World positions interpolated along each alternative segment. */
+    f32 sampleSideOffsets[2];  /*!< Signed lateral projections onto each normalised side axis. */
+    f32 sampleSegmentFractions[2];      /*!< Segment interpolation fractions, without clamping. */
+    f32 sampleAbsoluteSideDistances[2]; /*!< Absolute projections onto averaged side axes. */
+    f32 sampleUpVectors[2][3];          /*!< Interpolated scaled node orientation components. */
+    f32 initialPosition[3]; /*!< Initial world position copied during object construction. */
+    f32 sampleLateralDirections[2][3]; /*!< Interpolated lateral axes for the two branch samples. */
+    f32 sideWidths[2]; /*!< Corridor widths, positive side at zero and negative side at one. */
+    f32 sampleDirections[2][3]; /*!< Forward vectors used for movement along each branch sample. */
+    s32 progress; /*!< Lap count in the upper half and within-lap progress in the lower half. */
+    s32 transitionNodeIndex; /*!< Last transition-start node, or negative one after exit. */
+    u16 branchAttributes[2]; /*!< Node branch discriminators after shifting right eleven. */
 } TrackPathProbeCandidate;
 
 #endif
