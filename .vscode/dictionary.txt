@@ -312,6 +312,7 @@ nobits
 nolod
 nondegenerate
 nondirectional
+nondormant
 nonoverlapping
 nonpositive
 nonterminal
@@ -432,6 +433,7 @@ rdptilesync
 rdram
 rearradar
 recomp
+recomputation
 recoveryportal
 reflow
 renderable
@@ -633,6 +635,7 @@ trackmotion
 trackpickup
 trackpickupload
 trackpickuprender
+trackportalload
 trackrecordpreview
 trackselection
 trackselectionrender
