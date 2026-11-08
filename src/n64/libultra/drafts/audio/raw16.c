@@ -5,7 +5,7 @@ enum { RAW16_SAMPLE_SHIFT = 1, RAW16_DMA_ALIGNMENT = 8 };
 Acmd *alRaw16Pull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *commands) {
     register ALLoadFilter *filter = state;
     Acmd *next = commands;
-    s32 samples, bytes, overrun;
+    s32 remaining, bytes;
     s32 address;
     s32 offset, loadBytes;
     s32 destination, alignment, clearOffset;
@@ -14,8 +14,8 @@ Acmd *alRaw16Pull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *c
         return next;
     }
     if (filter->loop.end < (u32)(filter->sample + count) && filter->loop.count) {
-        samples = filter->loop.end - filter->sample;
-        bytes = samples << RAW16_SAMPLE_SHIFT;
+        remaining = filter->loop.end - filter->sample;
+        bytes = remaining << RAW16_SAMPLE_SHIFT;
         if (bytes > 0) {
             address = filter->dmaProcedure(filter->inputMemory, bytes, filter->dmaState);
             offset = address & (RAW16_DMA_ALIGNMENT - 1);
@@ -32,17 +32,17 @@ Acmd *alRaw16Pull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *c
         filter->inputMemory =
             (s32)filter->waveTable->base + (filter->loop.start << RAW16_SAMPLE_SHIFT);
         destination = *output;
-        while (samples < count) {
+        while (remaining < count) {
             u32 loopSamples;
 
             destination += bytes;
-            count -= samples;
+            count -= remaining;
             if (filter->loop.count != (u32)AL_LOOP_FOREVER && filter->loop.count != 0) {
                 filter->loop.count--;
             }
             loopSamples = filter->loop.end - filter->loop.start;
-            samples = (u32)count < loopSamples ? count : loopSamples;
-            bytes = samples << RAW16_SAMPLE_SHIFT;
+            remaining = (u32)count < loopSamples ? count : loopSamples;
+            bytes = remaining << RAW16_SAMPLE_SHIFT;
             address = filter->dmaProcedure(filter->inputMemory, bytes, filter->dmaState);
             offset = address & (RAW16_DMA_ALIGNMENT - 1);
             if (destination & (RAW16_DMA_ALIGNMENT - 1)) {
@@ -64,20 +64,20 @@ Acmd *alRaw16Pull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *c
         return next;
     } else {
         bytes = count << RAW16_SAMPLE_SHIFT;
-        overrun =
+        remaining =
             filter->inputMemory + bytes - (s32)filter->waveTable->base - filter->waveTable->length;
-        if (overrun < 0) {
-            overrun = 0;
+        if (remaining < 0) {
+            remaining = 0;
         }
-        if (overrun > bytes) {
-            overrun = bytes;
+        if (remaining > bytes) {
+            remaining = bytes;
         }
-        if (overrun < bytes) {
+        if (remaining < bytes) {
             if (count > 0) {
-                address =
-                    filter->dmaProcedure(filter->inputMemory, bytes - overrun, filter->dmaState);
+                loadBytes = bytes - remaining;
+                address = filter->dmaProcedure(filter->inputMemory, loadBytes, filter->dmaState);
                 offset = address & (RAW16_DMA_ALIGNMENT - 1);
-                loadBytes = bytes - overrun + offset;
+                loadBytes += offset;
                 loadBytes -= loadBytes & (RAW16_DMA_ALIGNMENT - 1);
                 loadBytes += RAW16_DMA_ALIGNMENT;
                 aSetBuffer(next++, A_MAIN, *output, 0, loadBytes);
@@ -91,12 +91,12 @@ Acmd *alRaw16Pull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *c
         } else {
             filter->inputMemory += bytes;
         }
-        if (overrun) {
-            clearOffset = bytes - overrun;
+        if (remaining) {
+            clearOffset = bytes - remaining;
             if (clearOffset < 0) {
                 clearOffset = 0;
             }
-            aClearBuffer(next++, *output + clearOffset, overrun);
+            aClearBuffer(next++, *output + clearOffset, remaining);
         }
     }
     return next;
