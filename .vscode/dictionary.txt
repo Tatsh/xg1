@@ -262,6 +262,7 @@ menuhooks
 menupanel
 menuquad
 menuquadbatch
+menuworker
 mesg
 mfsread
 minode

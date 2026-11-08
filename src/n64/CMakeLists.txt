@@ -134,6 +134,7 @@ xg1_add_sn64_sources(xg1_n64
   menuquadbatch.c
   speedometer.c
   healthgauge.c
+  menuworker.c
   splitscreen.c
   recoveryportal.c
   countdownsprite.c

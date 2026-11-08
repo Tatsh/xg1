@@ -38,7 +38,6 @@ g_adMenuTaskThread = 0x8016EA78;
 g_abRaceSimulationThreadStackEnd = 0x80175390;
 g_abMenuTaskThreadStackEnd = 0x8016EA60;
 RunRaceSimulationWorkerThread = 0x800524E8;
-MenuTaskThreadMain = 0x8005C2E4;
 _timeToSamples = 0x80085008;
 g_wProceduralMenuBackgroundHandle = 0x8017ABF8;
 g_adOsControllerPifRam = 0x801608C8;
@@ -399,6 +398,9 @@ PROVIDE(g_pDiskInterruptHandle = 0x80161E9C);
 g_pRegisteredPiHandleList = 0x8009B7F4;
 
 SECTIONS {
+  .rdata.menuworker 0x8004BEA0 : SUBALIGN(8) {
+    *menuworker.c.obj(.rdata)
+  }
   .rdata.healthgauge 0x8009C930 : SUBALIGN(8) {
     *healthgauge.c.obj(.rdata)
   }
@@ -454,6 +456,8 @@ SECTIONS {
 
 ASSERT(SIZEOF(.rdata.healthgauge) == 0 || SIZEOF(.rdata.healthgauge) == 24,
        "Health gauge literal section extent differs");
+ASSERT(SIZEOF(.rdata.menuworker) == 0 || SIZEOF(.rdata.menuworker) == 104,
+       "Menu worker jump tables and literal section extent differs");
 
 ASSERT(SIZEOF(.rodata.devmgr) == 0 || SIZEOF(.rodata.devmgr) == 32,
        "PI manager jump table size differs");
@@ -546,3 +550,19 @@ PROVIDE(g_anAlFxChorusParameters = 0x8009a750);
 PROVIDE(g_anAlFxFlangeParameters = 0x8009a778);
 PROVIDE(g_anAlFxNullParameters = 0x8009a7a0);
 PROVIDE(g_adRacerTriangleParticleMaterial = 0x8010e1d8);
+PROVIDE(g_nFrontendRaceSettingsOverride = 0x80095f64);
+PROVIDE(g_nClearDepthBufferAtFrameStart = 0x80095674);
+PROVIDE(g_nMenuInitializedMessage = 0x80168990);
+PROVIDE(g_nRaceNeedsInitializationMessage = 0x80175c98);
+PROVIDE(g_nInitializeRaceMessage = 0x8016ea70);
+PROVIDE(g_nResumeRaceMessage = 0x80168808);
+PROVIDE(g_nMenuNeedsInitializationMessage = 0x801712e0);
+PROVIDE(g_nMenuUpdateCompleteMessage = 0x801712f8);
+PROVIDE(g_nMenuWorkerFrameCounter = 0x80095f44);
+PROVIDE(g_nPauseFrontendTransitionRequested = 0x8016a634);
+PROVIDE(g_nPauseRestartRequested = 0x80168824);
+PROVIDE(g_dwRacerInputOptions = 0x80095f68);
+PROVIDE(g_nConfiguredSoundEffectVolume = 0x80167bf4);
+PROVIDE(g_nRenderCompleteMessage = 0x80168868);
+PROVIDE(g_nSchedulerBlackoutRetraces = 0x801676ac);
+PROVIDE(g_nControllerBusAvailableMessage = 0x80175570);
