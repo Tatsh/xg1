@@ -88,6 +88,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRacerPhysicsAndControl](src/n64/drafts/racerphysics.c)                      | `0x800a71a4` | 90.23%              | 15888          | 15956          | No          |
 | [InitializeRacerRaceState](src/n64/drafts/racerreset.c)                            | `0x8004ee58` | 90.21%              | 1600           | 1576           | No          |
 | [RenderRacerProjectedShadow](src/n64/drafts/racershadow.c)                         | `0x800d4174` | 95.92%              | 2036           | 2016           | No          |
+| [AdvanceRaceModeStage](src/n64/drafts/racestage.c)                                 | `0x80068c7c` | 97.10%              | 1028           | 1028           | No          |
 | [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                           | `0x8006b1ac` | 90.03%              | 9848           | 9844           | No          |
 | [RunRaceSimulationWorkerThread](src/n64/drafts/raceworker.c)                       | `0x800524e8` | 92.64%              | 5108           | 5060           | No          |
 | [DrawRearRacerRadar](src/n64/drafts/rearradar.c)                                   | `0x800bde7c` | 90.12%              | 1696           | 1692           | No          |
