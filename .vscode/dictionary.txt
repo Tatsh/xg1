@@ -381,6 +381,7 @@ racerimpactrender
 racerlabels
 racermodel
 racermodeldata
+racerpathplacement
 racerphysics
 racerreposition
 racerreset

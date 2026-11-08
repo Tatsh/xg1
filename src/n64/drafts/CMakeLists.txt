@@ -54,6 +54,7 @@ if(CMAKE_CROSSCOMPILING)
     pooledshotupdate.c
     portaltransit.c
     chaseformation.c
+    racerpathplacement.c
     trackpickup.c
     trackrecordpreview.c
     turnindicator.c
@@ -106,6 +107,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   directionalquad.c
   driversavewrite.c
   driversaveread.c
+  racerpathplacement.c
   collisiontrail.c
   collisiontrailupdate.c
   fadingracestatus.c

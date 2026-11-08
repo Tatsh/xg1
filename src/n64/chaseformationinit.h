@@ -27,12 +27,20 @@ void InitializePathProbeAheadOfRacer(struct RacerPhysicsStateCandidate *racer,
                                      f32 distance);
 
 /**
- * Reset a racer at a signed distance along another racer's current track path.
+ * Reset a racer after walking whole segments along another racer's current track path.
+ * Walk at least one segment, even for zero or negative distance. At terminal records,
+ * resume through the preceding node's branch link. Count each zero-progress arrival
+ * as a lap increment, preserving the reference's initial high progress bits.
+ * Offset the arrival position by the following node's up vector scaled by 50/4096.
+ * Reset race state using the next segment direction, then resolve the destination probe.
  * Set track-constrained control mode and sound racer index one.
+ * Clear the original four-byte control range at 0x6fc; its purpose remains unfinished.
  * @param reference Readable reference racer with valid path samples and progress.
  * @param racer Writable complete destination racer, reset through race-state initialisation.
  * @param distance Signed distance along the path in world units.
  * @pre Current level path nodes and racer resources are initialised and traversable.
+ * All accessed links, including sentinel-adjacent records, are readable. Traversal
+ * terminates, segment arithmetic is finite, and reference and destination are distinct.
  * @ghidraAddress USA: 0x800a6dc0
  */
 void InitializeRacerAheadAlongTrackPath(struct RacerPhysicsStateCandidate *reference,
