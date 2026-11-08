@@ -329,6 +329,7 @@ packedgeometry
 pakdialogframe
 pakdispatcher
 paks
+pakwrite
 paletted
 pathframe
 pathresolve
@@ -338,6 +339,7 @@ pfsallocatefile
 pfschecker
 pfscheckid
 pfsdeletefile
+pfsfilestate
 pfsfillpage
 pfsgetinit
 pfsreadwritefile
@@ -432,6 +434,7 @@ reques
 resamplenew
 resampleparam
 resampler
+reserializing
 resetglobalintmask
 resetperfchanstate
 resourceinit

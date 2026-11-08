@@ -156,11 +156,21 @@ void EnsureControllerPakSaveCapacity(MenuControllerInput *inputs, s32 port, u32 
 void LoadChecksummedControllerPakSave(MenuControllerInput *inputs,
                                       s32 port,
                                       s32 (*load)(void *payload, void *payloadEnd));
-/** Write a checksummed payload.
+/**
+ * Serialize once, append a checksum, and write a page-rounded Controller Pak file.
+ * Fill the entire allocation before serialization; checksum every byte before its trailing
+ * word, including unwritten payload space and page rounding. Retry initialization, file lookup,
+ * sizing, allocation, and writing without reserializing. Reacquire the movable buffer before
+ * each write. On failure run the localized unable-to-save dialog. Always free the temporary
+ * handle and pop the operation request on return. Shared success state carries the result.
  * @param inputs Four frontend controller records.
  * @param port Valid zero-based controller port.
  * @param payloadBytes Size before page rounding and checksum overhead.
- * @param save Callback populating the writable payload.
+ * @param save Valid callback writing at most the rounded file size minus four bytes.
+ * @pre Rounded size is positive, fits the signed SDK byte count, and fits the movable heap.
+ * Allocation succeeds; the ROM does not check failure. Serialization preserves the saved
+ * buffer pointers. Pak state, nested request capacity, input, and UI services are valid.
+ * Recovery eventually stops retrying. A failed write can leave a partially updated Pak file.
  * @ghidraAddress USA: 0x80073004
  */
 void WriteChecksummedControllerPakSave(MenuControllerInput *inputs,
