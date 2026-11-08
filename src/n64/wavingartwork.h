@@ -48,4 +48,37 @@ struct WavingArtworkPanel {
  */
 void UpdateWavingPanelOscillators(WavingArtworkPanel *panel);
 
+/**
+ * Initialise a complete panel and allocate two consecutive vertex banks.
+ * Clear history and component/shared phases; oscillator scales start at one. A nonzero resource
+ * index loads and selects an image. Without a resource, width and height become zero, while cached
+ * pixel and palette pointers remain untouched. The simulation tick is also preserved.
+ * @param panel Writable complete panel allocation.
+ * @param resourceIndex Resource archive index, or zero to defer texture selection.
+ * @param imageIndex Image index within a nonzero resource.
+ * @param useArena Nonzero allocates vertices from the main arena; zero uses a movable handle.
+ * @pre The selected allocator has sufficient storage; a nonzero resource index is valid.
+ * @ghidraAddress USA: 0x800fc9f8
+ */
+void InitializeWavingArtworkPanel(WavingArtworkPanel *panel,
+                                  u32 resourceIndex,
+                                  s32 imageIndex,
+                                  s32 useArena);
+/**
+ * Release the vertex handle and any nonzero texture resource handle without clearing panel data.
+ * @param panel Readable complete panel with initialised allocation handles.
+ * @ghidraAddress USA: 0x800fcb00
+ */
+void ReleaseWavingArtworkResources(WavingArtworkPanel *panel);
+/**
+ * Select cached pixels, palette, width, and height from a texture resource image record.
+ * @param panel Writable complete panel.
+ * @param resource Readable resource base with 24-byte image records and relative data offsets.
+ * @param imageIndex Valid image-record index; bounds are not checked.
+ * @pre Image and palette payloads have eight-byte headers; image width and height are unsigned
+ * 16-bit values at the image payload start. The resource remains allocated while the panel uses it.
+ * @ghidraAddress USA: 0x800fcb44
+ */
+void SelectWavingPanelTexture(WavingArtworkPanel *panel, void *resource, s32 imageIndex);
+
 #endif

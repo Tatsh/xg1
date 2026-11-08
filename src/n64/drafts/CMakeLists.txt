@@ -87,6 +87,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   areaexplosion.c
   areaexplosionupdate.c
   artworkpanel.c
+  artworkwidget.c
   audioinit.c
   ballisticcreate.c
   ballisticrender.c

@@ -20,6 +20,7 @@ areaexplosion
 areaexplosionupdate
 argn
 artworkpanel
+artworkwidget
 asic
 audioinit
 auxbusnew

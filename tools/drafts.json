@@ -39,6 +39,11 @@
     "function": "RenderAnimatedMenuArtworkPanel",
     "rodata_address": "0x8009e2a8"
   },
+  "src/n64/drafts/artworkwidget.c": {
+    "address": "0x80069b98",
+    "function": "HandleWavingArtworkMenuWidget",
+    "rodata_address": "0x8004c354"
+  },
   "src/n64/drafts/audioinit.c": {
     "address": "0x80058890",
     "function": "InitializeGameAudioRuntime",
