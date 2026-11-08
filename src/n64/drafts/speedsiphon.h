@@ -17,7 +17,7 @@ enum {
 #define SPEED_SIPHON_TRACKING_LENGTH_WEIGHT 256.0f
 
 /**
- * Incomplete speed-siphon effect prefix through its world-space origin at offset 0x248.
+ * Incomplete speed-siphon effect prefix through its display-list pointer at offset 0x254.
  * Never allocate, copy, or stride pool slots with this prefix; the slot stride is 0x270.
  * Constructor and both callbacks do not access offsets 0x34 through 0x247. Their original
  * shared-pool storage declarations remain unrecovered; the range is not proven padding.
@@ -36,6 +36,7 @@ typedef struct {
     s32 phase; /*!< Searching or fading; other values use searching visual interpolation. */
     u8 unrecoveredPoolStorage[0x214]; /*!< Offset 0x34; shared-pool declarations unrecovered. */
     f32 origin[3];                    /*!< World-space position plus the controller added offset. */
+    Gfx *displayListStart; /*!< Private beam and core display list for the current view. */
 } RacerSpeedSiphonBeamPrefix;
 
 /**

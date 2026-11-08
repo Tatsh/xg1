@@ -424,6 +424,11 @@
     "function": "UpdateRacerSpeedSiphonBeam",
     "rodata_address": "0x8009ef64"
   },
+  "src/n64/drafts/speedsiphonrender.c": {
+    "address": "0x800fdfb8",
+    "function": "RenderRacerSpeedSiphonBeam",
+    "rodata_address": "0x8009efc8"
+  },
   "src/n64/drafts/spinningblast.c": {
     "address": "0x800b9244",
     "function": "RenderSpinningAreaBlast",
