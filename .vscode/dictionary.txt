@@ -333,6 +333,7 @@ pakdialogframe
 pakdispatcher
 pakfilemanager
 pakfilerow
+pakread
 paks
 pakwrite
 paletted

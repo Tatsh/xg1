@@ -58,7 +58,8 @@ void InitializeControllerPakPortWithRecovery(MenuControllerInput *inputs,
  * Cancellation updates shared operation and accessory status.
  * @param error SDK return status, including zero on success.
  * @param port Valid zero-based controller port.
- * @param requiredBytes Rounded file size used by recovery file management.
+ * @param requiredBytes Rounded file size used by recovery file management, or
+ * PAK_LOAD_NO_SIZE_HINT when a load has not supplied a required-capacity hint.
  * @return Nonzero requests restarting the operation; zero continues with the shared result.
  * @ghidraAddress USA: 0x80072884
  */

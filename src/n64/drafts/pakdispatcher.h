@@ -2,6 +2,7 @@
 #define XG1_N64_DRAFTS_PAKDISPATCHER_H
 
 #include "n64/controllerpak.h"
+#include "n64/drafts/pakread.h"
 #include "n64/drafts/rumbleupdate.h"
 
 /** Request stack dimensions and minimum frontend input settling interval. */
@@ -40,8 +41,7 @@ typedef union {
 
 /** Offset-twenty-eight payload callback or dialog substitution argument. */
 typedef union {
-    s32 (*load)(void *payload,
-                void *payloadEnd); /*!< Nonzero accepts payload ending before checksum. */
+    ControllerPakLoadPayload load; /*!< Nonzero accepts payload bytes preceding the checksum. */
     void (*save)(
         void *payload); /*!< Populate writable payload; caller ignores the return register. */
     const u16 *text;    /*!< Second substitution after the generated port-number string. */
@@ -147,15 +147,6 @@ void DeleteControllerPakFileWithPrompt(MenuControllerInput *inputs,
  * @ghidraAddress USA: 0x80072a20
  */
 void EnsureControllerPakSaveCapacity(MenuControllerInput *inputs, s32 port, u32 payloadBytes);
-/** Load a checksummed payload.
- * @param inputs Four frontend controller records.
- * @param port Valid zero-based controller port.
- * @param load Callback accepting payload start and end, returning nonzero on acceptance.
- * @ghidraAddress USA: 0x80072cac
- */
-void LoadChecksummedControllerPakSave(MenuControllerInput *inputs,
-                                      s32 port,
-                                      s32 (*load)(void *payload, void *payloadEnd));
 /**
  * Serialize once, append a checksum, and write a page-rounded Controller Pak file.
  * Fill the entire allocation before serialization; checksum every byte before its trailing

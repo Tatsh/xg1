@@ -289,6 +289,11 @@
     "function": "HandleControllerPakFileRowEvent",
     "rodata_address": "0x8004c788"
   },
+  "src/n64/drafts/pakread.c": {
+    "address": "0x80072cac",
+    "function": "LoadChecksummedControllerPakSave",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/pakwrite.c": {
     "address": "0x80073004",
     "function": "WriteChecksummedControllerPakSave",
