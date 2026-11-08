@@ -96,6 +96,7 @@ if(CMAKE_CROSSCOMPILING)
     fxlowpass.c
     fxnew.c
     auxbuspull.c
+    loadparam.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O3")
 endif()
@@ -128,6 +129,7 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   fxmodulation.c
   fxlowpass.c
   loadnew.c
+  loadparam.c
   heapalloc.c
   heapinit.c
   init.c

@@ -286,6 +286,9 @@
   "src/n64/libultra/audio/loadnew.c": {
     "alLoadNew": "0x80085854"
   },
+  "src/n64/libultra/audio/loadparam.c": {
+    "alLoadParam": "0x80085e80"
+  },
   "src/n64/libultra/audio/lookupsoundquick.c": {
     "__lookupSoundQuick": "0x80082cf0"
   },

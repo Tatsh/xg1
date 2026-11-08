@@ -4,6 +4,7 @@
 
 ### Added
 
+- Exact 468-byte `alLoadParam` for wave installation, decoder setup, and filter resets.
 - Reconstructed printf parser and field-helper drafts with complete N64 field-state declarations.
 - Exact 1,744-byte racer speedometer with generated gauge palettes and cached finish speed.
 - Implemented-function totals alongside exact matches for the USA ROM and each address block.

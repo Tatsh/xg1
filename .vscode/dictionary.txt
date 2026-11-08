@@ -230,6 +230,7 @@ litparticleupdate
 lldiv
 loadadpcm
 loadnew
+loadparam
 loadtlut
 lookat
 lookatreflect

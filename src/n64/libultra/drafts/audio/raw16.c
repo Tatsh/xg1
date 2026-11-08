@@ -28,9 +28,9 @@ Acmd *alRaw16Pull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *c
             offset = 0;
         }
         *output += offset;
-        filter->sample = filter->loop.start;
         filter->inputMemory =
             (s32)filter->waveTable->base + (filter->loop.start << RAW16_SAMPLE_SHIFT);
+        filter->sample = filter->loop.start;
         destination = *output;
         while (remaining < count) {
             u32 loopSamples;
