@@ -467,6 +467,7 @@ schemafile
 scorepickup
 scorepickupupdate
 segmentcollision
+segmentgrid
 selectionpanel
 selectionpanelrender
 seqfilenew
