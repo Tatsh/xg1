@@ -274,6 +274,7 @@ mfsread
 minode
 mktemp
 modecategory
+modecategoryitem
 modelview
 modeselection
 modifyvtx

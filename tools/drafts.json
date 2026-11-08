@@ -219,6 +219,11 @@
     "function": "RenderModeCategoryPanel",
     "rodata_address": "0x8009e220"
   },
+  "src/n64/drafts/modecategoryitem.c": {
+    "address": "0x800dec30",
+    "function": "HandleModeCategoryMenuItem",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/modeselection.c": {
     "address": "0x800dd368",
     "function": "UpdateRaceModeSelectionMenu",

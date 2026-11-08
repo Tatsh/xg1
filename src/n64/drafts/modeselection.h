@@ -3,6 +3,7 @@
 
 #include "io.h"
 #include "modecategory.h"
+#include "n64/drafts/modecategoryitem.h"
 #include "racemodeselection.h"
 #include "random.h"
 #include "resultsupdate.h"
@@ -39,8 +40,6 @@ enum {
     (g_nExpandedModeCategory >= 0 ? MODE_SELECTION_TITLE_EXPANDED_Y : MODE_SELECTION_TITLE_CLOSED_Y)
 #define MODE_SELECTION_ABS(value) ((value) >= 0 ? (value) : -(value))
 
-/** @ghidraAddress USA: 0x8010c4b4 */
-extern const u8 g_abRaceModeCategories[GAME_SAVE_MAX_RACE_MODE];
 /** @ghidraAddress USA: 0x80096824 */
 extern MenuScreenDescriptor g_sGameOptionsScreen;
 /** @ghidraAddress USA: 0x8017a9cc */
