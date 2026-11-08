@@ -4,6 +4,7 @@
 
 ### Added
 
+- Controller Pak file-row callback draft with directory availability, file details, and activation.
 - Lap-record update draft with sorted insertion, name entry, and fastest-lap highlighting.
 - Exact 876-byte track-selection renderer with controls, gradient bars, and record previews.
 - Exact 880-byte camera-facing billboard renderer with two I4 texture layers.

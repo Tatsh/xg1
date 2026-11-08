@@ -331,6 +331,7 @@ packedgeometry
 pakdialogframe
 pakdispatcher
 pakfilemanager
+pakfilerow
 paks
 pakwrite
 paletted
