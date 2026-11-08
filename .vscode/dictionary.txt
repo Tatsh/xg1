@@ -185,6 +185,7 @@ gprofng
 graphicsmemory
 guidedprojectilerender
 handoff
+healthgauge
 heapalloc
 heapinit
 hingedstripwipe

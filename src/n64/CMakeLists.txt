@@ -133,6 +133,7 @@ xg1_add_sn64_sources(xg1_n64
   guidedprojectilerender.c
   menuquadbatch.c
   speedometer.c
+  healthgauge.c
   splitscreen.c
   recoveryportal.c
   countdownsprite.c

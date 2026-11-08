@@ -145,6 +145,7 @@ g_nRacePaused = 0x801771a0;
 g_pRaceHudTextures = 0x80169cac;
 g_adRaceHudTextureSetup = 0x80109550;
 g_awHudHealthEnergyColors = 0x80109080;
+g_awHealthGaugePaletteBuffers = 0x801802d8;
 g_szHudIntegerFormat = 0x8009CB78;
 g_szHudEnergyTextFormat = 0x8009CB90;
 g_szHudEnergyLabel = 0x8009CB98;
@@ -398,6 +399,9 @@ PROVIDE(g_pDiskInterruptHandle = 0x80161E9C);
 g_pRegisteredPiHandleList = 0x8009B7F4;
 
 SECTIONS {
+  .rdata.healthgauge 0x8009C930 : SUBALIGN(8) {
+    *healthgauge.c.obj(.rdata)
+  }
   .rodata.fxnew 0x8004CEA8 : SUBALIGN(8) {
     *n64_libultra_audio_fxnew.c.o(.rodata)
   }
@@ -447,6 +451,9 @@ SECTIONS {
     *libultra_os_timerservicesinit.c.o(.bss)
   }
 }
+
+ASSERT(SIZEOF(.rdata.healthgauge) == 0 || SIZEOF(.rdata.healthgauge) == 24,
+       "Health gauge literal section extent differs");
 
 ASSERT(SIZEOF(.rodata.devmgr) == 0 || SIZEOF(.rodata.devmgr) == 32,
        "PI manager jump table size differs");
