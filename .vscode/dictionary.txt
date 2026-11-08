@@ -269,6 +269,7 @@ menuhooks
 menupanel
 menuquad
 menuquadbatch
+menuquaduv
 menuworker
 mesg
 mfsread

@@ -3,8 +3,10 @@
 
 #include "gbi.h"
 
-/** Menu quad record capacity and supported texture depths. */
+/** Menu quad geometry limits, record capacity, and supported texture depths. */
 enum {
+    MENU_QUAD_VERTICES_PER_QUAD = 4,       /*!< Vertices appended for each rectangle. */
+    MENU_QUAD_VERTEX_FLUSH_THRESHOLD = 29, /*!< Four more vertices would exceed the cache. */
     MENU_QUAD_BATCH_CAPACITY = 32,   /*!< Texture and vertex-index records allocated per batch. */
     MENU_QUAD_TEXTURE_INDEXED_4 = 4, /*!< Four-bit colour-indexed or intensity texels. */
     MENU_QUAD_TEXTURE_INDEXED_8 = 8, /*!< Eight-bit colour-indexed or intensity texels. */
@@ -99,6 +101,11 @@ void QueueMenuTexturedQuadXY(Gfx **displayList,
  * Append an XY quad with explicit texture coordinates and an optional cyclic vertex order.
  * Geometry and UV values narrow to signed 16 bits. Vertex colours use low-byte red, followed
  * by green, blue, and alpha. Capacity exhaustion flushes the batch after appending geometry.
+ * A null batch vertex pointer starts at the current frame vertex count and resets only the
+ * batch vertex count. Texture fields in the current quad record remain unchanged.
+ * @pre The current graphics frame, batch records, and vertex storage are valid and disjoint.
+ * @pre Space exists for four vertices and one record before the automatic flush.
+ * @pre Signed coordinate sums and the frame vertex count increment fit in 32 bits.
  * @param displayList Nonnull writable cursor with room for an automatic batch flush.
  * @param x Left edge in vertex coordinate units.
  * @param y Top edge in vertex coordinate units.
