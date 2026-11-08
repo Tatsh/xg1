@@ -422,7 +422,10 @@ void alCSeqNextEvent(ALCSeq *sequence, ALAudioEvent *event);
 /** @ghidraAddress USA: 0x80081360 */
 void __CSPPostNextSeqEvent(ALCSPlayer *player);
 
-enum { AL_LOOP_FOREVER = -1 };
+/** Select unlimited repeats for waveform and sequence loops. */
+enum {
+    AL_LOOP_FOREVER = -1 /*!< All bits set when stored in a thirty-two-bit loop count. */
+};
 
 /** @ghidraAddress USA: 0x80082a70 */
 void __postNextSeqEvent(ALSeqPlayer *player);
@@ -614,7 +617,7 @@ typedef struct {
 
 /** Filter type tags assigned by the corresponding SDK constructors. */
 enum {
-    AL_ADPCM = 0,          /*!< ADPCM sample loader. */
+    AL_ADPCM = 0,          /*!< Sample loader for ADPCM or raw sixteen-bit waves. */
     AL_RESAMPLE = 1,       /*!< Sample-rate converter. */
     AL_SAVE = 3,           /*!< Final output saver. */
     AL_ENVMIX = 4,         /*!< Per-voice envelope mixer. */
@@ -713,7 +716,26 @@ typedef struct {
     u32 allocationCount;
 } ALHeap;
 
+/**
+ * Supply an RDRAM range for an encoded sample transfer.
+ * The loader aligns the returned address down to eight bytes and extends the transfer
+ * through the next eight-byte boundary. The provider permits the resulting prefix and
+ * suffix reads and preserves the buffer until the load commands have executed.
+ * @param romAddress Encoded sample source byte address supplied by the wave loader.
+ * @param byteCount Positive requested byte count before alignment and load rounding.
+ * @param state Provider context supplied through ALLoadFilter::dmaState.
+ * @return Address word for the requested bytes in the encoding required by the audio path.
+ * The loader does not interpret an error sentinel; the returned range must be usable.
+ */
 typedef s32 ALDmaProcedure(s32 romAddress, s32 byteCount, void *state);
+
+/**
+ * Construct a sample-transfer callback and its provider context.
+ * The argument addresses the filter's dmaState pointer slot. Providers initialise the slot
+ * when their callbacks require a context. The callback and context remain valid for later pulls.
+ * @param state Writable pointer-sized output slot for the provider context.
+ * @return Callable DMA procedure; alLoadNew requires a non-null result.
+ */
 typedef ALDmaProcedure *ALDmaFactory(void *state);
 typedef struct ALDelay ALDelay;
 typedef struct ALSynConfig ALSynConfig;
@@ -759,6 +781,7 @@ void alFxNew(ALFx *effect, ALSynConfig *configuration, ALHeap *heap);
 /** @ghidraAddress USA: 0x80088e40 */
 ALFxRef *alSynAllocFX(ALSynth *synthesizer, s16 bus, ALSynConfig *configuration, ALHeap *heap);
 
+/** N64 ADPCM decoder state occupies thirty-two bytes in sixteen signed halfwords. */
 typedef s16 ADPCM_STATE[16];
 typedef s16 RESAMPLE_STATE[16];
 typedef s16 ENVMIX_STATE[40];
@@ -790,28 +813,55 @@ void init_lpfilter(ALLowPass *filter);
 /** @ghidraAddress USA: 0x80087c58 */
 Acmd *AppendEffectLowPassCommands(ALLowPass *filter, s32 buffer, s32 sampleCount, Acmd *commands);
 
+/**
+ * Describe a decoded-sample loop interval and its remaining restart budget.
+ * The N64 record occupies twelve bytes with four-byte alignment.
+ * An enabled interval has start less than end. Zero count prevents a new pull from entering
+ * its looping path. A pull already in progress can continue after its finite count becomes zero.
+ */
 typedef struct {
-    u32 start;
-    u32 end;
-    u32 count;
+    u32 start; /*!< Inclusive loop start in decoded samples. */
+    u32 end;   /*!< Exclusive loop end in decoded samples. */
+    u32 count; /*!< Restart budget; AL_LOOP_FOREVER requests unlimited restarts. */
 } ALRawLoop;
 
+/**
+ * Maintain one wave's encoded-byte cursor and decoded-sample position.
+ * The complete N64 record occupies seventy-two bytes, beginning with the twenty-byte filter base.
+ * ADPCM uses two ADPCM_STATE objects and a predictor-book byte count. Raw sixteen-bit pulls
+ * use the same cursor and loop metadata. Installing a raw wave preserves the AL_ADPCM filter tag.
+ * lastSample is in 0..15 for ADPCM; zero supplies no cached decoded samples.
+ * Reset selects A_INIT, and appended ADPCM decode commands change first to A_CONTINUE.
+ * Install a valid wave through alLoadParam before requesting a nonzero pull.
+ */
 typedef struct {
-    ALFilter filter;
-    ADPCM_STATE *state;
-    ADPCM_STATE *loopState;
-    ALRawLoop loop;
-    ALWaveTable *waveTable;
-    s32 bookSize;
-    ALDmaProcedure *dmaProcedure;
-    void *dmaState;
-    s32 sample;
-    s32 lastSample;
-    s32 first;
-    s32 inputMemory;
+    ALFilter filter;              /*!< Base links, handlers, DMEM offsets, and loader tag. */
+    ADPCM_STATE *state;           /*!< Persistent thirty-two-byte ADPCM decoder state. */
+    ADPCM_STATE *loopState;       /*!< ADPCM restart state copied from the wave's loop record. */
+    ALRawLoop loop;               /*!< Cached decoded-sample interval and restart budget. */
+    ALWaveTable *waveTable;       /*!< Active writable wave installed by alLoadParam. */
+    s32 bookSize;                 /*!< ADPCM coefficient byte count, excluding the book header. */
+    ALDmaProcedure *dmaProcedure; /*!< Provider callback for encoded sample byte ranges. */
+    void *dmaState;               /*!< Provider context passed as the third DMA argument. */
+    s32 sample;                   /*!< Decoded sample position used for loop-boundary checks. */
+    s32 lastSample;               /*!< Offset in the cached ADPCM frame, in decoded samples. */
+    s32 first;                    /*!< ADPCM decoder flags; reset selects A_INIT. */
+    s32 inputMemory;              /*!< Next encoded source byte address passed to DMA. */
 } ALLoadFilter;
 
-/** @ghidraAddress USA: 0x80085854 */
+/**
+ * Construct an ADPCM-capable sample loader and initialise its DMA provider.
+ * Initialise the base filter with alAdpcmPull, alLoadParam, and AL_ADPCM. Allocate two
+ * ADPCM_STATE objects, invoke the factory with the dmaState pointer slot, clear lastSample
+ * and inputMemory, and select A_INIT. The heap allocator does not clear state storage.
+ * Callers install the active wave and loop metadata with alLoadParam before pulling samples.
+ * @param filter Writable complete load-filter record.
+ * @param dmaFactory Callable provider factory receiving the address of dmaState.
+ * @param heap Initialised synthesis heap with room for both ADPCM_STATE objects.
+ * @pre Heap allocation and provider construction succeed; failures are not handled.
+ * Filter storage and both allocated state blocks do not overlap.
+ * @ghidraAddress USA: 0x80085854
+ */
 void alLoadNew(ALLoadFilter *filter, ALDmaFactory *dmaFactory, ALHeap *heap);
 
 /** @ghidraAddress USA: 0x80085e80 */
