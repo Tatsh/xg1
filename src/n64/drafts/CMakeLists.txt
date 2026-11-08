@@ -18,6 +18,8 @@ if(CMAKE_CROSSCOMPILING)
     COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
   set_source_files_properties(rumbleupdate.c PROPERTIES
     COMPILE_OPTIONS "-fno-expensive-optimizations")
+  set_source_files_properties(guidedprojectileupdate.c PROPERTIES
+    COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
   set_source_files_properties(
     lensflarerender.c
     sweptcollision.c
@@ -125,6 +127,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   rearradar.c
   fullracehud.c
   gamescheduler.c
+  guidedprojectileupdate.c
   gamesaveread.c
   hingedstripwipe.c
   levelresources.c

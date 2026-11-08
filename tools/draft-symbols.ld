@@ -1086,3 +1086,7 @@ PROVIDE(g_adTrackImpactProjectileModel = 0x801343c0);
 PROVIDE(g_adHomingProjectileModel = 0x801349e8);
 PROVIDE(g_adStraightProjectileModel = 0x801355b0);
 PROVIDE(g_adFormationProjectileModel = 0x80134fa8);
+PROVIDE(g_dGuidedProjectileForwardDistance = 0x8009efe8);
+PROVIDE(g_flGuidedProjectilePositionWeight = 0x8009eff0);
+PROVIDE(g_dGuidedProjectileWidthScale = 0x8009eff8);
+PROVIDE(g_flGuidedProjectileSteeringDisruption = 0x8009f000);

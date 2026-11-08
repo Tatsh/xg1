@@ -179,6 +179,11 @@
     "function": "RunGameTaskScheduler",
     "rodata_address": "0x8004bb98"
   },
+  "src/n64/drafts/guidedprojectileupdate.c": {
+    "address": "0x800fe6f4",
+    "function": "UpdateTrackGuidedAreaProjectile",
+    "rodata_address": "0x8009efe8"
+  },
   "src/n64/drafts/hingedstripwipe.c": {
     "address": "0x80060218",
     "function": "DrawAlternatingHingedStripWipe",

@@ -189,6 +189,7 @@ gprof
 gprofng
 graphicsmemory
 guidedprojectilerender
+guidedprojectileupdate
 handoff
 healthgauge
 heapalloc
