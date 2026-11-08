@@ -63,6 +63,7 @@ function(xg1_add_ido_sources target)
         "${source_root}/n64/libultra/include/os.h"
         "${source_root}/common/libultra/include/ultratypes.h"
         "${source_root}/n64/libultra/include/vi.h"
+        "${source_root}/n64/libultra/include/viregs.h"
         "${source_root}/n64/libultra/include/xstdio.h"
         "${ido_include}/stdarg.h" "${ido_include}/stddef.h" "${ido_include}/sgidefs.h"
       VERBATIM)

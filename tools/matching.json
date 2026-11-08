@@ -693,6 +693,9 @@
   "src/n64/libultra/vi/viswapbuf.c": {
     "osViSwapBuffer": "0x80089f20"
   },
+  "src/n64/libultra/vi/viswapcontext.c": {
+    "__osViSwapContext": "0x80089f70"
+  },
   "src/n64/lighting.c": {
     "InitializeSevenDirectionalLights": "0x8004e420"
   },

@@ -161,6 +161,7 @@ fixedorientation
 followcamera
 fontheight
 foxundermoon
+fpart
 fpcsr
 framebuffertiles
 framebuffertransition
@@ -664,12 +665,14 @@ viblack
 viewoverlay
 vigetcontext
 vimgr
+viregs
 virtualtophysical
 visetevent
 visetmode
 visety
 visiblescene
 viswapbuf
+viswapcontext
 voiceeventdelay
 voiceneedsnotekill
 voicepan

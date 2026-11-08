@@ -11,6 +11,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_vi
+  viswapcontext.c
   viblack.c
   visetevent.c
   visetmode.c
