@@ -161,6 +161,7 @@ fxamt
 fxlowpass
 fxmix
 fxmodulation
+fxnew
 fxparam
 gameevent
 gameoptions

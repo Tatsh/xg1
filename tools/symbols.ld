@@ -391,6 +391,9 @@ PROVIDE(g_pDiskInterruptHandle = 0x80161E9C);
 g_pRegisteredPiHandleList = 0x8009B7F4;
 
 SECTIONS {
+  .rodata.fxnew 0x8004CEA8 : SUBALIGN(8) {
+    *n64_libultra_audio_fxnew.c.o(.rodata)
+  }
   .rdata.lookatreflectf 0x8004C848 : SUBALIGN(8) {
     *n64_libultra_gu_lookatreflectf.c.o(.rodata)
   }
@@ -440,6 +443,8 @@ SECTIONS {
 
 ASSERT(SIZEOF(.rodata.devmgr) == 0 || SIZEOF(.rodata.devmgr) == 32,
        "PI manager jump table size differs");
+ASSERT(SIZEOF(.rodata.fxnew) == 0 || SIZEOF(.rodata.fxnew) == 32,
+       "Effect constructor jump table and literal extent differs");
 ASSERT(SIZEOF(.rdata.lookatreflectf) == 0 || SIZEOF(.rdata.lookatreflectf) == 16,
        "Reflection direction conversion literal extent differs");
 ASSERT(SIZEOF(.rdata.triangleparticles) == 0 || SIZEOF(.rdata.triangleparticles) == 24,
@@ -520,4 +525,10 @@ PROVIDE(g_flSpatialSoundPanScale = 0x8004bdbc);
 PROVIDE(g_flSpatialSoundPanMaximum = 0x8004bdc0);
 PROVIDE(g_adMenuOrthographicProjection = 0x8016a138);
 PROVIDE(g_awRacerTriangleParticleRing = 0x8017f560);
+PROVIDE(g_anAlFxSmallRoomParameters = 0x8009a638);
+PROVIDE(g_anAlFxBigRoomParameters = 0x8009a6a0);
+PROVIDE(g_anAlFxEchoParameters = 0x8009a728);
+PROVIDE(g_anAlFxChorusParameters = 0x8009a750);
+PROVIDE(g_anAlFxFlangeParameters = 0x8009a778);
+PROVIDE(g_anAlFxNullParameters = 0x8009a7a0);
 PROVIDE(g_adRacerTriangleParticleMaterial = 0x8010e1d8);

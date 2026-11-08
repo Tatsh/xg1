@@ -94,12 +94,14 @@ if(CMAKE_CROSSCOMPILING)
     sndpsetvol.c
     synfreevoice.c
     fxlowpass.c
+    fxnew.c
     auxbuspull.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O3")
 endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_audio
+  fxnew.c
   allocparam.c
   auxbusnew.c
   auxbuspull.c

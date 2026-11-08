@@ -541,7 +541,18 @@ void __seqpStopOsc(ALSeqPlayer *player, ALSequenceVoice *voice);
 #define AL_VOL_FULL 127
 #define AL_DEFAULT_FXMIX 0
 #define AL_DEFAULT_PRIORITY 5
+/** Bypass the effect filter when the synthesiser is constructed. */
 #define AL_FX_NONE 0
+
+/** SDK effect selectors read by the effect constructor. */
+enum {
+    AL_FX_SMALLROOM = 1, /*!< Three-section short room preset. */
+    AL_FX_BIGROOM = 2,   /*!< Four-section room preset. */
+    AL_FX_CHORUS = 3,    /*!< Single modulated-delay chorus preset. */
+    AL_FX_FLANGE = 4,    /*!< Single modulated-delay flange preset. */
+    AL_FX_ECHO = 5,      /*!< Single feedback-delay echo preset. */
+    AL_FX_CUSTOM = 6     /*!< Read the parameter stream supplied in ALSynConfig::params. */
+};
 
 /** @ghidraAddress USA: 0x80082bc4 */
 u8 __vsPan(ALSequenceVoice *voice, ALSeqPlayer *player);
@@ -601,13 +612,15 @@ typedef struct {
     ALFilter **sources;
 } ALBusFilter;
 
+/** Filter type tags assigned by the corresponding SDK constructors. */
 enum {
-    AL_ADPCM = 0,
-    AL_RESAMPLE = 1,
-    AL_SAVE = 3,
-    AL_ENVMIX = 4,
-    AL_FILTER_AUX_BUS = 6,
-    AL_FILTER_MAIN_BUS = 7
+    AL_ADPCM = 0,          /*!< ADPCM sample loader. */
+    AL_RESAMPLE = 1,       /*!< Sample-rate converter. */
+    AL_SAVE = 3,           /*!< Final output saver. */
+    AL_ENVMIX = 4,         /*!< Per-voice envelope mixer. */
+    AL_FX = 5,             /*!< Auxiliary delay-line effect. */
+    AL_FILTER_AUX_BUS = 6, /*!< Auxiliary voice bus. */
+    AL_FILTER_MAIN_BUS = 7 /*!< Main output bus. */
 };
 #define AL_FILTER_ADD_SOURCE 2
 #define AL_FILTER_FREE_VOICE 0
@@ -724,7 +737,23 @@ typedef struct {
 
 typedef void *ALFxRef;
 
-/** @ghidraAddress USA: 0x80085a40 */
+/**
+ * Construct an auxiliary effect from a built-in preset or a custom integer parameter stream.
+ * The stream begins with a section count and a shared delay-buffer length, followed by eight
+ * words per section: input offset, output offset, feedback, feed-forward, gain, modulation rate,
+ * modulation depth, and low-pass coefficient. Section count narrows to a byte; coefficients
+ * narrow to signed halfwords. A zero modulation rate skips both modulation words. Nonzero
+ * modulation allocates a resampler and state; a nonzero low-pass coefficient allocates a filter
+ * and state. The shared sample buffer is cleared. Other allocated bytes are unchanged except
+ * for the fields initialised by the constructor and low-pass coefficient helper.
+ * @param effect Writable complete effect record, valid until synthesiser release.
+ * @param configuration Readable selector, output rate, and optional custom stream.
+ * @param heap Initialised heap with sufficient storage; allocation failure is not handled.
+ * @pre Storage does not overlap. Custom streams supply at least two plus eight times the
+ * narrowed section count readable words. Buffer length is at most 65535 samples; positive
+ * output rate and finite modulation arithmetic are required when modulation is enabled.
+ * @ghidraAddress USA: 0x80085a40
+ */
 void alFxNew(ALFx *effect, ALSynConfig *configuration, ALHeap *heap);
 
 /** @ghidraAddress USA: 0x80088e40 */
@@ -748,8 +777,15 @@ typedef struct {
     s32 first;
 } ALLowPass;
 
-/** @ghidraAddress USA: 0x800859a0 */
-void InitializeEffectLowPassCoefficients(ALLowPass *filter);
+/**
+ * Initialise low-pass gain, sixteen coefficients, and the first-use flag.
+ * The signed cutoff is shifted right by one into a signed halfword. Gain is 16384 minus the result.
+ * The first eight coefficients are zero, the ninth is the half-cutoff, and later coefficients use
+ * its successive powers relative to 16384. The state pointer and unrelated storage are unchanged.
+ * @param filter Writable low-pass record with an initialised signed cutoff coefficient.
+ * @ghidraAddress USA: 0x800859a0
+ */
+void init_lpfilter(ALLowPass *filter);
 
 /** @ghidraAddress USA: 0x80087c58 */
 Acmd *AppendEffectLowPassCommands(ALLowPass *filter, s32 buffer, s32 sampleCount, Acmd *commands);
