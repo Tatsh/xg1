@@ -101,6 +101,7 @@ dcmake
 debuginfod
 declear
 decompals
+defaultsettings
 dequeuethread
 destroythread
 devmgr

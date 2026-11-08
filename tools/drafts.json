@@ -114,6 +114,11 @@
     "function": "DrawVehicleSelectionControllerSettings",
     "rodata_address": "0x8009e588"
   },
+  "src/n64/drafts/defaultsettings.c": {
+    "address": "0x800662e0",
+    "function": "InitializeDefaultGameSettings",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/diagonalbarwipe.c": {
     "address": "0x8005fba8",
     "function": "DrawDiagonalRotatingBarWipe",
