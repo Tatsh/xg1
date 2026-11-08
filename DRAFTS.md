@@ -39,6 +39,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleMenuCyclingChoiceEvent](src/n64/drafts/choicewidget.c)                      | `0x8006fe70` | 90.34%              | 1228           | 1220           | No          |
 | [RenderRacerCollisionTrail](src/n64/drafts/collisiontrail.c)                       | `0x800f568c` | 96.54%              | 1992           | 1996           | No          |
 | [UpdateRacerCollisionTrail](src/n64/drafts/collisiontrailupdate.c)                 | `0x800f5090` | 95.26%              | 1532           | 1544           | No          |
+| [RenderRacerContactEffect](src/n64/drafts/contacteffect.c)                         | `0x80106098` | 100.00%             | 884            | 884            | Yes         |
 | [UpdateRacerContinuousSounds](src/n64/drafts/continuoussound.c)                    | `0x8005b3ac` | 95.56%              | 1068           | 1068           | No          |
 | [DrawVehicleSelectionControllerSettings](src/n64/drafts/controllersettings.c)      | `0x800e607c` | 96.96%              | 2444           | 2428           | No          |
 | [InitializeDefaultGameSettings](src/n64/drafts/defaultsettings.c)                  | `0x800662e0` | 88.76%              | 980            | 992            | No          |

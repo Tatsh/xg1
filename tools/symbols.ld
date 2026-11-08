@@ -637,3 +637,5 @@ PROVIDE(g_flArticulatedMountBaseZ = 0x8009dbe0);
 PROVIDE(g_flArticulatedMountTipY = 0x8009dbe4);
 PROVIDE(g_flArticulatedMountTipZ = 0x8009dbe8);
 PROVIDE(g_flArticulatedMountPositiveBaseX = 0x8009dbec);
+PROVIDE(g_adRacerContactEffectSetup = 0x80111670);
+PROVIDE(g_adRacerContactEffectGeometry = 0x80111748);

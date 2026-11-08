@@ -60,6 +60,7 @@ color
 colored
 colors
 combateffect
+contacteffect
 contaddresscrc
 contdatacrc
 contgetinit
