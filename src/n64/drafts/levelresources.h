@@ -74,7 +74,10 @@ typedef struct LevelDataRootPrefixCandidate {
     LevelSpatialCellCandidate **spatialCells;   /*!< Relocated row-major cell-pointer table. */
     TrackAmbientColorPlane *ambientColorPlanes; /*!< Relocated 28-byte ambient-colour planes. */
     s16 ambientColorLastIndex; /*!< Final cyclic ambient index; traversal wraps through one. */
-    u8 unrecovered26[10];      /*!< Unresolved root metadata at 0x26..0x2f. */
+    u8 unrecovered26[2];       /*!< Unresolved root bytes at 0x26..0x27, not proven padding. */
+    TrackFogPlane *fogPlanes;  /*!< Optional relocated 32-byte fog samples at root offset 0x28. */
+    s16 fogLastIndex;          /*!< Final cyclic fog index; traversal wraps through one. */
+    u8 unrecovered2e[2];       /*!< Unresolved root bytes at 0x2e..0x2f, not proven padding. */
     TrackVectorFieldRecord *vectorFields; /*!< Relocated 44-byte records at root offset 0x30. */
     s16 vectorFieldLastIndex; /*!< Final cyclic index; traversal wraps through one to this value. */
     u8 unrecovered36[2];      /*!< Unresolved bytes at 0x36..0x37, not proven padding. */

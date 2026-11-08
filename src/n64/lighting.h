@@ -11,6 +11,16 @@ typedef struct {
     u8 unrecoveredTail[1]; /*!< Uninterpreted byte at 0x1b; stored data or padding is unproved. */
 } TrackAmbientColorPlane;
 
+/** Fog sample with a verified 32-byte stride and an uninterpreted final byte. */
+typedef struct {
+    s32 origin[3];       /*!< Integer world-space point on the sample plane. */
+    f32 normal[3];       /*!< Normal used for signed camera-to-plane distances. */
+    s16 farClipDistance; /*!< Signed far clipping distance in world units. */
+    s16 fogStart; /*!< Signed RSP fog-onset parameter; the rendering pass uses an end of 1000. */
+    u8 color[3];  /*!< Fog red, green, and blue at this sample. */
+    u8 unrecoveredTail[1]; /*!< Uninterpreted byte at 0x1f; padding is not established. */
+} TrackFogPlane;
+
 /** Two RSP light banks and persistent sampling and directional-light counters. */
 typedef struct PairedLightingState PairedLightingState;
 

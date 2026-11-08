@@ -13,15 +13,16 @@ enum { RACER_CAMERA_LABEL_CAPACITY = 8 /*!< Maximum racers represented by label 
 
 /** Complete 0x1f0-byte camera extent with explicitly unfinished interior ranges. */
 typedef struct {
-    RacerCameraState view; /*!< Eye, target, and up vectors in world coordinates. */
-    f32 eyeVelocity[3];    /*!< Integrated chase-camera velocity at 0x24. */
-    Mtx projectedView[2];  /*!< RSP view/projection matrices for the two graphics banks. */
-    s32 farClipDistance;   /*!< Far clipping distance in world units. */
-    s32 fogStart;          /*!< Fog onset parameter used by scene rendering. */
-    s32 fogPlaneIndex;     /*!< Selected level fog plane. */
-    u8 fogColor[3];        /*!< Fog red, green, and blue components; natural alignment follows. */
-    f32 frameDisplacement[3];          /*!< Current eye position minus its previous position. */
-    f32 textureDepthOffset;            /*!< View-relative offset added to racer texture depth. */
+    RacerCameraState view;    /*!< Eye, target, and up vectors in world coordinates. */
+    f32 eyeVelocity[3];       /*!< Integrated chase-camera velocity at 0x24. */
+    Mtx projectedView[2];     /*!< RSP view/projection matrices for the two graphics banks. */
+    s32 farClipDistance;      /*!< Far clipping distance in world units. */
+    s32 fogStart;             /*!< Fog onset parameter used by scene rendering. */
+    s32 fogPlaneIndex;        /*!< Selected level fog plane. */
+    u8 fogColor[3];           /*!< Fog red, green, and blue components at 0xbc..0xbe. */
+    u8 unrecoveredFogTail[1]; /*!< Unresolved camera byte at 0xbf; padding is not established. */
+    f32 frameDisplacement[3]; /*!< Current eye position minus its previous position. */
+    f32 textureDepthOffset;   /*!< View-relative offset added to racer texture depth. */
     RacerPhysicsStateCandidate *racer; /*!< Camera owner, or null while unassigned. */
     u8 racerLabelInView[RACER_CAMERA_LABEL_CAPACITY]; /*!< Per-racer frustum and viewport flags. */
     u8 racerLabelNear[RACER_CAMERA_LABEL_CAPACITY];   /*!< Per-racer near-depth flags. */
