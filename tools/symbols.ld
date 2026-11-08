@@ -391,6 +391,9 @@ PROVIDE(g_pDiskInterruptHandle = 0x80161E9C);
 g_pRegisteredPiHandleList = 0x8009B7F4;
 
 SECTIONS {
+  .rdata.lookatreflectf 0x8004C848 : SUBALIGN(8) {
+    *n64_libultra_gu_lookatreflectf.c.o(.rodata)
+  }
   .rdata.triangleparticles 0x8009F10C : SUBALIGN(4) {
     *triangleparticles.c.obj(.rdata)
   }
@@ -437,6 +440,8 @@ SECTIONS {
 
 ASSERT(SIZEOF(.rodata.devmgr) == 0 || SIZEOF(.rodata.devmgr) == 32,
        "PI manager jump table size differs");
+ASSERT(SIZEOF(.rdata.lookatreflectf) == 0 || SIZEOF(.rdata.lookatreflectf) == 16,
+       "Reflection direction conversion literal extent differs");
 ASSERT(SIZEOF(.rdata.triangleparticles) == 0 || SIZEOF(.rdata.triangleparticles) == 24,
        "Triangle particle texture coordinate literals differ");
 ASSERT(SIZEOF(.rdata.splitscreen) == 0 || SIZEOF(.rdata.splitscreen) == 172,

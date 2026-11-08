@@ -25,6 +25,7 @@ if(CMAKE_CROSSCOMPILING)
       XG1_IDO_OPTIMIZATION "-O3")
   set_source_files_properties(
     mtxf2l.c
+    lookatreflectf.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O3"
       XG1_IDO_OPTIONS "-Wab,-r4300_mul")
@@ -35,6 +36,7 @@ xg1_add_ido_sources(xg1_n64_libultra_gu
   coss.c
   lookat.c
   lookatreflect.c
+  lookatreflectf.c
   mtxcatl.c
   mtxident.c
   mtxf2l.c

@@ -154,6 +154,7 @@ framebuffertransition
 freeparam
 frontendexit
 frontendstartup
+ftofrac
 fullracehud
 funcs
 fxamt
@@ -219,6 +220,7 @@ loadnew
 loadtlut
 lookat
 lookatreflect
+lookatreflectf
 lookatx
 lookaty
 lookupsoundquick

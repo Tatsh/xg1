@@ -69,8 +69,13 @@ void guLookAt(u32 matrix[16],
 /**
  * Build a viewing matrix and RSP reflection vectors.
  *
- * @param[out] matrix Destination matrix with storage for 16 elements.
- * @param[out] reflection Writable pair of RSP look-at vectors for reflection mapping.
+ * Normalisation uses a single-precision square root and a double-precision reciprocal narrowed
+ * to single precision. Right and corrected up axes are multiplied by 128 in double precision,
+ * capped at 127, truncated towards zero, and stored as signed bytes without a lower clamp.
+ * Both colour slots and their colour-padding bytes are written. Direction-padding and union
+ * tail bytes are unchanged. Matrix translation uses the negative eye dot product with each axis.
+ * @param[out] matrix Writable four-by-four matrix of single-precision values.
+ * @param[out] reflection Writable 32-byte pair of RSP reflection vectors, aligned to eight bytes.
  * @param[in] eyeX X component of the eye position.
  * @param[in] eyeY Y component of the eye position.
  * @param[in] eyeZ Z component of the eye position.
@@ -80,7 +85,8 @@ void guLookAt(u32 matrix[16],
  * @param[in] upX X component of the up direction.
  * @param[in] upY Y component of the up direction.
  * @param[in] upZ Z component of the up direction.
- * @pre Viewing axes and clipping ranges must define a nondegenerate transformation.
+ * @pre Matrix and reflection storage do not overlap. Eye and target differ, and the supplied up
+ * vector is not parallel to the viewing direction. Arithmetic is finite with nonzero lengths.
  * @ghidraAddress USA: 0x8007cae0
  */
 void guLookAtReflectF(f32 matrix[4][4],

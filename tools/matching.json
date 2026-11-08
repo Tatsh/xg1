@@ -434,6 +434,9 @@
   "src/n64/libultra/gu/lookatreflect.c": {
     "guLookAtReflect": "0x8007cf20"
   },
+  "src/n64/libultra/gu/lookatreflectf.c": {
+    "guLookAtReflectF": "0x8007cae0"
+  },
   "src/n64/libultra/gu/mtxcatl.c": {
     "guMtxCatL": "0x8007d480"
   },
