@@ -584,6 +584,11 @@
     "function": "RenderSwayingTrackProp",
     "rodata_address": "0x8009f230"
   },
+  "src/n64/drafts/swaypropupdate.c": {
+    "address": "0x801036d8",
+    "function": "UpdateSwayingTrackProp",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/sweptcollision.c": {
     "address": "0x800af5a4",
     "function": "QuerySweptTrackCollision",

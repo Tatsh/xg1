@@ -572,6 +572,7 @@ subalign
 sumcalc
 sustrel
 swayproprender
+swaypropupdate
 sweptcollision
 syms
 symtab
