@@ -1,26 +1,6 @@
 #include "n64/libultra/drafts/audio/raw16.h"
 
-enum {
-    RAW16_SAMPLE_SHIFT = 1,
-    RAW16_DMA_ALIGNMENT = 8,
-    RAW16_LOAD_COMMAND = 4,
-    RAW16_MOVE_COMMAND = 10,
-    RAW16_COMMAND_ADDRESS_MASK = 0xffffff,
-    RAW16_COMMAND_HALF_MASK = 0xffff
-};
-
-#define RAW16_LOAD(packet, address)                                                                \
-    {                                                                                              \
-        Acmd *entry = (packet);                                                                    \
-        entry->words.w0 = RAW16_LOAD_COMMAND << 24;                                                \
-        entry->words.w1 = (u32)(address);                                                          \
-    }
-#define RAW16_MOVE(packet, source, destination, bytes)                                             \
-    {                                                                                              \
-        Acmd *entry = (packet);                                                                    \
-        entry->words.w0 = (RAW16_MOVE_COMMAND << 24) | ((source) & RAW16_COMMAND_ADDRESS_MASK);    \
-        entry->words.w1 = ((u32)(destination) << 16) | ((bytes) & RAW16_COMMAND_HALF_MASK);        \
-    }
+enum { RAW16_SAMPLE_SHIFT = 1, RAW16_DMA_ALIGNMENT = 8 };
 
 Acmd *alRaw16Pull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *commands) {
     register ALLoadFilter *filter = state;
@@ -43,7 +23,7 @@ Acmd *alRaw16Pull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *c
             loadBytes -= loadBytes & (RAW16_DMA_ALIGNMENT - 1);
             loadBytes += RAW16_DMA_ALIGNMENT;
             aSetBuffer(next++, A_MAIN, *output, 0, loadBytes);
-            RAW16_LOAD(next++, address - offset);
+            aLoadBuffer(next++, address - offset);
         } else {
             offset = 0;
         }
@@ -74,9 +54,9 @@ Acmd *alRaw16Pull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *c
             loadBytes -= loadBytes & (RAW16_DMA_ALIGNMENT - 1);
             loadBytes += RAW16_DMA_ALIGNMENT;
             aSetBuffer(next++, A_MAIN, destination + alignment, 0, loadBytes);
-            RAW16_LOAD(next++, address - offset);
+            aLoadBuffer(next++, address - offset);
             if (offset || alignment) {
-                RAW16_MOVE(next++, destination + offset + alignment, destination, bytes);
+                aDMEMMove(next++, destination + offset + alignment, destination, bytes);
             }
         }
         filter->sample += count;
@@ -101,7 +81,7 @@ Acmd *alRaw16Pull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *c
                 loadBytes -= loadBytes & (RAW16_DMA_ALIGNMENT - 1);
                 loadBytes += RAW16_DMA_ALIGNMENT;
                 aSetBuffer(next++, A_MAIN, *output, 0, loadBytes);
-                RAW16_LOAD(next++, address - offset);
+                aLoadBuffer(next++, address - offset);
             } else {
                 offset = 0;
             }
