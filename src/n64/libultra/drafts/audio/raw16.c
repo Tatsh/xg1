@@ -16,7 +16,7 @@ Acmd *alRaw16Pull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *c
     if (filter->loop.end < (u32)(filter->sample + count) && filter->loop.count) {
         remaining = filter->loop.end - filter->sample;
         bytes = remaining << RAW16_SAMPLE_SHIFT;
-        if (bytes > 0) {
+        if (remaining > 0) {
             address = filter->dmaProcedure(filter->inputMemory, bytes, filter->dmaState);
             offset = address & (RAW16_DMA_ALIGNMENT - 1);
             loadBytes = bytes + offset;
