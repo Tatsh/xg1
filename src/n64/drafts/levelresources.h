@@ -3,6 +3,7 @@
 
 #include "levelgeometry.h"
 #include "n64/drafts/spatialfield.h"
+#include "n64/lighting.h"
 #include "pointlighttypes.h"
 #include "raceviewport.h"
 
@@ -70,9 +71,11 @@ typedef struct LevelDataRootPrefixCandidate {
     s32 spatialCellsX;    /*!< Number of cells along the X axis. */
     s32 spatialCellsZ;    /*!< Number of cells along the Z axis. */
     s32 spatialOrigin[3]; /*!< World-space origin of the spatial grid. */
-    LevelSpatialCellCandidate **spatialCells; /*!< Relocated row-major cell-pointer table. */
-    u8 unrecovered20[0x10];                   /*!< Unresolved root metadata at 0x20..0x2f. */
-    TrackVectorFieldRecord *vectorFields;     /*!< Relocated 44-byte records at root offset 0x30. */
+    LevelSpatialCellCandidate **spatialCells;   /*!< Relocated row-major cell-pointer table. */
+    TrackAmbientColorPlane *ambientColorPlanes; /*!< Relocated 28-byte ambient-colour planes. */
+    s16 ambientColorLastIndex; /*!< Final cyclic ambient index; traversal wraps through one. */
+    u8 unrecovered26[10];      /*!< Unresolved root metadata at 0x26..0x2f. */
+    TrackVectorFieldRecord *vectorFields; /*!< Relocated 44-byte records at root offset 0x30. */
     s16 vectorFieldLastIndex; /*!< Final cyclic index; traversal wraps through one to this value. */
     u8 unrecovered36[2];      /*!< Unresolved bytes at 0x36..0x37, not proven padding. */
     TrackPathNodeCandidate *pathNodes; /*!< Relocated track-path node array. */

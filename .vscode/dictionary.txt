@@ -11,6 +11,7 @@ aladpcm
 alcs
 allocparam
 alphadither
+ambientcolor
 animationcamera
 animationmodel
 animationorientation

@@ -4,6 +4,11 @@
     "function": "UpdateSceneAnimationSlotOrientation",
     "rodata_address": "0x8009eb58"
   },
+  "src/n64/drafts/ambientcolor.c": {
+    "address": "0x800a1d9c",
+    "function": "InterpolateTrackAmbientColorAtPosition",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/animationcamera.c": {
     "address": "0x800f9104",
     "function": "ApplySceneAnimationCamera",
