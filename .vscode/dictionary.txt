@@ -378,6 +378,7 @@ racerlabels
 racermodel
 racermodeldata
 racerphysics
+racerreposition
 racerreset
 racershadow
 racerweapon

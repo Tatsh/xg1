@@ -145,6 +145,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   racerai.c
   racerphysics.c
   racerreset.c
+  racerreposition.c
   racehud.c
   raceviewport.c
   raceconfiguration.c
