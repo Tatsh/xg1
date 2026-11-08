@@ -105,6 +105,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   diagonalbarwipe.c
   directionalquad.c
   driversavewrite.c
+  driversaveread.c
   collisiontrail.c
   collisiontrailupdate.c
   fadingracestatus.c

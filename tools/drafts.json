@@ -119,6 +119,11 @@
     "function": "RenderDirectionalTexturedSceneQuad",
     "rodata_address": "0x8009c1fc"
   },
+  "src/n64/drafts/driversaveread.c": {
+    "address": "0x80067318",
+    "function": "DeserializeDriverSaveRecord",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/driversavewrite.c": {
     "address": "0x800666b4",
     "function": "SerializeDriverSaveRecord",

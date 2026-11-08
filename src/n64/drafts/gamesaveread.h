@@ -4,6 +4,7 @@
 #include "gamesave.h"
 #include "gamesavestate.h"
 #include "memory.h"
+#include "n64/drafts/driversaveread.h"
 #include "sound.h"
 
 enum {
@@ -24,11 +25,6 @@ enum {
 
 /** @ghidraAddress USA: 0x800961a8 */
 extern u32 g_dwPendingInterfaceStringTableSelection;
-
-/** @ghidraAddress USA: 0x80067318 */
-void DeserializeDriverSaveRecord(const u8 **source,
-                                 s32 *remaining,
-                                 DriverSaveProfileCandidate *profile);
 
 /**
  * @stub

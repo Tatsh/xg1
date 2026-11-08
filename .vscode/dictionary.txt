@@ -110,6 +110,7 @@ dmaread
 dmawrite
 docstrings
 doublewords
+driversaveread
 driversavewrite
 dsdx
 dtdy
