@@ -891,6 +891,9 @@
   "src/n64/sceneanimation.c": {
     "PlaySceneAnimationSoundEvent": "0x800f8a50"
   },
+  "src/n64/scenebillboard.c": {
+    "RenderCameraFacingSceneBillboard": "0x801019fc"
+  },
   "src/n64/sceneemitterupdate.c": {
     "UpdateEightParticleSceneEmitter": "0x800b27f8"
   },

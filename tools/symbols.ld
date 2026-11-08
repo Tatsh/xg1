@@ -648,3 +648,6 @@ PROVIDE(g_nPakFileManagerOpacity = 0x80097a94);
 PROVIDE(g_nPakFileManagerOpacityStep = 0x80097a98);
 PROVIDE(g_nPakFileManagerPort = 0x80097a9c);
 PROVIDE(g_adControllerPakOperationState = 0x8016ec28);
+PROVIDE(g_adCameraBillboardSetup = 0x8010e2c0);
+PROVIDE(g_adCameraBillboardGeometry = 0x8010b360);
+PROVIDE(g_abCameraBillboardDetailTexture = 0x8013fcd8);

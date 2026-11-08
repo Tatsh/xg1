@@ -4,6 +4,7 @@
 
 ### Added
 
+- Exact 880-byte camera-facing billboard renderer with two I4 texture layers.
 - Controller Pak file-manager update draft with refresh, confirmed deletion, and fade completion.
 - Checksummed Controller Pak save writer draft with file creation, resizing, and recovery retries.
 - Byte-exact contact-effect renderer draft with cached orientation and random highlight palettes.
