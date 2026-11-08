@@ -45,6 +45,7 @@ ccmux
 centered
 cflags
 chaseformation
+chaseformationinit
 chnl
 choicewidget
 cleargeometrymode

@@ -91,6 +91,9 @@
     "BootstrapGameThreads": "0x8004dcec",
     "StartBootstrapThread": "0x8004dc8c"
   },
+  "src/n64/chaseformationinit.c": {
+    "InitializeSixRacerChaseFormation": "0x800ab2c8"
+  },
   "src/n64/controller.c": {
     "InitializeControllersAndFindConnectedPort": "0x8004e224"
   },

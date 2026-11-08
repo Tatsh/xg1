@@ -1,5 +1,8 @@
 /* Addresses recovered from the USA ROM disassembly. */
 g_sLiveGameSave = 0x801676E0;
+g_adRacerPhysicsStates = 0x80163130;
+g_nCollisionRacerLimit = 0x80095340;
+g_flChaseFormationInitialTargetGap = 0x8009BE44;
 g_sSavedGameState = 0x80176080;
 g_sRacerShotPool = 0x801827D8;
 g_nSceneMatrixCount = 0x801755A4;
@@ -400,6 +403,9 @@ PROVIDE(g_pDiskInterruptHandle = 0x80161E9C);
 g_pRegisteredPiHandleList = 0x8009B7F4;
 
 SECTIONS {
+  .rdata.chaseformationinit 0x8009BE48 : SUBALIGN(8) {
+    *chaseformationinit.c.obj(.rdata)
+  }
   .rdata.racemoderender 0x8009E1DC : SUBALIGN(4) {
     *racemoderender.c.obj(.rdata)
   }
@@ -459,6 +465,8 @@ SECTIONS {
   }
 }
 
+ASSERT(SIZEOF(.rdata.chaseformationinit) == 0 || SIZEOF(.rdata.chaseformationinit) == 120,
+       "Chase formation initialiser literal section extent differs");
 ASSERT(SIZEOF(.rdata.racemoderender) == 0 || SIZEOF(.rdata.racemoderender) == 9,
        "Race mode renderer format string section extent differs");
 ASSERT(SIZEOF(.rdata.healthgauge) == 0 || SIZEOF(.rdata.healthgauge) == 24,

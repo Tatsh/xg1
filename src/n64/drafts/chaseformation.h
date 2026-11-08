@@ -1,6 +1,7 @@
 #ifndef XG1_CHASEFORMATION_DRAFT_H
 #define XG1_CHASEFORMATION_DRAFT_H
 
+#include "n64/chaseformationinit.h"
 #include "racerai.h"
 #include "scene.h"
 
@@ -59,8 +60,6 @@ typedef struct SixRacerChaseFormationState {
 #define CHASE_LATERAL_RESPONSE 0.1
 #define CHASE_RANDOM_SIDE_SCALE 0.00006060606028768234f
 
-/** @ghidraAddress USA: 0x800ab2c8 */
-void InitializeSixRacerChaseFormation(SixRacerChaseFormationState *state);
 /** @ghidraAddress USA: 0x800ab6b8 */
 void OffsetRacerAwayFromTrackSurface(RacerPhysicsStateCandidate *racer);
 /** @ghidraAddress USA: 0x800a114c */

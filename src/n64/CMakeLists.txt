@@ -135,6 +135,7 @@ xg1_add_sn64_sources(xg1_n64
   speedometer.c
   healthgauge.c
   racemoderender.c
+  chaseformationinit.c
   menuworker.c
   splitscreen.c
   recoveryportal.c
