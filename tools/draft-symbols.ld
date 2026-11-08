@@ -25,6 +25,7 @@ PROVIDE(g_adSpeedSiphonBodyTexture = 0x8010df48);
 PROVIDE(g_adSpeedSiphonCoreTexture = 0x8010df88);
 PROVIDE(g_adSpeedSiphonMesh = 0x8014d6d0);
 PROVIDE(g_flTournamentBracketCenterX = 0x8009ea14);
+PROVIDE(g_anTournamentBracketChildOffsets = 0x8010d894);
 PROVIDE(g_flTournamentBracketFarPlane = 0x8009ea18);
 PROVIDE(g_flTournamentBracketProjectionScale = 0x8009ea1c);
 PROVIDE(g_flTournamentBracketCenterY = 0x8009ea20);

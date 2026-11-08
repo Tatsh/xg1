@@ -69,6 +69,11 @@
     "function": "DrawTournamentBracketMatchBox",
     "rodata_address": "0x8009e9e0"
   },
+  "src/n64/drafts/bracketsubtree.c": {
+    "address": "0x800f3c80",
+    "function": "DrawTournamentBracketSubtree",
+    "rodata_address": "0x8009e9f8"
+  },
   "src/n64/drafts/chaseformation.c": {
     "address": "0x800ab8fc",
     "function": "UpdateSixRacerChaseFormation",

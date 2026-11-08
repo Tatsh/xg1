@@ -36,6 +36,7 @@ binutils
 bnkf
 bracketbackground
 bracketmatch
+bracketsubtree
 busparam
 busses
 cartrominit
