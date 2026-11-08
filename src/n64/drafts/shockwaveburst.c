@@ -141,7 +141,7 @@ void RenderStaggeredShockwaveBurst(RacerCameraState *camera,
     }
     if (object->pulsePhases[0] == SHOCKWAVE_PULSE_EXPANDING &&
         g_sPhysicsRaceConfiguration.mode != SHOCKWAVE_REDUCED_RACE_MODE &&
-        g_nPhysicsRacerCount < SHOCKWAVE_REDUCED_PLAYER_COUNT) {
+        g_nRaceLocalPlayerCount < SHOCKWAVE_REDUCED_PLAYER_COUNT) {
         gSPTexture(g_pAlternateDisplayListCursor++,
                    SHOCKWAVE_HALO_TEXTURE_SCALE,
                    SHOCKWAVE_HALO_TEXTURE_SCALE,

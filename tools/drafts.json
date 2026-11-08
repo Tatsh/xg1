@@ -324,6 +324,11 @@
     "function": "RenderProceduralMenuBackground",
     "rodata_address": "0x8009e98c"
   },
+  "src/n64/drafts/projectilecreate.c": {
+    "address": "0x800c4dcc",
+    "function": "CreateRacerWeaponProjectile",
+    "rodata_address": "0x8009cd88"
+  },
   "src/n64/drafts/projectileformation.c": {
     "address": "0x800c49e0",
     "function": "UpdateTrackGuidedProjectileFormation",

@@ -14,7 +14,8 @@ void DrawTextRaceHudAndOverlays(RacerPhysicsStateCandidate *racer,
         return;
     }
     if (racer->controlMode == RACER_CONTROL_ELIMINATED) {
-        if (g_nFinishDetectionDisabled && g_nPhysicsRacerCount >= TEXT_HUD_MESSAGE_MINIMUM_RACERS) {
+        if (g_nFinishDetectionDisabled &&
+            g_nRaceLocalPlayerCount >= TEXT_HUD_MESSAGE_MINIMUM_RACERS) {
             RenderCenteredViewportMessage(viewport);
         }
         return;

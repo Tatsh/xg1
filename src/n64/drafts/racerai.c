@@ -137,8 +137,8 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
         }
         index++;
     } while (1);
-    rearHuman = rearIndex < g_nPhysicsRacerCount;
-    frontHuman = frontIndex < g_nPhysicsRacerCount;
+    rearHuman = rearIndex < g_nRaceLocalPlayerCount;
+    frontHuman = frontIndex < g_nRaceLocalPlayerCount;
     if (index < g_nCollisionRacerLimit) {
         front = &g_adRacerPhysicsStates[frontIndex];
         delta[0] = racer->chassisEndpoints[0][0] - front->chassisEndpoints[0][0];

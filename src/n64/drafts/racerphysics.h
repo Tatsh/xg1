@@ -238,8 +238,12 @@ extern s32 g_nFinishDetectionDisabled;
 extern s32 g_nFinishRecordCount;
 /** @ghidraAddress USA: 0x80168a98 */
 extern RacerFinishRecordCandidate g_adRaceFinishRecords[];
-/** @ghidraAddress USA: 0x80168814 */
-extern s32 g_nPhysicsRacerCount;
+/**
+ * Saved local-player count used for human-racer selection and projectile tracking sound.
+ * Zero selects demo viewport handling during race initialisation.
+ * @ghidraAddress USA: 0x80168814
+ */
+extern s32 g_nRaceLocalPlayerCount;
 /** @ghidraAddress USA: 0x801687a4 */
 extern RacerRaceConfigurationCandidate g_sPhysicsRaceConfiguration;
 /** @ghidraAddress USA: 0x801676e0 */

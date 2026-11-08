@@ -86,7 +86,7 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
         }
     }
     racerIndex = racer->soundRacerIndex;
-    if (racerIndex < g_nPhysicsRacerCount &&
+    if (racerIndex < g_nRaceLocalPlayerCount &&
         (g_adRacerControlInputs[racerIndex].button &
          g_adRacerInputMappings[racerIndex].racerLabelDisplayMask)) {
         for (i = 0; i < g_nCollisionRacerLimit; ++i) {

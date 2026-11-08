@@ -481,7 +481,7 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                 case 33:
                     controller->transitionWeight = WEAPON_UPDATE_CLOAK_DURATION;
                     controller->phase = WEAPON_UPDATE_CLOAKING;
-                    if (racer->soundRacerIndex < g_nPhysicsRacerCount) {
+                    if (racer->soundRacerIndex < g_nRaceLocalPlayerCount) {
                         controller->soundEffectHandle =
                             QueueCallbackSoundEffect(WEAPON_SOUND_CLOAK,
                                                      HandleTrackedSourceSpatialSound,
@@ -1239,7 +1239,7 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
             controller->deploymentOffset[0] = 0;
             controller->deploymentOffset[1] = 0;
             controller->deploymentOffset[2] = 0;
-            if (racer->soundRacerIndex < g_nPhysicsRacerCount) {
+            if (racer->soundRacerIndex < g_nRaceLocalPlayerCount) {
                 PlayRacerSpatialSound((RacerPhysicsStateCandidate *)racer, WEAPON_SOUND_DETACHMENT);
             }
         }

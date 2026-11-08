@@ -9,7 +9,7 @@ void InitializeRaceSession(void) {
     s32 parameters;
 
     g_nLoadedRaceTrackIndex = g_sLiveGameSave.selectedTrackIndex;
-    g_nPhysicsRacerCount = g_sLiveGameSave.raceSetupLocalPlayerCount;
+    g_nRaceLocalPlayerCount = g_sLiveGameSave.raceSetupLocalPlayerCount;
     g_nCollisionRacerLimit = g_sLiveGameSave.raceSetupRacerCount;
     if (g_sPhysicsRaceConfiguration.mode == RACE_CONFIGURATION_SOLO_SCORE) {
         g_nChaseFormationEnabled = 1;
@@ -21,8 +21,8 @@ void InitializeRaceSession(void) {
     } else {
         g_nFinishDetectionDisabled = 1;
     }
-    g_nActiveRaceViewportCount = g_nPhysicsRacerCount;
-    if (g_nPhysicsRacerCount == 0) {
+    g_nActiveRaceViewportCount = g_nRaceLocalPlayerCount;
+    if (g_nRaceLocalPlayerCount == 0) {
         if (g_nDemoRaceSequenceIndex % RACE_SESSION_DEMO_TWO_VIEW_PERIOD != 0) {
             g_nActiveRaceViewportCount = 1;
         } else if (g_nDemoRaceSequenceIndex % RACE_SESSION_DEMO_FOUR_VIEW_PERIOD != 0) {
@@ -67,7 +67,7 @@ void InitializeRaceSession(void) {
     g_anUnrecoveredRaceResetState[1] = 0;
     g_flUnrecoveredRaceResetState = g_flInitialUnrecoveredRaceResetState;
     LoadLevelResources(g_nLoadedRaceTrackIndex);
-    for (index = 0; index < g_nPhysicsRacerCount; index++) {
+    for (index = 0; index < g_nRaceLocalPlayerCount; index++) {
         g_adRacerInputMappings[index] =
             ((DriverSaveProfileCandidate *)g_adActiveRaceEntrantProfiles[index])->bindings.actions;
     }
@@ -77,7 +77,7 @@ void InitializeRaceSession(void) {
     index = 0;
     while (index < g_nCollisionRacerLimit ||
            (index < RACE_SESSION_CHASE_RACER_CAPACITY && g_nChaseFormationEnabled)) {
-        if (index < g_nPhysicsRacerCount ||
+        if (index < g_nRaceLocalPlayerCount ||
             g_sPhysicsRaceConfiguration.mode == RACE_CONFIGURATION_ATTRACT) {
             parameters = g_adActiveRaceEntrantProfiles[index]->vehicleIndex;
             if (g_sPhysicsRaceConfiguration.mode == RACE_CONFIGURATION_ATTRACT) {
@@ -90,7 +90,7 @@ void InitializeRaceSession(void) {
                          RACE_SESSION_AI_PARAMETER_OFFSET;
             g_adRacerPhysicsStates[index].controlMode = RACER_CONTROL_AI;
             g_adRacerPhysicsStates[index].boostStrength =
-                g_adRaceAiBoostStrengths[index - g_nPhysicsRacerCount];
+                g_adRaceAiBoostStrengths[index - g_nRaceLocalPlayerCount];
         } else {
             parameters = RACE_SESSION_CHASE_PARAMETER_INDEX;
             g_adRacerPhysicsStates[index].controlMode = RACER_CONTROL_TRACK_MOTION;
@@ -120,7 +120,7 @@ void InitializeRaceSession(void) {
         InitializeRacerCamera(&g_adRaceViewportCameras[index], &g_adRacerPhysicsStates[index]);
     }
     ConfigureSplitScreenViewports();
-    for (index = 0; index < g_nCollisionRacerLimit - g_nPhysicsRacerCount; index++) {
+    for (index = 0; index < g_nCollisionRacerLimit - g_nRaceLocalPlayerCount; index++) {
         g_adAiControlInputs[index].button = 0;
         g_adAiControlInputs[index].stickX = 0;
         g_adAiControlInputs[index].stickY = 0;

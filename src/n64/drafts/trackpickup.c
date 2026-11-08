@@ -88,7 +88,7 @@ void UpdateTrackPickup(TrackPickupCandidate *object, SceneObject *previous) {
                 }
             }
         }
-        for (i = 0, racer = g_adRacerPhysicsStates; i < g_nPhysicsRacerCount; i++, racer++) {
+        for (i = 0, racer = g_adRacerPhysicsStates; i < g_nRaceLocalPlayerCount; i++, racer++) {
             if ((u32)racer->controlMode >= RACER_CONTROL_TRACK_MOTION) {
                 continue;
             }

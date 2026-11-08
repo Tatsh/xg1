@@ -237,7 +237,7 @@ void ProcessRacerWeaponControls(RacerPhysicsInput *input,
         case RACER_WEAPON_UNEQUIPPED:
             racer->weaponFireEvent = 0;
             if ((g_dwRacerInputOptions & RACER_WEAPON_RANDOM_REFILL_ENABLED) &&
-                racer->soundRacerIndex < g_nPhysicsRacerCount) {
+                racer->soundRacerIndex < g_nRaceLocalPlayerCount) {
                 SetRacerPendingWeapon((RacerState *)racer,
                                       g_anRandomRefillWeaponChoices[GenerateBoundedGameRandom(
                                           RACER_WEAPON_RANDOM_REFILL_CHOICES)]);

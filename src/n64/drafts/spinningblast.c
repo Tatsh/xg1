@@ -51,7 +51,7 @@ void RenderSpinningAreaBlast(RacerCameraState *camera, AreaExplosion *object, s3
         gSPLookAt(g_pAlternateDisplayListCursor++, &object->reflections[bufferIndex]);
         gSPDisplayList(g_pAlternateDisplayListCursor++, g_adAreaExplosionSetup);
         if (g_sPhysicsRaceConfiguration.mode != AREA_EXPLOSION_REDUCED_MODE &&
-            g_nPhysicsRacerCount < AREA_EXPLOSION_REDUCED_PLAYER_COUNT) {
+            g_nRaceLocalPlayerCount < AREA_EXPLOSION_REDUCED_PLAYER_COUNT) {
             BuildScaleMatrix4x4(
                 orientation, object->radius * 2, object->radius * 2, object->radius * 2);
             CopyMatrixWithAddedTranslation(orientation,
@@ -117,7 +117,7 @@ void RenderSpinningAreaBlast(RacerCameraState *camera, AreaExplosion *object, s3
                   &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
                   G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
         if (g_sPhysicsRaceConfiguration.mode != AREA_EXPLOSION_REDUCED_MODE &&
-            g_nPhysicsRacerCount < AREA_EXPLOSION_REDUCED_PLAYER_COUNT) {
+            g_nRaceLocalPlayerCount < AREA_EXPLOSION_REDUCED_PLAYER_COUNT) {
             opacity = (s32)((u32)object->shellOpacity * 2);
             if (opacity >= AREA_EXPLOSION_ALPHA_MAX + 1) {
                 opacity = AREA_EXPLOSION_ALPHA_MAX;

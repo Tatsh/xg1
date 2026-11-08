@@ -4,11 +4,11 @@
 #include "beamemitter.h"
 #include "collisiontrail.h"
 #include "gameoptions.h"
+#include "n64/drafts/projectilecreate.h"
 #include "pooledshots.h"
 #include "portal.h"
 #include "raceconfiguration.h"
 #include "racerimpact.h"
-#include "weaponprojectile.h"
 
 enum {
     RACER_SECONDARY_BEAM_EMITTER = 0,
@@ -75,13 +75,6 @@ void UpdateArticulatedWeaponMounts(struct RacerWeaponControllerCandidate *contro
 void UpdateHalfScaleWeaponMount(struct RacerWeaponControllerCandidate *controller);
 /** @ghidraAddress USA: 0x800d193c */
 void UpdateCompoundScaleWeaponMount(struct RacerWeaponControllerCandidate *controller);
-/** @ghidraAddress USA: 0x800c4dcc */
-RacerWeaponProjectileCandidate *
-CreateRacerWeaponProjectile(RacerPhysicsStateCandidate *racer,
-                            f32 position[3],
-                            ProjectileFormationPrefixCandidate *formation,
-                            s32 formationIndex,
-                            s32 requestSound);
 /** @ghidraAddress USA: 0x800c44b8 */
 void FireRacerSpreadVolley(RacerPhysicsStateCandidate *racer);
 /** @ghidraAddress USA: 0x800c46b0 */

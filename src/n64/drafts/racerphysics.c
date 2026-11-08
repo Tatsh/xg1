@@ -258,7 +258,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                         }
                     }
                     if (beatsRecord) {
-                        for (i = 0; i < g_nPhysicsRacerCount; ++i) {
+                        for (i = 0; i < g_nRaceLocalPlayerCount; ++i) {
                             for (j = 0; j < 3; ++j) {
                                 if (g_adRacerPhysicsStates[i].lapTicks[j] == -1 ||
                                     elapsed < g_adRacerPhysicsStates[i].lapTicks[j] ||
@@ -450,7 +450,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             proximityFactor -= proximity;
         }
     }
-    if (racer->trackProbe.racePosition != 1 && racerIndex >= g_nPhysicsRacerCount) {
+    if (racer->trackProbe.racePosition != 1 && racerIndex >= g_nRaceLocalPlayerCount) {
         other = &g_adRacerPhysicsStates
                     [g_anLapProgressRacerOrder[(racer->trackProbe.lapProgressOrderIndex + 1) %
                                                g_nCollisionRacerLimit]];
@@ -746,7 +746,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
     if (racer->boostStrength > 0) {
         racer->boostStrength = (f32)((f64)racer->boostStrength - g_dBoostDecayPerFrame);
         movementEffectMode = RACER_MOVEMENT_EFFECT_BOOST;
-        if (racer->soundRacerIndex < g_nPhysicsRacerCount && g_nSimulationTick % 3 == 0) {
+        if (racer->soundRacerIndex < g_nRaceLocalPlayerCount && g_nSimulationTick % 3 == 0) {
             RequestRacerControllerRumble(racer, 1, 2);
         }
     } else {
@@ -1062,11 +1062,11 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             racer->velocity[0] -= response[0] * longitudinalSpeed;
             racer->velocity[1] -= response[1] * longitudinalSpeed;
             racer->velocity[2] -= response[2] * longitudinalSpeed;
-            if (racer->soundRacerIndex < g_nPhysicsRacerCount) {
+            if (racer->soundRacerIndex < g_nRaceLocalPlayerCount) {
                 RequestRacerControllerRumble(racer, 2, 2);
             }
         } else if (racer->frontTrackContact.kind == 1 &&
-                   racer->soundRacerIndex < g_nPhysicsRacerCount) {
+                   racer->soundRacerIndex < g_nRaceLocalPlayerCount) {
             RequestRacerControllerRumble(racer, 2, 4);
         }
     } else {

@@ -369,6 +369,7 @@ preapproved
 preparedtext
 proceduralbackground
 progbits
+projectilecreate
 projectileformation
 projectilerender
 psyq

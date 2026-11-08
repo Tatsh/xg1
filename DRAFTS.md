@@ -17,7 +17,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 
 | Function                                                                           | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ---------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
-| [QueryTwoSidedCrossingsInTrackGrid](src/n64/drafts/twosidedgrid.c)                 | `0x800b12ec` | 94.23%              | 960            | 940            | No          |
+| [CreateRacerWeaponProjectile](src/n64/drafts/projectilecreate.c)                   | `0x800c4dcc` | 92.81%              | 948            | 932            | No          |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)    | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
 | [BuildDirectionUpOrientationMatrixF](src/common/drafts/orientationmatrix.c)        | `0x800560bc` | 93.55%              | 992            | 1048           | No          |
 | [InterpolateTrackAmbientColorAtPosition](src/n64/drafts/ambientcolor.c)            | `0x800a1d9c` | 99.86%              | 1116           | 1116           | No          |
@@ -156,6 +156,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderTrackTripwireTrap](src/n64/drafts/tripwirerender.c)                         | `0x800d37b0` | 99.52%              | 2112           | 2112           | No          |
 | [DrawTrackTurnDirectionIndicator](src/n64/drafts/turnindicator.c)                  | `0x800bad60` | 97.35%              | 1456           | 1456           | No          |
 | [TestTwoSidedTrackTriangleCrossings](src/n64/drafts/twosidedcollision.c)           | `0x800b090c` | 93.27%              | 2528           | 2556           | No          |
+| [QueryTwoSidedCrossingsInTrackGrid](src/n64/drafts/twosidedgrid.c)                 | `0x800b12ec` | 94.23%              | 960            | 940            | No          |
 | [RenderVehicleSelectionModelPreview](src/n64/drafts/vehiclepreview.c)              | `0x800e3b48` | 64.12%              | 8736           | 8700           | No          |
 | [UpdateVehicleSelectionScreen](src/n64/drafts/vehicleselectionupdate.c)            | `0x800e74b0` | 98.42%              | 1104           | 1104           | No          |
 | [RenderVisibleSceneObjects](src/n64/drafts/visiblescene.c)                         | `0x8009f690` | 99.50%              | 1320           | 1320           | No          |

@@ -60,7 +60,7 @@ void RenderAreaExplosionWithDebris(RacerCameraState *camera,
         gSPLookAt(g_pAlternateDisplayListCursor++, &object->reflections[bufferIndex]);
         gSPDisplayList(g_pAlternateDisplayListCursor++, g_adAreaExplosionSetup);
         if (g_sPhysicsRaceConfiguration.mode != AREA_EXPLOSION_REDUCED_MODE &&
-            g_nPhysicsRacerCount < AREA_EXPLOSION_REDUCED_PLAYER_COUNT) {
+            g_nRaceLocalPlayerCount < AREA_EXPLOSION_REDUCED_PLAYER_COUNT) {
             BuildScaleMatrix4x4(
                 orientation, object->radius * 2, object->radius * 2, object->radius * 2);
             CopyMatrixWithAddedTranslation(orientation,
@@ -128,7 +128,7 @@ void RenderAreaExplosionWithDebris(RacerCameraState *camera,
                   &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
                   G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
         if (g_sPhysicsRaceConfiguration.mode != AREA_EXPLOSION_REDUCED_MODE &&
-            g_nPhysicsRacerCount < AREA_EXPLOSION_REDUCED_PLAYER_COUNT) {
+            g_nRaceLocalPlayerCount < AREA_EXPLOSION_REDUCED_PLAYER_COUNT) {
             opacity = object->shellOpacity * 2;
             if (opacity >= AREA_EXPLOSION_ALPHA_MAX + 1) {
                 opacity = AREA_EXPLOSION_ALPHA_MAX;
@@ -191,7 +191,7 @@ void RenderAreaExplosionWithDebris(RacerCameraState *camera,
     }
     gSPEndDisplayList(g_pAlternateDisplayListCursor++);
     if (g_sPhysicsRaceConfiguration.mode != AREA_EXPLOSION_REDUCED_MODE &&
-        g_nPhysicsRacerCount < AREA_EXPLOSION_REDUCED_PLAYER_COUNT &&
+        g_nRaceLocalPlayerCount < AREA_EXPLOSION_REDUCED_PLAYER_COUNT &&
         object->debrisPhase != AREA_EXPLOSION_DEBRIS_FINISHED) {
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adAreaExplosionDebrisSetup);
         gSPClearGeometryMode(g_pGraphicsCommandWriteCursor++,

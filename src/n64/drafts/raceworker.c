@@ -288,7 +288,7 @@ void RunRaceSimulationWorkerThread(void *argument) {
                     finishCount = 0;
                     if (g_sPhysicsRaceConfiguration.mode == 4) {
                         for (g_nRaceSimulationRacerIndex = 0;
-                             g_nRaceSimulationRacerIndex < g_nPhysicsRacerCount;
+                             g_nRaceSimulationRacerIndex < g_nRaceLocalPlayerCount;
                              g_nRaceSimulationRacerIndex++) {
                             if (g_adRacerPhysicsStates[g_nRaceSimulationRacerIndex].finishState) {
                                 finishCount = 1;
@@ -300,7 +300,7 @@ void RunRaceSimulationWorkerThread(void *argument) {
                         }
                     } else if (g_nFinishDetectionDisabled) {
                         for (g_nRaceSimulationRacerIndex = 0;
-                             g_nRaceSimulationRacerIndex < g_nPhysicsRacerCount;
+                             g_nRaceSimulationRacerIndex < g_nRaceLocalPlayerCount;
                              g_nRaceSimulationRacerIndex++) {
                             if (g_adRacerPhysicsStates[g_nRaceSimulationRacerIndex].finishState) {
                                 finishCount += g_adRacerPhysicsStates[g_nRaceSimulationRacerIndex]
@@ -309,7 +309,7 @@ void RunRaceSimulationWorkerThread(void *argument) {
                                                g_nSimulationTick;
                             }
                         }
-                        if (finishCount >= g_nPhysicsRacerCount - 1) {
+                        if (finishCount >= g_nRaceLocalPlayerCount - 1) {
                             g_nRaceExitRequested = 1;
                         }
                     } else if (g_nFinishRecordCount > 0 &&
@@ -318,7 +318,7 @@ void RunRaceSimulationWorkerThread(void *argument) {
                                    (u32)g_nSimulationTick) {
                         finishCount = 1;
                         for (g_nRaceSimulationRacerIndex = 0;
-                             g_nRaceSimulationRacerIndex < g_nPhysicsRacerCount;
+                             g_nRaceSimulationRacerIndex < g_nRaceLocalPlayerCount;
                              g_nRaceSimulationRacerIndex++) {
                             finishCount &=
                                 -(g_adRacerPhysicsStates[g_nRaceSimulationRacerIndex].finishState !=
@@ -327,7 +327,7 @@ void RunRaceSimulationWorkerThread(void *argument) {
                         if (finishCount) {
                             g_nRaceExitRequested = 1;
                         }
-                        if (g_nPhysicsRacerCount < g_nCollisionRacerLimit) {
+                        if (g_nRaceLocalPlayerCount < g_nCollisionRacerLimit) {
                             finishCount = 0;
                             for (g_nRaceSimulationRacerIndex = 0;
                                  g_nRaceSimulationRacerIndex < g_nCollisionRacerLimit;
@@ -352,7 +352,7 @@ void RunRaceSimulationWorkerThread(void *argument) {
                 SetGeneralSoundEffectVolumeScale((s32)(g_nConfiguredSoundEffectVolume * audioFade));
             }
             for (g_nRaceSimulationRacerIndex = 0;
-                 g_nRaceSimulationRacerIndex < g_nPhysicsRacerCount;
+                 g_nRaceSimulationRacerIndex < g_nRaceLocalPlayerCount;
                  g_nRaceSimulationRacerIndex++) {
                 if (g_nRaceSimulationRacerIndex == g_nPauseOwnerRacerIndex) {
                     previousStickY = g_anRacerPreviousStickY[g_nRaceSimulationRacerIndex];
