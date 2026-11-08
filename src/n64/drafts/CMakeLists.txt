@@ -123,6 +123,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   lzhufbyte.c
   modecategory.c
   modeselection.c
+  racemodeitem.c
   opponentmarkers.c
   orderedanimation.c
   pickupqueue.c

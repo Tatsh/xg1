@@ -364,6 +364,7 @@ pylock
 raceconfiguration
 racehud
 raceinit
+racemodeitem
 racemodeselection
 raceprogressstrip
 racerai

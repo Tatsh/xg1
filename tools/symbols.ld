@@ -290,6 +290,7 @@ g_wPostRaceResultsSpriteHandle = 0x8017AB3C;
 g_anSineQuarterWave = 0x80099DB8;
 g_adRaceModeSelectionMenuEntries = 0x8010C4D4;
 g_abRaceModeCategories = 0x8010C4B4;
+g_abRaceModeItemPositions = 0x8010C4C4;
 g_sGameOptionsScreen = 0x80096824;
 g_nRaceModeTitleYFixed16 = 0x8017A9CC;
 g_nRaceModeSelectionFrame = 0x8017A9D0;
