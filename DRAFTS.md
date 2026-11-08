@@ -144,6 +144,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderVehicleSelectionModelPreview](src/n64/drafts/vehiclepreview.c)              | `0x800e3b48` | 64.12%              | 8736           | 8700           | No          |
 | [UpdateVehicleSelectionScreen](src/n64/drafts/vehicleselectionupdate.c)            | `0x800e74b0` | 98.42%              | 1104           | 1104           | No          |
 | [RenderVisibleSceneObjects](src/n64/drafts/visiblescene.c)                         | `0x8009f690` | 99.50%              | 1320           | 1320           | No          |
+| [UpdateWavingPanelOscillators](src/n64/drafts/wavingoscillators.c)                 | `0x800fcb88` | 92.24%              | 1028           | 1032           | No          |
 | [RenderWavingPanelMesh](src/n64/drafts/wavingpanelmesh.c)                          | `0x800fcf8c` | 92.13%              | 1792           | 1772           | No          |
 | [ProcessRacerWeaponControls](src/n64/drafts/weaponcontrols.c)                      | `0x800b6320` | 95.88%              | 1904           | 1904           | No          |
 | [UpdateRacerWeaponProjectile](src/n64/drafts/weaponprojectile.c)                   | `0x800c5180` | 90.75%              | 3612           | 3572           | No          |

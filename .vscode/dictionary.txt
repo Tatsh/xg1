@@ -630,6 +630,7 @@ voicequeue
 voicevolume
 wavetable
 wavingartwork
+wavingoscillators
 wavingpanelmesh
 weaponcontroller
 weaponcontrols

@@ -207,5 +207,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   weaponrender.c
   weaponupdate.c
   wavingpanelmesh.c
+  wavingoscillators.c
   weaponprojectile.c
   wideracehud.c)
