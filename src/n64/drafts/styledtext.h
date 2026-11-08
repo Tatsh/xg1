@@ -70,7 +70,7 @@ extern s16 g_nFontRegionWidth;
  */
 extern s16 g_nFontRegionHeight;
 /**
- * Text layout flags; bits one and two select horizontal alignment.
+ * Text layout flags; bit zero enables wrapping and bits one and two select alignment.
  * @ghidraAddress USA: 0x80175f38
  */
 extern u8 g_bFontLayoutFlags;
@@ -92,6 +92,24 @@ extern u8 g_bFontLayoutFlags;
  * @ghidraAddress USA: 0x80063820
  */
 void RenderPreparedTextLine(Gfx **displayList, PreparedFontGlyph *glyphs, s32 justify);
+/**
+ * Emit wrapped lines and compact records remaining on the current line.
+ * Wrapping requires FONT_LAYOUT_WRAP. Prefer the last missing-glyph record as a word break,
+ * discarding that record; when its prefix occupies less than half the region width, choose
+ * the longest fitting character prefix instead. Emitted prefixes permit justified alignment.
+ * A word prefix can exceed the region width; only character fallback searches for a fit.
+ * Reset cursor X to the region origin and advance Y by line spacing, capped above at 255.
+ * Width excludes trailing character spacing. The prepared count describes the unrendered suffix
+ * on return. A line already fitting the region is retained without rendering.
+ * @param displayList Writable display-list cursor forwarded to the prepared-line renderer.
+ * @param glyphs Writable records for the complete current count; compaction may overlap.
+ * @pre Count is at most 32767 and indexes readable records. Region width is positive and each
+ * individual record fits. The renderer clears the emitted count. Font state and rendering
+ * storage are initialised. Integer width arithmetic and coordinate additions are representable.
+ * A single record wider than the region can cause the original loop to make no progress.
+ * @ghidraAddress USA: 0x80063e78
+ */
+void WrapPreparedTextLine(Gfx **displayList, PreparedFontGlyph *glyphs);
 /**
  * Resolve a 16-bit string into a prepared line with wrapping and explicit line breaks.
  *

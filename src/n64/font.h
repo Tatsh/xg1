@@ -13,6 +13,8 @@
 #define FONT_MAX_SHADOW_OFFSET 3
 /** Layout flag value selecting left alignment. */
 #define FONT_ALIGN_LEFT 2
+/** Layout flag enabling automatic wrapping of prepared text. */
+#define FONT_LAYOUT_WRAP 1
 /** Layout flag value selecting right alignment. */
 #define FONT_ALIGN_RIGHT 4
 /** Layout flag value selecting centred alignment. */

@@ -141,6 +141,7 @@ xg1_add_sn64_sources(xg1_n64
   gamesavewrite.c
   matrixmultiply.c
   matrixpack.c
+  textwrap.c
   pooledshots.c
   weapondisplacement.c
   pathframe.c)

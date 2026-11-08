@@ -563,6 +563,7 @@ textracehud
 texturequad
 texturescroll
 textureutil
+textwrap
 timerservicesinit
 tlnext
 tlut

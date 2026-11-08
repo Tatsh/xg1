@@ -938,6 +938,9 @@
   "src/n64/textureutil.c": {
     "GetTextureDimensionPowerOfTwoExponent": "0x8004f8a8"
   },
+  "src/n64/textwrap.c": {
+    "WrapPreparedTextLine": "0x80063e78"
+  },
   "src/n64/tournamentbracket.c": {
     "AdvanceTournamentRosterEntrantCount": "0x800f4760",
     "CollectTournamentBracketLeafEntrants": "0x800f22a0",
