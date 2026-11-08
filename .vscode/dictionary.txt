@@ -629,6 +629,7 @@ trackpickupload
 trackpickuprender
 trackrecordpreview
 trackselection
+trackselectionrender
 trackselectionupdate
 transitionpattern
 translatef

@@ -988,6 +988,9 @@
   "src/n64/trackselection.c": {
     "ReleaseTrackSelectionMenu": "0x800df938"
   },
+  "src/n64/trackselectionrender.c": {
+    "RenderTrackSelectionMenu": "0x800e03c8"
+  },
   "src/n64/triangleparticles.c": {
     "RenderRacerTriangleParticles": "0x80101298"
   },
