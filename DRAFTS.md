@@ -113,6 +113,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderSpinningAreaBlast](src/n64/drafts/spinningblast.c)                          | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
 | [RenderAnimatedSpriteParticles](src/n64/drafts/spriteparticles.c)                  | `0x80102500` | 98.73%              | 1400           | 1400           | No          |
 | [RenderFormattedStyledText](src/n64/drafts/styledtext.c)                           | `0x80064404` | 92.24%              | 1764           | 1740           | No          |
+| [RenderSwayingTrackProp](src/n64/drafts/swayproprender.c)                          | `0x80103a6c` | 91.54%              | 1036           | 1020           | No          |
 | [QuerySweptTrackCollision](src/n64/drafts/sweptcollision.c)                        | `0x800af5a4` | 76.14%              | 1392           | 1388           | No          |
 | [RenderTallSplitRaceHud](src/n64/drafts/tallracehud.c)                             | `0x800c0e14` | 93.89%              | 1832           | 1828           | No          |
 | [HandleTextEntryCharacterKey](src/n64/drafts/textentrycharacter.c)                 | `0x800dc1d8` | 97.43%              | 1356           | 1352           | No          |

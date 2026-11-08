@@ -539,6 +539,7 @@ styledtext
 subalign
 sumcalc
 sustrel
+swayproprender
 sweptcollision
 syms
 symtab
