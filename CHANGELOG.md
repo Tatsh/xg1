@@ -4,6 +4,7 @@
 
 ### Added
 
+- Complete level relocation draft with triangle delta expansion and collision-normal generation.
 - Exact 924-byte surface-aligned rotating beam constructor and its verified parameters.
 - Exact 468-byte `alLoadParam` for wave installation, decoder setup, and filter resets.
 - Reconstructed printf parser and field-helper drafts with complete N64 field-state declarations.

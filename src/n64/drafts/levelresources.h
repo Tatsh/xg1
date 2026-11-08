@@ -166,15 +166,6 @@ extern u8 g_abLevelDefaultTexturePixels[512];
 extern u16 g_awLevelDefaultPalette[LEVEL_DEFAULT_PALETTE_COLORS];
 
 /**
- * Relocate encoded level pointers against their decompressed allocation.
- * @param dataRoot Writable full original root, not merely its recovered C prefix.
- * @param assetBase Base of the complete decompressed metadata allocation.
- * @pre Encoded offsets and table counts address valid storage within the allocation.
- * @ghidraAddress USA: 0x8004f498
- */
-void RelocateLevelPointers(void *dataRoot, void *assetBase);
-
-/**
  * Load level metadata, decode geometry, and publish relocated runtime resources.
  * @param levelIndex Valid index in the primary and secondary ROM resource tables.
  * @return Work-heap cursor after the level allocations and generated graphics storage.

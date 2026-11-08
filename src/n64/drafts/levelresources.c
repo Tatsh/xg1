@@ -3,6 +3,7 @@
 #include "lzhuf.h"
 #include "memory.h"
 #include "n64/breakpoint.h"
+#include "n64/drafts/levelrelocate.h"
 #include "n64/romdma.h"
 #include "resource.h"
 #include "textureutil.h"
@@ -420,6 +421,6 @@ void *LoadLevelResources(s32 levelIndex) {
     DrainResourceStreamTransfers();
     AllocateMainResourceArena((u8 *)cursor - (u8 *)displayLists);
     g_pLevelRuntime = level;
-    RelocateLevelPointers(level->dataRoot, levelData);
+    RelocateLevelPointers((LevelRelocationRootPrefix *)level->dataRoot, levelData);
     return GetWorkHeapCursor();
 }

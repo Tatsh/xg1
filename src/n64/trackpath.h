@@ -5,15 +5,15 @@
 
 /**
  * N64 path node of 28 bytes used by frame interpolation and branch traversal.
+ * Natural N64 alignment is four bytes.
  * Consecutive nodes define forward segments. Branch links can select alternate nodes or
  * terminate traversal. Width bytes are scaled when an interpolated frame is calculated.
- * The interpretation of attributeIndex remains provisional.
  */
 typedef struct {
     s32 position[3];      /*!< Integer world coordinates of the node. */
     s16 upVector[3];      /*!< Packed orientation components scaled during frame interpolation. */
     u16 progress;         /*!< Within-lap progress; zero identifies the lap boundary. */
-    u16 attributeIndex;   /*!< Word at 0x14 whose attribute-index interpretation is unfinished. */
+    u16 attributeIndex;   /*!< Index of a sixteen-byte path-attribute weight record. */
     u16 branchAttributes; /*!< Transition flags and branch discriminator above bit ten. */
     u16 branchLink;       /*!< Alternate node or marked link; 0xffff terminates traversal. */
     u8 negativeSideWidth; /*!< Packed width decoded into the negative-side corridor bound. */

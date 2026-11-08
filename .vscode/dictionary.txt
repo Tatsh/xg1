@@ -219,6 +219,7 @@ leodiskinit
 leointerrupt
 leoresume
 levelgeometry
+levelrelocate
 levelresources
 lhuf
 libc
