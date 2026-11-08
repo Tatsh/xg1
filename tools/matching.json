@@ -888,6 +888,9 @@
   "src/n64/sceneanimation.c": {
     "PlaySceneAnimationSoundEvent": "0x800f8a50"
   },
+  "src/n64/sceneemitterupdate.c": {
+    "UpdateEightParticleSceneEmitter": "0x800b27f8"
+  },
   "src/n64/scenehooks.c": {
     "SkipCameraFacingBillboardUpdate": "0x801019f4",
     "SkipSceneAnimationSlotReuseCleanup": "0x800f8a48",

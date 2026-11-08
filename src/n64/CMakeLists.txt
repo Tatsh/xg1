@@ -145,6 +145,7 @@ xg1_add_sn64_sources(xg1_n64
   countdownsprite.c
   multipartmodel.c
   spriteparticleupdate.c
+  sceneemitterupdate.c
   gamesavewrite.c
   matrixmultiply.c
   matrixpack.c

@@ -4,6 +4,7 @@
 
 ### Added
 
+- Exact 916-byte eight-particle emitter updater with wrapped phase counters and shared drift.
 - Position and target frame draft with verified axis conventions and fixed-matrix composition.
 - Complete level relocation draft with triangle delta expansion and collision-normal generation.
 - Exact 924-byte surface-aligned rotating beam constructor and its verified parameters.

@@ -466,6 +466,7 @@ scatteredtile
 sceneanimation
 scenebillboard
 sceneemitter
+sceneemitterupdate
 scenehooks
 sceneplaylist
 sceneplaylistrelease
