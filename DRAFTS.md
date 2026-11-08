@@ -178,7 +178,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CalculateEnvelopeRateFixed16](src/n64/libultra/drafts/audio/envmixer.c)           | `0x80086cd4` | 80.60%              | 464            | 428            | No          |
 | [ScaleEnvelopeGainForSamples](src/n64/libultra/drafts/audio/envmixer.c)            | `0x8008713c` | 100.00%             | 176            | 176            | Yes         |
 | [alEnvmixerPull](src/n64/libultra/drafts/audio/envmixer.c)                         | `0x800871ec` | 91.42%              | 1352           | 1356           | No          |
-| [alRaw16Pull](src/n64/libultra/drafts/audio/raw16.c)                               | `0x80086054` | 84.02%              | 940            | 948            | No          |
+| [alRaw16Pull](src/n64/libultra/drafts/audio/raw16.c)                               | `0x80086054` | 84.43%              | 940            | 944            | No          |
 | [HandleStandardSequenceMidiMessage](src/n64/libultra/drafts/audio/seqmidimsg.c)    | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |
 | [HandleStandardSequencePlayerEvents](src/n64/libultra/drafts/audio/seqmidimsg.c)   | `0x8008360c` | 92.01%              | 1572           | 1556           | No          |
 | [HandleSoundPlayerEvent](src/n64/libultra/drafts/audio/sndplayer.c)                | `0x800845d4` | 100.00%             | 8              | 8              | Yes         |
