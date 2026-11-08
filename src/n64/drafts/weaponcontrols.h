@@ -4,6 +4,7 @@
 #include "beamemitter.h"
 #include "collisiontrail.h"
 #include "gameoptions.h"
+#include "n64/articulatedmounts.h"
 #include "n64/drafts/projectilecreate.h"
 #include "pooledshots.h"
 #include "portal.h"
@@ -69,8 +70,6 @@ extern s32 g_anRandomRefillWeaponChoices[RACER_WEAPON_RANDOM_REFILL_CHOICES];
 
 /** @ghidraAddress USA: 0x800b6168 */
 void PlayRacerWeaponSound(RacerPhysicsStateCandidate *racer, s32 sound);
-/** @ghidraAddress USA: 0x800d1474 */
-void UpdateArticulatedWeaponMounts(struct RacerWeaponControllerCandidate *controller);
 /** @ghidraAddress USA: 0x800d17e8 */
 void UpdateHalfScaleWeaponMount(struct RacerWeaponControllerCandidate *controller);
 /** @ghidraAddress USA: 0x800d193c */

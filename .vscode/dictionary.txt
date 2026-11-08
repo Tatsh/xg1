@@ -19,6 +19,7 @@ apfn
 areaexplosion
 areaexplosionupdate
 argn
+articulatedmounts
 artworkpanel
 artworkwidget
 asic

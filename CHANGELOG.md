@@ -4,6 +4,7 @@
 
 ### Added
 
+- Exact 884-byte articulated weapon mount updater with two-sided hinge composition.
 - Streaming LZSS decoder draft with DMA prefetch and the original output-limit behaviour.
 - Exact 896-byte weapon HUD renderer with transition fades and activity tint.
 - Complete byte checks for compiler-generated read-only sections and relocated jump tables.

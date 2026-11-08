@@ -126,6 +126,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_sn64_sources(xg1_n64
+  articulatedmounts.c
   pakdialogframe.c
   orientedquad.c
   triangleparticles.c
