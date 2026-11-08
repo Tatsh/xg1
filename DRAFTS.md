@@ -85,6 +85,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                           | `0x8006b1ac` | 90.03%              | 9848           | 9844           | No          |
 | [RunRaceSimulationWorkerThread](src/n64/drafts/raceworker.c)                       | `0x800524e8` | 92.64%              | 5108           | 5060           | No          |
 | [DrawRearRacerRadar](src/n64/drafts/rearradar.c)                                   | `0x800bde7c` | 90.12%              | 1696           | 1692           | No          |
+| [RenderResultNotificationPresentation](src/n64/drafts/resultnotification.c)        | `0x800ee7fc` | 94.01%              | 1096           | 1112           | No          |
 | [DrawAnimatedResultsCell](src/n64/drafts/resultscell.c)                            | `0x800eb0e0` | 90.17%              | 2112           | 2072           | No          |
 | [InitializePostRaceResultsScreen](src/n64/drafts/resultsinit.c)                    | `0x800e87bc` | 94.91%              | 6188           | 6220           | No          |
 | [RenderRotatingResultsModelPreview](src/n64/drafts/resultsmodel.c)                 | `0x800eb970` | 99.67%              | 2476           | 2476           | No          |

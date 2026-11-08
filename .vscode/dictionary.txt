@@ -397,6 +397,7 @@ resetglobalintmask
 resetperfchanstate
 resourceinit
 respawn
+resultnotification
 resultscell
 resultsinit
 resultsmodel
@@ -583,6 +584,7 @@ ucode
 udvare
 ultratypes
 unaccessed
+unclamped
 unistd
 unmapvoice
 unmodelled

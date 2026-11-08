@@ -1,4 +1,8 @@
 PROVIDE(g_qwFramebufferScatterSeed = 0x8017abf0);
+PROVIDE(g_nResultNotificationTextFullyVisible = 0x8017abdc);
+PROVIDE(g_szResultNotificationHeadingFormat = 0x8009e8c0);
+PROVIDE(g_szResultNotificationMessageStyle = 0x8009e8c8);
+PROVIDE(g_szResultNotificationCharacterFormat = 0x8009e8d0);
 PROVIDE(g_flPortalWavePositiveImpulse = 0x8009deec);
 PROVIDE(g_flPortalWaveNegativeImpulse = 0x8009def0);
 PROVIDE(g_flPortalWaveNeighborImpulseScale = 0x8009def4);
