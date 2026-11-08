@@ -434,6 +434,7 @@ rodata
 romdma
 rotaterpy
 rotatingbeam
+rotatingbeamupdate
 rpyf
 rsdelta
 rsgain
