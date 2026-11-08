@@ -1118,3 +1118,6 @@ PROVIDE(RenderTrackPortalEndpoint = 0x800d6870);
 PROVIDE(g_dTrackPortalWidthScale = 0x8009ddd0);
 PROVIDE(g_dTrackPortalDestinationWidthScale = 0x8009ddd8);
 PROVIDE(g_flTrackPortalInitialOpeningWeight = 0x8009dde0);
+PROVIDE(g_dTrackFlashSquaredClipScale = 0x8009f0f8);
+PROVIDE(g_flTrackFlashNoDistance = 0x8009f104);
+PROVIDE(g_adIntermittentTrackFlashDisplayList = 0x8010e108);

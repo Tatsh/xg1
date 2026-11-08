@@ -157,6 +157,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderTournamentRosterScreen](src/n64/drafts/tournamentrosterrender.c)            | `0x800f2dcc` | 92.66%              | 1472           | 1484           | No          |
 | [HandleTrackCategoryMenuItem](src/n64/drafts/trackcategory.c)                      | `0x800e1654` | 92.47%              | 1448           | 1452           | No          |
 | [TraverseTrackCollisionGeometry](src/n64/drafts/trackcollisiongeometry.c)          | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
+| [RenderIntermittentTrackFlash](src/n64/drafts/trackflashrender.c)                  | `0x80100c4c` | 100.00%             | 856            | 856            | Yes         |
 | [InterpolateTrackFogAtCamera](src/n64/drafts/trackfog.c)                           | `0x800a2244` | 99.78%              | 1092           | 1092           | No          |
 | [HandleTrackSelectionItem](src/n64/drafts/trackitem.c)                             | `0x800e1bfc` | 99.97%              | 1264           | 1264           | No          |
 | [IntegrateRacerTrackConstrainedMotion](src/n64/drafts/trackmotion.c)               | `0x800ac38c` | 99.83%              | 2060           | 2060           | No          |

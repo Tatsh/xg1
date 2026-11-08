@@ -29,8 +29,9 @@ typedef struct {
     s32 racerLabelVisibleTicks[RACER_CAMERA_LABEL_CAPACITY]; /*!< Label visibility counters. */
     s32 racerLabelHiddenTicks[RACER_CAMERA_LABEL_CAPACITY];  /*!< Label rearm counters. */
     u8 racerLabelOpacity[RACER_CAMERA_LABEL_CAPACITY]; /*!< Label alpha values, normally 0..192. */
-    u8 unrecoveredLabelTail[8]; /*!< Unfinished declarations at 0x12c..0x133, not proven padding. */
-    s32 fogWhiteness;           /*!< Fog-colour interpolation weight towards white. */
+    s32 trackedFlashIdentifier; /*!< Selected intermittent-flash identifier, or negative one. */
+    f32 trackedFlashDistanceSquared; /*!< Eye-to-selected-flash distance in squared world units. */
+    s32 fogWhiteness;                /*!< Fog-colour interpolation weight towards white. */
     u8 unrecoveredFieldOfViewState[0xc]; /*!< Unfinished declarations at 0x138..0x143. */
     f32 speedFieldOfViewScale; /*!< Speed/boost response multiplier for the field of view. */
     TrackPathProbeCandidate pathTracking; /*!< Camera branch and track-frame samples at 0x148. */

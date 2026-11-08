@@ -4,6 +4,7 @@
 
 ### Added
 
+- Byte-exact intermittent flash renderer draft and recovered camera flash-selection fields.
 - Linked track portal loader draft with paired endpoints and allocation-failure behaviour.
 - Area-explosion constructor draft with family-specific damage and ten-piece debris initialization.
 - Controller Pak save-loader draft with checksum validation and a corrected byte-count callback.

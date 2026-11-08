@@ -699,6 +699,11 @@
     "function": "TraverseTrackCollisionGeometry",
     "rodata_address": "0x8009c1d8"
   },
+  "src/n64/drafts/trackflashrender.c": {
+    "address": "0x80100c4c",
+    "function": "RenderIntermittentTrackFlash",
+    "rodata_address": "0x8009f100"
+  },
   "src/n64/drafts/trackfog.c": {
     "address": "0x800a2244",
     "function": "InterpolateTrackFogAtCamera",
