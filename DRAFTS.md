@@ -17,7 +17,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 
 | Function                                                                           | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ---------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
-| [UpdateTrackGuidedAreaProjectile](src/n64/drafts/guidedprojectileupdate.c)         | `0x800fe6f4` | 91.57%              | 944            | 928            | No          |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)    | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
 | [BuildDirectionUpOrientationMatrixF](src/common/drafts/orientationmatrix.c)        | `0x800560bc` | 93.55%              | 992            | 1048           | No          |
 | [InterpolateTrackAmbientColorAtPosition](src/n64/drafts/ambientcolor.c)            | `0x800a1d9c` | 99.86%              | 1116           | 1116           | No          |
@@ -54,6 +53,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderFullViewportRaceHud](src/n64/drafts/fullracehud.c)                          | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |
 | [DeserializeGameSave](src/n64/drafts/gamesaveread.c)                               | `0x80067710` | 97.81%              | 3152           | 3160           | No          |
 | [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                             | `0x80053978` | 91.57%              | 3308           | 3332           | No          |
+| [UpdateTrackGuidedAreaProjectile](src/n64/drafts/guidedprojectileupdate.c)         | `0x800fe6f4` | 91.57%              | 944            | 928            | No          |
 | [DrawAlternatingHingedStripWipe](src/n64/drafts/hingedstripwipe.c)                 | `0x80060218` | 98.42%              | 1292           | 1288           | No          |
 | [RenderLensFlareGhostSprite](src/n64/drafts/lensflareghost.c)                      | `0x800ff45c` | 98.46%              | 1328           | 1324           | No          |
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                   | `0x800ff98c` | 91.09%              | 2812           | 2720           | No          |
@@ -178,6 +178,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CalculateEnvelopeRateFixed16](src/n64/libultra/drafts/audio/envmixer.c)           | `0x80086cd4` | 80.60%              | 464            | 428            | No          |
 | [ScaleEnvelopeGainForSamples](src/n64/libultra/drafts/audio/envmixer.c)            | `0x8008713c` | 100.00%             | 176            | 176            | Yes         |
 | [alEnvmixerPull](src/n64/libultra/drafts/audio/envmixer.c)                         | `0x800871ec` | 91.42%              | 1352           | 1356           | No          |
+| [alRaw16Pull](src/n64/libultra/drafts/audio/raw16.c)                               | `0x80086054` | 84.02%              | 940            | 948            | No          |
 | [HandleStandardSequenceMidiMessage](src/n64/libultra/drafts/audio/seqmidimsg.c)    | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |
 | [HandleStandardSequencePlayerEvents](src/n64/libultra/drafts/audio/seqmidimsg.c)   | `0x8008360c` | 92.01%              | 1572           | 1556           | No          |
 | [HandleSoundPlayerEvent](src/n64/libultra/drafts/audio/sndplayer.c)                | `0x800845d4` | 100.00%             | 8              | 8              | Yes         |
