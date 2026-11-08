@@ -74,6 +74,7 @@ set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(spatialsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(speedometer.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(litparticleupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   target_sources(xg1_n64 PRIVATE racermodeldata.c vehiclepreviewdata.c)
 endif()
 
@@ -136,6 +137,7 @@ xg1_add_sn64_sources(xg1_n64
   healthgauge.c
   racemoderender.c
   chaseformationinit.c
+  litparticleupdate.c
   menuworker.c
   splitscreen.c
   recoveryportal.c

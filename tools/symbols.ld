@@ -3,6 +3,7 @@ g_sLiveGameSave = 0x801676E0;
 g_adRacerPhysicsStates = 0x80163130;
 g_nCollisionRacerLimit = 0x80095340;
 g_flChaseFormationInitialTargetGap = 0x8009BE44;
+g_nLoadedRaceTrackIndex = 0x80095688;
 g_sSavedGameState = 0x80176080;
 g_sRacerShotPool = 0x801827D8;
 g_nSceneMatrixCount = 0x801755A4;
@@ -403,6 +404,9 @@ PROVIDE(g_pDiskInterruptHandle = 0x80161E9C);
 g_pRegisteredPiHandleList = 0x8009B7F4;
 
 SECTIONS {
+  .rdata.litparticleupdate 0x8009F1B4 : SUBALIGN(4) {
+    *litparticleupdate.c.obj(.rdata)
+  }
   .rdata.chaseformationinit 0x8009BE48 : SUBALIGN(8) {
     *chaseformationinit.c.obj(.rdata)
   }
@@ -465,6 +469,8 @@ SECTIONS {
   }
 }
 
+ASSERT(SIZEOF(.rdata.litparticleupdate) == 0 || SIZEOF(.rdata.litparticleupdate) == 20,
+       "Lit particle updater literal section extent differs");
 ASSERT(SIZEOF(.rdata.chaseformationinit) == 0 || SIZEOF(.rdata.chaseformationinit) == 120,
        "Chase formation initialiser literal section extent differs");
 ASSERT(SIZEOF(.rdata.racemoderender) == 0 || SIZEOF(.rdata.racemoderender) == 9,

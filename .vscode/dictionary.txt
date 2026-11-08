@@ -222,6 +222,7 @@ libdragon
 libultra
 libyaml
 litob
+litparticleupdate
 lldiv
 loadadpcm
 loadnew
@@ -414,6 +415,7 @@ resetglobalintmask
 resetperfchanstate
 resourceinit
 respawn
+respawning
 resultnotification
 resultscell
 resultsinit

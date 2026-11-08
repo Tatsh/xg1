@@ -690,6 +690,9 @@
   "src/n64/lighting.c": {
     "InitializeSevenDirectionalLights": "0x8004e420"
   },
+  "src/n64/litparticleupdate.c": {
+    "UpdateLitTrackParticles": "0x80102d18"
+  },
   "src/n64/localization.c": {
     "ResolveLocalizedMenuText": "0x8005d840"
   },
