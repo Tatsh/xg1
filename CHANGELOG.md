@@ -4,6 +4,7 @@
 
 ### Added
 
+- Byte-exact scene-stream draft with a verified terminator and recovered constructor interfaces.
 - Exact 800-byte SDK inode-table transfer with mirror synchronisation and recovery behaviour.
 - Scattered screen-wipe draft with diagonal random trajectories and forty-eight tile matrices.
 - Font lookup draft with complete database types, strike selection, and recursive fallbacks.

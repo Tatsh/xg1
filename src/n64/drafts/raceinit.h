@@ -80,7 +80,21 @@ extern const u8 g_abRaceMarkerBlue[];
 
 /** @ghidraAddress USA: 0x8004e1f0 */
 void ResetIndexedObjectPointerCache(void);
-/** @ghidraAddress USA: 0x8009f310 */
+/** Allocate a scene-list sentinel and dispatch the supplied tagged object stream.
+ * Allocation failure clears the root pointer without resetting the frame counter.
+ * Successful allocation resets the counter and initialises only the sentinel callbacks,
+ * successor, deferred list, and flags. A null stream returns before pool initialisation.
+ * A nonnull stream prepares membrane/heat pools and, in solo-score mode, reusable pickups.
+ * Constructors return byte advances; their allocation failures do not stop dispatch.
+ * Tag four repeats without advancing. An unhandled tag terminates dispatch, followed by
+ * initialisation of horizontal drift, combat effects, racer shots, and reusable flares.
+ * @param stream Readable tagged records, or null to create only the sentinel.
+ * @pre Nonnull streams eventually terminate with an unhandled tag and each consumed record
+ * meets its constructor's requirements. Tag four and zero constructor advances stall.
+ * Shared resources and the main arena are initialised. The sentinel allocation is forty
+ * bytes; its inherited scene word and final word remain unfinished and are not padding.
+ * @ghidraAddress USA: 0x8009f310
+ */
 void LoadSceneObjectStream(const void *stream);
 /** @ghidraAddress USA: 0x8004eca0 */
 void InitializeRacerCamera(RaceViewportCameraCandidate *camera, RacerPhysicsStateCandidate *racer);

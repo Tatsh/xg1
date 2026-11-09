@@ -584,6 +584,11 @@
     "function": "RenderEightParticleSceneEmitter",
     "rodata_address": "0x8009c218"
   },
+  "src/n64/drafts/sceneobjectload.c": {
+    "address": "0x8009f310",
+    "function": "LoadSceneObjectStream",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/scheduledanimationload.c": {
     "address": "0x800fb668",
     "function": "LoadScheduledSceneAnimationSequences",

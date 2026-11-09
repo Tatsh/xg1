@@ -501,6 +501,7 @@ scenebillboard
 sceneemitter
 sceneemitterupdate
 scenehooks
+sceneobjectload
 sceneplaylist
 sceneplaylistrelease
 scheduledanimationload
