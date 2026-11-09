@@ -122,6 +122,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawRaceStartCountdown](src/n64/drafts/racecountdown.c)                              | `0x800bcd5c` | 93.31%              | 732            | 720            | No          |
 | [RenderRaceHudForViewportLayout](src/n64/drafts/racehud.c)                            | `0x8006dc64` | 94.47%              | 5388           | 5308           | No          |
 | [InitializeRaceSession](src/n64/drafts/raceinit.c)                                    | `0x80051c28` | 91.20%              | 2240           | 2216           | No          |
+| [PrepareRaceInterfaceTextAndCheats](src/n64/drafts/raceinterface.c)                   | `0x8005bdd0` | 98.63%              | 728            | 728            | No          |
 | [HandleRaceModeMenuItem](src/n64/drafts/racemodeitem.c)                               | `0x800df004` | 93.74%              | 1044           | 1024           | No          |
 | [DrawRaceProgressStrip](src/n64/drafts/raceprogressstrip.c)                           | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
 | [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                      | `0x800acca4` | 90.01%              | 6472           | 6508           | No          |

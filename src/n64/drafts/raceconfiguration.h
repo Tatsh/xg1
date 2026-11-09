@@ -3,6 +3,7 @@
 
 #include "gamesaveread.h"
 #include "menu.h"
+#include "n64/drafts/raceinterface.h"
 #include "tournamentbracket.h"
 #include "trackselection.h"
 
@@ -85,15 +86,6 @@ extern s32 g_nDemoRaceSequenceIndex;
  * @ghidraAddress USA: 0x80068c7c
  */
 void AdvanceRaceModeStage(void);
-/**
- * Clear menu focus, select demo/input options, and prepare localised race-interface text.
- * @param demo Nonzero for attract preparation; zero uses the configured interactive options.
- * @pre Localisation tables and destination text buffers are initialised, and translated
- * strings fit those buffers. Race and cheat configuration globals are valid.
- * @ghidraAddress USA: 0x8005bdd0
- */
-void PrepareRaceInterfaceTextAndCheats(s32 demo);
-
 /**
  * Snapshot prior configuration, reset entrant/grid state, and configure a selected race mode.
  * Ordinary modes open track selection; progression modes initialise and advance their series.

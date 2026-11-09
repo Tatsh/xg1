@@ -437,6 +437,7 @@ raceconfiguration
 racecountdown
 racehud
 raceinit
+raceinterface
 racemodeitem
 racemoderender
 racemodeselection

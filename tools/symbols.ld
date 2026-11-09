@@ -733,3 +733,4 @@ g_szRaceDemoLabel = 0x8009c99c;
 g_flGuidedProjectileInitialScale = 0x8009efd0;
 g_dGuidedProjectileLaunchForwardDistance = 0x8009efd8;
 g_flGuidedProjectileLaunchPositionWeight = 0x8009efe0;
+g_awRaceGameOverText = 0x80175578;
