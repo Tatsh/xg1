@@ -144,6 +144,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ResolveSegmentThroughTrackCollisionGrid](src/n64/drafts/segmentgrid.c)            | `0x800b054c` | 94.23%              | 960            | 940            | No          |
 | [UpdateVehicleSelectionPanel](src/n64/drafts/selectionpanel.c)                     | `0x800e289c` | 93.72%              | 4780           | 4804           | No          |
 | [RenderVehicleSelectionPanel](src/n64/drafts/selectionpanelrender.c)               | `0x800e6a08` | 99.96%              | 1852           | 1852           | No          |
+| [DrawVehicleSelectionStatistics](src/n64/drafts/selectionstats.c)                  | `0x800e5d68` | 94.24%              | 788            | 788            | No          |
 | [RenderStaggeredShockwaveBurst](src/n64/drafts/shockwaveburst.c)                   | `0x800b8424` | 98.09%              | 2316           | 2304           | No          |
 | [UpdateStaggeredShockwaveBurst](src/n64/drafts/shockwaveupdate.c)                  | `0x800b7f18` | 92.34%              | 1292           | 1260           | No          |
 | [DispatchRacerShotOperation](src/n64/drafts/shotdispatch.c)                        | `0x800c3d08` | 99.71%              | 1964           | 1964           | No          |

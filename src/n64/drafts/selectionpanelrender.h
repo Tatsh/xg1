@@ -3,6 +3,7 @@
 
 #include "controllersettings.h"
 #include "menubackground.h"
+#include "n64/drafts/selectionstats.h"
 #include "racehud.h"
 #include "vehiclepreview.h"
 
@@ -40,15 +41,6 @@ extern const char g_szSelectionPanelNameFormat[];
 /** @ghidraAddress USA: 0x8009e64c */
 extern const char g_szSelectionPanelReadyFormat[];
 
-/** @ghidraAddress USA: 0x800e5d68 */
-void DrawVehicleSelectionStatistics(s32 vehicle,
-                                    const s32 *statistics,
-                                    s32 left,
-                                    s32 right,
-                                    s32 top,
-                                    s32 bottom,
-                                    s32 opacity,
-                                    s32 selectedVehicle);
 /** @ghidraAddress USA: 0x800e6a08 */
 void RenderVehicleSelectionPanel(VehicleSelectionPanel *panel);
 

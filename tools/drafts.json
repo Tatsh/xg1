@@ -634,6 +634,11 @@
     "function": "RenderVehicleSelectionPanel",
     "rodata_address": "0x8009e654"
   },
+  "src/n64/drafts/selectionstats.c": {
+    "address": "0x800e5d68",
+    "function": "DrawVehicleSelectionStatistics",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/shockwaveburst.c": {
     "address": "0x800b8424",
     "function": "RenderStaggeredShockwaveBurst",

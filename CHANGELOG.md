@@ -4,6 +4,7 @@
 
 ### Added
 
+- Vehicle-selection statistic draft with class/name labels and five level/label sprite pairs.
 - Exact 788-byte weapon-energy gauge with complete four-viewport health and energy palettes.
 - Path-probe look-ahead draft with whole-segment traversal and verified terminal-link semantics.
 - Fixed-point volume-slider draft with clamped input, setter callbacks, and paired sprite rendering.

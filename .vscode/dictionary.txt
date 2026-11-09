@@ -516,6 +516,7 @@ segmentcollision
 segmentgrid
 selectionpanel
 selectionpanelrender
+selectionstats
 seqfilenew
 seqgetloc
 seqmidimsg
