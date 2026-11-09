@@ -666,3 +666,4 @@ PROVIDE(g_nTrackSelectionOutgoingPreviewOpacity = 0x8017aa08);
 g_adControllerPakDirectoryRuntime = 0x8016ec28;
 g_pFontDatabase = 0x8015c8d0;
 g_adFontCharacterFallbacks = 0x80096420;
+g_flScatteredWipeMatrixScale = 0x8004c010;

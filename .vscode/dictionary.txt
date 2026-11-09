@@ -494,6 +494,7 @@ scaledglyph
 scaledsprite
 scalef
 scatteredtile
+scatterwipe
 sceneanimation
 scenebillboard
 sceneemitter

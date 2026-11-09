@@ -23,6 +23,8 @@ if(CMAKE_CROSSCOMPILING)
     COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
   set_source_files_properties(rumbleupdate.c PROPERTIES
     COMPILE_OPTIONS "-fno-expensive-optimizations")
+  set_source_files_properties(scatterwipe.c PROPERTIES
+    COMPILE_OPTIONS "-fno-rerun-cse-after-loop")
   set_source_files_properties(guidedprojectileupdate.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
   set_source_files_properties(
@@ -91,6 +93,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_sn64_sources(xg1_n64_drafts
+  scatterwipe.c
   fontlookup.c
   paklist.c
   guidedformationcreate.c
