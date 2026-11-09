@@ -4,6 +4,7 @@
 #include "n64/controllerpak.h"
 #include "n64/drafts/pakread.h"
 #include "n64/drafts/rumbleupdate.h"
+#include "n64/pakdelete.h"
 
 /** Request stack dimensions and minimum frontend input settling interval. */
 enum {
@@ -28,7 +29,7 @@ typedef enum {
 
 /** Offset-eight argument interpreted according to the request code. */
 typedef union {
-    s32 fileIndex;    /*!< Directory slot for deletion. */
+    s32 fileIndex;    /*!< Compacted display-row index for deletion. */
     u32 payloadBytes; /*!< Payload size before page rounding and checksum overhead. */
     u32 textId;       /*!< Localized dialog body identifier. */
 } ControllerPakOperationArgument;
@@ -139,17 +140,6 @@ void PollControllerPakPortStatus(MenuControllerInput *inputs);
  * @ghidraAddress USA: 0x800722f0
  */
 void ListControllerPakFiles(MenuControllerInput *inputs, s32 port);
-/** Delete a directory entry.
- * @param inputs Four frontend controller records.
- * @param port Valid zero-based controller port.
- * @param fileIndex Valid directory slot.
- * @param confirm Nonzero requests a confirmation dialog.
- * @ghidraAddress USA: 0x8007261c
- */
-void DeleteControllerPakFileWithPrompt(MenuControllerInput *inputs,
-                                       s32 port,
-                                       s32 fileIndex,
-                                       s32 confirm);
 /** Check unrounded save capacity, allowing replacement of an existing save.
  * Identify storage when needed, then query free bytes and used directory entries. Recovery
  * can restart both queries. Successful save lookup and state retrieval add the old file size
