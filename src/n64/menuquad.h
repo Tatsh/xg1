@@ -109,6 +109,47 @@ void QueueMenuTexturedQuadXY(Gfx **displayList,
                              u32 bottomLeft);
 
 /**
+ * Append an XZ rectangle at a constant Y coordinate, with automatic batch flushing.
+ * Vertex order is (x,z), (x+width,z), (x+width,z+length), and (x,z+length). Positions narrow to
+ * signed 16-bit vertex storage. Texture coordinates begin at zero and the supplied extents
+ * are shifted by five fractional bits, then narrowed to 16 bits. Colours use low-byte red,
+ * followed by green, blue, and alpha. All vertex flags are cleared.
+ * A null batch vertex pointer starts at the current frame vertex count and resets only the
+ * batch vertex count. Texture fields in the current quad record remain unchanged. Record
+ * indices are base+3, base+2, base+1, and base. Advance one quad and four batch/frame vertices,
+ * then flush at the shared record or vertex threshold. The routine does not clip geometry.
+ * After a flush, the routine returns without further shared-state writes.
+ * @pre Current graphics frame, batch records, and vertex storage are valid and disjoint.
+ * Space exists for four vertices and one record before the automatic flush. Signed coordinate
+ * sums and the frame vertex count increment fit in 32 bits.
+ * @param displayList Nonnull writable cursor with space for an automatic batch flush.
+ * @param x First X edge in vertex coordinate units.
+ * @param z First Z edge in vertex coordinate units.
+ * @param width Signed extent along X.
+ * @param length Signed extent along Z.
+ * @param y Full ABI word; only the low unsigned halfword enters signed Y vertex storage.
+ * @param textureWidth S extent in texels, converted to five fractional bits.
+ * @param textureLength T extent in texels, converted to five fractional bits.
+ * @param startLeft Packed colour at (x,z).
+ * @param startRight Packed colour at (x+width,z).
+ * @param endRight Packed colour at (x+width,z+length).
+ * @param endLeft Packed colour at (x,z+length).
+ * @ghidraAddress USA: 0x8005cae0
+ */
+void QueueMenuTexturedQuadXZ(Gfx **displayList,
+                             s32 x,
+                             s32 z,
+                             s32 width,
+                             s32 length,
+                             s32 y,
+                             s32 textureWidth,
+                             s32 textureLength,
+                             u32 startLeft,
+                             u32 startRight,
+                             u32 endRight,
+                             u32 endLeft);
+
+/**
  * Append an XY quad with explicit texture coordinates and an optional cyclic vertex order.
  * Geometry and UV values narrow to signed 16 bits. Vertex colours use low-byte red, followed
  * by green, blue, and alpha. Capacity exhaustion flushes the batch after appending geometry.

@@ -311,6 +311,7 @@ menuquad
 menuquadbatch
 menuquaduv
 menuquadxy
+menuquadxz
 menuselected
 menustack
 menuworker
