@@ -545,6 +545,7 @@ schemafile
 scorepickup
 scorepickuprender
 scorepickupupdate
+scrollingquadpair
 segmentcollision
 segmentgrid
 selectionpanel

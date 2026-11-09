@@ -151,6 +151,7 @@ xg1_add_sn64_sources(xg1_n64
   menuentryrender.c
   palettedrectangle.c
   swaypropcreate.c
+  scrollingquadpair.c
   chaseformationinit.c
   litparticleupdate.c
   menuworker.c

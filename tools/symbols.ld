@@ -1,4 +1,6 @@
 /* Addresses recovered from the USA ROM disassembly. */
+g_adSceneAnimationScrollingQuadSettings = 0x8010dc18;
+g_adSceneAnimationScrollingQuadVertices = 0x8010dbd8;
 g_nPakDialogOpacity = 0x80097698;
 g_szPakDialogMessageFormat = 0x8004c73c;
 g_dwMenuWidgetDefaultTextColorRgb = 0x8016a500;

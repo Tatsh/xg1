@@ -4,6 +4,7 @@
 #include "animationorientation.h"
 #include "n64/animationlighting.h"
 #include "n64/animationtransform.h"
+#include "n64/scrollingquadpair.h"
 #include "raceviewport.h"
 #include "scenebillboard.h"
 
@@ -68,9 +69,6 @@ extern f32 g_adSceneAnimationReflectionEye[3];
 extern f32 g_adSceneAnimationReflectionUp[3];
 /** @ghidraAddress USA: 0x8017aeb8 */
 extern f32 g_adSceneAnimationReflectionTarget[3];
-
-/** @ghidraAddress USA: 0x800fa384 */
-void RenderSceneAnimationScrollingQuadPair(void);
 
 /**
  * @stub
