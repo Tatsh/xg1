@@ -411,6 +411,7 @@ pirawdma
 pirawread
 pirelaccess
 playlistentry
+playlistinit
 playlistrender
 playlistsound
 playlistupdate
