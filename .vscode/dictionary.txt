@@ -294,6 +294,7 @@ memfill
 memorymove
 menubackground
 menuentry
+menuentryrender
 menufade
 menuhooks
 menuinput

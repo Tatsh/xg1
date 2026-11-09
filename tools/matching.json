@@ -786,6 +786,9 @@
     "ScoreMenuCandidateUpRight": "0x8007033c",
     "SelectMenuEntryByIndex": "0x8006f230"
   },
+  "src/n64/menuentryrender.c": {
+    "RenderMenuEntryLayers": "0x8006fa28"
+  },
   "src/n64/menuhooks.c": {
     "SkipFrontendStartupCleanup": "0x80060e98",
     "SkipMenuFadeTransitionHook": "0x8005f14c",
