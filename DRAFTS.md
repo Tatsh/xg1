@@ -20,6 +20,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)    | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
 | [FormatWideTextFromByteFormatString](src/common/drafts/bytewideformat.c)           | `0x80063518` | 90.93%              | 776            | 772            | No          |
 | [BuildDirectionUpOrientationMatrixF](src/common/drafts/orientationmatrix.c)        | `0x800560bc` | 93.55%              | 992            | 1048           | No          |
+| [bcopy](src/common/libultra/drafts/libc/bcopy.c)                                   | `0x80091a10` | 33.65%              | 772            | 808            | No          |
 | [InterpolateTrackAmbientColorAtPosition](src/n64/drafts/ambientcolor.c)            | `0x800a1d9c` | 99.86%              | 1116           | 1116           | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                      | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)               | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |

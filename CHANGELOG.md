@@ -4,6 +4,7 @@
 
 ### Added
 
+- Portable SDK bcopy draft with alignment paths, overlap handling, and verified destination return.
 - Lit track-particle renderer draft with verified culling, matrix transforms, and visibility writes.
 - Top-left diagonal wipe draft with complete vertices and verified complementary depth/colour passes.
 - Byte-to-wide format parser draft with verified escapes, packed arguments, and signed edge cases.
