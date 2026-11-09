@@ -73,6 +73,20 @@ typedef struct {
 extern u16 g_wProceduralMenuBackgroundHandle;
 
 /**
+ * Allocate a procedural background, load optional resources, and initialise its animation.
+ * @param plasmaEnabled Nonzero selects plasma rendering; zero selects animated triangles.
+ * @param phaseScale Multiplier converted to the stored fixed-point plasma phase scale.
+ * @param textureScale Texture-coordinate multiplier stored unchanged.
+ * @param paletteResource Palette resource identifier, or zero to omit loading a palette.
+ * @param overlayResource Overlay resource identifier, or zero to omit the overlay.
+ * @pre Resource and random-number services are available. Allocation succeeds. The phase-scale
+ * conversion fits unsigned 32 bits. A previous background has been released.
+ * @ghidraAddress USA: 0x800f0d74
+ */
+void InitializeProceduralMenuBackground(
+    s32 plasmaEnabled, f32 phaseScale, f32 textureScale, s32 paletteResource, s32 overlayResource);
+
+/**
  * Randomise oscillator phases and rates and clear the current displacement.
  * @param point Writable oscillator storage.
  * @param speed Speed multiplier for subsequent oscillator updates.
