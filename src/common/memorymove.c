@@ -1,6 +1,11 @@
-#include "memory.h"
+#include "common/memory.h"
 
-void MoveOverlappingMemory(u8 *destination, const u8 *source, s32 count) {
+#ifndef XG1_MEMORY_MOVE_DEFINITION
+#define XG1_MEMORY_MOVE_DEFINITION
+#endif
+
+XG1_MEMORY_MOVE_DEFINITION void
+MoveOverlappingMemory(u8 *destination, const u8 *source, s32 count) {
     if (source >= destination || destination >= source + count) {
         if (!((unsigned long)destination & (sizeof(u32) - 1)) &&
             !((unsigned long)source & (sizeof(u32) - 1))) {

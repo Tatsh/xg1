@@ -804,6 +804,9 @@
   "src/n64/multipartmodel.c": {
     "RenderSceneAnimationMultipartModel": "0x800f9c60"
   },
+  "src/n64/namecheatartwork.c": {
+    "LoadNameCheatBillboardArtwork": "0x8005e21c"
+  },
   "src/n64/orientedquad.c": {
     "DrawCi8TextureOrientedQuad": "0x800b9d5c"
   },
