@@ -171,4 +171,10 @@ void DrawAnimatedMenuBackground(s32 red, s32 green, s32 blue, s32 opacity);
  */
 void ReleaseProceduralMenuBackground(void);
 
+/** Draw the shared menu border and its edge gradients.
+ * @pre Orthographic projection, graphics storage, and menu-quad services are initialised.
+ * @ghidraAddress USA: 0x800f1de0
+ */
+void DrawMenuEdgeGradientFrame(void);
+
 #endif

@@ -6,8 +6,8 @@
 
 /** Screen update, transition, and banner parameters. */
 enum {
-    VEHICLE_SELECTION_PROGRESSION_JOIN_PORT = 1, /*!< Only port permitted to join progression. */
-    VEHICLE_SELECTION_CONTROLS_HINT_MIN_PLAYERS = 2, /*!< Player count that starts hint 120. */
+    VEHICLE_SELECTION_PROGRESSION_JOIN_PORT = 1,   /*!< Only port permitted to join progression. */
+    VEHICLE_SELECTION_LAYOUT_HINT_MIN_PLAYERS = 2, /*!< Player count that starts layout hint 120. */
     VEHICLE_SELECTION_OVERLAY_PLAYERS = 3, /*!< Player count with an unused panel quadrant. */
     VEHICLE_SELECTION_OVERLAY_MAX = 128,   /*!< Three-player background overlay target opacity. */
     VEHICLE_SELECTION_OVERLAY_STEP = 8,    /*!< Overlay opacity change per update. */
@@ -27,14 +27,14 @@ enum {
  * @ghidraAddress USA: 0x8017aa14
  */
 extern VehicleSelectionPanel *g_pVehicleSelectionPanels;
-/** Nonzero elapsed counter for localised hint 195; advanced once per join and update.
+/** Nonzero elapsed counter for controls-customisation hint 195; advanced per join and update.
  * @ghidraAddress USA: 0x8017aa30
  */
-extern s32 g_nVehicleSelectionJoinHintTicks;
-/** Nonzero elapsed counter for hint 120; disabled while the first panel edits controls.
+extern s32 g_nVehicleSelectionControlsHintTicks;
+/** Nonzero elapsed counter for layout hint 120; disabled while the first panel edits controls.
  * @ghidraAddress USA: 0x8017aa34
  */
-extern s32 g_nVehicleSelectionControlsHintTicks;
+extern s32 g_nVehicleSelectionLayoutHintTicks;
 /** Overlay opacity for the unused quadrant in the three-player non-wide layout.
  * @ghidraAddress USA: 0x8017aa44
  */

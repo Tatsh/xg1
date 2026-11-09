@@ -160,6 +160,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   speedsiphonrender.c
   vehicleselectionupdate.c
   vehicleselectioninit.c
+  vehicleselectionrender.c
   pakverify.c
   portalwaves.c
   resultnotification.c

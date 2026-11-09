@@ -728,6 +728,7 @@ vehiclepreview
 vehiclepreviewdata
 vehicleselection
 vehicleselectioninit
+vehicleselectionrender
 vehicleselectionupdate
 vendored
 venv

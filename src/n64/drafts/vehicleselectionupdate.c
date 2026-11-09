@@ -35,9 +35,9 @@ void UpdateVehicleSelectionScreen(MenuControllerInput *input, s32 active) {
                 }
                 panel->state = SELECT_PANEL_BROWSING;
                 g_nVehicleSelectionPlayerCount++;
-                g_nVehicleSelectionJoinHintTicks++;
-                if (g_nVehicleSelectionPlayerCount >= VEHICLE_SELECTION_CONTROLS_HINT_MIN_PLAYERS) {
-                    g_nVehicleSelectionControlsHintTicks++;
+                g_nVehicleSelectionControlsHintTicks++;
+                if (g_nVehicleSelectionPlayerCount >= VEHICLE_SELECTION_LAYOUT_HINT_MIN_PLAYERS) {
+                    g_nVehicleSelectionLayoutHintTicks++;
                 }
                 ArrangeVehicleSelectionPanels(port, 0);
             }
@@ -107,12 +107,12 @@ void UpdateVehicleSelectionScreen(MenuControllerInput *input, s32 active) {
                                          VEHICLE_SELECTION_BANNER_TO);
     }
     AdvanceProceduralMenuPatterns();
-    if (g_nVehicleSelectionJoinHintTicks) {
-        g_nVehicleSelectionJoinHintTicks++;
+    if (g_nVehicleSelectionControlsHintTicks) {
+        g_nVehicleSelectionControlsHintTicks++;
     }
     if (g_pVehicleSelectionPanels[0].controlsOpen) {
-        g_nVehicleSelectionControlsHintTicks = VEHICLE_SELECTION_TIMER_DISABLED;
-    } else if (g_nVehicleSelectionControlsHintTicks) {
-        g_nVehicleSelectionControlsHintTicks++;
+        g_nVehicleSelectionLayoutHintTicks = VEHICLE_SELECTION_TIMER_DISABLED;
+    } else if (g_nVehicleSelectionLayoutHintTicks) {
+        g_nVehicleSelectionLayoutHintTicks++;
     }
 }

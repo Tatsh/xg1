@@ -11,8 +11,8 @@ void InitializeVehicleSelectionScreen(void) {
     s32 statistic;
     VehicleSelectionPanel *panel;
 
-    g_nVehicleSelectionJoinHintTicks = 0;
     g_nVehicleSelectionControlsHintTicks = 0;
+    g_nVehicleSelectionLayoutHintTicks = 0;
     SaveHeapCheckpoint();
     for (index = 0; index < SELECTION_VEHICLE_CAPACITY; index++) {
         g_apVehicleSelectionModels[index] =
@@ -49,10 +49,10 @@ void InitializeVehicleSelectionScreen(void) {
             panel->statistics[statistic] = 0;
         }
         ++g_nVehicleSelectionPlayerCount;
-        ++g_nVehicleSelectionJoinHintTicks;
+        ++g_nVehicleSelectionControlsHintTicks;
         panel->state = SELECT_PANEL_BROWSING;
-        if (g_nVehicleSelectionPlayerCount >= VEHICLE_SELECTION_CONTROLS_HINT_MIN_PLAYERS) {
-            ++g_nVehicleSelectionControlsHintTicks;
+        if (g_nVehicleSelectionPlayerCount >= VEHICLE_SELECTION_LAYOUT_HINT_MIN_PLAYERS) {
+            ++g_nVehicleSelectionLayoutHintTicks;
         }
         ArrangeVehicleSelectionPanels(index, 1);
     }
@@ -63,8 +63,8 @@ void InitializeVehicleSelectionScreen(void) {
         g_pFrontendScreenBeforeTransition == &g_sTournamentRosterScreen ||
         g_pFrontendScreenBeforeTransition == &g_sTournamentBracketScreen;
     g_nVehicleSelectionExitRequested = 0;
-    if (g_nVehicleSelectionPlayerCount >= VEHICLE_SELECTION_CONTROLS_HINT_MIN_PLAYERS) {
-        g_nVehicleSelectionJoinHintTicks = VEHICLE_SELECTION_TIMER_DISABLED;
+    if (g_nVehicleSelectionPlayerCount >= VEHICLE_SELECTION_LAYOUT_HINT_MIN_PLAYERS) {
+        g_nVehicleSelectionControlsHintTicks = VEHICLE_SELECTION_TIMER_DISABLED;
     }
     g_nVehicleSelectionUnusedPanelOpacity = 0;
     InitializeProceduralMenuBackground(
