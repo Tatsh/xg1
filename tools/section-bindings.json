@@ -5,6 +5,12 @@
       "size": 4
     }
   },
+  "src/n64/cheatlabel.c": {
+    ".rdata": {
+      "address": "0x8009eda0",
+      "size": 4
+    }
+  },
   "src/n64/energygauge.c": {
     ".rdata": {
       "address": "0x8009c948",

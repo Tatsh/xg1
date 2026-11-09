@@ -808,6 +808,10 @@ g_dAnimationInitialSamplePositionScale = 0x8009eb10;
 g_dAnimationInitialFrameFractionScale = 0x8009eb18;
 g_dAnimationInitialFixedPositionScale = 0x8009eb20;
 g_dAnimationInitialDirectionMinimumSquared = 0x8009eb28;
+PROVIDE(g_adCheatCodeNames = 0x8010c45c);
+PROVIDE(g_nSceneAnimationCheatCodeIndex = 0x8010dbcc);
+PROVIDE(g_szCheatCodeLabelFormat = 0x8009ed98);
+PROVIDE(g_flCheatCodeLabelScale = 0x8009eda0);
 ASSERT(SIZEOF(.data.osInitialize) == 0 || SIZEOF(.data.osInitialize) == 32,
        "OS initialisation data extent differs");
 ASSERT(g_qwSystemClockRate == 0x8009a5d8, "OS count clock address differs");

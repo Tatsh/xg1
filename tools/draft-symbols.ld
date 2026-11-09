@@ -805,7 +805,6 @@ PROVIDE(g_nTournamentRaceType = 0x801682d8);
 PROVIDE(g_nTournamentResumeFlag = 0x801682dc);
 PROVIDE(g_nPauseOwnerRacerIndex = 0x8016a630);
 PROVIDE(g_nPauseFrontendTransitionRequested = 0x8016a634);
-PROVIDE(g_adCheatCodeNames = 0x8010c45c);
 PROVIDE(g_adTextEntryScreenDescriptor = 0x8010b898);
 PROVIDE(g_nControllerPakFoundThisScan = 0x8016ed34);
 PROVIDE(g_nPostRaceProgressionPortrait = 0x8017aabc);

@@ -2,6 +2,7 @@
 #define XG1_N64_DRAFTS_ORDEREDANIMATION_H
 
 #include "n64/animationlighting.h"
+#include "n64/cheatlabel.h"
 #include "n64/drafts/animationcamera.h"
 #include "n64/drafts/playlistsound.h"
 #include "n64/multipartmodel.h"
@@ -73,11 +74,6 @@ void RenderSceneAnimationSpinningMesh(SceneAnimationSlot *slot);
  * @ghidraAddress USA: 0x800f9798
  */
 void RenderSceneAnimationLayeredImage(SceneAnimationSlot *slot);
-/** Render the deferred cheat-code label presentation.
- * @param slot Writable complete model slot with valid transform and text resources.
- * @ghidraAddress USA: 0x800f99f8
- */
-void RenderAnimatedCheatCodeLabel(SceneAnimationSlot *slot);
 /** Render the scrolling-texture mesh group.
  * @param slot Writable complete kind-38 slot with valid bound mesh resources.
  * @ghidraAddress USA: 0x800faf2c

@@ -61,6 +61,7 @@ centiseconds
 cflags
 chaseformation
 chaseformationinit
+cheatlabel
 chnl
 choicewidget
 cleargeometrymode

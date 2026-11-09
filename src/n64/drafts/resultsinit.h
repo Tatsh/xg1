@@ -5,6 +5,7 @@
 #include "gamesavestate.h"
 #include "memory.h"
 #include "menu.h"
+#include "n64/cheatlabel.h"
 #include "n64/drafts/laprecords.h"
 #include "n64/drafts/resultscascade.h"
 #include "postraceresults.h"
@@ -42,8 +43,6 @@ extern s32 g_nTournamentResumeFlag;
 extern s32 g_nPauseOwnerRacerIndex;
 /** @ghidraAddress USA: 0x8016a634 */
 extern s32 g_nPauseFrontendTransitionRequested;
-/** @ghidraAddress USA: 0x8010c45c */
-extern const char *g_adCheatCodeNames[];
 /** @ghidraAddress USA: 0x8010b898 */
 extern u32 g_adTextEntryScreenDescriptor[5];
 /** @ghidraAddress USA: 0x8017aabc */

@@ -112,6 +112,9 @@
   "src/n64/chaseformationinit.c": {
     "InitializeSixRacerChaseFormation": "0x800ab2c8"
   },
+  "src/n64/cheatlabel.c": {
+    "RenderAnimatedCheatCodeLabel": "0x800f99f8"
+  },
   "src/n64/controller.c": {
     "InitializeControllersAndFindConnectedPort": "0x8004e224"
   },
