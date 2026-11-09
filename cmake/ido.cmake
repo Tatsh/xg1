@@ -47,6 +47,7 @@ function(xg1_add_ido_sources target)
       DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${source}" ${local_header}
         "${source_root}/n64/libultra/include/abi.h"
         "${source_root}/n64/libultra/include/audio.h"
+        "${source_root}/n64/libultra/include/cseqnext.h"
         "${source_root}/n64/libultra/include/wavetable.h"
         "${source_root}/common/libultra/include/format.h"
         "${source_root}/n64/libultra/include/gbi.h"

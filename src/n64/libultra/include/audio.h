@@ -416,9 +416,6 @@ void alCSPPlay(ALCSPlayer *player);
 /** @ghidraAddress USA: 0x80081330 */
 void alCSPStop(ALCSPlayer *player);
 
-/** @ghidraAddress USA: 0x800805c4 */
-void alCSeqNextEvent(ALCSeq *sequence, ALAudioEvent *event);
-
 /** @ghidraAddress USA: 0x80081360 */
 void __CSPPostNextSeqEvent(ALCSPlayer *player);
 

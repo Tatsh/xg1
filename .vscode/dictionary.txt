@@ -89,6 +89,7 @@ createmesgqueue
 crosscompiling
 crossfade
 cseqgetloc
+cseqnext
 cseqsectoticks
 cseqsetloc
 cspmidimsg

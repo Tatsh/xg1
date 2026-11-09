@@ -1,5 +1,6 @@
 #include "cspmidimsg.h"
 
+#include "cseqnext.h"
 #include "os.h"
 
 /** @stub @ghidraAddress USA: 0x800813d0 */
