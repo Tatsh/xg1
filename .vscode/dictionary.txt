@@ -648,6 +648,7 @@ textwrap
 timerservicesinit
 tlnext
 tlut
+topleftwipe
 tournamentbracket
 tournamentresults
 tournamentroster

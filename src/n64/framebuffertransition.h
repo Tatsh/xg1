@@ -2,6 +2,7 @@
 #define XG1_FRAMEBUFFERTRANSITION_H
 
 #include "gbi.h"
+#include "n64/drafts/topleftwipe.h"
 
 /** @ghidraAddress USA: 0x8017a938 */
 extern s32 g_nScreenTransitionPattern;
@@ -12,8 +13,6 @@ extern s32 g_nScreenTransitionDepthOnly;
 /** @ghidraAddress USA: 0x8010b804 */
 extern const u8 g_aabScreenTransitionTileOrder[8][10];
 
-/** @ghidraAddress USA: 0x800d8040 */
-void DrawTopLeftDiagonalScreenWipe(s32 progress, s32 red, s32 green, s32 blue, s32 colorCorner);
 /** Draw complementary depth and colour regions meeting at the lower-right corner.
  * Reserve five menu vertices and initialise every field, including zero vertex alpha.
  * The two moving edge points subtract signed, truncating fixed-point products from

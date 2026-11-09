@@ -4,6 +4,7 @@
 
 ### Added
 
+- Top-left diagonal wipe draft with complete vertices and verified complementary depth/colour passes.
 - Byte-to-wide format parser draft with verified escapes, packed arguments, and signed edge cases.
 - Byte-exact teleport-pair constructor draft with verified allocation failures and pool preservation.
 - Vehicle-selection statistic draft with class/name labels and five level/label sprite pairs.
