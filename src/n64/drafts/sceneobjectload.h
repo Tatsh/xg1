@@ -3,6 +3,7 @@
 
 #include "n64/drafts/lensflarerender.h"
 #include "n64/drafts/raceinit.h"
+#include "n64/drafts/sceneemitterload.h"
 #include "n64/drafts/scheduledanimationload.h"
 #include "n64/drafts/trackpickupload.h"
 #include "n64/drafts/trackportalload.h"
@@ -72,13 +73,6 @@ s32 LoadProceduralTextureBillboard(const void *record);
  * @ghidraAddress USA: 0x800a5138
  */
 s32 LoadRacerStartPosition(const void *record);
-/** Load the eight-particle emitter described by a placement.
- * @param record Readable complete emitter placement.
- * @return Byte advance supplied to the stream dispatcher.
- * @pre Scene allocation and effect resources are initialised.
- * @ghidraAddress USA: 0x800b2508
- */
-s32 LoadSceneParticleEmitter(const void *record);
 /** Create an intermittent track flash from its placement.
  * @param record Readable complete flash placement.
  * @return Byte advance supplied to the stream dispatcher.

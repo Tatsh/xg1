@@ -39,7 +39,7 @@ void LoadSceneObjectStream(const void *stream) {
             cursor += LoadRacerStartPosition(cursor);
             break;
         case SCENE_STREAM_PARTICLE_EMITTER:
-            cursor += LoadSceneParticleEmitter(cursor);
+            cursor += LoadSceneParticleEmitter((SceneParticleEmitterRecord *)cursor);
             break;
         case SCENE_STREAM_NO_ADVANCE:
             break;

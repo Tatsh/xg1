@@ -514,6 +514,7 @@ scatterwipe
 sceneanimation
 scenebillboard
 sceneemitter
+sceneemitterload
 sceneemitterupdate
 scenehooks
 sceneobjectload
