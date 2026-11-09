@@ -82,11 +82,6 @@ void InitializeMenuResources(s32 firstSession);
  * @ghidraAddress USA: 0x8005c0a8
  */
 void RenderMenuTransitionFrame(s32 phase, s32 fade);
-/** Update menu screen lifecycle and focus.
- * @return Zero when no screen remains; nonzero while the stack remains active.
- * @ghidraAddress USA: 0x8005ec5c
- */
-s32 UpdateMenuScreenStack(void);
 /** Resolve a screen by an absolute stack index.
  * @param index Valid nonnegative index below GetMenuScreenCount().
  * @param flags Optional writable output for the screen's flags; null skips the output.

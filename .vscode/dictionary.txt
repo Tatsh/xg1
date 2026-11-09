@@ -299,6 +299,7 @@ menupanel
 menuquad
 menuquadbatch
 menuquaduv
+menustack
 menuworker
 mesg
 mfsread

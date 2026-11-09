@@ -1,5 +1,7 @@
 #include "n64/menuworker.h"
 
+#include "n64/drafts/menustack.h"
+
 void MenuTaskThreadMain(void *argument) {
     s32 phase = MENU_WORKER_INACTIVE;
     s32 fade = 0;
