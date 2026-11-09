@@ -1,4 +1,5 @@
 /* Addresses recovered from the USA ROM disassembly. */
+g_nRaceLocalPlayerCount = 0x80168814;
 g_sLiveGameSave = 0x801676E0;
 g_adRacerPhysicsStates = 0x80163130;
 g_nCollisionRacerLimit = 0x80095340;

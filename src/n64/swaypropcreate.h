@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_SWAYPROPCREATE_H
-#define XG1_N64_DRAFTS_SWAYPROPCREATE_H
+#ifndef XG1_N64_SWAYPROPCREATE_H
+#define XG1_N64_SWAYPROPCREATE_H
 
 #include "n64/drafts/raceinit.h"
 
@@ -47,6 +47,6 @@ extern s32 g_nSwayPropCreationSequence;
  * readable placement and writable primary object storage through all helper calls.
  * @ghidraAddress USA: 0x80103410
  */
-s32 CreateSwayingTrackProp(const RaceMarkerSceneRecordCandidate *record, s32 swayEnabled);
+s32 CreateSwayingTrackProp(RaceMarkerSceneRecordCandidate *record, s32 swayEnabled);
 
 #endif

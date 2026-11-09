@@ -76,7 +76,7 @@ void LoadSceneObjectStream(const void *stream) {
             cursor += LoadTrackTwelveParticleEmitter(cursor, SCENE_STREAM_ALTERNATE_ATLAS);
             break;
         case SCENE_STREAM_ROTATING_PROP:
-            cursor += CreateSwayingTrackProp((const RaceMarkerSceneRecordCandidate *)cursor,
+            cursor += CreateSwayingTrackProp((RaceMarkerSceneRecordCandidate *)cursor,
                                              SCENE_STREAM_ROTATING_MODE);
             break;
         case SCENE_STREAM_SPINNING_EFFECT:
@@ -86,7 +86,7 @@ void LoadSceneObjectStream(const void *stream) {
             cursor += CreateTwoLayerScrollingDecoration(cursor);
             break;
         case SCENE_STREAM_SWAYING_PROP:
-            cursor += CreateSwayingTrackProp((const RaceMarkerSceneRecordCandidate *)cursor,
+            cursor += CreateSwayingTrackProp((RaceMarkerSceneRecordCandidate *)cursor,
                                              SCENE_STREAM_SWAYING_MODE);
             break;
         case SCENE_STREAM_SCROLLING_EFFECT:

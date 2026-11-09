@@ -11,6 +11,12 @@
       "size": 8
     }
   },
+  "src/n64/swaypropcreate.c": {
+    ".rdata": {
+      "address": "0x8009f1f0",
+      "size": 4
+    }
+  },
   "src/n64/weaponhud.c": {
     ".rdata": {
       "address": "0x8009c8d8",

@@ -5,9 +5,9 @@
 #include "n64/drafts/raceinit.h"
 #include "n64/drafts/sceneemitterload.h"
 #include "n64/drafts/scheduledanimationload.h"
-#include "n64/drafts/swaypropcreate.h"
 #include "n64/drafts/trackpickupload.h"
 #include "n64/drafts/trackportalload.h"
+#include "n64/swaypropcreate.h"
 
 /** Scene-stream tags observed in the dispatcher and their constructor behaviour. */
 enum {

@@ -995,6 +995,9 @@
     "StopStandaloneSceneAnimationPlayback": "0x800f2058",
     "UpdateStandaloneSceneAnimationPlayback": "0x800f20b0"
   },
+  "src/n64/swaypropcreate.c": {
+    "CreateSwayingTrackProp": "0x80103410"
+  },
   "src/n64/taskthread.c": {
     "StartMenuTaskThread": "0x8005c714",
     "StartRaceSimulationThread": "0x800538dc"

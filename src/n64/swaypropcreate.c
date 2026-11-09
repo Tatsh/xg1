@@ -1,4 +1,4 @@
-#include "n64/drafts/swaypropcreate.h"
+#include "n64/swaypropcreate.h"
 
 #include "common/vector.h"
 #include "n64/drafts/pathresolve.h"
@@ -11,7 +11,7 @@ typedef struct {
     f32 values[3];
 } SwayPropVector;
 
-s32 CreateSwayingTrackProp(const RaceMarkerSceneRecordCandidate *record, s32 swayEnabled) {
+s32 CreateSwayingTrackProp(RaceMarkerSceneRecordCandidate *record, s32 swayEnabled) {
     SwayingTrackPropCandidate *object;
     TrackPathProbeCandidate probe;
     f32 up[3];

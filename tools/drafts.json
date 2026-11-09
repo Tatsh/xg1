@@ -799,11 +799,6 @@
     "function": "RenderFormattedStyledText",
     "rodata_address": "0x8004c098"
   },
-  "src/n64/drafts/swaypropcreate.c": {
-    "address": "0x80103410",
-    "function": "CreateSwayingTrackProp",
-    "rodata_address": "0x8009f1f0"
-  },
   "src/n64/drafts/swayproprender.c": {
     "address": "0x80103a6c",
     "function": "RenderSwayingTrackProp",

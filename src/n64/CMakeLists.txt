@@ -149,6 +149,7 @@ xg1_add_sn64_sources(xg1_n64
   racemoderender.c
   menuentryrender.c
   palettedrectangle.c
+  swaypropcreate.c
   chaseformationinit.c
   litparticleupdate.c
   menuworker.c
