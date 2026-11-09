@@ -3,6 +3,7 @@
 
 #include "animationorientation.h"
 #include "n64/animationlighting.h"
+#include "n64/animationtransform.h"
 #include "raceviewport.h"
 #include "scenebillboard.h"
 
@@ -61,8 +62,6 @@ extern SceneAnimationModelResource g_adSceneAnimationModelResources[SCENE_MODEL_
 extern s32 g_nSceneAnimationRenderFrame;
 /** @ghidraAddress USA: 0x8017ae38 */
 extern RacerCameraState *g_pSceneAnimationViewContext;
-/** @ghidraAddress USA: 0x8017ae50 */
-extern f32 g_adSceneAnimationCameraOffset[3];
 /** @ghidraAddress USA: 0x8017aea0 */
 extern f32 g_adSceneAnimationReflectionEye[3];
 /** @ghidraAddress USA: 0x8017aeac */
@@ -70,8 +69,6 @@ extern f32 g_adSceneAnimationReflectionUp[3];
 /** @ghidraAddress USA: 0x8017aeb8 */
 extern f32 g_adSceneAnimationReflectionTarget[3];
 
-/** @ghidraAddress USA: 0x800f8dd0 */
-s32 ApplySceneAnimationModelTransform(SceneAnimationSlot *slot);
 /** @ghidraAddress USA: 0x800fa384 */
 void RenderSceneAnimationScrollingQuadPair(void);
 

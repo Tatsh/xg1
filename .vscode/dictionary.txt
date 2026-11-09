@@ -16,6 +16,7 @@ animationcamera
 animationlighting
 animationmodel
 animationorientation
+animationtransform
 apfn
 areaexplosion
 areaexplosioncreate

@@ -1,4 +1,10 @@
 {
+  "src/n64/animationtransform.c": {
+    ".rdata": {
+      "address": "0x8009ed30",
+      "size": 4
+    }
+  },
   "src/n64/weaponhud.c": {
     ".rdata": {
       "address": "0x8009c8d8",

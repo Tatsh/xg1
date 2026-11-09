@@ -90,6 +90,9 @@
   "src/n64/animationlighting.c": {
     "ApplySceneAnimationLighting": "0x800f8a84"
   },
+  "src/n64/animationtransform.c": {
+    "ApplySceneAnimationModelTransform": "0x800f8dd0"
+  },
   "src/n64/articulatedmounts.c": {
     "UpdateArticulatedWeaponMounts": "0x800d1474"
   },
