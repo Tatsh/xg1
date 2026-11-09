@@ -3,6 +3,7 @@ target_link_libraries(xg1_n64_drafts PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_drafts)
 
 if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(vehiclepreviewsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(lensflareproject.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-fno-expensive-optimizations")
   set_source_files_properties(musicplayback.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -165,6 +166,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   vehicleselectionupdate.c
   vehicleselectioninit.c
   vehicleselectionrender.c
+  vehiclepreviewsound.c
   localizedbanner.c
   musicplayback.c
   pakverify.c

@@ -733,6 +733,7 @@ unstarted
 vectordouble
 vehiclepreview
 vehiclepreviewdata
+vehiclepreviewsound
 vehicleselection
 vehicleselectioninit
 vehicleselectionrender

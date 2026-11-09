@@ -47,14 +47,20 @@ void InitializeVehicleSelectionPanel(VehicleSelectionPanel *panel,
                                      s32 controller);
 
 /**
- * Update preview sound controls for the associated controller panel.
+ * Initialise or update the preview sound associated with a controller panel.
+ * Creation sets unit pitch, silent volume, centre pan, no effects mix, and priority 127.
+ * An associated panel supplies horizontal pan and an opacity-scaled, repeating volume envelope.
+ * Ready panels and open control menus target silence. Volume approaches its target by at most
+ * 2048 fixed-point units per update. An unassociated sound fades down and reports completion.
  * @param event Sound lifecycle event. Creation initialises controls; update follows panel state
  * or fades an unassociated sound. Other events return without changing controls.
  * @param[in,out] slot Writable sound slot.
  * @param userData1 Unused first callback payload.
  * @param userData2 Physical controller port in zero through three.
  * @return Minus one when an unassociated sound has faded out, otherwise zero.
- * @pre A non-null associated panel is readable and its preview fields permit sound arithmetic.
+ * @pre The four-entry panel association array is readable for every event. A non-null associated
+ * panel is readable during updates. Coordinates produce a finite, representable pan conversion;
+ * volume products and differences fit signed 32-bit arithmetic. Panels and slots do not overlap.
  * @ghidraAddress USA: 0x800e2608
  */
 s32 HandleVehicleSelectionPreviewSound(s32 event,

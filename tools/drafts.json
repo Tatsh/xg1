@@ -994,6 +994,11 @@
     "function": "RenderVehicleSelectionModelPreview",
     "rodata_address": "0x8009e478"
   },
+  "src/n64/drafts/vehiclepreviewsound.c": {
+    "address": "0x800e2608",
+    "function": "HandleVehicleSelectionPreviewSound",
+    "rodata_address": "0x8009e328"
+  },
   "src/n64/drafts/vehicleselectioninit.c": {
     "address": "0x800e7144",
     "function": "InitializeVehicleSelectionScreen",
