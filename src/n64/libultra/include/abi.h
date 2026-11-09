@@ -21,6 +21,8 @@ typedef union Acmd {
 #define A_LOADBUFF 4
 /** Opcode for transferring the selected output buffer from DMEM to RDRAM. */
 #define A_SAVEBUFF 6
+/** Opcode for assigning an RSP audio segment base address. */
+#define A_SEGMENT 7
 /** Opcode for selecting audio buffer offsets and transfer byte counts. */
 #define A_SETBUFF 8
 /** Opcode for moving a byte interval within DMEM. */

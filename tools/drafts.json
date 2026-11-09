@@ -1057,6 +1057,15 @@
     "rodata_address": "0x8004b400",
     "text_address": "0x80086400"
   },
+  "src/n64/libultra/drafts/audio/audioframe.c": {
+    "functions": {
+      "__nextSampleTime": "0x80085000",
+      "_timeToSamplesNoRound": "0x80085140",
+      "alAudioFrame": "0x80085148"
+    },
+    "rodata_address": "0x8004cea0",
+    "text_address": "0x80085140"
+  },
   "src/n64/libultra/drafts/audio/cseqnext.c": {
     "functions": {
       "ReadCompressedSequenceTrackByte": "0x800804a0",

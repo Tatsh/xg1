@@ -229,6 +229,9 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleRacerWindSound](src/n64/drafts/windcallback.c)                                 | `0x8005aff8` | 97.72%              | 788            | 788            | No          |
 | [AppendAdpcmDecodeCommands](src/n64/libultra/drafts/audio/adpcm.c)                    | `0x80086400` | 100.00%             | 300            | 300            | Yes         |
 | [alAdpcmPull](src/n64/libultra/drafts/audio/adpcm.c)                                  | `0x8008652c` | 90.12%              | 1184           | 1172           | No          |
+| [__nextSampleTime](src/n64/libultra/drafts/audio/audioframe.c)                        | `0x80085000` | 100.00%             | 8              | 8              | Yes         |
+| [_timeToSamplesNoRound](src/n64/libultra/drafts/audio/audioframe.c)                   | `0x80085140` | 100.00%             | 8              | 8              | Yes         |
+| [alAudioFrame](src/n64/libultra/drafts/audio/audioframe.c)                            | `0x80085148` | 99.49%              | 664            | 664            | No          |
 | [ReadCompressedSequenceTrackByte](src/n64/libultra/drafts/audio/cseqnext.c)           | `0x800804a0` | 99.59%              | 196            | 196            | No          |
 | [ReadCompressedSequenceVariableLengthValue](src/n64/libultra/drafts/audio/cseqnext.c) | `0x80080564` | 100.00%             | 88             | 88             | Yes         |
 | [alCSeqNextEvent](src/n64/libultra/drafts/audio/cseqnext.c)                           | `0x800805c4` | 93.42%              | 760            | 752            | No          |

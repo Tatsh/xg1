@@ -27,6 +27,7 @@ articulatedmounts
 artworkpanel
 artworkwidget
 asic
+audioframe
 audioinit
 auxbusnew
 auxbuspull

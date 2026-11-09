@@ -5,6 +5,7 @@ set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_drafts_audio)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(synnew.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
   set_source_files_properties(
+    audioframe.c
     adpcm.c
     cseqnext.c
     cspmidimsg.c
@@ -19,6 +20,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_drafts_audio
+  audioframe.c
   cseqnext.c
   synnew.c
   fxpull.c
