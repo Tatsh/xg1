@@ -279,6 +279,8 @@ lshift
 lzhuf
 lzhufbyte
 lzhufdecode
+lzhufrebuild
+lzhuftree
 lzss
 lzssdecode
 mabi

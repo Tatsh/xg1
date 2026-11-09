@@ -53,6 +53,9 @@
   "src/common/libultra/libc/strlen.c": {
     "strlen": "0x8009212c"
   },
+  "src/common/lzhufrebuild.c": {
+    "RebuildLzhufTree": "0x80057428"
+  },
   "src/common/memfill.c": {
     "FillMemoryWithByte_8005DC08": "0x8005dc08",
     "FillMemoryWithByte_8005DC2C": "0x8005dc2c",
