@@ -45,11 +45,49 @@ extern s32 g_anModeCategoryRestingX[MODE_CATEGORY_COUNT];
  */
 extern s32 g_anModeCategoryRestingY[MODE_CATEGORY_COUNT];
 
+/** Double-precision velocity increment, exactly the stored representation of 0.005.
+ * @ghidraAddress USA: 0x8009e1f0
+ */
+extern const f64 g_dModeDecorationVelocityStep;
+/** Velocity multiplier, exactly eight, before truncation towards zero.
+ * @ghidraAddress USA: 0x8009e1f8
+ */
+extern const f32 g_flModeDecorationVelocityGrid;
+/** Double-precision inverse velocity multiplier, exactly one eighth.
+ * @ghidraAddress USA: 0x8009e200
+ */
+extern const f64 g_dModeDecorationVelocityGridInverse;
+/** Initial translation multiplier, exactly 128, applied to negated velocity.
+ * @ghidraAddress USA: 0x8009e208
+ */
+extern const f32 g_flModeDecorationStartDistance;
+/** Double-precision random scale increment, exactly 0.0037593984962406017 as stored.
+ * @ghidraAddress USA: 0x8009e210
+ */
+extern const f64 g_dModeDecorationScaleStep;
+/** Minimum activated scale, exactly three quarters.
+ * @ghidraAddress USA: 0x8009e218
+ */
+extern const f64 g_dModeDecorationMinimumScale;
+
 /** Advance, fade, or randomly activate the category's decorative sprites.
+ * Advance every active sprite before considering activation. Age increments, motion uses
+ * single-precision additions, and opacity rises by two to 254 at ages 127 and 128, then falls.
+ * A sprite reaching age 255 becomes inactive but still contributes to this update's active
+ * count. Two or more active sprites prevent activation; one permits a three-in-two-hundred
+ * random trial. With zero active sprites, always try one randomly selected list entry.
+ * An already active selected entry is not replaced and does not trigger another selection.
+ * Activation resets age and opacity, independently selects velocity components in steps of
+ * 0.005, and truncates each towards zero to an eighth-pixel grid. Initial position is negative
+ * velocity times 128. Scale is a random value below 200 times the stored scale step, plus 0.75.
+ * The decoration table is reread after random selection; the selected record then remains
+ * cached across subsequent random calls. Age arithmetic wraps with the N64 compiler.
  * @param panel Unused panel argument supplied by the callback; may be null.
  * @param category Decoration-list index from zero through three.
- * @pre The selected decoration list ends with a negative sprite index. Sprite and random state
- * are initialised. This declaration does not establish complete helper reconstruction.
+ * @pre The selected writable list has at least one entry and a negative-index sentinel, and its
+ * entry count fits a positive signed sixteen-bit random bound. Sprite and random state are
+ * initialised. Random calls preserve the selected record allocation and return values within
+ * their supplied bounds. Existing finite motion values fit the floating-point format.
  * @ghidraAddress USA: 0x800dde58
  */
 void UpdateModeCategoryDecorativeSprites(MenuEntry *panel, s32 category);

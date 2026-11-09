@@ -17,7 +17,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 
 | Function                                                                              | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ------------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
-| [DeleteControllerPakFileWithPrompt](src/n64/drafts/pakdelete.c)                       | `0x8007261c` | 98.83%              | 616            | 616            | No          |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)       | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
 | [CalculateBezierControlPointFromBlendedTangents](src/common/drafts/beziertangent.c)   | `0x800f7784` | 98.52%              | 772            | 772            | No          |
 | [FormatWideTextFromByteFormatString](src/common/drafts/bytewideformat.c)              | `0x80063518` | 90.93%              | 776            | 772            | No          |
@@ -96,11 +95,13 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateMenuScreenStack](src/n64/drafts/menustack.c)                                   | `0x8005ec5c` | 98.81%              | 740            | 740            | No          |
 | [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                              | `0x800de0c0` | 93.89%              | 2928           | 2912           | No          |
 | [HandleModeCategoryMenuItem](src/n64/drafts/modecategoryitem.c)                       | `0x800dec30` | 99.96%              | 980            | 980            | No          |
+| [UpdateModeCategoryDecorativeSprites](src/n64/drafts/modecategoryupdate.c)            | `0x800dde58` | 97.92%              | 616            | 620            | No          |
 | [UpdateRaceModeSelectionMenu](src/n64/drafts/modeselection.c)                         | `0x800dd368` | 96.65%              | 1784           | 1756           | No          |
 | [UpdateMusicPlaybackAndFade](src/n64/drafts/musicplayback.c)                          | `0x800592e8` | 99.94%              | 668            | 668            | No          |
 | [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                      | `0x800be51c` | 82.50%              | 1536           | 1548           | No          |
 | [RenderOrderedSceneAnimationSlots](src/n64/drafts/orderedanimation.c)                 | `0x800fb15c` | 97.00%              | 1292           | 1276           | No          |
 | [EnsureControllerPakSaveCapacity](src/n64/drafts/pakcapacity.c)                       | `0x80072a20` | 100.00%             | 652            | 652            | Yes         |
+| [DeleteControllerPakFileWithPrompt](src/n64/drafts/pakdelete.c)                       | `0x8007261c` | 98.83%              | 616            | 616            | No          |
 | [ProcessControllerPakOperations](src/n64/drafts/pakdispatcher.c)                      | `0x80070b48` | 94.87%              | 908            | 924            | No          |
 | [UpdateControllerPakFileManagerScreen](src/n64/drafts/pakfilemanager.c)               | `0x80074298` | 96.50%              | 880            | 868            | No          |
 | [RenderControllerPakFileManagerScreen](src/n64/drafts/pakfilemanagerrender.c)         | `0x80074608` | 92.40%              | 732            | 740            | No          |

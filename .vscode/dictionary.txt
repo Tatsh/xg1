@@ -326,6 +326,7 @@ minode
 mktemp
 modecategory
 modecategoryitem
+modecategoryupdate
 modelview
 modeselection
 modifyvtx
