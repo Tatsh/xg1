@@ -41,6 +41,7 @@ beamemitterrender
 bezierbuild
 binutils
 bnkf
+bottomrightwipe
 bracketbackground
 bracketmatch
 bracketsubtree
