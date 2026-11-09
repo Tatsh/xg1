@@ -103,7 +103,14 @@ void UpdateAnimatedTriangleState(AnimatedTriangleState *state);
 
 /**
  * Generate the current bank's procedural image from plasma or animated triangles.
- * @pre The background handle resolves to a full writable allocation.
+ * Plasma combines three row and three column waves with wrapping phase products and signed
+ * division before byte narrowing. Triangle mode copies the other bank, clears scratch,
+ * rasterises a full-size triangle and a half-resolution triangle, mirrors nonzero scratch
+ * pixels into four quadrants, and rasterises the final full-size triangle. Transparent
+ * scratch pixels preserve copied or previously rasterised texels. Oscillator state is unchanged.
+ * @pre The background handle resolves to a full writable allocation. Graphics bank is zero
+ * or one. Plasma requires 1024 readable signed wave samples. Triangle coordinates and scale
+ * permit valid raster scan indices and finite signed conversion. Resource services run.
  * @ghidraAddress USA: 0x800f11a0
  */
 void UpdateProceduralMenuTexture(void);

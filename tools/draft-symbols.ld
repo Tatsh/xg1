@@ -1126,3 +1126,7 @@ PROVIDE(osPfsRepairId = 0x8008f790);
 PROVIDE(VerifyControllerPakFileReadWrite = 0x80071928);
 PROVIDE(g_abPakFileManagerRequests = 0x800961a0);
 PROVIDE(g_adControllerRumbleEffects = 0x8016eef8);
+PROVIDE(g_pProceduralMenuWaveTable = 0x80095f60);
+PROVIDE(g_flProceduralMenuFirstTriangleScale = 0x8009e984);
+PROVIDE(g_flProceduralMenuFinalTriangleScale = 0x8009e988);
+PROVIDE(RasterizeAnimatedTriangleToTexture = 0x800f0ad8);

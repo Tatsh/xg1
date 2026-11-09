@@ -389,6 +389,7 @@ postracesave
 preapproved
 preparedtext
 proceduralbackground
+proceduraltexture
 progbits
 projectilecreate
 projectileformation
