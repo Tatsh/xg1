@@ -524,6 +524,7 @@ sbclaude
 scaledglyph
 scaledsprite
 scalef
+scanline
 scatteredtile
 scatterwipe
 sceneanimation

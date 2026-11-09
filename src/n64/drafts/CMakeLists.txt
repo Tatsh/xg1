@@ -104,6 +104,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   animationbound.c
   presentationload.c
   portalgrid.c
+  screenshot.c
   selectionpanellayout.c
   menuinput.c
   menunavigation.c

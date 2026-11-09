@@ -755,3 +755,7 @@ g_pSceneAnimationHeatSimulation = 0x8017ae44;
 g_nSceneAnimationHeatUpdateTick = 0x8017ae48;
 g_pSceneAnimationScrollingImages = 0x8017ac40;
 g_pSceneAnimationLayeredAtlas = 0x8017ac44;
+g_nScreenshotSequenceNumber = 0x80097404;
+g_szScreenshotFilenameFormat = 0x8004c390;
+g_abScreenshotTgaHeader = 0x800973f0;
+g_abScreenshotBgrScanline = 0x8015d370;

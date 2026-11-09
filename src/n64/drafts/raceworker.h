@@ -6,6 +6,7 @@
 #include "controller.h"
 #include "followcamera.h"
 #include "gameevent.h"
+#include "n64/drafts/screenshot.h"
 #include "racehud.h"
 #include "racerai.h"
 #include "raceworker_types.h"
@@ -84,8 +85,6 @@ void InitializeRaceSession(void);
 void UpdateSixRacerChaseFormation(SixRacerChaseFormationState *state);
 /** @ghidraAddress USA: 0x800a521c */
 void UpdateRacerProgressRankings(void);
-/** @ghidraAddress USA: 0x8006a3d8 */
-void ExportMaskedBlurScreenshotTga(const char *name, u16 *current, u16 *previous);
 
 enum {
     RACE_WORKER_PAUSE_NAVIGATE_SOUND = 39,

@@ -704,6 +704,11 @@
     "function": "UpdateScorePickupState",
     "rodata_address": "0x8009f288"
   },
+  "src/n64/drafts/screenshot.c": {
+    "address": "0x8006a3d8",
+    "function": "ExportMaskedBlurScreenshotTga",
+    "rodata_address": "0x8004c370"
+  },
   "src/n64/drafts/segmentcollision.c": {
     "address": "0x800afb14",
     "function": "ResolveSegmentAgainstTrackTriangleList",
