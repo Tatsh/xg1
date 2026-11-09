@@ -359,6 +359,7 @@ packedgeometry
 pakdialogframe
 pakdispatcher
 pakfilemanager
+pakfilemanagerrender
 pakfilerow
 paklist
 pakport

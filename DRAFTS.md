@@ -88,6 +88,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderOrderedSceneAnimationSlots](src/n64/drafts/orderedanimation.c)                 | `0x800fb15c` | 97.00%              | 1292           | 1276           | No          |
 | [ProcessControllerPakOperations](src/n64/drafts/pakdispatcher.c)                      | `0x80070b48` | 94.87%              | 908            | 924            | No          |
 | [UpdateControllerPakFileManagerScreen](src/n64/drafts/pakfilemanager.c)               | `0x80074298` | 96.50%              | 880            | 868            | No          |
+| [RenderControllerPakFileManagerScreen](src/n64/drafts/pakfilemanagerrender.c)         | `0x80074608` | 92.40%              | 732            | 740            | No          |
 | [HandleControllerPakFileRowEvent](src/n64/drafts/pakfilerow.c)                        | `0x800748e4` | 94.72%              | 864            | 860            | No          |
 | [ListControllerPakFiles](src/n64/drafts/paklist.c)                                    | `0x800722f0` | 100.00%             | 812            | 812            | Yes         |
 | [InitializeControllerPakPortWithRecovery](src/n64/drafts/pakport.c)                   | `0x80071c18` | 95.07%              | 848            | 844            | No          |

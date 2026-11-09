@@ -130,6 +130,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   pakfilerow.c
   laprecords.c
   pakfilemanager.c
+  pakfilemanagerrender.c
   pakwrite.c
   contacteffect.c
   scatteredtile.c

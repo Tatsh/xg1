@@ -723,3 +723,7 @@ g_adScorePickupArtworkSetup = 0x801101d8;
 g_dScorePickupProgressScale = 0x8009f2d8;
 g_flScorePickupCollectedScale = 0x8009f2e0;
 g_flScorePickupAvailableScale = 0x8009f2e4;
+g_szPakFilePanelTitleFormat = 0x8004c744;
+g_szPakFilePanelFreeFormat = 0x8004c754;
+g_szPakFilePanelSeparator = 0x8004c75c;
+g_szPakFilePanelRequiredFormat = 0x8004c760;
