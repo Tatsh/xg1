@@ -77,7 +77,5 @@ extern Mtx g_adFullHudScaleMatrix;
 void DrawRacerPickupQueue(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 /** @ghidraAddress USA: 0x800bb310 */
 void DrawRacerScoreDigits(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
-/** @ghidraAddress USA: 0x800b99b0 */
-void DrawPalettedTextureRectangle(Ci8Texture *texture, s32 x, s32 y);
 
 #endif

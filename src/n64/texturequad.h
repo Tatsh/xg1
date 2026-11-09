@@ -12,6 +12,25 @@ typedef struct {
     u32 paletteOffset; /*!< Byte offset from data to the 256-entry RGBA16 palette. */
 } Ci8Texture;
 
+/** One texel per pixel in the RDP rectangle derivative's 5.10 fixed-point units. */
+#define CI8_RECTANGLE_TEXEL_STEP (1 << 10)
+
+/** Load a full RGBA16 palette and draw an unscaled CI8 screen rectangle.
+ * Emit six palette commands, seven pixel-loading commands, a pipe synchronisation,
+ * three rectangle commands, and a final pipe synchronisation. Both texture axes clamp,
+ * with no mask or level-of-detail shift. Start texture coordinates are zero and each screen
+ * pixel advances one texel. Screen coordinates and dimensions are packed into twelve-bit
+ * quarter-pixel fields without clipping. Load-block texel count is capped by the SDK macro.
+ * @param texture Readable 16-byte descriptor with loaded CI8 pixels and a 256-entry palette.
+ * @param x Left screen coordinate in integer pixels.
+ * @param y Top screen coordinate in integer pixels.
+ * @pre Graphics cursor has room for eighteen commands (144 bytes), disjoint from the descriptor.
+ * Texture data and render material are initialised. Dimensions fit the RDP texture memory and
+ * tile limits for useful output; no validation or failure result is provided.
+ * @ghidraAddress USA: 0x800b99b0
+ */
+void DrawPalettedTextureRectangle(Ci8Texture *texture, s32 x, s32 y);
+
 /** Load a 256-entry palette and draw an oriented indexed texture quad.
  * @param texture Readable texture descriptor with valid pixel and palette data.
  * @param x Screen-space translation X in pixels.

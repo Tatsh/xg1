@@ -371,6 +371,7 @@ paks
 pakverify
 pakwrite
 paletted
+palettedrectangle
 pathframe
 pathprobeahead
 pathresolve

@@ -832,6 +832,9 @@
   "src/n64/pakdialogframe.c": {
     "DrawControllerPakDialogFrame": "0x80073374"
   },
+  "src/n64/palettedrectangle.c": {
+    "DrawPalettedTextureRectangle": "0x800b99b0"
+  },
   "src/n64/pathframe.c": {
     "InterpolateTrackPathProbeFrame": "0x800a5760"
   },

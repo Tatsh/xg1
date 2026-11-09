@@ -148,6 +148,7 @@ xg1_add_sn64_sources(xg1_n64
   energygauge.c
   racemoderender.c
   menuentryrender.c
+  palettedrectangle.c
   chaseformationinit.c
   litparticleupdate.c
   menuworker.c
