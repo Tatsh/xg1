@@ -339,6 +339,11 @@
     "function": "WriteChecksummedControllerPakSave",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/pathprobeahead.c": {
+    "address": "0x800aafb4",
+    "function": "InitializePathProbeAheadOfRacer",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/pathresolve.c": {
     "address": "0x800a63cc",
     "function": "ResolveTrackPathProbeBranches",

@@ -4,6 +4,7 @@
 
 ### Added
 
+- Path-probe look-ahead draft with whole-segment traversal and verified terminal-link semantics.
 - Fixed-point volume-slider draft with clamped input, setter callbacks, and paired sprite rendering.
 - Racer wind callback draft with displacement response, smoothed controls, and release updates.
 - Bottom-right diagonal screen-wipe draft with complete vertices and complementary depth regions.

@@ -352,6 +352,7 @@ paks
 pakwrite
 paletted
 pathframe
+pathprobeahead
 pathresolve
 persp
 perspnorm

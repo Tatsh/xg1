@@ -15,7 +15,7 @@ typedef struct {
     u16 progress;         /*!< Within-lap progress; zero identifies the lap boundary. */
     u16 attributeIndex;   /*!< Index of a sixteen-byte path-attribute weight record. */
     u16 branchAttributes; /*!< Transition flags and branch discriminator above bit ten. */
-    u16 branchLink;       /*!< Alternate node or marked link; 0xffff terminates traversal. */
+    u16 branchLink;       /*!< Alternate node or marked link; exact 0x8000 terminates traversal. */
     u8 negativeSideWidth; /*!< Packed width decoded into the negative-side corridor bound. */
     u8 positiveSideWidth; /*!< Packed width decoded into the positive-side corridor bound. */
 } TrackPathNodeCandidate;

@@ -85,6 +85,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [InitializeControllerPakPortWithRecovery](src/n64/drafts/pakport.c)                | `0x80071c18` | 95.07%              | 848            | 844            | No          |
 | [LoadChecksummedControllerPakSave](src/n64/drafts/pakread.c)                       | `0x80072cac` | 91.40%              | 856            | 852            | No          |
 | [WriteChecksummedControllerPakSave](src/n64/drafts/pakwrite.c)                     | `0x80073004` | 91.66%              | 880            | 876            | No          |
+| [InitializePathProbeAheadOfRacer](src/n64/drafts/pathprobeahead.c)                 | `0x800aafb4` | 89.92%              | 788            | 792            | No          |
 | [ResolveTrackPathProbeBranches](src/n64/drafts/pathresolve.c)                      | `0x800a63cc` | 91.14%              | 1424           | 1368           | No          |
 | [DrawRacerPickupQueue](src/n64/drafts/pickupqueue.c)                               | `0x800ba4f8` | 87.20%              | 1256           | 1280           | No          |
 | [RenderScenePlaylistEntry](src/n64/drafts/playlistentry.c)                         | `0x800d982c` | 90.30%              | 1796           | 1788           | No          |

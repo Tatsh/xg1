@@ -16,10 +16,18 @@ extern const f32 g_flChaseFormationInitialTargetGap;
 
 /**
  * Initialise the shared path probe ahead of a racer along the current track.
+ * Start at the selected path node's integer position converted to floats.
+ * Walk whole segments and advance at least once, including for zero or negative distance.
+ * A terminal next record resumes through the current node's raw branch link. Preserve the
+ * racer's high lap-progress bits and add one lap for each zero-progress arrival. Initialise
+ * the probe at the final node position without a closest-node search, publish the accumulated
+ * lap bits, then resolve branch samples using the final traversed segment direction.
  * @param racer Readable reference racer with a valid current path sample and progress.
  * @param probe Writable complete path probe receiving the sampled position and branch state.
  * @param distance Signed distance along the path in world units.
- * @pre Current level path nodes and branch data are initialised and traversable.
+ * @pre Current level path nodes and branch data are initialised and traversable. The racer
+ * and output probe are distinct. All evaluated links, including sentinel-adjacent records,
+ * are readable. Traversal terminates, and floating-point calculations remain finite.
  * @ghidraAddress USA: 0x800aafb4
  */
 void InitializePathProbeAheadOfRacer(struct RacerPhysicsStateCandidate *racer,
