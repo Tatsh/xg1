@@ -330,6 +330,7 @@ nondecimal
 nondegenerate
 nondirectional
 nondormant
+nonhidden
 nonmaskable
 nonoverlapping
 nonpositive
@@ -518,6 +519,7 @@ sceneplaylistrelease
 scheduledanimationload
 schemafile
 scorepickup
+scorepickuprender
 scorepickupupdate
 segmentcollision
 segmentgrid

@@ -710,3 +710,7 @@ g_adFrontendControllerInputs = 0x8016a470;
 g_nFrontendActiveControllerPort = 0x80096198;
 g_abPakFileManagerRequests = 0x800961a0;
 g_nFrontendInputUpdateCount = 0x800961a4;
+g_adScorePickupArtworkSetup = 0x801101d8;
+g_dScorePickupProgressScale = 0x8009f2d8;
+g_flScorePickupCollectedScale = 0x8009f2e0;
+g_flScorePickupAvailableScale = 0x8009f2e4;

@@ -931,6 +931,9 @@
     "ResetSharedScorePickupArtwork": "0x801045d8",
     "UpdateStaticScoreCollectible": "0x80104914"
   },
+  "src/n64/scorepickuprender.c": {
+    "RenderScorePickupArtwork": "0x801052ac"
+  },
   "src/n64/serialevent.c": {
     "RunSerialEventRelayThread": "0x8004ddfc"
   },
