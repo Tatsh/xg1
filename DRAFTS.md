@@ -114,6 +114,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderPostRaceResultsScreen](src/n64/drafts/postraceresults.c)                       | `0x800ec31c` | 90.28%              | 7888           | 7800           | No          |
 | [QueuePostRaceSaveSnapshot](src/n64/drafts/postracesave.c)                            | `0x800e7ba8` | 97.78%              | 1408           | 1404           | No          |
 | [RenderPreparedTextLine](src/n64/drafts/preparedtext.c)                               | `0x80063820` | 91.48%              | 1624           | 1644           | No          |
+| [InitializePortalMembraneGrids](src/n64/drafts/portalgrid.c)                          | `0x800d4968` | 97.96%              | 716            | 716            | No          |
 | [LoadScenePresentationResources](src/n64/drafts/presentationload.c)                   | `0x800f7ca8` | 99.78%              | 724            | 724            | No          |
 | [RenderProceduralMenuBackground](src/n64/drafts/proceduralbackground.c)               | `0x800f14f0` | 98.72%              | 1544           | 1544           | No          |
 | [UpdateProceduralMenuTexture](src/n64/drafts/proceduraltexture.c)                     | `0x800f11a0` | 91.01%              | 848            | 824            | No          |
