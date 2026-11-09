@@ -198,6 +198,7 @@ gpack
 gprof
 gprofng
 graphicsmemory
+guidedformationcreate
 guidedprojectilerender
 guidedprojectileupdate
 handoff

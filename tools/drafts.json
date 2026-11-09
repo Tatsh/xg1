@@ -189,6 +189,11 @@
     "function": "RunGameTaskScheduler",
     "rodata_address": "0x8004bb98"
   },
+  "src/n64/drafts/guidedformationcreate.c": {
+    "address": "0x800c46b0",
+    "function": "CreateTrackGuidedProjectileFormation",
+    "rodata_address": "0x8009cd08"
+  },
   "src/n64/drafts/guidedprojectileupdate.c": {
     "address": "0x800fe6f4",
     "function": "UpdateTrackGuidedAreaProjectile",

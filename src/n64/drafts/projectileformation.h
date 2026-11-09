@@ -21,16 +21,23 @@
 #define PROJECTILE_FORMATION_SPREAD_STEP 0.01
 
 /**
- * Incomplete 596-byte view of a 624-byte shared combat-effect slot.
+ * Incomplete 616-byte view of a 624-byte shared combat-effect slot.
  * The constructor, updater, rendering stub, and projectile removal paths do not
  * establish the interior span at 0xc8..0x247. Do not allocate, copy, or stride slots
- * with this prefix. Shared pool metadata after position also remains outside the view.
+ * with this prefix. Sound storage and the final pool tail remain outside the view.
  */
-typedef struct {
+typedef struct TrackGuidedProjectileFormationCandidate {
     ProjectileFormationPrefixCandidate formation; /*!< Path, velocity, and five member pointers. */
     f32 spread; /*!< Lateral factor multiplied by each member's fixed signed offset. */
     u8 unrecoveredPoolInterior[0x180]; /*!< Unfinished shared-pool span at 0xc8..0x247. */
-    f32 position[3]; /*!< Shared world centre, advanced then replaced by active path position. */
+    f32 position[3];  /*!< Shared world centre, advanced then replaced by active path position. */
+    Gfx *displayList; /*!< Deferred display list shared with pool traversal. */
+    u16 flags;        /*!< Shared visibility flags; the constructor clears them. */
+    s16 poolKind;     /*!< Allocation kind preserved independently of member projectiles. */
+    void *next;       /*!< Successor in the heterogeneous active or free pool list. */
+    void (*update)(struct TrackGuidedProjectileFormationCandidate *,
+                   void *);              /*!< Formation update callback and predecessor argument. */
+    void (*render)(void *, void *, s32); /*!< Shared camera, object, and render-bank callback. */
 } TrackGuidedProjectileFormationCandidate;
 
 /**

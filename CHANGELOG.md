@@ -4,6 +4,7 @@
 
 ### Added
 
+- Guided projectile formation constructor draft with mount patterns and restored racer aim.
 - Exact 820-byte animation model transform with distance culling and deferred lighting submission.
 - Portal membrane normal updater draft with shared track/recovery banks and boundary gradients.
 - Audio effect pull draft with delay-section mixing, optional processing, and ring cursor wrapping.

@@ -55,6 +55,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderFullViewportRaceHud](src/n64/drafts/fullracehud.c)                          | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |
 | [DeserializeGameSave](src/n64/drafts/gamesaveread.c)                               | `0x80067710` | 97.81%              | 3152           | 3160           | No          |
 | [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                             | `0x80053978` | 91.57%              | 3308           | 3332           | No          |
+| [CreateTrackGuidedProjectileFormation](src/n64/drafts/guidedformationcreate.c)     | `0x800c46b0` | 95.66%              | 816            | 812            | No          |
 | [UpdateTrackGuidedAreaProjectile](src/n64/drafts/guidedprojectileupdate.c)         | `0x800fe6f4` | 91.57%              | 944            | 928            | No          |
 | [DrawAlternatingHingedStripWipe](src/n64/drafts/hingedstripwipe.c)                 | `0x80060218` | 98.42%              | 1292           | 1288           | No          |
 | [UpdatePostRaceLapRecords](src/n64/drafts/laprecords.c)                            | `0x800e82a0` | 94.35%              | 868            | 860            | No          |

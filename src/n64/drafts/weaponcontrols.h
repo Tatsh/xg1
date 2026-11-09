@@ -5,6 +5,7 @@
 #include "collisiontrail.h"
 #include "gameoptions.h"
 #include "n64/articulatedmounts.h"
+#include "n64/drafts/guidedformationcreate.h"
 #include "n64/drafts/projectilecreate.h"
 #include "pooledshots.h"
 #include "portal.h"
@@ -76,8 +77,6 @@ void UpdateHalfScaleWeaponMount(struct RacerWeaponControllerCandidate *controlle
 void UpdateCompoundScaleWeaponMount(struct RacerWeaponControllerCandidate *controller);
 /** @ghidraAddress USA: 0x800c44b8 */
 void FireRacerSpreadVolley(RacerPhysicsStateCandidate *racer);
-/** @ghidraAddress USA: 0x800c46b0 */
-void CreateTrackGuidedProjectileFormation(RacerPhysicsStateCandidate *racer);
 /** @ghidraAddress USA: 0x800d2b88 */
 void CreateTrackTripwireTrap(RacerPhysicsStateCandidate *racer, f32 position[3]);
 /** @ghidraAddress USA: 0x800d4f8c */
