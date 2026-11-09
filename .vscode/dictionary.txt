@@ -330,6 +330,7 @@ mtxxfml
 multipartmodel
 mzcgl
 mzcl
+mzclrs
 namecheatartwork
 nege
 neighbor
@@ -360,6 +361,7 @@ orientationmatrix
 orientedquad
 packedgeometry
 pakdialogframe
+pakdialogrender
 pakdispatcher
 pakfilemanager
 pakfilemanagerrender

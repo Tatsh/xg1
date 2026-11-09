@@ -136,6 +136,7 @@ xg1_add_sn64_sources(xg1_n64
   scenebillboard.c
   articulatedmounts.c
   pakdialogframe.c
+  pakdialogrender.c
   orientedquad.c
   triangleparticles.c
   spatialsound.c
