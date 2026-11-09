@@ -22,6 +22,9 @@ typedef struct {
  * PFS_ERR_NEW_PACK for an identity change, PFS_ERR_INCONSISTENT for invalid page linkage,
  * or an error from bank selection, directory reading, or inode access.
  * @pre Caller serialises Pak access. Other identity-check errors are ignored by this ROM.
+ * A chain that reaches inode access must begin in an existing bank and use page indices
+ * below PFS_INODE_SIZE_PER_PAGE. The traversal must terminate without overflowing its
+ * signed page or byte count. An out-of-range first bank leaves the original page value unset.
  * @ghidraAddress USA: 0x8008d5e0
  */
 s32 osPfsFileState(OSPfs *pfs, s32 fileNumber, OSPfsState *state);

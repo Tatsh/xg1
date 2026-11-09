@@ -545,6 +545,9 @@
   "src/n64/libultra/io/pfsdeletefile.c": {
     "__osBlockSum": "0x8008cfe8"
   },
+  "src/n64/libultra/io/pfsfilestate.c": {
+    "osPfsFileState": "0x8008d5e0"
+  },
   "src/n64/libultra/io/pfsfillpage.c": {
     "__osClearPage": "0x8008b418"
   },

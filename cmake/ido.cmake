@@ -55,6 +55,7 @@ function(xg1_add_ido_sources target)
         "${source_root}/common/libultra/include/gu.h"
         "${source_root}/n64/libultra/include/io.h"
         "${source_root}/n64/libultra/include/pfsallocatefile.h"
+        "${source_root}/n64/libultra/include/pfsfilestate.h"
         "${source_root}/n64/libultra/include/pfsrepairpackid.h"
         "${source_root}/n64/libultra/include/pfsreadwritefile.h"
         "${source_root}/n64/libultra/include/devmgr.h"
