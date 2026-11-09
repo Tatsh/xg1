@@ -122,6 +122,9 @@
   "src/n64/countdownsprite.c": {
     "DrawAnimatedCountdownSprite": "0x800bc720"
   },
+  "src/n64/elapsedlaptime.c": {
+    "DrawRacerElapsedLapTime": "0x800bb47c"
+  },
   "src/n64/energygauge.c": {
     "DrawRacerWeaponEnergyGauge": "0x800bc40c"
   },

@@ -88,7 +88,7 @@ void RenderWideSplitRaceHud(RacerPhysicsStateCandidate *racer,
         s32 x, y;
         x = shakeX + FULL_HUD_CLOCK_X;
         y = yOffset + FULL_HUD_CLOCK_Y;
-        DrawRacerElapsedRaceTime(racer, viewport->left + x, viewport->top + y + shakeY);
+        DrawRacerElapsedLapTime(racer, viewport->left + x, viewport->top + y + shakeY);
     }
     {
         s32 x, y;

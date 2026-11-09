@@ -125,7 +125,7 @@ void RenderFullViewportRaceHud(RacerPhysicsStateCandidate *racer,
 
         x = shakeX + FULL_HUD_CLOCK_X;
         y = shakeY + FULL_HUD_CLOCK_Y;
-        DrawRacerElapsedRaceTime(racer, viewport->left + x, viewport->top + y);
+        DrawRacerElapsedLapTime(racer, viewport->left + x, viewport->top + y);
     }
     {
         s32 x, y;

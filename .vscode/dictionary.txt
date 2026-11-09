@@ -136,6 +136,7 @@ ecoff
 edmaread
 edmawrite
 egcs
+elapsedlaptime
 elfclass
 elffile
 elftools

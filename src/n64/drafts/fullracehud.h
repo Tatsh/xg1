@@ -2,6 +2,7 @@
 #define XG1_FULLRACEHUD_DRAFT_H
 
 #include "n64/drafts/turnindicator.h"
+#include "n64/elapsedlaptime.h"
 #include "n64/energygauge.h"
 #include "n64/healthgauge.h"
 #include "raceconfiguration.h"
@@ -76,8 +77,6 @@ extern Mtx g_adFullHudScaleMatrix;
 void DrawRacerPickupQueue(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 /** @ghidraAddress USA: 0x800bb310 */
 void DrawRacerScoreDigits(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
-/** @ghidraAddress USA: 0x800bb47c */
-void DrawRacerElapsedRaceTime(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 /** @ghidraAddress USA: 0x800b99b0 */
 void DrawPalettedTextureRectangle(Ci8Texture *texture, s32 x, s32 y);
 

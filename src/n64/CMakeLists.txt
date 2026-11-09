@@ -126,6 +126,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_sn64_sources(xg1_n64
+  elapsedlaptime.c
   namecheatartwork.c
   scorepickuprender.c
   animationtransform.c
