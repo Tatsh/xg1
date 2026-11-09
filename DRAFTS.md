@@ -18,6 +18,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | Function                                                                           | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ---------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)    | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
+| [FormatWideTextFromByteFormatString](src/common/drafts/bytewideformat.c)           | `0x80063518` | 90.93%              | 776            | 772            | No          |
 | [BuildDirectionUpOrientationMatrixF](src/common/drafts/orientationmatrix.c)        | `0x800560bc` | 93.55%              | 992            | 1048           | No          |
 | [InterpolateTrackAmbientColorAtPosition](src/n64/drafts/ambientcolor.c)            | `0x800a1d9c` | 99.86%              | 1116           | 1116           | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                      | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |

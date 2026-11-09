@@ -8,4 +8,5 @@ endif()
 
 xg1_add_sn64_sources(xg1_common_drafts
   animationorientation.c
+  bytewideformat.c
   orientationmatrix.c)

@@ -47,6 +47,7 @@ bracketmatch
 bracketsubtree
 busparam
 busses
+bytewideformat
 cartrominit
 ccmux
 centered
@@ -320,6 +321,7 @@ nege
 neighbor
 nobits
 nolod
+nondecimal
 nondegenerate
 nondirectional
 nondormant
