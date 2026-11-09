@@ -1,6 +1,7 @@
 #ifndef XG1_N64_DRAFTS_ORDEREDANIMATION_H
 #define XG1_N64_DRAFTS_ORDEREDANIMATION_H
 
+#include "n64/animationlighting.h"
 #include "n64/drafts/animationcamera.h"
 #include "n64/drafts/playlistsound.h"
 #include "n64/multipartmodel.h"
@@ -11,7 +12,8 @@ enum {
     ORDERED_ANIMATION_CAMERA_KIND = 1, /*!< Camera slots applied before lights and models. */
     ORDERED_ANIMATION_TARGET_KIND = 2, /*!< Orientation targets skipped during rendering. */
     ORDERED_ANIMATION_FIRST_LIGHT = 3, /*!< Ambient-light slot kind. */
-    ORDERED_ANIMATION_LIGHT_COUNT = 8, /*!< Ambient record followed by seven directional records. */
+    ORDERED_ANIMATION_LIGHT_COUNT =
+        SCENE_ANIMATION_LIGHT_RECORD_COUNT,   /*!< Ambient and directions. */
     ORDERED_ANIMATION_FIRST_MULTIPART = 11,   /*!< Selected or fixed primary racer-model group. */
     ORDERED_ANIMATION_MULTIPART_COUNT = 11,   /*!< Kind 11 plus ten fixed racer models. */
     ORDERED_ANIMATION_SPINNING_KIND = 22,     /*!< Spinning-mesh slot group. */
@@ -28,32 +30,12 @@ enum {
     ORDERED_ANIMATION_TEXTURE_SCALE = 0x8000 /*!< Texture scale in units of 1/65536. */
 };
 
-/** Six-byte intermediate light record; colour follows signed animation-space direction. */
-typedef struct {
-    s8 direction[3]; /*!< Signed direction copied to directional RSP records after axis conversion.
-                      */
-    u8 color[3];     /*!< RGB copied to both RSP colour triplets; record zero is ambient. */
-} SceneAnimationRenderLight;
-
 /** Complete 3912-byte animation allocation, including two RSP lighting banks. */
 typedef struct {
     ScenePlaylistAnimationPrefixCandidate animation; /*!< Header and twenty-four animation slots. */
     Lights7
         lightSets[SCENE_MATRIX_BANK_COUNT]; /*!< RSP light records for the two graphics banks. */
 } SceneAnimationRenderState;
-
-/** Intermediate ambient/directional records reset for each ordered render pass.
- * @ghidraAddress USA: 0x8017ae68
- */
-extern SceneAnimationRenderLight g_adSceneAnimationRenderLights[ORDERED_ANIMATION_LIGHT_COUNT];
-/** Two-bank lighting storage selected from the current animation allocation.
- * @ghidraAddress USA: 0x8017ae60
- */
-extern Lights7 *g_pSceneAnimationLightSets;
-/** Nonzero after ApplySceneAnimationLighting emits the current intermediate light records.
- * @ghidraAddress USA: 0x8017ae98
- */
-extern s32 g_nSceneAnimationLightingApplied;
 
 /**
  * Reset render state and consume successive groups from an already sorted slot list.

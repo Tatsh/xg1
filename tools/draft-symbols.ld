@@ -937,7 +937,6 @@ PROVIDE(g_nCachedFontGlyphPalette = 0x8015c8ec);
 PROVIDE(g_nFontDropShadowEnabled = 0x80168a90);
 PROVIDE(g_adShockwaveRingShell = 0x8013de90);
 PROVIDE(g_adSceneAnimationModelResources = 0x8010db50);
-PROVIDE(g_nSceneAnimationWorldCoordinatesEnabled = 0x8010dbd4);
 PROVIDE(g_nSceneAnimationRenderFrame = 0x8017ae4c);
 PROVIDE(g_pSceneAnimationViewContext = 0x8017ae38);
 PROVIDE(g_adSceneAnimationCameraOffset = 0x8017ae50);

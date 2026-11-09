@@ -13,6 +13,7 @@ allocparam
 alphadither
 ambientcolor
 animationcamera
+animationlighting
 animationmodel
 animationorientation
 apfn

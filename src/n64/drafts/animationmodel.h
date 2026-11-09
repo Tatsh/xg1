@@ -2,6 +2,7 @@
 #define XG1_ANIMATIONMODEL_DRAFT_H
 
 #include "animationorientation.h"
+#include "n64/animationlighting.h"
 #include "raceviewport.h"
 #include "scenebillboard.h"
 
@@ -56,8 +57,6 @@ typedef struct {
 
 /** @ghidraAddress USA: 0x8010db50 */
 extern SceneAnimationModelResource g_adSceneAnimationModelResources[SCENE_MODEL_RESOURCE_COUNT];
-/** @ghidraAddress USA: 0x8010dbd4 */
-extern s32 g_nSceneAnimationWorldCoordinatesEnabled;
 /** @ghidraAddress USA: 0x8017ae4c */
 extern s32 g_nSceneAnimationRenderFrame;
 /** @ghidraAddress USA: 0x8017ae38 */

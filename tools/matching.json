@@ -87,6 +87,9 @@
     "SubstituteThreeWideStringArguments": "0x8005da50",
     "SubstituteTwoWideStringArguments": "0x8005da30"
   },
+  "src/n64/animationlighting.c": {
+    "ApplySceneAnimationLighting": "0x800f8a84"
+  },
   "src/n64/articulatedmounts.c": {
     "UpdateArticulatedWeaponMounts": "0x800d1474"
   },

@@ -387,6 +387,7 @@ PROVIDE(g_pDeferredSceneAnimationModel = 0x8017ae9c);
 PROVIDE(g_pSceneAnimationLightSets = 0x8017ae60);
 PROVIDE(g_adSceneAnimationRenderLights = 0x8017ae68);
 PROVIDE(g_nSceneAnimationLightingApplied = 0x8017ae98);
+PROVIDE(g_nSceneAnimationWorldCoordinatesEnabled = 0x8010dbd4);
 PROVIDE(g_adGuidedProjectileMaterial = 0x8010dfc8);
 PROVIDE(g_adGuidedProjectileMesh = 0x8014ccd0);
 PROVIDE(g_dGuidedProjectileScaleDecay = 0x8009f008);

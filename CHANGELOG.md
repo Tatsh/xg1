@@ -4,6 +4,7 @@
 
 ### Added
 
+- Exact 844-byte animation lighting submission with both RSP banks and nine graphics commands.
 - Procedural menu texture updater draft with plasma waves and mirrored triangle layering.
 - Controller Pak port-recovery draft with retry, repair, and Rumble Pak identification paths.
 - Byte-exact intermittent flash renderer draft and recovered camera flash-selection fields.
