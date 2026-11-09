@@ -52,6 +52,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderDirectionalTexturedSceneQuad](src/n64/drafts/directionalquad.c)              | `0x800b1990` | 97.29%              | 1308           | 1308           | No          |
 | [DeserializeDriverSaveRecord](src/n64/drafts/driversaveread.c)                      | `0x80067318` | 98.94%              | 1016           | 1012           | No          |
 | [SerializeDriverSaveRecord](src/n64/drafts/driversavewrite.c)                       | `0x800666b4` | 91.53%              | 1056           | 1056           | No          |
+| [HandleRacerEngineSound](src/n64/drafts/enginecallback.c)                           | `0x8005acf8` | 97.76%              | 768            | 764            | No          |
 | [DrawFadingRaceStatusPanel](src/n64/drafts/fadingracestatus.c)                      | `0x800bd038` | 94.83%              | 3652           | 3664           | No          |
 | [BuildFixedOrientationFromDirectionAndUp](src/n64/drafts/fixedorientation.c)        | `0x80055be8` | 86.94%              | 1236           | 1300           | No          |
 | [HandleFixedPointSliderMenuItem](src/n64/drafts/fixedslider.c)                      | `0x80069f60` | 98.78%              | 788            | 788            | No          |

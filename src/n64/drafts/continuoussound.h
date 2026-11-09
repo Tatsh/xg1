@@ -56,14 +56,21 @@ extern const f32 g_flContinuousSoundRankingDistance;
 extern const f32 g_flContinuousSoundListenerDistance;
 
 /** Engine-slot lifecycle callback for a racer audio snapshot.
- * Start initialises controls, release clears the request flag, and update spatialises eligible
- * engines or fades ineligible engines. A silent nonlocal engine requests removal.
+ * Start sets pitch 1, zero volume and mix, centre pan, and priority 127. Release clears only
+ * the request flag. Update spatialises eligible engines using speed-derived volume and pitch,
+ * reducing local first-person volume to three-quarters before spatialisation. Ineligible
+ * engines reduce volume by 2048 in 16.16 units, floored at zero. Eligible engines limit
+ * increases to 2048 per update and apply decreases immediately. A silent nonlocal engine
+ * clears eligibility and requests removal.
  * @param event Slot lifecycle event from the sound dispatcher.
  * @param slot Writable, initialised sound slot; start supplies initial controls.
  * @param userData1 Unused callback payload.
  * @param userData2 Racer index from zero through seven.
  * @return Zero to retain the slot, or -1 for a silent nonlocal engine.
- * @pre Audio snapshots, listener mapping, and spatial services are initialised.
+ * @pre Audio snapshots, listener mapping, and spatial services are initialised. The active bank
+ * is zero or one; viewport count is zero through four. Speed and floating-point intermediates
+ * are finite and integer volume arithmetic does not overflow. Slot storage does not overlap
+ * snapshots, listener mapping, or callback flags.
  * @ghidraAddress USA: 0x8005acf8
  */
 SoundEffectSlotCallback HandleRacerEngineSound;

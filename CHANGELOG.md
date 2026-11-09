@@ -4,6 +4,7 @@
 
 ### Added
 
+- Racer engine-sound callback draft with speed response, spatialisation, and bounded volume rises.
 - Bezier tangent-control draft with mixed-precision norms, degenerate fallbacks, and overlap handling.
 - Portable SDK bcopy draft with alignment paths, overlap handling, and verified destination return.
 - Lit track-particle renderer draft with verified culling, matrix transforms, and visibility writes.

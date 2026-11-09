@@ -142,6 +142,7 @@ enddl
 endforeach
 endfunction
 energygauge
+enginecallback
 entsize
 envmix
 envmixer
@@ -580,6 +581,7 @@ sndpstop
 soundeffectupdate
 soundslots
 spatialfield
+spatialisation
 spatialised
 spatialises
 spatialize
