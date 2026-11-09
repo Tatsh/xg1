@@ -740,14 +740,16 @@ typedef ALDmaProcedure *ALDmaFactory(void *state);
 typedef struct ALDelay ALDelay;
 typedef struct ALSynConfig ALSynConfig;
 
+/** Complete effect filter with a sample ring and independently configured delay sections. */
 typedef struct {
-    ALFilter filter;
-    s16 *base;
-    s16 *input;
-    u32 length;
-    ALDelay *delay;
-    u8 sectionCount;
-    ALFilterParameterHandler *sectionParameterHandler;
+    ALFilter filter; /*!< Source link, pull and parameter handlers, and filter tag. */
+    s16 *base;       /*!< First sixteen-bit sample of the allocated delay ring. */
+    s16 *input; /*!< Current write cursor; alFxPull preserves equality with the ring endpoint. */
+    u32 length; /*!< Ring length in sixteen-bit samples. */
+    ALDelay *delay;  /*!< Contiguous writable array of sectionCount delay sections. */
+    u8 sectionCount; /*!< Number of configured delay sections, zero through 255. */
+    ALFilterParameterHandler
+        *sectionParameterHandler; /*!< Handler for section parameter changes. */
 } ALFx;
 
 #define AL_MAX_AUX_BUS_FX 1
@@ -879,18 +881,20 @@ typedef struct {
     s32 motion;
 } ALResampler;
 
+/** Complete forty-byte delay section with optional low-pass and resampling state. */
 struct ALDelay {
-    u32 input;
-    u32 output;
-    s16 ffcoef;
-    s16 fbcoef;
-    s16 gain;
-    f32 rsinc;
-    f32 rsval;
-    s32 rsdelta;
-    f32 rsgain;
-    ALLowPass *lp;
-    ALResampler *rs;
+    u32 input;     /*!< Input delay in sixteen-bit samples relative to the effect write cursor. */
+    u32 output;    /*!< Output delay in sixteen-bit samples relative to the effect write cursor. */
+    s16 ffcoef;    /*!< Signed Q15 feedforward gain from input scratch to output scratch. */
+    s16 fbcoef;    /*!< Signed Q15 feedback gain from output scratch to input scratch. */
+    s16 gain;      /*!< Signed Q15 contribution from output scratch to the auxiliary output. */
+    f32 rsinc;     /*!< Triangle modulation phase increment per synthesis sample. */
+    f32 rsval;     /*!< Persistent triangle modulation phase advanced by each modulated pull. */
+    s32 rsdelta;   /*!< Cumulative difference between consumed and requested delay samples. */
+    f32 rsgain;    /*!< Triangle modulation depth measured in delay samples. */
+    ALLowPass *lp; /*!< Optional writable low-pass state; null bypasses filtering. */
+    ALResampler
+        *rs; /*!< Optional writable resampler state; null loads the output delay directly. */
 };
 
 /** @ghidraAddress USA: 0x80087bb0 */
@@ -1090,7 +1094,22 @@ void __freeParam(ALVoiceUpdate *update);
 /** @ghidraAddress USA: 0x800884a4 */
 s32 alFxParam(void *state, s32 parameter, void *value);
 
-/** @ghidraAddress USA: 0x800884bc */
+/** Pull the source bus, downmix auxiliary input, and append delay-section effect commands.
+ * Accumulate feedforward, feedback, optional low-pass filtering, and section output gains.
+ * Reuse the preceding scratch output only when the next input delay pointer equals the
+ * cached input cursor plus the preceding output delay. Advance the ring cursor by count;
+ * wrap once only when the cursor is strictly greater than the ring endpoint. Equality
+ * preserves the endpoint. Copy accumulated auxiliary-right output to auxiliary-left.
+ * @param filter Writable ALFx with a valid source filter and section array.
+ * @param output Output slot forwarded to the source callback under its contract.
+ * @param count Number of samples, zero through 160, fitting each 320-byte scratch buffer.
+ * @param sampleOffset Synthesis sample offset forwarded unchanged to the source callback.
+ * @param commands Writable command arena satisfying all source and section helper needs.
+ * @return Cursor immediately following all source and effect commands.
+ * @pre Ring storage and delay positions satisfy the delay loaders' single-wrap bounds.
+ * Optional resampler and low-pass state are valid. The arena does not overlap filter state.
+ * @ghidraAddress USA: 0x800884bc
+ */
 Acmd *alFxPull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
 
 /** @ghidraAddress USA: 0x80088248 */

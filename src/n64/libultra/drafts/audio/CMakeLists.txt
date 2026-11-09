@@ -7,6 +7,7 @@ if(CMAKE_CROSSCOMPILING)
     adpcm.c
     cspmidimsg.c
     envmixer.c
+    fxpull.c
     raw16.c
     seqmidimsg.c
     sndplayer.c
@@ -16,6 +17,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_drafts_audio
+  fxpull.c
   adpcm.c
   cspmidimsg.c
   envmixer.c

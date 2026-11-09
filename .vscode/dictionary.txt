@@ -120,6 +120,7 @@ dmaread
 dmawrite
 docstrings
 doublewords
+downmix
 driversaveread
 driversavewrite
 dsdx
@@ -179,6 +180,7 @@ fxmix
 fxmodulation
 fxnew
 fxparam
+fxpull
 gameevent
 gameoptions
 gamesave

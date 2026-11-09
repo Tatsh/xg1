@@ -4,6 +4,7 @@
 
 ### Added
 
+- Audio effect pull draft with delay-section mixing, optional processing, and ring cursor wrapping.
 - Byte-exact main-thread draft with event routing and its recovered unreachable return epilogue.
 - Exact 844-byte animation lighting submission with both RSP banks and nine graphics commands.
 - Procedural menu texture updater draft with plasma waves and mirrored triangle layering.

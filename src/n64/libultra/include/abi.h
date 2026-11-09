@@ -25,6 +25,8 @@ typedef union Acmd {
 #define A_SETBUFF 8
 /** Opcode for moving a byte interval within DMEM. */
 #define A_DMEMMOVE 10
+/** Opcode for accumulating a signed Q15-scaled audio buffer into another buffer. */
+#define A_MIXER 12
 /** Opcode for loading ADPCM predictor coefficients. */
 #define A_LOADADPCM 11
 /** Opcode for applying the pole filter to the selected buffers. */
@@ -119,6 +121,22 @@ typedef union Acmd {
         _a->words.w0 =                                                                             \
             ((u32)A_POLEF << 24) | (((u32)(flags) & 255) << 16) | ((u32)(gain) & 65535);           \
         _a->words.w1 = (u32)(state);                                                               \
+    }
+
+/**
+ * Encode one scaled accumulation over the byte count selected by aSetBuffer.
+ * @param packet Writable command entry, evaluated once.
+ * @param flags Mixer flags encoded in eight bits; A_MAIN selects normal processing.
+ * @param gain Signed Q15 gain encoded in sixteen bits.
+ * @param input Source DMEM byte offset encoded in sixteen bits.
+ * @param output Destination DMEM byte offset encoded in sixteen bits.
+ */
+#define aMix(packet, flags, gain, input, output)                                                   \
+    {                                                                                              \
+        Acmd *_a = (packet);                                                                       \
+        _a->words.w0 =                                                                             \
+            ((u32)A_MIXER << 24) | (((u32)(flags) & 255) << 16) | ((u32)(gain) & 65535);           \
+        _a->words.w1 = (((u32)(input) & 65535) << 16) | ((u32)(output) & 65535);                   \
     }
 
 /**
