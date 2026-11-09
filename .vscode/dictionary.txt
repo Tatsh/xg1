@@ -356,6 +356,7 @@ nondecimal
 nondegenerate
 nondirectional
 nondormant
+nonfinite
 nonhidden
 nonmaskable
 nonoverlapping
@@ -758,6 +759,7 @@ vendored
 venv
 viblack
 viewoverlay
+viewrotation
 vigetcontext
 vimgr
 viregs
