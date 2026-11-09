@@ -308,6 +308,7 @@ menufade
 menuhooks
 menuinput
 menunavigation
+menuoverlay
 menupanel
 menuquad
 menuquadbatch

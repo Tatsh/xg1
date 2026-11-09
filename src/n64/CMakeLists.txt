@@ -131,6 +131,7 @@ xg1_add_sn64_sources(xg1_n64
   namecheatartwork.c
   scorepickuprender.c
   screenwaving.c
+  menuoverlay.c
   animationtransform.c
   animationlighting.c
   trackselectionrender.c

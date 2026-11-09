@@ -127,9 +127,19 @@ void UpdateProceduralMenuTexture(void);
 void RenderProceduralMenuBackground(s32 red, s32 green, s32 blue, s32 opacity);
 
 /**
- * Draw the optional background overlay using the supplied opacity.
- * @param opacity Overlay alpha value.
- * @pre The background allocation and any nonzero overlay handle resolve.
+ * Draw the optional 64-by-32 RGBA16 overlay across the 320-by-240 menu screen.
+ * Resolve the background, then return without graphics operations when its overlay handle is
+ * zero. Otherwise disable palette lookup, load physical orthographic and identity matrices,
+ * set perspective normalisation, and select translucent rendering. Texture colour is unchanged;
+ * texture alpha is multiplied by primitive alpha. Clamp both texture axes without wrap masks.
+ * Queue a depth-zero full-screen quad with zero vertex colours, flush the entire existing menu
+ * batch, and restore RGBA16 palette lookup. Other graphics settings remain as configured here.
+ * @param opacity Primitive alpha; only the low eight bits enter the command, without clamping.
+ * @pre The background handle resolves to a complete allocation. Any nonzero overlay handle
+ * resolves to at least 4096 readable bytes aligned for RGBA16 texture transfer. Projection and
+ * identity matrices, perspective normalisation, resource services, and menu batching are valid.
+ * Command, vertex, and quad buffers have sufficient space, including any pending geometry.
+ * Input allocations and graphics output storage do not overlap.
  * @ghidraAddress USA: 0x800f1af8
  */
 void DrawMenuBackgroundOverlayTexture(s32 opacity);
