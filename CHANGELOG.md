@@ -4,6 +4,7 @@
 
 ### Added
 
+- Fixed-point volume-slider draft with clamped input, setter callbacks, and paired sprite rendering.
 - Racer wind callback draft with displacement response, smoothed controls, and release updates.
 - Bottom-right diagonal screen-wipe draft with complete vertices and complementary depth regions.
 - Byte-exact scene-stream draft with a verified terminator and recovered constructor interfaces.

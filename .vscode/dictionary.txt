@@ -163,6 +163,7 @@ fforce
 fgain
 filternew
 fixedorientation
+fixedslider
 followcamera
 fontheight
 fontlookup
