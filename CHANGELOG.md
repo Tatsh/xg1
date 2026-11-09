@@ -4,6 +4,7 @@
 
 ### Added
 
+- Byte-exact main-thread draft with event routing and its recovered unreachable return epilogue.
 - Exact 844-byte animation lighting submission with both RSP banks and nine graphics commands.
 - Procedural menu texture updater draft with plasma waves and mirrored triangle layering.
 - Controller Pak port-recovery draft with retry, repair, and Rumble Pak identification paths.
@@ -84,6 +85,7 @@
 
 ### Fixed
 
+- Canonical `__osGetId` binding for Controller Pak checks after inventory refreshes.
 - Use canonical `_Printf`, `_Litob`, and `_Ldtob` identifiers for the recovered SDK interfaces.
 - Separate portable and Nintendo 64 game, SDK, and draft sources, with matching-tool and editor paths.
 

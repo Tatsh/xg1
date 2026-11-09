@@ -19,7 +19,7 @@ s32 osPfsChecker(OSPfs *pfs) {
 
     ret = __osCheckId(pfs);
     if (ret == PFS_ERR_NEW_PACK) {
-        ret = ReloadControllerPakMetadata_8008C054(pfs);
+        ret = __osGetId(pfs);
     }
     if (ret != 0) {
         return ret;

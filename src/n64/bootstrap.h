@@ -34,7 +34,18 @@ void StartBootstrapThread(void);
 /** @ghidraAddress USA: 0x8004dcec */
 void BootstrapGameThreads(void *argument);
 
-/** @ghidraAddress USA: 0x8004de78 */
+/** Initialise event queues, message tokens, and the serial relay, then dispatch indefinitely.
+ * Select the saved work heap or the default heap before controller detection. Register SP,
+ * DP, AI, pre-NMI, and retrace messages with the game queue and SI with the serial queue.
+ * Dispatch phases one through three call empty hooks; phase four calls the scheduler.
+ * Phase zero increments; other values reset to zero. Hooks receive the original argument.
+ * Startup word consumers and one unbound event token remain unrecovered in the C draft.
+ * @param argument Opaque argument forwarded unchanged to every dispatch callback; may be null.
+ * @pre Queue slots, event tokens, heap state, relay control block, and stack are writable.
+ * The relay has not started. Queue and thread SDK calls meet their platform requirements.
+ * This thread does not return, and dispatch callbacks may change the next phase.
+ * @ghidraAddress USA: 0x8004de78
+ */
 void RunMainGameStateThread(void *argument);
 
 #endif

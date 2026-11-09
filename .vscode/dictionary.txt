@@ -258,6 +258,7 @@ lzssdecode
 mabi
 magicsq
 mainbusnew
+mainthread
 mapvoice
 maskt
 math
@@ -314,6 +315,7 @@ nolod
 nondegenerate
 nondirectional
 nondormant
+nonmaskable
 nonoverlapping
 nonpositive
 nonterminal
@@ -388,6 +390,7 @@ positiontargetframe
 postraceresults
 postracesave
 preapproved
+prenmi
 preparedtext
 proceduralbackground
 proceduraltexture

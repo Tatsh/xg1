@@ -160,8 +160,18 @@ extern __OSEventState g_adOsEventStates[];
 /** @ghidraAddress USA: 0x8007f7e0 */
 void osSetEventMesg(OSEvent event, OSMesgQueue *queue, OSMesg message);
 
+/** Signal-processor task completion event. */
+#define OS_EVENT_SP 4
+/** Serial-interface DMA completion event. */
 #define OS_EVENT_SI 5
+/** Audio-interface DMA completion event. */
+#define OS_EVENT_AI 6
+/** Peripheral-interface DMA completion event. */
 #define OS_EVENT_PI 8
+/** Display-processor task completion event. */
+#define OS_EVENT_DP 9
+/** Reset warning delivered before the nonmaskable interrupt. */
+#define OS_EVENT_PRENMI 14
 
 /** @ghidraAddress USA: 0x80090f9c */
 void __osLeoResume(void);

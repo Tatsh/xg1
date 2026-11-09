@@ -239,6 +239,11 @@
     "function": "DecodeLzssStream",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/mainthread.c": {
+    "address": "0x8004de78",
+    "function": "RunMainGameStateThread",
+    "rodata_address": "0x8004b980"
+  },
   "src/n64/drafts/menufade.c": {
     "address": "0x8005f154",
     "function": "UpdateMenuScreenFadeTransition",

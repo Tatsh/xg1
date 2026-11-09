@@ -38,13 +38,15 @@ typedef struct {
 s32 osPfsChecker(OSPfs *pfs);
 
 /**
- * Reload the inserted Pak ID, label, bank count and filesystem block locations.
+ * Reload the inserted Pak ID, label, bank count, and filesystem block locations.
+ * Repair invalid ID copies when possible and reject an unsupported device. Select
+ * bank zero before reading. Errors may occur after the handle has been updated.
  *
  * @param pfs Valid Controller Pak handle whose queue and channel are already configured.
  * @return Zero on success, otherwise a Pak operation or identification error.
  * @ghidraAddress USA: 0x8008c054
  */
-s32 ReloadControllerPakMetadata_8008C054(OSPfs *pfs);
+s32 __osGetId(OSPfs *pfs);
 
 /**
  * Build the cross-bank reference map and invalidate its cached inode table.
