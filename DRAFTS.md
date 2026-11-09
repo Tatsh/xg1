@@ -71,6 +71,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateTrackGuidedAreaProjectile](src/n64/drafts/guidedprojectileupdate.c)            | `0x800fe6f4` | 91.57%              | 944            | 928            | No          |
 | [DrawAlternatingHingedStripWipe](src/n64/drafts/hingedstripwipe.c)                    | `0x80060218` | 98.42%              | 1292           | 1288           | No          |
 | [UpdatePostRaceLapRecords](src/n64/drafts/laprecords.c)                               | `0x800e82a0` | 94.35%              | 868            | 860            | No          |
+| [DrawRacerLapTimePopup](src/n64/drafts/laptimepopup.c)                                | `0x800bfaf4` | 91.05%              | 648            | 648            | No          |
 | [RenderLensFlareGhostSprite](src/n64/drafts/lensflareghost.c)                         | `0x800ff45c` | 98.46%              | 1328           | 1324           | No          |
 | [ProjectLensFlareSourceForView](src/n64/drafts/lensflareproject.c)                    | `0x800ff1c4` | 91.84%              | 664            | 664            | No          |
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                      | `0x800ff98c` | 91.09%              | 2812           | 2720           | No          |

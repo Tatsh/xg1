@@ -1,3 +1,5 @@
+PROVIDE(g_szLapTimePopupFormat = 0x8009caa8);
+PROVIDE(g_dLapTimePopupFadeScale = 0x8009cab0);
 PROVIDE(g_adAudioRacerSnapshots = 0x8015bb18);
 PROVIDE(g_anRacerSoundListeners = 0x8015bfb8);
 PROVIDE(g_anRacerEngineSoundRequested = 0x8015bfd8);

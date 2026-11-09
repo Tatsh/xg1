@@ -2,6 +2,7 @@
 #define XG1_TEXTRACEHUD_DRAFT_H
 
 #include "hud.h"
+#include "n64/drafts/laptimepopup.h"
 #include "n64/drafts/opponentmarkers.h"
 #include "n64/weaponhud.h"
 #include "printf.h"
@@ -96,7 +97,5 @@ void RenderCenteredViewportMessage(RaceViewportRectangleCandidate *viewport);
 void DrawRacerRaceClockText(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 /** @ghidraAddress USA: 0x800c18b4 */
 void DrawRacerHealthText(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
-/** @ghidraAddress USA: 0x800bfaf4 */
-void DrawRacerLapTimePopup(RacerPhysicsStateCandidate *racer, s32 x, s32 y, s32 fontHeight);
 
 #endif

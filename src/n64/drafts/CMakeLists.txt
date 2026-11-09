@@ -109,6 +109,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   animateddirectionalquad.c
   menuquadxy.c
   menuquadxz.c
+  laptimepopup.c
   presentationload.c
   portalgrid.c
   screenshot.c
