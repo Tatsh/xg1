@@ -88,7 +88,13 @@ enum { MENU_ENTRY_EVENT_RELEASE = 1 };
 
 enum { MENU_ENTRY_DIRECTION_REJECTED = 0x7fffffff, MENU_ENTRY_OFF_AXIS_WEIGHT = 4 };
 
-/** @ghidraAddress USA: 0x8006f1f8 */
+/**
+ * Find the first selected entry before the null-callback terminator.
+ * @param entries Readable terminated array; disabled and hidden flags do not affect lookup.
+ * @return Zero-based first selected index, or MENU_ENTRY_NOT_FOUND when none is selected.
+ * @pre The number of traversed entries fits signed 32 bits. No entry storage is modified.
+ * @ghidraAddress USA: 0x8006f1f8
+ */
 s32 GetSelectedMenuEntryIndex(const MenuEntry *entries);
 
 /** @ghidraAddress USA: 0x8006f230 */

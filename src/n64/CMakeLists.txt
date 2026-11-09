@@ -29,6 +29,7 @@ add_library(xg1_n64 STATIC
   resourceinit.c
   menubackground.c
   menuentry.c
+  menuselected.c
   menuhooks.c
   packedgeometry.c
   racerflash.c

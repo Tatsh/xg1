@@ -775,7 +775,6 @@
     "UpdateAnimatedTriangleState": "0x800f0a64"
   },
   "src/n64/menuentry.c": {
-    "GetSelectedMenuEntryIndex": "0x8006f1f8",
     "ReleaseMenuEntryCallbacks": "0x8006f390",
     "ScoreCardinalMenuCandidateDown": "0x800705fc",
     "ScoreCardinalMenuCandidateLeft": "0x80070594",
@@ -798,6 +797,9 @@
   },
   "src/n64/menuquadbatch.c": {
     "FlushMenuQuadBatch": "0x8005d12c"
+  },
+  "src/n64/menuselected.c": {
+    "GetSelectedMenuEntryIndex": "0x8006f1f8"
   },
   "src/n64/menuworker.c": {
     "MenuTaskThreadMain": "0x8005c2e4"
