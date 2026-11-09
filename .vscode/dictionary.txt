@@ -240,6 +240,7 @@ ldiv
 ldtob
 lensflare
 lensflareghost
+lensflareproject
 lensflarerender
 leodiskinit
 leointerrupt
