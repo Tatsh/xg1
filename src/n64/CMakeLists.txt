@@ -171,6 +171,7 @@ xg1_add_sn64_sources(xg1_n64
   weaponhud.c
   pathframe.c
   pathclassify.c
+  rosterentry.c
   savedpathframe.c)
 
 add_subdirectory(drafts)

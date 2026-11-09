@@ -514,6 +514,7 @@ rgbdither
 ripgreprc
 rodata
 romdma
+rosterentry
 rotaterpy
 rotatingbeam
 rotatingbeamcreate

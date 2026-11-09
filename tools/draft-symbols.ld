@@ -1018,7 +1018,6 @@ PROVIDE(g_adRacerImpactFieldMesh = 0x801484e0);
 PROVIDE(g_aabRacerImpactHealthColors = 0x801486f0);
 PROVIDE(g_abRacerImpactFlashTexture = 0x80148988);
 PROVIDE(g_adTournamentRosterEntrantEntries = 0x8010d508);
-PROVIDE(g_adTournamentEntrantProfiles = 0x801682e0);
 PROVIDE(g_nTournamentRosterLastEditAction = 0x8017ac04);
 PROVIDE(g_nTournamentRosterMainVisibility = 0x8017ac08);
 PROVIDE(g_nTournamentRosterListVisibility = 0x8017ac0c);

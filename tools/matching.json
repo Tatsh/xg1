@@ -925,6 +925,9 @@
     "LoadLzhufResourceToBuffer": "0x8004d714",
     "ReadRomDmaBlocking": "0x8004d128"
   },
+  "src/n64/rosterentry.c": {
+    "HandleTournamentRosterEntryEvent": "0x800f338c"
+  },
   "src/n64/rotatingbeam.c": {
     "RenderRotatingCollisionBeam": "0x800fc518"
   },
