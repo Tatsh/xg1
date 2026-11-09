@@ -373,6 +373,7 @@ perspnorm
 pfsallocatefile
 pfschecker
 pfscheckid
+pfsdelete
 pfsdeletefile
 pfsfilestate
 pfsfillpage
