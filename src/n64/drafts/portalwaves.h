@@ -29,7 +29,7 @@ typedef struct {
     f32 velocity[PORTAL_WAVE_SAMPLES]; /*!< Per-update Z displacement, at offset 0x1b8. */
     Vtx *vertices[2]; /*!< Recovery grid vertex banks last allocated by the shared constructor. */
     u32 updateTick;   /*!< Incremented after filtering; low two bits select impulse updates. */
-    u32 lastNormalFrame; /*!< Render frame last used for shared vertex normals and Z positions. */
+    u32 lastNormalFrame; /*!< Render frame last used for the shared vertex normals. */
 } PortalMembraneSimulation;
 
 /** Positive velocity impulse at a selected sample with nonnegative velocity.

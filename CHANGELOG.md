@@ -4,6 +4,7 @@
 
 ### Added
 
+- Portal membrane normal updater draft with shared track/recovery banks and boundary gradients.
 - Audio effect pull draft with delay-section mixing, optional processing, and ring cursor wrapping.
 - Byte-exact main-thread draft with event routing and its recovered unreachable return epilogue.
 - Exact 844-byte animation lighting submission with both RSP banks and nine graphics commands.

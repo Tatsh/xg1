@@ -1141,3 +1141,4 @@ PROVIDE(g_dwVideoRetraceMessage = 0x80177270);
 PROVIDE(g_dwUnboundMainEventMessage = 0x8016aa08);
 PROVIDE(g_dwAudioInterruptMessage = 0x80177278);
 PROVIDE(g_dwPreNmiMessage = 0x801712f0);
+PROVIDE(g_apTrackPortalMembraneVertices = 0x80183398);

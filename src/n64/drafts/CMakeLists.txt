@@ -32,6 +32,7 @@ if(CMAKE_CROSSCOMPILING)
       COMPILE_OPTIONS "-fno-expensive-optimizations")
   set_source_files_properties(
     controllersettings.c
+    portalnormals.c
     modecategory.c
     PROPERTIES
       COMPILE_OPTIONS "-fno-strength-reduce")
@@ -90,6 +91,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_sn64_sources(xg1_n64_drafts
+  portalnormals.c
   mainthread.c
   proceduraltexture.c
   pakport.c

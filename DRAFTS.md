@@ -89,6 +89,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [SelectStrongestLocalPointLights](src/n64/drafts/pointlights.c)                    | `0x800a13e8` | 93.74%              | 2252           | 2240           | No          |
 | [UpdatePooledRacerShots](src/n64/drafts/pooledshotupdate.c)                        | `0x800c2618` | 91.76%              | 2504           | 2512           | No          |
 | [RenderPortalMembrane](src/n64/drafts/portalmembrane.c)                            | `0x800d6918` | 90.26%              | 1612           | 1640           | No          |
+| [UpdatePortalMembraneVertexNormals](src/n64/drafts/portalnormals.c)                | `0x800d7494` | 91.54%              | 820            | 804            | No          |
 | [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                         | `0x800d5b00` | 90.70%              | 3440           | 3476           | No          |
 | [UpdatePortalMembraneWaves](src/n64/drafts/portalwaves.c)                          | `0x800d704c` | 93.30%              | 1096           | 1100           | No          |
 | [BuildFixedFrameFromPositionTargetAndUp](src/n64/drafts/positiontargetframe.c)     | `0x80056704` | 98.09%              | 920            | 920            | No          |

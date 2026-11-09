@@ -386,6 +386,7 @@ pooledshots
 pooledshotupdate
 popmtx
 portalmembrane
+portalnormals
 portaltransit
 portalwaves
 positiontargetframe
