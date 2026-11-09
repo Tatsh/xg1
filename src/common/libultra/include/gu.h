@@ -33,7 +33,11 @@ void guAlignF(f32 matrix[4][4], f32 angle, f32 x, f32 y, f32 z);
 
 /**
  * Build a viewing matrix from eye, target, and up vectors.
- *
+ * Initialise identity, normalise target minus eye with a negative reciprocal, then
+ * normalise right as up cross look and corrected up as look cross right. Reciprocals
+ * use double division by the single-precision square root before narrowing to float.
+ * Store right, corrected up, and look as columns, with negative eye dot products in
+ * the translation row. The final column is zero, zero, zero, and one.
  * @param[out] matrix Destination matrix with storage for 16 elements.
  * @param[in] eyeX X component of the eye position.
  * @param[in] eyeY Y component of the eye position.
@@ -44,7 +48,8 @@ void guAlignF(f32 matrix[4][4], f32 angle, f32 x, f32 y, f32 z);
  * @param[in] upX X component of the up direction.
  * @param[in] upY Y component of the up direction.
  * @param[in] upZ Z component of the up direction.
- * @pre Viewing axes and clipping ranges must define a nondegenerate transformation.
+ * @pre Eye and target differ, and up is not parallel to their difference. Intermediate
+ * squared lengths are positive and finite. No degenerate-vector fallback is provided.
  * @ghidraAddress USA: 0x8007c7b0
  */
 void guLookAtF(f32 matrix[4][4],

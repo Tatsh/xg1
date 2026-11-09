@@ -259,6 +259,7 @@ loadnew
 loadparam
 loadtlut
 lookat
+lookatf
 lookatreflect
 lookatreflectf
 lookatx

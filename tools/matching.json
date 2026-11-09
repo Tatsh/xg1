@@ -5,6 +5,9 @@
   "src/common/checksum.c": {
     "CalculateScrambledByteChecksum": "0x800708bc"
   },
+  "src/common/libultra/gu/lookatf.c": {
+    "guLookAtF": "0x8007c7b0"
+  },
   "src/common/libultra/gu/mtxxfmf.c": {
     "guMtxXFMF": "0x8007d210"
   },
