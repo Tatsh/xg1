@@ -709,6 +709,11 @@
     "function": "UpdateVehicleSelectionPanel",
     "rodata_address": "0x8009e334"
   },
+  "src/n64/drafts/selectionpanellayout.c": {
+    "address": "0x800e21f0",
+    "function": "ArrangeVehicleSelectionPanels",
+    "rodata_address": "0x8009e300"
+  },
   "src/n64/drafts/selectionpanelrender.c": {
     "address": "0x800e6a08",
     "function": "RenderVehicleSelectionPanel",

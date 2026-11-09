@@ -2,6 +2,7 @@
 #define XG1_SELECTIONPANEL_DRAFT_H
 #include "io.h"
 #include "menu.h"
+#include "n64/drafts/selectionpanellayout.h"
 #include "postraceresults.h"
 #include "racerphysics.h"
 #include "vehicleselection.h"
@@ -94,8 +95,6 @@ extern s32 g_nThreePlayerWidePanel;
 extern RacerPhysicsInputMapping g_sPlayerControlResetMapping;
 /** @ghidraAddress USA: 0x8010ce78 */
 extern s32 g_aanVehicleSelectionStatistics[SELECTION_VEHICLE_CAPACITY][SELECTION_STATISTIC_COUNT];
-/** @ghidraAddress USA: 0x800e21f0 */
-void ArrangeVehicleSelectionPanels(s32 changedController, s32 snapToTargets);
 /** @ghidraAddress USA: 0x800696b4 */
 void OpenResultRecordNameEntry(SelectionProfilePrefixCandidate *profile,
                                char *recordName,

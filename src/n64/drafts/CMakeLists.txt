@@ -102,6 +102,7 @@ endif()
 
 xg1_add_sn64_sources(xg1_n64_drafts
   animationbound.c
+  selectionpanellayout.c
   menuinput.c
   menunavigation.c
   menustack.c

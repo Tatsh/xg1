@@ -539,6 +539,7 @@ scorepickupupdate
 segmentcollision
 segmentgrid
 selectionpanel
+selectionpanellayout
 selectionpanelrender
 selectionstats
 seqfilenew
