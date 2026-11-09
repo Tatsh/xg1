@@ -562,6 +562,7 @@ schemafile
 scorepickup
 scorepickuprender
 scorepickupupdate
+screenwaving
 scrollingquadpair
 segmentcollision
 segmentgrid

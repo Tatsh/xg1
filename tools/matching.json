@@ -978,6 +978,9 @@
   "src/n64/scorepickuprender.c": {
     "RenderScorePickupArtwork": "0x801052ac"
   },
+  "src/n64/screenwaving.c": {
+    "DrawScreenWavingArtwork": "0x801055ac"
+  },
   "src/n64/scrollingquadpair.c": {
     "RenderSceneAnimationScrollingQuadPair": "0x800fa384"
   },
