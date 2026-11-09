@@ -877,6 +877,9 @@
   "src/n64/playlistinit.c": {
     "InitializeScenePlaylistPresentation": "0x800d77c8"
   },
+  "src/n64/playlistoverlay.c": {
+    "RenderScenePlaylistOverlay": "0x800d95c0"
+  },
   "src/n64/pooledshots.c": {
     "RenderPooledRacerShots": "0x800c2fe0"
   },

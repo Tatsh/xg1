@@ -429,6 +429,7 @@ pirawread
 pirelaccess
 playlistentry
 playlistinit
+playlistoverlay
 playlistrender
 playlistsound
 playlistupdate

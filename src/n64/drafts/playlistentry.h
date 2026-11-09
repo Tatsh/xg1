@@ -3,6 +3,7 @@
 
 #include "framebuffertransition.h"
 #include "lensflare.h"
+#include "n64/playlistoverlay.h"
 #include "playlistrender.h"
 #include "resource.h"
 #include "sprite.h"
@@ -56,8 +57,5 @@ extern const char g_szPlaylistTitleGlyphFormat[4];
 extern u16 g_awPlaylistFirstTitle[14];
 /** @ghidraAddress USA: 0x8010b870 */
 extern u16 g_awPlaylistSecondTitle[20];
-
-/** @ghidraAddress USA: 0x800d95c0 */
-void RenderScenePlaylistOverlay(void);
 
 #endif
