@@ -681,3 +681,4 @@ g_dWindSoundEarlyVolumeScale = 0x8004be60;
 g_dWindSoundVolumeMaximum = 0x8004be68;
 g_flWindSoundPitchHistoryWeight = 0x8004be70;
 g_flWindSoundPitchResponseScale = 0x8004be74;
+g_awWeaponEnergyGaugePaletteBuffers = 0x801804d8;

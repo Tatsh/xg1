@@ -122,6 +122,9 @@
   "src/n64/countdownsprite.c": {
     "DrawAnimatedCountdownSprite": "0x800bc720"
   },
+  "src/n64/energygauge.c": {
+    "DrawRacerWeaponEnergyGauge": "0x800bc40c"
+  },
   "src/n64/font.c": {
     "AllocateFontBatchBuffers": "0x80061bcc",
     "EndFontRendering": "0x80062c80",

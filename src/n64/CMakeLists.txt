@@ -141,6 +141,7 @@ xg1_add_sn64_sources(xg1_n64
   menuquadbatch.c
   speedometer.c
   healthgauge.c
+  energygauge.c
   racemoderender.c
   chaseformationinit.c
   litparticleupdate.c

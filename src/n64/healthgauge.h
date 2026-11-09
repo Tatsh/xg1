@@ -8,7 +8,8 @@
 
 /** Health gauge atlas indices, palette dimensions, and overlay position. */
 enum {
-    HEALTH_GAUGE_TEXTURE = 0,               /*!< Health gauge texture in the HUD atlas. */
+    HEALTH_GAUGE_VIEWPORTS = 4, /*!< Complete viewport slots before the weapon-energy palettes. */
+    HEALTH_GAUGE_TEXTURE = 0,   /*!< Health gauge texture in the HUD atlas. */
     HEALTH_GAUGE_FLASH_TEXTURE = 38,        /*!< Impact-flash overlay texture in the HUD atlas. */
     HEALTH_GAUGE_PALETTE_COLORS = 32,       /*!< Writable RGBA5551 entries per frame bank. */
     HEALTH_GAUGE_PALETTE_SLICE_COLORS = 16, /*!< Entries uploaded by each TLUT command group. */
@@ -27,11 +28,11 @@ enum {
 typedef u16 HealthGaugePaletteBanks[SCENE_MATRIX_BANK_COUNT][HEALTH_GAUGE_PALETTE_COLORS];
 
 /**
- * Writable health palettes indexed by viewport, frame bank, and colour entry.
- * Viewport stride is 128 bytes; the original viewport-array bound is unrecovered.
+ * Complete 512-byte health palette allocation indexed by viewport, frame bank, and colour.
+ * Four viewport slots stride 128 bytes and end at the weapon-energy palette base, 0x801804d8.
  * @ghidraAddress USA: 0x801802d8
  */
-extern HealthGaugePaletteBanks g_awHealthGaugePaletteBuffers[];
+extern HealthGaugePaletteBanks g_awHealthGaugePaletteBuffers[HEALTH_GAUGE_VIEWPORTS];
 
 /**
  * Draw the health gauge and optional white impact overlay for one racer.

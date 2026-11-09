@@ -138,6 +138,7 @@ elftools
 enddl
 endforeach
 endfunction
+energygauge
 entsize
 envmix
 envmixer
