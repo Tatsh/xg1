@@ -24,6 +24,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RasterizeAnimatedTriangleToTexture](src/common/drafts/triangleraster.c)              | `0x800f0ad8` | 98.44%              | 668            | 668            | No          |
 | [bcopy](src/common/libultra/drafts/libc/bcopy.c)                                      | `0x80091a10` | 33.65%              | 772            | 808            | No          |
 | [InterpolateTrackAmbientColorAtPosition](src/n64/drafts/ambientcolor.c)               | `0x800a1d9c` | 99.86%              | 1116           | 1116           | No          |
+| [RenderAnimatedDirectionalTexturedQuad](src/n64/drafts/animateddirectionalquad.c)     | `0x800f8390` | 100.00%             | 656            | 656            | Yes         |
 | [CreateSceneAnimationBoundObject](src/n64/drafts/animationbound.c)                    | `0x800f8770` | 99.34%              | 728            | 728            | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                         | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)                  | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |

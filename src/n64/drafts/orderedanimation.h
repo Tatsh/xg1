@@ -93,8 +93,21 @@ void RenderAnimatedCameraFacingBillboard(SceneAnimationSlot *slot);
  * @ghidraAddress USA: 0x800f8194
  */
 void RenderAnimatedEightParticleEmitter(SceneAnimationSlot *slot);
-/** Render a directional textured quad.
- * @param slot Writable complete kind-41 slot with valid bound quad resources.
+/** Copy animation fields, catch up simulation, and submit a directional textured quad.
+ * Position negates XYZ and exchanges Y/Z. Forward exchanges Y/Z without negation. Scale Y
+ * receives slot scale; X/Z additionally multiply the kind byte divided by 128 in double
+ * precision before float conversion. RGB is copied without alpha modulation.
+ * Shared heat simulation updates first, then renders only when its counter was behind.
+ * The bound object updates next and always renders with detached allocation temporarily set
+ * to one. Each update increments its counter; a remaining lag greater than five jumps to the
+ * current simulation tick. Callback changes to pointers, counters, and ticks affect later calls.
+ * Finally, append origin-projection load, the bound object's deferred list, and the full
+ * view-projection load. Detached allocation is reset to zero, regardless of its initial value.
+ * @param slot Writable complete kind-41 slot with valid bound quad resources and callbacks.
+ * @pre Slot, quad, camera, matrices, globals, and command storage satisfy their helper bounds.
+ * Shared heat resources are valid when their counter is behind. Callbacks preserve valid
+ * pointers and terminate catch-up loops. Slot and object storage are disjoint; copied doubles
+ * permit representable float conversion. Existing unrecovered quad words remain unfinished.
  * @ghidraAddress USA: 0x800f8390
  */
 void RenderAnimatedDirectionalTexturedQuad(SceneAnimationSlot *slot);

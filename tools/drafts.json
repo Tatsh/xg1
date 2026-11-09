@@ -34,6 +34,11 @@
     "function": "InterpolateTrackAmbientColorAtPosition",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/animateddirectionalquad.c": {
+    "address": "0x800f8390",
+    "function": "RenderAnimatedDirectionalTexturedQuad",
+    "rodata_address": "0x8009ed00"
+  },
   "src/n64/drafts/animationbound.c": {
     "address": "0x800f8770",
     "function": "CreateSceneAnimationBoundObject",

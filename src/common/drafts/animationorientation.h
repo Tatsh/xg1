@@ -53,6 +53,7 @@ typedef union {
     u8 artworkVariant;     /*!< Artwork variant selected by the slot. */
     u8 alpha;              /*!< Opacity for slot kinds with alpha modulation. */
     u8 fogDepthAdjustment; /*!< Fog adjustment subtracted from 996 on a 0..1000 scale. */
+    u8 transverseScale;    /*!< Kind-41 quad X/Z scale multiplier in units of 1/128. */
 } SceneAnimationKindParameter;
 
 /** Complete 152-byte N64 animation slot with naturally aligned doubles and pointers. */

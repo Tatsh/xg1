@@ -12,6 +12,7 @@ alcs
 allocparam
 alphadither
 ambientcolor
+animateddirectionalquad
 animationbound
 animationcamera
 animationlighting
