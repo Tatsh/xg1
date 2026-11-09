@@ -1,6 +1,7 @@
 #ifndef XG1_N64_DRAFTS_PROCEDURALTEXTURE_H
 #define XG1_N64_DRAFTS_PROCEDURALTEXTURE_H
 
+#include "common/drafts/triangleraster.h"
 #include "n64/menubackground.h"
 #include "n64/raceviewport.h"
 #include "n64/resource.h"
@@ -33,18 +34,5 @@ extern const f32 g_flProceduralMenuFirstTriangleScale;
  * @ghidraAddress USA: 0x8009e988
  */
 extern const f32 g_flProceduralMenuFinalTriangleScale;
-
-/** Rasterise one animated triangle into a palette-index image without clearing its background.
- * @param pixels Writable row-major image of width times height bytes.
- * @param width Positive image width, at most 64.
- * @param height Positive image height, at most 32, matching the fixed scan-edge workspace.
- * @param triangle Readable centre, three vertex oscillator positions, and colour phase.
- * @param scale Spatial scale applied to oscillator positions before rasterisation.
- * @pre Triangle coordinates and edge interpolation permit finite signed conversions and
- * valid scan-edge indices. Inputs do not overlap output. Untouched pixels retain prior values.
- * @ghidraAddress USA: 0x800f0ad8
- */
-void RasterizeAnimatedTriangleToTexture(
-    u8 *pixels, s32 width, s32 height, AnimatedTriangleState *triangle, f32 scale);
 
 #endif

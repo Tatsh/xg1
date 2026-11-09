@@ -19,6 +19,11 @@
     "function": "BuildDirectionUpOrientationMatrixF",
     "rodata_address": "0x8004b400"
   },
+  "src/common/drafts/triangleraster.c": {
+    "address": "0x800f0ad8",
+    "function": "RasterizeAnimatedTriangleToTexture",
+    "rodata_address": "0x8009e978"
+  },
   "src/common/libultra/drafts/libc/bcopy.c": {
     "address": "0x80091a10",
     "function": "bcopy",

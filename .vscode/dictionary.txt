@@ -712,6 +712,7 @@ transitionpattern
 translatef
 tranx
 triangleparticles
+triangleraster
 tripwirerender
 turnindicator
 twosidedcollision
