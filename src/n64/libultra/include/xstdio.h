@@ -57,10 +57,31 @@ extern const char g_szPrintfSpaces[PRINTF_PADDING_CHUNK + 1];
  */
 extern const char g_szPrintfZeros[PRINTF_PADDING_CHUNK + 1];
 
+/** Lowercase digit alphabet for radices up to sixteen, followed by a zero terminator.
+ * @ghidraAddress USA: 0x8009b868
+ */
+extern const char g_szPrintfDigitsLower[17];
+
+/** Uppercase digit alphabet for radices up to sixteen, followed by a zero terminator.
+ * @ghidraAddress USA: 0x8009b87c
+ */
+extern const char g_szPrintfDigitsUpper[17];
+
 /**
  * Convert an integer scalar into digits and numeric padding segments.
- * @param field Nonnull field state with v, s, prec, width, flags, and n0 initialised.
- * @param code Integer conversion character, including case for hexadecimal digits.
+ * Use octal for o, hexadecimal for x or X, and decimal otherwise. Only X selects uppercase
+ * letters; only d and i convert a negative signed value to its unsigned magnitude. A zero
+ * value with zero precision produces an empty digit segment. Store digits without a terminator
+ * and consume v through unsigned division followed by signed quotient/remainder division.
+ * Set n1 to the digit count. When precision exceeds n1, replace nz0 with precision minus n1.
+ * Negative precision and zero padding without left alignment extend nz0 to satisfy field width.
+ * Padding arithmetic wraps at 32 bits before signed comparisons. Other field members remain
+ * unchanged.
+ * @param field Nonnull complete state with v, s, prec, width, flags, n0, and nz0 initialised;
+ * s points to at least twenty-four writable bytes, disjoint from the field and digit alphabets.
+ * @param code Conversion byte, normally d, i, o, u, x, or X; other bytes select unsigned decimal.
+ * @pre Source and destination of the internal digit copy do not overlap. No capacity or state
+ * error is reported. The caller emits any sign or alternate-form prefix and zero padding.
  * @ghidraAddress USA: 0x80092e60
  */
 void _Litob(_Pft *field, char code);

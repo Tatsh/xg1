@@ -7,7 +7,9 @@ if(CMAKE_CROSSCOMPILING)
     sprintf.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O2")
+  set_source_files_properties(xlitob.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
 endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_libc
-  sprintf.c)
+  sprintf.c
+  xlitob.c)

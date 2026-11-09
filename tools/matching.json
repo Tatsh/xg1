@@ -38,10 +38,10 @@
     "__ll_lshift": "0x80091e64",
     "__ll_mod": "0x80091fb8",
     "__ll_mul": "0x80091f28",
+    "__ll_rem": "0x80091e90",
     "__ll_rshift": "0x80092054",
     "__ull_div": "0x80091e28",
-    "__ull_rem_80091DEC": "0x80091dec",
-    "__ull_rem_80091E90": "0x80091e90",
+    "__ull_rem": "0x80091dec",
     "__ull_rshift": "0x80091dc0"
   },
   "src/common/libultra/libc/strchr.c": {
@@ -650,6 +650,9 @@
   },
   "src/n64/libultra/libc/sprintf.c": {
     "sprintf": "0x800920a4"
+  },
+  "src/n64/libultra/libc/xlitob.c": {
+    "_Litob": "0x80092e60"
   },
   "src/n64/libultra/os/cartrominit.c": {
     "osCartRomInit": "0x80090620"

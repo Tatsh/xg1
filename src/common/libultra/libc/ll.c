@@ -4,7 +4,7 @@ u64 __ull_rshift(u64 value, u64 amount) {
     return value >> amount;
 }
 
-u64 __ull_rem_80091DEC(u64 value, u64 divisor) {
+u64 __ull_rem(u64 value, u64 divisor) {
     return value % divisor;
 }
 
@@ -16,7 +16,7 @@ s64 __ll_lshift(s64 value, s64 amount) {
     return (u64)value << amount;
 }
 
-u64 __ull_rem_80091E90(u64 value, u64 divisor) {
+s64 __ll_rem(u64 value, s64 divisor) {
     return value % divisor;
 }
 

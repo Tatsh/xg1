@@ -784,3 +784,5 @@ g_szScreenshotFilenameFormat = 0x8004c390;
 g_abScreenshotTgaHeader = 0x800973f0;
 g_abScreenshotBgrScanline = 0x8015d370;
 g_nSwayPropCreationSequence = 0x8010e600;
+g_szPrintfDigitsLower = 0x8009b868;
+g_szPrintfDigitsUpper = 0x8009b87c;

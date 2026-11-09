@@ -781,6 +781,7 @@ writeback
 xfmf
 xfml
 xldtob
+xlitob
 xprintf
 xrefs
 xstdio
