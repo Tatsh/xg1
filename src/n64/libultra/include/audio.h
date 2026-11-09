@@ -1025,7 +1025,26 @@ void alInit(ALSynth *synthesizer, ALSynConfig *configuration);
 /** @ghidraAddress USA: 0x800802b4 */
 void alClose(ALSynth *synthesizer);
 
-/** @ghidraAddress USA: 0x800853e0 */
+/** Construct the SDK synthesiser, output chain, physical voices, and free update list.
+ * Clear the player list and sample counters; copy physical-voice capacity, output rate, and
+ * DMA factory. Allocate one save filter, one auxiliary bus with embedded effect storage, one
+ * main bus, two physical-voice source-pointer arrays, physical voices, and parameter updates.
+ * A nonzero effect selector invokes alSynAllocFX; zero connects the auxiliary bus directly to
+ * the main bus. Each voice links into the free list and connects loader, resampler, and envelope
+ * mixer to the auxiliary bus. Clear virtual-voice pointers, but preserve each sampleOffset and
+ * other bytes not written by the constructor or its helpers. Prepend updates without clearing
+ * their payloads. Always create one auxiliary bus and select a 160-sample output block.
+ * @param synthesizer Writable complete synthesiser storage, valid until audio shutdown.
+ * @param configuration Readable resource limits, DMA factory, heap, output rate, and effects.
+ * @pre Resource counts are nonnegative and fit the initialised heap. Allocation and DMA-factory
+ * construction succeed; failures are not handled. Configuration, synthesiser, and allocated
+ * resources do not overlap. Configuration and resource capacities remain stable through helpers.
+ * The main bus receives one unchecked source even at zero capacity; heap storage must cover
+ * that write. Zero counts preserve the original zero-size allocation and aliasing behaviour.
+ * maxVVoices and maxFXBusses are not used; custom effects require their documented parameter
+ * stream.
+ * @ghidraAddress USA: 0x800853e0
+ */
 void alSynNew(ALSynth *synthesizer, ALSynConfig *configuration);
 
 /** @ghidraAddress USA: 0x80080320 */

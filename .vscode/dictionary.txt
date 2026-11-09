@@ -626,6 +626,7 @@ syms
 symtab
 synaddplayer
 synfreevoice
+synnew
 synsetfxmix
 synsetpan
 synsetpitch

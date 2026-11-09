@@ -3,6 +3,12 @@
 
 #include "audio.h"
 
+/** Fixed resources selected by this SDK synthesiser constructor. */
+enum {
+    AL_SYNTH_MAX_OUTPUT_SAMPLES = 160, /*!< Maximum samples generated per RSP synthesis block. */
+    AL_SYNTH_AUX_BUS_COUNT = 1         /*!< One auxiliary voice bus, regardless of maxFXBusses. */
+};
+
 /** Synthesiser resources and output format; the N64 layout occupies 36 bytes. */
 struct ALSynConfig {
     s32 maxVVoices;  /*!< Maximum virtual voices; unused by this synthesiser version. */

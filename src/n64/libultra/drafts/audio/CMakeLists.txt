@@ -3,6 +3,7 @@ target_link_libraries(xg1_n64_libultra_drafts_audio PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_drafts_audio)
 
 if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(synnew.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
   set_source_files_properties(
     adpcm.c
     cspmidimsg.c
@@ -17,6 +18,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_drafts_audio
+  synnew.c
   fxpull.c
   adpcm.c
   cspmidimsg.c

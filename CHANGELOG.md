@@ -4,6 +4,7 @@
 
 ### Added
 
+- SDK synthesiser-constructor draft with bus routing, physical-voice chains, and free update lists.
 - Frontend controller-input draft with stick directions, edge suppression, repeats, and Start capture.
 - Racer engine-sound callback draft with speed response, spatialisation, and bounded volume rises.
 - Bezier tangent-control draft with mixed-precision norms, degenerate fallbacks, and overlap handling.
