@@ -365,6 +365,7 @@ pfsreadwritefile
 pfsrepairpackid
 pfsrequestdata
 pfsresizefile
+pfsrwinode
 pfsselectbank
 physicalvoice
 pibyte

@@ -561,6 +561,9 @@
   "src/n64/libultra/io/pfsresizefile.c": {
     "osPfsReSizeFile": "0x8008e0a0"
   },
+  "src/n64/libultra/io/pfsrwinode.c": {
+    "__osPfsRWInode": "0x8008c3ac"
+  },
   "src/n64/libultra/io/pfsselectbank.c": {
     "__osPfsSelectBank": "0x8008c6cc"
   },

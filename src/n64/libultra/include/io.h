@@ -76,7 +76,26 @@ s32 __osBlockSum(OSPfs *pfs, u8 page, u16 *sum, u8 bank);
 /** @ghidraAddress USA: 0x8008d0e0 */
 s32 __osPfsGetNextPage(OSPfs *pfs, u8 *bank, __OSInode *inode, __OSInodeUnit *page);
 
-/** @ghidraAddress USA: 0x8008c3ac */
+/** Read or write a complete Controller Pak inode table and synchronise its mirror.
+ * Select physical bank zero first when necessary, publishing activebank before selection.
+ * The checksum skips inode_start_page entries in logical bank zero and one entry elsewhere.
+ * Writes update the table checksum, then write each primary block followed by its mirror.
+ * A primary-write error is overwritten by the corresponding mirror-write result.
+ * Reads stop on primary transfer errors. A valid primary table is copied to the mirror.
+ * On checksum mismatch, read the complete mirror and compare its stored checksum with
+ * the sum previously calculated from the primary table, without recalculating the sum.
+ * If equal, copy the mirror to the primary. Mirror-read and repair-write errors are ignored.
+ * @param pfs Writable initialised SDK handle with a valid queue, channel, and table offsets.
+ * @param inode Writable complete 256-byte table, separate from pfs and internal I/O scratch.
+ * @param flag PFS_WRITE writes; other values read. Only PFS_READ checks and repairs checksums.
+ * @param bank Logical inode bank; zero uses inode_start_page, others skip one entry.
+ * @return Zero on success, a bank-selection or checked-transfer error, or
+ * PFS_ERR_INCONSISTENT when the mirror checksum differs from the primary-derived sum.
+ * @pre The checksum start offset is in zero through PFS_INODE_SIZE_PER_PAGE and all
+ * computed device block addresses fit sixteen bits. Caller serialises Pak access.
+ * Failed mirror reads preserve readable bytes for the subsequent checksum-byte comparison.
+ * @ghidraAddress USA: 0x8008c3ac
+ */
 s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 
 /** @ghidraAddress USA: 0x8008c740 */

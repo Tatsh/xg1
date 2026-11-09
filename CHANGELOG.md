@@ -4,6 +4,7 @@
 
 ### Added
 
+- Exact 800-byte SDK inode-table transfer with mirror synchronisation and recovery behaviour.
 - Scattered screen-wipe draft with diagonal random trajectories and forty-eight tile matrices.
 - Font lookup draft with complete database types, strike selection, and recursive fallbacks.
 - Byte-exact Controller Pak directory draft with compacted rows and changed-accessory recovery.
