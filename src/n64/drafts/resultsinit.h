@@ -6,6 +6,7 @@
 #include "memory.h"
 #include "menu.h"
 #include "n64/drafts/laprecords.h"
+#include "n64/drafts/resultscascade.h"
 #include "postraceresults.h"
 #include "racerai.h"
 #include "racermodel.h"
@@ -53,24 +54,16 @@ extern s32 g_nPostRaceUnlockTextId;
 extern s32 g_nPostRaceUnlockKind;
 /** @ghidraAddress USA: 0x8017aacc */
 extern s32 g_nPostRaceUnlockItem;
-/** @ghidraAddress USA: 0x8017ab20 */
-extern s16 g_nPostRaceMaxRowStyle;
 /** @ghidraAddress USA: 0x8017ab30 */
 extern s32 g_nPostRaceResultsAnimationPhase;
 /** @ghidraAddress USA: 0x8017ab34 */
 extern s32 g_nPostRacePendingMenuChoice;
 /** @ghidraAddress USA: 0x8017ab54 */
 extern s32 g_nPostRacePendingSaveRequest;
-/** @ghidraAddress USA: 0x8017ab24 */
-extern s32 g_nPostRaceLapTimesViewed;
-/** @ghidraAddress USA: 0x8017ab28 */
-extern s32 g_nPostRacePointsViewed;
 /** @ghidraAddress USA: 0x8017ab38 */
 extern s32 g_nPostRaceExitConfirmationActive;
 /** @ghidraAddress USA: 0x8017ab60 */
 extern s32 g_anPostRaceRumblePakPresent[4];
-/** @ghidraAddress USA: 0x8017ab00 */
-extern s16 g_anPostRaceTargetRowStyles[8];
 /** @ghidraAddress USA: 0x8016aa00 */
 extern s32 g_nPauseMenuSelectionSmoothed;
 /** @ghidraAddress USA: 0x801771b4 */

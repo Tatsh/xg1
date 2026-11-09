@@ -153,6 +153,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   pakverify.c
   portalwaves.c
   resultnotification.c
+  resultscascade.c
   trackfog.c
   chaseformation.c
   choicewidget.c

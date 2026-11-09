@@ -2,6 +2,7 @@
 #define XG1_RESULTSUPDATE_DRAFT_H
 
 #include "io.h"
+#include "n64/drafts/resultscascade.h"
 #include "raceconfiguration.h"
 #include "resultsinit.h"
 
@@ -59,8 +60,6 @@ extern MenuScreenDescriptor g_sControllerPakFileManagerScreen;
 
 /** @ghidraAddress USA: 0x800e8128 */
 s32 UpdateRaceResultsSavePromptSequence(MenuControllerInput *input);
-/** @ghidraAddress USA: 0x800ea054 */
-void UpdateResultsRowFlipCascade(MenuControllerInput *input, s32 active, s32 step, s32 count);
 /** @ghidraAddress USA: 0x800ea33c */
 void UpdatePostRaceResultsScreen(MenuControllerInput *input, s32 active);
 

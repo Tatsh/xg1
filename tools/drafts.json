@@ -579,6 +579,11 @@
     "function": "RenderResultNotificationPresentation",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/resultscascade.c": {
+    "address": "0x800ea054",
+    "function": "UpdateResultsRowFlipCascade",
+    "rodata_address": "0x8009e6d8"
+  },
   "src/n64/drafts/resultscell.c": {
     "address": "0x800eb0e0",
     "function": "DrawAnimatedResultsCell",

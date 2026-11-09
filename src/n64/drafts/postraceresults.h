@@ -6,6 +6,7 @@
 #include "localization.h"
 #include "math.h"
 #include "menuquad.h"
+#include "n64/drafts/resultscascade.h"
 #include "pausemenu.h"
 #include "raceresults.h"
 #include "racerphysics.h"
@@ -40,10 +41,6 @@ extern s32 g_nPostRaceResultsTick;
 extern RacerPhysicsModelCandidate *g_pPostRaceResultsModel;
 /** @ghidraAddress USA: 0x8017ab2c */
 extern s32 g_nPostRaceCanContinue;
-/** @ghidraAddress USA: 0x8017aaf0 */
-extern s16 g_adPostRaceResultRowStyles[8];
-/** @ghidraAddress USA: 0x8017ab10 */
-extern s16 g_anPostRaceRowFlipAngles[8];
 /** @ghidraAddress USA: 0x8017aadc */
 extern s32 g_nPostRacePointsNextTick;
 /** @ghidraAddress USA: 0x8017aae0 */
