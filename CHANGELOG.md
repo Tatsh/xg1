@@ -4,6 +4,7 @@
 
 ### Added
 
+- Lit track-particle renderer draft with verified culling, matrix transforms, and visibility writes.
 - Top-left diagonal wipe draft with complete vertices and verified complementary depth/colour passes.
 - Byte-to-wide format parser draft with verified escapes, packed arguments, and signed edge cases.
 - Byte-exact teleport-pair constructor draft with verified allocation failures and pool preservation.

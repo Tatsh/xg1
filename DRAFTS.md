@@ -67,6 +67,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                   | `0x800ff98c` | 91.09%              | 2812           | 2720           | No          |
 | [RelocateLevelPointers](src/n64/drafts/levelrelocate.c)                            | `0x8004f498` | 91.04%              | 920            | 932            | No          |
 | [LoadLevelResources](src/n64/drafts/levelresources.c)                              | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |
+| [RenderLitTrackParticles](src/n64/drafts/litparticlerender.c)                      | `0x80103108` | 96.60%              | 776            | 776            | No          |
 | [DecodeNextLzhufByte](src/n64/drafts/lzhufbyte.c)                                  | `0x80057f48` | 88.09%              | 1580           | 1592           | No          |
 | [DecodeLzhufStream](src/n64/drafts/lzhufdecode.c)                                  | `0x80057698` | 90.30%              | 1864           | 1864           | No          |
 | [DecodeLzssStream](src/n64/drafts/lzssdecode.c)                                    | `0x80056fac` | 92.77%              | 888            | 892            | No          |

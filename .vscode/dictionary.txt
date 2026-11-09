@@ -244,6 +244,7 @@ libdragon
 libultra
 libyaml
 litob
+litparticlerender
 litparticleupdate
 lldiv
 loadadpcm

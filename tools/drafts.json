@@ -249,6 +249,11 @@
     "function": "LoadLevelResources",
     "rodata_address": "0x8004ba98"
   },
+  "src/n64/drafts/litparticlerender.c": {
+    "address": "0x80103108",
+    "function": "RenderLitTrackParticles",
+    "rodata_address": "0x8009f1c8"
+  },
   "src/n64/drafts/lzhufbyte.c": {
     "address": "0x80057f48",
     "function": "DecodeNextLzhufByte",
