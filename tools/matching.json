@@ -844,6 +844,9 @@
   "src/n64/palettedrectangle.c": {
     "DrawPalettedTextureRectangle": "0x800b99b0"
   },
+  "src/n64/pathclassify.c": {
+    "ClassifyPointAlongTrackSegment": "0x800a54d0"
+  },
   "src/n64/pathframe.c": {
     "InterpolateTrackPathProbeFrame": "0x800a5760"
   },

@@ -1,6 +1,7 @@
 #ifndef XG1_N64_DRAFTS_PATHRESOLVE_H
 #define XG1_N64_DRAFTS_PATHRESOLVE_H
 
+#include "n64/pathclassify.h"
 #include "n64/pathframe.h"
 
 /** Missing-node, transition-marker, and lap-progress values used by branch resolution. */
@@ -39,21 +40,6 @@ enum {
  * @ghidraAddress USA: 0x800a63cc
  */
 s32 ResolveTrackPathProbeBranches(TrackPathProbeCandidate *probe, f32 *position, f32 *upVector);
-
-/**
- * Classify a position before, within, or after a segment using successive node frames.
- * @param position Readable world position with three components.
- * @param first First readable path node.
- * @param second Second readable path node.
- * @param third Third readable path node establishing the second endpoint's forward vector.
- * @return Negative one before the first endpoint, positive one after the second endpoint,
- * or zero between the endpoint planes, including exact plane equality.
- * @ghidraAddress USA: 0x800a54d0
- */
-s32 ClassifyPointAlongTrackSegment(f32 *position,
-                                   TrackPathNodeCandidate *first,
-                                   TrackPathNodeCandidate *second,
-                                   TrackPathNodeCandidate *third);
 
 /**
  * Select the closer available branch frame, preserving the active branch on distance ties.

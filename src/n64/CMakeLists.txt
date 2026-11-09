@@ -170,6 +170,7 @@ xg1_add_sn64_sources(xg1_n64
   weapondisplacement.c
   weaponhud.c
   pathframe.c
+  pathclassify.c
   savedpathframe.c)
 
 add_subdirectory(drafts)
