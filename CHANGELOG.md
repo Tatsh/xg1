@@ -4,6 +4,7 @@
 
 ### Added
 
+- Font lookup draft with complete database types, strike selection, and recursive fallbacks.
 - Byte-exact Controller Pak directory draft with compacted rows and changed-accessory recovery.
 - Guided projectile formation constructor draft with mount patterns and restored racer aim.
 - Exact 820-byte animation model transform with distance culling and deferred lighting submission.

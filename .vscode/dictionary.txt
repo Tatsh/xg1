@@ -164,6 +164,7 @@ filternew
 fixedorientation
 followcamera
 fontheight
+fontlookup
 foxundermoon
 fpart
 fpcsr

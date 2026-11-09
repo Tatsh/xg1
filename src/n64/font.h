@@ -34,6 +34,28 @@ typedef struct {
     u8 *pixels;        /*!< Relocated glyph bitmap data. */
 } FontGlyphCandidate;
 
+/** One font family and native pixel height, followed by its relocated glyph array. */
+typedef struct {
+    u8 family;                  /*!< Font family identifier compared with the current selection. */
+    u8 pixelHeight;             /*!< Native bitmap height; positive for a selectable strike. */
+    u16 glyphCount;             /*!< Glyph descriptors relocated by the database loader. */
+    FontGlyphCandidate *glyphs; /*!< Contiguous eight-byte N64 glyph descriptors. */
+} FontFaceStrike;
+
+/** Contiguous character interval and its available family/height strikes. */
+typedef struct {
+    u16 firstCharacter;      /*!< First included 16-bit character code. */
+    u16 characterCount;      /*!< Number of included codes; the upper bound is exclusive. */
+    u16 strikeCount;         /*!< Positive number of selectable strike records. */
+    FontFaceStrike *strikes; /*!< Relocated array of eight-byte N64 strike records. */
+} FontCharacterRange;
+
+/** Relocated database header loaded from the USA ROM font resource. */
+typedef struct {
+    u16 rangeCount;             /*!< Number of character-range records. */
+    FontCharacterRange *ranges; /*!< Relocated array of twelve-byte N64 range records. */
+} FontDatabase;
+
 /**
  * Last glyph descriptor cached for immediate drawing.
  * @ghidraAddress USA: 0x8015c8dc
@@ -260,13 +282,13 @@ extern s32 g_nFontFamily;
  * Cached character-range lookup result; null requires another lookup.
  * @ghidraAddress USA: 0x8015c8d4
  */
-extern void *g_pCachedFontCharacterRange;
+extern FontCharacterRange *g_pCachedFontCharacterRange;
 
 /**
  * Cached font-strike lookup result; null requires another lookup.
  * @ghidraAddress USA: 0x8015c8d8
  */
-extern void *g_pCachedFontFaceStrike;
+extern FontFaceStrike *g_pCachedFontFaceStrike;
 
 /**
  * Set the font family and invalidate character-range and strike lookup caches.

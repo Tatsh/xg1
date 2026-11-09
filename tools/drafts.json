@@ -169,6 +169,11 @@
     "function": "UpdateRacerFollowCamera",
     "rodata_address": "0x8009b9f8"
   },
+  "src/n64/drafts/fontlookup.c": {
+    "address": "0x80061d04",
+    "function": "LookupFontGlyph",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/framebuffertiles.c": {
     "address": "0x800ef808",
     "function": "RenderFramebufferTileTransition",
