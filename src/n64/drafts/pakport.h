@@ -1,6 +1,7 @@
 #ifndef XG1_N64_DRAFTS_PAKPORT_H
 #define XG1_N64_DRAFTS_PAKPORT_H
 
+#include "n64/drafts/pakverify.h"
 #include "n64/drafts/pakwrite.h"
 #include "n64/libultra/include/pfsidentify.h"
 
@@ -42,13 +43,5 @@ enum {
  * @ghidraAddress USA: 0x800961a0
  */
 extern u8 g_abPakFileManagerRequests[CONTROLLER_PORT_COUNT];
-
-/** Verify save-file read/write access on an identified Controller Pak.
- * @param port Valid controller port whose shared SDK handle is initialised.
- * @return Nonzero on successful verification, zero on failure.
- * @pre Save-file identity, SI queue, SDK handle, and dialog services are initialised.
- * @ghidraAddress USA: 0x80071928
- */
-s32 VerifyControllerPakFileReadWrite(s32 port);
 
 #endif

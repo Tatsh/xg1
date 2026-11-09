@@ -360,6 +360,7 @@ paklist
 pakport
 pakread
 paks
+pakverify
 pakwrite
 paletted
 pathframe

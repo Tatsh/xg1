@@ -364,6 +364,11 @@
     "function": "LoadChecksummedControllerPakSave",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/pakverify.c": {
+    "address": "0x80071928",
+    "function": "VerifyControllerPakFileReadWrite",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/pakwrite.c": {
     "address": "0x80073004",
     "function": "WriteChecksummedControllerPakSave",
