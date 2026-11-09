@@ -797,6 +797,12 @@ PROVIDE(g_dwVideoClockHz = 0x8009a5e0);
 PROVIDE(g_dwOsPreNmiInterruptHandled = 0x8009a5e4);
 g_dwOsResetType = 0x8000030c;
 g_abOsAppNmiBuffer = 0x8000031c;
+g_dAnimationInitialForwardY = 0x8009eb00;
+g_dAnimationInitialCurvePositionScale = 0x8009eb08;
+g_dAnimationInitialSamplePositionScale = 0x8009eb10;
+g_dAnimationInitialFrameFractionScale = 0x8009eb18;
+g_dAnimationInitialFixedPositionScale = 0x8009eb20;
+g_dAnimationInitialDirectionMinimumSquared = 0x8009eb28;
 ASSERT(SIZEOF(.data.osInitialize) == 0 || SIZEOF(.data.osInitialize) == 32,
        "OS initialisation data extent differs");
 ASSERT(g_qwSystemClockRate == 0x8009a5d8, "OS count clock address differs");

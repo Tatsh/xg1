@@ -60,7 +60,7 @@ typedef union {
 typedef struct SceneAnimationSlot {
     s32 active;         /*!< Nonzero while the slot participates in playback. */
     s16 kind;           /*!< Kind that selects slot update and rendering behaviour. */
-    u16 frameEncoding;  /*!< Frame encoding read by animation playback. */
+    u16 keyCount;       /*!< Scalar key count; counts below two select fixed motion. */
     u16 inactiveFrames; /*!< Frame counter for an inactive slot. */
     u8 color[3];        /*!< Red, green, and blue rendering components. */
     SceneAnimationKindParameter kindParameter; /*!< Kind-specific byte at offset 13. */

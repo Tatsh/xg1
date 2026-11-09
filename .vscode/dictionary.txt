@@ -15,6 +15,7 @@ ambientcolor
 animateddirectionalquad
 animationbound
 animationcamera
+animationinit
 animationlighting
 animationmodel
 animationorientation
