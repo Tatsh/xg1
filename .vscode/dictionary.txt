@@ -259,6 +259,7 @@ loadadpcm
 loadnew
 loadparam
 loadtlut
+localizedbanner
 lookat
 lookatf
 lookatreflect

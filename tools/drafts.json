@@ -284,6 +284,11 @@
     "function": "RenderLitTrackParticles",
     "rodata_address": "0x8009f1c8"
   },
+  "src/n64/drafts/localizedbanner.c": {
+    "address": "0x80060be4",
+    "function": "DrawAnimatedLocalizedTextBanner",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/lzhufbyte.c": {
     "address": "0x80057f48",
     "function": "DecodeNextLzhufByte",

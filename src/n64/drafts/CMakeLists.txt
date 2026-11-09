@@ -161,6 +161,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   vehicleselectionupdate.c
   vehicleselectioninit.c
   vehicleselectionrender.c
+  localizedbanner.c
   pakverify.c
   portalwaves.c
   resultnotification.c
