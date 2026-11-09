@@ -661,6 +661,7 @@ PROVIDE(g_nPakFileManagerPort = 0x80097a9c);
 PROVIDE(g_adControllerPakOperationState = 0x8016ec28);
 PROVIDE(g_adCameraBillboardSetup = 0x8010e2c0);
 PROVIDE(g_adCameraBillboardGeometry = 0x8010b360);
+PROVIDE(g_adSpinningTrackEffectSetup = 0x8010f608);
 PROVIDE(g_abCameraBillboardDetailTexture = 0x8013fcd8);
 PROVIDE(g_dTrackSelectionTitleFixedToPixels = 0x8009e2a0);
 PROVIDE(g_sRaceModeSelectionScreen = 0x8010c4a0);

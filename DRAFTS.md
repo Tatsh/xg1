@@ -163,6 +163,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRacerSpeedSiphonBeam](src/n64/drafts/speedsiphon.c)                            | `0x800fd950` | 92.26%              | 1640           | 1648           | No          |
 | [RenderRacerSpeedSiphonBeam](src/n64/drafts/speedsiphonrender.c)                      | `0x800fdfb8` | 99.78%              | 1116           | 1116           | No          |
 | [RenderSpinningAreaBlast](src/n64/drafts/spinningblast.c)                             | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
+| [RenderOrientedSpinningTrackEffect](src/n64/drafts/spinningeffectrender.c)            | `0x8010403c` | 98.83%              | 736            | 736            | No          |
 | [UpdateSpinningAreaBlast](src/n64/drafts/spinningblastupdate.c)                       | `0x800b8e64` | 93.77%              | 992            | 980            | No          |
 | [RenderAnimatedSpriteParticles](src/n64/drafts/spriteparticles.c)                     | `0x80102500` | 98.73%              | 1400           | 1400           | No          |
 | [RenderFormattedStyledText](src/n64/drafts/styledtext.c)                              | `0x80064404` | 92.24%              | 1764           | 1740           | No          |

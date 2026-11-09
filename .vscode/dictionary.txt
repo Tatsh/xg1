@@ -605,6 +605,7 @@ spimdisasm
 spinningblast
 spinningblastupdate
 spinningeffect
+spinningeffectrender
 splitscreen
 sprawdma
 sprintf
