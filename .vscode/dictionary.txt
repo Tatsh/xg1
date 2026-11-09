@@ -404,6 +404,7 @@ perspnorm
 pfsallocatefile
 pfschecker
 pfscheckid
+pfsdeclarepage
 pfsdelete
 pfsdeletefile
 pfsfilestate

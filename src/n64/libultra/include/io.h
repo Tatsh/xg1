@@ -104,15 +104,6 @@ s32 __osContRamRead(OSMesgQueue *queue, s32 channel, u16 address, u8 *buffer);
 /** @ghidraAddress USA: 0x8008b418 */
 s32 __osClearPage(OSPfs *pfs, s32 page, u8 *buffer, u8 bank);
 
-/** @ghidraAddress USA: 0x8008b1b4 */
-s32 __osPfsDeclearPage(OSPfs *pfs,
-                       __OSInode *inode,
-                       s32 pages,
-                       s32 *firstPage,
-                       u8 bank,
-                       s32 *allocated,
-                       s32 *lastPage);
-
 /** @ghidraAddress USA: 0x8008cdb0 */
 s32 __osPfsReleasePages(OSPfs *pfs,
                         __OSInode *inode,

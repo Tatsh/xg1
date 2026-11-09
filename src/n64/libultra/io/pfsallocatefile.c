@@ -1,5 +1,7 @@
 #include "n64/libultra/include/pfsallocatefile.h"
 
+#include "n64/libultra/include/pfsdeclarepage.h"
+
 s32 osPfsAllocateFile(OSPfs *pfs,
                       u16 companyCode,
                       u32 gameCode,

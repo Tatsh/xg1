@@ -1,4 +1,5 @@
 #include "io.h"
+#include "n64/libultra/include/pfsdeclarepage.h"
 
 s32 osPfsReSizeFile(
     OSPfs *pfs, u16 companyCode, u32 gameCode, u8 *gameName, u8 *extensionName, s32 byteCount) {

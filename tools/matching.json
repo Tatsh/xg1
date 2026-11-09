@@ -557,6 +557,9 @@
   "src/n64/libultra/io/pfscheckid.c": {
     "__osCheckId": "0x8008c2b0"
   },
+  "src/n64/libultra/io/pfsdeclarepage.c": {
+    "__osPfsDeclearPage": "0x8008b1b4"
+  },
   "src/n64/libultra/io/pfsdelete.c": {
     "osPfsDeleteFile": "0x8008cad0"
   },
