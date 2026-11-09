@@ -108,9 +108,22 @@ void LoadScheduledSceneAnimationSequences(s32 trackIndex);
 
 /**
  * Load presentation resources and return the selected relocated animation schedule.
- * @param selection Presentation mode or track plus three.
- * @return Selected schedule, or null for selections without a schedule.
- * @pre Resource and scene allocation services are initialised.
+ * Clear fifteen model display-list pointers while preserving their flags. Selections zero,
+ * one, and two clear the local-player count, load ten racer models and seven shared models,
+ * create a detached heat pool, capture its published object and tick, and perform sixty
+ * direct updates. Each update rereads the current heat pointer and callback. Decode scrolling
+ * images while detached, then clear detached mode without restoring its previous value.
+ * Other selections clear heat and scrolling-image pointers but preserve their tick, racer
+ * models, local-player count, and detached mode. Only selections zero and two replace the
+ * layered-image atlas; other selections preserve it. Selections twelve, six, and thirteen or
+ * fourteen load their corresponding model roots in that order. Thirteen does not read or
+ * return its schedule. Always publish current model-slot eleven as the swaying-prop geometry.
+ * @param selection Presentation selector, or scheduled track index plus three.
+ * @return Relocated schedule for selections six, twelve, or fourteen; null otherwise.
+ * @pre Resource and scene services are initialised, allocations succeed, and relocated asset
+ * roots provide their verified model/schedule prefixes. Heat initialisation publishes a valid
+ * object, and each of its sixty callbacks is callable. Decoding destinations provide the
+ * requested sizes. Services may mutate globals; reads follow the original call order.
  * @ghidraAddress USA: 0x800f7ca8
  */
 ScheduledSceneAnimationRecord *LoadScenePresentationResources(s32 selection);

@@ -484,6 +484,11 @@
     "function": "RenderPreparedTextLine",
     "rodata_address": "0x8004c098"
   },
+  "src/n64/drafts/presentationload.c": {
+    "address": "0x800f7ca8",
+    "function": "LoadScenePresentationResources",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/proceduralbackground.c": {
     "address": "0x800f14f0",
     "function": "RenderProceduralMenuBackground",
