@@ -368,6 +368,7 @@ orderedanimation
 orientationmatrix
 orientedquad
 packedgeometry
+pakcapacity
 pakdialogframe
 pakdialogrender
 pakdispatcher
@@ -397,6 +398,7 @@ pfsfilestate
 pfsfillpage
 pfsgetinit
 pfsidentify
+pfsnumfiles
 pfsreadwritefile
 pfsrepairpackid
 pfsrequestdata

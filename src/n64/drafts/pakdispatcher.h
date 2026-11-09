@@ -150,10 +150,22 @@ void DeleteControllerPakFileWithPrompt(MenuControllerInput *inputs,
                                        s32 port,
                                        s32 fileIndex,
                                        s32 confirm);
-/** Check save capacity.
+/** Check unrounded save capacity, allowing replacement of an existing save.
+ * Identify storage when needed, then query free bytes and used directory entries. Recovery
+ * can restart both queries. Successful save lookup and state retrieval add the old file size
+ * to free capacity and subtract one used slot; lookup and state errors are ignored here.
+ * Compare the wrapping byte sum and requested size as signed 32-bit values. A shortage or
+ * sixteen occupied slots opens CHANGE PAK, DELETE NOTES, and IGNORE choices. CHANGE PAK
+ * retries directly; DELETE NOTES runs the file manager and retries; IGNORE rejects the port
+ * and clears success. Other responses return without an additional success change.
+ * Always decrement the shared request-stack index once on return.
  * @param inputs Four frontend controller records.
  * @param port Valid zero-based controller port.
- * @param payloadBytes Size before page rounding and checksum overhead.
+ * @param payloadBytes Requested byte count, compared as signed 32 bits without page rounding
+ * or checksum overhead, and forwarded unchanged to file management.
+ * @pre SDK handles, shared I/O state, and nested frontend services are valid. Recovery
+ * eventually stops retrying. SDK count outputs are defined whenever recovery permits their
+ * use; the original does not initialise them before osPfsNumFiles.
  * @ghidraAddress USA: 0x80072a20
  */
 void EnsureControllerPakSaveCapacity(MenuControllerInput *inputs, s32 port, u32 payloadBytes);

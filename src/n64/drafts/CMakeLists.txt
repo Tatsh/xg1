@@ -129,6 +129,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   scatterwipe.c
   fontlookup.c
   paklist.c
+  pakcapacity.c
   guidedformationcreate.c
   guidedprojectilecreate.c
   portalnormals.c

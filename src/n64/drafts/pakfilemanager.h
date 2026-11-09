@@ -58,4 +58,16 @@ extern s32 g_nPakFileManagerPort;
  */
 void UpdateControllerPakFileManagerScreen(MenuControllerInput *inputs, s32 active);
 
+/**
+ * Push a file-manager request and dispatch nested frontend operations until completion.
+ * Only operation, port, required bytes, and response are initialised in the nested record.
+ * @param port Zero-based controller port displayed by the manager.
+ * @param requiredBytes Byte-capacity hint forwarded unchanged in the nested request.
+ * @return Response word from the completed request; the capacity helper ignores the result.
+ * @pre The six-entry request stack has room for the nested record. The current file-manager
+ * screen and I/O dispatcher are initialised and eventually complete the nested operation.
+ * @ghidraAddress USA: 0x80071650
+ */
+s32 RunNestedControllerPakFileManager(s32 port, u32 requiredBytes);
+
 #endif
