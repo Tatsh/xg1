@@ -209,6 +209,7 @@ gprof
 gprofng
 graphicsmemory
 guidedformationcreate
+guidedprojectilecreate
 guidedprojectilerender
 guidedprojectileupdate
 handoff

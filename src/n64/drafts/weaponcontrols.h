@@ -6,6 +6,7 @@
 #include "gameoptions.h"
 #include "n64/articulatedmounts.h"
 #include "n64/drafts/guidedformationcreate.h"
+#include "n64/drafts/guidedprojectilecreate.h"
 #include "n64/drafts/projectilecreate.h"
 #include "n64/drafts/teleportpair.h"
 #include "pooledshots.h"
@@ -82,8 +83,6 @@ void FireRacerSpreadVolley(RacerPhysicsStateCandidate *racer);
 void CreateTrackTripwireTrap(RacerPhysicsStateCandidate *racer, f32 position[3]);
 /** @ghidraAddress USA: 0x800f4c1c */
 void CreateExpandingRacerFlashEffect(RacerPhysicsStateCandidate *racer, f32 position[3]);
-/** @ghidraAddress USA: 0x800fe418 */
-void CreateTrackGuidedAreaProjectile(RacerPhysicsStateCandidate *racer);
 
 /**
  * @stub Exact instruction matching remains unfinished.

@@ -730,3 +730,6 @@ g_szPakFilePanelRequiredFormat = 0x8004c760;
 g_awRaceStagePlacementMessage = 0x80176000;
 g_szRaceDemoTextFormat = 0x8009c994;
 g_szRaceDemoLabel = 0x8009c99c;
+g_flGuidedProjectileInitialScale = 0x8009efd0;
+g_dGuidedProjectileLaunchForwardDistance = 0x8009efd8;
+g_flGuidedProjectileLaunchPositionWeight = 0x8009efe0;

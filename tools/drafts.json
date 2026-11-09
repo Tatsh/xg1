@@ -229,6 +229,11 @@
     "function": "CreateTrackGuidedProjectileFormation",
     "rodata_address": "0x8009cd08"
   },
+  "src/n64/drafts/guidedprojectilecreate.c": {
+    "address": "0x800fe418",
+    "function": "CreateTrackGuidedAreaProjectile",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/guidedprojectileupdate.c": {
     "address": "0x800fe6f4",
     "function": "UpdateTrackGuidedAreaProjectile",
