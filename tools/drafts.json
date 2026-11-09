@@ -504,6 +504,11 @@
     "function": "ConfigureRaceModeAndEntrants",
     "rodata_address": "0x8004c298"
   },
+  "src/n64/drafts/racecountdown.c": {
+    "address": "0x800bcd5c",
+    "function": "DrawRaceStartCountdown",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/racehud.c": {
     "address": "0x8006dc64",
     "function": "RenderRaceHudForViewportLayout",

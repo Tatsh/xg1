@@ -1,6 +1,7 @@
 #ifndef XG1_RACEHUD_DRAFT_H
 #define XG1_RACEHUD_DRAFT_H
 
+#include "n64/drafts/racecountdown.h"
 #include "postraceresults.h"
 #include "presentation.h"
 #include "raceviewport.h"
@@ -74,8 +75,6 @@ void MaskUnusedLowerRightViewport(void);
 void DrawHorizontalSplitAndLowerDivider(void);
 /** @ghidraAddress USA: 0x8006a99c */
 void DrawVerticalSplitAndRightDivider(void);
-/** @ghidraAddress USA: 0x800bcd5c */
-void DrawRaceStartCountdown(s32 x, s32 y);
 
 enum { HUD_DIVIDER_BLACK_RGBA16 = 0x00010001 };
 

@@ -433,6 +433,7 @@ pycache
 pyelftools
 pylock
 raceconfiguration
+racecountdown
 racehud
 raceinit
 racemodeitem

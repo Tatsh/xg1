@@ -727,3 +727,6 @@ g_szPakFilePanelTitleFormat = 0x8004c744;
 g_szPakFilePanelFreeFormat = 0x8004c754;
 g_szPakFilePanelSeparator = 0x8004c75c;
 g_szPakFilePanelRequiredFormat = 0x8004c760;
+g_awRaceStagePlacementMessage = 0x80176000;
+g_szRaceDemoTextFormat = 0x8009c994;
+g_szRaceDemoLabel = 0x8009c99c;
