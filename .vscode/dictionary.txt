@@ -342,6 +342,7 @@ pakdialogframe
 pakdispatcher
 pakfilemanager
 pakfilerow
+paklist
 pakport
 pakread
 paks

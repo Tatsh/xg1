@@ -4,6 +4,7 @@
 
 ### Added
 
+- Byte-exact Controller Pak directory draft with compacted rows and changed-accessory recovery.
 - Guided projectile formation constructor draft with mount patterns and restored racer aim.
 - Exact 820-byte animation model transform with distance culling and deferred lighting submission.
 - Portal membrane normal updater draft with shared track/recovery banks and boundary gradients.

@@ -663,3 +663,4 @@ PROVIDE(g_nTrackSelectionTitleYFixed16 = 0x8017a9f8);
 PROVIDE(g_nTrackSelectionPreviewTrack = 0x8017aa00);
 PROVIDE(g_nTrackSelectionPreviewOpacity = 0x8017aa04);
 PROVIDE(g_nTrackSelectionOutgoingPreviewOpacity = 0x8017aa08);
+g_adControllerPakDirectoryRuntime = 0x8016ec28;

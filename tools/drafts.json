@@ -304,6 +304,11 @@
     "function": "HandleControllerPakFileRowEvent",
     "rodata_address": "0x8004c788"
   },
+  "src/n64/drafts/paklist.c": {
+    "address": "0x800722f0",
+    "function": "ListControllerPakFiles",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/pakport.c": {
     "address": "0x80071c18",
     "function": "InitializeControllerPakPortWithRecovery",

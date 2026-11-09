@@ -123,9 +123,19 @@ void ScanControllerPakPorts(MenuControllerInput *inputs);
  * @ghidraAddress USA: 0x800721c0
  */
 void PollControllerPakPortStatus(MenuControllerInput *inputs);
-/** Read a port directory.
- * @param inputs Four frontend controller records.
+/** Read and compact the selected port's directory into the shared display rows.
+ * Clear only row presence flags on each restart. Identify storage when necessary,
+ * then query free capacity and inspect all sixteen directory slots. Empty SDK slots
+ * are skipped. Successful records replace the next compacted row, including its
+ * original directory index and save-identity comparison. Save identity requires
+ * matching company, game, first extension byte zero, and all sixteen game-name bytes.
+ * A changed Pak requests identification and restarts only if storage becomes ready.
+ * Other errors offer retry or cancel. Cancellation marks an access error and clears
+ * the operation result; already published rows remain. Always pop one request on exit.
+ * @param inputs Four controller input records forwarded to identification.
  * @param port Valid zero-based controller port.
+ * @pre SDK handles, row storage, shared request stack, and nested dialogs are initialised.
+ * Callbacks may modify shared state, which is reread after each nested operation.
  * @ghidraAddress USA: 0x800722f0
  */
 void ListControllerPakFiles(MenuControllerInput *inputs, s32 port);
