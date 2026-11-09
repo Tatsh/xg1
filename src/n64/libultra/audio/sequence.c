@@ -1,10 +1,10 @@
-#include "audio.h"
+#include "n64/libultra/include/audio.h"
 
 s32 alCSeqGetTicks(ALCSeq *sequence) {
     return sequence->ticks;
 }
 
-s32 GetSequencePlayerState(ALCSPlayer *player) {
+s32 alCSPGetState(ALCSPlayer *player) {
     return player->state;
 }
 

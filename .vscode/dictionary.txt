@@ -332,6 +332,7 @@ mtxident
 mtxxfmf
 mtxxfml
 multipartmodel
+musicplayback
 mzcgl
 mzcl
 mzclrs

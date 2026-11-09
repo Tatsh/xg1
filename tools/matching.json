@@ -360,7 +360,7 @@
   },
   "src/n64/libultra/audio/sequence.c": {
     "ClearAudioSynthPlayers": "0x800888c0",
-    "GetSequencePlayerState": "0x80080e20",
+    "alCSPGetState": "0x80080e20",
     "alCSeqGetTicks": "0x80080b3c",
     "alSeqGetTicks": "0x80083f68"
   },

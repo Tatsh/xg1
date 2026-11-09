@@ -1056,8 +1056,25 @@ extern ALSynth *g_pAudioDriver;
 /** @ghidraAddress USA: 0x80080b3c */
 s32 alCSeqGetTicks(ALCSeq *sequence);
 
-/** @ghidraAddress USA: 0x80080e20 */
-s32 GetSequencePlayerState(ALCSPlayer *player);
+/** Read the compressed-sequence player's current playback state without posting an event.
+ * @param player Readable initialised compressed-sequence player.
+ * @return Current state, normally AL_STOPPED, AL_PLAYING, or AL_STOPPING.
+ * @ghidraAddress USA: 0x80080e20
+ */
+s32 alCSPGetState(ALCSPlayer *player);
+
+/** Initialise compressed-sequence state from a sequence-data buffer.
+ * Reset track cursors, back-reference state, running status, and tick counters from its header.
+ * Read the first variable-length delta of each active track; inactive delta slots retain their
+ * previous contents. Convert the unsigned ticks-per-quarter-note field to float, take its
+ * double-precision reciprocal, and narrow the result to the state's float timing scale.
+ * @param sequence Writable complete compressed-sequence state.
+ * @param data Readable complete compressed-sequence header and referenced track streams.
+ * @pre Header division is positive. Enabled tracks have valid, terminated initial deltas. Buffer
+ * addresses remain valid for every enabled track. State and sequence data do not overlap.
+ * @ghidraAddress USA: 0x800808bc
+ */
+void alCSeqNew(ALCSeq *sequence, u8 *data);
 
 /** @ghidraAddress USA: 0x80083f68 */
 s32 alSeqGetTicks(ALSeq *sequence);
