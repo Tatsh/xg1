@@ -10,7 +10,8 @@ enum {
     MENU_QUAD_BATCH_CAPACITY = 32,   /*!< Texture and vertex-index records allocated per batch. */
     MENU_QUAD_TEXTURE_INDEXED_4 = 4, /*!< Four-bit colour-indexed or intensity texels. */
     MENU_QUAD_TEXTURE_INDEXED_8 = 8, /*!< Eight-bit colour-indexed or intensity texels. */
-    MENU_QUAD_TEXTURE_RGBA_16 = 16   /*!< Sixteen-bit RGBA texels. */
+    MENU_QUAD_TEXTURE_RGBA_16 = 16,  /*!< Sixteen-bit RGBA texels. */
+    MENU_QUAD_TEXTURE_FRACTION_BITS = 5 /*!< Fractional bits in vertex UV coordinates. */
 };
 
 /** Texture change and two-triangle vertex indices for one queued quad. */
@@ -69,13 +70,23 @@ void SetMenuQuadTexture(Gfx **displayList,
 
 /**
  * Append an XY quad and flush when the vertex cache or record capacity is exhausted.
- * Coordinates and texture extents are stored as 16-bit vertex components.
+ * Coordinates narrow to 16-bit vertex components. Texture coordinates start at zero and
+ * the supplied extents are shifted by five fractional bits, then narrowed to 16 bits.
+ * Colours use low-byte red, followed by green, blue, and alpha. Vertex flags are cleared.
+ * A null batch vertex pointer starts at the current frame vertex count and resets only the
+ * batch vertex count. Texture fields in the current quad record remain unchanged. Record
+ * indices are base+3, base+2, base+1, and base; all three allocation counts advance before
+ * an automatic flush. The routine does not clip geometry. After a flush, the routine returns
+ * without further shared-state writes.
+ * @pre Current graphics frame, batch records, and vertex storage are valid and disjoint.
+ * Space exists for four vertices and one record before the automatic flush. Signed coordinate
+ * sums and the frame vertex count increment fit in 32 bits.
  * @param displayList Nonnull cursor with space for commands emitted by an automatic flush.
  * @param x Left edge in vertex coordinate units.
  * @param y Top edge in vertex coordinate units.
  * @param width Horizontal vertex extent.
  * @param height Vertical vertex extent.
- * @param depth Z coordinate of all four vertices.
+ * @param depth Full ABI word; only the low unsigned halfword enters signed vertex storage.
  * @param textureWidth Horizontal texture extent in texels, converted to five fractional bits.
  * @param textureHeight Vertical texture extent in texels, converted to five fractional bits.
  * @param topLeft Packed colour of the top-left vertex.

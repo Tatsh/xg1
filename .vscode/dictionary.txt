@@ -310,6 +310,7 @@ menupanel
 menuquad
 menuquadbatch
 menuquaduv
+menuquadxy
 menuselected
 menustack
 menuworker
