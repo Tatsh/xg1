@@ -144,6 +144,11 @@
     "function": "RenderRacerContactEffect",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/contactorientation.c": {
+    "address": "0x80105c8c",
+    "function": "OrientEffectFromRacerContact",
+    "rodata_address": "0x8009f2f8"
+  },
   "src/n64/drafts/continuoussound.c": {
     "address": "0x8005b3ac",
     "function": "UpdateRacerContinuousSounds",
