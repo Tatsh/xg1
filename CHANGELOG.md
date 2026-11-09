@@ -4,6 +4,7 @@
 
 ### Added
 
+- Bezier tangent-control draft with mixed-precision norms, degenerate fallbacks, and overlap handling.
 - Portable SDK bcopy draft with alignment paths, overlap handling, and verified destination return.
 - Lit track-particle renderer draft with verified culling, matrix transforms, and visibility writes.
 - Top-left diagonal wipe draft with complete vertices and verified complementary depth/colour passes.
