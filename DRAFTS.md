@@ -160,6 +160,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateSwayingTrackProp](src/n64/drafts/swaypropupdate.c)                          | `0x801036d8` | 99.39%              | 916            | 916            | No          |
 | [QuerySweptTrackCollision](src/n64/drafts/sweptcollision.c)                        | `0x800af5a4` | 76.14%              | 1392           | 1388           | No          |
 | [RenderTallSplitRaceHud](src/n64/drafts/tallracehud.c)                             | `0x800c0e14` | 93.89%              | 1832           | 1828           | No          |
+| [CreateRacerTeleportPortalPair](src/n64/drafts/teleportpair.c)                     | `0x800d4f8c` | 100.00%             | 780            | 780            | Yes         |
 | [HandleTextEntryCharacterKey](src/n64/drafts/textentrycharacter.c)                 | `0x800dc1d8` | 97.43%              | 1356           | 1352           | No          |
 | [RenderTextEntryDialog](src/n64/drafts/textentryrender.c)                          | `0x800dbb88` | 98.76%              | 1616           | 1616           | No          |
 | [UpdateTextEntryDialog](src/n64/drafts/textentryupdate.c)                          | `0x800db480` | 90.23%              | 1800           | 1824           | No          |

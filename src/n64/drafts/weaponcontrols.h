@@ -7,6 +7,7 @@
 #include "n64/articulatedmounts.h"
 #include "n64/drafts/guidedformationcreate.h"
 #include "n64/drafts/projectilecreate.h"
+#include "n64/drafts/teleportpair.h"
 #include "pooledshots.h"
 #include "portal.h"
 #include "raceconfiguration.h"
@@ -79,8 +80,6 @@ void UpdateCompoundScaleWeaponMount(struct RacerWeaponControllerCandidate *contr
 void FireRacerSpreadVolley(RacerPhysicsStateCandidate *racer);
 /** @ghidraAddress USA: 0x800d2b88 */
 void CreateTrackTripwireTrap(RacerPhysicsStateCandidate *racer, f32 position[3]);
-/** @ghidraAddress USA: 0x800d4f8c */
-void CreateRacerTeleportPortalPair(RacerPhysicsStateCandidate *racer);
 /** @ghidraAddress USA: 0x800f4c1c */
 void CreateExpandingRacerFlashEffect(RacerPhysicsStateCandidate *racer, f32 position[3]);
 /** @ghidraAddress USA: 0x800fe418 */

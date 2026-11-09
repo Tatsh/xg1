@@ -714,6 +714,11 @@
     "function": "RenderTallSplitRaceHud",
     "rodata_address": "0x8009cb30"
   },
+  "src/n64/drafts/teleportpair.c": {
+    "address": "0x800d4f8c",
+    "function": "CreateRacerTeleportPortalPair",
+    "rodata_address": "0x8009dde8"
+  },
   "src/n64/drafts/textentrycharacter.c": {
     "address": "0x800dc1d8",
     "function": "HandleTextEntryCharacterKey",

@@ -628,6 +628,7 @@ synstartvoiceparams
 synstopvoice
 tallracehud
 taskthread
+teleportpair
 texrect
 textentry
 textentrycharacter
