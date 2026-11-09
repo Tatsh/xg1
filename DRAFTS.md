@@ -76,6 +76,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DecodeLzssStream](src/n64/drafts/lzssdecode.c)                                     | `0x80056fac` | 92.77%              | 888            | 892            | No          |
 | [RunMainGameStateThread](src/n64/drafts/mainthread.c)                               | `0x8004de78` | 100.00%             | 884            | 884            | Yes         |
 | [UpdateMenuScreenFadeTransition](src/n64/drafts/menufade.c)                         | `0x8005f154` | 87.06%              | 980            | 964            | No          |
+| [UpdateMenuControllerInput](src/n64/drafts/menuinput.c)                             | `0x8005e95c` | 98.23%              | 768            | 760            | No          |
 | [AnimateMenuPanelTransformAndFade](src/n64/drafts/menupanel.c)                      | `0x800e0734` | 77.21%              | 1032           | 916            | No          |
 | [QueueMenuTexturedQuadWithUv](src/n64/drafts/menuquaduv.c)                          | `0x8005cd68` | 91.68%              | 964            | 956            | No          |
 | [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                            | `0x800de0c0` | 93.89%              | 2928           | 2912           | No          |

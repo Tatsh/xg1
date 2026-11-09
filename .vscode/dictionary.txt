@@ -292,6 +292,7 @@ menubackground
 menuentry
 menufade
 menuhooks
+menuinput
 menupanel
 menuquad
 menuquadbatch
