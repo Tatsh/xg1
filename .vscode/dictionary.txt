@@ -411,6 +411,7 @@ pibytecopy
 pibytefill
 pickupqueue
 picreateaccessqueue
+pifdata
 pifstatus
 pigetaccess
 pigetcmdq

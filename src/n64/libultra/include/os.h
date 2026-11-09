@@ -179,7 +179,17 @@ void __osLeoResume(void);
 /** @ghidraAddress USA: 0x8009a5f8 */
 extern OSThreadQueueTail g_adOsThreadTail;
 
-/** @ghidraAddress USA: 0x8007f230 */
+/** Initialise the retail OS before creating threads or starting device managers.
+ * Enable the FPU with flush-to-zero and invalid-operation exceptions, acknowledge the PIF,
+ * install and synchronise four exception vectors, and map the debugger TLB page. Derive the
+ * count-register clock from the cartridge word when nonzero after masking its low four bits, then
+ * scale the unsigned 64-bit clock by three quarters. Clear application NMI storage on a cold boot
+ * and select the PAL, MPAL, or default NTSC video clock from the boot television identifier.
+ * @pre Called once in kernel mode with boot globals and SDK storage initialised. Raw PIF I/O
+ * eventually succeeds; the routine retries without a timeout. The cartridge-read status is
+ * ignored, and a failed read that preserves its output uses the initial zero clock word.
+ * @ghidraAddress USA: 0x8007f230
+ */
 void osInitialize(void);
 
 /** @ghidraAddress USA: 0x8007e550 */
@@ -203,7 +213,13 @@ void osCreateMesgQueue(OSMesgQueue *queue, OSMesg *messages, s32 count);
 /** @ghidraAddress USA: 0x8007eff0 */
 u32 osSetIntMask(u32 mask);
 
-/** @ghidraAddress USA: 0x8009a5e8 */
+/** Global CPU and RCP interrupt policy mask, initially 0x003fff01.
+ * Bit zero enables global interrupts, bits eight through fifteen select CPU interrupt
+ * sources, and bits sixteen through twenty-one select the six RCP interrupt sources.
+ * Context switching intersects a thread's interrupt masks with this policy. The global
+ * mask helpers modify the policy under interrupt exclusion; osInitialize preserves it.
+ * @ghidraAddress USA: 0x8009a5e8
+ */
 extern u32 g_dwOsGlobalInterruptMask;
 
 /** @ghidraAddress USA: 0x8007efb0 */

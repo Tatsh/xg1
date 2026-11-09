@@ -672,6 +672,9 @@
   "src/n64/libultra/os/gettime.c": {
     "osGetTime": "0x8007f190"
   },
+  "src/n64/libultra/os/initialize.c": {
+    "osInitialize": "0x8007f230"
+  },
   "src/n64/libultra/os/leodiskinit.c": {
     "osLeoDiskInit": "0x80090710"
   },

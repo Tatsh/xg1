@@ -138,7 +138,7 @@ g_nPiAccessQueueInitialized = 0x8009B808;
 g_nSpinDelayCounter = 0x8015E9E0;
 g_nFocusedFrontendScreenLayerIndex = 0x80096190;
 g_anControllerAccessoryTypes = 0x8016EEE8;
-g_dwOsGlobalInterruptMask = 0x8009A5E8;
+PROVIDE(g_dwOsGlobalInterruptMask = 0x8009A5E8);
 g_adFramebufferTileTransitions = 0x8010D330;
 g_pFramebufferTileTransition = 0x8010D36C;
 g_nFramebufferTileTransitionProgress = 0x8017ABE8;
@@ -499,6 +499,9 @@ SECTIONS {
   .bss.osTime 0x8015F628 : SUBALIGN(8) {
     *libultra_os_timerservicesinit.c.o(.bss)
   }
+  .data.osInitialize 0x8009A5D8 : SUBALIGN(8) {
+    *libultra_os_initialize.c.o(.data)
+  }
 }
 
 ASSERT(SIZEOF(.rdata.litparticleupdate) == 0 || SIZEOF(.rdata.litparticleupdate) == 20,
@@ -788,3 +791,15 @@ g_abScreenshotBgrScanline = 0x8015d370;
 g_nSwayPropCreationSequence = 0x8010e600;
 g_szPrintfDigitsLower = 0x8009b868;
 g_szPrintfDigitsUpper = 0x8009b87c;
+g_nOsFinalRomInitialized = 0x8015f3c8;
+PROVIDE(g_qwSystemClockRate = 0x8009a5d8);
+PROVIDE(g_dwVideoClockHz = 0x8009a5e0);
+PROVIDE(g_dwOsPreNmiInterruptHandled = 0x8009a5e4);
+g_dwOsResetType = 0x8000030c;
+g_abOsAppNmiBuffer = 0x8000031c;
+ASSERT(SIZEOF(.data.osInitialize) == 0 || SIZEOF(.data.osInitialize) == 32,
+       "OS initialisation data extent differs");
+ASSERT(g_qwSystemClockRate == 0x8009a5d8, "OS count clock address differs");
+ASSERT(g_dwVideoClockHz == 0x8009a5e0, "OS video clock address differs");
+ASSERT(g_dwOsPreNmiInterruptHandled == 0x8009a5e4, "OS shutdown latch address differs");
+ASSERT(g_dwOsGlobalInterruptMask == 0x8009a5e8, "OS global interrupt mask address differs");
