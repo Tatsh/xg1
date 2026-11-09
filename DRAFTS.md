@@ -115,7 +115,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderPostRaceResultsScreen](src/n64/drafts/postraceresults.c)                       | `0x800ec31c` | 90.28%              | 7888           | 7800           | No          |
 | [QueuePostRaceSaveSnapshot](src/n64/drafts/postracesave.c)                            | `0x800e7ba8` | 97.78%              | 1408           | 1404           | No          |
 | [RenderPreparedTextLine](src/n64/drafts/preparedtext.c)                               | `0x80063820` | 91.48%              | 1624           | 1644           | No          |
-| [ExportMaskedBlurScreenshotTga](src/n64/drafts/screenshot.c)                          | `0x8006a3d8` | 91.83%              | 712            | 712            | No          |
+| [CreateSwayingTrackProp](src/n64/drafts/swaypropcreate.c)                             | `0x80103410` | 88.23%              | 712            | 712            | No          |
 | [LoadScenePresentationResources](src/n64/drafts/presentationload.c)                   | `0x800f7ca8` | 99.78%              | 724            | 724            | No          |
 | [RenderProceduralMenuBackground](src/n64/drafts/proceduralbackground.c)               | `0x800f14f0` | 98.72%              | 1544           | 1544           | No          |
 | [UpdateProceduralMenuTexture](src/n64/drafts/proceduraltexture.c)                     | `0x800f11a0` | 91.01%              | 848            | 824            | No          |
@@ -159,6 +159,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadSceneObjectStream](src/n64/drafts/sceneobjectload.c)                             | `0x8009f310` | 100.00%             | 800            | 800            | Yes         |
 | [LoadScheduledSceneAnimationSequences](src/n64/drafts/scheduledanimationload.c)       | `0x800fb668` | 100.00%             | 904            | 904            | Yes         |
 | [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                          | `0x80104b48` | 96.86%              | 1892           | 1900           | No          |
+| [ExportMaskedBlurScreenshotTga](src/n64/drafts/screenshot.c)                          | `0x8006a3d8` | 91.83%              | 712            | 712            | No          |
 | [ResolveSegmentAgainstTrackTriangleList](src/n64/drafts/segmentcollision.c)           | `0x800afb14` | 96.01%              | 2616           | 2640           | No          |
 | [ResolveSegmentThroughTrackCollisionGrid](src/n64/drafts/segmentgrid.c)               | `0x800b054c` | 94.23%              | 960            | 940            | No          |
 | [UpdateVehicleSelectionPanel](src/n64/drafts/selectionpanel.c)                        | `0x800e289c` | 93.72%              | 4780           | 4804           | No          |

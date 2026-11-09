@@ -5,6 +5,7 @@
 #include "n64/drafts/raceinit.h"
 #include "n64/drafts/sceneemitterload.h"
 #include "n64/drafts/scheduledanimationload.h"
+#include "n64/drafts/swaypropcreate.h"
 #include "n64/drafts/trackpickupload.h"
 #include "n64/drafts/trackportalload.h"
 
@@ -112,14 +113,6 @@ s32 CreateOrientedSpinningTrackEffect(const void *record);
  * @ghidraAddress USA: 0x80104320
  */
 s32 CreateTwoLayerScrollingDecoration(const void *record);
-/** Create a track prop in rotating or bending mode.
- * @param record Readable complete prop placement with an axial direction.
- * @param swayEnabled Zero selects rotation; nonzero enables sine-driven bending.
- * @return Byte advance supplied to the stream dispatcher.
- * @pre Scene allocation, track path, and prop resources are initialised.
- * @ghidraAddress USA: 0x80103410
- */
-s32 CreateSwayingTrackProp(const void *record, s32 swayEnabled);
 /** Create a scrolling track effect from its placement.
  * @param record Readable complete effect placement.
  * @return Byte advance supplied to the stream dispatcher.

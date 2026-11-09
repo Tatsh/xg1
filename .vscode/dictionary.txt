@@ -643,6 +643,7 @@ styledtext
 subalign
 sumcalc
 sustrel
+swaypropcreate
 swayproprender
 swaypropupdate
 sweptcollision

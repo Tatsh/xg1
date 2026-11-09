@@ -759,3 +759,4 @@ g_nScreenshotSequenceNumber = 0x80097404;
 g_szScreenshotFilenameFormat = 0x8004c390;
 g_abScreenshotTgaHeader = 0x800973f0;
 g_abScreenshotBgrScanline = 0x8015d370;
+g_nSwayPropCreationSequence = 0x8010e600;
