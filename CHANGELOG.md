@@ -4,6 +4,7 @@
 
 ### Added
 
+- Racer wind callback draft with displacement response, smoothed controls, and release updates.
 - Bottom-right diagonal screen-wipe draft with complete vertices and complementary depth regions.
 - Byte-exact scene-stream draft with a verified terminator and recovered constructor interfaces.
 - Exact 800-byte SDK inode-table transfer with mirror synchronisation and recovery behaviour.

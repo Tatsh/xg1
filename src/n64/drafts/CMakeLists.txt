@@ -3,6 +3,8 @@ target_link_libraries(xg1_n64_drafts PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_drafts)
 
 if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(windcallback.c PROPERTIES
+    COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(
     wideracehud.c
     tallracehud.c
@@ -93,6 +95,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_sn64_sources(xg1_n64_drafts
+  windcallback.c
   bottomrightwipe.c
   sceneobjectload.c
   scatterwipe.c

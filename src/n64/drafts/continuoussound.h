@@ -69,12 +69,20 @@ extern const f32 g_flContinuousSoundListenerDistance;
 SoundEffectSlotCallback HandleRacerEngineSound;
 
 /** Wind-slot lifecycle callback for a local racer audio snapshot.
+ * Start sets pitch 2, zero volume and mix, centre pan, and priority 127. Update derives
+ * pitch and volume targets from displacement length after six front-contact updates.
+ * Contact kinds zero, one, and the velocity-contact kind select the two response curves;
+ * other kinds retain the current pitch target and fade volume. First-person mode scales
+ * target volume by four-thirds. Controls use seven previous parts and one target part.
+ * Update clears effects mix and adds the current layout's signed offset to centre pan.
+ * Release clears the request flag and then performs the same update.
  * @param event Slot lifecycle event; release clears the outstanding request flag.
  * @param slot Writable sound slot with controls initialised on start.
  * @param userData1 Unused callback payload.
  * @param userData2 Local racer and listener index, zero through three.
  * @return Zero for all recognised lifecycle events and other event values.
  * @pre The audio bank and local racer index address initialised snapshot and pan tables.
+ * Floating-point arithmetic is finite and signed volume smoothing does not overflow.
  * @ghidraAddress USA: 0x8005aff8
  */
 SoundEffectSlotCallback HandleRacerWindSound;
