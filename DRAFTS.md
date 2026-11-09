@@ -74,6 +74,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RelocateLevelPointers](src/n64/drafts/levelrelocate.c)                               | `0x8004f498` | 91.04%              | 920            | 932            | No          |
 | [LoadLevelResources](src/n64/drafts/levelresources.c)                                 | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |
 | [RenderLitTrackParticles](src/n64/drafts/litparticlerender.c)                         | `0x80103108` | 96.60%              | 776            | 776            | No          |
+| [CreateLitTrackParticleEmitter](src/n64/drafts/litparticlecreate.c)                   | `0x80102a78` | 100.00%             | 672            | 672            | Yes         |
 | [DrawAnimatedLocalizedTextBanner](src/n64/drafts/localizedbanner.c)                   | `0x80060be4` | 99.70%              | 672            | 672            | No          |
 | [DecodeNextLzhufByte](src/n64/drafts/lzhufbyte.c)                                     | `0x80057f48` | 88.09%              | 1580           | 1592           | No          |
 | [DecodeLzhufStream](src/n64/drafts/lzhufdecode.c)                                     | `0x80057698` | 90.30%              | 1864           | 1864           | No          |

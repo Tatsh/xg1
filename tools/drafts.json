@@ -279,6 +279,11 @@
     "function": "LoadLevelResources",
     "rodata_address": "0x8004ba98"
   },
+  "src/n64/drafts/litparticlecreate.c": {
+    "address": "0x80102a78",
+    "function": "CreateLitTrackParticleEmitter",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/litparticlerender.c": {
     "address": "0x80103108",
     "function": "RenderLitTrackParticles",

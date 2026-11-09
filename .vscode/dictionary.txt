@@ -252,6 +252,7 @@ libdragon
 libultra
 libyaml
 litob
+litparticlecreate
 litparticlerender
 litparticleupdate
 lldiv

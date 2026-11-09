@@ -1,8 +1,8 @@
 #ifndef XG1_N64_DRAFTS_SCHEDULEDANIMATIONLOAD_H
 #define XG1_N64_DRAFTS_SCHEDULEDANIMATIONLOAD_H
 
+#include "n64/drafts/litparticlecreate.h"
 #include "n64/drafts/orderedanimation.h"
-#include "n64/litparticleupdate.h"
 
 /** Schedule limits, resource selection, playback mode, and initial observation time. */
 enum {
@@ -31,21 +31,6 @@ typedef struct {
     u8 unrecovered1d[3]; /*!< Serialized bytes 0x1d..0x1f with no verified consumer. */
     s32 startupDelay;    /*!< Positive delay decremented before playback advances. */
 } ScheduledSceneAnimationRecord;
-
-/**
- * Serialized 32-byte kind-13 particle-emitter record. Unread stream parameters are unfinished,
- * not inferred alignment. The constructor returns the complete record length even on failure.
- */
-typedef struct {
-    u8 kind;               /*!< Scene-stream dispatcher kind, thirteen for this emitter. */
-    u8 unrecovered01;      /*!< Unread serialized parameter at byte one. */
-    s16 launchVelocity[3]; /*!< Signed world-axis components scaled by 1/32 at construction. */
-    s32 position[3];       /*!< World origin before conversion to float. */
-    s32 size; /*!< Render size converted to float, then scaled by 1/1024 in double precision. */
-    u8 unrecovered18;    /*!< Unread serialized parameter preceding RGB at 0x18. */
-    u8 color[3];         /*!< RGB used for the ambient and directional light. */
-    u8 unrecovered1c[4]; /*!< Unread final serialized word at 0x1c. */
-} LitTrackParticleEmitterRecord;
 
 /** Allocated full states; the loader overwrites only entries below the loaded count.
  * @ghidraAddress USA: 0x8017aec8
@@ -141,14 +126,4 @@ void ResetSceneAnimationState(SceneAnimationState *state);
  * @ghidraAddress USA: 0x800f62c4
  */
 void InitializeSceneAnimationState(SceneAnimationData *data, SceneAnimationState *state);
-/**
- * Create an eight-particle emitter, unless the scene player limit or allocation prevents it.
- * @param record Readable complete serialized emitter record with representable coordinates.
- * @param initiallyEnabled Nonzero initialises emission as continuous; zero disables spawning.
- * @return Record length, 32, including the paths without allocation.
- * @pre Scene allocation, track collision, and lighting dependencies are initialised.
- * @ghidraAddress USA: 0x80102a78
- */
-s32 CreateLitTrackParticleEmitter(LitTrackParticleEmitterRecord *record, s32 initiallyEnabled);
-
 #endif
