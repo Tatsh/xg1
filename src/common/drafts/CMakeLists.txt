@@ -3,6 +3,7 @@ target_link_libraries(xg1_common_drafts PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_common_drafts)
 
 if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(trianglenormal.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(viewrotation.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(beziertangent.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(orientationmatrix.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -16,4 +17,5 @@ xg1_add_sn64_sources(xg1_common_drafts
   bytewideformat.c
   widedecimal.c
   orientationmatrix.c
+  trianglenormal.c
   triangleraster.c)

@@ -808,6 +808,7 @@ trackselectionupdate
 transitionpattern
 translatef
 tranx
+trianglenormal
 triangleparticles
 triangleraster
 tripwirecreate

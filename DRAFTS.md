@@ -22,6 +22,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CalculateBezierControlPointFromBlendedTangents](src/common/drafts/beziertangent.c)   | `0x800f7784` | 98.52%              | 772            | 772            | No          |
 | [FormatWideTextFromByteFormatString](src/common/drafts/bytewideformat.c)              | `0x80063518` | 90.93%              | 776            | 772            | No          |
 | [BuildDirectionUpOrientationMatrixF](src/common/drafts/orientationmatrix.c)           | `0x800560bc` | 93.55%              | 992            | 1048           | No          |
+| [ComputeShortTriangleUnitNormal](src/common/drafts/trianglenormal.c)                  | `0x80055a18` | 99.09%              | 464            | 460            | No          |
 | [RasterizeAnimatedTriangleToTexture](src/common/drafts/triangleraster.c)              | `0x800f0ad8` | 98.44%              | 668            | 668            | No          |
 | [BuildViewRotationFromDirectionAndUp](src/common/drafts/viewrotation.c)               | `0x8005649c` | 91.79%              | 616            | 580            | No          |
 | [FormatWideDecimalTwoPlaces](src/common/drafts/widedecimal.c)                         | `0x80063330` | 98.57%              | 488            | 488            | No          |
