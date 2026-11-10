@@ -1,7 +1,7 @@
 #ifndef XG1_N64_LIBULTRA_LEOINTERRUPT_H
 #define XG1_N64_LIBULTRA_LEOINTERRUPT_H
 
-#include "io.h"
+#include "epirawdma.h"
 
 /** Physical disk status address passed to handle-based raw I/O. */
 #define LEO_STATUS_ADDRESS 0x05000508U

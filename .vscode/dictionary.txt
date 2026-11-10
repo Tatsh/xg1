@@ -160,6 +160,7 @@ envmix
 envmixer
 envmixernew
 envmixerparam
+epirawdma
 errck
 esbenp
 evtq

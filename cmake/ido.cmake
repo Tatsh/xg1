@@ -66,6 +66,7 @@ function(xg1_add_ido_sources target)
         "${source_root}/n64/libultra/include/pfsreadwritefile.h"
         "${source_root}/n64/libultra/include/devmgr.h"
         "${source_root}/n64/libultra/include/leointerrupt.h"
+        "${source_root}/n64/libultra/include/epirawdma.h"
         "${source_root}/common/libultra/include/ll.h"
         "${source_root}/common/libultra/include/memory.h"
         "${source_root}/n64/libultra/include/os.h"

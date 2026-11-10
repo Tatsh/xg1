@@ -1,4 +1,5 @@
 /* Addresses recovered from the USA ROM disassembly. */
+g_apPiDomainTimingCache = 0x8009b7f8;
 g_adMenuRenderSetupDisplayList = 0x80095f70;
 g_nMenuFrameUseFirstBuffer = 0x80096040;
 g_dwMenuTransitionRenderedFrames = 0x80096044;
