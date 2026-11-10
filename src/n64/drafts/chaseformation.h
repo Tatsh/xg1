@@ -3,6 +3,7 @@
 
 #include "n64/chaseformationinit.h"
 #include "n64/drafts/trackpickupspawn.h"
+#include "n64/racerdetach.h"
 #include "racerai.h"
 #include "scene.h"
 
@@ -61,8 +62,6 @@ typedef struct SixRacerChaseFormationState {
 #define CHASE_LATERAL_RESPONSE 0.1
 #define CHASE_RANDOM_SIDE_SCALE 0.00006060606028768234f
 
-/** @ghidraAddress USA: 0x800ab6b8 */
-void OffsetRacerAwayFromTrackSurface(RacerPhysicsStateCandidate *racer);
 /** @ghidraAddress USA: 0x80106ebc */
 extern u16 g_awChasePickupVariants[CHASE_PICKUP_VARIANT_COUNT];
 /** @ghidraAddress USA: 0x80175d60 */

@@ -991,6 +991,9 @@
   "src/n64/racemodeselection.c": {
     "ReleaseRaceModeSelectionMenu": "0x800dd2f8"
   },
+  "src/n64/racerdetach.c": {
+    "OffsetRacerAwayFromTrackSurface": "0x800ab6b8"
+  },
   "src/n64/raceresults.c": {
     "AdvanceRaceResultsSavePromptStage": "0x800ef5ec",
     "FinishResultsCellText": "0x800eb920",

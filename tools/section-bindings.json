@@ -53,6 +53,12 @@
       "size": 20
     }
   },
+  "src/n64/racerdetach.c": {
+    ".rdata": {
+      "address": "0x8009bec0",
+      "size": 4
+    }
+  },
   "src/n64/swaypropcreate.c": {
     ".rdata": {
       "address": "0x8009f1f0",

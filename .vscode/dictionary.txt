@@ -523,6 +523,7 @@ racemoderender
 racemodeselection
 raceprogressstrip
 racerai
+racerdetach
 raceresults
 racerflash
 racerimpact
