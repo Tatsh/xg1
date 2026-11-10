@@ -128,6 +128,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_sn64_sources(xg1_n64
+  racegraphicsbegin.c
   scrollingmesh.c
   menutransition.c
   screenrectangle.c

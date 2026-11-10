@@ -5,6 +5,7 @@
 #include "n64/elapsedlaptime.h"
 #include "n64/energygauge.h"
 #include "n64/healthgauge.h"
+#include "n64/racegraphicsbegin.h"
 #include "raceconfiguration.h"
 #include "raceprogressstrip.h"
 #include "speedometer.h"
@@ -62,10 +63,6 @@ enum {
 #define FULL_HUD_WEAPON_SCALE 0.25f
 #define FULL_HUD_TURN_SCALE 0.25f
 
-/** @ghidraAddress USA: 0x80175fd4 */
-extern u16 *g_pRaceDepthBuffer;
-/** @ghidraAddress USA: 0x80162ef0 */
-extern u16 *g_pRaceColorBuffer;
 /** @ghidraAddress USA: 0x80109670 */
 extern u32 g_dwFullViewportHudDrawCount;
 /** @ghidraAddress USA: 0x8017a7b0 */

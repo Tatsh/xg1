@@ -4,6 +4,7 @@
 #include "controller.h"
 #include "gameevent.h"
 #include "memory.h"
+#include "n64/racegraphicsbegin.h"
 #include "raceworker.h"
 #include "resource.h"
 #include "vi.h"
@@ -32,8 +33,6 @@ enum {
 extern u16 g_awRaceFramebuffer0[];
 /** @ghidraAddress USA: 0x80025c00 */
 extern u16 g_awRaceFramebuffer1[];
-/** @ghidraAddress USA: 0x803da400 */
-extern u16 g_awRaceDepthBuffer[];
 /** @ghidraAddress USA: 0x80094b70 */
 extern void *g_pHeapResetBase;
 /** @ghidraAddress USA: 0x80095698 */
@@ -103,8 +102,6 @@ void ResetWorkHeap(void);
 void InitializeGameAudioRuntime(void);
 /** @ghidraAddress USA: 0x800619e8 */
 void LoadAndRelocateFontDatabase(void);
-/** @ghidraAddress USA: 0x8006da40 */
-void BeginRaceGraphicsFrame(RaceWorkerGraphicsFrameCandidate *frame, s32 unused);
 /** @ghidraAddress USA: 0x8006f170 */
 void FinishMenuDisplayList(void);
 /** @ghidraAddress USA: 0x80070ed4 */

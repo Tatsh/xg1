@@ -486,6 +486,7 @@ pylock
 raceconfiguration
 racecountdown
 racedifficultyitem
+racegraphicsbegin
 racehud
 raceinit
 raceinterface

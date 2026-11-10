@@ -38,10 +38,6 @@ enum {
  * @ghidraAddress USA: 0x80095f64
  */
 extern s32 g_nFrontendRaceSettingsOverride;
-/** Nonzero requests a depth-buffer clear at the next frame start.
- * @ghidraAddress USA: 0x80095674
- */
-extern s32 g_nClearDepthBufferAtFrameStart;
 /** Reply token with GAME_EVENT_MENU_INITIALIZED.
  * @ghidraAddress USA: 0x80168990
  */

@@ -929,6 +929,9 @@
     "ReturnInactivePresentationStatus": "0x800f5e58",
     "SkipTournamentBackgroundUpdate": "0x800f42dc"
   },
+  "src/n64/racegraphicsbegin.c": {
+    "BeginRaceGraphicsFrame": "0x8006da40"
+  },
   "src/n64/racemoderender.c": {
     "RenderRaceModeSelectionMenu": "0x800dda60"
   },
