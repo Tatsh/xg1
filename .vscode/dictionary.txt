@@ -30,8 +30,10 @@ artworkpanel
 artworkwidget
 asic
 audioframe
+audioframetask
 audioinit
 audiosnapshot
+audtask
 auxbusnew
 auxbuspull
 badvaddr
@@ -690,6 +692,7 @@ spriteparticles
 spriteparticleupdate
 spsetpc
 spsetstatus
+sptask
 sptaskstartgo
 sptaskyield
 sptaskyielded

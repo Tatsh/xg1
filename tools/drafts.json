@@ -84,6 +84,11 @@
     "function": "HandleWavingArtworkMenuWidget",
     "rodata_address": "0x8004c354"
   },
+  "src/n64/drafts/audioframetask.c": {
+    "address": "0x80058f58",
+    "function": "BuildNextAudioFrameTask",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/audioinit.c": {
     "address": "0x80058890",
     "function": "InitializeGameAudioRuntime",

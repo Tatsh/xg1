@@ -1,4 +1,17 @@
 /* Addresses recovered from the USA ROM disassembly. */
+PROVIDE(g_anAudioOutputSampleCounts = 0x80095cf8);
+PROVIDE(g_nAudioTaskIndex = 0x80095d04);
+PROVIDE(g_nAudioFrameIndex = 0x80095d08);
+PROVIDE(g_nAudioTaskFramePending = 0x80095d20);
+PROVIDE(g_nAudioQueuedSampleCount = 0x80095ef8);
+PROVIDE(g_pAudioCommandWriteCursor = 0x8015b494);
+PROVIDE(g_pCurrentAudioTask = 0x8015b498);
+PROVIDE(g_pAudioPhysicalOutputSampleBuffer = 0x8015b508);
+PROVIDE(g_adRspBootMicrocode = 0x80077830);
+PROVIDE(g_adRspDefaultGraphicsTextMicrocode = 0x80077900);
+PROVIDE(g_adRspAudioTextMicrocode = 0x80076a10);
+PROVIDE(g_adRspAudioDataMicrocode = 0x80097af8);
+PROVIDE(g_adRspDefaultGraphicsDataMicrocode = 0x80097db8);
 g_anLapProgressRacerOrder = 0x801689f0;
 g_apPiDomainTimingCache = 0x8009b7f8;
 g_adMenuRenderSetupDisplayList = 0x80095f70;

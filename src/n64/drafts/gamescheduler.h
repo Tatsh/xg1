@@ -4,6 +4,7 @@
 #include "controller.h"
 #include "gameevent.h"
 #include "memory.h"
+#include "n64/audioframetask.h"
 #include "n64/racegraphicsbegin.h"
 #include "raceworker.h"
 #include "resource.h"
@@ -108,8 +109,6 @@ void FinishMenuDisplayList(void);
 void StartControllerPakWorkerThread(OSMesgQueue *replyQueue);
 /** @ghidraAddress USA: 0x80058d7c */
 s32 SubmitAudioFrameAndRecycleDma(s32 unused);
-/** @ghidraAddress USA: 0x80058f58 */
-void BuildNextAudioFrameTask(void);
 /** @ghidraAddress USA: 0x8006d93c */
 OSTask *SubmitGraphicsTaskWithByteCount(RaceWorkerGraphicsFrameCandidate *frame, s32 byteCount);
 /** @ghidraAddress USA: 0x80051aa4 */

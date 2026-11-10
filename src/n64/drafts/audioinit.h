@@ -69,10 +69,10 @@ extern ALSeqpConfig g_sMusicSequencePlayerConfig;
  * @ghidraAddress USA: 0x8015a028
  */
 extern ALSndpConfig g_sSoundEffectPlayerConfig;
-/** Start of the allocated RSP audio command buffer.
+/** Start of the allocated RSP audio command buffer in eight-byte DMA words.
  * @ghidraAddress USA: 0x8015a038
  */
-extern Acmd *g_pAudioCommandBufferBase;
+extern u64 *g_pAudioCommandBufferBase;
 /** Three allocated stereo buffers, with interleaved signed sixteen-bit samples.
  * @ghidraAddress USA: 0x8015a048
  */
