@@ -158,6 +158,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [AdvanceRaceModeStage](src/n64/drafts/racestage.c)                                    | `0x80068c7c` | 97.10%              | 1028           | 1028           | No          |
 | [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                              | `0x8006b1ac` | 90.03%              | 9848           | 9844           | No          |
 | [RunRaceSimulationWorkerThread](src/n64/drafts/raceworker.c)                          | `0x800524e8` | 92.64%              | 5108           | 5060           | No          |
+| [UpdateRandomHorizontalDrift](src/n64/drafts/randomdrift.c)                           | `0x800b3288` | 96.96%              | 540            | 540            | No          |
 | [DrawRearRacerRadar](src/n64/drafts/rearradar.c)                                      | `0x800bde7c` | 90.12%              | 1696           | 1692           | No          |
 | [RenderResultNotificationPresentation](src/n64/drafts/resultnotification.c)           | `0x800ee7fc` | 94.01%              | 1096           | 1112           | No          |
 | [UpdateResultsRowFlipCascade](src/n64/drafts/resultscascade.c)                        | `0x800ea054` | 99.95%              | 744            | 744            | No          |
