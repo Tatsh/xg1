@@ -12,6 +12,12 @@
 #define PFS_CHECKER_REPAIRED 2
 /** Number of coarse destination-page buckets used by the reference map. */
 #define PFS_CHECKER_REFERENCE_BUCKETS 256
+/** Number of destination pages grouped in a reference-map bucket. */
+#define PFS_CHECKER_PAGES_PER_BUCKET 4
+/** Number of bank indices represented by each reference-map mask byte. */
+#define PFS_CHECKER_BANKS_PER_MASK 8
+/** Saturated reference count indicating a shared page. */
+#define PFS_CHECKER_REFERENCE_LIMIT 2
 
 /**
  * Cached inode table and coarse map of references between Controller Pak banks.
@@ -34,31 +40,10 @@ typedef struct {
  * @param pfs Initialised Controller Pak handle with at most 16 directory entries.
  * @return Zero on success, otherwise the first unrecoverable Pak operation error.
  * @pre pfs and its message queue are valid and its bank metadata describes the inserted Pak.
+ * Inode links must produce map indices below PFS_CHECKER_REFERENCE_BUCKETS. Page bytes below
+ * PFS_INODE_SIZE_PER_PAGE suffice; the original does not check arbitrary corrupt bucket indices.
  * @ghidraAddress USA: 0x8008ed30
  */
 s32 osPfsChecker(OSPfs *pfs);
-
-/**
- * Build the cross-bank reference map and invalidate its cached inode table.
- *
- * Each bucket covers four destination pages and groups bank indices modulo eight.
- *
- * @param pfs Valid handle describing the Pak banks and first usable primary-bank page.
- * @param cache Writable cache with storage for all destination buckets.
- * @return Zero on success, otherwise an unrecoverable inode-read error.
- * @ghidraAddress USA: 0x8008f3f4
- */
-s32 BuildControllerPakCrossBankReferenceMap(OSPfs *pfs, PfsPageReferenceCache *cache);
-
-/**
- * Count inode links to a page, stopping when two references have been found.
- *
- * @param pfs Valid handle describing the inserted Pak.
- * @param page Destination bank and page to inspect; page must identify a usable inode entry.
- * @param cache Cross-bank map built for this Pak; its cached inode table may be replaced.
- * @return Zero, one or two references, or an unrecoverable inode-read error.
- * @ghidraAddress USA: 0x8008f5a8
- */
-s32 CountControllerPakPageReferences(OSPfs *pfs, __OSInodeUnit page, PfsPageReferenceCache *cache);
 
 #endif

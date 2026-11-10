@@ -7,7 +7,7 @@ import subprocess
 import diff
 from elftools.elf.elffile import ELFFile
 
-from ido_symbols import ecoff_functions
+from ido_symbols import unit_extents
 from match import build_objects, classified_sources, draft_functions
 from reference import BASE, RAM_SHA256, ROOT
 
@@ -43,31 +43,6 @@ def draft_body(elf, name, address):
   if padding and (len(padding) != (-size) % alignment or any(padding)):
     raise ValueError('Draft has code outside its function boundary')
   return section.data()[:size]
-
-
-def unit_extents(elf, entries):
-  extents = ecoff_functions(elf)
-  if set(extents) != set(entries):
-    raise ValueError('Draft manifest must describe every compilation-unit procedure')
-  section = elf.get_section_by_name('.text')
-  if (elf['e_machine'] != 'EM_MIPS' or section is None or section['sh_addr'] != 0
-      or section['sh_addralign'] not in (4, 8, 16)):
-    raise ValueError('Invalid compilation-unit text section')
-  position = 0
-  for start, size in sorted(extents.values()):
-    if start != position or size <= 0 or size % 4 or start + size > section['sh_size']:
-      raise ValueError('Compilation-unit procedures must cover every instruction exactly once')
-    position = start + size
-  padding = section.data()[position:]
-  if padding and (len(padding) != (-position) % section['sh_addralign'] or any(padding)):
-    raise ValueError('Compilation unit has code outside its procedure boundaries')
-  for symbol in elf.get_section_by_name('.symtab').iter_symbols():
-    if symbol['st_info']['type'] == 'STT_FUNC' and isinstance(symbol['st_shndx'], int):
-      if (symbol.name not in extents or symbol['st_value'] != extents[symbol.name][0]
-          or symbol['st_size'] != extents[symbol.name][1]
-          or elf.get_section(symbol['st_shndx']).name != '.text'):
-        raise ValueError('ELF and ECOFF procedure boundaries differ')
-  return extents
 
 
 def main():

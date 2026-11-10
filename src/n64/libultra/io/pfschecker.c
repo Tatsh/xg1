@@ -1,5 +1,8 @@
 #include "pfschecker.h"
 
+static s32 corrupted_init(OSPfs *pfs, PfsPageReferenceCache *cache);
+static s32 corrupted(OSPfs *pfs, __OSInodeUnit page, PfsPageReferenceCache *cache);
+
 s32 osPfsChecker(OSPfs *pfs) {
     s32 i;
     s32 ret;
@@ -24,7 +27,7 @@ s32 osPfsChecker(OSPfs *pfs) {
     if (ret != 0) {
         return ret;
     }
-    ret = BuildControllerPakCrossBankReferenceMap(pfs, &cache);
+    ret = corrupted_init(pfs, &cache);
     if (ret != 0) {
         return ret;
     }
@@ -47,8 +50,7 @@ s32 osPfsChecker(OSPfs *pfs) {
                         return ret;
                     }
                 }
-                referenceDifference =
-                    CountControllerPakPageReferences(pfs, page, &cache) - expectedReferences;
+                referenceDifference = corrupted(pfs, page, &cache) - expectedReferences;
                 if (referenceDifference != 0) {
                     break;
                 }
@@ -142,4 +144,70 @@ s32 osPfsChecker(OSPfs *pfs) {
         pfs->status &= ~PFS_CHECKER_REPAIRED;
     }
     return 0;
+}
+
+static s32 corrupted_init(OSPfs *pfs, PfsPageReferenceCache *cache) {
+    s32 i;
+    s32 n;
+    s32 offset;
+    u8 bank;
+    __OSInodeUnit page;
+    __OSInode inode;
+    s32 ret;
+
+    for (i = 0; i < PFS_CHECKER_REFERENCE_BUCKETS; i++) {
+        cache->bankMask[i] = 0;
+    }
+    cache->bank = PFS_CHECKER_INVALID_BANK;
+    for (bank = 0; bank < pfs->banks; bank++) {
+        offset = bank > 0 ? PFS_BANK_START_PAGE : pfs->inode_start_page;
+        ret = __osPfsRWInode(pfs, &inode, PFS_READ, bank);
+        if (ret != 0 && ret != PFS_ERR_INCONSISTENT) {
+            return ret;
+        }
+        for (i = offset; i < PFS_INODE_SIZE_PER_PAGE; i++) {
+            page = inode.inode_page[i];
+            if (page.ipage >= pfs->inode_start_page && page.inode_t.bank != bank) {
+                n = page.inode_t.page / PFS_CHECKER_PAGES_PER_BUCKET +
+                    (page.inode_t.bank % PFS_CHECKER_BANKS_PER_MASK) * BLOCKSIZE;
+                cache->bankMask[n] |= 1 << (bank % PFS_CHECKER_BANKS_PER_MASK);
+            }
+        }
+    }
+    return 0;
+}
+
+static s32 corrupted(OSPfs *pfs, __OSInodeUnit page, PfsPageReferenceCache *cache) {
+    s32 j;
+    s32 n;
+    s32 hit = 0;
+    u8 bank;
+    s32 offset;
+    s32 ret = 0;
+
+    n = page.inode_t.page / PFS_CHECKER_PAGES_PER_BUCKET +
+        (page.inode_t.bank % PFS_CHECKER_BANKS_PER_MASK) * BLOCKSIZE;
+    for (bank = 0; bank < pfs->banks; bank++) {
+        offset = bank > 0 ? PFS_BANK_START_PAGE : pfs->inode_start_page;
+        if (bank == page.inode_t.bank ||
+            (cache->bankMask[n] & (1 << (bank % PFS_CHECKER_BANKS_PER_MASK)))) {
+            if (bank != cache->bank) {
+                ret = __osPfsRWInode(pfs, &cache->inode, PFS_READ, bank);
+                if (ret != 0 && ret != PFS_ERR_INCONSISTENT) {
+                    return ret;
+                }
+                cache->bank = bank;
+            }
+            for (j = offset; hit < PFS_CHECKER_REFERENCE_LIMIT && j < PFS_INODE_SIZE_PER_PAGE;
+                 j++) {
+                if (cache->inode.inode_page[j].ipage == page.ipage) {
+                    hit++;
+                }
+            }
+            if (hit >= PFS_CHECKER_REFERENCE_LIMIT) {
+                return PFS_ERR_NEW_PACK;
+            }
+        }
+    }
+    return hit;
 }

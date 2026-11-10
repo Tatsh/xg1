@@ -4,6 +4,7 @@
 
 ### Added
 
+- Exact verification of private IDO procedures with complete ECOFF boundaries and unit placement.
 - Exact 768-byte score-pickup artwork renderer with phase appearance, orientation, and matrix banks.
 - SDK synthesiser-constructor draft with bus routing, physical-voice chains, and free update lists.
 - Frontend controller-input draft with stick directions, edge suppression, repeats, and Start capture.

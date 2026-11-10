@@ -582,6 +582,8 @@
     "osPfsAllocateFile": "0x8008ad30"
   },
   "src/n64/libultra/io/pfschecker.c": {
+    "corrupted": "0x8008f5a8",
+    "corrupted_init": "0x8008f3f4",
     "osPfsChecker": "0x8008ed30"
   },
   "src/n64/libultra/io/pfscheckid.c": {

@@ -136,6 +136,10 @@ MIPS linker, and compares all original function bytes. A byte difference, an unk
 an unresolved symbol, or a function crossing the original boundary fails the check.
 Reports go under `.wiswa-ci/matching/`.
 
+Private IDO procedures use compiler ECOFF records from the original CMake object. Their manifest
+must describe every procedure and preserve the compilation unit's original layout. Verification
+checks complete instruction coverage, linked symbol addresses, and every original function byte.
+
 `tools/section-bindings.json` places compiler-generated read-only sections, including local jump
 tables, at verified ROM addresses and sizes. The checker rejects writable or executable section
 bindings, requires the complete compiled section extent, and compares every linked section byte

@@ -10,12 +10,22 @@ import subprocess
 
 from elftools.elf.elffile import ELFFile
 
+from ido_symbols import unit_extents
 from reference import BASE, RAM_SHA256, ROOT
 
 
 def is_draft_source(source):
   return source.startswith(('src/common/drafts/', 'src/n64/drafts/',
                             'src/common/libultra/drafts/', 'src/n64/libultra/drafts/'))
+
+
+def ido_procedures(elf, entries=None):
+  """Read recognised IDO records without treating GNU ECOFF debug formats as IDO."""
+  debug = elf.get_section_by_name('.mdebug')
+  if (elf['e_type'] == 'ET_REL' and debug is not None
+      and debug.data()[:4] == bytes.fromhex('70090313')):
+    return unit_extents(elf, entries)
+  return None
 
 
 def compare(actual, expected, name):
@@ -26,10 +36,34 @@ def compare(actual, expected, name):
                      f'compiled {actual.hex()}, expected {expected.hex()}')
 
 
-def function_bytes(binary, name, size, address=None):
+def function_bytes(binary, name, size, address=None, original_object=None):
   elf = ELFFile(io.BytesIO(binary))
   if elf.elfclass != 32 or elf.little_endian or elf['e_machine'] != 'EM_MIPS':
     raise ValueError('Expected big-endian MIPS ELF32')
+  source = ELFFile(io.BytesIO(original_object)) if original_object is not None else elf
+  extents = ido_procedures(source)
+  source_exports = {s.name for s in source.get_section_by_name('.symtab').iter_symbols()
+                    if s['st_info']['type'] == 'STT_FUNC'
+                    and isinstance(s['st_shndx'], int)}
+  if extents is not None and set(extents) != source_exports:
+    if name not in extents or extents[name][1] != size:
+      raise ValueError(f'{name}: IDO procedure extent differs from the original boundary')
+    section = elf.get_section_by_name('.text')
+    if section is None or section['sh_size'] != source.get_section_by_name('.text')['sh_size']:
+      raise ValueError('Linked IDO text differs from the complete compilation unit')
+    start, _ = extents[name]
+    if original_object is not None:
+      if address is None or section['sh_addr'] + start != address:
+        raise ValueError(f'{name}: linked address differs from the original')
+      for procedure, (offset, _) in extents.items():
+        matches = elf.get_section_by_name('.symtab').get_symbol_by_name(procedure)
+        if (not matches or len(matches) != 1
+            or matches[0]['st_value'] != section['sh_addr'] + offset
+            or matches[0]['st_shndx'] == 'SHN_UNDEF'):
+          raise ValueError(f'{procedure}: linked symbol differs from its IDO procedure')
+    elif address is not None and section['sh_addr'] + start != address:
+      raise ValueError(f'{name}: linked address differs from the original')
+    return section.data()[start:start + size]
   symbols = elf.get_section_by_name('.symtab')
   matches = symbols.get_symbol_by_name(name)
   if not matches or len(matches) != 1:
@@ -82,16 +116,24 @@ def function_link_script(binary, entries, name, functions, bindings=None, sectio
   exported = {symbol.name for symbol in symbols.iter_symbols()
               if symbol['st_info']['type'] == 'STT_FUNC'
               and isinstance(symbol['st_shndx'], int)}
-  if exported != set(entries):
+  extents = ido_procedures(elf, entries)
+  ido = extents is not None and set(extents) != exported
+  if not ido and exported != set(entries):
     raise ValueError('Manifest does not describe every compiled function')
-  symbol = symbols.get_symbol_by_name(name)[0]
-  section = elf.get_section(symbol['st_shndx'])
+  symbol = None if ido else symbols.get_symbol_by_name(name)[0]
+  section = elf.get_section_by_name('.text') if ido else elf.get_section(symbol['st_shndx'])
   if section.name != '.text':
     raise ValueError(f'{name}: expected function in .text')
-  start = symbol['st_value'] - section['sh_addr']
-  end = start + symbol['st_size']
+  start, extent = extents[name] if ido else (symbol['st_value'] - section['sh_addr'],
+                                            symbol['st_size'])
+  end = start + extent
+  base = int(entries[name], 0) - start
+  if ido and any(int(entries[procedure], 0) != base + offset
+                 for procedure, (offset, _) in extents.items()):
+    raise ValueError('IDO procedure addresses differ from the original compilation-unit layout')
+  text_index = elf.get_section_index('.text') if ido else symbol['st_shndx']
   for relocations in elf.iter_sections():
-    if relocations['sh_type'] != 'SHT_REL' or relocations['sh_info'] != symbol['st_shndx']:
+    if relocations['sh_type'] != 'SHT_REL' or relocations['sh_info'] != text_index:
       continue
     relocation_symbols = elf.get_section(relocations['sh_link'])
     for relocation in relocations.iter_relocations():
@@ -99,15 +141,17 @@ def function_link_script(binary, entries, name, functions, bindings=None, sectio
       target = relocation_symbols.get_symbol(relocation['r_info_sym'])
       if (start <= offset < end and relocation['r_info_type'] == 4
           and target['st_info']['type'] == 'STT_SECTION'
-          and target['st_shndx'] == symbol['st_shndx']):
-        destination = (int.from_bytes(section.data()[offset:offset + 4], 'big')
-                       & 0x3ffffff) << 2
-        if not start <= destination < end:
+          and target['st_shndx'] == text_index):
+        instruction = int.from_bytes(section.data()[offset:offset + 4], 'big')
+        destination = (instruction & 0x3ffffff) << 2
+        private_call = (ido and instruction >> 26 == 3
+                        and destination in {offset for offset, _ in extents.values()})
+        if not start <= destination < end and not private_call:
           raise ValueError(f'{name}: section-relative jump crosses a function boundary; '
                            'recover the original compilation-unit layout')
-  base = int(entries[name], 0) - start
   definitions = [f'{other} = {int(address, 0):#x};'
-                 for other, address in entries.items() if other != name]
+                 for other, address in entries.items()
+                 if other != name or ido and other not in exported]
   definitions.extend(f'PROVIDE({item["symbol"]} = {item["address"]:#x});'
                      for item in functions if item['symbol'] not in entries)
   undefined = {symbol.name for symbol in symbols.iter_symbols()
@@ -307,7 +351,7 @@ def main():
                       str(object_path), '-o', str(executable)], cwd=ROOT, check=True)
       linked = executable.read_bytes()
       verify_readonly_sections(linked, section_bindings, memory)
-      actual = function_bytes(linked, name, size, address)
+      actual = function_bytes(linked, name, size, address, original_object=object_bytes)
       expected = memory[address - BASE:address - BASE + size]
       compare(actual, expected, name)
       matched.append({'name': name, 'address': address, 'size': size, 'source': source})
