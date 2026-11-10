@@ -35,6 +35,7 @@ audioframe
 audioframetask
 audioinit
 audiosnapshot
+audiosubmit
 audtask
 auxbusnew
 auxbuspull

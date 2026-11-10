@@ -1,0 +1,63 @@
+#ifndef XG1_N64_AUDIOSUBMIT_H
+#define XG1_N64_AUDIOSUBMIT_H
+
+#include "n64/libultra/include/audio.h"
+
+/** Complete twenty-byte sample cache entry with an intrusive SDK list prefix.
+ * Cache misses assign an even ROM start and transfer 1024 bytes into data. Cache hits
+ * and misses record the unsigned DMA frame counter. The constructor links 48 entries
+ * but assigns data buffers only to the first 47, without initialising the final data pointer.
+ * @ghidraAddress USA: 0x8016a640
+ */
+typedef struct AudioDmaCacheBlock {
+    ALLink node;       /*!< Next and previous cache-list links at offset zero. */
+    u32 romStart;      /*!< Even ROM byte address of the cached 1024-byte interval. */
+    u32 lastUsedFrame; /*!< DMA frame counter captured by the last hit or miss. */
+    u8 *data;          /*!< Sample buffer; the constructor does not assign the final entry. */
+} AudioDmaCacheBlock;
+
+/** Head of the active sample cache list, or null when no entries are active.
+ * @ghidraAddress USA: 0x8016ea64
+ */
+extern AudioDmaCacheBlock *g_pActiveAudioDmaBlocks;
+
+/** Head of the free sample cache list, or null when no free entries remain.
+ * @ghidraAddress USA: 0x8016ea68
+ */
+extern AudioDmaCacheBlock *g_pFreeAudioDmaBlocks;
+
+/** Unsigned cache age counter, incremented after each pending frame submission.
+ * Expiry compares lastUsedFrame plus two against this value with unsigned arithmetic.
+ * @ghidraAddress USA: 0x8016a550
+ */
+extern u32 g_dwAudioDmaFrameCounter;
+
+/** Signed number of sample DMA requests issued since the previous submission.
+ * Submission polls this many completion messages, reloading the count after each poll,
+ * and resets the count after task launch and cache recycling. Poll errors are ignored.
+ * @ghidraAddress USA: 0x80095d00
+ */
+extern s32 g_nOutstandingAudioSampleDmaCount;
+
+/** Submit a prepared audio frame and recycle sample DMA cache entries.
+ * When no task frame is pending, return without side effects. Otherwise select output
+ * (frameIndex - 1) % 3, capture AI byte length as stereo frames, and queue the selected
+ * buffer using its signed sixteen-bit sample count times four as an unsigned byte size.
+ * Poll DMA completions without blocking, write back the data cache, load the current
+ * RSP task, and reload the current task pointer before starting it. Recycle each entry
+ * whose unsigned lastUsedFrame + 2 is strictly less than the current DMA frame counter.
+ * Insert recycled entries after the free-list head, creating a sole head when empty.
+ * Preserve wrapping expiry arithmetic and the successor captured before unlinking.
+ * Clear the DMA count, increment the unsigned age counter, toggle the task index low
+ * bit, and increment the signed frame index. The pending flag is never cleared here.
+ * @param unused Ignored scheduler argument.
+ * @return Zero, including when a buffer submission or completion poll reports failure.
+ * @pre Audio services, tasks, output buffers, and linked cache entries are initialised.
+ * Selected output index is zero, one, or two. Signed frame arithmetic is representable.
+ * Lists are finite, writable, and mutually disjoint. Calls are serial with cache requests
+ * and other submissions. Completion polling terminates under the current request count.
+ * @ghidraAddress USA: 0x80058d7c
+ */
+s32 SubmitAudioFrameAndRecycleDma(s32 unused);
+
+#endif

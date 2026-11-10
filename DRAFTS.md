@@ -38,6 +38,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [BuildNextAudioFrameTask](src/n64/drafts/audioframetask.c)                            | `0x80058f58` | 90.19%              | 536            | 528            | No          |
 | [InitializeGameAudioRuntime](src/n64/drafts/audioinit.c)                              | `0x80058890` | 99.81%              | 1260           | 1260           | No          |
 | [SnapshotRacerAudioMotion](src/n64/drafts/audiosnapshot.c)                            | `0x8005b7d8` | 92.95%              | 596            | 612            | No          |
+| [SubmitAudioFrameAndRecycleDma](src/n64/drafts/audiosubmit.c)                         | `0x80058d7c` | 92.35%              | 476            | 476            | No          |
 | [CreateBallisticRacerProjectile](src/n64/drafts/ballisticcreate.c)                    | `0x800d1c48` | 88.50%              | 1080           | 1068           | No          |
 | [RenderBallisticRacerProjectile](src/n64/drafts/ballisticrender.c)                    | `0x800d25ec` | 95.78%              | 1436           | 1436           | No          |
 | [UpdateBallisticRacerProjectile](src/n64/drafts/ballisticupdate.c)                    | `0x800d2080` | 97.46%              | 1388           | 1372           | No          |

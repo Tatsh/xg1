@@ -5,6 +5,7 @@
 #include "gameevent.h"
 #include "memory.h"
 #include "n64/audioframetask.h"
+#include "n64/audiosubmit.h"
 #include "n64/fontload.h"
 #include "n64/lensflareocclusion.h"
 #include "n64/racegraphicsbegin.h"
@@ -107,8 +108,6 @@ void InitializeGameAudioRuntime(void);
 void FinishMenuDisplayList(void);
 /** @ghidraAddress USA: 0x80070ed4 */
 void StartControllerPakWorkerThread(OSMesgQueue *replyQueue);
-/** @ghidraAddress USA: 0x80058d7c */
-s32 SubmitAudioFrameAndRecycleDma(s32 unused);
 /** @ghidraAddress USA: 0x8006d93c */
 OSTask *SubmitGraphicsTaskWithByteCount(RaceWorkerGraphicsFrameCandidate *frame, s32 byteCount);
 /** @ghidraAddress USA: 0x80051aa4 */

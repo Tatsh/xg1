@@ -3,6 +3,7 @@ target_link_libraries(xg1_n64_drafts PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_drafts)
 
 if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(audiosubmit.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(trackparticleload.c PROPERTIES
     COMPILE_OPTIONS "-fno-force-addr;-fno-schedule-insns")
   set_source_files_properties(fontbatchqueue.c PROPERTIES
@@ -117,6 +118,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   proceduralheat.c
   fontload.c
   audioframetask.c
+  audiosubmit.c
   randomdrift.c
   impactinit.c
   uncompressedasset.c
