@@ -547,6 +547,7 @@ rgbdither
 ripgreprc
 rodata
 romdma
+romdmabuffered
 rosterentry
 rotaterpy
 rotatingbeam

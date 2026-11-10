@@ -163,6 +163,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderRotatingResultsModelPreview](src/n64/drafts/resultsmodel.c)                    | `0x800eb970` | 99.67%              | 2476           | 2476           | No          |
 | [BeginAnimatedResultsRow](src/n64/drafts/resultsrow.c)                                | `0x800eace0` | 99.67%              | 612            | 612            | No          |
 | [UpdatePostRaceResultsScreen](src/n64/drafts/resultsupdate.c)                         | `0x800ea33c` | 99.96%              | 1860           | 1860           | No          |
+| [ReadRomWithDoubleBufferedDma](src/n64/drafts/romdmabuffered.c)                       | `0x80056d74` | 80.11%              | 568            | 568            | No          |
 | [UpdateRotatingCollisionBeam](src/n64/drafts/rotatingbeamupdate.c)                    | `0x800fc14c` | 97.61%              | 972            | 960            | No          |
 | [UpdateControllerRumbleMotors](src/n64/drafts/rumbleupdate.c)                         | `0x80074c44` | 88.18%              | 968            | 928            | No          |
 | [DrawScaledFontGlyph](src/n64/drafts/scaledglyph.c)                                   | `0x8006202c` | 91.94%              | 2324           | 2360           | No          |
