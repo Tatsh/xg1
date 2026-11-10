@@ -529,6 +529,7 @@ resultscascade
 resultscell
 resultsinit
 resultsmodel
+resultsrow
 resultsupdate
 rgbdither
 ripgreprc

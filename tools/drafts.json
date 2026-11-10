@@ -714,6 +714,11 @@
     "function": "RenderRotatingResultsModelPreview",
     "rodata_address": "0x8009e74c"
   },
+  "src/n64/drafts/resultsrow.c": {
+    "address": "0x800eace0",
+    "function": "BeginAnimatedResultsRow",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/resultsupdate.c": {
     "address": "0x800ea33c",
     "function": "UpdatePostRaceResultsScreen",

@@ -1157,3 +1157,4 @@ PROVIDE(g_dModeDecorationVelocityGridInverse = 0x8009e200);
 PROVIDE(g_flModeDecorationStartDistance = 0x8009e208);
 PROVIDE(g_dModeDecorationScaleStep = 0x8009e210);
 PROVIDE(g_dModeDecorationMinimumScale = 0x8009e218);
+PROVIDE(g_nResultsRowIndex = 0x8017aba0);

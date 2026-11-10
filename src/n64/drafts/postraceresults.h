@@ -7,6 +7,7 @@
 #include "math.h"
 #include "menuquad.h"
 #include "n64/drafts/resultscascade.h"
+#include "n64/drafts/resultsrow.h"
 #include "pausemenu.h"
 #include "raceresults.h"
 #include "racerphysics.h"
@@ -35,8 +36,6 @@ extern PostRaceResultCandidate *g_pPostRaceResults;
 extern PostRaceResultCandidate *g_adRankedPostRaceResults[8];
 /** @ghidraAddress USA: 0x8017aab0 */
 extern s32 g_nPostRaceResultCount;
-/** @ghidraAddress USA: 0x8017aad8 */
-extern s32 g_nPostRaceResultsTick;
 /** @ghidraAddress USA: 0x8017aab8 */
 extern RacerPhysicsModelCandidate *g_pPostRaceResultsModel;
 /** @ghidraAddress USA: 0x8017ab2c */
@@ -45,16 +44,10 @@ extern s32 g_nPostRaceCanContinue;
 extern s32 g_nPostRacePointsNextTick;
 /** @ghidraAddress USA: 0x8017aae0 */
 extern s32 g_nPostRaceLapHighlightStartTick;
-/** @ghidraAddress USA: 0x8017ab8c */
-extern s32 g_nPostRaceResultsX;
-/** @ghidraAddress USA: 0x8017ab90 */
-extern s32 g_nPostRaceResultsY;
 /** @ghidraAddress USA: 0x8017ab94 */
 extern s32 g_nPostRaceResultsWidth;
 /** @ghidraAddress USA: 0x8017ab98 */
 extern s32 g_nPostRaceResultsHeight;
-/** @ghidraAddress USA: 0x8017ab9c */
-extern s32 g_nPostRaceResultsRowHeight;
 /** @ghidraAddress USA: 0x8017ab44 */
 extern s32 g_nPostRaceMenuOpacity;
 /** @ghidraAddress USA: 0x8017ab40 */
@@ -95,9 +88,6 @@ extern const char g_szResultsColorFormat[];
  * @ghidraAddress USA: 0x800eb970
  */
 void RenderRotatingResultsModelPreview(void);
-/** @ghidraAddress USA: 0x800eace0 */
-s32 BeginAnimatedResultsRow(
-    s32 row, s32 firstColumn, s32 lastColumn, s32 flipStartColumn, u32 color);
 /**
  * @stub
  * @ghidraAddress USA: 0x800eb0e0
