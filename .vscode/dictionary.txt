@@ -203,6 +203,7 @@ fgain
 filternew
 finishranking
 fixedorientation
+fixedscaledeuler
 fixedslider
 followcamera
 fontbatchqueue

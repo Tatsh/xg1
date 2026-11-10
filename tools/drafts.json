@@ -249,6 +249,11 @@
     "function": "BuildFixedOrientationFromDirectionAndUp",
     "rodata_address": "0x8004bc7c"
   },
+  "src/n64/drafts/fixedscaledeuler.c": {
+    "address": "0x8005de84",
+    "function": "BuildFixedScaledEulerTransform",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/fixedslider.c": {
     "address": "0x80069f60",
     "function": "HandleFixedPointSliderMenuItem",
