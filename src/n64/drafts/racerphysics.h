@@ -4,6 +4,7 @@
 #include "math.h"
 #include "matrix.h"
 #include "n64/drafts/pathresolve.h"
+#include "n64/finishranking.h"
 #include "n64/racerrankings.h"
 #include "n64/spatialsound.h"
 #include "racer.h"
@@ -222,23 +223,12 @@ extern const f32 g_flFinishDriftTarget;
 extern const f64 g_dFinishDriftResponse;
 
 typedef struct {
-    s32 racerIndex;
-    s32 tick;
-} RacerFinishRecordCandidate;
-
-typedef struct {
     s32 mode;
     s32 recordTrackIndex;
 } RacerRaceConfigurationCandidate;
 
-/** @ghidraAddress USA: 0x80095678 */
-extern s32 g_nRaceLapCount;
 /** @ghidraAddress USA: 0x801771b8 */
 extern s32 g_nFinishDetectionDisabled;
-/** @ghidraAddress USA: 0x80171300 */
-extern s32 g_nFinishRecordCount;
-/** @ghidraAddress USA: 0x80168a98 */
-extern RacerFinishRecordCandidate g_adRaceFinishRecords[];
 /**
  * Saved local-player count used for human-racer selection and projectile tracking sound.
  * Zero selects demo viewport handling during race initialisation.

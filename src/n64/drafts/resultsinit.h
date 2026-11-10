@@ -8,6 +8,7 @@
 #include "n64/cheatlabel.h"
 #include "n64/drafts/laprecords.h"
 #include "n64/drafts/resultscascade.h"
+#include "n64/finishranking.h"
 #include "postraceresults.h"
 #include "racerai.h"
 #include "racermodel.h"
@@ -77,8 +78,6 @@ extern s32 g_nPauseConfirmationSelectionSmoothed;
 /** @ghidraAddress USA: 0x80175640 */
 extern s32 g_nPauseConfirmationSelection;
 
-/** @ghidraAddress USA: 0x800ae5ec */
-void RankRacersByProjectedFinishTime(void);
 /** @ghidraAddress USA: 0x800e8604 */
 void InsertRaceHighScoreAndPromptName(void);
 /** @ghidraAddress USA: 0x800660b8 */

@@ -186,6 +186,7 @@ ffcoef
 fforce
 fgain
 filternew
+finishranking
 fixedorientation
 fixedslider
 followcamera
