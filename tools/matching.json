@@ -837,6 +837,9 @@
     "ReleaseProceduralMenuBackground": "0x800f0f74",
     "UpdateAnimatedTriangleState": "0x800f0a64"
   },
+  "src/n64/menuedgegradient.c": {
+    "DrawMenuEdgeGradientFrame": "0x800f1de0"
+  },
   "src/n64/menuentry.c": {
     "ReleaseMenuEntryCallbacks": "0x8006f390",
     "ScoreCardinalMenuCandidateDown": "0x800705fc",

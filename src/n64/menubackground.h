@@ -172,8 +172,21 @@ void DrawAnimatedMenuBackground(s32 red, s32 green, s32 blue, s32 opacity);
  */
 void ReleaseProceduralMenuBackground(void);
 
-/** Draw the shared menu border and its edge gradients.
- * @pre Orthographic projection, graphics storage, and menu-quad services are initialised.
+/**
+ * Queue and flush four white alpha gradients around the 320-by-240 menu screen.
+ * Append pipe synchronisation, physical orthographic and identity matrix loads, perspective
+ * normalisation, translucent surface blending, and shade-only combining. Left and right strips
+ * are 32 pixels wide; top and bottom strips are 24 pixels high. Each fades from opaque white at
+ * the outside edge to transparent white at the inside edge. Depth and texture extents are zero.
+ * Queue strips in left, right, top, bottom order, then flush the entire current menu batch.
+ * Pending geometry can flush during appends and is included in the final flush. The function
+ * does not configure quad textures or restore rendering state, matrices, or perspective scale.
+ * Every flush clears all batch-record pixel pointers, including unused records.
+ * @pre Orthographic and identity matrices, perspective scale, graphics cursor, vertex storage,
+ * and menu batching are initialised and valid. Command and vertex allocations include room for
+ * sixteen new vertices, six setup commands, and all commands emitted by pending and new quads.
+ * Existing record texture metadata is valid for any flush that consumes it.
+ * Helpers preserve valid shared graphics storage; their cursor changes affect subsequent writes.
  * @ghidraAddress USA: 0x800f1de0
  */
 void DrawMenuEdgeGradientFrame(void);

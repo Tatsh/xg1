@@ -147,6 +147,7 @@ xg1_add_sn64_sources(xg1_n64
   menuresources.c
   screenwaving.c
   menuoverlay.c
+  menuedgegradient.c
   playlistoverlay.c
   animationtransform.c
   animationlighting.c

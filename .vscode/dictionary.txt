@@ -325,6 +325,7 @@ memfill
 memorymove
 menubackground
 menubackgroundinit
+menuedgegradient
 menuentry
 menuentryrender
 menufade
