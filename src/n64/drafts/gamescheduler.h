@@ -5,6 +5,7 @@
 #include "gameevent.h"
 #include "memory.h"
 #include "n64/audioframetask.h"
+#include "n64/fontload.h"
 #include "n64/lensflareocclusion.h"
 #include "n64/racegraphicsbegin.h"
 #include "raceworker.h"
@@ -102,8 +103,6 @@ void InitializeDefaultGameSettings(void);
 void ResetWorkHeap(void);
 /** @ghidraAddress USA: 0x80058890 */
 void InitializeGameAudioRuntime(void);
-/** @ghidraAddress USA: 0x800619e8 */
-void LoadAndRelocateFontDatabase(void);
 /** @ghidraAddress USA: 0x8006f170 */
 void FinishMenuDisplayList(void);
 /** @ghidraAddress USA: 0x80070ed4 */

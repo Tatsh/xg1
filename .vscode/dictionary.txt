@@ -195,6 +195,7 @@ fixedslider
 followcamera
 fontbatchqueue
 fontheight
+fontload
 fontlookup
 foxundermoon
 fpart
