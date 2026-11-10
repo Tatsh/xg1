@@ -1,12 +1,8 @@
 #ifndef XG1_N64_DRAFTS_FIXEDSCALEDEULER_H
 #define XG1_N64_DRAFTS_FIXEDSCALEDEULER_H
 
+#include "common/scaledeuler.h"
 #include "n64/libultra/include/gu.h"
-
-/** Radians per degree used by the fixed scaled Euler transform.
- * @ghidraAddress USA: 0x80096058
- */
-extern const f32 g_flFixedEulerRadiansPerDegree;
 
 /** Unit element in the transform's homogeneous matrix row.
  * @ghidraAddress USA: 0x8004bf0c

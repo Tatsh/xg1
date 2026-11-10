@@ -82,6 +82,9 @@
   "src/common/randomnext.c": {
     "NextMixed64RandomValue": "0x8005da90"
   },
+  "src/common/scaledeuler.c": {
+    "BuildScaledEulerTransformMatrix": "0x8005dcbc"
+  },
   "src/common/stringutil.c": {
     "CompareAsciiStringsIgnoringCase": "0x800db2c4",
     "GetStringSizeIncludingTerminator": "0x80075d94"

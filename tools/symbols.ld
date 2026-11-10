@@ -29,6 +29,7 @@ g_nMenuFrameUseFirstBuffer = 0x80096040;
 g_dwMenuTransitionRenderedFrames = 0x80096044;
 g_flFixedEulerRadiansPerDegree = 0x80096058;
 g_flFixedEulerHomogeneousUnit = 0x8004bf0c;
+g_flScaledEulerHomogeneousUnit = 0x8004bf08;
 g_pMenuGraphicsFrameBuffer0 = 0x8015c24c;
 g_pMenuGraphicsFrameBuffer1 = 0x8015c250;
 g_dEffectParameterModulationDepthDivisor = 0x8004cf88;

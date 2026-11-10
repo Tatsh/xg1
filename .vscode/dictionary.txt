@@ -647,6 +647,7 @@ savenew
 saveparam
 savepull
 sbclaude
+scaledeuler
 scaledglyph
 scaledsprite
 scalef
