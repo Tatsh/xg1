@@ -53,6 +53,7 @@ bcopy
 bdbi
 bdbibi
 beamemitter
+beamemittercreate
 beamemitterrender
 beqz
 bezierbuild

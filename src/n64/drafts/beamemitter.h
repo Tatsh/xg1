@@ -90,7 +90,15 @@ void UpdateDeployableBeamEmitter(DeployableBeamEmitterPrefixCandidate *object, v
 void RenderDeployableBeamEmitter(RacerCameraState *camera,
                                  DeployableBeamEmitterPrefixCandidate *object,
                                  s32 bufferIndex);
-/** @ghidraAddress USA: 0x800b5e4c */
+/**
+ * Allocate and initialise a travelling beam emitter from the racer's aim and path probe.
+ * The emitter starts three world units above the supplied position and inherits gravity.
+ * When the combat pool is exhausted, the function leaves all state untouched.
+ * @param racer Readable racer supplying aim direction, gravity, and path probe.
+ * @param position Readable three-component launch position.
+ * @pre The combat pool and paired-light initialisation are available.
+ * @ghidraAddress USA: 0x800b5e4c
+ */
 void CreateDeployableBeamEmitter(RacerPhysicsStateCandidate *racer, f32 position[3]);
 /**
  * The up vector occupies elements one through three.

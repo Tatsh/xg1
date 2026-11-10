@@ -45,6 +45,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderBallisticRacerProjectile](src/n64/drafts/ballisticrender.c)                    | `0x800d25ec` | 95.78%              | 1436           | 1436           | No          |
 | [UpdateBallisticRacerProjectile](src/n64/drafts/ballisticupdate.c)                    | `0x800d2080` | 97.46%              | 1388           | 1372           | No          |
 | [UpdateDeployableBeamEmitter](src/n64/drafts/beamemitter.c)                           | `0x800b4ca4` | 92.96%              | 2476           | 2476           | No          |
+| [CreateDeployableBeamEmitter](src/n64/drafts/beamemittercreate.c)                     | `0x800b5e4c` | 93.86%              | 456            | 452            | No          |
 | [RenderDeployableBeamEmitter](src/n64/drafts/beamemitterrender.c)                     | `0x800b5650` | 98.84%              | 2044           | 2036           | No          |
 | [DrawBottomRightDiagonalScreenWipe](src/n64/drafts/bottomrightwipe.c)                 | `0x800d8348` | 88.79%              | 792            | 792            | No          |
 | [RenderTournamentBracketBackgroundModel](src/n64/drafts/bracketbackground.c)          | `0x800f42e4` | 99.93%              | 1148           | 1148           | No          |

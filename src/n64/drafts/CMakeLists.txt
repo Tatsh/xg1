@@ -5,6 +5,7 @@ set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_drafts)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(racerimpactframe.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(audiosubmit.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
+  set_source_files_properties(beamemittercreate.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(trackparticleload.c PROPERTIES
     COMPILE_OPTIONS "-fno-force-addr;-fno-schedule-insns")
   set_source_files_properties(fontbatchqueue.c PROPERTIES
@@ -190,6 +191,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   ballisticrender.c
   ballisticupdate.c
   beamemitter.c
+  beamemittercreate.c
   beamemitterrender.c
   bracketmatch.c
   bracketsubtree.c

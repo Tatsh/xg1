@@ -15,6 +15,11 @@ extern s32 g_nCombatEffectRemovalRequested;
  */
 extern void *g_pActiveCombatEffects;
 
+/** Head of the free combat-effect pool, or null when exhausted.
+ * @ghidraAddress USA: 0x80183394
+ */
+extern void *g_pFreeCombatEffects;
+
 /**
  * Allocate a spinning area-blast effect and queue its spatial sound.
  * @param position Readable three-component world-space origin, also used for sound.

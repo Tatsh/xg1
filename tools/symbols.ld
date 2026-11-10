@@ -456,6 +456,7 @@ g_pSceneObjectListRoot = 0x801833A8;
 g_nSceneObjectDetachedAllocation = 0x80106410;
 g_pLastAllocatedSceneObject = 0x80106414;
 g_nFreeCombatEffectSlots = 0x8017F558;
+PROVIDE(g_pFreeCombatEffects = 0x80183394);
 g_apRecoveryPortalMembraneVertices = 0x801833A0;
 PROVIDE(g_pLevelRuntime = 0x8016F21C);
 PROVIDE(g_nViewportReflectionCount = 0x801755a0);
