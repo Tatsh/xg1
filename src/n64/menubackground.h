@@ -55,13 +55,23 @@ extern u16 g_wProceduralMenuBackgroundHandle;
 
 /**
  * Allocate a procedural background, load optional resources, and initialise its animation.
+ * Publish the narrowed allocation handle before resolving its storage. Load palette and overlay
+ * independently when their identifiers are nonzero, storing zero handles otherwise. Preserve the
+ * plasma selector and texture-scale bits. Multiply phaseScale by 256 in float precision, truncate
+ * to an unsigned integer, and store the phase multiplier. Clear each of the two images in reverse
+ * byte order. Initialise every triangle centre at speed one and its three vertices at speed 0.5,
+ * then clear its colour phase. Clear row and column plasma phases and disable framebuffer clearing.
+ * Scratch pixels and natural alignment padding are preserved. Helpers may change the published
+ * handle; subsequent construction continues through the initially resolved storage pointer.
  * @param plasmaEnabled Nonzero selects plasma rendering; zero selects animated triangles.
  * @param phaseScale Multiplier converted to the stored fixed-point plasma phase scale.
  * @param textureScale Texture-coordinate multiplier stored unchanged.
  * @param paletteResource Palette resource identifier, or zero to omit loading a palette.
  * @param overlayResource Overlay resource identifier, or zero to omit the overlay.
- * @pre Resource and random-number services are available. Allocation succeeds. The phase-scale
- * conversion fits unsigned 32 bits. A previous background has been released.
+ * @pre Resource and random-number services are available. Allocation succeeds and resolves to a
+ * complete writable background; neither failure is checked. The float phase-scale product is
+ * finite and between zero and the largest representable float below 2^32. A previous background
+ * has been released. Helpers preserve valid resolved storage throughout construction.
  * @ghidraAddress USA: 0x800f0d74
  */
 void InitializeProceduralMenuBackground(

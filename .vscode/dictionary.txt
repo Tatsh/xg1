@@ -322,6 +322,7 @@ memcpy
 memfill
 memorymove
 menubackground
+menubackgroundinit
 menuentry
 menuentryrender
 menufade
