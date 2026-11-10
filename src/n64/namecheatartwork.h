@@ -1,6 +1,7 @@
 #ifndef XG1_N64_NAMECHEATARTWORK_H
 #define XG1_N64_NAMECHEATARTWORK_H
 
+#include "n64/libultra/include/gbi.h"
 #include "ultratypes.h"
 
 /** Name-cheat artwork format, selection flags, and absent-owner value. */
@@ -19,6 +20,11 @@ enum {
  * @ghidraAddress USA: 0x8009605c
  */
 extern s32 g_nNameCheatBillboardRacerIndex;
+
+/** RSP setup and textured quad drawn by the racer cheat billboard.
+ * @ghidraAddress USA: 0x800960a0
+ */
+extern const Gfx g_adNameCheatBillboardDisplayList[];
 
 /** Seventeen readable zero-terminated names, searched in ascending table order.
  * @ghidraAddress USA: 0x80096140

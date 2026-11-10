@@ -563,6 +563,7 @@ racemodeselection
 racemodeselectioninit
 raceprogressstrip
 racerai
+racercheatbillboard
 racerdetach
 raceresults
 racerflash

@@ -709,7 +709,7 @@ void RenderRaceSceneViewport(
                 }
                 g_nSceneMatrixCount += VIEWPORT_MODEL_PART_COUNT;
                 if (g_dwRacerInputOptions & VIEWPORT_OPTION_EXTRA_BILLBOARD) {
-                    RenderRacerCheatBillboard(racer, camera, 1);
+                    RenderRacerCheatBillboard(racer, &camera->view, 1);
                 }
                 break;
             case VIEWPORT_SIMPLIFIED_RACER_MODE:
@@ -720,7 +720,7 @@ void RenderRaceSceneViewport(
                     __builtin_sqrtf(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ);
                 if (racerDistance < (f32)drawDistance) {
                     if (g_dwRacerInputOptions & VIEWPORT_OPTION_BILLBOARD_MASK) {
-                        RenderRacerCheatBillboard(racer, camera, 0);
+                        RenderRacerCheatBillboard(racer, &camera->view, 0);
                     } else {
                         upX = racer->upVector[0];
                         upY = racer->upVector[1];

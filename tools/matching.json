@@ -1017,6 +1017,9 @@
   "src/n64/racemodeselectioninit.c": {
     "InitializeRaceModeSelectionMenu": "0x800dd120"
   },
+  "src/n64/racercheatbillboard.c": {
+    "RenderRacerCheatBillboard": "0x8005e054"
+  },
   "src/n64/racerdetach.c": {
     "OffsetRacerAwayFromTrackSurface": "0x800ab6b8"
   },

@@ -65,6 +65,7 @@ g_nLoadedRaceTrackIndex = 0x80095688;
 g_sSavedGameState = 0x80176080;
 g_sRacerShotPool = 0x801827D8;
 g_nSceneMatrixCount = 0x801755A4;
+g_adNameCheatBillboardDisplayList = 0x800960a0;
 g_adScrollingDecorationSetup = 0x8010f6e8;
 g_adScrollingDecorationFirstLayer = 0x8014bcb8;
 g_adScrollingDecorationSecondLayer = 0x8014c018;

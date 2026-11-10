@@ -4,6 +4,7 @@
 #include "common/matrix.h"
 #include "graphicsmemory.h"
 #include "n64/drafts/racerlabels.h"
+#include "n64/racercheatbillboard.h"
 #include "n64/raceviewport.h"
 #include "racerphysics.h"
 #include "viewoverlay.h"
@@ -322,15 +323,4 @@ void RenderLensFlaresForView(s32 cameraIndex);
  * @ghidraAddress USA: 0x800f4a74
  */
 void DrawRacerScreenFlash(s32 racerIndex);
-/**
- * Render the racer cheat billboard for a camera.
- * @param racer Readable racer with valid billboard dependencies.
- * @param camera Readable camera with valid view vectors.
- * @param force Nonzero requests the forced billboard mode.
- * @ghidraAddress USA: 0x8005e054
- */
-void RenderRacerCheatBillboard(RacerPhysicsStateCandidate *racer,
-                               RaceViewportCameraCandidate *camera,
-                               s32 force);
-
 #endif
