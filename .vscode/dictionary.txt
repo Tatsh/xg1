@@ -624,6 +624,7 @@ sceneobjectload
 sceneplaylist
 sceneplaylistrelease
 scheduledanimationload
+scheduledanimationrender
 scheduledanimationupdate
 schemafile
 scorepickup
@@ -727,6 +728,7 @@ sptaskstartgo
 sptaskyield
 sptaskyielded
 sqrtf
+srav
 standaloneanimation
 statusline
 stdarg

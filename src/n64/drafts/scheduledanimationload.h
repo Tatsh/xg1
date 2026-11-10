@@ -26,8 +26,7 @@ typedef struct {
     f32 origin[3]; /*!< World origin subtracted from animation positions after axis conversion. */
     f32 visibilityDistanceScale; /*!< Multiplier of the camera far distance before squaring. */
     s32 playbackMode;            /*!< Zero stops at the end; one loops; other values do neither. */
-    u8 pathSectionMask;  /*!< Bit for the camera path section, clamped to a minimum section of one.
-                          */
+    u8 lapMask;          /*!< Bit for the signed racer lap clamped to one, with shifts modulo 32. */
     u8 unrecovered1d[3]; /*!< Serialized bytes 0x1d..0x1f with no verified consumer. */
     s32 startupDelay;    /*!< Positive delay decremented before playback advances. */
 } ScheduledSceneAnimationRecord;

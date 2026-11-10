@@ -8,6 +8,18 @@
  * @ghidraAddress USA: 0x8017ae50
  */
 extern f32 g_adSceneAnimationCameraOffset[3];
+/** X-component scalar alias of g_adSceneAnimationCameraOffset.
+ * @ghidraAddress USA: 0x8017ae50
+ */
+extern f32 g_flSceneAnimationCameraOffsetX;
+/** Y-component scalar alias of g_adSceneAnimationCameraOffset.
+ * @ghidraAddress USA: 0x8017ae54
+ */
+extern f32 g_flSceneAnimationCameraOffsetY;
+/** Z-component scalar alias of g_adSceneAnimationCameraOffset.
+ * @ghidraAddress USA: 0x8017ae58
+ */
+extern f32 g_flSceneAnimationCameraOffsetZ;
 /** Distance limit for world-coordinate model transforms, squared in float precision.
  * Slots exactly on the limit remain visible. Local-coordinate mode bypasses culling.
  * @ghidraAddress USA: 0x8017ae5c

@@ -304,12 +304,6 @@ enum {
      GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM))
 
 /**
- * Render and activate scheduled scene animations for a view.
- * @param camera Readable camera with initialised scene-animation dependencies.
- * @ghidraAddress USA: 0x800fbbd0
- */
-void RenderAndActivateScheduledSceneAnimations(RaceViewportCameraCandidate *camera);
-/**
  * Render visible objects from the scene-object lists.
  * @param camera Readable camera with valid view vectors.
  * @param bank Graphics bank, zero or one, with sufficient command and matrix storage.

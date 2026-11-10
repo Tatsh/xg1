@@ -1080,6 +1080,9 @@
   "src/n64/sceneplaylistrelease.c": {
     "ReleaseScenePlaylistPresentation": "0x800d7a68"
   },
+  "src/n64/scheduledanimationrender.c": {
+    "RenderAndActivateScheduledSceneAnimations": "0x800fbbd0"
+  },
   "src/n64/scorepickup.c": {
     "RenderDroppedRacerScorePickup": "0x80104b18",
     "RenderStaticScoreCollectible": "0x8010493c",
