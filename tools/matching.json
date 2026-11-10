@@ -575,6 +575,9 @@
   "src/n64/libultra/io/pfsgetinit.c": {
     "__osPfsGetInitData": "0x8008dd2c"
   },
+  "src/n64/libultra/io/pfsinitpak.c": {
+    "osPfsInitPak": "0x8008eac0"
+  },
   "src/n64/libultra/io/pfsreadwritefile.c": {
     "__osPfsGetNextPage": "0x8008d0e0",
     "osPfsReadWriteFile": "0x8008d1dc"

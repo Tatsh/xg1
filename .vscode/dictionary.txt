@@ -82,6 +82,7 @@ contgetquery
 continuoussound
 contpackrequest
 contreaddata
+contrfail
 controllerpak
 controllerpakfont
 controllerpakthread
@@ -411,6 +412,7 @@ pfsfilestate
 pfsfillpage
 pfsgetinit
 pfsidentify
+pfsinitpak
 pfsnumfiles
 pfsreadwritefile
 pfsrepairpackid
