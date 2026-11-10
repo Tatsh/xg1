@@ -7,6 +7,7 @@
 #include "followcamera.h"
 #include "gameevent.h"
 #include "n64/drafts/screenshot.h"
+#include "n64/racerrankings.h"
 #include "racehud.h"
 #include "racerai.h"
 #include "raceworker_types.h"
@@ -83,8 +84,6 @@ extern const f32 g_flRaceAudioMaximumFade;
 void InitializeRaceSession(void);
 /** @ghidraAddress USA: 0x800ab8fc */
 void UpdateSixRacerChaseFormation(SixRacerChaseFormationState *state);
-/** @ghidraAddress USA: 0x800a521c */
-void UpdateRacerProgressRankings(void);
 
 enum {
     RACE_WORKER_PAUSE_NAVIGATE_SOUND = 39,

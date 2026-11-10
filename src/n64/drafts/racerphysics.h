@@ -4,6 +4,7 @@
 #include "math.h"
 #include "matrix.h"
 #include "n64/drafts/pathresolve.h"
+#include "n64/racerrankings.h"
 #include "n64/spatialsound.h"
 #include "racer.h"
 #include "random.h"
@@ -264,8 +265,6 @@ extern const f32 g_flSteeringMaximum;
 extern const f32 g_flSteeringNormalizationScale;
 /** @ghidraAddress USA: 0x8009bbf8 */
 extern const f64 g_dSteeringCurveWeight;
-/** @ghidraAddress USA: 0x80095340 */
-extern s32 g_nCollisionRacerLimit;
 /** @ghidraAddress USA: 0x8009bc00 */
 extern const f32 g_flRacerProximityBase;
 /** @ghidraAddress USA: 0x8009bc08 */
@@ -294,8 +293,6 @@ typedef struct {
     f32 slowerNeighborResponse;
 } RacerNeighborResponseCandidate;
 
-/** @ghidraAddress USA: 0x801689f0 */
-extern s32 g_anLapProgressRacerOrder[];
 /** @ghidraAddress USA: 0x80169ad8 */
 extern RacerNeighborResponseCandidate *g_pRacerNeighborResponse;
 /** @ghidraAddress USA: 0x8009bc30 */

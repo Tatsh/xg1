@@ -507,6 +507,7 @@ racermodel
 racermodeldata
 racerpathplacement
 racerphysics
+racerrankings
 racerreposition
 racerreset
 racershadow
