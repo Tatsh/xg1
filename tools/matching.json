@@ -854,6 +854,9 @@
     "BusyWaitIterations": "0x800751ac",
     "ReadMfsCmdReg": "0x80075170"
   },
+  "src/n64/monitorcommands.c": {
+    "ProcessCartridgeMonitorCommands": "0x80075a8c"
+  },
   "src/n64/multipartmodel.c": {
     "RenderSceneAnimationMultipartModel": "0x800f9c60"
   },

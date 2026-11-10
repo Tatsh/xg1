@@ -17,6 +17,12 @@
       "size": 8
     }
   },
+  "src/n64/monitorcommands.c": {
+    ".rdata": {
+      "address": "0x8004c7b0",
+      "size": 40
+    }
+  },
   "src/n64/pathclassify.c": {
     ".rdata": {
       "address": "0x8009bb60",

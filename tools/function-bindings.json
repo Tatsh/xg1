@@ -9,6 +9,10 @@
     "src/n64/interrupt.c": {
       "__osGetSR": "0x800762dc",
       "__osSetSR": "0x800762e8"
+    },
+    "src/n64/monitorcommands.c": {
+      "__osGetSR": "0x800762dc",
+      "__osSetSR": "0x800762e8"
     }
   }
 }

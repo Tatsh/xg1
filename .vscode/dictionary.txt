@@ -55,6 +55,7 @@ bracketsubtree
 busparam
 busses
 bytewideformat
+cartridgemonitor
 cartrominit
 ccmux
 centered
@@ -337,6 +338,7 @@ modelview
 modeselection
 modifyvtx
 modulateia
+monitorcommands
 mpal
 mrsa
 mrsad
