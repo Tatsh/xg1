@@ -729,6 +729,7 @@ trackmotion
 trackpickup
 trackpickupload
 trackpickuprender
+trackpickupspawn
 trackportalload
 trackrecordpreview
 trackselection

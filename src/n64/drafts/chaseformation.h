@@ -2,6 +2,7 @@
 #define XG1_CHASEFORMATION_DRAFT_H
 
 #include "n64/chaseformationinit.h"
+#include "n64/drafts/trackpickupspawn.h"
 #include "racerai.h"
 #include "scene.h"
 
@@ -62,11 +63,6 @@ typedef struct SixRacerChaseFormationState {
 
 /** @ghidraAddress USA: 0x800ab6b8 */
 void OffsetRacerAwayFromTrackSurface(RacerPhysicsStateCandidate *racer);
-/** @ghidraAddress USA: 0x800a114c */
-s32 SpawnReusableTrackPickupOnSegment(TrackPathProbeCandidate *path,
-                                      f32 sideOffset,
-                                      const u16 *variants,
-                                      s32 index);
 /** @ghidraAddress USA: 0x80106ebc */
 extern u16 g_awChasePickupVariants[CHASE_PICKUP_VARIANT_COUNT];
 /** @ghidraAddress USA: 0x80175d60 */

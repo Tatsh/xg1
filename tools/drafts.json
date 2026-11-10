@@ -989,6 +989,11 @@
     "function": "RenderTrackPickup",
     "rodata_address": "0x8009b9c0"
   },
+  "src/n64/drafts/trackpickupspawn.c": {
+    "address": "0x800a114c",
+    "function": "SpawnReusableTrackPickupOnSegment",
+    "rodata_address": "0x8009b9d0"
+  },
   "src/n64/drafts/trackportalload.c": {
     "address": "0x800d4c34",
     "function": "LoadLinkedTrackPortalPair",
