@@ -98,7 +98,23 @@ s32 __osPfsGetNextPage(OSPfs *pfs, u8 *bank, __OSInode *inode, __OSInodeUnit *pa
  */
 s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 
-/** @ghidraAddress USA: 0x8008c740 */
+/**
+ * Read one Controller Pak block while holding the shared SI access token.
+ * Write one packed request, then perform up to four read DMA attempts. Each response is
+ * copied locally before its error and CRC are checked. A channel error returns PFS_ERR_NOPACK.
+ * A data-CRC mismatch queries Pak status; a nonzero status returns immediately, while zero
+ * status retries with PFS_ERR_CONTRFAIL. Retries do not repack or resend the command.
+ * Copy exactly BLOCKSIZE bytes to buffer only after a valid response. DMA submission and
+ * completion-message errors are ignored. SI access is released on every returning path.
+ * @param queue Initialised SI completion queue with eventual DMA notifications.
+ * @param channel Controller port index, zero through three.
+ * @param address Sixteen-bit Pak block address forwarded to the command packer.
+ * @param buffer Writable BLOCKSIZE-byte destination; preserved unless a response validates.
+ * @return Zero on success, PFS_ERR_NOPACK on a channel error, a status-query error, or
+ * PFS_ERR_CONTRFAIL after four data-CRC failures with successful status queries.
+ * @pre Shared PIF state and SI services are initialised. Queue and destination are accessible.
+ * @ghidraAddress USA: 0x8008c740
+ */
 s32 __osContRamRead(OSMesgQueue *queue, s32 channel, u16 address, u8 *buffer);
 
 /** @ghidraAddress USA: 0x8008b418 */
@@ -156,6 +172,17 @@ typedef struct {
     s8 stickY;
 } __OSContReadFormat;
 
+/** Forty-byte SDK Pak read/write response, including natural two-byte structure alignment. */
+typedef struct {
+    u8 dummy;           /*!< Protocol NOP preceding the transmit/receive lengths. */
+    u8 txsize;          /*!< Transmitted byte count, three for a block read. */
+    u8 rxsize;          /*!< Received byte count with channel errors in its top two bits. */
+    u8 cmd;             /*!< Accessory-memory read or write command. */
+    u16 address;        /*!< Block address shifted five bits, with its five-bit address CRC. */
+    u8 data[BLOCKSIZE]; /*!< Thirty-two bytes read from or written to the Pak. */
+    u8 datacrc;         /*!< Data CRC returned after the block; natural alignment follows. */
+} __OSContRamReadFormat;
+
 typedef struct {
     u8 nop;
     u8 txsize;
@@ -204,6 +231,8 @@ extern u8 g_bControllerChannelCount;
 #define CONT_CMD_READ_BUTTON 1
 #define CONT_CMD_READ_BUTTON_TX 1
 #define CONT_CMD_READ_BUTTON_RX 4
+/** Controller accessory-memory read command. */
+#define CONT_CMD_READ_MEMPACK 2
 #define CONT_CMD_NOP 0xFF
 #define CONT_CMD_END 0xFE
 #define CONT_CMD_EXE 1
@@ -218,6 +247,17 @@ extern ControllerPifRamBuffer g_adOsPfsPifRam;
 
 /** @ghidraAddress USA: 0x80160908 */
 extern u8 g_bOsControllerLastCommand;
+
+/**
+ * Pack one accessory block read into the shared PIF buffer with preceding channel skip bytes.
+ * Clear all sixteen words, set execution status, initialise response bytes to CONT_CMD_NOP,
+ * encode the shifted block address with its address CRC, and append the packet terminator.
+ * @param channel Controller port index, zero through three.
+ * @param address Sixteen-bit Pak block address before its five-bit shift and CRC insertion.
+ * @pre Caller owns SI access and shared PIF storage is writable.
+ * @ghidraAddress USA: 0x8008c95c
+ */
+void __osPackRamReadData(s32 channel, u16 address);
 
 /** @ghidraAddress USA: 0x8008ab58 */
 void __osPackRequestData(u8 command);

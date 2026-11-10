@@ -6,7 +6,7 @@
 /** Accessory-identification status codes and filesystem page geometry. */
 enum {
     PFS_ERR_NOPACK = 1,            /*!< No Controller Pak is connected to the selected port. */
-    PFS_ERR_CONTRFAIL = 4,         /*!< Controller reports an accessory-address CRC error. */
+    PFS_ERR_CONTRFAIL = 4,         /*!< Accessory address or block-data CRC failure. */
     PFS_ERR_DEVICE = 11,           /*!< The attached device is not a usable Controller Pak. */
     PFS_LABEL_AREA = 7,            /*!< Label block within the reserved header page. */
     PFS_DIRECTORY_PAGES = 2,       /*!< Pages occupied by the sixteen directory records. */

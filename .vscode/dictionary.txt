@@ -83,6 +83,7 @@ contgetinit
 contgetquery
 continuoussound
 contpackrequest
+contramread
 contreaddata
 contrfail
 controllerpak
@@ -114,6 +115,7 @@ ctype
 culldl
 cutoff
 cycletype
+datacrc
 datasyms
 dbibi
 dbuild
