@@ -75,6 +75,19 @@ void DrainResourceStreamTransfers(void);
 /** @ghidraAddress USA: 0x80061318 */
 void *AllocatePermanentResourceBytes(u32 size);
 
+/**
+ * Allocate permanent storage and decode one indexed archive resource into it.
+ * Decoded size rounds up to sixteen bytes. Invalid indices and insufficient free storage return
+ * null. Supported archive entries select copy, LZSS, or LZHUF decoding; decoder results are unused.
+ * Unsupported compression tags return allocated storage without filling its contents.
+ * @param index Unsigned resource index in the current archive table.
+ * @return Allocated resource storage, or null before decoding if validation or allocation fails.
+ * @pre Archive metadata, permanent heap, and ROM streaming services are initialised. Resource
+ * sizes permit sixteen-byte rounding and destination storage remains valid until heap reset.
+ * @ghidraAddress USA: 0x80061860
+ */
+void *LoadResourceIntoPermanentStorage(u32 index);
+
 /** @ghidraAddress USA: 0x80061398 */
 void FreeMovableResourceHandle(u16 handle);
 

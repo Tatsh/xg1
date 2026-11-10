@@ -4,6 +4,7 @@
 #include "n64/drafts/gamescheduler.h"
 #include "n64/frontendexit.h"
 #include "n64/menu.h"
+#include "n64/menuresources.h"
 #include "n64/menutransition.h"
 
 /** Menu worker phases, transition increments, and music-selection thresholds. */
@@ -67,11 +68,6 @@ extern s32 g_nMenuUpdateCompleteMessage;
  * @ghidraAddress USA: 0x8005ba30
  */
 void InitializeMenuSceneState(void);
-/** Reset interface resources and select a menu or race presentation.
- * @param firstSession Nonzero for initial setup; zero after draining old render work.
- * @ghidraAddress USA: 0x8005bbd0
- */
-void InitializeMenuResources(s32 firstSession);
 /** Resolve a screen by an absolute stack index.
  * @param index Valid nonnegative index below GetMenuScreenCount().
  * @param flags Optional writable output for the screen's flags; null skips the output.

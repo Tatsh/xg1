@@ -335,6 +335,7 @@ menuquadbatch
 menuquaduv
 menuquadxy
 menuquadxz
+menuresources
 menuselected
 menustack
 menutransition
