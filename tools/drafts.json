@@ -1154,6 +1154,11 @@
     "function": "UpdateTrackTripwireTrap",
     "rodata_address": "0x8009dc80"
   },
+  "src/n64/drafts/tripwirecreate.c": {
+    "address": "0x800d2b88",
+    "function": "CreateTrackTripwireTrap",
+    "rodata_address": "0x8009dc78"
+  },
   "src/n64/drafts/tripwirerender.c": {
     "address": "0x800d37b0",
     "function": "RenderTrackTripwireTrap",

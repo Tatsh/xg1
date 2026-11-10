@@ -1,4 +1,6 @@
-#include "weaponcontrols.h"
+#include "n64/drafts/weaponcontrols.h"
+
+#include "n64/tripwirecreate.h"
 
 void ProcessRacerWeaponControls(RacerPhysicsInput *input,
                                 RacerPhysicsStateCandidate *racer,

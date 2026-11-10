@@ -810,6 +810,7 @@ translatef
 tranx
 triangleparticles
 triangleraster
+tripwirecreate
 tripwirerender
 turnindicator
 twosidedcollision
