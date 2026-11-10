@@ -1,4 +1,9 @@
 /* Addresses recovered from the USA ROM disassembly. */
+g_adMenuRenderSetupDisplayList = 0x80095f70;
+g_nMenuFrameUseFirstBuffer = 0x80096040;
+g_dwMenuTransitionRenderedFrames = 0x80096044;
+g_pMenuGraphicsFrameBuffer0 = 0x8015c24c;
+g_pMenuGraphicsFrameBuffer1 = 0x8015c250;
 g_dEffectParameterModulationDepthDivisor = 0x8004cf88;
 g_nPostRaceResultsTick = 0x8017aad8;
 g_nPostRaceResultsX = 0x8017ab8c;

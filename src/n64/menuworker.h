@@ -4,6 +4,7 @@
 #include "n64/drafts/gamescheduler.h"
 #include "n64/frontendexit.h"
 #include "n64/menu.h"
+#include "n64/menutransition.h"
 
 /** Menu worker phases, transition increments, and music-selection thresholds. */
 enum {
@@ -75,13 +76,6 @@ void InitializeMenuSceneState(void);
  * @ghidraAddress USA: 0x8005bbd0
  */
 void InitializeMenuResources(s32 firstSession);
-/** Draw the interface and transitions, then advance screen close countdowns.
- * @param phase Menu worker phase from MENU_WORKER_INACTIVE through MENU_WORKER_FADE_IN.
- * @param fade Signed 16.16 opacity from zero through MENU_WORKER_FADE_FULL.
- * @pre Graphics buffers have space and interface resources are initialised.
- * @ghidraAddress USA: 0x8005c0a8
- */
-void RenderMenuTransitionFrame(s32 phase, s32 fade);
 /** Resolve a screen by an absolute stack index.
  * @param index Valid nonnegative index below GetMenuScreenCount().
  * @param flags Optional writable output for the screen's flags; null skips the output.

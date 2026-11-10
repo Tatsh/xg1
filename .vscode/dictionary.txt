@@ -326,6 +326,7 @@ menuquadxy
 menuquadxz
 menuselected
 menustack
+menutransition
 menuworker
 mesg
 mfsread
