@@ -9,6 +9,7 @@
 #include "n64/drafts/guidedprojectilecreate.h"
 #include "n64/drafts/projectilecreate.h"
 #include "n64/drafts/teleportpair.h"
+#include "n64/spreadvolley.h"
 #include "pooledshots.h"
 #include "portal.h"
 #include "raceconfiguration.h"
@@ -77,8 +78,6 @@ void PlayRacerWeaponSound(RacerPhysicsStateCandidate *racer, s32 sound);
 void UpdateHalfScaleWeaponMount(struct RacerWeaponControllerCandidate *controller);
 /** @ghidraAddress USA: 0x800d193c */
 void UpdateCompoundScaleWeaponMount(struct RacerWeaponControllerCandidate *controller);
-/** @ghidraAddress USA: 0x800c44b8 */
-void FireRacerSpreadVolley(RacerPhysicsStateCandidate *racer);
 /** @ghidraAddress USA: 0x800d2b88 */
 void CreateTrackTripwireTrap(RacerPhysicsStateCandidate *racer, f32 position[3]);
 /** @ghidraAddress USA: 0x800f4c1c */
