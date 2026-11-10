@@ -523,6 +523,7 @@ raceinterface
 racemodeitem
 racemoderender
 racemodeselection
+racemodeselectioninit
 raceprogressstrip
 racerai
 racerdetach

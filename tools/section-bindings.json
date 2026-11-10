@@ -59,6 +59,12 @@
       "size": 20
     }
   },
+  "src/n64/racemodeselectioninit.c": {
+    ".rdata": {
+      "address": "0x8009e1a8",
+      "size": 4
+    }
+  },
   "src/n64/racerdetach.c": {
     ".rdata": {
       "address": "0x8009bec0",
