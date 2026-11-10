@@ -4,10 +4,20 @@
 #include "ultratypes.h"
 
 /** Evaluate a cubic Bezier curve using three levels of double-precision interpolation.
- * @param controlPoints Readable four-by-three array of XYZ control points.
+ * Process X, Y, and Z separately. Copy all four values of a coordinate into a work array,
+ * then interpolate adjacent entries in increasing index order over widths three, two,
+ * and one. Each interpolation computes (1 - parameter) * left + parameter * right with
+ * separate double products and a double sum. Store the coordinate before reading the
+ * next coordinate's controls. Endpoints still perform every interpolation; there is no
+ * special endpoint copy or conversion to a polynomial evaluation.
+ * @param controlPoints Readable four-by-three array of XYZ doubles, aligned to eight bytes
+ * on N64. Its 96-byte extent remains accessible throughout evaluation.
  * @param parameter Curve parameter, normally zero through one; extrapolation is not clamped.
- * @param result Writable XYZ output vector.
- * @pre Inputs and intermediate arithmetic are finite. Output does not overlap control points.
+ * @param result Writable three-double XYZ vector, aligned to eight bytes on N64.
+ * Storage may overlap controls. Each coordinate's inputs are captured before its output
+ * store; earlier output stores can change later input coordinates when storage overlaps.
+ * @pre Inputs and intermediate arithmetic are finite. All referenced storage remains valid
+ * and is accessed serially. The interpolation uses the platform's current rounding mode.
  * @ghidraAddress USA: 0x800f75ac
  */
 void EvaluateCubicBezierPosition(f64 controlPoints[4][3], f64 parameter, f64 result[3]);

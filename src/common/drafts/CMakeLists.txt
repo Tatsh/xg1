@@ -9,6 +9,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_sn64_sources(xg1_common_drafts
+  bezierevaluate.c
   viewrotation.c
   animationorientation.c
   beziertangent.c

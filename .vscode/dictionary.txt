@@ -51,6 +51,7 @@ bdbibi
 beamemitter
 beamemitterrender
 bezierbuild
+bezierevaluate
 beziertangent
 binutils
 bnkf
