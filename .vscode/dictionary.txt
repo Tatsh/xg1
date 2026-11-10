@@ -261,6 +261,7 @@ ldiv
 ldtob
 lensflare
 lensflareghost
+lensflareocclusion
 lensflareproject
 lensflarerender
 leodiskinit

@@ -224,6 +224,7 @@ g_nFontLineSpacing = 0x8016A560;
 g_nFrontendStartupStage = 0x8015C8B0;
 g_adFrontendStartupScreen = 0x80096200;
 g_nLensFlareSourceCount = 0x8017AF70;
+g_adLensFlareDepthExpansion = 0x8010e068;
 g_adLensFlareSources = 0x8017AF80;
 g_nMenuScreenCount = 0x80096188;
 g_nMusicVolumeRefreshRequested = 0x80095D3C;

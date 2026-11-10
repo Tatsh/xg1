@@ -5,6 +5,7 @@
 #include "gameevent.h"
 #include "memory.h"
 #include "n64/audioframetask.h"
+#include "n64/lensflareocclusion.h"
 #include "n64/racegraphicsbegin.h"
 #include "raceworker.h"
 #include "resource.h"
@@ -113,8 +114,6 @@ s32 SubmitAudioFrameAndRecycleDma(s32 unused);
 OSTask *SubmitGraphicsTaskWithByteCount(RaceWorkerGraphicsFrameCandidate *frame, s32 byteCount);
 /** @ghidraAddress USA: 0x80051aa4 */
 void RenderTopBottomScreenWipe(f32 amount);
-/** @ghidraAddress USA: 0x80100560 */
-void UpdateLensFlareOcclusionFromDepthBuffer(u16 *depthBuffer);
 /**
  * @stub
  * @ghidraAddress USA: 0x80053978
