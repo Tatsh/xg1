@@ -5,6 +5,7 @@
 #include "n64/libultra/include/pfsallocatefile.h"
 #include "n64/libultra/include/pfsfilestate.h"
 #include "n64/libultra/include/pfsreadwritefile.h"
+#include "n64/nestedpakdialog.h"
 
 /** Save-file framing and the localized failure dialog. */
 enum {
@@ -71,25 +72,4 @@ void InitializeControllerPakPortWithRecovery(MenuControllerInput *inputs,
  * @ghidraAddress USA: 0x80072884
  */
 s32 HandleControllerPakOperationError(s32 error, s32 port, s32 requiredBytes);
-/**
- * Push a localized dialog request and run nested frontend operations until it completes.
- * @param textId Localized body string identifier.
- * @param port Zero-based controller port used for the first text substitution.
- * @param firstButtonTextId First localized button string, or zero for no button.
- * @param secondButtonTextId Second localized button string, or zero for no button.
- * @param thirdButtonTextId Third localized button string, or zero for no button.
- * @param secondTextArgument Optional second wide-string substitution, or null.
- * @param thirdTextArgument Optional third wide-string substitution, or null.
- * @return Dialog response stored in the nested operation record.
- * @pre The six-entry operation stack has room for the nested request and UI services run.
- * @ghidraAddress USA: 0x80071448
- */
-s32 RunNestedControllerPakDialog(u32 textId,
-                                 s32 port,
-                                 u32 firstButtonTextId,
-                                 u32 secondButtonTextId,
-                                 u32 thirdButtonTextId,
-                                 const u16 *secondTextArgument,
-                                 const u16 *thirdTextArgument);
-
 #endif

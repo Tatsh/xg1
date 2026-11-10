@@ -154,6 +154,7 @@ xg1_add_sn64_sources(xg1_n64
   articulatedmounts.c
   pakdialogframe.c
   pakfilebackdrop.c
+  nestedpakdialog.c
   pakdialogrender.c
   orientedquad.c
   triangleparticles.c

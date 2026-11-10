@@ -38,6 +38,7 @@ g_nMenuWidgetFontPixelHeight = 0x80168980;
 g_nMenuWidgetTextOpacity = 0x8016a1b8;
 g_adControllerPakOperations = 0x8016ec28;
 g_nPakOperationRequestStackIndex = 0x8016ed30;
+PROVIDE(g_adControllerPakDialogScreen = 0x800975b4);
 g_nControllerPakFoundThisScan = 0x8016ed34;
 g_nSelectedControllerPort = 0x80169cd0;
 g_adPakSerialEventQueue = 0x80169cb0;
