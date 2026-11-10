@@ -16,11 +16,19 @@ typedef struct {
     u8 color[3]; /*!< Primitive RGB at 0x8c through 0x8e; final alignment byte is unclassified. */
 } DecorationScroll;
 
-/** Incomplete track-effect view through its two scroll phases; not an allocation type. */
+/**
+ * Incomplete track-effect view within the verified 64-byte allocation; not an allocation type.
+ * Common scene storage, bytes 0x24..0x27, and the final two alignment bytes remain unclassified.
+ */
 typedef struct {
-    u8 unknown[0x30]; /*!< Unreconstructed prefix at offsets zero through 0x2f. */
-    u32 firstPhase;   /*!< Wrapping phase incremented at offset 0x30. */
-    u32 secondPhase;  /*!< Wrapping phase decremented at offset 0x34. */
+    RenderableSceneObjectCandidate renderable; /*!< Scene callbacks, position, list, and flags. */
+    u8 unrecovered24[4]; /*!< Unclassified word at 0x24; not proven padding. */
+    const Gfx *geometry; /*!< Descriptor-selected geometry list at 0x28. */
+    u32 renderFrameSeed; /*!< Shared render frame minus one at creation; unread by this renderer. */
+    u32 firstPhase;      /*!< Incrementing tile-zero T coordinate at 0x30; low twelve bits used. */
+    u32 secondPhase;     /*!< Decrementing tile-one T coordinate at 0x34; low twelve bits used. */
+    u8 primitiveColor[3];   /*!< Primitive RGB at 0x38; rendering supplies alpha 128. */
+    u8 environmentColor[3]; /*!< Environment RGB at 0x3b; rendering supplies alpha 128. */
 } TrackEffectScroll;
 
 /** Advance both decoration texture phases by one with unsigned wrapping.

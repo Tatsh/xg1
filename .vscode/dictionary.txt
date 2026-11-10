@@ -623,6 +623,7 @@ screenwaving
 scrollingdecoration
 scrollingmesh
 scrollingquadpair
+scrollingtrackeffect
 segmentcollision
 segmentgrid
 selectionpanel

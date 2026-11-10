@@ -323,6 +323,7 @@ g_szTrackPreviewNameFormat = 0x8009E27C;
 g_szTrackPreviewTimeFormat = 0x8009E280;
 g_szTrackPreviewWideTimeFormat = 0x8009E28C;
 g_pSceneAnimationViewContext = 0x8017AE38;
+g_adScrollingTrackEffectSetup = 0x80110D50;
 g_pSceneAnimationViewProjection = 0x8017AE3C;
 g_pSceneAnimationOriginProjection = 0x8017AE40;
 g_adScenePlaylistAnimations = 0x8010B6CC;
