@@ -782,6 +782,7 @@ ALFxRef *alSynAllocFX(ALSynth *synthesizer, s16 bus, ALSynConfig *configuration,
 
 /** N64 ADPCM decoder state occupies thirty-two bytes in sixteen signed halfwords. */
 typedef s16 ADPCM_STATE[16];
+/** Persistent N64 resampler history occupies thirty-two bytes in sixteen signed halfwords. */
 typedef s16 RESAMPLE_STATE[16];
 typedef s16 ENVMIX_STATE[40];
 typedef s16 POLEF_STATE[4];
@@ -880,12 +881,12 @@ s32 alLoadParam(void *filter, s32 parameter, void *value);
 
 /** Complete 52-byte N64 resampler record, also used by modulated effect sections. */
 typedef struct {
-    ALFilter filter;            /*!< Source link and resampling filter callbacks. */
-    RESAMPLE_STATE *state;      /*!< Allocated persistent microcode resampling history. */
-    f32 ratio;                  /*!< Requested pitch ratio, initially one. */
-    s32 unityPitch;             /*!< Unity-pitch selection flag, cleared on construction/reset. */
-    f32 delta;                  /*!< Fractional input-sample demand retained between pulls. */
-    s32 first;                  /*!< A_INIT after reset; output-delay loading clears the flags. */
+    ALFilter filter;       /*!< Source link and resampling filter callbacks. */
+    RESAMPLE_STATE *state; /*!< Allocated persistent microcode resampling history. */
+    f32 ratio;             /*!< Pitch ratio, capped and quantised to Q15 by non-unity pulls. */
+    s32 unityPitch;        /*!< Unity-pitch selection flag, cleared on construction/reset. */
+    f32 delta;             /*!< Input demand remaining after truncation towards zero. */
+    s32 first; /*!< A_INIT after reset; CPU pull helpers clear flags after command emission. */
     ALVoiceUpdate *controlList; /*!< Control-update chain head, initially null. */
     ALVoiceUpdate *controlTail; /*!< Control-update chain tail, initially null. */
     s32 motion;                 /*!< Playback motion state, AL_STOPPED after construction/reset. */
@@ -919,7 +920,31 @@ f32 _doModFunc(ALDelay *delay, s32 sampleCount);
 /** @ghidraAddress USA: 0x800857cc */
 void alResampleNew(ALResampler *resampler, ALHeap *heap);
 
-/** @ghidraAddress USA: 0x8008799c */
+/**
+ * Pull source samples and append a unity-pitch move or a sample-rate conversion.
+ * Zero output count returns the command cursor after reading only the source link. Unity pitch
+ * bypasses ratio and fractional-demand updates. Otherwise cap the ratio at 1.99996, quantise
+ * through signed Q15 truncation, and retain the fractional input demand after requesting whole
+ * samples. The source callback can replace the input DMEM offset and command cursor. Resampling
+ * rereads ratio, history address, and first-use flags after the source callback, then clears
+ * the first-use flags.
+ * The output DMEM halfword is sampled after the callback in both nonempty paths.
+ * @param filter Readable resampler record, writable when non-unity resampling is selected.
+ * @param output Signed halfword selecting destination DMEM; encoded in sixteen bits.
+ * Unused when count is zero. This wrapper does not write the halfword.
+ * @param count Requested output sample count, normally nonnegative.
+ * Zero does not invoke the source or emit commands.
+ * @param sampleOffset Synthesiser sample offset forwarded unchanged to the source callback.
+ * @param commands Audio command cursor supplied to the source callback.
+ * @return Unchanged cursor for zero count; otherwise the source cursor plus one move packet or
+ * two resampling packets. Source callback commands precede the appended packets.
+ * @pre Nonzero count requires a callable source pull handler, accessible output, and sufficient
+ * command storage. Non-unity ratios and input demands permit signed 32-bit float conversions;
+ * the upper cap does not reject negative ratios. Source callbacks preserve valid current storage.
+ * Persistent state is valid for the RSP, and virtual-address translation is initialised.
+ * DMEM byte counts wrap to sixteen bits. This wrapper does not execute RSP sample processing.
+ * @ghidraAddress USA: 0x8008799c
+ */
 Acmd *alResamplePull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
 
 /**

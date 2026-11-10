@@ -12,6 +12,7 @@ if(CMAKE_CROSSCOMPILING)
     envmixer.c
     fxpull.c
     raw16.c
+    resample.c
     seqmidimsg.c
     sndplayer.c
     PROPERTIES
@@ -28,5 +29,6 @@ xg1_add_ido_sources(xg1_n64_libultra_drafts_audio
   cspmidimsg.c
   envmixer.c
   raw16.c
+  resample.c
   seqmidimsg.c
   sndplayer.c)
