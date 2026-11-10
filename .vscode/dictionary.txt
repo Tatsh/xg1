@@ -201,6 +201,7 @@ fxlowpass
 fxmix
 fxmodulation
 fxnew
+fxoutput
 fxparam
 fxparamhdl
 fxpull
@@ -535,6 +536,7 @@ reques
 resamplenew
 resampleparam
 resampler
+resampler's
 reserializing
 resetglobalintmask
 resetperfchanstate

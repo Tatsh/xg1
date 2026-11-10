@@ -813,8 +813,16 @@ typedef struct {
  */
 void init_lpfilter(ALLowPass *filter);
 
-/** @ghidraAddress USA: 0x80087c58 */
-Acmd *AppendEffectLowPassCommands(ALLowPass *filter, s32 buffer, s32 sampleCount, Acmd *commands);
+/** Append buffer, coefficient-load, and pole-filter commands, then clear first-use flags.
+ * @param filter Writable low-pass record with coefficient and state storage.
+ * @param buffer Input/output DMEM byte offset.
+ * @param sampleCount Number of sixteen-bit samples to filter.
+ * @param commands Writable cursor with room for three packets.
+ * @return Cursor following the three appended commands.
+ * @pre State and coefficient addresses are valid for address translation and microcode access.
+ * @ghidraAddress USA: 0x80087c58
+ */
+Acmd *_filterBuffer(ALLowPass *filter, s32 buffer, s32 sampleCount, Acmd *commands);
 
 /**
  * Describe a decoded-sample loop interval and its remaining restart budget.
@@ -870,16 +878,17 @@ void alLoadNew(ALLoadFilter *filter, ALDmaFactory *dmaFactory, ALHeap *heap);
 /** @ghidraAddress USA: 0x80085e80 */
 s32 alLoadParam(void *filter, s32 parameter, void *value);
 
+/** Complete 52-byte N64 resampler record, also used by modulated effect sections. */
 typedef struct {
-    ALFilter filter;
-    RESAMPLE_STATE *state;
-    f32 ratio;
-    s32 unityPitch;
-    f32 delta;
-    s32 first;
-    ALVoiceUpdate *controlList;
-    ALVoiceUpdate *controlTail;
-    s32 motion;
+    ALFilter filter;            /*!< Source link and resampling filter callbacks. */
+    RESAMPLE_STATE *state;      /*!< Allocated persistent microcode resampling history. */
+    f32 ratio;                  /*!< Requested pitch ratio, initially one. */
+    s32 unityPitch;             /*!< Unity-pitch selection flag, cleared on construction/reset. */
+    f32 delta;                  /*!< Fractional input-sample demand retained between pulls. */
+    s32 first;                  /*!< A_INIT after reset; output-delay loading clears the flags. */
+    ALVoiceUpdate *controlList; /*!< Control-update chain head, initially null. */
+    ALVoiceUpdate *controlTail; /*!< Control-update chain tail, initially null. */
+    s32 motion;                 /*!< Playback motion state, AL_STOPPED after construction/reset. */
 } ALResampler;
 
 /** Complete forty-byte delay section with optional low-pass and resampling state. */
@@ -898,8 +907,14 @@ struct ALDelay {
         *rs; /*!< Optional writable resampler state; null loads the output delay directly. */
 };
 
-/** @ghidraAddress USA: 0x80087bb0 */
-f32 AdvanceEffectTriangleModulation(ALDelay *delay, s32 sampleCount);
+/** Advance the delay's triangle phase and return depth-scaled bipolar modulation.
+ * @param delay Writable delay section with finite phase, rate, and gain.
+ * @param sampleCount Number of synthesis samples used to advance phase.
+ * @return Triangle value after absolute-value folding and subtraction of one, scaled by gain.
+ * @pre The phase increment permits the original single subtraction of four above phase two.
+ * @ghidraAddress USA: 0x80087bb0
+ */
+f32 _doModFunc(ALDelay *delay, s32 sampleCount);
 
 /** @ghidraAddress USA: 0x800857cc */
 void alResampleNew(ALResampler *resampler, ALHeap *heap);

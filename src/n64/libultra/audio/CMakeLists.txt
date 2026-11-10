@@ -95,6 +95,7 @@ if(CMAKE_CROSSCOMPILING)
     sndpsetvol.c
     synfreevoice.c
     fxlowpass.c
+    fxoutput.c
     fxnew.c
     auxbuspull.c
     loadparam.c
@@ -103,6 +104,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_audio
+  fxoutput.c
   fxparamhdl.c
   fxnew.c
   allocparam.c

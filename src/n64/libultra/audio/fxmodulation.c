@@ -1,6 +1,6 @@
 #include "audio.h"
 
-f32 AdvanceEffectTriangleModulation(ALDelay *delay, s32 sampleCount) {
+f32 _doModFunc(ALDelay *delay, s32 sampleCount) {
     f32 value;
 
     delay->rsval += delay->rsinc * sampleCount;

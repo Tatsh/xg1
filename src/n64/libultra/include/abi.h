@@ -19,6 +19,8 @@ typedef union Acmd {
 #define A_CLEARBUFF 2
 /** Opcode for transferring the selected input buffer from RDRAM to DMEM. */
 #define A_LOADBUFF 4
+/** Opcode for resampling the selected audio buffer with persistent history. */
+#define A_RESAMPLE 5
 /** Opcode for transferring the selected output buffer from DMEM to RDRAM. */
 #define A_SAVEBUFF 6
 /** Opcode for assigning an RSP audio segment base address. */
@@ -164,6 +166,21 @@ typedef union Acmd {
         Acmd *_a = (packet);                                                                       \
         _a->words.w0 = (u32)A_SAVEBUFF << 24;                                                      \
         _a->words.w1 = (u32)(address);                                                             \
+    }
+
+/**
+ * Encode one resampling operation over the selected audio buffers.
+ * @param packet Writable command entry, evaluated once.
+ * @param flags Initialisation control encoded in eight bits.
+ * @param pitch Unsigned Q15 pitch encoded in the low sixteen bits.
+ * @param state Physical address of writable persistent resampling history.
+ */
+#define aResample(packet, flags, pitch, state)                                                     \
+    {                                                                                              \
+        Acmd *_a = (packet);                                                                       \
+        _a->words.w0 =                                                                             \
+            ((u32)A_RESAMPLE << 24) | (((u32)(flags) & 255) << 16) | ((u32)(pitch) & 65535);       \
+        _a->words.w1 = (u32)(state);                                                               \
     }
 
 #endif

@@ -1,7 +1,7 @@
 #include "audio.h"
 #include "os.h"
 
-Acmd *AppendEffectLowPassCommands(ALLowPass *filter, s32 buffer, s32 sampleCount, Acmd *commands) {
+Acmd *_filterBuffer(ALLowPass *filter, s32 buffer, s32 sampleCount, Acmd *commands) {
     Acmd *next = commands;
 
     aSetBuffer(next++, A_MAIN, buffer, buffer, sampleCount * sizeof(s16));

@@ -287,13 +287,16 @@
     "__freeParam": "0x800850f8"
   },
   "src/n64/libultra/audio/fxlowpass.c": {
-    "AppendEffectLowPassCommands": "0x80087c58"
+    "_filterBuffer": "0x80087c58"
   },
   "src/n64/libultra/audio/fxmodulation.c": {
-    "AdvanceEffectTriangleModulation": "0x80087bb0"
+    "_doModFunc": "0x80087bb0"
   },
   "src/n64/libultra/audio/fxnew.c": {
     "alFxNew": "0x80085a40"
+  },
+  "src/n64/libultra/audio/fxoutput.c": {
+    "_loadOutputBuffer": "0x80088024"
   },
   "src/n64/libultra/audio/fxparam.c": {
     "alFxParam": "0x800884a4"
