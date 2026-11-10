@@ -65,15 +65,6 @@ extern const f32 g_flSpeedometerDisplayScale;
 extern const f64 g_dSpeedometerGaugeScale;
 
 /**
- * Draw a CI8 texture as a screen rectangle using previously loaded palettes.
- * @param[in] texture Nonnull texture descriptor with readable bitmap data.
- * @param[in] x Horizontal screen coordinate in pixels.
- * @param[in] y Vertical screen coordinate in pixels.
- * @ghidraAddress USA: 0x800ba204
- */
-void DrawCi8TextureScreenRectangle(Ci8Texture *texture, s32 x, s32 y);
-
-/**
  * Draw the speed gauge and up to three decimal speed digits for one racer.
  *
  * A finished racer uses cached speed; otherwise displacement magnitude times three refreshes

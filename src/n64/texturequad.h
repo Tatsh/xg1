@@ -31,6 +31,24 @@ typedef struct {
  */
 void DrawPalettedTextureRectangle(Ci8Texture *texture, s32 x, s32 y);
 
+/** Load CI8 pixels and draw an unscaled screen rectangle with the current palette.
+ * Emit seven pixel-loading commands, a pipe synchronisation, three rectangle commands,
+ * and a final pipe synchronisation. Advance one texel per screen pixel, starting at texture
+ * coordinates zero. Both axes clamp without masks or level-of-detail shifts. Screen bounds
+ * use twelve-bit quarter-pixel fields without clipping. The SDK load-block macro caps the
+ * transfer count; no dimension validation or failure result is provided. Palette offset is
+ * not read, no palette commands are emitted, and other render state is preserved.
+ * @param texture Readable 16-byte descriptor whose data plus pixel offset addresses CI8 pixels.
+ * @param x Left screen coordinate in integer pixels.
+ * @param y Top screen coordinate in integer pixels.
+ * @pre Graphics cursor has room for twelve commands (96 bytes), disjoint from the descriptor
+ * and cursor storage. Palette, lookup mode, and render material are initialised. Dimensions
+ * fit texture memory and tile limits for useful output. Coordinate addition and shifts fit
+ * signed 32-bit arithmetic; resource offsets stay within the loaded object.
+ * @ghidraAddress USA: 0x800ba204
+ */
+void DrawCi8TextureScreenRectangle(Ci8Texture *texture, s32 x, s32 y);
+
 /** Load a 256-entry palette and draw an oriented indexed texture quad.
  * @param texture Readable texture descriptor with valid pixel and palette data.
  * @param x Screen-space translation X in pixels.

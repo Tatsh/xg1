@@ -1017,6 +1017,9 @@
   "src/n64/scorepickuprender.c": {
     "RenderScorePickupArtwork": "0x801052ac"
   },
+  "src/n64/screenrectangle.c": {
+    "DrawCi8TextureScreenRectangle": "0x800ba204"
+  },
   "src/n64/screenwaving.c": {
     "DrawScreenWavingArtwork": "0x801055ac"
   },
