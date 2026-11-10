@@ -1,4 +1,6 @@
-#include "resultsinit.h"
+#include "n64/drafts/resultsinit.h"
+
+#include "n64/progresspassword.h"
 
 void InitializePostRaceResultsScreen(void *context) {
     PostRaceResultCandidate temporary;

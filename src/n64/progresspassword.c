@@ -11,6 +11,53 @@ enum {
     PASSWORD_PAYLOAD_XOR_MASK = 0x7368
 };
 
+void EncodeProgressUnlockPassword(char *buffer) {
+    s32 i;
+    u32 bits;
+
+    bits = 0;
+    for (i = 0; i < PASSWORD_TRACK_COUNT; i++) {
+        bits <<= 1;
+        if (g_sLiveGameSave.tracks[i].unlocked) {
+            bits |= 1;
+        }
+    }
+    bits <<= 1;
+    if (g_sLiveGameSave.unlocks.secondSeriesUnlocked) {
+        bits |= 1;
+    }
+    bits <<= 1;
+    if (g_sLiveGameSave.unlocks.thirdSeriesUnlocked) {
+        bits |= 1;
+    }
+    bits <<= 1;
+    if (g_sLiveGameSave.unlocks.secretRacerUnlocked) {
+        bits |= 1;
+    }
+    bits <<= 1;
+    if (g_sLiveGameSave.unlocks.secretRacerLevel & 1) {
+        bits |= 1;
+    }
+    bits <<= 1;
+    if (g_sLiveGameSave.unlocks.secretRacerLevel & PASSWORD_SECRET_LEVEL_HIGH_BIT) {
+        bits |= 1;
+    }
+    bits ^= PASSWORD_PAYLOAD_XOR_MASK;
+    buffer[0] = bits % PROGRESS_PASSWORD_RADIX;
+    buffer[1] = (bits / PROGRESS_PASSWORD_RADIX) % PROGRESS_PASSWORD_RADIX;
+    buffer[2] =
+        (bits / PROGRESS_PASSWORD_RADIX / PROGRESS_PASSWORD_RADIX) % PROGRESS_PASSWORD_RADIX;
+    buffer[3] =
+        (bits / PROGRESS_PASSWORD_RADIX / PROGRESS_PASSWORD_RADIX / PROGRESS_PASSWORD_RADIX) %
+        PROGRESS_PASSWORD_RADIX;
+    buffer[4] = ((u32)buffer[0] + buffer[2]) % PROGRESS_PASSWORD_RADIX;
+    buffer[5] = ((u32)buffer[1] + buffer[3]) % PROGRESS_PASSWORD_RADIX;
+    buffer[PROGRESS_PASSWORD_DIGITS] = 0;
+    for (i = 0; i < PROGRESS_PASSWORD_DIGITS; i++) {
+        buffer[i] = g_szProgressPasswordAlphabet[(u8)buffer[i]];
+    }
+}
+
 s32 DecodeProgressUnlockPassword(char *buffer) {
     s32 i;
     u32 index;

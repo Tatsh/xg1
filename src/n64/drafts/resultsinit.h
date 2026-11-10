@@ -82,8 +82,6 @@ extern s32 g_nPauseConfirmationSelection;
 void InsertRaceHighScoreAndPromptName(void);
 /** @ghidraAddress USA: 0x800660b8 */
 RaceProgressionStageCandidate *GetRaceModeConfigurationTable(s32 mode);
-/** @ghidraAddress USA: 0x800692d0 */
-void EncodeProgressUnlockPassword(char *buffer);
 /** @ghidraAddress USA: 0x80069080 */
 s32 HasRemainingRaceProgression(void);
 

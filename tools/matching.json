@@ -984,7 +984,8 @@
     "LoadProceduralTextureBillboard": "0x800b1768"
   },
   "src/n64/progresspassword.c": {
-    "DecodeProgressUnlockPassword": "0x800694a8"
+    "DecodeProgressUnlockPassword": "0x800694a8",
+    "EncodeProgressUnlockPassword": "0x800692d0"
   },
   "src/n64/racegraphicsbegin.c": {
     "BeginRaceGraphicsFrame": "0x8006da40"

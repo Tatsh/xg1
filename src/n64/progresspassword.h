@@ -19,6 +19,23 @@ enum {
 extern const char g_szProgressPasswordAlphabet[PROGRESS_PASSWORD_RADIX + 1];
 
 /**
+ * Encode live progression as six alphabet characters followed by a null byte.
+ * Pack twelve track unlock flags in index order, then second-series, third-series,
+ * and secret-racer unlock flags, treating each nonzero word as true. Append secret-racer
+ * level bits zero then one, reversing their order in the low two payload bits. Ignore
+ * higher level bits, track twelve, and other save fields. XOR the 17-bit payload with
+ * 0x7368 and emit four base-29 digits, least significant first. Digits four and five
+ * are (digit zero + digit two) and (digit one + digit three), respectively, modulo 29.
+ * Convert all six numeric digits through g_szProgressPasswordAlphabet. Save data is read
+ * without modification; bytes beyond the terminator are preserved.
+ * @param buffer At least seven writable bytes, disjoint from the alphabet and live save.
+ * A null pointer is invalid. Existing buffer contents are ignored.
+ * @pre Calls are serial with progression updates and save operations.
+ * @ghidraAddress USA: 0x800692d0
+ */
+void EncodeProgressUnlockPassword(char *buffer);
+
+/**
  * Decode a six-character password and replace the corresponding live progression state.
  * Normalise characters in order to numeric alphabet indices, accepting listed uppercase
  * characters and their lowercase ASCII letter equivalents. An invalid character stops
