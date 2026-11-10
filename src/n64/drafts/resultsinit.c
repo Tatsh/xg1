@@ -70,7 +70,7 @@ void InitializePostRaceResultsScreen(void *context) {
                 if (!(g_pPostRaceResults[index].racer->raceEventFlags & 1)) {
                     g_pPostRaceResults[index].awardedPoints++;
                 }
-                if (g_sRaceProgressionUnlocks.secondSeriesUnlocked) {
+                if (g_adRaceProgressionUnlocks.secondSeriesUnlocked) {
                     if (!(g_pPostRaceResults[index].racer->raceEventFlags & 2)) {
                         g_pPostRaceResults[index].awardedPoints++;
                     }
@@ -161,45 +161,46 @@ void InitializePostRaceResultsScreen(void *context) {
                         }
                         g_nPostRaceUnlockItem =
                             g_nMenuWorkerFrameCounter %
-                                (g_sRaceProgressionUnlocks.secretRacerLevel >= 3 ? cheatCount - 6 :
-                                                                                   cheatCount - 8) +
+                                (g_adRaceProgressionUnlocks.secretRacerLevel >= 3 ?
+                                     cheatCount - 6 :
+                                     cheatCount - 8) +
                             2;
                     } else {
                         if (g_sPhysicsRaceConfiguration.mode == 6) {
-                            g_sRaceProgressionUnlocks.secondSeriesUnlocked = 1;
+                            g_adRaceProgressionUnlocks.secondSeriesUnlocked = 1;
                             g_nPostRaceUnlockTextId = 198;
                             g_nPostRaceUnlockKind = 4;
                             g_nPostRaceUnlockItem = 0;
                         } else if (g_sPhysicsRaceConfiguration.mode == 7) {
-                            g_sRaceProgressionUnlocks.thirdSeriesUnlocked = 1;
+                            g_adRaceProgressionUnlocks.thirdSeriesUnlocked = 1;
                             g_nPostRaceUnlockTextId = 201;
                             g_nPostRaceUnlockKind = 4;
                             g_nPostRaceUnlockItem = 1;
                         } else if (g_sPhysicsRaceConfiguration.mode == 8) {
-                            if (!g_sRaceProgressionUnlocks.secretRacerUnlocked) {
-                                g_sRaceProgressionUnlocks.secretRacerUnlocked = 1;
+                            if (!g_adRaceProgressionUnlocks.secretRacerUnlocked) {
+                                g_adRaceProgressionUnlocks.secretRacerUnlocked = 1;
                                 g_nPostRaceUnlockKind = 1;
                             }
                             if (g_nRaceDifficulty >= 2) {
                                 if (index == 0) {
                                     if (g_adRankedPostRaceResults[0]
                                             ->profile->finishPlaceCounts[0] >= 12) {
-                                        if (g_sRaceProgressionUnlocks.secretRacerLevel < 3) {
-                                            g_sRaceProgressionUnlocks.secretRacerLevel = 3;
+                                        if (g_adRaceProgressionUnlocks.secretRacerLevel < 3) {
+                                            g_adRaceProgressionUnlocks.secretRacerLevel = 3;
                                             g_nPostRaceUnlockKind = 3;
                                         }
-                                    } else if (g_sRaceProgressionUnlocks.secretRacerLevel < 3) {
-                                        if (g_sRaceProgressionUnlocks.secretRacerLevel < 2) {
-                                            g_sRaceProgressionUnlocks.secretRacerLevel = 2;
+                                    } else if (g_adRaceProgressionUnlocks.secretRacerLevel < 3) {
+                                        if (g_adRaceProgressionUnlocks.secretRacerLevel < 2) {
+                                            g_adRaceProgressionUnlocks.secretRacerLevel = 2;
                                             g_nPostRaceUnlockKind = 2;
                                         }
                                         g_nPostRaceUnlockTextId = 200;
                                     }
                                 }
                             } else {
-                                if (g_sRaceProgressionUnlocks.secretRacerLevel <
+                                if (g_adRaceProgressionUnlocks.secretRacerLevel <
                                     g_nRaceDifficulty) {
-                                    g_sRaceProgressionUnlocks.secretRacerLevel = g_nRaceDifficulty;
+                                    g_adRaceProgressionUnlocks.secretRacerLevel = g_nRaceDifficulty;
                                 }
                                 g_nPostRaceUnlockTextId = 199;
                             }
@@ -209,7 +210,7 @@ void InitializePostRaceResultsScreen(void *context) {
                                 }
                                 g_nPostRaceUnlockItem =
                                     g_nMenuWorkerFrameCounter %
-                                        (g_sRaceProgressionUnlocks.secretRacerLevel >= 3 ?
+                                        (g_adRaceProgressionUnlocks.secretRacerLevel >= 3 ?
                                              cheatCount - 6 :
                                              cheatCount - 8) +
                                     2;

@@ -31,8 +31,13 @@ extern ResultsDriverProfilePrefixCandidate *g_adActiveRaceEntrantProfiles[];
 extern s32 g_anLiveRaceGridSlotMap[];
 /** @ghidraAddress USA: 0x80167c2c */
 extern s32 g_nRaceProgressionStageIndex;
-/** @ghidraAddress USA: 0x80167c08 */
-extern RaceProgressionUnlockCandidate g_sRaceProgressionUnlocks;
+/**
+ * Live second-series, third-series, and secret-racer unlocks, followed by the secret-racer level.
+ * Shares storage with GameSaveRuntimeCandidate::unlocks. Password decoding replaces all four
+ * words; progression completion can raise individual flags and the level from zero through three.
+ * @ghidraAddress USA: 0x80167c08
+ */
+extern RaceProgressionUnlockCandidate g_adRaceProgressionUnlocks;
 /** @ghidraAddress USA: 0x801682d4 */
 extern s32 g_nTournamentStageIndex;
 /** @ghidraAddress USA: 0x801682d8 */

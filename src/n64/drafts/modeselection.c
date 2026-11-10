@@ -49,9 +49,9 @@ void UpdateRaceModeSelectionMenu(MenuControllerInput *input, s32 active) {
         } else if ((u32)(selected - MODE_SELECTION_FIRST_MODE_ENTRY) < GAME_SAVE_MAX_RACE_MODE) {
             selected = g_adRaceModeSelectionMenuEntries[selected].value.index;
             if ((selected == GAME_SAVE_SECOND_PROGRESSION_MODE &&
-                 !g_sRaceProgressionUnlocks.secondSeriesUnlocked) ||
+                 !g_adRaceProgressionUnlocks.secondSeriesUnlocked) ||
                 (selected == GAME_SAVE_THIRD_PROGRESSION_MODE &&
-                 !g_sRaceProgressionUnlocks.thirdSeriesUnlocked)) {
+                 !g_adRaceProgressionUnlocks.thirdSeriesUnlocked)) {
                 g_szProgressPasswordEntryBuffer[0] = 0;
                 OpenTextEntryDialog(MODE_SELECTION_PASSWORD_PROMPT,
                                     MODE_SELECTION_PASSWORD_LENGTH,

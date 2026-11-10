@@ -41,6 +41,7 @@ balign
 ballisticcreate
 ballisticrender
 ballisticupdate
+bcdfghjklmnpqrstvwxz
 bcopy
 bdbi
 bdbibi
@@ -485,6 +486,7 @@ proceduralheat
 proceduralquadload
 proceduraltexture
 progbits
+progresspassword
 projectilecreate
 projectileformation
 projectilerender
