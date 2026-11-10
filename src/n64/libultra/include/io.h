@@ -104,15 +104,6 @@ s32 __osContRamRead(OSMesgQueue *queue, s32 channel, u16 address, u8 *buffer);
 /** @ghidraAddress USA: 0x8008b418 */
 s32 __osClearPage(OSPfs *pfs, s32 page, u8 *buffer, u8 bank);
 
-/** @ghidraAddress USA: 0x8008cdb0 */
-s32 __osPfsReleasePages(OSPfs *pfs,
-                        __OSInode *inode,
-                        u8 startPage,
-                        u16 *sum,
-                        u8 bank,
-                        __OSInodeUnit *lastPage,
-                        s32 releaseFirst);
-
 /** @ghidraAddress USA: 0x8008d8d0 */
 s32 osPfsFindFile(
     OSPfs *pfs, u16 companyCode, u32 gameCode, u8 *gameName, u8 *extensionName, s32 *fileNumber);

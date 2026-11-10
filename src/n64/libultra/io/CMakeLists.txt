@@ -3,6 +3,7 @@ target_link_libraries(xg1_n64_libultra_io PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_io)
 
 xg1_add_ido_sources(xg1_n64_libultra_io
+  pfsreleasepages.c
   pfsgetid.c
   pfsrepairid.c
   aidevicebusy.c

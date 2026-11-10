@@ -46,7 +46,8 @@ s32 osPfsDeleteFile(OSPfs *pfs, u16 companyCode, u32 gameCode, u8 *gameName, u8 
         if (result != 0) {
             return result;
         }
-        result = __osPfsReleasePages(pfs, &inode, startPage, &sum, bank, &lastPage, 1);
+        result = __osPfsReleasePages(
+            pfs, &inode, startPage, &sum, bank, &lastPage, PFS_RELEASE_FIRST_PAGE);
         if (result != 0) {
             return result;
         }

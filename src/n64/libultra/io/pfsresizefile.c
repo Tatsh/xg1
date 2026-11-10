@@ -1,5 +1,6 @@
 #include "io.h"
 #include "n64/libultra/include/pfsdeclarepage.h"
+#include "n64/libultra/include/pfsdeletefile.h"
 
 s32 osPfsReSizeFile(
     OSPfs *pfs, u16 companyCode, u32 gameCode, u8 *gameName, u8 *extensionName, s32 byteCount) {
@@ -205,8 +206,13 @@ s32 osPfsReSizeFile(
             } else {
                 page = nextPage;
                 for (bank = nextPage.inode_t.bank; bank < pfs->banks;) {
-                    result = __osPfsReleasePages(
-                        pfs, &inode, page.inode_t.page, &sum, bank, &releasedLastPage, 0);
+                    result = __osPfsReleasePages(pfs,
+                                                 &inode,
+                                                 page.inode_t.page,
+                                                 &sum,
+                                                 bank,
+                                                 &releasedLastPage,
+                                                 PFS_KEEP_FIRST_PAGE);
                     if (result != 0) {
                         return result;
                     }
