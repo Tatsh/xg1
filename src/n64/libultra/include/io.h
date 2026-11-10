@@ -314,7 +314,26 @@ typedef struct {
     u8 error;
 } OSContStatus;
 
-/** @ghidraAddress USA: 0x8008a890 */
+/**
+ * Initialise controller status and shared SI/EEPROM queues once per runtime.
+ * A nonzero initialisation latch returns zero without reading arguments or updating outputs.
+ * Otherwise set the latch before reading time. When elapsed cycles are below the half-second
+ * power-up threshold, create a local one-message queue, recompute the clock-derived threshold,
+ * and wait for a one-shot timer covering the unsigned difference. Query four controller ports
+ * with one PIF write and read, blocking for completion after each DMA even when starting it fails.
+ * Decode controller presence and status, reset the last command to status-query, create SI
+ * access, and initialise the single-message EEPROM timer queue. Errors do not clear the latch.
+ * @param queue Valid SI completion queue, unused when initialisation has already begun.
+ * @param presentMask Writable controller-presence byte for the first initialisation.
+ * @param status Writable array for the four controller status records on first initialisation.
+ * @return Zero for an existing latch; otherwise the read DMA start result. Write DMA, timer,
+ * and message receive results are ignored. Controller response errors appear in status records.
+ * @pre On first initialisation, timers and SI events are configured and completion messages
+ * eventually arrive. Shared controller PIF storage and output pointers satisfy their helpers'
+ * bounds. Initialisation runs without competing SI operations or concurrent initialisers.
+ * Clock multiplication and subtraction use unsigned 64-bit wrap; the rate is reread for the timer.
+ * @ghidraAddress USA: 0x8008a890
+ */
 s32 osContInit(OSMesgQueue *queue, u8 *presentMask, OSContStatus *status);
 
 /** @ghidraAddress USA: 0x8008aa88 */

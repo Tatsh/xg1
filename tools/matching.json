@@ -560,6 +560,9 @@
     "osContGetReadData": "0x8008a6f4",
     "osContStartReadData": "0x8008a630"
   },
+  "src/n64/libultra/io/controller.c": {
+    "osContInit": "0x8008a890"
+  },
   "src/n64/libultra/io/contstartquery.c": {
     "osContStartQuery": "0x8008a410"
   },

@@ -15,6 +15,7 @@ xg1_add_ido_sources(xg1_n64_libultra_io
   contreaddata.c
   contaddresscrc.c
   contgetinit.c
+  controller.c
   contpackrequest.c
   devmgr.c
   contdatacrc.c
