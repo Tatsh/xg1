@@ -97,12 +97,13 @@ typedef struct {
     u8 screenFlashColor[4];
     u8 unknownEffectState[4]; /* +0x6B8 */
     s32 transparency;
-    s32 aiWeaponCooldownFrames;                         /* +0x6c0 */
-    u8 unknownTail[0x24];                               /* +0x6c4 */
-    f32 modelHeightOffset[3];                           /* +0x6e8 */
-    s32 aiWeaponDelayFrames;                            /* +0x6f4 */
-    s32 controlMode;                                    /* +0x6f8 */
-    u8 unknownTravelTail[0xc];                          /* +0x6fc */
+    s32 aiWeaponCooldownFrames; /* +0x6c0 */
+    u8 unknownTail[0x24];       /* +0x6c4 */
+    f32 modelHeightOffset[3];   /* +0x6e8 */
+    s32 aiWeaponDelayFrames;    /* +0x6f4 */
+    s32 controlMode;            /* +0x6f8 */
+    u8 unknownTravelTail[8];    /* +0x6fc */
+    f32 damageScale; /*!< Incoming damage multiplier at 0x704, applied before health subtraction. */
     f32 primaryWeaponEnergyScale;                       /* +0x708 */
     f32 chaseLongitudinalCorrection;                    /* +0x70c, chase control mode */
     f32 chaseLateralCorrection;                         /* +0x710, chase control mode */

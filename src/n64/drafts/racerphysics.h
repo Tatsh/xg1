@@ -156,26 +156,27 @@ typedef struct RacerPhysicsStateCandidate {
     u8 screenFlashColor[4];
     f32 steeringDisruption; /* +0x6b8 */
     s32 transparency;
-    s32 aiWeaponCooldownFrames;        /* +0x6c0 */
-    s32 soundRacerIndex;               /* +0x6c4 */
-    s32 velocityInitialized;           /* +0x6c8 */
-    RacerCameraState *camera;          /* +0x6cc */
-    s32 finishMovementFlag;            /* +0x6d0 */
-    s32 racerContactFlag;              /* +0x6d4 */
-    s32 recoveryPortalFlag;            /* +0x6d8 */
-    s32 unrecoveredControlTail[1];     /*!< Reset-only word at 0x6dc; meaning unfinished. */
-    f32 travelPhase;                   /* +0x6e0 */
-    f32 travelPhaseStep;               /* +0x6e4 */
-    f32 modelHeightOffset[3];          /* +0x6e8 */
-    s32 aiWeaponDelayFrames;           /* +0x6f4 */
-    s32 controlMode;                   /* +0x6f8 */
-    u8 unrecoveredFinishState[0xc];    /* +0x6fc */
-    f32 primaryWeaponEnergyScale;      /* +0x708 */
-    f32 chaseLongitudinalCorrection;   /* +0x70c, chase control mode */
-    f32 chaseLateralCorrection;        /* +0x710, chase control mode */
-    s16 effectsInitialized;            /* +0x714 */
-    u8 unrecoveredChaseControlTail[2]; /* +0x716 */
-    s32 recoveryState;                 /* +0x718 */
+    s32 aiWeaponCooldownFrames;    /* +0x6c0 */
+    s32 soundRacerIndex;           /* +0x6c4 */
+    s32 velocityInitialized;       /* +0x6c8 */
+    RacerCameraState *camera;      /* +0x6cc */
+    s32 finishMovementFlag;        /* +0x6d0 */
+    s32 racerContactFlag;          /* +0x6d4 */
+    s32 recoveryPortalFlag;        /* +0x6d8 */
+    s32 unrecoveredControlTail[1]; /*!< Reset-only word at 0x6dc; meaning unfinished. */
+    f32 travelPhase;               /* +0x6e0 */
+    f32 travelPhaseStep;           /* +0x6e4 */
+    f32 modelHeightOffset[3];      /* +0x6e8 */
+    s32 aiWeaponDelayFrames;       /* +0x6f4 */
+    s32 controlMode;               /* +0x6f8 */
+    u8 unrecoveredFinishState[8];  /* +0x6fc */
+    f32 damageScale; /*!< Incoming damage multiplier at 0x704, applied before health subtraction. */
+    f32 primaryWeaponEnergyScale;                       /* +0x708 */
+    f32 chaseLongitudinalCorrection;                    /* +0x70c, chase control mode */
+    f32 chaseLateralCorrection;                         /* +0x710, chase control mode */
+    s16 effectsInitialized;                             /* +0x714 */
+    u8 unrecoveredChaseControlTail[2];                  /* +0x716 */
+    s32 recoveryState;                                  /* +0x718 */
     struct SixRacerChaseFormationState *chaseFormation; /* +0x71c */
     s32 chaseMemberIndex;                               /* +0x720 */
     CameraFacingSceneBillboard *raceMarkerBillboard;    /* +0x724 */

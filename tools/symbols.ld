@@ -324,6 +324,7 @@ g_szTrackPreviewTimeFormat = 0x8009E280;
 g_szTrackPreviewWideTimeFormat = 0x8009E28C;
 g_pSceneAnimationViewContext = 0x8017AE38;
 g_adScrollingTrackEffectSetup = 0x80110D50;
+g_adRacerImpactVehicleParameters = 0x801075B0;
 g_apfnPakOperationCallbacks = 0x8009759C;
 g_bControllerPakWorkerWaitingForOperation = 0x80097594;
 g_bControllerPakWorkerWaitingForNotification = 0x80097598;

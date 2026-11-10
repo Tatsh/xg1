@@ -114,6 +114,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   proceduralheat.c
   audioframetask.c
   randomdrift.c
+  impactinit.c
   uncompressedasset.c
   racerrankings.c
   racedifficultyitem.c

@@ -244,6 +244,7 @@ hudvertex
 hudweaponenergy
 idchecksum
 imms
+impactinit
 initchanstate
 initfrombank
 insns

@@ -1,6 +1,7 @@
 #ifndef XG1_N64_DRAFTS_RACERRESET_H
 #define XG1_N64_DRAFTS_RACERRESET_H
 
+#include "n64/impactinit.h"
 #include "racerphysics.h"
 
 /**
@@ -47,14 +48,6 @@ s32 CreateRacerContactEffect(RacerPhysicsStateCandidate *racer);
  */
 struct RacerWeaponControllerCandidate *
 CreateRacerWeaponController(RacerPhysicsStateCandidate *racer);
-
-/**
- * Allocate and initialise the racer impact scene effect; allocation failure omits the effect.
- * @param racer Racer with readable model state and lifetime extending through the effect.
- * @return Original constant 22, including allocation failure; the reset caller ignores it.
- * @ghidraAddress USA: 0x800b34a8
- */
-s32 CreateRacerImpactEffect(RacerPhysicsStateCandidate *racer);
 
 /**
  * Allocate the racer triangle-particle scene object and its particle storage.
