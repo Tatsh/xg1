@@ -200,6 +200,7 @@ fontlookup
 foxundermoon
 fpart
 fpcsr
+framebufferfold
 framebuffertiles
 framebuffertransition
 freeparam

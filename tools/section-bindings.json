@@ -29,6 +29,12 @@
       "size": 8
     }
   },
+  "src/n64/framebufferfold.c": {
+    ".rdata": {
+      "address": "0x8009e8f0",
+      "size": 64
+    }
+  },
   "src/n64/monitorcommands.c": {
     ".rdata": {
       "address": "0x8004c7b0",
