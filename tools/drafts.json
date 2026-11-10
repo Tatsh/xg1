@@ -89,6 +89,11 @@
     "function": "InitializeGameAudioRuntime",
     "rodata_address": "0x8004bce8"
   },
+  "src/n64/drafts/audiosnapshot.c": {
+    "address": "0x8005b7d8",
+    "function": "SnapshotRacerAudioMotion",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/ballisticcreate.c": {
     "address": "0x800d1c48",
     "function": "CreateBallisticRacerProjectile",

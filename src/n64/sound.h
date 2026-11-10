@@ -1,6 +1,7 @@
 #ifndef XG1_SOUND_H
 #define XG1_SOUND_H
 
+#include "n64/audiosnapshot.h"
 #include "ultratypes.h"
 
 /** @ghidraAddress USA: 0x80059218 */
@@ -119,9 +120,6 @@ void SetMusicMasterVolume(s32 volume);
 
 /** @ghidraAddress USA: 0x80059868 */
 void SetGeneralSoundEffectVolumeScale(s32 volume);
-
-/** @ghidraAddress USA: 0x8005b7d8 */
-void SnapshotRacerAudioMotion(void);
 
 /** @ghidraAddress USA: 0x80167bf4 */
 extern s32 g_nConfiguredSoundEffectVolume;
