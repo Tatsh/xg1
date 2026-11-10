@@ -14,6 +14,7 @@ target_link_libraries(xg1_common PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_common)
 
 if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(matrixrotate.c PROPERTIES COMPILE_OPTIONS "-O3")
   set_source_files_properties(
     bezierbuild.c
     PROPERTIES
@@ -36,5 +37,10 @@ endif()
 add_subdirectory(drafts)
 
 xg1_add_sn64_sources(xg1_common animationinit.c animationposition.c lzhufrebuild.c)
+xg1_add_sn64_sources(xg1_common matrixrotate.c FUNCTIONS
+  BuildXRotationMatrixDegrees
+  BuildYRotationMatrixDegrees
+  BuildZRotationMatrixDegrees
+  BuildClockwiseEulerZYXRotationMatrix)
 
 add_subdirectory(libultra)

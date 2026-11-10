@@ -173,7 +173,6 @@ envmixerparam
 epirawdma
 errck
 esbenp
-eulerrotation
 evtq
 evtqflush
 evtqnew

@@ -20,7 +20,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)       | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
 | [CalculateBezierControlPointFromBlendedTangents](src/common/drafts/beziertangent.c)   | `0x800f7784` | 98.52%              | 772            | 772            | No          |
 | [FormatWideTextFromByteFormatString](src/common/drafts/bytewideformat.c)              | `0x80063518` | 90.93%              | 776            | 772            | No          |
-| [BuildClockwiseEulerZYXRotationMatrix](src/common/drafts/eulerrotation.c)             | `0x8005493c` | 79.33%              | 476            | 464            | No          |
 | [BuildDirectionUpOrientationMatrixF](src/common/drafts/orientationmatrix.c)           | `0x800560bc` | 93.55%              | 992            | 1048           | No          |
 | [RasterizeAnimatedTriangleToTexture](src/common/drafts/triangleraster.c)              | `0x800f0ad8` | 98.44%              | 668            | 668            | No          |
 | [BuildViewRotationFromDirectionAndUp](src/common/drafts/viewrotation.c)               | `0x8005649c` | 91.79%              | 616            | 580            | No          |

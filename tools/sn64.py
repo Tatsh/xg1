@@ -1,4 +1,4 @@
-"""Compile a single-function C unit with SN GCC and ASN64."""
+"""Compile C units with SN GCC and ASN64."""
 
 import io
 import os
@@ -58,8 +58,56 @@ def frontend_command(arguments):
   return ROOT / f'.wiswa-ci/toolchains/sn64-{release}-probe', command
 
 
+def unit_function_metadata(binary, assembly, names):
+  """Size an explicitly listed unit as a complete, ordered partition of its text."""
+  if (len(names) < 2 or len(set(names)) != len(names)
+      or any(not re.fullmatch(r'[A-Za-z_]\w*', name) for name in names)):
+    raise ValueError('Expected distinct named unit procedures')
+  markers = re.findall(r'^\s*\.(ent|end)\s+(\w+)\s*$', assembly, re.MULTILINE)
+  if markers != [(kind, name) for name in names for kind in ('ent', 'end')]:
+    raise ValueError('Unit assembler boundaries differ from declared procedures')
+  if any(value != '2' for value in re.findall(r'^\s*\.align\s+(\S+)\s*$',
+                                             assembly, re.MULTILINE)):
+    raise ValueError('Unit procedures require four-byte assembler alignment')
+  elf = ELFFile(io.BytesIO(binary))
+  if (elf.elfclass != 32 or elf.little_endian or elf['e_machine'] != 'EM_MIPS'
+      or elf['e_type'] != 'ET_REL'):
+    raise ValueError('Expected big-endian MIPS ELF32')
+  text = elf.get_section_by_name('.text')
+  symbols = elf.get_section_by_name('.symtab')
+  procedures = [(index, symbol) for index, symbol in enumerate(symbols.iter_symbols())
+                if symbol['st_info']['type'] == 'STT_FUNC']
+  procedures.sort(key=lambda item: item[1]['st_value'])
+  if (not text['sh_size'] or text['sh_size'] % 4
+      or [symbol.name for _, symbol in procedures] != names
+      or procedures[0][1]['st_value'] != 0):
+    raise ValueError('Unit ELF procedures differ from complete declared text')
+  result = bytearray(binary)
+  for position, (index, symbol) in enumerate(procedures):
+    start = symbol['st_value']
+    end = (procedures[position + 1][1]['st_value'] if position + 1 < len(procedures)
+           else text['sh_size'])
+    if (symbol['st_size'] != 0 or not isinstance(symbol['st_shndx'], int)
+        or elf.get_section(symbol['st_shndx']).name != '.text'
+        or start % 4 or end % 4 or end <= start or end > text['sh_size']):
+      raise ValueError('Unit requires unsized, contiguous text procedures')
+    offset = symbols['sh_offset'] + index * symbols['sh_entsize']
+    struct.pack_into('>I', result, offset + 8, end - start)
+  updated = ELFFile(io.BytesIO(result))
+  for section in elf.iter_sections():
+    if section.name != '.symtab' and section['sh_type'] != 'SHT_NOBITS':
+      if section.data() != updated.get_section_by_name(section.name).data():
+        raise ValueError('Unit metadata update changed section bytes')
+  return bytes(result)
+
+
 def main():
   sn64, command = frontend_command(sys.argv[1:])
+  names = None
+  if command[:1] == ['--unit-functions']:
+    if len(command) < 3:
+      raise ValueError('Expected named unit procedures and a compiler command')
+    names, command = command[1].split(','), command[2:]
   if command.count('-o') != 1 or command.count('-c') != 1:
     raise ValueError('Expected one CMake C compilation command')
   output_index = command.index('-o') + 1
@@ -86,7 +134,9 @@ def main():
   converter = ROOT / '.wiswa-ci/toolchains/psyq-parser-probe/psyq-obj-parser'
   subprocess.run([str(converter), str(link_object), '-o', str(stem), '-b', '-n'],
                  cwd=ROOT, check=True, env=environment)
-  output.write_bytes(function_metadata(output.read_bytes(), (ROOT / assembly).read_text()))
+  binary, source = output.read_bytes(), (ROOT / assembly).read_text()
+  output.write_bytes(unit_function_metadata(binary, source, names)
+                     if names is not None else function_metadata(binary, source))
 
 
 if __name__ == '__main__':

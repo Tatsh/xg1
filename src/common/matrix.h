@@ -3,6 +3,70 @@
 
 #include "ultratypes.h"
 
+/** Build an X-axis rotation with no translation or scale.
+ * @param matrix Writable, float-aligned storage for sixteen floating-point elements.
+ * @param angle Rotation angle in degrees, converted using the negative-pi convention.
+ * @pre Angle and intermediate arithmetic are finite and within the trigonometric routines'
+ * supported range. Degree scaling rounds to float before multiplication by double negative pi.
+ * @ghidraAddress USA: 0x8005472c
+ */
+void BuildXRotationMatrixDegrees(f32 matrix[4][4], f32 angle);
+
+/** Build a Y-axis rotation with no translation or scale.
+ * @param matrix Writable, float-aligned storage for sixteen floating-point elements.
+ * @param angle Rotation angle in degrees, converted using the negative-pi convention.
+ * @pre Angle and intermediate arithmetic are finite and within the trigonometric routines'
+ * supported range. Degree scaling rounds to float before multiplication by double negative pi.
+ * @ghidraAddress USA: 0x800547dc
+ */
+void BuildYRotationMatrixDegrees(f32 matrix[4][4], f32 angle);
+
+/** Build a Z-axis rotation with no translation or scale.
+ * @param matrix Writable, float-aligned storage for sixteen floating-point elements.
+ * @param angle Rotation angle in degrees, converted using the negative-pi convention.
+ * @pre Angle and intermediate arithmetic are finite and within the trigonometric routines'
+ * supported range. Degree scaling rounds to float before multiplication by double negative pi.
+ * @ghidraAddress USA: 0x8005488c
+ */
+void BuildZRotationMatrixDegrees(f32 matrix[4][4], f32 angle);
+
+/** Reciprocal of 180 used in X rotation degree conversion.
+ * @ghidraAddress USA: 0x8004bc18
+ */
+extern const f32 g_flXRotationReciprocalHalfTurn;
+/** Negative pi used after the single-precision X rotation degree scaling.
+ * @ghidraAddress USA: 0x8004bc20
+ */
+extern const f64 g_dXRotationNegativePi;
+/** Unit value for the X rotation's unchanged axis and homogeneous element.
+ * @ghidraAddress USA: 0x8004bc28
+ */
+extern const f32 g_flXRotationIdentity;
+/** Reciprocal of 180 used in Y rotation degree conversion.
+ * @ghidraAddress USA: 0x8004bc2c
+ */
+extern const f32 g_flYRotationReciprocalHalfTurn;
+/** Negative pi used after the single-precision Y rotation degree scaling.
+ * @ghidraAddress USA: 0x8004bc30
+ */
+extern const f64 g_dYRotationNegativePi;
+/** Unit value for the Y rotation's unchanged axis and homogeneous element.
+ * @ghidraAddress USA: 0x8004bc38
+ */
+extern const f32 g_flYRotationIdentity;
+/** Reciprocal of 180 used in Z rotation degree conversion.
+ * @ghidraAddress USA: 0x8004bc3c
+ */
+extern const f32 g_flZRotationReciprocalHalfTurn;
+/** Negative pi used after the single-precision Z rotation degree scaling.
+ * @ghidraAddress USA: 0x8004bc40
+ */
+extern const f64 g_dZRotationNegativePi;
+/** Unit value for the Z rotation's unchanged axis and homogeneous element.
+ * @ghidraAddress USA: 0x8004bc48
+ */
+extern const f32 g_flZRotationIdentity;
+
 /** Reciprocal of 180, rounded to single precision before Euler degree conversion.
  * @ghidraAddress USA: 0x8004bc4c
  */

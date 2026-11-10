@@ -62,6 +62,12 @@
   "src/common/lzhufrebuild.c": {
     "RebuildLzhufTree": "0x80057428"
   },
+  "src/common/matrixrotate.c": {
+    "BuildClockwiseEulerZYXRotationMatrix": "0x8005493c",
+    "BuildXRotationMatrixDegrees": "0x8005472c",
+    "BuildYRotationMatrixDegrees": "0x800547dc",
+    "BuildZRotationMatrixDegrees": "0x8005488c"
+  },
   "src/common/memfill.c": {
     "FillMemoryWithByte_8005DC08": "0x8005dc08",
     "FillMemoryWithByte_8005DC2C": "0x8005dc2c",
@@ -814,11 +820,6 @@
   },
   "src/n64/matrixpack.c": {
     "PackFloatMatrixToRspFixed": "0x80055644"
-  },
-  "src/n64/matrixrotate.c": {
-    "BuildXRotationMatrixDegrees": "0x8005472c",
-    "BuildYRotationMatrixDegrees": "0x800547dc",
-    "BuildZRotationMatrixDegrees": "0x8005488c"
   },
   "src/n64/matrixtranslate.c": {
     "CopyMatrixWithAddedTranslation": "0x80054b64"

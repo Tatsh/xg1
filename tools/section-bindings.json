@@ -5,6 +5,12 @@
       "size": 32
     }
   },
+  "src/common/matrixrotate.c": {
+    ".rdata": {
+      "address": "0x8004bc18",
+      "size": 68
+    }
+  },
   "src/n64/animatedemitter.c": {
     ".rdata": {
       "address": "0x8009ecd8",

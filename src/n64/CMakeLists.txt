@@ -22,7 +22,6 @@ add_library(xg1_n64 STATIC
   lzhuf.c
   lzss.c
   matrix.c
-  matrixrotate.c
   matrixtranslate.c
   memory.c
   menu.c
@@ -118,10 +117,6 @@ if(CMAKE_CROSSCOMPILING)
     matrixtranslate.c
     PROPERTIES
       COMPILE_OPTIONS "-fno-schedule-insns;-Wa,-O2")
-  set_source_files_properties(
-    matrixrotate.c
-    PROPERTIES
-      COMPILE_OPTIONS "-Wa,-O00")
   set_source_files_properties(
     mfs.c
     PROPERTIES

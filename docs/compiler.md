@@ -132,10 +132,22 @@ ASN64 2.56 uses four-byte alignment. With the preview's wave expressions as C li
 ASN64 2.72 reproduces the first 144 bytes of its original mixed float and double pool.
 Two extra rotation literals and the final float placement remain unfinished. The alignment
 comparison supports the assembler selection but does not establish the original vendor release.
-The converter preserves function types and relocations but omits function sizes. The launcher
-restores the sole function's size from its complete text extent after checking the assembler's
-entry and end directives. Only the size field changes; instructions, data, and relocations remain
-byte-identical. Exact byte comparison checks the full function and its jump boundaries.
+The converter preserves function types and relocations but omits function sizes. By default,
+the launcher requires one function and restores its size from its complete text extent after
+checking the assembler's entry and end directives. A compilation unit with several functions
+requires an explicit ordered `FUNCTIONS` list in `xg1_add_sn64_sources`. Every assembler entry/end
+pair and ELF function must agree with the list. Procedure boundaries must partition all text
+from offset zero, with four-byte alignment. Only symbol size fields change; instructions, data,
+and relocations remain byte-identical. Normal matching checks every original procedure boundary
+and byte. Existing single-function acceptance remains unchanged.
+
+The four-function [rotation unit](../src/common/matrixrotate.c) matches all 1,004 instruction bytes
+and its complete 68-byte read-only section at `0x8004bc18` with build `0001`, ASN64 2.72, `-O3`,
+`-mcpu=4000`, and `-fforce-addr`. X, Y, and Z axis builders each occupy 176 bytes; Euler composition
+occupies 476 bytes. Ordinary calls to the three axis builders are automatically inlined into
+Euler composition. The standalone Euler draft scored 79.33%; recovering the shared compilation
+unit also reproduces register allocation, stack size, store order, and all four literal sets.
+Mathematical literals generate the original alignment gap without explicit padding or data copies.
 
 Private C for `RenderRacerWeaponController` was compiled and assembled with both SN builds.
 Build `0006` with external scalar declarations produced 32,024 instruction bytes against
