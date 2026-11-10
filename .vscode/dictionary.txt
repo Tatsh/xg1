@@ -87,6 +87,7 @@ contgetquery
 continuoussound
 contpackrequest
 contramread
+contramwrite
 contreaddata
 contrfail
 controllerpak

@@ -131,8 +131,40 @@ s32 osPfsFreeBlocks(OSPfs *pfs, s32 *bytes);
 s32 osPfsReSizeFile(
     OSPfs *pfs, u16 companyCode, u32 gameCode, u8 *gameName, u8 *extensionName, s32 byteCount);
 
-/** @ghidraAddress USA: 0x8008b4e0 */
+/**
+ * Write one Controller Pak block with exclusive access through the shared SI token.
+ * Silently accept writes to protected blocks one through six without sending a command unless
+ * force equals PFS_ID_WRITE_FORCE. Block zero and blocks at or above PFS_LABEL_AREA are writable.
+ * Pack and send one write request, then read up to four responses without resending the request.
+ * Copy each response locally before checking channel errors and comparing its CRC with the
+ * current caller buffer. A channel error returns PFS_ERR_NOPACK. A CRC mismatch queries Pak
+ * status; nonzero status returns immediately, while zero status retries with PFS_ERR_CONTRFAIL.
+ * Ignore DMA submission and completion-message errors. Release SI access on every acquired path.
+ * @param queue Initialised SI completion queue with eventual DMA notifications.
+ * @param channel Controller port index, zero through three.
+ * @param address Sixteen-bit Pak block address forwarded unchanged to the command packer.
+ * @param buffer Readable BLOCKSIZE-byte payload, sampled by the packer and each CRC check.
+ * @param force Only PFS_ID_WRITE_FORCE permits writes to protected identity blocks.
+ * @return Zero for a valid response or a protected-block no-op, PFS_ERR_NOPACK for a channel
+ * error, a nonzero status-query result, or PFS_ERR_CONTRFAIL after four CRC failures.
+ * @pre Shared PIF state and SI services are initialised. Queue and payload remain accessible
+ * throughout an active request. Protected-block no-ops do not access queue, buffer, or SI state.
+ * @ghidraAddress USA: 0x8008b4e0
+ */
 s32 __osContRamWrite(OSMesgQueue *queue, s32 channel, u16 address, u8 *buffer, s32 force);
+
+/**
+ * Build the shared PIF packet for a Controller Pak block write.
+ * Clear all sixteen packet words, set command execution, and insert channel skip bytes followed
+ * by a write command with transmit count 35, receive count one, address CRC, and the payload.
+ * Finish the forty-byte command record with a PIF terminator; natural record padding is copied.
+ * @param channel Controller port index, zero through three.
+ * @param address Sixteen-bit block address shifted five bits and combined with its address CRC.
+ * @param buffer Readable BLOCKSIZE-byte source copied into the command record.
+ * @pre Caller has exclusive SI access. Shared PIF packet is writable and disjoint from buffer.
+ * @ghidraAddress USA: 0x8008b6e4
+ */
+void __osPackRamWriteData(s32 channel, u16 address, u8 *buffer);
 
 /* Address CRC uses x^5 + x^4 + x^2 + 1. */
 enum { CONT_ADDRESS_BITS = 11, CONT_ADDRESS_CRC_BITS = 5, CONT_ADDRESS_CRC_POLYNOMIAL = 0x15 };
@@ -233,6 +265,8 @@ extern u8 g_bControllerChannelCount;
 #define CONT_CMD_READ_BUTTON_RX 4
 /** Controller accessory-memory read command. */
 #define CONT_CMD_READ_MEMPACK 2
+/** PIF command for writing one accessory-memory block. */
+#define CONT_CMD_WRITE_MEMPACK 3
 #define CONT_CMD_NOP 0xFF
 #define CONT_CMD_END 0xFE
 #define CONT_CMD_EXE 1

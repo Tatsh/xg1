@@ -549,6 +549,9 @@
   "src/n64/libultra/io/contramread.c": {
     "__osContRamRead": "0x8008c740"
   },
+  "src/n64/libultra/io/contramwrite.c": {
+    "__osContRamWrite": "0x8008b4e0"
+  },
   "src/n64/libultra/io/contreaddata.c": {
     "__osPackReadData": "0x8008a79c",
     "osContGetReadData": "0x8008a6f4",
