@@ -1,5 +1,7 @@
 #include "raceworker.h"
 
+#include "n64/scheduledanimationupdate.h"
+
 void RunRaceSimulationWorkerThread(void *argument) {
     OSContPad neutralInput;
     OSMesg message;

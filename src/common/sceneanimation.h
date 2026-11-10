@@ -9,9 +9,6 @@ void LoadMenuSceneAnimation(u32 resourceIndex);
 typedef struct SceneAnimationState SceneAnimationState;
 typedef struct SceneAnimationData SceneAnimationData;
 
-/** @ghidraAddress USA: 0x800fb9f0 */
-void UpdateScheduledSceneAnimationSequences(void);
-
 /* shortcut: fixed header only, extend before allocating, copying, or traversing slots. */
 struct SceneAnimationState {
     SceneAnimationData *data;

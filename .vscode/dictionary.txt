@@ -623,6 +623,7 @@ sceneobjectload
 sceneplaylist
 sceneplaylistrelease
 scheduledanimationload
+scheduledanimationupdate
 schemafile
 scorepickup
 scorepickupinit

@@ -189,6 +189,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadSceneParticleEmitter](src/n64/drafts/sceneemitterload.c)                         | `0x800b2508` | 100.00%             | 752            | 752            | Yes         |
 | [LoadSceneObjectStream](src/n64/drafts/sceneobjectload.c)                             | `0x8009f310` | 100.00%             | 800            | 800            | Yes         |
 | [LoadScheduledSceneAnimationSequences](src/n64/drafts/scheduledanimationload.c)       | `0x800fb668` | 100.00%             | 904            | 904            | Yes         |
+| [UpdateScheduledSceneAnimationSequences](src/n64/drafts/scheduledanimationupdate.c)   | `0x800fb9f0` | 93.54%              | 480            | 476            | No          |
 | [InitializeScorePickupPlacement](src/n64/drafts/scorepickupinit.c)                    | `0x801045e8` | 94.19%              | 516            | 508            | No          |
 | [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                          | `0x80104b48` | 96.86%              | 1892           | 1900           | No          |
 | [ExportMaskedBlurScreenshotTga](src/n64/drafts/screenshot.c)                          | `0x8006a3d8` | 91.83%              | 712            | 712            | No          |
