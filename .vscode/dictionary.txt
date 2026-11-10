@@ -182,6 +182,7 @@ filternew
 fixedorientation
 fixedslider
 followcamera
+fontbatchqueue
 fontheight
 fontlookup
 foxundermoon

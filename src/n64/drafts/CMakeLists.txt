@@ -3,6 +3,8 @@ target_link_libraries(xg1_n64_drafts PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_drafts)
 
 if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(fontbatchqueue.c PROPERTIES
+    COMPILE_OPTIONS "-fno-expensive-optimizations")
   set_source_files_properties(romdmabuffered.c PROPERTIES
     COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
   set_source_files_properties(vehiclepreviewsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -107,6 +109,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_sn64_sources(xg1_n64_drafts
+  fontbatchqueue.c
   romdmabuffered.c
   audiosnapshot.c
   trackpickupspawn.c

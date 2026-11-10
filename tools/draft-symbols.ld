@@ -1,4 +1,10 @@
 PROVIDE(g_szLapTimePopupFormat = 0x8009caa8);
+PROVIDE(g_dwLastQueuedGlyphColor = 0x8015c8e4);
+PROVIDE(g_nLastQueuedGlyphColorIndex = 0x8015c8e8);
+PROVIDE(g_wNextQueuedTextGlyphIndex = 0x8015c8f4);
+PROVIDE(g_wQueuedTextGlyphGroupCount = 0x8015c8fc);
+PROVIDE(g_adQueuedTextGlyphColors = 0x8015c900);
+PROVIDE(g_wQueuedTextGlyphColorCount = 0x8015c940);
 PROVIDE(g_dLapTimePopupFadeScale = 0x8009cab0);
 PROVIDE(g_adAudioRacerSnapshots = 0x8015bb18);
 PROVIDE(g_anRacerSoundListeners = 0x8015bfb8);

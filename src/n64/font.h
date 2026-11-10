@@ -206,29 +206,79 @@ extern s32 g_nFontQuadVertexDepth;
  */
 void FlushFontGlyphBatch(Gfx **displayList);
 
-/**
- * Queue one positioned glyph for deferred drawing, or accept a culled glyph without storage.
- * Buffer limits are 1,024 glyphs, 64 bitmap/scale groups, and sixteen colours.
- * @param[in] glyph Nonnull relocated glyph bitmap descriptor.
+/** Deferred glyph storage limits, link encoding, and coarse culling dimensions. */
+enum {
+    FONT_BATCH_GLYPH_CAPACITY = 1024, /*!< Record slots, including terminator slot zero. */
+    FONT_BATCH_GROUP_CAPACITY = 64,   /*!< Distinct bitmap-descriptor and scale pairs. */
+    FONT_BATCH_COLOR_CAPACITY = 16,   /*!< Distinct packed ARGB colours per batch. */
+    FONT_BATCH_LINK_SHIFT = 4,        /*!< Low colour-index bits below the previous-record link. */
+    FONT_BATCH_COLOR_MASK = 0x000f,   /*!< Palette-index bits in a glyph record. */
+    FONT_BATCH_LINK_MASK = 0xfff0,    /*!< Previous-record link bits in a glyph record. */
+    FONT_BATCH_LIST_END = 0,          /*!< Empty group or end of a linked glyph list. */
+    FONT_BATCH_CULL_WIDTH = 320,      /*!< Horizontal unit for the coarse queue acceptance box. */
+    FONT_BATCH_CULL_HEIGHT = 240      /*!< Vertical unit for the coarse queue acceptance box. */
+};
+
+/** Most recently resolved deferred glyph colour, compared only when its cached index is valid.
+ * @ghidraAddress USA: 0x8015c8e4
+ */
+extern u32 g_dwLastQueuedGlyphColor;
+/** Cached deferred colour-table index; a negative value requires a palette search.
+ * Valid cached indices are below FONT_BATCH_COLOR_CAPACITY and identify the cached colour.
+ * @ghidraAddress USA: 0x8015c8e8
+ */
+extern s32 g_nLastQueuedGlyphColorIndex;
+/** Next unused record index, initialised to one because zero terminates glyph lists.
+ * FONT_BATCH_GLYPH_CAPACITY denotes a full queue; the counter is not a live-record count.
+ * @ghidraAddress USA: 0x8015c8f4
+ */
+extern u16 g_wNextQueuedTextGlyphIndex;
+/** Number of valid bitmap/scale groups, from zero through FONT_BATCH_GROUP_CAPACITY.
+ * @ghidraAddress USA: 0x8015c8fc
+ */
+extern u16 g_wQueuedTextGlyphGroupCount;
+/** Deferred glyph palette; searches examine g_wQueuedTextGlyphColorCount entries.
+ * A matching cached colour can reuse an entry beyond the search count after a flush.
+ * @ghidraAddress USA: 0x8015c900
+ */
+extern u32 g_adQueuedTextGlyphColors[FONT_BATCH_COLOR_CAPACITY];
+/** Number of valid palette entries, from zero through FONT_BATCH_COLOR_CAPACITY.
+ * @ghidraAddress USA: 0x8015c940
+ */
+extern u16 g_wQueuedTextGlyphColorCount;
+
+/** Queue a positioned glyph, or accept an out-of-box glyph without consuming storage.
+ * Accept positions from -320 through 640 horizontally and -240 through 480 vertically,
+ * including the boundaries. Culling precedes every capacity check and does not change the queue.
+ * Resolve the colour cache or search/add a palette entry, then search/add a bitmap/scale group.
+ * Prepend a six-byte record to the group's list. Bits 15 through four link the previous record;
+ * bits three through zero select the palette colour. Record zero terminates every list.
+ * A full group table can reject a glyph after its new colour and cache have been published.
+ * @param[in] glyph Descriptor identity used as a group key; the descriptor is not dereferenced.
+ * A glyph retained for later rendering must identify a valid relocated bitmap descriptor.
  * @param[in] scaleFixed16 Glyph scale in unsigned 16.16 fixed point.
- * @param[in] x Horizontal drawing coordinate in pixels.
- * @param[in] y Vertical drawing coordinate in pixels.
+ * @param[in] x Signed 16-bit horizontal drawing coordinate in pixels.
+ * @param[in] y Signed 16-bit vertical drawing coordinate in pixels.
  * @param[in] color Packed ARGB glyph colour.
- * @return Nonzero if queued or culled, zero if a required queue resource is full.
+ * @return One if queued or culled; zero if record, colour, or group capacity prevents queuing.
+ * @pre Live queues start at record index one and use complete allocated record/group arrays.
+ * Counts, links, and cache entries are consistent with the palette and group contents. Shared
+ * state, descriptors, and queue storage are disjoint and accessed serially. Culled calls do not
+ * require queue storage or a valid descriptor.
  * @ghidraAddress USA: 0x80062940
  */
 s32 QueueDeferredFontGlyph(FontGlyphCandidate *glyph, u32 scaleFixed16, s16 x, s16 y, u32 color);
 
 /** One positioned glyph record in the deferred drawing queue. */
 typedef struct {
-    u16 nextAndColorIndex; /*!< Packed glyph-queue link and colour palette index. */
+    u16 nextAndColorIndex; /*!< Previous record in bits 15..4; colour index in bits 3..0. */
     s16 x;                 /*!< Horizontal drawing coordinate in pixels. */
     s16 y;                 /*!< Vertical drawing coordinate in pixels. */
 } FontGlyphRecord;
 
 /** Deferred glyph group sharing a bitmap descriptor and scale. */
 typedef struct {
-    u32 firstGlyphIndex;       /*!< First queued glyph record for this group. */
+    u32 firstGlyphIndex;       /*!< Newest queued record, or zero for an empty list. */
     u32 scaleFixed16;          /*!< Shared glyph scale in unsigned 16.16 fixed point. */
     FontGlyphCandidate *glyph; /*!< Glyph bitmap descriptor shared by the group. */
 } FontGlyphGroup;
