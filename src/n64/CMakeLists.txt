@@ -158,6 +158,7 @@ xg1_add_sn64_sources(xg1_n64
   pakdialogframe.c
   pakfilebackdrop.c
   nestedpakdialog.c
+  pakoperationui.c
   pakdialogrender.c
   orientedquad.c
   triangleparticles.c

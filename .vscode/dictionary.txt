@@ -415,6 +415,7 @@ pakfilemanagerinit
 pakfilemanagerrender
 pakfilerow
 paklist
+pakoperationui
 pakport
 pakread
 paks

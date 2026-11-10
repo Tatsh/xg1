@@ -922,6 +922,9 @@
   "src/n64/pakfilemanagerinit.c": {
     "InitializeControllerPakFileManagerScreen": "0x80074048"
   },
+  "src/n64/pakoperationui.c": {
+    "UpdateControllerPakOperationUi": "0x80070954"
+  },
   "src/n64/pakscan.c": {
     "ScanControllerPakPorts": "0x80071f68"
   },
