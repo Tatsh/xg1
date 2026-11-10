@@ -401,6 +401,7 @@ pakdelete
 pakdialogframe
 pakdialogrender
 pakdispatcher
+pakfilebackdrop
 pakfilemanager
 pakfilemanagerinit
 pakfilemanagerrender

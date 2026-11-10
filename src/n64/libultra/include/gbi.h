@@ -798,6 +798,8 @@ typedef struct {
 #define G_CD_NOISE (2U << G_MDSFT_RGBDITHER)
 #define G_CD_DISABLE (3U << G_MDSFT_RGBDITHER)
 #define G_MDSFT_ALPHADITHER 4
+/** Select the inverted alpha-dither pattern in an RDP alpha-dither command. */
+#define G_AD_NOTPATTERN (1U << G_MDSFT_ALPHADITHER)
 #define G_AD_NOISE (2U << G_MDSFT_ALPHADITHER)
 #define G_MDSFT_ZSRCSEL 2
 #define G_ZS_PIXEL (0U << G_MDSFT_ZSRCSEL)

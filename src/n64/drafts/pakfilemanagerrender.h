@@ -3,6 +3,7 @@
 
 #include "n64/drafts/pakfilemanager.h"
 #include "n64/drafts/paklist.h"
+#include "n64/pakfilebackdrop.h"
 
 /** File-manager title and capacity-label placement in screen pixels. */
 enum {
@@ -44,14 +45,6 @@ extern const char g_szPakFilePanelSeparator[];
  * @ghidraAddress USA: 0x8004c760
  */
 extern const char g_szPakFilePanelRequiredFormat[];
-
-/**
- * Draw the original file-manager panel backdrop with the supplied fade opacity.
- * @param opacity Panel fade in the range zero through 255.
- * @pre Graphics state and command storage are initialised for the panel's draw calls.
- * @ghidraAddress USA: 0x80073800
- */
-void DrawControllerPakFileManagerBackdrop(s32 opacity);
 
 /**
  * Render the Pak title, directory widgets, available notes, and optional required notes.
