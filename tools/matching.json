@@ -1195,6 +1195,9 @@
     "RefreshTournamentRosterMenuSelection": "0x800f47ac",
     "ReleaseTournamentBracketScreen": "0x800f3680"
   },
+  "src/n64/tournamentbranch.c": {
+    "ResolveTournamentMatchBranches": "0x800f236c"
+  },
   "src/n64/trackflashupdate.c": {
     "UpdateIntermittentTrackFlash": "0x80100a6c"
   },

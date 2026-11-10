@@ -415,7 +415,6 @@ g_szTournamentHistoryMissingOpponent = 0x8009E7D0;
 g_szTournamentHistoryRoundFormat = 0x8009E8D4;
 g_szTournamentHistoryTitleFormat = 0x8009E8D8;
 RenderTournamentBracketBackgroundModel = 0x800F42E4;
-ResolveTournamentMatchBranches = 0x800F236C;
 RemoveEliminatedTournamentEntrants = 0x800F253C;
 g_nTournamentRosterEditAction = 0x8017AC00;
 g_adTournamentEntrantProfiles = 0x801682E0;

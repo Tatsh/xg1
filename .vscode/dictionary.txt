@@ -821,6 +821,7 @@ tlnext
 tlut
 topleftwipe
 tournamentbracket
+tournamentbranch
 tournamentresults
 tournamentroster
 tournamentrosterrender

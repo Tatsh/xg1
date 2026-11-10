@@ -7,7 +7,7 @@
 /** Tournament tree dimensions and entrant-count thresholds. */
 enum {
     BRACKET_SUBTREE_LEAVES = TOURNAMENT_MAX_ENTRANTS / 2, /*!< Maximum leaves below one branch. */
-    BRACKET_SUBTREE_MAX_DEPTH = 3,   /*!< Depth of the sixteen-entrant final. */
+    BRACKET_SUBTREE_MAX_DEPTH = TOURNAMENT_BRACKET_MAX_DEPTH, /*!< Depth of the final. */
     BRACKET_SUBTREE_SMALL_LIMIT = 5, /*!< Exclusive entrant limit for scale 1.5. */
     BRACKET_SUBTREE_MEDIUM_LIMIT = 9 /*!< Exclusive entrant limit for scale 1.25. */
 };

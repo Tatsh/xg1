@@ -16,7 +16,10 @@ extern MenuScreenDescriptor g_sTournamentRosterScreen;
 #define TOURNAMENT_MAX_ENTRANTS 16
 
 /** Sentinel for a bracket node without a match. */
-enum { TOURNAMENT_MATCH_NONE = -1 /*!< The node represents an entrant rather than a match. */ };
+enum {
+    TOURNAMENT_MATCH_NONE = -1,      /*!< The node represents an entrant rather than a match. */
+    TOURNAMENT_BRACKET_MAX_DEPTH = 3 /*!< Depth of the sixteen-entrant final. */
+};
 
 /**
  * Append the leaf entrants below a tournament bracket node in traversal order.
@@ -29,6 +32,34 @@ enum { TOURNAMENT_MATCH_NONE = -1 /*!< The node represents an entrant rather tha
  */
 void CollectTournamentBracketLeafEntrants(
     s32 entrantCount, s32 node, s32 *count, s32 *entrants, s32 *match);
+
+/** Resolve both child branches of a tournament match and their relative round.
+ * A child below entrantCount is a leaf; append its index and report no child match.
+ * Other children recurse through the bracket leaf collector in left-to-right order.
+ * The round is the difference between the current match's remaining depth and
+ * the minimum depth supported by entrantCount.
+ * @param entrantCount Number of entrants in the tournament bracket.
+ * @param match Zero-based match index to resolve.
+ * @param leftMatch Optional output for the left child match index, or -1 for a leaf.
+ * @param leftCount Nonnull output count for leftEntrants, reset to zero.
+ * @param leftEntrants Writable array for left-branch leaf indices.
+ * @param rightMatch Optional output for the right child match index, or -1 for a leaf.
+ * @param rightCount Nonnull output count for rightEntrants, reset to zero.
+ * @param rightEntrants Writable array for right-branch leaf indices.
+ * @param round Nonnull output relative bracket round.
+ * @pre Match and entrantCount describe a valid bracket. Entrant arrays have enough
+ * space for all leaves beneath the selected branch and do not overlap counts.
+ * @ghidraAddress USA: 0x800f236c
+ */
+void ResolveTournamentMatchBranches(s32 entrantCount,
+                                    s32 match,
+                                    s32 *leftMatch,
+                                    s32 *leftCount,
+                                    s32 *leftEntrants,
+                                    s32 *rightMatch,
+                                    s32 *rightCount,
+                                    s32 *rightEntrants,
+                                    s32 *round);
 
 /** Main-menu entry indices used by roster editing. */
 enum {

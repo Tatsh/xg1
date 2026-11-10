@@ -30,17 +30,6 @@ extern const char g_szTournamentHistoryRoundFormat[];
 /** @ghidraAddress USA: 0x8009e8d8 */
 extern const char g_szTournamentHistoryTitleFormat[];
 
-/** @ghidraAddress USA: 0x800f236c */
-void ResolveTournamentMatchBranches(s32 entrantCount,
-                                    s32 match,
-                                    s32 *leftMatch,
-                                    s32 *leftCount,
-                                    s32 *leftEntrants,
-                                    s32 *rightMatch,
-                                    s32 *rightCount,
-                                    s32 *rightEntrants,
-                                    s32 *round);
-
 /** @ghidraAddress USA: 0x800f253c */
 void RemoveEliminatedTournamentEntrants(s32 *count, s32 *entrants, s32 match);
 
