@@ -76,8 +76,22 @@ void RenderSceneAnimationSpinningMesh(SceneAnimationSlot *slot);
  * @ghidraAddress USA: 0x800f8018
  */
 void RenderAnimatedCameraFacingBillboard(SceneAnimationSlot *slot);
-/** Render an eight-particle emitter in the selected ordering pass.
+/**
+ * Copy animation fields, catch up simulation, and submit an eight-particle emitter.
+ * Position negates XYZ and exchanges Y/Z. Direction doubles forward in double precision and
+ * exchanges Y/Z without negation. Scale Y receives slot scale; X/Z additionally multiply the
+ * kind byte divided by 128 in double precision before float conversion. RGB copies directly.
+ * Each update increments the slot tick; a remaining lag greater than five jumps to the current
+ * simulation tick. The bound pointer, callbacks, counter, and current tick are reread after
+ * updates. Render once with detached allocation set to one, then reset that flag to zero.
+ * Append origin-projection load, the current bound object's deferred list, and full
+ * view-projection load after rendering, observing renderer changes to shared graphics state.
  * @param slot Writable complete kind-40 slot with valid bound emitter resources.
+ * @pre Slot, complete emitter, callback targets, camera, matrices, and command storage remain
+ * valid and disjoint as required by callbacks. Converted doubles fit float. Callbacks terminate
+ * catch-up and preserve valid pointers. Tick arithmetic wraps as 32-bit words before signed
+ * comparisons. Graphics command storage has room for three commands after the render callback.
+ * Existing unresolved scene and emitter fields remain unfinished.
  * @ghidraAddress USA: 0x800f8194
  */
 void RenderAnimatedEightParticleEmitter(SceneAnimationSlot *slot);

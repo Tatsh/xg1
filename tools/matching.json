@@ -99,6 +99,9 @@
     "SubstituteThreeWideStringArguments": "0x8005da50",
     "SubstituteTwoWideStringArguments": "0x8005da30"
   },
+  "src/n64/animatedemitter.c": {
+    "RenderAnimatedEightParticleEmitter": "0x800f8194"
+  },
   "src/n64/animationlighting.c": {
     "ApplySceneAnimationLighting": "0x800f8a84"
   },

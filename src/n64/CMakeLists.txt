@@ -150,6 +150,7 @@ xg1_add_sn64_sources(xg1_n64
   playlistoverlay.c
   animationtransform.c
   animationlighting.c
+  animatedemitter.c
   trackselectionrender.c
   scenebillboard.c
   articulatedmounts.c

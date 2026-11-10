@@ -1,4 +1,10 @@
 {
+  "src/n64/animatedemitter.c": {
+    ".rdata": {
+      "address": "0x8009ecd8",
+      "size": 8
+    }
+  },
   "src/n64/animationtransform.c": {
     ".rdata": {
       "address": "0x8009ed30",
