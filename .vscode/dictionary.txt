@@ -837,6 +837,7 @@ wavetable
 wavingartwork
 wavingoscillators
 wavingpanelmesh
+wavingpanelsilhouette
 weaponcontroller
 weaponcontrols
 weapondisplacement

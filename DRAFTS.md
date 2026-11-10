@@ -250,6 +250,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderVisibleSceneObjects](src/n64/drafts/visiblescene.c)                            | `0x8009f690` | 99.50%              | 1320           | 1320           | No          |
 | [UpdateWavingPanelOscillators](src/n64/drafts/wavingoscillators.c)                    | `0x800fcb88` | 92.24%              | 1028           | 1032           | No          |
 | [RenderWavingPanelMesh](src/n64/drafts/wavingpanelmesh.c)                             | `0x800fcf8c` | 92.13%              | 1792           | 1772           | No          |
+| [DrawWavingPanelSilhouette](src/n64/drafts/wavingpanelsilhouette.c)                   | `0x800fd68c` | 90.98%              | 508            | 504            | No          |
 | [ProcessRacerWeaponControls](src/n64/drafts/weaponcontrols.c)                         | `0x800b6320` | 95.88%              | 1904           | 1904           | No          |
 | [UpdateRacerWeaponProjectile](src/n64/drafts/weaponprojectile.c)                      | `0x800c5180` | 90.75%              | 3612           | 3572           | No          |
 | [RenderRacerWeaponController](src/n64/drafts/weaponrender.c)                          | `0x800c93a4` | 90.14%              | 32436          | 32616          | No          |
