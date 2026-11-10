@@ -74,8 +74,22 @@ s32 GetNextTrackPathNode(TrackPathNodeCandidate *nodes, s32 node);
 
 /**
  * Update racer endpoint prediction and then advance common portal transit.
- * @param endpoint Writable racer portal with valid owner and paired transit state.
+ * Recovery sources outside the closing phase use path.sampleSideOffsets[0] as a prediction clock.
+ * A nonnegative clock starts at the owner's first chassis endpoint and velocity, advancing
+ * position by velocity and then velocity by gravity once per integer step strictly below the
+ * clock. Fractional positive clocks round the iteration count upwards. Copy the result into the
+ * first sampled path position and endpoint world position, then subtract one from the clock,
+ * including when its initial value is zero. Negative or unordered clocks copy the owner's current
+ * world position to both destinations without changing the clock. Closing recovery sources skip
+ * prediction. Dormant endpoints of every kind then replace only the visible world position with
+ * their owner's active path sample. Always call common transit using the captured paired pointer.
+ * @param endpoint Writable existing racer portal; untouched fields retain their values until
+ * the common transit callback updates them. Its first path sample doubles as a predicted centre.
  * @param previous Previous active combat-list slot; unused by the endpoint callback.
+ * @pre Owner is valid for recovery tracking or dormant anchoring, and its selected path sample is
+ * zero or one. A nonnegative prediction clock is finite and permits a terminating loop with a
+ * representable signed step counter. Endpoint and owner storage are disjoint. Common transit's
+ * storage and runtime requirements apply, including any required paired endpoint.
  * @ghidraAddress USA: 0x800d5904
  */
 void UpdateRacerPortalEndpoint(RacerPortalEndpointPrefix *endpoint, void *previous);
