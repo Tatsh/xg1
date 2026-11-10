@@ -1,6 +1,7 @@
 #ifndef XG1_RACEVIEWPORT_CANDIDATE_H
 #define XG1_RACEVIEWPORT_CANDIDATE_H
 
+#include "common/matrix.h"
 #include "graphicsmemory.h"
 #include "n64/drafts/racerlabels.h"
 #include "n64/raceviewport.h"
@@ -222,16 +223,6 @@ extern const f32 g_flViewportCloakingLightDirectionScale;
  * @ghidraAddress USA: 0x80056b40
  */
 s32 InterpolateIntegersFixed12(s32 first, s32 second, s32 weight);
-/**
- * Build the clockwise Euler ZYX rotation used by scene and HUD models.
- * @param matrix Writable 4 by 4 result matrix.
- * @param x X rotation in degrees.
- * @param y Y rotation in degrees.
- * @param z Z rotation in degrees.
- * @ghidraAddress USA: 0x8005493c
- */
-void BuildClockwiseEulerZYXRotationMatrix(f32 matrix[4][4], f32 x, f32 y, f32 z);
-
 /** Viewport option bits, pass selectors, and graphics-format constants. */
 enum {
     VIEWPORT_OPTION_ROTATING_MODEL = 1,       /*!< Draw the optional rotating model. */

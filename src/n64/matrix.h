@@ -2,6 +2,7 @@
 #define XG1_MATRIX_H
 
 #include "common/drafts/orientationmatrix.h"
+#include "common/matrix.h"
 #include "gu.h"
 
 /** Build an X-axis rotation with no translation or scale.
@@ -94,16 +95,6 @@ void BuildTranslationMatrixF(f32 matrix[4][4], f32 x, f32 y, f32 z);
  * @ghidraAddress USA: 0x80054c08
  */
 void BuildScaleMatrix4x4(f32 matrix[4][4], f32 x, f32 y, f32 z);
-
-/**
- * Multiply two matrices, preserving either input when the destination equals its base.
- * @param first Readable sixteen-element left factor.
- * @param second Readable sixteen-element right factor.
- * @param result Writable sixteen-element product. Exact equality with either input is supported.
- * @pre Partial overlaps are excluded; only equal base addresses activate temporary storage.
- * @ghidraAddress USA: 0x80054c54
- */
-void MultiplyMatrices4x4AliasSafe(f32 first[4][4], f32 second[4][4], f32 result[4][4]);
 
 /** Transform a point through a matrix's first three columns and final translation row.
  * Write X, then Y, then Z, rereading input elements after each store. Overlapping output changes
