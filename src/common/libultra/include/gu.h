@@ -104,6 +104,13 @@ void guPositionF(f32 matrix[4][4], f32 roll, f32 pitch, f32 yaw, f32 scale, f32 
 /**
  * Build a perspective projection matrix and optional normalisation value.
  *
+ * Convert degrees with the SDK approximation 3.1415926 / 180 in double precision,
+ * narrow to float, and divide cosine by sine of half the angle. Scale all 16 matrix
+ * elements after construction. Normalisation uses the unscaled float sum of clipping
+ * distances. Sums at most two produce 65535; larger sums produce the truncated
+ * 131072 / sum in double precision, narrowed to 16 bits, with zero replaced by one.
+ * A null normalisation pointer skips only normalisation output.
+ *
  * @param[out] matrix Destination matrix with storage for 16 elements.
  * @param[out] normalization Optional perspective normalisation output; may be null.
  * @param[in] fieldOfView Vertical field of view in degrees.
@@ -111,7 +118,9 @@ void guPositionF(f32 matrix[4][4], f32 roll, f32 pitch, f32 yaw, f32 scale, f32 
  * @param[in] nearPlane Near clipping plane distance.
  * @param[in] farPlane Far clipping plane distance.
  * @param[in] scale Uniform matrix scale factor.
- * @pre Viewing axes and clipping ranges must define a nondegenerate transformation.
+ * @pre Matrix storage is writable, and optional normalisation storage does not overlap it.
+ * Inputs and intermediates are finite, aspect and the sine of half the converted angle
+ * are nonzero, and clipping distances differ. No degenerate-input fallback is provided.
  * @ghidraAddress USA: 0x8007d730
  */
 void guPerspectiveF(f32 matrix[4][4],

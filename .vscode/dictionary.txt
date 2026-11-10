@@ -410,6 +410,7 @@ pathframe
 pathprobeahead
 pathresolve
 persp
+perspectivef
 perspnorm
 pfsallocatefile
 pfschecker

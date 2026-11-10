@@ -17,6 +17,9 @@
   "src/common/libultra/gu/normalize.c": {
     "guNormalize": "0x8007d4e0"
   },
+  "src/common/libultra/gu/perspective.c": {
+    "guPerspectiveF": "0x8007d730"
+  },
   "src/common/libultra/gu/scalef.c": {
     "guScaleF": "0x8007dd50"
   },

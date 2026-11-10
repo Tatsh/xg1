@@ -478,6 +478,9 @@ SECTIONS {
   .rdata.lookatreflectf 0x8004C848 : SUBALIGN(8) {
     *n64_libultra_gu_lookatreflectf.c.o(.rodata)
   }
+  .rodata.perspectivef 0x8004C858 : SUBALIGN(8) {
+    *common_libultra_gu_perspective.c.o(.rodata)
+  }
   .rdata.triangleparticles 0x8009F10C : SUBALIGN(4) {
     *triangleparticles.c.obj(.rdata)
   }
@@ -545,6 +548,8 @@ ASSERT(SIZEOF(.rodata.fxnew) == 0 || SIZEOF(.rodata.fxnew) == 32,
        "Effect constructor jump table and literal extent differs");
 ASSERT(SIZEOF(.rdata.lookatreflectf) == 0 || SIZEOF(.rdata.lookatreflectf) == 16,
        "Reflection direction conversion literal extent differs");
+ASSERT(SIZEOF(.rodata.perspectivef) == 0 || SIZEOF(.rodata.perspectivef) == 16,
+       "Perspective degree conversion literal extent differs");
 ASSERT(SIZEOF(.rdata.triangleparticles) == 0 || SIZEOF(.rdata.triangleparticles) == 24,
        "Triangle particle texture coordinate literals differ");
 ASSERT(SIZEOF(.rdata.splitscreen) == 0 || SIZEOF(.rdata.splitscreen) == 172,
