@@ -1,4 +1,5 @@
 /* Addresses recovered from the USA ROM disassembly. */
+PROVIDE(g_apProceduralHeatPalettes = 0x80107140);
 PROVIDE(g_szProgressPasswordAlphabet = 0x80096804);
 PROVIDE(g_szHudAsciiTextFormat = 0x8009cb70);
 PROVIDE(g_pProceduralHeatPool = 0x8017a768);

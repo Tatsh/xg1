@@ -10,7 +10,7 @@ enum { PROCEDURAL_HEAT_STYLE_CAPACITY = 4 /*!< Maximum number of allocated share
 /** Complete 60-byte slot extent with unfinished reset-only state after its render view. */
 typedef struct {
     ProceduralHeatStyleView view; /*!< Eight sources and the four image/palette pointers. */
-    u8 unrecoveredResetState[8];  /*!< At 0x30, zero and random(64) + 256; semantics unresolved. */
+    s32 unrecoveredResetState[2]; /*!< At 0x30, zero and random(64) + 256; semantics unresolved. */
     s32 style; /*!< Palette/style selector at 0x38, used when reusing a full pool. */
 } ProceduralHeatStyle;
 
@@ -29,6 +29,13 @@ typedef struct {
  * @ghidraAddress USA: 0x8017a768
  */
 extern ProceduralHeatPool *g_pProceduralHeatPool;
+
+/** Six palette pointers, each selecting 48 RGBA16 colours for a heat style.
+ * Fresh acquisition indexes the table without a bounds check. Style six reads the first
+ * four bytes of the following intensity-to-nibble table as a pointer, as in the ROM.
+ * @ghidraAddress USA: 0x80107140
+ */
+extern const u16 *const g_apProceduralHeatPalettes[];
 
 /**
  * Seed and advance each active style's 32-by-49 intensity simulation.

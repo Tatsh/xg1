@@ -76,6 +76,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CreateTrackGuidedProjectileFormation](src/n64/drafts/guidedformationcreate.c)        | `0x800c46b0` | 95.66%              | 816            | 812            | No          |
 | [CreateTrackGuidedAreaProjectile](src/n64/drafts/guidedprojectilecreate.c)            | `0x800fe418` | 100.00%             | 732            | 732            | Yes         |
 | [UpdateTrackGuidedAreaProjectile](src/n64/drafts/guidedprojectileupdate.c)            | `0x800fe6f4` | 91.57%              | 944            | 928            | No          |
+| [AcquireProceduralTextureStyle](src/n64/drafts/heatstyle.c)                           | `0x800b2324` | 99.34%              | 484            | 484            | No          |
 | [DrawAlternatingHingedStripWipe](src/n64/drafts/hingedstripwipe.c)                    | `0x80060218` | 98.42%              | 1292           | 1288           | No          |
 | [CreateRacerImpactEffect](src/n64/drafts/impactinit.c)                                | `0x800b34a8` | 96.22%              | 492            | 492            | No          |
 | [UpdatePostRaceLapRecords](src/n64/drafts/laprecords.c)                               | `0x800e82a0` | 94.35%              | 868            | 860            | No          |

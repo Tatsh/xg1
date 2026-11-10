@@ -13,7 +13,7 @@ typedef struct {
 
 /**
  * Verified 48-byte prefix of a 60-byte procedural heat style.
- * The remaining words include reset-only state and the style selector, outside this view.
+ * The remaining words include unfinished reset-only state and the style selector.
  * Do not allocate, copy, or stride styles using this prefix.
  */
 typedef struct {
@@ -33,10 +33,20 @@ typedef struct {
 
 /**
  * Acquire one of four shared heat styles, reusing a pool entry when all entries are occupied.
+ * A fresh slot allocates RGBA16, intensity, and I4 buffers in order, selects its palette,
+ * resets two unfinished words, and records its selector. Fill visible colour texels with
+ * opaque black and clear intensity and detail storage. Eight random source centres start
+ * with radius and intensity six; source zero receives radius and intensity fifteen.
+ * Increment the captured pool's current count after all random calls. At capacity, choose
+ * a random starting slot and search four selectors cyclically. Return the first match,
+ * or the starting slot after a full miss. Reuse does not reset or recolour the slot.
  * @param style Palette/style selector; zero through five address valid palette pointers.
  * Six reads the following nibble table as a pointer when creating a new entry, as in the ROM.
  * @return Nonnull style prefix in the initialised heat pool; allocation failures are unchecked.
- * @pre Heat pool and resource arena are initialised and required allocations succeed.
+ * @pre Heat pool has a count from zero through four. Resource arena and random generator are
+ * initialised, required allocations succeed, and fresh buffers do not overlap pool storage.
+ * Palette-safe fresh acquisition requires a selector from zero through five. Full-pool reuse
+ * accepts any signed selector, including a miss. Calls are serial with heat update and rendering.
  * @ghidraAddress USA: 0x800b2324
  */
 ProceduralHeatStyleView *AcquireProceduralTextureStyle(s32 style);

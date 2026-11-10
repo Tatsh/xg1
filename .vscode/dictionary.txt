@@ -241,6 +241,7 @@ handoff
 healthgauge
 heapalloc
 heapinit
+heatstyle
 hingedstripwipe
 hudvertex
 hudweaponenergy

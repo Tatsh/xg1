@@ -294,6 +294,11 @@
     "function": "UpdateTrackGuidedAreaProjectile",
     "rodata_address": "0x8009efe8"
   },
+  "src/n64/drafts/heatstyle.c": {
+    "address": "0x800b2324",
+    "function": "AcquireProceduralTextureStyle",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/hingedstripwipe.c": {
     "address": "0x80060218",
     "function": "DrawAlternatingHingedStripWipe",
