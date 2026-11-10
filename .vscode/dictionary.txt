@@ -118,6 +118,7 @@ dbuild
 dcapstone
 dcmake
 debuginfod
+decalrgba
 declear
 decompals
 defaultsettings
@@ -239,6 +240,7 @@ jsonnet
 jsonschema
 laprecords
 laptimepopup
+layeredimage
 ldblk
 ldflags
 ldiv

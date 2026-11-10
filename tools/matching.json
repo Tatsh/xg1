@@ -205,6 +205,9 @@
     "__osDisableInt": "0x800750d0",
     "__osRestoreInt": "0x80075108"
   },
+  "src/n64/layeredimage.c": {
+    "RenderSceneAnimationLayeredImage": "0x800f9798"
+  },
   "src/n64/lensflare.c": {
     "RenderLensFlaresForView": "0x80100488",
     "ResetLensFlareSourceRegistry": "0x800fefa8"

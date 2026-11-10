@@ -2,6 +2,7 @@
 #define XG1_N64_DRAFTS_PRESENTATIONLOAD_H
 
 #include "n64/drafts/scheduledanimationload.h"
+#include "n64/layeredimage.h"
 #include "n64/lzss.h"
 #include "n64/scene.h"
 #include "n64/sprite.h"
@@ -71,9 +72,5 @@ extern s32 g_nSceneAnimationHeatUpdateTick;
  * @ghidraAddress USA: 0x8017ac40
  */
 extern u8 *g_pSceneAnimationScrollingImages;
-/** Decoded layered-image atlas; selections other than zero and two preserve its previous value.
- * @ghidraAddress USA: 0x8017ac44
- */
-extern SpriteFrame *g_pSceneAnimationLayeredAtlas;
 
 #endif

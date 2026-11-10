@@ -5,6 +5,7 @@
 #include "n64/cheatlabel.h"
 #include "n64/drafts/animationcamera.h"
 #include "n64/drafts/playlistsound.h"
+#include "n64/layeredimage.h"
 #include "n64/multipartmodel.h"
 
 /** Sorted slot groups and deferred presentation selections used by animation rendering. */
@@ -69,11 +70,6 @@ void UpdateSceneAnimationLight(SceneAnimationSlot *slot);
  * @ghidraAddress USA: 0x800fa20c
  */
 void RenderSceneAnimationSpinningMesh(SceneAnimationSlot *slot);
-/** Render the deferred layered-image presentation.
- * @param slot Writable complete model slot with valid transform and image resources.
- * @ghidraAddress USA: 0x800f9798
- */
-void RenderSceneAnimationLayeredImage(SceneAnimationSlot *slot);
 /** Render the scrolling-texture mesh group.
  * @param slot Writable complete kind-38 slot with valid bound mesh resources.
  * @ghidraAddress USA: 0x800faf2c

@@ -197,6 +197,8 @@ typedef struct {
 #define G_CC_MODULATEIA_PRIM TEXEL0, 0, PRIMITIVE, 0, TEXEL0, 0, PRIMITIVE, 0
 #define G_CC_MODULATEIA TEXEL0, 0, SHADE, 0, TEXEL0, 0, SHADE, 0
 #define G_CC_SHADE 0, 0, 0, SHADE, 0, 0, 0, SHADE
+/** Texture colour and alpha passed directly through each combiner cycle. */
+#define G_CC_DECALRGBA 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL0
 #define G_SETOTHERMODE_H 0xBA
 #define G_SETOTHERMODE_L 0xB9
 #define G_MDSFT_RENDERMODE 3
