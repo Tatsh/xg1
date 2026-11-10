@@ -918,6 +918,17 @@ PROVIDE(g_nPreviousTwoPlayerViewportLayout = 0x80096800);
 PROVIDE(g_dwSavedRuntimeFeatureFlags = 0x80095f6c);
 PROVIDE(g_sPostRaceResultsScreen = 0x8010d1f0);
 PROVIDE(g_nRumbleSuppressed = 0x80097aa4);
+PROVIDE(__OSGlobalIntMask = 0x8009a5e8);
+PROVIDE(__osEventStateTab = 0x8015f588);
+PROVIDE(__osFaultedThread = 0x8009a60c);
+PROVIDE(__osHwIntTable = 0x8009a5b8);
+PROVIDE(__osIntOffTable = 0x8004c8e8);
+PROVIDE(__osRcpImTable = 0x8004c938);
+PROVIDE(__osRunQueue = 0x8009a600);
+PROVIDE(__osRunningThread = 0x8009a608);
+PROVIDE(__osShutdown = 0x8009a5e4);
+PROVIDE(__osThreadSave = 0x8015f3d8);
+PROVIDE(leoDiskStack = 0x80161ea8);
 ASSERT(SIZEOF(.data.osInitialize) == 0 || SIZEOF(.data.osInitialize) == 32,
        "OS initialisation data extent differs");
 ASSERT(g_qwSystemClockRate == 0x8009a5d8, "OS count clock address differs");

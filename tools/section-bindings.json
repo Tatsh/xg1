@@ -41,6 +41,12 @@
       "size": 64
     }
   },
+  "src/n64/libultra/os/exceptasm.s": {
+    ".rodata": {
+      "address": "0x8004c908",
+      "size": 36
+    }
+  },
   "src/n64/monitorcommands.c": {
     ".rdata": {
       "address": "0x8004c7b0",

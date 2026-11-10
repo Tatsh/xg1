@@ -1,4 +1,4 @@
-"""Compile reconstructed C and compare function and data bytes against the original image."""
+"""Compile reconstructed C and assembly against the original function and data bytes."""
 
 import hashlib
 import io
@@ -317,8 +317,10 @@ def main():
     raise ValueError('Section bindings refer to an unlisted source')
   if not set(bindings['sources']) <= set(manifest):
     raise ValueError('Function bindings refer to an unlisted source')
-  if sources != {str(path.relative_to(ROOT)) for path in (ROOT / 'src').rglob('*.c')}:
-    raise ValueError('Every C source must be classified as exact, data, or draft')
+  source_files = (path for path in (ROOT / 'src').rglob('*')
+                  if path.suffix in ('.c', '.s'))
+  if sources != {str(path.relative_to(ROOT)) for path in source_files}:
+    raise ValueError('Every C or assembly source must be classified as exact, data, or draft')
   subprocess.run(['cmake', '--preset', 'n64-us'], cwd=ROOT, check=True)
   subprocess.run(['cmake', '--build', '--preset', 'n64-us'], cwd=ROOT, check=True)
   build = ROOT / 'build/n64-us'

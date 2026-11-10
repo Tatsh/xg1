@@ -737,6 +737,16 @@
   "src/n64/libultra/os/destroythread.c": {
     "osDestroyThread": "0x8007f090"
   },
+  "src/n64/libultra/os/exceptasm.s": {
+    "__osCleanupThread": "0x8007efa0",
+    "__osDispatchThread": "0x8007ee24",
+    "__osEnqueueAndYield": "0x8007eccc",
+    "__osEnqueueThread": "0x8007edcc",
+    "__osException": "0x8007e6b0",
+    "__osExceptionPreamble": "0x8007e6a0",
+    "__osPopThread": "0x8007ee14",
+    "send_mesg": "0x8007ebe4"
+  },
   "src/n64/libultra/os/getthreadpri.c": {
     "osGetThreadPri": "0x80089980"
   },

@@ -133,7 +133,8 @@ def render(inventory, matched, metadata, drafts):
   implemented = set(matched) | set(drafts)
   summary = [
       '# Progress', '',
-      'The USA release is reconstructed from disassembly with GCC 2.7.2 and IDO 5.3.',
+      'The USA release is reconstructed from disassembly with GCC 2.7.2, IDO 5.3, and',
+      'GNU assembler 2.9.5.',
       'A green routine matches every original byte after linking all references to verified',
       'addresses. Relocations and register differences are never masked. Routines without',
       'exact matches contribute zero verified bytes.', '',
@@ -150,7 +151,7 @@ def render(inventory, matched, metadata, drafts):
       '## All releases', '',
       *table(['Release', 'Compiler', 'Implemented functions', 'Matching functions', 'C drafts',
               'Not implemented', 'Matching code bytes'], [[
-          'Nintendo 64 USA', 'GCC 2.7.2 / IDO 5.3',
+          'Nintendo 64 USA', 'GCC 2.7.2 / IDO 5.3 / GNU as 2.9.5',
           ratio(len(implemented), len(inventory)), ratio(len(matched), len(inventory)),
           len(drafts), len(inventory) - len(implemented),
           ratio(sum(item['size'] for item in matched.values()),

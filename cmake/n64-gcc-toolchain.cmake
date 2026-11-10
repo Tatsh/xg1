@@ -6,13 +6,15 @@ set(XG1_GCC_ROOT "${CMAKE_CURRENT_LIST_DIR}/../.wiswa-ci/toolchains/gcc-2.7.2"
 cmake_path(ABSOLUTE_PATH XG1_GCC_ROOT NORMALIZE)
 
 find_program(CMAKE_C_COMPILER NAMES gcc PATHS "${XG1_GCC_ROOT}" NO_DEFAULT_PATH REQUIRED)
-set(CMAKE_ASM_COMPILER "${CMAKE_C_COMPILER}")
-set(CMAKE_AR "${XG1_GCC_ROOT}/ar" CACHE FILEPATH "")
-# The historical archive provides ar without a separate ranlib executable.
+set(CMAKE_ASM_COMPILER
+    "${CMAKE_CURRENT_LIST_DIR}/../.wiswa-ci/toolchains/binutils-2.9.5/as")
+set(CMAKE_AR "${CMAKE_CURRENT_LIST_DIR}/../.wiswa-ci/toolchains/binutils-2.9.5/ar"
+    CACHE FILEPATH "MIPS archive tool." FORCE)
+# The archive tool provides ar without a separate ranlib executable.
 set(CMAKE_C_ARCHIVE_FINISH "<CMAKE_AR> s <TARGET>")
 set(CMAKE_C_FLAGS_INIT
     "-B${XG1_GCC_ROOT}/ -pipe -mips2 -mgp32 -mfp32 -G0 -mno-abicalls -fno-pic -O2 -Wa,-g")
-set(CMAKE_ASM_FLAGS_INIT "-B${XG1_GCC_ROOT}/ -mips2 -mgp32 -mfp32 -G0 -mno-abicalls -fno-pic")
+set(CMAKE_ASM_FLAGS_INIT "-EB -32 -mips3")
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 # CMake scans dependencies for Makefiles because GCC 2.7 lacks -MT and -MF.
 set(CMAKE_DEPENDS_USE_COMPILER FALSE)
