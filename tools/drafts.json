@@ -844,6 +844,11 @@
     "function": "ExportMaskedBlurScreenshotTga",
     "rodata_address": "0x8004c370"
   },
+  "src/n64/drafts/scrollingdecoration.c": {
+    "address": "0x801043d8",
+    "function": "RenderTwoLayerScrollingDecoration",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/segmentcollision.c": {
     "address": "0x800afb14",
     "function": "ResolveSegmentAgainstTrackTriangleList",

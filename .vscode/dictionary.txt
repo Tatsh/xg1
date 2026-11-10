@@ -617,6 +617,7 @@ scorepickuprender
 scorepickupupdate
 screenrectangle
 screenwaving
+scrollingdecoration
 scrollingmesh
 scrollingquadpair
 segmentcollision
