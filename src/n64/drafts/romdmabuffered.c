@@ -8,6 +8,7 @@ void ReadRomWithDoubleBufferedDma(u32 romAddress, u32 size, void *destination) {
     OSMesg message;
     u8 *output = destination;
     u32 transferSize;
+    u8 *dmaBanks;
 
     stream.nextRomAddress = romAddress;
     stream.remainingSize = size;
@@ -20,13 +21,14 @@ void ReadRomWithDoubleBufferedDma(u32 romAddress, u32 size, void *destination) {
     }
     stream.prefetchSize = size;
     if (size) {
+        dmaBanks = (u8 *)g_abResourceStreamDmaBuffers;
         transferSize = (size + ROM_DMA_BUFFER_ALIGNMENT - 1) & -ROM_DMA_BUFFER_ALIGNMENT;
-        osInvalDCache(g_abResourceStreamDmaBuffers[0] + RESOURCE_STREAM_BANK_SIZE, transferSize);
+        osInvalDCache(dmaBanks + RESOURCE_STREAM_BANK_SIZE, transferSize);
         osPiStartDma(&g_adResourceStreamIoMessage,
                      OS_MESG_PRI_NORMAL,
                      OS_READ,
                      stream.nextRomAddress,
-                     g_abResourceStreamDmaBuffers[1 - stream.bank],
+                     dmaBanks + (1 - stream.bank) * RESOURCE_STREAM_BANK_SIZE,
                      transferSize,
                      &g_adPiDmaCompletionQueue);
         g_nPendingResourceStreamDmaTransfers++;
@@ -34,9 +36,12 @@ void ReadRomWithDoubleBufferedDma(u32 romAddress, u32 size, void *destination) {
         stream.remainingSize -= stream.prefetchSize;
     }
     while (stream.prefetchSize) {
-        if (g_nPendingResourceStreamDmaTransfers) {
+        s32 *pendingTransfers = &g_nPendingResourceStreamDmaTransfers;
+
+        dmaBanks = (u8 *)g_abResourceStreamDmaBuffers;
+        if (*pendingTransfers) {
             osRecvMesg(&g_adPiDmaCompletionQueue, &message, OS_MESG_BLOCK);
-            g_nPendingResourceStreamDmaTransfers--;
+            (*pendingTransfers)--;
         }
         stream.bank = 1 - stream.bank;
         stream.cursor = 0;
@@ -52,12 +57,13 @@ void ReadRomWithDoubleBufferedDma(u32 romAddress, u32 size, void *destination) {
             if (transferSize) {
                 transferSize =
                     (transferSize + ROM_DMA_BUFFER_ALIGNMENT - 1) & -ROM_DMA_BUFFER_ALIGNMENT;
-                osInvalDCache(g_abResourceStreamDmaBuffers[1 - stream.bank], transferSize);
+                osInvalDCache(dmaBanks + (1 - stream.bank) * RESOURCE_STREAM_BANK_SIZE,
+                              transferSize);
                 osPiStartDma(&g_adResourceStreamIoMessage,
                              OS_MESG_PRI_NORMAL,
                              OS_READ,
                              stream.nextRomAddress,
-                             g_abResourceStreamDmaBuffers[1 - stream.bank],
+                             dmaBanks + (1 - stream.bank) * RESOURCE_STREAM_BANK_SIZE,
                              transferSize,
                              &g_adPiDmaCompletionQueue);
                 g_nPendingResourceStreamDmaTransfers++;
@@ -66,7 +72,7 @@ void ReadRomWithDoubleBufferedDma(u32 romAddress, u32 size, void *destination) {
             }
         }
         MoveOverlappingMemory(
-            output, g_abResourceStreamDmaBuffers[stream.bank], stream.availableSize);
+            output, dmaBanks + stream.bank * RESOURCE_STREAM_BANK_SIZE, stream.availableSize);
         output += stream.availableSize;
     }
 }
