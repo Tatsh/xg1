@@ -766,7 +766,6 @@ PROVIDE(g_adControllerSettingsTextIds = 0x8010d1b0);
 PROVIDE(g_adTextRaceHudRenderState = 0x80109158);
 PROVIDE(g_awHudLapRecordText = 0x80175398);
 PROVIDE(g_szHudScoreFormat = 0x8009cb68);
-PROVIDE(g_szHudAsciiTextFormat = 0x8009cb70);
 PROVIDE(g_szHudLapTextFormat = 0x8009cba8);
 PROVIDE(g_szHudLapTotalLabel = 0x8009cbb0);
 PROVIDE(g_szHudBoostTextFormat = 0x8009cbb4);

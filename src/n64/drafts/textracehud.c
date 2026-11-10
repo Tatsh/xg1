@@ -161,9 +161,9 @@ void DrawTextRaceHudAndOverlays(RacerPhysicsStateCandidate *racer,
                                       text);
         }
     } else {
-        DrawRacerRaceClockText(racer,
-                               viewport->left + (xOffset + TEXT_HUD_CLOCK_X) + shakeX,
-                               viewport->top + (yOffset + TEXT_HUD_CLOCK_Y) + shakeY);
+        DrawRacerElapsedLapTimeText(racer,
+                                    viewport->left + (xOffset + TEXT_HUD_CLOCK_X) + shakeX,
+                                    viewport->top + (yOffset + TEXT_HUD_CLOCK_Y) + shakeY);
     }
     {
         s32 x, y;

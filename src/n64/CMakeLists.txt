@@ -179,6 +179,7 @@ xg1_add_sn64_sources(xg1_n64
   multipartmodel.c
   spriteparticleupdate.c
   sceneemitterupdate.c
+  elapsedlaptext.c
   gamesavewrite.c
   matrixmultiply.c
   matrixpack.c

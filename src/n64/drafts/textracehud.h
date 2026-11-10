@@ -4,6 +4,7 @@
 #include "hud.h"
 #include "n64/drafts/laptimepopup.h"
 #include "n64/drafts/opponentmarkers.h"
+#include "n64/elapsedlaptext.h"
 #include "n64/weaponhud.h"
 #include "printf.h"
 #include "racehud.h"
@@ -93,8 +94,6 @@ extern const char g_szHudRecordTextFormat[];
 
 /** @ghidraAddress USA: 0x800bfd7c */
 void RenderCenteredViewportMessage(RaceViewportRectangleCandidate *viewport);
-/** @ghidraAddress USA: 0x800c15cc */
-void DrawRacerRaceClockText(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 /** @ghidraAddress USA: 0x800c18b4 */
 void DrawRacerHealthText(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 
