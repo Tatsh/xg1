@@ -1,4 +1,5 @@
 /* Addresses recovered from the USA ROM disassembly. */
+PROVIDE(g_pProceduralHeatPool = 0x8017a768);
 PROVIDE(g_anAudioOutputSampleCounts = 0x80095cf8);
 PROVIDE(g_nAudioTaskIndex = 0x80095d04);
 PROVIDE(g_nAudioFrameIndex = 0x80095d08);

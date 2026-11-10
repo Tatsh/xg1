@@ -480,6 +480,7 @@ prenmi
 preparedtext
 presentationload
 proceduralbackground
+proceduralheat
 proceduralquadload
 proceduraltexture
 progbits

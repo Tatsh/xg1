@@ -584,6 +584,11 @@
     "function": "RenderProceduralMenuBackground",
     "rodata_address": "0x8009e98c"
   },
+  "src/n64/drafts/proceduralheat.c": {
+    "address": "0x800b2094",
+    "function": "UpdateProceduralHeatTextureSources",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/proceduraltexture.c": {
     "address": "0x800f11a0",
     "function": "UpdateProceduralMenuTexture",

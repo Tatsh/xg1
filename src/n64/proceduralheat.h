@@ -1,0 +1,54 @@
+#ifndef XG1_N64_PROCEDURALHEAT_H
+#define XG1_N64_PROCEDURALHEAT_H
+
+#include "n64/drafts/weaponrender_types.h"
+#include "n64/proceduralquadload.h"
+
+/** Capacity of the scene-managed procedural heat pool. */
+enum { PROCEDURAL_HEAT_STYLE_CAPACITY = 4 /*!< Maximum number of allocated shared styles. */ };
+
+/** Complete 60-byte slot extent with unfinished reset-only state after its render view. */
+typedef struct {
+    ProceduralHeatStyleView view; /*!< Eight sources and the four image/palette pointers. */
+    u8 unrecoveredResetState[8];  /*!< At 0x30, zero and random(64) + 256; semantics unresolved. */
+    s32 style; /*!< Palette/style selector at 0x38, used when reusing a full pool. */
+} ProceduralHeatStyle;
+
+/** Full 288-byte scene allocation; the common word at 0x24 remains unfinished. */
+typedef struct {
+    RenderableSceneObjectCandidate renderable; /*!< Scene callbacks, origin, linkage, and flags. */
+    u8 unrecoveredSceneHeaderTail[4]; /*!< At 0x24, not accessed by pool consumers or proven
+                                         padding. */
+    ProceduralHeatStyle styles[PROCEDURAL_HEAT_STYLE_CAPACITY]; /*!< Fixed-stride shared slots. */
+    s32 styleCount;        /*!< Active prefix length at 0x118, normally zero through four. */
+    s32 cachedBufferIndex; /*!< Last texture conversion bank selector at 0x11c, normally zero or
+                              one. */
+} ProceduralHeatPool;
+
+/** Shared scene-managed heat pool, published after successful controller allocation.
+ * @ghidraAddress USA: 0x8017a768
+ */
+extern ProceduralHeatPool *g_pProceduralHeatPool;
+
+/**
+ * Seed and advance each active style's 32-by-49 intensity simulation.
+ * Force the first source centre to sixteen and clear the hidden bottom row. Each source
+ * adds intensity minus horizontal distance over [centre-radius, centre+radius), clipped
+ * to columns zero through 31. Clamp only above 48; negative results narrow to a byte.
+ * After deposition, move each source by random(96) / 32 - 1. Narrow the centre to signed
+ * sixteen bits and wrap once at each bound, using a span of 32 - 2 * radius. Both bound
+ * tests run in sequence. Finally, copy each following row upward with a one-unit decay
+ * for positive values. The hidden source row remains available for the final visible row.
+ * Zero and negative active counts do not modify the pool or call the random generator.
+ * The active count is read again after every style; texture conversion is a separate callback.
+ * @param pool Writable complete pool allocation with valid active style records.
+ * @param previous Previous scene node from traversal; unused and may be null.
+ * @pre Active count is zero through four, or nonpositive for a no-op. Active intensity
+ * allocations have 1568 writable bytes and do not overlap pool or random state. Sources
+ * have readable signed centres and byte radii/intensities. The random generator is initialised.
+ * Calls are serial with pool acquisition, rendering, and other intensity consumers.
+ * @ghidraAddress USA: 0x800b2094
+ */
+void UpdateProceduralHeatTextureSources(ProceduralHeatPool *pool, SceneObject *previous);
+
+#endif

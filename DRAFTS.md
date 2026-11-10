@@ -134,6 +134,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderPreparedTextLine](src/n64/drafts/preparedtext.c)                               | `0x80063820` | 91.48%              | 1624           | 1644           | No          |
 | [LoadScenePresentationResources](src/n64/drafts/presentationload.c)                   | `0x800f7ca8` | 99.78%              | 724            | 724            | No          |
 | [RenderProceduralMenuBackground](src/n64/drafts/proceduralbackground.c)               | `0x800f14f0` | 98.72%              | 1544           | 1544           | No          |
+| [UpdateProceduralHeatTextureSources](src/n64/drafts/proceduralheat.c)                 | `0x800b2094` | 93.81%              | 536            | 532            | No          |
 | [UpdateProceduralMenuTexture](src/n64/drafts/proceduraltexture.c)                     | `0x800f11a0` | 91.01%              | 848            | 824            | No          |
 | [CreateRacerWeaponProjectile](src/n64/drafts/projectilecreate.c)                      | `0x800c4dcc` | 92.81%              | 948            | 932            | No          |
 | [UpdateTrackGuidedProjectileFormation](src/n64/drafts/projectileformation.c)          | `0x800c49e0` | 96.59%              | 996            | 976            | No          |
