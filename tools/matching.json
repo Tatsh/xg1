@@ -591,6 +591,9 @@
     "__osPfsGetNextPage": "0x8008d0e0",
     "osPfsReadWriteFile": "0x8008d1dc"
   },
+  "src/n64/libultra/io/pfsrepairid.c": {
+    "osPfsRepairId": "0x8008f790"
+  },
   "src/n64/libultra/io/pfsrepairpackid.c": {
     "__osRepairPackId": "0x8008baa4"
   },

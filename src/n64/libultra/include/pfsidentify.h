@@ -83,13 +83,19 @@ s32 __osCheckPackId(OSPfs *pfs, __OSPackId *id);
 s32 __osGetId(OSPfs *pfs);
 
 /** Repair a Controller Pak identity when necessary and reload its filesystem metadata.
- * Validate redundant identity checksums, repair fatal identity failures or missing memory-device
- * flags, copy the selected identity into the handle, derive table locations, and read its label.
- * Repair may overwrite identity blocks and probe data; errors do not roll back prior writes.
- * @param pfs Writable complete SDK handle with a valid queue and controller channel.
- * @return Zero after metadata and label loading, or the first SDK status from identification,
- * repair, bank selection, or label reading. PFS_ERR_DEVICE rejects a nonmemory device.
- * @pre Caller serialises access to the selected Controller Pak.
+ * Clear a nonzero active bank before selecting bank zero. Read the primary identity and check
+ * both checksums. Recover a redundant copy on mismatch; PFS_ERR_ID_FATAL invokes repair.
+ * Repair an identity missing PFS_DEVICE_MEMORY, including a second repair with identical input
+ * and output pointers when fatal-error repair produced an identity without the memory flag.
+ * Copy the selected ID, version, bank count, and derived table locations before reading the
+ * label. A label error preserves published metadata and any partial label writes. Status is
+ * preserved; the filesystem checker is not called and PFS_INITIALIZED is not set.
+ * @param pfs Writable complete SDK handle with a valid queue, controller channel, and bank state.
+ * @return Zero after label loading; the first checked selection, read, recovery, or repair error;
+ * or PFS_ERR_DEVICE when the final repaired identity lacks PFS_DEVICE_MEMORY.
+ * @pre Caller serialises access to the selected Controller Pak. Handle, queue, and internal
+ * transport storage are disjoint. Dependencies satisfy their SDK contracts. Repair may overwrite
+ * identity blocks and probe data; errors do not roll back prior device or handle writes.
  * @ghidraAddress USA: 0x8008f790
  */
 s32 osPfsRepairId(OSPfs *pfs);

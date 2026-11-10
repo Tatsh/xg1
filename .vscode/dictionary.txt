@@ -419,6 +419,7 @@ pfsidentify
 pfsinitpak
 pfsnumfiles
 pfsreadwritefile
+pfsrepairid
 pfsrepairpackid
 pfsrequestdata
 pfsresizefile

@@ -4,6 +4,7 @@ set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_io)
 
 xg1_add_ido_sources(xg1_n64_libultra_io
   pfsgetid.c
+  pfsrepairid.c
   aidevicebusy.c
   aisetnextbuf.c
   contgetquery.c
