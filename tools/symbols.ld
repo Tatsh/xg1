@@ -814,6 +814,7 @@ g_adScenePresentationSwayAsset = 0x8004b6d8;
 g_pSceneAnimationHeatSimulation = 0x8017ae44;
 g_nSceneAnimationHeatUpdateTick = 0x8017ae48;
 g_pSceneAnimationScrollingImages = 0x8017ac40;
+g_adSceneAnimationScrollingMeshDisplayList = 0x8010dc70;
 g_pSceneAnimationLayeredAtlas = 0x8017ac44;
 g_nScreenshotSequenceNumber = 0x80097404;
 g_szScreenshotFilenameFormat = 0x8004c390;

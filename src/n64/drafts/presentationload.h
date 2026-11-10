@@ -5,6 +5,7 @@
 #include "n64/layeredimage.h"
 #include "n64/lzss.h"
 #include "n64/scene.h"
+#include "n64/scrollingmesh.h"
 #include "n64/sprite.h"
 
 /** Presentation selections, asset-root extents, and shared image resources. */
@@ -68,9 +69,5 @@ extern SceneObject *g_pSceneAnimationHeatSimulation;
  * @ghidraAddress USA: 0x8017ae48
  */
 extern s32 g_nSceneAnimationHeatUpdateTick;
-/** Decoded scrolling-mesh image bytes, or null for selections without shared resources.
- * @ghidraAddress USA: 0x8017ac40
- */
-extern u8 *g_pSceneAnimationScrollingImages;
 
 #endif

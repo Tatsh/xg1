@@ -1032,6 +1032,9 @@
   "src/n64/screenwaving.c": {
     "DrawScreenWavingArtwork": "0x801055ac"
   },
+  "src/n64/scrollingmesh.c": {
+    "RenderSceneAnimationScrollingTextureMesh": "0x800faf2c"
+  },
   "src/n64/scrollingquadpair.c": {
     "RenderSceneAnimationScrollingQuadPair": "0x800fa384"
   },
