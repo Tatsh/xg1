@@ -330,6 +330,7 @@ menubackground
 menubackgroundinit
 menuedgegradient
 menuentry
+menuentryinput
 menuentryrender
 menufade
 menuhooks
