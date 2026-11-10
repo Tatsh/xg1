@@ -10,10 +10,23 @@ from elftools.elf.elffile import ELFFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 
-from sn64 import ASSEMBLER, ROOT, function_metadata
+from sn64 import ASSEMBLER, ROOT, frontend_command, function_metadata
 
 
 class Sn64MetadataTest(unittest.TestCase):
+  def test_frontend_selection_preserves_compiler_arguments(self):
+    command = ['gcc', '-O2', '-c', 'source.c', '-o', 'source.o']
+    default, arguments = frontend_command(command)
+    self.assertEqual(default.name, 'sn64-0001-probe')
+    self.assertEqual(arguments, command)
+    selected, arguments = frontend_command(['--frontend-release', '0006', *command])
+    self.assertEqual(selected.name, 'sn64-0006-probe')
+    self.assertEqual(arguments, command)
+    self.assertEqual(command, ['gcc', '-O2', '-c', 'source.c', '-o', 'source.o'])
+    for invalid in ([], ['0006'], ['../../other', 'gcc']):
+      with self.assertRaisesRegex(ValueError, 'pinned SN64 frontend'):
+        frontend_command(['--frontend-release', *invalid])
+
   def test_float_then_double_literal_alignment(self):
     scratch = ROOT / '.wiswa-ci/tmp'
     scratch.mkdir(parents=True, exist_ok=True)

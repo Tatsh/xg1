@@ -476,6 +476,7 @@ prenmi
 preparedtext
 presentationload
 proceduralbackground
+proceduralquadload
 proceduraltexture
 progbits
 projectilecreate

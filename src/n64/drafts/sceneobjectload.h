@@ -7,6 +7,7 @@
 #include "n64/drafts/scheduledanimationload.h"
 #include "n64/drafts/trackpickupload.h"
 #include "n64/drafts/trackportalload.h"
+#include "n64/proceduralquadload.h"
 #include "n64/swaypropcreate.h"
 #include "n64/trackparticleload.h"
 
@@ -61,13 +62,6 @@ void InitializeProceduralHeatTexturePool(void);
  */
 void InitializeReusableTrackPickupPool(void);
 
-/** Load a procedural heat billboard from its scene placement.
- * @param record Readable complete placement with its constructor-specific payload.
- * @return Byte advance supplied to the stream dispatcher.
- * @pre Heat-texture and scene pools are initialised.
- * @ghidraAddress USA: 0x800b1768
- */
-s32 LoadProceduralTextureBillboard(const void *record);
 /** Install a racer start placement from the scene stream.
  * @param record Readable complete start placement.
  * @return Byte advance supplied to the stream dispatcher.

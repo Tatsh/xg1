@@ -163,7 +163,7 @@ void InitializeRaceSession(void) {
                 position.values[1] = (s32)g_adRacerPhysicsStates[index].position[1];
                 position.values[2] = (s32)g_adRacerPhysicsStates[index].position[2];
                 record.position = position;
-                record.unrecovered14 = 0;
+                record.sizeFixed16 = 0;
                 record.texture = RACE_SESSION_MARKER_TEXTURE;
                 record.color[0] = g_abRaceMarkerRed[(u32)index % RACE_SESSION_MARKER_COLOR_COUNT];
                 record.color[1] = g_abRaceMarkerGreen[(u32)index % RACE_SESSION_MARKER_COLOR_COUNT];

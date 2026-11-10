@@ -19,7 +19,7 @@ void CreateSceneAnimationBoundObject(s32 kind, SceneAnimationSlot *slot, s32 all
         billboard.unrecovered01 = 0;
         billboard.extent = g_adAnimationBillboardInitialExtents[0];
         billboard.position = g_adAnimationBillboardInitialPositions[0];
-        billboard.unrecovered14 = 0;
+        billboard.sizeFixed16 = 0;
         billboard.texture = slot->kindParameter.artworkVariant + ANIMATION_BOUND_TEXTURE_BASE;
         billboard.color[0] = 0;
         billboard.color[1] = 0;
@@ -41,7 +41,7 @@ void CreateSceneAnimationBoundObject(s32 kind, SceneAnimationSlot *slot, s32 all
     } else if (kind == ANIMATION_BOUND_DIRECTIONAL_QUAD) {
         placement = g_adAnimationDirectionalPlacement[0];
         g_nSceneObjectDetachedAllocation = 1;
-        LoadProceduralTextureBillboard(&placement);
+        LoadProceduralTextureBillboard(&placement.billboard);
     } else if (kind == ANIMATION_BOUND_FLARE) {
         placement = g_adAnimationFlarePlacement[0];
         g_nSceneObjectDetachedAllocation = 1;

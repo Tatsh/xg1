@@ -23,24 +23,27 @@ enum {
     RACE_SESSION_DEMO_FOUR_VIEW_PERIOD = 6
 };
 
+/** Signed three-component placement extent or direction, interpreted by the scene kind. */
 typedef struct {
-    s16 values[3];
+    s16 values[3]; /*!< Signed XYZ components, with kind-specific scale or direction meaning. */
 } RaceMarkerExtentCandidate;
 
+/** Integer world-space placement position. */
 typedef struct {
-    s32 values[3];
+    s32 values[3]; /*!< XYZ world coordinates converted separately to float by constructors. */
 } RaceMarkerPositionCandidate;
 
-/* The loader consumes a 32-byte stream record; the unused ranges remain unfinished. */
+/** Complete 32-byte placement view with unread serialised ranges still unfinished. */
 typedef struct {
-    u8 kind;
-    u8 unrecovered01;
-    RaceMarkerExtentCandidate extent;
-    RaceMarkerPositionCandidate position;
-    u32 unrecovered14;
-    u8 texture;
-    u8 color[3];
-    u8 unrecovered1c[4];
+    u8 kind;          /*!< Scene dispatcher tag selecting the constructor. */
+    u8 unrecovered01; /*!< Unread serialised byte; constructors do not establish its meaning. */
+    RaceMarkerExtentCandidate extent;     /*!< Kind-specific extent or direction vector. */
+    RaceMarkerPositionCandidate position; /*!< Initial world-space origin. */
+    s32 sizeFixed16; /*!< Signed horizontal 16.16 size for kind one; unread by billboard kind nine.
+                      */
+    u8 texture;      /*!< Kind-specific texture or procedural-style selector. */
+    u8 color[3];     /*!< Primitive RGB or particle target colour, according to scene kind. */
+    u8 unrecovered1c[4]; /*!< Unread serialised tail, not established alignment padding. */
 } RaceMarkerSceneRecordCandidate;
 
 typedef struct {

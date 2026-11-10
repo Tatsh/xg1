@@ -47,8 +47,19 @@ def function_metadata(binary, assembly):
   return bytes(result)
 
 
+def frontend_command(arguments):
+  """Select a pinned compiler release without forwarding launcher options to GCC."""
+  command = list(arguments)
+  release = '0001'
+  if command[:1] == ['--frontend-release']:
+    if len(command) < 3 or command[1] not in ('0001', '0006'):
+      raise ValueError('Expected pinned SN64 frontend release 0001 or 0006 and a compiler command')
+    release, command = command[1], command[2:]
+  return ROOT / f'.wiswa-ci/toolchains/sn64-{release}-probe', command
+
+
 def main():
-  command = sys.argv[1:]
+  sn64, command = frontend_command(sys.argv[1:])
   if command.count('-o') != 1 or command.count('-c') != 1:
     raise ValueError('Expected one CMake C compilation command')
   output_index = command.index('-o') + 1
@@ -66,7 +77,6 @@ def main():
   # SN64 uses unsigned int for sizeof; GCC's generic header fallback uses unsigned long.
   subprocess.run([*preprocess, '-D__SIZE_TYPE__=unsigned int', '-P'], check=True, env=environment)
   wibo = ROOT / '.wiswa-ci/toolchains/host/wibo-1.2.0'
-  sn64 = ROOT / '.wiswa-ci/toolchains/sn64-0001-probe'
   options = [item for item in command[1:]
              if item.startswith(('-m', '-f', '-O', '-G', '-W')) and not item.startswith('-Wa,')]
   subprocess.run([str(wibo), str(sn64 / 'cc1n64.exe'), '-quiet', *options, str(intermediate),

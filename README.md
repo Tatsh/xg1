@@ -73,6 +73,8 @@ See [compiler identification](docs/compiler.md) for evidence, flags, pinned down
 The weapon displacement helper and float-to-RSP matrix packer match with SN build `0001` and
 ASN64 2.72. CMake selects this toolchain for their sources; the host preset uses the host compiler.
 ASN64 2.72 reproduces the vehicle preview's eight-byte double-literal alignment.
+The procedural quad loader matches with SN build `0006` and `-ffast-math`.
+Its CMake object target selects that frontend explicitly; other SN units retain build `0001`.
 The weapon renderer and physics/control drafts use the same compiler profile. Physics also
 uses `-ffast-math` to reproduce the original hardware square-root instructions.
 

@@ -33,7 +33,8 @@ void LoadSceneObjectStream(const void *stream) {
             cursor += LoadTrackPickup((TrackPickupSceneRecord *)cursor, 0, PICKUP_LOAD_NO_SLOT);
             break;
         case SCENE_STREAM_HEAT_BILLBOARD:
-            cursor += LoadProceduralTextureBillboard(cursor);
+            cursor +=
+                LoadProceduralTextureBillboard((const RaceMarkerSceneRecordCandidate *)cursor);
             break;
         case SCENE_STREAM_RACER_START:
             cursor += LoadRacerStartPosition(cursor);
