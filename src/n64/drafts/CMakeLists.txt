@@ -307,6 +307,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   trackcategory.c
   trackitem.c
   trackselectionupdate.c
+  trackselectioninit.c
   trackpickup.c
   trackrecordpreview.c
   trackpickupload.c

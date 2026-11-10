@@ -773,6 +773,7 @@ trackpickupspawn
 trackportalload
 trackrecordpreview
 trackselection
+trackselectioninit
 trackselectionrender
 trackselectionupdate
 transitionpattern
