@@ -122,8 +122,13 @@ enum {
     MENU_ENTRY_RENDER_LAYER_COUNT = 2    /*!< Background layer followed by foreground layer. */
 };
 
-/** Release notification sent before widget resource disposal. */
-enum { MENU_ENTRY_EVENT_RELEASE = 1 /*!< Ask each widget to release its resources. */ };
+/** Non-rendering widget callback events. */
+enum {
+    MENU_ENTRY_EVENT_INITIALIZE = 0, /*!< Initialise widget geometry, state, and resources. */
+    MENU_ENTRY_EVENT_RELEASE = 1,    /*!< Ask each widget to release its resources. */
+    MENU_ENTRY_EVENT_UPDATE = 2,     /*!< Advance widget animation and state. */
+    MENU_ENTRY_EVENT_INPUT = 8       /*!< Offer controller input to a selected widget. */
+};
 
 /** Candidate rejection score and off-axis distance multiplier. */
 enum {

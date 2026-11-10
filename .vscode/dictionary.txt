@@ -484,6 +484,7 @@ pyelftools
 pylock
 raceconfiguration
 racecountdown
+racedifficultyitem
 racehud
 raceinit
 raceinterface

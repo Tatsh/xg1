@@ -7,6 +7,7 @@
 #include "localization.h"
 #include "menuentry.h"
 #include "menuquad.h"
+#include "n64/racemodeselection.h"
 #include "resource.h"
 #include "sprite.h"
 
@@ -79,11 +80,6 @@ extern ModeCategoryDecoration *g_apModeCategoryDecorations[MODE_CATEGORY_COUNT];
  * @ghidraAddress USA: 0x8017a9c0
  */
 extern u16 g_wRaceModeSelectionItemSpriteHandle;
-/** Expanded category zero through three, or a negative value for the collapsed view.
- * @ghidraAddress USA: 0x8017a9c8
- */
-extern s32 g_nExpandedModeCategory;
-
 /** Draw a category background, active decorative sprites, text, and selection border.
  * @param panel Readable panel with valid fixed-point coordinates, scale, and fade fields.
  * @param category Decoration-list index zero through three.
