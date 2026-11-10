@@ -199,6 +199,7 @@ fxmix
 fxmodulation
 fxnew
 fxparam
+fxparamhdl
 fxpull
 gameevent
 gameoptions

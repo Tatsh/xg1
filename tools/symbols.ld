@@ -1,4 +1,5 @@
 /* Addresses recovered from the USA ROM disassembly. */
+g_dEffectParameterModulationDepthDivisor = 0x8004cf88;
 g_nPostRaceResultsTick = 0x8017aad8;
 g_nPostRaceResultsX = 0x8017ab8c;
 g_nPostRaceResultsY = 0x8017ab90;
@@ -458,6 +459,9 @@ SECTIONS {
   }
   .rodata.fxnew 0x8004CEA8 : SUBALIGN(8) {
     *n64_libultra_audio_fxnew.c.o(.rodata)
+  }
+  .rodata.fxparamhdl 0x8004CF68 : SUBALIGN(8) {
+    *n64_libultra_audio_fxparamhdl.c.o(.rodata)
   }
   .rdata.lookatreflectf 0x8004C848 : SUBALIGN(8) {
     *n64_libultra_gu_lookatreflectf.c.o(.rodata)

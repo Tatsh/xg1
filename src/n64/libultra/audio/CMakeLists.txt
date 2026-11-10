@@ -5,6 +5,7 @@ target_link_libraries(xg1_n64_libultra_audio PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_audio)
 
 if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(fxparamhdl.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
   set_source_files_properties(
     sequence.c
     PROPERTIES
@@ -102,6 +103,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_audio
+  fxparamhdl.c
   fxnew.c
   allocparam.c
   auxbusnew.c

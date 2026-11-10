@@ -786,17 +786,21 @@ typedef s16 RESAMPLE_STATE[16];
 typedef s16 ENVMIX_STATE[40];
 typedef s16 POLEF_STATE[4];
 
-enum { AL_LOWPASS_COEFFICIENT_COUNT = 16 };
+/** Coefficient-vector length consumed by the N64 pole-filter command. */
+enum {
+    AL_LOWPASS_COEFFICIENT_COUNT = 16 /*!< Signed halfword coefficients in one low-pass record. */
+};
 
+/** Complete low-pass coefficient and microcode-state record, naturally aligned to eight bytes. */
 typedef struct {
-    s16 fc;
-    s16 fgain;
+    s16 fc;    /*!< Signed cutoff coefficient halved by init_lpfilter. */
+    s16 fgain; /*!< Signed gain computed as 16384 minus the signed half-cutoff. */
     union {
-        s16 fccoef[AL_LOWPASS_COEFFICIENT_COUNT];
-        s64 force_aligned;
-    } fcvec;
-    POLEF_STATE *fstate;
-    s32 first;
+        s16 fccoef[AL_LOWPASS_COEFFICIENT_COUNT]; /*!< Eight zeros, then scaled cutoff powers. */
+        s64 force_aligned; /*!< Supplies eight-byte alignment for the coefficient vector. */
+    } fcvec;               /*!< Coefficients loaded by the microcode ADPCM-table command. */
+    POLEF_STATE *fstate;   /*!< Writable persistent pole-filter microcode state. */
+    s32 first; /*!< A_INIT after coefficient setup; the first pull changes this to A_CONTINUE. */
 } ALLowPass;
 
 /**
@@ -1145,7 +1149,26 @@ s32 alFxParam(void *state, s32 parameter, void *value);
  */
 Acmd *alFxPull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
 
-/** @ghidraAddress USA: 0x80088248 */
+/** Set one of eight controls in an effect delay section.
+ * Subtract two from parameter, select a control with its low three bits, and select a delay
+ * with signed division by eight towards zero. Read the signed word at value before dispatch.
+ * Align input/output delays down to eight samples. Coefficients and cutoff use their low
+ * signed halfword. Rate divides a rounded float by 1000, doubles in double precision, and
+ * divides by the current audio-driver output rate. Depth converts a rounded float using
+ * the original hundredths-of-a-cent divisor and unsigned wrapped output-minus-input span.
+ * Cutoff changes rebuild an existing low-pass filter; a null filter is ignored.
+ * @param filter Writable complete ALFx with the selected delay section allocated.
+ * @param parameter Encoded section/control; normal values begin at two plus eight times
+ * the section index. Controls and encoding constants are declared in fxparamhdl.h.
+ * @param value Readable aligned pointer to a signed 32-bit control value, even for null cutoff.
+ * @return Zero after every control, including a cutoff with no low-pass filter.
+ * @pre Parameter is at least two and selects an allocated section; neither the bounds nor
+ * sectionCount are checked. Rate controls require an initialised audio
+ * driver with nonzero outputRate. Existing low-pass state satisfies init_lpfilter. Calls are
+ * serialised with effect processing. Reload the selected section's low-pass pointer after
+ * writing its cutoff and before initialising its coefficients.
+ * @ghidraAddress USA: 0x80088248
+ */
 s32 alFxParamHdl(void *filter, s32 parameter, void *value);
 
 /** @ghidraAddress USA: 0x80083f30 */
