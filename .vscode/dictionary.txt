@@ -58,6 +58,7 @@ beqz
 bezierbuild
 bezierevaluate
 beziertangent
+bgez
 binutils
 bnez
 bnkf
@@ -271,6 +272,7 @@ jalr
 jinja
 jsonnet
 jsonschema
+jtbl
 laprecords
 laptimepopup
 layeredimage
@@ -394,6 +396,7 @@ modeselection
 modifyvtx
 modulateia
 monitorcommands
+monitorexception
 mpal
 mrsa
 mrsad
@@ -764,6 +767,7 @@ sptaskyield
 sptaskyielded
 sqrtf
 srav
+srlv
 standaloneanimation
 statusline
 stdarg

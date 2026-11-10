@@ -72,6 +72,7 @@ target_link_libraries(xg1_n64 PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64)
 
 if(CMAKE_CROSSCOMPILING)
+  target_sources(xg1_n64 PRIVATE monitorexception.s)
   set_source_files_properties(proceduralquadload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(monitorcommands.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(spatialsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
