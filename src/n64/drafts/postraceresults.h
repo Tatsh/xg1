@@ -8,6 +8,7 @@
 #include "menuquad.h"
 #include "n64/drafts/resultscascade.h"
 #include "n64/drafts/resultsrow.h"
+#include "n64/resultsborder.h"
 #include "pausemenu.h"
 #include "raceresults.h"
 #include "racerphysics.h"
@@ -44,10 +45,6 @@ extern s32 g_nPostRaceCanContinue;
 extern s32 g_nPostRacePointsNextTick;
 /** @ghidraAddress USA: 0x8017aae0 */
 extern s32 g_nPostRaceLapHighlightStartTick;
-/** @ghidraAddress USA: 0x8017ab94 */
-extern s32 g_nPostRaceResultsWidth;
-/** @ghidraAddress USA: 0x8017ab98 */
-extern s32 g_nPostRaceResultsHeight;
 /** @ghidraAddress USA: 0x8017ab44 */
 extern s32 g_nPostRaceMenuOpacity;
 /** @ghidraAddress USA: 0x8017ab40 */
@@ -101,8 +98,6 @@ s32 DrawAnimatedResultsCell(s32 width,
                             s32 opacityOverride);
 /** @ghidraAddress USA: 0x800eaf44 */
 void EndAnimatedResultsRow(void);
-/** @ghidraAddress USA: 0x800eaa80 */
-void DrawResultsPanelBorder(void);
 
 #define RESULTS_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define RESULTS_MAX(a, b) ((a) > (b) ? (a) : (b))

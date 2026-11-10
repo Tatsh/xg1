@@ -525,6 +525,7 @@ resourceinit
 respawn
 respawning
 resultnotification
+resultsborder
 resultscascade
 resultscell
 resultsinit

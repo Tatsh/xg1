@@ -1,4 +1,9 @@
 /* Addresses recovered from the USA ROM disassembly. */
+g_nPostRaceResultsTick = 0x8017aad8;
+g_nPostRaceResultsX = 0x8017ab8c;
+g_nPostRaceResultsY = 0x8017ab90;
+g_nPostRaceResultsWidth = 0x8017ab94;
+g_nPostRaceResultsHeight = 0x8017ab98;
 g_adSceneAnimationScrollingQuadSettings = 0x8010dc18;
 g_adSceneAnimationScrollingQuadVertices = 0x8010dbd8;
 g_nPakDialogOpacity = 0x80097698;

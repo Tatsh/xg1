@@ -2,15 +2,8 @@
 #define XG1_N64_DRAFTS_RESULTSROW_H
 
 #include "n64/graphicsmemory.h"
+#include "n64/resultsborder.h"
 
-/** Signed presentation tick from which each row subtracts its reveal delay.
- * @ghidraAddress USA: 0x8017aad8
- */
-extern s32 g_nPostRaceResultsTick;
-/** Panel left edge in whole screen pixels. @ghidraAddress USA: 0x8017ab8c */
-extern s32 g_nPostRaceResultsX;
-/** Panel top edge in whole screen pixels. @ghidraAddress USA: 0x8017ab90 */
-extern s32 g_nPostRaceResultsY;
 /** Signed vertical spacing and cell height in whole screen pixels.
  * @ghidraAddress USA: 0x8017ab9c
  */

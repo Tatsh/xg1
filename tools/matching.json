@@ -945,6 +945,9 @@
   "src/n64/resourcestream.c": {
     "DrainResourceStreamTransfers": "0x80056d1c"
   },
+  "src/n64/resultsborder.c": {
+    "DrawResultsPanelBorder": "0x800eaa80"
+  },
   "src/n64/romdma.c": {
     "LoadLzhufResourceToBuffer": "0x8004d714",
     "ReadRomDmaBlocking": "0x8004d128"
