@@ -578,6 +578,9 @@
   "src/n64/libultra/io/pfsfillpage.c": {
     "__osClearPage": "0x8008b418"
   },
+  "src/n64/libultra/io/pfsgetid.c": {
+    "__osGetId": "0x8008c054"
+  },
   "src/n64/libultra/io/pfsgetinit.c": {
     "__osPfsGetInitData": "0x8008dd2c"
   },

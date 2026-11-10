@@ -16,7 +16,7 @@ enum {
     PFS_ID_3AREA = 6,               /*!< Fourth identity copy. */
     PFS_ID_COPIES = 4,              /*!< Number of redundant identity copies written. */
     PFS_ID_WRITE_FORCE = 1,         /*!< Permit writes to protected identity blocks. */
-    PFS_ERR_ID_FATAL = 10           /*!< Repaired identity failed its byte-for-byte readback. */
+    PFS_ERR_ID_FATAL = 10           /*!< No valid ID copy, or repaired ID readback mismatch. */
 };
 
 /** One 32-byte Controller Pak identity block, stored in big-endian order. */
@@ -40,7 +40,8 @@ typedef struct {
  * @param pfs Valid Pak handle with a configured queue and controller channel.
  * The active bank becomes zero on a successful return; failures may retain a probe bank.
  * @param badid Readable previous identity supplying serial numbers, device flags, and version.
- * @param newid Writable, eight-byte-aligned identity, separate from pfs and badid.
+ * @param newid Writable, eight-byte-aligned identity, separate from pfs; it may equal badid.
+ * Exact aliasing replaces the previous identity in place; partial overlap is unsupported.
  * Fields may be partially updated on failure; early transport errors may precede all updates.
  * @return Zero after successful readback; otherwise the first transport error or
  * PFS_ERR_ID_FATAL when the first identity copy differs from the generated identity.

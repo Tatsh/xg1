@@ -2,6 +2,7 @@
 #define XG1_N64_LIBULTRA_PFSCHECKER_H
 
 #include "io.h"
+#include "n64/libultra/include/pfsidentify.h"
 
 /** Maximum number of file records in the Controller Pak directory. */
 #define PFS_CHECKER_DIRECTORY_ENTRIES 16
@@ -36,17 +37,6 @@ typedef struct {
  * @ghidraAddress USA: 0x8008ed30
  */
 s32 osPfsChecker(OSPfs *pfs);
-
-/**
- * Reload the inserted Pak ID, label, bank count, and filesystem block locations.
- * Repair invalid ID copies when possible and reject an unsupported device. Select
- * bank zero before reading. Errors may occur after the handle has been updated.
- *
- * @param pfs Valid Controller Pak handle whose queue and channel are already configured.
- * @return Zero on success, otherwise a Pak operation or identification error.
- * @ghidraAddress USA: 0x8008c054
- */
-s32 __osGetId(OSPfs *pfs);
 
 /**
  * Build the cross-bank reference map and invalidate its cached inode table.

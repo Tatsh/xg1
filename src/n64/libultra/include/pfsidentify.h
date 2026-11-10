@@ -62,6 +62,26 @@ s32 __osPfsGetStatus(OSMesgQueue *queue, s32 channel);
  */
 s32 __osCheckPackId(OSPfs *pfs, __OSPackId *id);
 
+/** Reload and, when necessary, repair the inserted Pak identity and filesystem geometry.
+ * If activebank is nonzero, clear it before selecting bank zero; a failed selection leaves
+ * the cleared byte visible. Read the primary ID, check both checksums, and recover a redundant
+ * copy on mismatch. A fatal redundant-ID error invokes repair. Repair a selected ID missing
+ * the memory-device flag and reject a repaired ID that still lacks the flag. A fatal-error
+ * repair followed by a missing flag can invoke repair again with the same ID buffer as both
+ * input and output.
+ * Copy the selected ID, version and bank count, derive filesystem table locations, then read
+ * the label. Label failure preserves the already-published ID and geometry. Status is preserved;
+ * this routine neither runs the filesystem checker nor sets PFS_INITIALIZED.
+ * @param pfs Writable complete handle with a valid queue, controller channel and bank state.
+ * @return Zero after label loading; the first checked selection/read/recovery/repair error,
+ * or PFS_ERR_DEVICE when the final repaired ID does not identify writable memory.
+ * @pre Caller serialises access to the selected Pak. Transport and repair dependencies satisfy
+ * their SDK contracts. They may partially update the handle and device before returning errors.
+ * Handle, queue and internal transport storage are disjoint. No rollback is performed.
+ * @ghidraAddress USA: 0x8008c054
+ */
+s32 __osGetId(OSPfs *pfs);
+
 /** Repair a Controller Pak identity when necessary and reload its filesystem metadata.
  * Validate redundant identity checksums, repair fatal identity failures or missing memory-device
  * flags, copy the selected identity into the handle, derive table locations, and read its label.
