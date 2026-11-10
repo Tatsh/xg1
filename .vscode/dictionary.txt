@@ -609,6 +609,7 @@ sceneplaylistrelease
 scheduledanimationload
 schemafile
 scorepickup
+scorepickupinit
 scorepickuprender
 scorepickupupdate
 screenrectangle
