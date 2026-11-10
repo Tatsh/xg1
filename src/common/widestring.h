@@ -15,9 +15,12 @@ void FormatWideSignedInteger(u16 *destination, s32 value);
 /**
  * Format a decimal value with two fractional digits as zero-terminated 16-bit text.
  *
- * The original conversion truncates value times 100 plus 0.5 to a signed integer.
- * Rounding is asymmetric for negative values.
- * @param[out] destination Writable output with sufficient space for the result and terminator.
+ * Truncate value times 100 plus 0.5 to a signed integer. The sign comes from the scaled
+ * integer divided by 100; a negative result with zero integer part does not produce a minus.
+ * Fractional digits use the scaled integer's wrapping absolute value. The minimum signed
+ * integer therefore produces nondecimal fractional code units. Rounding is asymmetric for
+ * negative values. Output always has an integer digit, a point, two fraction units, and zero.
+ * @param[out] destination Writable buffer with at least 13 code units, including the terminator.
  * @param[in] value Finite value whose scaled conversion fits a signed 32-bit integer.
  * @ghidraAddress USA: 0x80063330
  */

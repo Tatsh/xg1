@@ -854,6 +854,7 @@ weaponupdate
 werror
 wextra
 wibo
+widedecimal
 wideformat
 wideracehud
 widestring

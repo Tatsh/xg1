@@ -13,5 +13,6 @@ xg1_add_sn64_sources(xg1_common_drafts
   animationorientation.c
   beziertangent.c
   bytewideformat.c
+  widedecimal.c
   orientationmatrix.c
   triangleraster.c)
