@@ -37,16 +37,6 @@ typedef struct {
 RelocatedAssetHeader *LoadRelocatedLzssAsset(RomAssetDescriptor *descriptor);
 
 /**
- * DMA-copy an uncompressed asset into the main arena and relocate its header, tables, and root.
- * @param descriptor Readable descriptor with ROM byte count and a low-24-bit header offset.
- * @return Relocated header inside the allocation. Arena overflow traps and returns null if resumed.
- * @pre Arena, PI DMA, and completion queue services are initialised and exclusive. The source
- * asset has valid relocation tables and offsets. DMA and completion results are not checked.
- * @ghidraAddress USA: 0x8004da70
- */
-RelocatedAssetHeader *LoadUncompressedRelocatedAsset(RomAssetDescriptor *descriptor);
-
-/**
  * Relocate masked pointer fields and rebuild RSP segment commands without changing header->root.
  * @param header Readable header whose optional table offsets refer to assetBase.
  * @param descriptor Readable descriptor supplying the segment selector for regenerated commands.

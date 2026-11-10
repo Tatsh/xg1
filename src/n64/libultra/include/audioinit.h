@@ -2,6 +2,7 @@
 #define XG1_N64_LIBULTRA_AUDIOINIT_H
 
 #include "audio.h"
+#include "cache.h"
 
 /** Fixed resources selected by this SDK synthesiser constructor. */
 enum {
@@ -73,12 +74,6 @@ void alSndpNew(ALSndPlayer *player, ALSndpConfig *config);
  * @ghidraAddress USA: 0x80080114
  */
 void alBnkfNew(ALBankFile *file, u32 sampleRomAddress);
-
-/**
- * Write every dirty data-cache line to memory before PI DMA or RSP submission.
- * @ghidraAddress USA: 0x8007e4f0
- */
-void osWritebackDCacheAll(void);
 
 /**
  * Configure AI divisors using the video clock and requested frequency.

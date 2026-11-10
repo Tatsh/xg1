@@ -809,10 +809,18 @@ typedef struct {
 #define G_RDPHALF_2 0xb3
 #define G_BL_A_FOG 1
 #define ZMODE_DEC 0x0c00
+/**
+ * Encode a segment-base move-word command, preserving the SDK's sixteen-bit offset packing.
+ * @param packet Writable command pointer, evaluated once before the address expression.
+ * @param segment Segment selector; ordinary RSP selectors are zero through fifteen.
+ * Multiplication by four wraps to sixteen bits before insertion at command bit eight.
+ * @param base Physical segment base word, evaluated after writing command word zero.
+ */
 #define gSPSegment(packet, segment, base)                                                          \
     {                                                                                              \
         Gfx *_g = (packet);                                                                        \
-        _g->words.w0 = ((u32)G_MOVEWORD << 24) | ((segment) << 10) | G_MW_SEGMENT;                 \
+        _g->words.w0 =                                                                             \
+            ((u32)G_MOVEWORD << 24) | ((((u32)(segment) << 2) & 0xffff) << 8) | G_MW_SEGMENT;      \
         _g->words.w1 = (u32)(unsigned long)(base);                                                 \
     }
 
