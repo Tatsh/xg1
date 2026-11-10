@@ -506,8 +506,21 @@ void RunActiveTrackMovementProbe(f32 *previous,
                                  RacerMovementContactCandidate *contact);
 /** @ghidraAddress USA: 0x800b172c */
 void QueryCurrentTrackTwoSidedCrossings(f32 *front, f32 *rear, f32 *correction);
-/** @ghidraAddress USA: 0x8007500c */
-void RequestRacerControllerRumble(RacerPhysicsStateCandidate *racer, s32 strength, s32 mode);
+/** Extend the racer's controller rumble when the requested duration exceeds the current value.
+ * Reject a negative or nonlocal racer index, a finished racer, or a controller port outside
+ * zero through three. An eligible longer request replaces duration and activation period,
+ * and sets its decay threshold from the three-times-duration product wrapped to 32 bits,
+ * interpreted as signed, and divided by four with truncation towards zero.
+ * @param racer Readable racer with a valid associated active profile when its index is local.
+ * @param frames Remaining eligible effect updates requested, rather than motor intensity.
+ * @param randomActivationPeriod Positive one-in-N motor activation period; nonpositive values
+ * use the remaining-duration decay schedule.
+ * @pre Racer, profile table, and shared rumble arrays remain valid and are accessed serially.
+ * @ghidraAddress USA: 0x8007500c
+ */
+void RequestRacerControllerRumble(RacerPhysicsStateCandidate *racer,
+                                  s32 frames,
+                                  s32 randomActivationPeriod);
 /** @ghidraAddress USA: 0x80101704 */
 void EmitRacerTriangleParticle(RacerTriangleParticleEmitter *emitter,
                                f32 *position,

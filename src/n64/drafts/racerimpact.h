@@ -76,9 +76,6 @@ extern Gfx g_adProtectiveRacerFieldSetup[24];
 /** @ghidraAddress USA: 0x801074f0 */
 extern Gfx g_adAreaDamageRacerFieldSetup[24];
 
-/** @ghidraAddress USA: 0x800b3694 */
-s32 InitializeRacerImpactFrame(RacerPhysicsStateCandidate *racer,
-                               RacerImpactEffectCandidate *effect);
 /** @ghidraAddress USA: 0x800b3a20 */
 SoundEffectSlotCallback HandleRacerImpactSoundEvent;
 /**

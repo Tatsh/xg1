@@ -1,4 +1,6 @@
-#include "racerimpact.h"
+#include "n64/drafts/racerimpact.h"
+
+#include "n64/racerimpactframe.h"
 
 void UpdateRacerImpactAndAreaField(RacerImpactEffectCandidate *effect, SceneObject *previous) {
     RacerPhysicsStateCandidate *racer;
