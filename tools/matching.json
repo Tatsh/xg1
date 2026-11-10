@@ -886,6 +886,9 @@
   "src/n64/pakdialogrender.c": {
     "RenderControllerPakDialogScreen": "0x80073d8c"
   },
+  "src/n64/pakfilemanagerinit.c": {
+    "InitializeControllerPakFileManagerScreen": "0x80074048"
+  },
   "src/n64/pakscan.c": {
     "ScanControllerPakPorts": "0x80071f68"
   },

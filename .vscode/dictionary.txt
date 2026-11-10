@@ -394,6 +394,7 @@ pakdialogframe
 pakdialogrender
 pakdispatcher
 pakfilemanager
+pakfilemanagerinit
 pakfilemanagerrender
 pakfilerow
 paklist
