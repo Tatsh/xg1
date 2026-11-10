@@ -2,6 +2,9 @@
   "src/common/animationinit.c": {
     "InitializeSceneAnimationSlot": "0x800f5ec0"
   },
+  "src/common/animationposition.c": {
+    "InterpolateSceneAnimationSlotPosition": "0x800f6370"
+  },
   "src/common/bezierbuild.c": {
     "BuildCubicBezierControlPointsFromNeighbors": "0x800f7a88"
   },

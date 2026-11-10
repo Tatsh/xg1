@@ -1,4 +1,10 @@
 {
+  "src/common/animationposition.c": {
+    ".rdata": {
+      "address": "0x8009eb30",
+      "size": 32
+    }
+  },
   "src/n64/animatedemitter.c": {
     ".rdata": {
       "address": "0x8009ecd8",

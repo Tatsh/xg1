@@ -20,6 +20,7 @@ animationinit
 animationlighting
 animationmodel
 animationorientation
+animationposition
 animationtransform
 apfn
 areaexplosion

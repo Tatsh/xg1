@@ -35,6 +35,6 @@ endif()
 
 add_subdirectory(drafts)
 
-xg1_add_sn64_sources(xg1_common animationinit.c lzhufrebuild.c)
+xg1_add_sn64_sources(xg1_common animationinit.c animationposition.c lzhufrebuild.c)
 
 add_subdirectory(libultra)
