@@ -60,7 +60,8 @@ void LoadSceneObjectStream(const void *stream) {
                 LoadCameraFacingSceneBillboard((const RaceMarkerSceneRecordCandidate *)cursor);
             break;
         case SCENE_STREAM_SPRITE_EMITTER:
-            cursor += LoadTrackTwelveParticleEmitter(cursor, SCENE_STREAM_DEFAULT_ATLAS);
+            cursor += LoadTrackTwelveParticleEmitter((const RaceMarkerSceneRecordCandidate *)cursor,
+                                                     SCENE_STREAM_DEFAULT_ATLAS);
             break;
         case SCENE_STREAM_FLARE_HALO:
             cursor += LoadSceneLensFlareSource(cursor, LENS_FLARE_HALO_ONLY, 0, 0);
@@ -73,7 +74,8 @@ void LoadSceneObjectStream(const void *stream) {
                                                     SCENE_STREAM_EMITTER_ENABLED);
             break;
         case SCENE_STREAM_ALTERNATE_SPRITES:
-            cursor += LoadTrackTwelveParticleEmitter(cursor, SCENE_STREAM_ALTERNATE_ATLAS);
+            cursor += LoadTrackTwelveParticleEmitter((const RaceMarkerSceneRecordCandidate *)cursor,
+                                                     SCENE_STREAM_ALTERNATE_ATLAS);
             break;
         case SCENE_STREAM_ROTATING_PROP:
             cursor += CreateSwayingTrackProp((RaceMarkerSceneRecordCandidate *)cursor,

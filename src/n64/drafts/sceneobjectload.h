@@ -8,6 +8,7 @@
 #include "n64/drafts/trackpickupload.h"
 #include "n64/drafts/trackportalload.h"
 #include "n64/swaypropcreate.h"
+#include "n64/trackparticleload.h"
 
 /** Scene-stream tags observed in the dispatcher and their constructor behaviour. */
 enum {
@@ -91,14 +92,6 @@ s32 CreateIntermittentTrackFlash(const void *record);
  * @ghidraAddress USA: 0x800fefb8
  */
 s32 LoadSceneLensFlareSource(const void *record, s32 kind, LensFlareSource **sources, s32 slot);
-/** Create a twelve-particle animated sprite emitter.
- * @param record Readable complete placement with direction, dimensions, and emission data.
- * @param alternateAtlas Zero selects the default atlas; nonzero selects the alternate atlas.
- * @return Byte advance supplied to the stream dispatcher.
- * @pre Scene allocation, track paths, and sprite resources are initialised.
- * @ghidraAddress USA: 0x80101d70
- */
-s32 LoadTrackTwelveParticleEmitter(const void *record, s32 alternateAtlas);
 /** Create an oriented spinning scene effect.
  * @param record Readable complete effect placement.
  * @return Byte advance supplied to the stream dispatcher.
