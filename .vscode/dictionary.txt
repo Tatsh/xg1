@@ -395,6 +395,7 @@ paklist
 pakport
 pakread
 paks
+pakscan
 pakverify
 pakwrite
 paletted
@@ -417,6 +418,7 @@ pfsgetid
 pfsgetinit
 pfsidentify
 pfsinitpak
+pfsisplug
 pfsnumfiles
 pfsreadwritefile
 pfsrepairid

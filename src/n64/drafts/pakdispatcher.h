@@ -5,6 +5,7 @@
 #include "n64/drafts/pakread.h"
 #include "n64/drafts/rumbleupdate.h"
 #include "n64/pakdelete.h"
+#include "n64/pakscan.h"
 
 /** Request stack dimensions and minimum frontend input settling interval. */
 enum {
@@ -114,11 +115,6 @@ extern MenuControllerInput g_adFrontendControllerInputs[CONTROLLER_PORT_COUNT];
  */
 void ProcessControllerPakOperations(void *screen);
 
-/** Scan accessories and update shared completion state.
- * @param inputs Four frontend controller records.
- * @ghidraAddress USA: 0x80071f68
- */
-void ScanControllerPakPorts(MenuControllerInput *inputs);
 /** Refresh accessory status and complete the request.
  * @param inputs Four frontend controller records.
  * @ghidraAddress USA: 0x800721c0

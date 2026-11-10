@@ -874,6 +874,9 @@
   "src/n64/pakdialogrender.c": {
     "RenderControllerPakDialogScreen": "0x80073d8c"
   },
+  "src/n64/pakscan.c": {
+    "ScanControllerPakPorts": "0x80071f68"
+  },
   "src/n64/palettedrectangle.c": {
     "DrawPalettedTextureRectangle": "0x800b99b0"
   },
