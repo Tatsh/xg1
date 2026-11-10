@@ -1,4 +1,5 @@
 /* Addresses recovered from the USA ROM disassembly. */
+PROVIDE(g_adRaceViewportCameras = 0x80094b80);
 PROVIDE(g_szTournamentBracketHeadingFormat = 0x8009ea0c);
 PROVIDE(g_apProceduralHeatPalettes = 0x80107140);
 PROVIDE(g_szProgressPasswordAlphabet = 0x80096804);
