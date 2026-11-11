@@ -193,6 +193,7 @@ evtqflush
 evtqnew
 evtqnext
 exceptasm
+expandingflash
 extern
 extraout
 extremeg

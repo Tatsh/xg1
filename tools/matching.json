@@ -167,6 +167,9 @@
   "src/n64/energygauge.c": {
     "DrawRacerWeaponEnergyGauge": "0x800bc40c"
   },
+  "src/n64/expandingflash.c": {
+    "RenderExpandingRacerFlashEffect": "0x800f4d90"
+  },
   "src/n64/font.c": {
     "AllocateFontBatchBuffers": "0x80061bcc",
     "EndFontRendering": "0x80062c80",

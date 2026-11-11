@@ -69,6 +69,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DeserializeDriverSaveRecord](src/n64/drafts/driversaveread.c)                        | `0x80067318` | 98.94%              | 1016           | 1012           | No          |
 | [SerializeDriverSaveRecord](src/n64/drafts/driversavewrite.c)                         | `0x800666b4` | 91.53%              | 1056           | 1056           | No          |
 | [HandleRacerEngineSound](src/n64/drafts/enginecallback.c)                             | `0x8005acf8` | 97.76%              | 768            | 764            | No          |
+| [RenderExpandingRacerFlashEffect](src/n64/drafts/expandingflash.c)                    | `0x800f4d90` | 100.00%             | 416            | 416            | Yes         |
 | [DrawFadingRaceStatusPanel](src/n64/drafts/fadingracestatus.c)                        | `0x800bd038` | 94.83%              | 3652           | 3664           | No          |
 | [RankRacersByProjectedFinishTime](src/n64/drafts/finishranking.c)                     | `0x800ae5ec` | 100.00%             | 524            | 524            | Yes         |
 | [BuildFixedOrientationFromDirectionAndUp](src/n64/drafts/fixedorientation.c)          | `0x80055be8` | 86.94%              | 1236           | 1300           | No          |
