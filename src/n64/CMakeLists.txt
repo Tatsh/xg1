@@ -229,6 +229,7 @@ xg1_add_sn64_sources(xg1_n64
   pathframe.c
   pathclassify.c
   vectorfieldnext.c
+  vectorfieldprevious.c
   rosterentry.c
   savedpathframe.c)
 

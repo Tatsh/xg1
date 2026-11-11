@@ -1393,6 +1393,9 @@
   "src/n64/vectorfieldnext.c": {
     "FindNextTrackVectorFieldBoundary": "0x800a2688"
   },
+  "src/n64/vectorfieldprevious.c": {
+    "FindPreviousTrackVectorFieldBoundary": "0x800a27a0"
+  },
   "src/n64/vehicleselection.c": {
     "ReleaseVehicleSelectionScreen": "0x800e743c"
   },
