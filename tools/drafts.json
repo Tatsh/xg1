@@ -1651,6 +1651,11 @@
     "rodata_address": "0x8004ce58",
     "text_address": "0x80084550"
   },
+  "src/n64/libultra/drafts/audio/sndpnew.c": {
+    "address": "0x80084b24",
+    "function": "alSndpNew",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/libultra/drafts/audio/synnew.c": {
     "address": "0x800853e0",
     "function": "alSynNew",

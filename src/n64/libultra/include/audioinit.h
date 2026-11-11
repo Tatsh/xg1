@@ -10,6 +10,9 @@ enum {
     AL_SYNTH_AUX_BUS_COUNT = 1         /*!< One auxiliary voice bus, regardless of maxFXBusses. */
 };
 
+/** Fixed sound-player heartbeat period in microseconds. */
+enum { AL_SNDP_FRAME_MICROSECONDS = 16000 };
+
 /** Synthesiser resources and output format; the N64 layout occupies 36 bytes. */
 struct ALSynConfig {
     s32 maxVVoices;  /*!< Maximum virtual voices; unused by this synthesiser version. */
@@ -70,6 +73,7 @@ void alSeqpNew(ALSeqPlayer *player, ALSeqpConfig *config);
  * Allocate sound states and an event queue, then register the sound player with the synthesiser.
  * @param player Writable player storage, valid for the lifetime of synthesiser registration.
  * @param config Resource limits and initialised heap; allocation failure is not handled.
+ * @stub Register allocation and stack layout remain unmatched.
  * @ghidraAddress USA: 0x80084b24
  */
 void alSndpNew(ALSndPlayer *player, ALSndpConfig *config);

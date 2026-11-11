@@ -6,6 +6,7 @@ if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(synnew.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
   set_source_files_properties(seqpnew.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
   set_source_files_properties(cspnew.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
+  set_source_files_properties(sndpnew.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
   set_source_files_properties(
     audioframe.c
     adpcm.c
@@ -41,4 +42,5 @@ xg1_add_ido_sources(xg1_n64_libultra_drafts_audio
   seqpnew.c
   cspnew.c
   seqnext.c
-  sndplayer.c)
+  sndplayer.c
+  sndpnew.c)
