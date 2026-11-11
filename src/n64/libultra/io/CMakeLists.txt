@@ -30,6 +30,7 @@ xg1_add_ido_sources(xg1_n64_libultra_io
   pigetaccess.c
   pfsfillpage.c
   pfsfilestate.c
+  pfsfindfile.c
   pfscheckid.c
   pfschecker.c
   pfsdeletefile.c

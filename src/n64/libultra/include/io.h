@@ -120,7 +120,21 @@ s32 __osContRamRead(OSMesgQueue *queue, s32 channel, u16 address, u8 *buffer);
 /** @ghidraAddress USA: 0x8008b418 */
 s32 __osClearPage(OSPfs *pfs, s32 page, u8 *buffer, u8 bank);
 
-/** @ghidraAddress USA: 0x8008d8d0 */
+/** Find a Controller Pak directory entry by company, game, and optional names.
+ * Only a changed Pak identity aborts the initial identity check. Directory reads are
+ * propagated immediately. A null game or extension name skips that comparison; nonnull
+ * names compare every byte of the corresponding fixed-width directory field.
+ * @param pfs Initialised Controller Pak handle with a valid directory range.
+ * @param companyCode Required company code.
+ * @param gameCode Required game code.
+ * @param gameName Optional sixteen-byte game name, or null to ignore it.
+ * @param extensionName Optional four-byte extension name, or null to ignore it.
+ * @param fileNumber Writable directory slot; receives -1 when no entry matches.
+ * @return Zero on a match, PFS_ERR_INVALID when absent, PFS_ERR_NEW_PACK for changed media,
+ * or the first directory-read error.
+ * @pre Nonnull output, readable optional names, and initialised SI services.
+ * @ghidraAddress USA: 0x8008d8d0
+ */
 s32 osPfsFindFile(
     OSPfs *pfs, u16 companyCode, u32 gameCode, u8 *gameName, u8 *extensionName, s32 *fileNumber);
 

@@ -493,6 +493,7 @@ pfsdelete
 pfsdeletefile
 pfsfilestate
 pfsfillpage
+pfsfindfile
 pfsgetid
 pfsgetinit
 pfsidentify
