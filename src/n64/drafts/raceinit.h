@@ -64,8 +64,8 @@ typedef struct {
 
 /** Complete 32-byte placement view with unread serialised ranges still unfinished. */
 typedef struct {
-    u8 kind;          /*!< Scene dispatcher tag selecting the constructor. */
-    u8 unrecovered01; /*!< Unread serialised byte; constructors do not establish its meaning. */
+    u8 kind;    /*!< Scene dispatcher tag selecting the constructor. */
+    u8 subtype; /*!< Kind-specific variant; selects scrolling-effect geometry and colours. */
     RaceMarkerExtentCandidate extent;     /*!< Kind-specific extent or direction vector. */
     RaceMarkerPositionCandidate position; /*!< Initial world-space origin. */
     s32 sizeFixed16; /*!< Signed horizontal 16.16 size for kind one; unread by billboard kind nine.

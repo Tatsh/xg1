@@ -16,7 +16,7 @@ void CreateSceneAnimationBoundObject(s32 kind, SceneAnimationSlot *slot, s32 all
         kind == ANIMATION_BOUND_ALTERNATE_BILLBOARD) {
         FillMemoryWithByte_8005DC2C((u8 *)&billboard, 0, sizeof(billboard));
         billboard.kind = RACE_SESSION_MARKER_SCENE_KIND;
-        billboard.unrecovered01 = 0;
+        billboard.subtype = 0;
         billboard.extent = g_adAnimationBillboardInitialExtents[0];
         billboard.position = g_adAnimationBillboardInitialPositions[0];
         billboard.sizeFixed16 = 0;

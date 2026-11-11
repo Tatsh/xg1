@@ -751,6 +751,7 @@ screenwaving
 scrollingdecoration
 scrollingmesh
 scrollingquadpair
+scrollingtrackcreate
 scrollingtrackeffect
 segmentcollision
 segmentgrid

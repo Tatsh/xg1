@@ -1084,6 +1084,11 @@
     "function": "RenderTwoLayerScrollingDecoration",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/scrollingtrackcreate.c": {
+    "address": "0x80105838",
+    "function": "CreateScrollingTrackEffect",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/scrollingtrackeffect.c": {
     "address": "0x801059b0",
     "function": "RenderScrollingTrackEffect",

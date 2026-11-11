@@ -4,6 +4,7 @@ target_link_libraries(xg1_n64_drafts PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_drafts)
 
 if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(scrollingtrackcreate.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(lensflareload.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(animationstateadvance.c PROPERTIES COMPILE_OPTIONS "-fno-strength-reduce")
   set_source_files_properties(spinningeffectload.c PROPERTIES
@@ -369,6 +370,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   lensflareocclusion.c
   scrollingdecoration.c
   scrollingtrackeffect.c
+  scrollingtrackcreate.c
   spreadvolley.c
   racerportalupdate.c
   trackpickup.c

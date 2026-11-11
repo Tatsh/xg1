@@ -100,10 +100,13 @@ s32 CreateOrientedSpinningTrackEffect(const void *record);
  * @ghidraAddress USA: 0x80104320
  */
 s32 CreateTwoLayerScrollingDecoration(const void *record);
-/** Create a scrolling track effect from its placement.
- * @param record Readable complete effect placement.
- * @return Byte advance supplied to the stream dispatcher.
- * @pre Scene allocation and effect resources are initialised.
+/** Allocate a scrolling track effect from one 32-byte placement.
+ * The subtype selects geometry directly and one of six colour pairs after subtracting one.
+ * Allocation failure still consumes the placement. Initial texture phases are zero, and the
+ * render-frame seed is the current frame minus one.
+ * @param record Readable complete effect placement with subtype one through six.
+ * @return Always 32 bytes, including allocation failure.
+ * @pre Scene allocation and effect resources are initialised; source and allocation do not overlap.
  * @ghidraAddress USA: 0x80105838
  */
 s32 CreateScrollingTrackEffect(const void *record);

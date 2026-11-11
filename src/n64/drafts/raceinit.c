@@ -157,7 +157,7 @@ void InitializeRaceSession(void) {
             for (index = 1; index < g_nCollisionRacerLimit; index++) {
                 FillMemoryWithByte_8005DC2C((u8 *)&record, 0, sizeof(record));
                 record.kind = RACE_SESSION_MARKER_SCENE_KIND;
-                record.unrecovered01 = 0;
+                record.subtype = 0;
                 record.extent = g_adRaceMarkerExtents[0];
                 position.values[0] = (s32)g_adRacerPhysicsStates[index].position[0];
                 position.values[1] = (s32)g_adRacerPhysicsStates[index].position[1];

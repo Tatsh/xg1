@@ -6,8 +6,12 @@
 /** Static setup extent, tile offset, and colour opacity for scrolling track effects. */
 enum {
     SCROLLING_TRACK_SETUP_COMMANDS = 27, /*!< Commands through the terminating end marker. */
-    SCROLLING_TRACK_SECOND_TILE_S = 32,  /*!< Tile-one S origin in whole texture texels. */
-    SCROLLING_TRACK_ALPHA = 128          /*!< Fixed primitive and environment opacity. */
+    SCROLLING_TRACK_RECORD_BYTES = 32,   /*!< Placement length consumed by the stream dispatcher. */
+    SCROLLING_TRACK_RENDER_FLAGS = 3,    /*!< Update and render bits enabled at construction. */
+    SCROLLING_TRACK_VARIANT_COUNT = 6,   /*!< Number of valid palette and geometry variants. */
+    SCROLLING_TRACK_GEOMETRY_SLOT_COUNT = 7, /*!< Includes selector zero in the setup list. */
+    SCROLLING_TRACK_SECOND_TILE_S = 32,      /*!< Tile-one S origin in whole texture texels. */
+    SCROLLING_TRACK_ALPHA = 128              /*!< Fixed primitive and environment opacity. */
 };
 
 /**
@@ -17,6 +21,23 @@ enum {
  * @ghidraAddress USA: 0x80110d50
  */
 extern const Gfx g_adScrollingTrackEffectSetup[SCROLLING_TRACK_SETUP_COMMANDS];
+
+/** Variant geometry pointers, indexed by the placement subtype; entry zero overlaps the setup
+ * list's terminating second word. @ghidraAddress USA: 0x80110e24
+ */
+extern const Gfx *const g_apScrollingTrackEffectGeometry[SCROLLING_TRACK_GEOMETRY_SLOT_COUNT];
+
+/** Two stored RGBA colours; the renderer supplies its own alpha for each. */
+typedef struct {
+    u8 primitive[4];   /*!< Primitive RGBA, with stored alpha unused by this effect. */
+    u8 environment[4]; /*!< Environment RGBA, with stored alpha unused by this effect. */
+} ScrollingTrackEffectColorPair;
+
+/** Six colour variants selected by placement subtype minus one.
+ * @ghidraAddress USA: 0x80110e40
+ */
+extern const ScrollingTrackEffectColorPair
+    g_asScrollingTrackEffectColors[SCROLLING_TRACK_VARIANT_COUNT];
 
 /**
  * Append a camera-relative scrolling track-effect sublist and one scene matrix.
