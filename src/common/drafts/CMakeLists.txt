@@ -11,6 +11,7 @@ endif()
 
 xg1_add_sn64_sources(xg1_common_drafts
   bezierevaluate.c
+  beziersample.c
   pointoscillator.c
   viewrotation.c
   animationorientation.c

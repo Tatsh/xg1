@@ -70,6 +70,7 @@ beamemitterrender
 beqz
 bezierbuild
 bezierevaluate
+beziersample
 beziertangent
 bgez
 binutils

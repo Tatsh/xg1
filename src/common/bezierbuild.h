@@ -100,4 +100,39 @@ extern const f64 g_dBezierTangentBlendUnit;
  */
 extern const f64 g_dBezierBlendedMinimumLength;
 
+/** Build a cubic segment and sample it into successive three-double vectors.
+ * Both inner controls blend neighbouring tangents; the end blend is complemented.
+ * @param previous Previous point, or null to use start as the first inner control.
+ * @param start Segment start point.
+ * @param end Segment end point.
+ * @param next Following point, or null to use end as the second inner control.
+ * @param unusedArgument Unread 32-bit argument; its purpose is unverified.
+ * @param startScale First inner-control tangent scale.
+ * @param startBlend First inner-control incoming weight.
+ * @param endScale Second inner-control tangent scale.
+ * @param endBlend Second inner-control blend, complemented before use.
+ * @param samples Writable array of count three-double vectors.
+ * @param count Number of samples; nonpositive values skip sampling.
+ * @pre Input points and output do not overlap. For positive count, count minus one
+ * may be zero; the ROM still divides by it to calculate every sample parameter.
+ * @stub Exact instruction matching remains unfinished.
+ * @ghidraAddress USA: 0x800f7b64
+ */
+void BuildAndSampleCubicBezierSegment(f64 previous[3],
+                                      f64 start[3],
+                                      f64 end[3],
+                                      f64 next[3],
+                                      s32 unusedArgument,
+                                      f64 startScale,
+                                      f64 startBlend,
+                                      f64 endScale,
+                                      f64 endBlend,
+                                      f64 samples[][3],
+                                      s32 count);
+
+/** Unit used to complement the second control-point blend.
+ * @ghidraAddress USA: 0x8009ec90
+ */
+extern const f64 g_dBezierSamplingBlendUnit;
+
 #endif
