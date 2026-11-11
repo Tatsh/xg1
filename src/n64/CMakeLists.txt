@@ -56,6 +56,7 @@ add_library(xg1_n64 STATIC
   standaloneanimation.c
   taskthread.c
   textentry.c
+  textentryopen.c
   texturescroll.c
   textureutil.c
   texturequad.c

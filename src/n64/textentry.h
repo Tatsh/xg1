@@ -7,7 +7,21 @@ enum { TEXT_ENTRY_FULL_SCREEN_KEY_Y_OFFSET = 10, TEXT_ENTRY_FULL_SCREEN_CONTROL_
 
 typedef void (*TextEntryCompletionCallback)(s32 accepted, void *context);
 
-/** @ghidraAddress USA: 0x800dcfe8 */
+/**
+ * Open the text-entry keyboard with an optional initial byte string.
+ * Copy the initial string into the 64-byte edit buffer, set the cursor at its end,
+ * and insert the keyboard screen after the executing menu layer with focus.
+ * @param promptTextId Localised prompt identifier displayed by the keyboard.
+ * @param maximumLength Maximum number of editable bytes; values above 63 become 63.
+ * @param destination Optional source of initial text and destination on acceptance.
+ * @param context Context forwarded to the completion callback.
+ * @param callback Optional callback invoked when editing ends.
+ * @param fullScreen Nonzero to use the full-screen keyboard layout.
+ * @param promptArgument Optional wide-string substitution argument for the prompt.
+ * @pre Initial text, when present, is terminated within 63 bytes. The menu stack has
+ * room for another layer and the keyboard descriptor and entry table are initialised.
+ * @ghidraAddress USA: 0x800dcfe8
+ */
 void OpenTextEntryDialog(u32 promptTextId,
                          u32 maximumLength,
                          u8 *destination,

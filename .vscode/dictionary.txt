@@ -914,6 +914,7 @@ texrect
 textentry
 textentrycharacter
 textentrycheat
+textentryopen
 textentryrender
 textentryupdate
 textentrywidget
