@@ -864,6 +864,7 @@ textwrap
 timerservicesinit
 tlnext
 tlut
+topbottomwipe
 topleftwipe
 tournamentbracket
 tournamentbranch

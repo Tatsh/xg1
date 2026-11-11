@@ -249,6 +249,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleTextEntryFieldWidget](src/n64/drafts/textentrywidget.c)                        | `0x800dc724` | 95.78%              | 2244           | 2244           | No          |
 | [DrawTextRaceHudAndOverlays](src/n64/drafts/textracehud.c)                            | `0x800c1c14` | 90.45%              | 2416           | 2416           | No          |
 | [DrawTopLeftDiagonalScreenWipe](src/n64/drafts/topleftwipe.c)                         | `0x800d8040` | 86.65%              | 776            | 776            | No          |
+| [RenderTopBottomScreenWipe](src/n64/drafts/topbottomwipe.c)                           | `0x80051aa4` | 88.87%              | 388            | 388            | No          |
 | [RenderTournamentResultsScreen](src/n64/drafts/tournamentresults.c)                   | `0x800eeebc` | 93.89%              | 1840           | 1820           | No          |
 | [UpdateTournamentRosterScreen](src/n64/drafts/tournamentroster.c)                     | `0x800f273c` | 91.88%              | 1680           | 1676           | No          |
 | [RenderTournamentRosterScreen](src/n64/drafts/tournamentrosterrender.c)               | `0x800f2dcc` | 92.66%              | 1472           | 1484           | No          |

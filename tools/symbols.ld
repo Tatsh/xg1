@@ -1005,3 +1005,4 @@ PROVIDE(g_adPhysicsTrackRecords = 0x801676E0);
 PROVIDE(g_pPostRaceResults = 0x8017AA84);
 PROVIDE(g_awPostRaceRecordPrompt = 0x8017AB70);
 PROVIDE(g_adRacerScreenFlashSetup = 0x8010D930);
+PROVIDE(g_adHudFullViewportSetup = 0x800971D8);
