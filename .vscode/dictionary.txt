@@ -12,6 +12,7 @@ aisetnextbuf
 aladpc
 aladpcm
 alcs
+alignf
 allocparam
 alphadither
 ambientcolor

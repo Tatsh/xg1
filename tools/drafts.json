@@ -44,6 +44,11 @@
     "function": "FormatWideDecimalTwoPlaces",
     "rodata_address": "0x8004c088"
   },
+  "src/common/libultra/drafts/gu/alignf.c": {
+    "address": "0x8007c3f0",
+    "function": "guAlignF",
+    "rodata_address": "0x8004c7d8"
+  },
   "src/common/libultra/drafts/libc/bcopy.c": {
     "address": "0x80091a10",
     "function": "bcopy",
