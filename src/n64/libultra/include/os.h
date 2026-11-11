@@ -308,7 +308,7 @@ extern OSMesgQueue g_siAccessQueue;
 extern OSMesg g_pSiAccessTokenMessage;
 
 /** @ghidraAddress USA: 0x80162eb0 */
-extern OSMesgQueue g_piAccessQueue;
+extern OSMesgQueue g_adPiAccessQueue;
 
 /** @ghidraAddress USA: 0x80162ea8 */
 extern OSMesg g_pPiAccessTokenMessage;
@@ -413,7 +413,7 @@ typedef struct {
 } OSDevMgr;
 
 /** @ghidraAddress USA: 0x8009b7d8 */
-extern OSDevMgr g_piDeviceManager;
+extern OSDevMgr g_adPiDeviceManager;
 
 /** @ghidraAddress USA: 0x800919e0 */
 OSMesgQueue *osPiGetCmdQueue(void);

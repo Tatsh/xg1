@@ -2,14 +2,14 @@
 #include "n64/libultra/include/epirawdma.h"
 #include "n64/libultra/include/io.h"
 
-OSDevMgr g_piDeviceManager = {0};
+OSDevMgr g_adPiDeviceManager = {0};
 
 void osCreatePiManager(OSPri priority, OSMesgQueue *queue, OSMesg *messages, s32 count) {
     u32 interruptMask;
     OSPri previousPriority;
     OSPri currentPriority;
 
-    if (g_piDeviceManager.active) {
+    if (g_adPiDeviceManager.active) {
         return;
     }
     osCreateMesgQueue(queue, messages, count);
@@ -28,17 +28,17 @@ void osCreatePiManager(OSPri priority, OSMesgQueue *queue, OSMesg *messages, s32
     }
 
     interruptMask = __osDisableInt_8007EFB0();
-    g_piDeviceManager.active = 1;
-    g_piDeviceManager.thread = &g_adPiManagerThread;
-    g_piDeviceManager.commandQueue = queue;
-    g_piDeviceManager.eventQueue = &g_adPiManagerEventQueue;
-    g_piDeviceManager.accessQueue = &g_piAccessQueue;
-    g_piDeviceManager.dma = osPiRawStartDma;
-    g_piDeviceManager.extendedDma = osEPiRawStartDma;
+    g_adPiDeviceManager.active = 1;
+    g_adPiDeviceManager.thread = &g_adPiManagerThread;
+    g_adPiDeviceManager.commandQueue = queue;
+    g_adPiDeviceManager.eventQueue = &g_adPiManagerEventQueue;
+    g_adPiDeviceManager.accessQueue = &g_adPiAccessQueue;
+    g_adPiDeviceManager.dma = osPiRawStartDma;
+    g_adPiDeviceManager.extendedDma = osEPiRawStartDma;
     osCreateThread(&g_adPiManagerThread,
                    PI_MANAGER_THREAD_ID,
                    __osDevMgrMain,
-                   &g_piDeviceManager,
+                   &g_adPiDeviceManager,
                    g_abPiManagerThreadStack + sizeof(g_abPiManagerThreadStack),
                    priority);
     osStartThread(&g_adPiManagerThread);

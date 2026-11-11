@@ -7,5 +7,5 @@ void __osPiGetAccess(void) {
     if (!g_nPiAccessQueueInitialized) {
         __osPiCreateAccessQueue();
     }
-    osRecvMesg(&g_piAccessQueue, &message, OS_MESG_BLOCK);
+    osRecvMesg(&g_adPiAccessQueue, &message, OS_MESG_BLOCK);
 }
