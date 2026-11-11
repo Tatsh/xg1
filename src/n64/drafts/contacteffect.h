@@ -56,6 +56,17 @@ typedef struct {
     u32 cachedRenderFrame;        /*!< Frame counter of the most recent orientation refresh. */
 } RacerContactEffectCandidate;
 
+/** Advance a contact effect through idle, contact, and fading phases.
+ * A successful contact orientation starts or refreshes the effect. The rising phase
+ * increases its twelve-bit fade weight and interpolates scale and opacity; the falling
+ * phase decreases the weight until idle. Idle activation is suppressed for three or
+ * more local players.
+ * @param object Writable contact effect with an initialised racer pointer.
+ * @pre The racer, effect fields, and contact-orientation service are valid.
+ * @ghidraAddress USA: 0x80105f44
+ */
+void UpdateRacerContactEffect(RacerContactEffectCandidate *object);
+
 /**
  * Contact-effect material setup, including its texture load and terminating command.
  * @ghidraAddress USA: 0x80111670

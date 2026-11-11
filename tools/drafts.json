@@ -254,6 +254,11 @@
     "function": "RenderRacerContactEffect",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/contacteffectupdate.c": {
+    "address": "0x80105f44",
+    "function": "UpdateRacerContactEffect",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/contactorientation.c": {
     "address": "0x80105c8c",
     "function": "OrientEffectFromRacerContact",

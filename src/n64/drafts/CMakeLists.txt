@@ -130,6 +130,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   animationlight.c
   scheduledanimationupdate.c
   heatstyle.c
+  contacteffectupdate.c
   menuentryinput.c
   menuentryupdate.c
   proceduralheat.c

@@ -105,6 +105,7 @@ colors
 combateffect
 compoundmount
 contacteffect
+contacteffectupdate
 contactorientation
 contaddresscrc
 contdatacrc
