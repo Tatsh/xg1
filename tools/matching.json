@@ -295,6 +295,9 @@
   "src/n64/libultra/audio/cseqnewmarker.c": {
     "alCSeqNewMarker": "0x800809d0"
   },
+  "src/n64/libultra/audio/cseqnextdelta.c": {
+    "__alCSeqNextDelta": "0x80080cac"
+  },
   "src/n64/libultra/audio/cseqsectoticks.c": {
     "alCSeqSecToTicks": "0x80080b44"
   },

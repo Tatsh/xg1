@@ -129,6 +129,7 @@ crossfade
 cseqgetloc
 cseqnewmarker
 cseqnext
+cseqnextdelta
 cseqsectoticks
 cseqsetloc
 cspmidimsg

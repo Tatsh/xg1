@@ -465,7 +465,14 @@ void alSeqNextEvent(ALSeq *sequence, ALAudioEvent *event);
 /** @ghidraAddress USA: 0x80082b4c */
 void __handleMetaMsg(ALAudioEvent *event, ALSeqPlayer *player);
 
-/** @ghidraAddress USA: 0x80080cac */
+/**
+ * Find the earliest delta among active compressed-sequence tracks.
+ * Optionally subtract the last event delta from each active track, then clear that flag.
+ * @param sequence Writable compressed-sequence playback state.
+ * @param deltaTicks Receives the least unsigned track delta when a track is active.
+ * @return One when at least one track is active; zero leaves deltaTicks untouched.
+ * @ghidraAddress USA: 0x80080cac
+ */
 char __alCSeqNextDelta(ALCSeq *sequence, s32 *deltaTicks);
 
 /** @ghidraAddress USA: 0x80081220 */
