@@ -64,6 +64,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateSixRacerChaseFormation](src/n64/drafts/chaseformation.c)                       | `0x800ab8fc` | 92.55%              | 2704           | 2700           | No          |
 | [HandleMenuCyclingChoiceEvent](src/n64/drafts/choicewidget.c)                         | `0x8006fe70` | 90.34%              | 1228           | 1220           | No          |
 | [RenderRacerCollisionTrail](src/n64/drafts/collisiontrail.c)                          | `0x800f568c` | 96.54%              | 1992           | 1996           | No          |
+| [CreateRacerCollisionTrail](src/n64/drafts/collisiontrailcreate.c)                    | `0x800f4f30` | 97.22%              | 352            | 352            | No          |
 | [UpdateRacerCollisionTrail](src/n64/drafts/collisiontrailupdate.c)                    | `0x800f5090` | 95.26%              | 1532           | 1544           | No          |
 | [RenderRacerContactEffect](src/n64/drafts/contacteffect.c)                            | `0x80106098` | 100.00%             | 884            | 884            | Yes         |
 | [OrientEffectFromRacerContact](src/n64/drafts/contactorientation.c)                   | `0x80105c8c` | 100.00%             | 696            | 696            | Yes         |
@@ -174,7 +175,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateTrackGuidedProjectileFormation](src/n64/drafts/projectileformation.c)          | `0x800c49e0` | 96.59%              | 996            | 976            | No          |
 | [RenderRacerWeaponProjectile](src/n64/drafts/projectilerender.c)                      | `0x800c5f9c` | 97.57%              | 2256           | 2268           | No          |
 | [ConfigureRaceModeAndEntrants](src/n64/drafts/raceconfiguration.c)                    | `0x80068360` | 94.74%              | 2332           | 2312           | No          |
-| [ApplyRadialRacerScreenFlash](src/n64/drafts/radialflash.c)                           | `0x800f485c` | 65.00%              | 352            | 396            | No          |
 | [DrawRaceStartCountdown](src/n64/drafts/racecountdown.c)                              | `0x800bcd5c` | 93.31%              | 732            | 720            | No          |
 | [HandleRaceDifficultyMenuItem](src/n64/drafts/racedifficultyitem.c)                   | `0x800df418` | 97.89%              | 568            | 568            | No          |
 | [InitializeRaceEntrantRoster](src/n64/drafts/raceentrantroster.c)                     | `0x8006916c` | 98.71%              | 356            | 360            | No          |
@@ -202,6 +202,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [AdvanceRaceModeStage](src/n64/drafts/racestage.c)                                    | `0x80068c7c` | 97.10%              | 1028           | 1028           | No          |
 | [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                              | `0x8006b1ac` | 90.03%              | 9848           | 9844           | No          |
 | [RunRaceSimulationWorkerThread](src/n64/drafts/raceworker.c)                          | `0x800524e8` | 92.64%              | 5108           | 5060           | No          |
+| [ApplyRadialRacerScreenFlash](src/n64/drafts/radialflash.c)                           | `0x800f485c` | 65.00%              | 352            | 396            | No          |
 | [UpdateRandomHorizontalDrift](src/n64/drafts/randomdrift.c)                           | `0x800b3288` | 96.96%              | 540            | 540            | No          |
 | [DrawRearRacerRadar](src/n64/drafts/rearradar.c)                                      | `0x800bde7c` | 90.12%              | 1696           | 1692           | No          |
 | [LoadRelocatedLzssAsset](src/n64/drafts/relocatedlzssasset.c)                         | `0x8004d8f4` | 96.00%              | 380            | 384            | No          |

@@ -96,6 +96,7 @@ cleargeometrymode
 codemodel
 colc
 collisiontrail
+collisiontrailcreate
 collisiontrailupdate
 color
 colored

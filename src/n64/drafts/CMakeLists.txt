@@ -251,6 +251,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   projectileformation.c
   projectilecreate.c
   collisiontrail.c
+  collisiontrailcreate.c
   collisiontrailupdate.c
   fadingracestatus.c
   fixedorientation.c

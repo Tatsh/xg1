@@ -22,10 +22,21 @@
 #define COLLISION_TRAIL_HEALTH_SPEED_SCALE 0.0099
 /** Damage argument supplied for a successful point collision. */
 #define COLLISION_TRAIL_DAMAGE (1.0f / 6.0f)
+/** Initial radius cap for a newly allocated trail. @ghidraAddress USA: 0x8009ea90 */
+extern const f32 g_flCollisionTrailMaximumRadius;
+/** Fraction of the radius cap retracted on each update. @ghidraAddress USA: 0x8009ea98 */
+extern const f64 g_dCollisionTrailRadiusRetraction;
+/** Initial radial growth per update. @ghidraAddress USA: 0x8009eaa0 */
+extern const f32 g_flCollisionTrailRadiusGrowth;
 
 /** Ring-buffer dimensions, angle steps, collision response, and rendering parameters. */
 enum {
-    COLLISION_TRAIL_POINT_CAPACITY = 16,   /*!< Number of relative trail positions. */
+    COLLISION_TRAIL_POINT_CAPACITY = 16, /*!< Number of relative trail positions. */
+    COLLISION_TRAIL_POOL_FLAGS = 3,      /*!< Render and update bits enabled after allocation. */
+    COLLISION_TRAIL_INITIAL_ANGLE_BOUND = -32768, /*!< Signed SDK random bound for a half turn. */
+    COLLISION_TRAIL_INITIAL_ANGLE_STEP = 4096,    /*!< Angular step in SDK turn units. */
+    COLLISION_TRAIL_INITIAL_LIFETIME = 600,       /*!< Initial update countdown. */
+    COLLISION_TRAIL_UNCACHED_BUFFER = -1,         /*!< No graphics bank has cached the trail yet. */
     COLLISION_TRAIL_SIDE_ANGLE = 0x5555,   /*!< Unsigned angle step between three radial normals. */
     COLLISION_TRAIL_ANGLE_MASK = 0xffff,   /*!< One-turn wrap mask for SDK angle units. */
     COLLISION_TRAIL_RANDOM_TURN_BOUND = 2, /*!< Random bound for reversing the angle step. */
