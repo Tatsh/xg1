@@ -3,6 +3,7 @@ add_library(xg1_common STATIC
   checksum.c
   memfill.c
   memorymove.c
+  numberedwidestring.c
   random.c
   randomnext.c
   stringutil.c

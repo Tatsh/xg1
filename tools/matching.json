@@ -76,6 +76,9 @@
   "src/common/memorymove.c": {
     "MoveOverlappingMemory": "0x8005db1c"
   },
+  "src/common/numberedwidestring.c": {
+    "SubstituteNumberedWideStrings": "0x8005d890"
+  },
   "src/common/random.c": {
     "SeedMixed64RandomGenerator": "0x8005da70"
   },

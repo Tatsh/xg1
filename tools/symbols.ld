@@ -101,6 +101,7 @@ g_wBoundedRandomXorState = 0x8009578C;
 g_wBoundedRandomAddState = 0x8009578E;
 g_adRaceSimulationThreadContext = 0x80157A08;
 g_adMenuTaskThreadContext = 0x8015C038;
+g_awNumberedStringSubstitutionBuffer = 0x8015C048;
 g_adRaceSimulationCommandQueue = 0x8016A508;
 g_adMenuTaskCommandQueue = 0x8016A0D8;
 g_apRaceSimulationCommandMessages = 0x80175F50;

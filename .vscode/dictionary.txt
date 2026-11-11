@@ -460,6 +460,7 @@ nonterminal
 noone
 noreorder
 noteoff
+numberedwidestring
 numl
 numlight
 numlights

@@ -3,6 +3,14 @@
 
 #include "ultratypes.h"
 
+/** Number of output code units between this buffer and the next BSS symbol. */
+#define NUMBERED_STRING_SUBSTITUTION_CAPACITY 256
+
+/** Shared 16-bit substitution result, overwritten by the next substitution.
+ * @ghidraAddress USA: 0x8015c048
+ */
+extern u16 g_awNumberedStringSubstitutionBuffer[NUMBERED_STRING_SUBSTITUTION_CAPACITY];
+
 /**
  * Format a signed integer as zero-terminated decimal 16-bit text.
  *
