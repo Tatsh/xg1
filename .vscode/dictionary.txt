@@ -468,6 +468,7 @@ pakdialogframe
 pakdialoginit
 pakdialogrender
 pakdispatcher
+pakerror
 pakfilebackdrop
 pakfilemanager
 pakfilemanagerinit

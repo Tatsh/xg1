@@ -16,6 +16,19 @@ enum {
         2 /*!< Prompt for storage if the identified accessory is rumble. */
 };
 
+/** Localized capacity dialog identifiers and their response indices. */
+enum {
+    PAK_CAPACITY_DIRECTORY_SLOTS = 16,      /*!< Maximum Controller Pak directory entries. */
+    PAK_CAPACITY_DIRECTORY_FULL_TEXT = 30,  /*!< Directory has no unused entry. */
+    PAK_CAPACITY_BYTES_FULL_TEXT = 32,      /*!< Storage has insufficient free bytes. */
+    PAK_CAPACITY_CHANGE_PAK_TEXT = 15,      /*!< CHANGE PAK choice. */
+    PAK_CAPACITY_DELETE_NOTES_TEXT = 27,    /*!< DELETE NOTES choice. */
+    PAK_CAPACITY_IGNORE_TEXT = 118,         /*!< IGNORE choice. */
+    PAK_CAPACITY_CHANGE_PAK_RESPONSE = 0,   /*!< Retry with another Pak. */
+    PAK_CAPACITY_DELETE_NOTES_RESPONSE = 1, /*!< Open file management and retry. */
+    PAK_CAPACITY_IGNORE_RESPONSE = 2        /*!< Reject this Pak for saving. */
+};
+
 /** Word pattern written across the rounded file buffer before serialization. */
 #define PAK_SAVE_FILL_PATTERN 0xdeadbeefU
 

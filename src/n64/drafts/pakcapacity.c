@@ -1,19 +1,8 @@
 #include "n64/drafts/pakdispatcher.h"
 #include "n64/drafts/pakfilemanager.h"
 #include "n64/drafts/paklist.h"
+#include "n64/drafts/pakwrite.h"
 #include "n64/libultra/include/pfsnumfiles.h"
-
-enum {
-    PAK_CAPACITY_DIRECTORY_SLOTS = 16,
-    PAK_CAPACITY_DIRECTORY_FULL_TEXT = 30,
-    PAK_CAPACITY_BYTES_FULL_TEXT = 32,
-    PAK_CAPACITY_CHANGE_PAK_TEXT = 15,
-    PAK_CAPACITY_DELETE_NOTES_TEXT = 27,
-    PAK_CAPACITY_IGNORE_TEXT = 118,
-    PAK_CAPACITY_CHANGE_PAK_RESPONSE = 0,
-    PAK_CAPACITY_DELETE_NOTES_RESPONSE = 1,
-    PAK_CAPACITY_IGNORE_RESPONSE = 2
-};
 
 void EnsureControllerPakSaveCapacity(MenuControllerInput *inputs, s32 port, u32 payloadBytes) {
     s32 freeBytes;
