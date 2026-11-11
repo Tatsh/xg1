@@ -658,6 +658,7 @@ resourceinit
 respawn
 respawning
 resultnotification
+resultoutcomeupdate
 resultsborder
 resultscascade
 resultscell

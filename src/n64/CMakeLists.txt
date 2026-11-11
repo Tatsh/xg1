@@ -41,6 +41,7 @@ add_library(xg1_n64 STATIC
   racemodeselection.c
   resource.c
   resourcestream.c
+  resultoutcomeupdate.c
   scene.c
   sceneanimation.c
   scenehooks.c

@@ -1,6 +1,7 @@
 #ifndef XG1_PRESENTATION_H
 #define XG1_PRESENTATION_H
 
+#include "n64/menu.h"
 #include "ultratypes.h"
 
 /** @ghidraAddress USA: 0x8017abd8 */
@@ -11,6 +12,25 @@ extern u16 g_wResultPresentationDataHandle;
 
 /** @ghidraAddress USA: 0x80175f40 */
 extern u32 g_dwRaceHudRenderFrameCounter;
+
+/** Result notification descriptor following an unlocked outcome animation.
+ * Its callback table begins at USA address 0x8010d304.
+ * @ghidraAddress USA: 0x8010d304
+ */
+extern MenuScreenDescriptor g_sResultNotificationPresentationScreen;
+
+/** Advance the result animation and choose the next presentation when it ends or is skipped.
+ * A half-frame animation step always runs. When active, A/B/G/Start skips directly to the
+ * scene playlist with an acceptance sound and music fade. Otherwise the final thirty frames
+ * lead to the notification screen for an unlock, or to the playlist with a music fade.
+ * Always copy the menu worker frame counter into the simulation tick after these actions.
+ * @param input Controller states indexed by the active frontend port; unused when inactive.
+ * @param active Nonzero enables input and transition processing.
+ * @pre The animation handle resolves to a complete state, the active port is valid, and menu,
+ * sound, animation, and graphics resources required by the selected path are initialised.
+ * @ghidraAddress USA: 0x800ee31c
+ */
+void UpdateResultOutcomePresentation(MenuControllerInput *input, s32 active);
 
 /** @ghidraAddress USA: 0x800ee494 */
 void RenderResultOutcomePresentation(void);

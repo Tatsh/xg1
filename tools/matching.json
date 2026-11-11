@@ -1127,6 +1127,9 @@
   "src/n64/resourcestream.c": {
     "DrainResourceStreamTransfers": "0x80056d1c"
   },
+  "src/n64/resultoutcomeupdate.c": {
+    "UpdateResultOutcomePresentation": "0x800ee31c"
+  },
   "src/n64/resultsborder.c": {
     "DrawResultsPanelBorder": "0x800eaa80"
   },

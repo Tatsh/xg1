@@ -803,7 +803,6 @@ PROVIDE(g_nPauseFrontendTransitionRequested = 0x8016a634);
 PROVIDE(g_adTextEntryScreenDescriptor = 0x8010b898);
 PROVIDE(g_nPostRaceProgressionPortrait = 0x8017aabc);
 PROVIDE(g_nPostRaceUnlockTextId = 0x8017aac4);
-PROVIDE(g_nPostRaceUnlockKind = 0x8017aac8);
 PROVIDE(g_nPostRaceUnlockItem = 0x8017aacc);
 PROVIDE(g_nPostRaceMaxRowStyle = 0x8017ab20);
 PROVIDE(g_nPostRaceResultsAnimationPhase = 0x8017ab30);
