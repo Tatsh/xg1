@@ -359,6 +359,7 @@ lzhufrebuild
 lzhuftree
 lzss
 lzssdecode
+lzssstreambyte
 mabi
 magicsq
 mainbusnew

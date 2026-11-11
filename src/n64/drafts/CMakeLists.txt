@@ -33,6 +33,7 @@ if(CMAKE_CROSSCOMPILING)
     lzhufdecode.c
     lzhufbyte.c
     lzssdecode.c
+    lzssstreambyte.c
     PROPERTIES
       COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(opponentmarkers.c PROPERTIES
@@ -259,6 +260,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   lzhufdecode.c
   lzhufbyte.c
   lzssdecode.c
+  lzssstreambyte.c
   modecategory.c
   menupanel.c
   menuquaduv.c

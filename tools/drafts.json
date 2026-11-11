@@ -444,6 +444,11 @@
     "function": "DecodeLzssStream",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/lzssstreambyte.c": {
+    "address": "0x80056ba0",
+    "function": "ReadLzssStreamByte",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/mainthread.c": {
     "address": "0x8004de78",
     "function": "RunMainGameStateThread",
