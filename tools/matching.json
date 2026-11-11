@@ -1280,6 +1280,7 @@
     "UpdateAnimatedSpriteParticles": "0x80101fa0"
   },
   "src/n64/standaloneanimation.c": {
+    "RenderStandaloneSceneAnimationPlayback": "0x800f2148",
     "StopStandaloneSceneAnimationPlayback": "0x800f2058",
     "UpdateStandaloneSceneAnimationPlayback": "0x800f20b0"
   },

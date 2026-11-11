@@ -43,7 +43,14 @@ void SeekSceneAnimationFrame(SceneAnimationState *state, s32 frame, s32 rebuildS
 /** @ghidraAddress USA: 0x800f20b0 */
 void UpdateStandaloneSceneAnimationPlayback(void);
 
-/** @ghidraAddress USA: 0x800f2148 */
+/** Render the active standalone animation and restore the menu display-list state.
+ * Rendering temporarily disables scene-emitter depth comparison, then appends a pipe sync,
+ * orthographic projection, identity modelview, and texture and dither state commands.
+ * The shared render frame counter advances after the display-list commands.
+ * @pre The state handle resolves to a full animation render state and the graphics command
+ * buffer has room for nine commands.
+ * @ghidraAddress USA: 0x800f2148
+ */
 void RenderStandaloneSceneAnimationPlayback(void);
 
 /** @ghidraAddress USA: 0x8010d370 */
