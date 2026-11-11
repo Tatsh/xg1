@@ -21,6 +21,7 @@ animateddirectionalquad
 animatedemitter
 animationbound
 animationcamera
+animationframe
 animationinit
 animationlighting
 animationmodel

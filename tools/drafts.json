@@ -74,6 +74,11 @@
     "function": "ApplySceneAnimationCamera",
     "rodata_address": "0x8009ed38"
   },
+  "src/n64/drafts/animationframe.c": {
+    "address": "0x800f7254",
+    "function": "UpdateAndDrawSceneAnimationSlots",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/animationmodel.c": {
     "address": "0x800fa634",
     "function": "RenderSceneAnimationResourceModel",

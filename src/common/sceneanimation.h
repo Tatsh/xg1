@@ -49,7 +49,15 @@ extern u16 g_wStandaloneSceneAnimationDataHandle;
 /** @ghidraAddress USA: 0x800f7408 */
 void ReleaseSceneAnimationSlotKinds(SceneAnimationState *state);
 
-/** @ghidraAddress USA: 0x800f7254 */
+/** Update active animation slots, sort orientation-enabled slots by kind, and render them.
+ * Camera slots use the first active kind-two slot as an orientation target. Each active slot
+ * receives the current frame, the next frame clamped to the final frame, and frame fraction.
+ * Only slots with orientation enabled are rendered; their pointers are sorted by signed kind.
+ * @param state Prefix of a complete SceneAnimationRenderState allocation.
+ * @pre The owner includes twenty-four complete slots and render-light storage. Active slot
+ * keys and rendered objects are valid for their update and rendering callbacks.
+ * @ghidraAddress USA: 0x800f7254
+ */
 void UpdateAndDrawSceneAnimationSlots(SceneAnimationState *state);
 
 /** @ghidraAddress USA: 0x800f2058 */
