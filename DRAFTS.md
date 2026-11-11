@@ -97,6 +97,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdatePostRaceLapRecords](src/n64/drafts/laprecords.c)                               | `0x800e82a0` | 94.35%              | 868            | 860            | No          |
 | [DrawRacerLapTimePopup](src/n64/drafts/laptimepopup.c)                                | `0x800bfaf4` | 91.05%              | 648            | 648            | No          |
 | [RenderLensFlareGhostSprite](src/n64/drafts/lensflareghost.c)                         | `0x800ff45c` | 98.46%              | 1328           | 1324           | No          |
+| [LoadSceneLensFlareSource](src/n64/drafts/lensflareload.c)                            | `0x800fefb8` | 92.50%              | 368            | 368            | No          |
 | [UpdateLensFlareOcclusionFromDepthBuffer](src/n64/drafts/lensflareocclusion.c)        | `0x80100560` | 94.22%              | 512            | 512            | No          |
 | [ProjectLensFlareSourceForView](src/n64/drafts/lensflareproject.c)                    | `0x800ff1c4` | 91.84%              | 664            | 664            | No          |
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                      | `0x800ff98c` | 91.09%              | 2812           | 2720           | No          |

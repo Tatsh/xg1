@@ -306,6 +306,7 @@ ldtob
 lenqueue
 lensflare
 lensflareghost
+lensflareload
 lensflareocclusion
 lensflareproject
 lensflarerender

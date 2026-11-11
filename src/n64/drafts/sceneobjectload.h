@@ -1,6 +1,7 @@
 #ifndef XG1_N64_DRAFTS_SCENEOBJECTLOAD_H
 #define XG1_N64_DRAFTS_SCENEOBJECTLOAD_H
 
+#include "n64/drafts/lensflareload.h"
 #include "n64/drafts/lensflarerender.h"
 #include "n64/drafts/raceinit.h"
 #include "n64/drafts/sceneemitterload.h"
@@ -76,16 +77,6 @@ s32 LoadRacerStartPosition(const void *record);
  * @ghidraAddress USA: 0x80100920
  */
 s32 CreateIntermittentTrackFlash(const void *record);
-/** Create a lens-flare source and optionally publish it in a caller array.
- * @param record Readable complete placement with position and colour.
- * @param kind One of the LENS_FLARE rendering kinds.
- * @param sources Optional writable pointer array for the new source.
- * @param slot Valid sources index when sources is nonnull; otherwise unused.
- * @return Byte advance supplied to the stream dispatcher, including allocation failure.
- * @pre Source registry and scene allocation are initialised.
- * @ghidraAddress USA: 0x800fefb8
- */
-s32 LoadSceneLensFlareSource(const void *record, s32 kind, LensFlareSource **sources, s32 slot);
 /**
  * Allocate and initialise a 164-byte oriented spinning effect from a scene placement.
  * Install update and render callbacks, enable the low two render flags, convert the signed

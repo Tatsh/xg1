@@ -4,6 +4,7 @@ target_link_libraries(xg1_n64_drafts PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_drafts)
 
 if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(lensflareload.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(animationstateadvance.c PROPERTIES COMPILE_OPTIONS "-fno-strength-reduce")
   set_source_files_properties(spinningeffectload.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-fno-schedule-insns")
@@ -261,6 +262,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   levelresources.c
   lensflarerender.c
   lensflareproject.c
+  lensflareload.c
   lensflareghost.c
   lzhufdecode.c
   lzhufbyte.c
