@@ -25,17 +25,21 @@ struct CameraFacingSceneBillboard {
 
 /** Two-layer billboard texture layout and static display-list extents. */
 enum {
-    SCENE_BILLBOARD_TEXTURE_WIDTH = 32,     /*!< Both I4 layers have 32 texels per row. */
-    SCENE_BILLBOARD_TEXTURE_HEIGHT = 32,    /*!< Both I4 layers have 32 rows. */
-    SCENE_BILLBOARD_TEXTURE_MASK = 5,       /*!< Logarithmic wrap extent for both axes. */
-    SCENE_BILLBOARD_TEXTURE_BYTES = 512,    /*!< Packed bytes per 32 by 32 I4 image. */
-    SCENE_BILLBOARD_DETAIL_TILE = 1,        /*!< Render tile for the shared second image. */
-    SCENE_BILLBOARD_DETAIL_TMEM = 256,      /*!< Detail origin in eight-byte TMEM words. */
-    SCENE_BILLBOARD_DETAIL_LINE = 2,        /*!< Eight-byte words per packed I4 row. */
-    SCENE_BILLBOARD_DETAIL_LOAD_LAST = 255, /*!< Last 16-bit load element for the detail image. */
-    SCENE_BILLBOARD_DETAIL_DXT = 1024,      /*!< Fixed-point line advance for the detail load. */
-    SCENE_BILLBOARD_SETUP_COMMANDS = 14,    /*!< Material commands including the end marker. */
-    SCENE_BILLBOARD_GEOMETRY_COMMANDS = 4   /*!< Quad commands including the end marker. */
+    SCENE_BILLBOARD_TEXTURE_WIDTH = 32,       /*!< Both I4 layers have 32 texels per row. */
+    SCENE_BILLBOARD_TEXTURE_HEIGHT = 32,      /*!< Both I4 layers have 32 rows. */
+    SCENE_BILLBOARD_TEXTURE_MASK = 5,         /*!< Logarithmic wrap extent for both axes. */
+    SCENE_BILLBOARD_TEXTURE_BYTES = 512,      /*!< Packed bytes per 32 by 32 I4 image. */
+    SCENE_BILLBOARD_TEXTURE_VARIANTS = 3,     /*!< Selectable primary billboard images. */
+    SCENE_BILLBOARD_TEXTURE_VARIANT_BASE = 5, /*!< First placement texture selector. */
+    SCENE_BILLBOARD_RECORD_BYTES = 32,        /*!< Serialized placement extent. */
+    SCENE_BILLBOARD_OPAQUE_ALPHA = 255,       /*!< Alpha assigned when an object is created. */
+    SCENE_BILLBOARD_DETAIL_TILE = 1,          /*!< Render tile for the shared second image. */
+    SCENE_BILLBOARD_DETAIL_TMEM = 256,        /*!< Detail origin in eight-byte TMEM words. */
+    SCENE_BILLBOARD_DETAIL_LINE = 2,          /*!< Eight-byte words per packed I4 row. */
+    SCENE_BILLBOARD_DETAIL_LOAD_LAST = 255,   /*!< Last 16-bit load element for the detail image. */
+    SCENE_BILLBOARD_DETAIL_DXT = 1024,        /*!< Fixed-point line advance for the detail load. */
+    SCENE_BILLBOARD_SETUP_COMMANDS = 14,      /*!< Material commands including the end marker. */
+    SCENE_BILLBOARD_GEOMETRY_COMMANDS = 4     /*!< Quad commands including the end marker. */
 };
 
 /** Two-texture billboard material setup with white environment colour.
@@ -50,6 +54,20 @@ extern Gfx g_adCameraBillboardGeometry[SCENE_BILLBOARD_GEOMETRY_COMMANDS];
  * @ghidraAddress USA: 0x8013fcd8
  */
 extern u8 g_abCameraBillboardDetailTexture[SCENE_BILLBOARD_TEXTURE_BYTES];
+/** Three primary 32 by 32 I4 billboard images selected by placement texture.
+ * @ghidraAddress USA: 0x8013f6d8
+ */
+extern u8 g_aabCameraBillboardTextures[SCENE_BILLBOARD_TEXTURE_VARIANTS]
+                                      [SCENE_BILLBOARD_TEXTURE_BYTES];
+
+/** Initial scale before the placement extent determines billboard size.
+ * @ghidraAddress USA: 0x8009f138
+ */
+extern const f32 g_flCameraBillboardInitialScale;
+/** Scale from signed extent length to billboard size.
+ * @ghidraAddress USA: 0x8009f140
+ */
+extern const f64 g_dCameraBillboardExtentScale;
 
 /**
  * Build a camera-facing transform and emit a two-texture deferred billboard list.

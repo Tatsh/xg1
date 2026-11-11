@@ -142,7 +142,15 @@ void LoadSceneObjectStream(const void *stream);
 void InitializeRacerCamera(RaceViewportCameraCandidate *camera, RacerPhysicsStateCandidate *racer);
 /** @ghidraAddress USA: 0x8004e47c */
 void ConfigureSplitScreenViewports(void);
-/** @ghidraAddress USA: 0x801018b8 */
+/** Allocate and initialise a camera-facing textured scene billboard.
+ * Convert the record position to float, set its size from the signed extent length,
+ * select one of three texture images, and copy RGB with opaque alpha.
+ * @param record Readable complete 32-byte scene placement.
+ * @return Always SCENE_BILLBOARD_RECORD_BYTES, including allocation failure.
+ * @pre The scene allocator is ready and the extent-square sum fits signed 32 bits.
+ * @stub Register choices and a few instruction placements remain unmatched.
+ * @ghidraAddress USA: 0x801018b8
+ */
 s32 LoadCameraFacingSceneBillboard(const RaceMarkerSceneRecordCandidate *record);
 /** @ghidraAddress USA: 0x8005b30c */
 void InitializeRacerContinuousSoundSlots(void);

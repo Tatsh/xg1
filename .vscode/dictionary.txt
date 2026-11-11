@@ -744,6 +744,7 @@ scatterprepare
 scatterwipe
 sceneanimation
 scenebillboard
+scenebillboardload
 sceneemitter
 sceneemitterload
 sceneemitterupdate

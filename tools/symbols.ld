@@ -846,6 +846,7 @@ PROVIDE(g_adCameraBillboardSetup = 0x8010e2c0);
 PROVIDE(g_adCameraBillboardGeometry = 0x8010b360);
 PROVIDE(g_adSpinningTrackEffectSetup = 0x8010f608);
 PROVIDE(g_abCameraBillboardDetailTexture = 0x8013fcd8);
+PROVIDE(g_aabCameraBillboardTextures = 0x8013f6d8);
 PROVIDE(g_dTrackSelectionTitleFixedToPixels = 0x8009e2a0);
 PROVIDE(g_sRaceModeSelectionScreen = 0x8010c4a0);
 PROVIDE(g_sVehicleSelectionScreen = 0x8010d1dc);

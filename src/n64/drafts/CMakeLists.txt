@@ -6,6 +6,8 @@ set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_drafts)
 if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(scrollingtrackcreate.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(lensflareload.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
+  set_source_files_properties(scenebillboardload.c PROPERTIES
+    COMPILE_OPTIONS "-ffast-math;-O1")
   set_source_files_properties(animationstateadvance.c PROPERTIES COMPILE_OPTIONS "-fno-strength-reduce")
   set_source_files_properties(spinningeffectload.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-fno-schedule-insns")
@@ -277,6 +279,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   lensflarerender.c
   lensflareproject.c
   lensflareload.c
+  scenebillboardload.c
   lensflareghost.c
   lzhufdecode.c
   lzhufbyte.c
