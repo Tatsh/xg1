@@ -205,6 +205,9 @@
     "AdvanceStartupMenuStage": "0x8006110c",
     "InitializeFrontendStartupStages": "0x80060e88"
   },
+  "src/n64/fullscreenoverlay.c": {
+    "DrawFullScreenColorOverlay": "0x8005fa28"
+  },
   "src/n64/gameoptions.c": {
     "ReleaseGameOptionsMenu": "0x80069854"
   },

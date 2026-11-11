@@ -232,6 +232,7 @@ frontendstartup
 frontendstartupupdate
 ftofrac
 fullracehud
+fullscreenoverlay
 funcs
 fxamt
 fxloadbuffer

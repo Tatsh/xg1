@@ -145,6 +145,7 @@ xg1_add_sn64_sources(xg1_n64
   tournamentbranch.c
   racerdetach.c
   framebufferfold.c
+  fullscreenoverlay.c
   pakfilemanagerinit.c
   racegraphicsbegin.c
   scrollingmesh.c
