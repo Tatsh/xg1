@@ -963,3 +963,7 @@ PROVIDE(g_dWeaponSoundPitchRandomScale = 0x8009C3A0);
 PROVIDE(g_dWeaponSoundPitchRandomOffset = 0x8009C3A8);
 PROVIDE(CalculateRacerSpatialSoundParameters = 0x8005A5C0);
 PROVIDE(HandleSustainedRacerWeaponSound = 0x800B6014);
+PROVIDE(g_szResultsScoreFormat = 0x8009E6A0);
+PROVIDE(g_adPhysicsTrackRecords = 0x801676E0);
+PROVIDE(g_pPostRaceResults = 0x8017AA84);
+PROVIDE(g_awPostRaceRecordPrompt = 0x8017AB70);

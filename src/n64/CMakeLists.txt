@@ -131,6 +131,7 @@ xg1_add_sn64_sources(xg1_n64
   driverprofileinit.c
   impactdamage.c
   weaponsound.c
+  scorerecord.c
   racemodeselectioninit.c
   scheduledanimationrender.c
   trackflashupdate.c

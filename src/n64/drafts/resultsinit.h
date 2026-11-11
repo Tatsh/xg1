@@ -78,8 +78,19 @@ extern s32 g_nPauseConfirmationSelectionSmoothed;
 /** @ghidraAddress USA: 0x80175640 */
 extern s32 g_nPauseConfirmationSelection;
 
-/** @ghidraAddress USA: 0x800e8604 */
+/** Insert a new single-racer high score and open its name-entry prompt.
+ * Skip insertion when random refill is enabled or the score does not exceed the third
+ * saved record. Shift lower-ranked records, copy the driver's current name, and prompt
+ * for the inserted record's name.
+ * @pre The selected track, first result, driver profile, and name storage are valid.
+ * Saved score records are sorted in descending order; the copied name fits the record.
+ * @ghidraAddress USA: 0x800e8604
+ */
 void InsertRaceHighScoreAndPromptName(void);
+/** Decimal score format for the wide high-score name-entry prompt.
+ * @ghidraAddress USA: 0x8009e6a0
+ */
+extern const char g_szResultsScoreFormat[];
 /** @ghidraAddress USA: 0x800660b8 */
 RaceProgressionStageCandidate *GetRaceModeConfigurationTable(s32 mode);
 /** @ghidraAddress USA: 0x80069080 */

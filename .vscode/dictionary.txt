@@ -682,6 +682,7 @@ scorepickup
 scorepickupinit
 scorepickuprender
 scorepickupupdate
+scorerecord
 screenrectangle
 screenwaving
 scrollingdecoration

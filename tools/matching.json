@@ -1135,6 +1135,9 @@
   "src/n64/scorepickuprender.c": {
     "RenderScorePickupArtwork": "0x801052ac"
   },
+  "src/n64/scorerecord.c": {
+    "InsertRaceHighScoreAndPromptName": "0x800e8604"
+  },
   "src/n64/screenrectangle.c": {
     "DrawCi8TextureScreenRectangle": "0x800ba204"
   },
