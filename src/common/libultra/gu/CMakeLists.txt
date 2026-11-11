@@ -18,6 +18,7 @@ if(CMAKE_CROSSCOMPILING)
     mtxxfmf.c
     lookatf.c
     perspective.c
+    mtxcatf.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O3"
       XG1_IDO_OPTIONS "-Wab,-r4300_mul")
@@ -26,6 +27,7 @@ endif()
 xg1_add_ido_sources(xg1_common_libultra_gu
   lookatf.c
   mtxxfmf.c
+  mtxcatf.c
   normalize.c
   perspective.c
   scalef.c

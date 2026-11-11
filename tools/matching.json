@@ -14,6 +14,9 @@
   "src/common/libultra/gu/lookatf.c": {
     "guLookAtF": "0x8007c7b0"
   },
+  "src/common/libultra/gu/mtxcatf.c": {
+    "guMtxCatF": "0x8007d2b0"
+  },
   "src/common/libultra/gu/mtxxfmf.c": {
     "guMtxXFMF": "0x8007d210"
   },
