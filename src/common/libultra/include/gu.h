@@ -3,6 +3,16 @@
 
 #include "ultratypes.h"
 
+/** ROM single-precision multiplier from degrees to radians for guRotateRPYF.
+ * @ghidraAddress USA: 0x8004c878
+ */
+extern const f32 g_flGuRotateRPYRadiansPerDegreeConstant;
+
+/** Writable SDK multiplier refreshed by guRotateRPYF.
+ * @ghidraAddress USA: 0x8015f3a8
+ */
+extern f32 g_flGuRotateRPYRadiansPerDegree;
+
 /** Binary-angle units and quarter-wave table resolution. */
 enum {
     GU_QUARTER_TURN = 0x4000,  /*!< Binary-angle units in a quarter turn. */
