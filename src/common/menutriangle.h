@@ -29,6 +29,17 @@ typedef struct {
  */
 void AdvanceProceduralPointOscillator(ProceduralPointOscillator *point);
 
+/** Randomise an oscillator's phases and rates from twelve successive random bytes.
+ * Set each axis position to zero. For each wave, map two random bytes to its phase
+ * and modulation phase in [0, 2π), then map a third to a positive modulation rate.
+ * Store the supplied speed after all random values have been consumed.
+ * @param point Writable complete oscillator storage.
+ * @param speed Speed multiplier for subsequent oscillator updates.
+ * @pre The shared random generator is initialised.
+ * @ghidraAddress USA: 0x800f0700
+ */
+void InitializeProceduralPointOscillator(ProceduralPointOscillator *point, f32 speed);
+
 /** Oscillating triangle centre, three vertex offsets, and cyclic colour phase. */
 typedef struct {
     ProceduralPointOscillator center;      /*!< Centre oscillator, initialised at speed one. */

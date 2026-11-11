@@ -555,6 +555,7 @@ playlistupdate
 pointlight
 pointlights
 pointoscillator
+pointoscillatorinit
 polef
 pooledshots
 pooledshotupdate

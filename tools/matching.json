@@ -79,6 +79,9 @@
   "src/common/numberedwidestring.c": {
     "SubstituteNumberedWideStrings": "0x8005d890"
   },
+  "src/common/pointoscillatorinit.c": {
+    "InitializeProceduralPointOscillator": "0x800f0700"
+  },
   "src/common/random.c": {
     "SeedMixed64RandomGenerator": "0x8005da70"
   },

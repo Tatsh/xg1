@@ -11,6 +11,12 @@
       "size": 68
     }
   },
+  "src/common/pointoscillatorinit.c": {
+    ".rdata": {
+      "address": "0x8009e938",
+      "size": 32
+    }
+  },
   "src/n64/animatedemitter.c": {
     ".rdata": {
       "address": "0x8009ecd8",

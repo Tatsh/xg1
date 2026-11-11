@@ -77,14 +77,6 @@ extern u16 g_wProceduralMenuBackgroundHandle;
 void InitializeProceduralMenuBackground(
     s32 plasmaEnabled, f32 phaseScale, f32 textureScale, s32 paletteResource, s32 overlayResource);
 
-/**
- * Randomise oscillator phases and rates and clear the current displacement.
- * @param point Writable oscillator storage.
- * @param speed Speed multiplier for subsequent oscillator updates.
- * @ghidraAddress USA: 0x800f0700
- */
-void InitializeProceduralPointOscillator(ProceduralPointOscillator *point, f32 speed);
-
 /** Advance six plasma phases and the three animated menu triangles.
  * Each phase receives a fresh byte of random increment. Triangle oscillators advance in centre,
  * then vertex order; colour phases wrap after ANIMATED_TRIANGLE_COLOR_PERIOD ticks.
