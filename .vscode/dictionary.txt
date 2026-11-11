@@ -428,6 +428,7 @@ monitorcommands
 monitorexception
 monitortransfer
 motorinit
+motorstart
 mpal
 mrsa
 mrsad

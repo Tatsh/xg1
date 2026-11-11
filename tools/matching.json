@@ -635,6 +635,9 @@
     "_MakeMotorData": "0x8008fdd4",
     "osMotorInit": "0x8008ff50"
   },
+  "src/n64/libultra/io/motorstart.c": {
+    "osMotorStart": "0x8008fc68"
+  },
   "src/n64/libultra/io/pfsallocatefile.c": {
     "osPfsAllocateFile": "0x8008ad30"
   },
