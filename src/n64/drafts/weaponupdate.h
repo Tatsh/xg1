@@ -198,7 +198,17 @@ SoundEffectSlotCallback HandleAudibleTrackedSourceSound;
 void CreateRacerSpeedSiphonBeam(WeaponUpdateRacerCandidate *racer);
 /** @ghidraAddress USA: 0x80056b40 */
 s32 InterpolateIntegersFixed12(s32 first, s32 second, s32 weight);
-/** @ghidraAddress USA: 0x800d1ac8 */
+/** Spacing in local up-axis units between the two weapon mount positions.
+ * @ghidraAddress USA: 0x8009dc10
+ */
+extern const f64 g_dVerticallySeparatedWeaponMountSpacing;
+
+/** Update the two vertically separated world-space weapon mount positions.
+ * Rebase the controller on the rear chassis endpoint, orient the local up vector along the
+ * chassis, then transform the attachment height and that height plus the stored mount spacing.
+ * @param controller Writable weapon controller with racer and attachment state initialised.
+ * @ghidraAddress USA: 0x800d1ac8
+ */
 void UpdateVerticallySeparatedWeaponMounts(WeaponUpdateControllerCandidate *controller);
 /**
  * Allocate a ballistic projectile and initialise its movement, trail, and attached flare.

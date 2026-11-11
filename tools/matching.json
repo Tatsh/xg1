@@ -140,7 +140,8 @@
     "RenderAnimatedCheatCodeLabel": "0x800f99f8"
   },
   "src/n64/compoundmount.c": {
-    "UpdateCompoundScaleWeaponMount": "0x800d193c"
+    "UpdateCompoundScaleWeaponMount": "0x800d193c",
+    "UpdateVerticallySeparatedWeaponMounts": "0x800d1ac8"
   },
   "src/n64/controller.c": {
     "InitializeControllersAndFindConnectedPort": "0x8004e224"

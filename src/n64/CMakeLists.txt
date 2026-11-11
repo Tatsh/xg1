@@ -172,7 +172,6 @@ xg1_add_sn64_sources(xg1_n64
   trackselectionrender.c
   scenebillboard.c
   articulatedmounts.c
-  compoundmount.c
   pakdialogframe.c
   pakfilebackdrop.c
   nestedpakdialog.c
@@ -219,6 +218,8 @@ xg1_add_sn64_sources(xg1_n64
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS
   EncodeProgressUnlockPassword DecodeProgressUnlockPassword)
+xg1_add_sn64_sources(xg1_n64 compoundmount.c FUNCTIONS
+  UpdateCompoundScaleWeaponMount UpdateVerticallySeparatedWeaponMounts)
 
 add_subdirectory(drafts)
 

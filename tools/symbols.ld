@@ -807,6 +807,7 @@ PROVIDE(g_flArticulatedMountTipZ = 0x8009dbe8);
 PROVIDE(g_flArticulatedMountPositiveBaseX = 0x8009dbec);
 PROVIDE(g_flCompoundMountFirstScale = 0x8009dbf8);
 PROVIDE(g_flCompoundMountSecondScale = 0x8009dbfc);
+PROVIDE(g_dVerticallySeparatedWeaponMountSpacing = 0x8009dc10);
 PROVIDE(g_adCompoundMountLocalPoint = 0x8009dc00);
 PROVIDE(g_adRacerContactEffectSetup = 0x80111670);
 PROVIDE(g_adRacerContactEffectGeometry = 0x80111748);
