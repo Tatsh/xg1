@@ -920,6 +920,7 @@ weaponhud
 weaponmount
 weaponprojectile
 weaponrender
+weaponsound
 weaponupdate
 werror
 wextra

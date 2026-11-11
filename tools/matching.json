@@ -1251,5 +1251,8 @@
   },
   "src/n64/weaponhud.c": {
     "DrawRacerWeaponHudModel": "0x800ba9e0"
+  },
+  "src/n64/weaponsound.c": {
+    "PlayRacerWeaponSound": "0x800b6168"
   }
 }

@@ -9,6 +9,7 @@
 #include "n64/drafts/guidedprojectilecreate.h"
 #include "n64/drafts/projectilecreate.h"
 #include "n64/drafts/teleportpair.h"
+#include "n64/sound.h"
 #include "n64/spreadvolley.h"
 #include "pooledshots.h"
 #include "portal.h"
@@ -72,8 +73,35 @@ enum {
 /** @ghidraAddress USA: 0x801078c0 */
 extern s32 g_anRandomRefillWeaponChoices[RACER_WEAPON_RANDOM_REFILL_CHOICES];
 
-/** @ghidraAddress USA: 0x800b6168 */
+/** Request a racer weapon sound, updating its pending sound code.
+ * The beam sound is sustained and queued only once until its callback releases it.
+ * Other sounds receive a small random pitch shift and a randomized volume, then pass
+ * through the racer's spatial audio controls. Remote small and large shots are quieter.
+ * @param racer Racer whose sound state and spatial controls are read and updated.
+ * @param sound Weapon sound sample, or a negative value to clear the request.
+ * @ghidraAddress USA: 0x800b6168
+ */
 void PlayRacerWeaponSound(RacerPhysicsStateCandidate *racer, s32 sound);
+/** Apply the racer's position and velocity to pending sound controls.
+ * @param racer Source racer.
+ * @param pitch Writable pitch multiplier.
+ * @param volume Writable 16.16 volume.
+ * @param pan Writable stereo pan.
+ * @param effectsMix Writable effects mix.
+ * @return Nonzero when the sound is audible and can be queued.
+ * @ghidraAddress USA: 0x8005a5c0
+ */
+s32 CalculateRacerSpatialSoundParameters(
+    RacerPhysicsStateCandidate *racer, f32 *pitch, s32 *volume, s32 *pan, s32 *effectsMix);
+/** Maintain the sustained beam sound while its slot is active.
+ * @param event Sound slot lifecycle event.
+ * @param slot Writable sound slot.
+ * @param userData1 Racer pointer supplied when the beam was queued.
+ * @param userData2 Unused callback payload.
+ * @return Callback status for the sound dispatcher.
+ * @ghidraAddress USA: 0x800b6014
+ */
+s32 HandleSustainedRacerWeaponSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2);
 /** @ghidraAddress USA: 0x800d17e8 */
 void UpdateHalfScaleWeaponMount(struct RacerWeaponControllerCandidate *controller);
 /** @ghidraAddress USA: 0x800d193c */
