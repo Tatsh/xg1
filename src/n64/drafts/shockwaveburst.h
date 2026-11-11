@@ -1,7 +1,7 @@
 #ifndef XG1_SHOCKWAVEBURST_DRAFT_H
 #define XG1_SHOCKWAVEBURST_DRAFT_H
 
-#include "areaexplosion.h"
+#include "n64/drafts/areaexplosion.h"
 
 enum {
     SHOCKWAVE_PULSE_COUNT = 5,
@@ -16,7 +16,8 @@ enum {
     SHOCKWAVE_HALO_TEXTURE_SCALE = 0x4000,
     SHOCKWAVE_DETAIL_TILE = 1,
     SHOCKWAVE_REDUCED_RACE_MODE = 2,
-    SHOCKWAVE_REDUCED_PLAYER_COUNT = 3
+    SHOCKWAVE_REDUCED_PLAYER_COUNT = 3,
+    SHOCKWAVE_PULSE_MATERIAL_COMMANDS = 15 /*!< Commands in the pulse material display list. */
 };
 
 #define SHOCKWAVE_HEIGHT_STEP 0.5
@@ -39,7 +40,7 @@ struct StaggeredShockwaveBurstPrefixCandidate {
     f32 pulseDelays[SHOCKWAVE_PULSE_COUNT];
     f32 pulseMaximumScales[SHOCKWAVE_PULSE_COUNT];
     s32 impactPending;
-    s32 unrecoveredStoredOption; /* +0xe8; stored constructor option, no reader found. */
+    s32 storedOption; /*!< Constructor option at 0xe8; no reader has been identified. */
     f32 minimumDamage;
     f32 maximumDamage;
     u8 unrecoveredSubtypeStorage[0x154]; /* +0xf4; shared pool storage, not proven padding. */
@@ -56,6 +57,31 @@ struct StaggeredShockwaveBurstPrefixCandidate {
 
 /** @ghidraAddress USA: 0x8013de90 */
 extern Gfx g_adShockwaveRingShell[45];
+
+/** Pulse material selected by the shockwave constructor.
+ * @ghidraAddress USA: 0x80108e60
+ */
+extern Gfx g_adShockwavePulseMaterial[SHOCKWAVE_PULSE_MATERIAL_COMMANDS];
+/** Initial scale of each inactive shockwave pulse.
+ * @ghidraAddress USA: 0x8009c7c0
+ */
+extern const f32 g_flShockwaveInitialPulseScale;
+/** Initial maximum scale for each pulse before the final pulse override.
+ * @ghidraAddress USA: 0x8009c7c4
+ */
+extern const f32 g_flShockwaveInitialMaximumPulseScale;
+/** Final pulse maximum scale after allocation.
+ * @ghidraAddress USA: 0x8009c7c8
+ */
+extern const f32 g_flShockwaveFinalMaximumPulseScale;
+/** Minimum damage applied by the initial impact.
+ * @ghidraAddress USA: 0x8009c7cc
+ */
+extern const f32 g_flShockwaveMinimumDamage;
+/** Maximum damage applied by the initial impact.
+ * @ghidraAddress USA: 0x8009c7d0
+ */
+extern const f32 g_flShockwaveMaximumDamage;
 
 /** @ghidraAddress USA: 0x800b7f18 */
 void UpdateStaggeredShockwaveBurst(StaggeredShockwaveBurstPrefixCandidate *object, void *previous);

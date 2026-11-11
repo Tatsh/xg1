@@ -3,8 +3,8 @@
 
 #include "common/vector.h"
 #include "n64/combateffect.h"
+#include "n64/drafts/racerphysics.h"
 #include "n64/pooledshots.h"
-#include "racerphysics.h"
 
 enum {
     BEAM_EMITTER_TRAVELLING = 0,
@@ -100,9 +100,16 @@ void RenderDeployableBeamEmitter(RacerCameraState *camera,
  * @ghidraAddress USA: 0x800b5e4c
  */
 void CreateDeployableBeamEmitter(RacerPhysicsStateCandidate *racer, f32 position[3]);
-/**
- * The up vector occupies elements one through three.
- * The triggering mask is unused; storedOption is written to unrecovered burst storage.
+/** Allocate a staggered five-pulse shockwave, initialize its impact state, and play its sound.
+ * Pulse delays begin at zero and increase by six updates; the last pulse oscillates. Allocation
+ * failure returns zero without initializing a burst or playing sound. The triggering mask is
+ * unused.
+ * @param position Readable three-component world origin.
+ * @param up Readable four-component vector; elements one through three provide the up direction.
+ * @param forward Readable three-component forward direction.
+ * @param unusedTriggeringRacerMask Ignored by the original routine.
+ * @param storedOption Copied into the effect slot for later use.
+ * @return One when allocated and initialized; zero when the effect pool is full.
  * @ghidraAddress USA: 0x800b7d6c
  */
 s32 CreateStaggeredShockwaveBurst(

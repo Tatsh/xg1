@@ -173,6 +173,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   trackflashrender.c
   trackportalload.c
   areaexplosioncreate.c
+  shockwavecreate.c
   pakread.c
   pakfilerow.c
   laprecords.c

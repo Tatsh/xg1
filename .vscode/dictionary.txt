@@ -734,6 +734,7 @@ shiftt
 shndx
 shockwave
 shockwaveburst
+shockwavecreate
 shockwaveupdate
 shotdispatch
 sicreateaccessqueue
