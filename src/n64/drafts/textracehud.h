@@ -100,8 +100,15 @@ extern const char g_szHudBoostTextFormat[];
 extern const char g_szHudBoostLabel[];
 /** @ghidraAddress USA: 0x8009c9a4 */
 extern const char g_szHudRecordTextFormat[];
+/** Font command format for the localized game-over heading.
+ * @ghidraAddress USA: 0x8009cab8
+ */
+extern const char g_szHudGameOverTextFormat[];
 
-/** @ghidraAddress USA: 0x800bfd7c */
+/** Draw the localized game-over heading at the center of a viewport's inset screen rectangle.
+ * @param viewport Viewport pixel rectangle to clamp before centering.
+ * @ghidraAddress USA: 0x800bfd7c
+ */
 void RenderCenteredViewportMessage(RaceViewportRectangleCandidate *viewport);
 /** @ghidraAddress USA: 0x800c18b4 */
 void DrawRacerHealthText(RacerPhysicsStateCandidate *racer, s32 x, s32 y);

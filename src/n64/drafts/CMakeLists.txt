@@ -127,6 +127,8 @@ if(CMAKE_CROSSCOMPILING)
     textracehud.c
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math;-fno-expensive-optimizations")
+  set_source_files_properties(centeredviewportmessage.c PROPERTIES
+    COMPILE_OPTIONS "-fno-schedule-insns")
 endif()
 
 xg1_add_sn64_sources(xg1_n64_drafts
@@ -399,6 +401,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   tallracehud.c
   topbottomwipe.c
   textracehud.c
+  centeredviewportmessage.c
   textentryrender.c
   textentrycharacter.c
   textentryupdate.c

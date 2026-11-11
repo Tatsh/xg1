@@ -90,6 +90,7 @@ cartridgetransferinit
 cartrominit
 ccmux
 centered
+centeredviewportmessage
 centiseconds
 cflags
 chaseformation

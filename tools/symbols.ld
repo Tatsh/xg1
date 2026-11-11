@@ -222,6 +222,7 @@ g_pSiAccessTokenMessage = 0x801608A8;
 g_pPiAccessTokenMessage = 0x80162EA8;
 g_wInterfaceStringTableResourceHandle = 0x80095F5C;
 g_pGraphicsCommandWriteCursor = 0x801689EC;
+g_szHudGameOverTextFormat = 0x8009CAB8;
 g_dWeaponEnergyPaletteScale = 0x8009CBA0;
 g_anSpeedometerPreviousPaletteBanks = 0x8017f140;
 g_aawSpeedometerPaletteBuffers = 0x8017f158;
