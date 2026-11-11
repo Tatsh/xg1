@@ -376,9 +376,11 @@ lzhufbyte
 lzhufdecode
 lzhufinit
 lzhufrebuild
+lzhufresourceload
 lzhuftree
 lzss
 lzssdecode
+lzssresourceload
 lzssstreambyte
 mabi
 magicsq

@@ -499,9 +499,19 @@
     "function": "InitializeLzhufByteStream",
     "rodata_address": "0x80095af8"
   },
+  "src/n64/drafts/lzhufresourceload.c": {
+    "address": "0x8004d5cc",
+    "function": "LoadLzhufResourceIntoHeap",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/lzssdecode.c": {
     "address": "0x80056fac",
     "function": "DecodeLzssStream",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/lzssresourceload.c": {
+    "address": "0x8004d484",
+    "function": "LoadLzssResourceIntoHeap",
     "rodata_address": "0x8004b400"
   },
   "src/n64/drafts/lzssstreambyte.c": {

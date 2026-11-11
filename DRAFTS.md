@@ -118,6 +118,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DecodeLzhufStream](src/n64/drafts/lzhufdecode.c)                                     | `0x80057698` | 90.30%              | 1864           | 1864           | No          |
 | [InitializeLzhufByteStream](src/n64/drafts/lzhufinit.c)                               | `0x80057de0` | 79.94%              | 360            | 352            | No          |
 | [DecodeLzssStream](src/n64/drafts/lzssdecode.c)                                       | `0x80056fac` | 92.77%              | 888            | 892            | No          |
+| [LoadLzhufResourceIntoHeap](src/n64/drafts/lzhufresourceload.c)                       | `0x8004d5cc` | 85.43%              | 328            | 308            | No          |
+| [LoadLzssResourceIntoHeap](src/n64/drafts/lzssresourceload.c)                         | `0x8004d484` | 85.43%              | 328            | 308            | No          |
 | [ReadLzssStreamByte](src/n64/drafts/lzssstreambyte.c)                                 | `0x80056ba0` | 96.53%              | 380            | 380            | No          |
 | [RunMainGameStateThread](src/n64/drafts/mainthread.c)                                 | `0x8004de78` | 100.00%             | 884            | 884            | Yes         |
 | [InitializeProceduralMenuBackground](src/n64/drafts/menubackgroundinit.c)             | `0x800f0d74` | 96.05%              | 512            | 516            | No          |
