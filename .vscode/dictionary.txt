@@ -32,6 +32,7 @@ animationslotassign
 animationstateadvance
 animationtransform
 apfn
+appendwidetext
 areaexplosion
 areaexplosioncreate
 areaexplosionupdate

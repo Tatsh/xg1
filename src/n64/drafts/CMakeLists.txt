@@ -355,6 +355,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   scheduledanimationload.c
   spriteparticles.c
   styledtext.c
+  appendwidetext.c
   trackcollisiongeometry.c
   trackcategory.c
   trackitem.c
