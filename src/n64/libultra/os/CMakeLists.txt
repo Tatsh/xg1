@@ -21,6 +21,7 @@ xg1_add_ido_sources(xg1_n64_libultra_os
   leodiskinit.c
   leoresume.c
   timerservicesinit.c
+  timerintr.c
   settimer.c
   setthreadpri.c
   resetglobalintmask.c

@@ -831,6 +831,9 @@
   "src/n64/libultra/os/settimerintr.c": {
     "__osSetTimerIntr": "0x8007fcc4"
   },
+  "src/n64/libultra/os/timerintr.c": {
+    "__osTimerInterrupt": "0x8007fb4c"
+  },
   "src/n64/libultra/os/timerservicesinit.c": {
     "__osTimerServicesInit": "0x8007fac0"
   },

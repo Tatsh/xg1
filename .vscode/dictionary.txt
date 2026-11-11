@@ -872,6 +872,7 @@ texturequad
 texturescroll
 textureutil
 textwrap
+timerintr
 timerservicesinit
 tlnext
 tlut

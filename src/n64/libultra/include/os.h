@@ -158,7 +158,13 @@ extern u32 g_dwViRetraceCounter;
 /** @ghidraAddress USA: 0x8007fac0 */
 void __osTimerServicesInit(void);
 
-/** Service the next due OS timer after a counter interrupt.
+/** Advance the delta-ordered timer queue after a CPU counter interrupt.
+ * Read the counter once per due timer and subtract elapsed cycles from the head delay.
+ * A head that has not expired is rearmed; an expired timer is removed, optionally sends
+ * its message without blocking, and is reinserted when periodic. An empty queue clears
+ * the timer compare register and saved counter.
+ * @pre Timer services are initialised and queue links are valid. Message queues receiving
+ * expiration events have capacity or may reject the nonblocking send.
  * @ghidraAddress USA: 0x8007fb4c
  */
 void __osTimerInterrupt(void);
