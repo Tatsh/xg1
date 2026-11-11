@@ -232,6 +232,7 @@ fixedorientation
 fixedscaledeuler
 fixedslider
 followcamera
+fontbatchflush
 fontbatchqueue
 fontheight
 fontload

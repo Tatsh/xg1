@@ -205,6 +205,9 @@
     "SetFontTextColor": "0x80061ccc",
     "SetTextBatchRenderMode": "0x80062e14"
   },
+  "src/n64/fontbatchflush.c": {
+    "FlushFontGlyphBatch": "0x80062ea0"
+  },
   "src/n64/fontheight.c": {
     "SetFontPixelHeight": "0x80061c28"
   },

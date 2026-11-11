@@ -87,6 +87,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [BuildFixedScaledEulerTransform](src/n64/drafts/fixedscaledeuler.c)                   | `0x8005de84` | 98.71%              | 464            | 464            | No          |
 | [HandleFixedPointSliderMenuItem](src/n64/drafts/fixedslider.c)                        | `0x80069f60` | 98.78%              | 788            | 788            | No          |
 | [UpdateRacerFollowCamera](src/n64/drafts/followcamera.c)                              | `0x800a2e38` | 90.48%              | 8956           | 8920           | No          |
+| [FlushFontGlyphBatch](src/n64/drafts/fontbatchflush.c)                                | `0x80062ea0` | 100.00%             | 328            | 328            | Yes         |
 | [QueueDeferredFontGlyph](src/n64/drafts/fontbatchqueue.c)                             | `0x80062940` | 92.29%              | 568            | 568            | No          |
 | [LoadAndRelocateFontDatabase](src/n64/drafts/fontload.c)                              | `0x800619e8` | 99.01%              | 484            | 484            | No          |
 | [LookupFontGlyph](src/n64/drafts/fontlookup.c)                                        | `0x80061d04` | 92.10%              | 808            | 804            | No          |
@@ -117,8 +118,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DecodeNextLzhufByte](src/n64/drafts/lzhufbyte.c)                                     | `0x80057f48` | 88.09%              | 1580           | 1592           | No          |
 | [DecodeLzhufStream](src/n64/drafts/lzhufdecode.c)                                     | `0x80057698` | 90.30%              | 1864           | 1864           | No          |
 | [InitializeLzhufByteStream](src/n64/drafts/lzhufinit.c)                               | `0x80057de0` | 79.94%              | 360            | 352            | No          |
-| [DecodeLzssStream](src/n64/drafts/lzssdecode.c)                                       | `0x80056fac` | 92.77%              | 888            | 892            | No          |
 | [LoadLzhufResourceIntoHeap](src/n64/drafts/lzhufresourceload.c)                       | `0x8004d5cc` | 85.43%              | 328            | 308            | No          |
+| [DecodeLzssStream](src/n64/drafts/lzssdecode.c)                                       | `0x80056fac` | 92.77%              | 888            | 892            | No          |
 | [LoadLzssResourceIntoHeap](src/n64/drafts/lzssresourceload.c)                         | `0x8004d484` | 85.43%              | 328            | 308            | No          |
 | [ReadLzssStreamByte](src/n64/drafts/lzssstreambyte.c)                                 | `0x80056ba0` | 96.53%              | 380            | 380            | No          |
 | [RunMainGameStateThread](src/n64/drafts/mainthread.c)                                 | `0x8004de78` | 100.00%             | 884            | 884            | Yes         |

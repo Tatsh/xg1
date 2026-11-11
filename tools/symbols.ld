@@ -279,6 +279,7 @@ g_pCachedFontCharacterRange = 0x8015C8D4;
 g_pCachedFontFaceStrike = 0x8015C8D8;
 g_pQueuedTextGlyphRecords = 0x8015C8F0;
 g_pQueuedTextGlyphGroups = 0x8015C8F8;
+g_adQueuedTextGlyphColors = 0x8015C900;
 g_pCurrentVideoContext = 0x8009A998;
 g_pViNextContext = 0x8009A99C;
 g_pOsRunningThread = 0x8009A608;
