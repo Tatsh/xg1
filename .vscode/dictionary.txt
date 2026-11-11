@@ -730,6 +730,7 @@ seqgetloc
 seqmidimsg
 seqnext
 seqp
+seqpnew
 seqpostnext
 seqpstoposc
 seqsectoticks

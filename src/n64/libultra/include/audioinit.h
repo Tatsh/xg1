@@ -59,6 +59,14 @@ typedef struct {
 void alCSPNew(ALCSPlayer *player, ALSeqpConfig *config);
 
 /**
+ * Allocate a standard MIDI player's channels, voices, and event queue, then register its handler.
+ * @param player Writable player storage, valid for the lifetime of synthesiser registration.
+ * @param config Resource limits and initialised heap; allocation failure is not handled.
+ * @ghidraAddress USA: 0x80083da4
+ */
+void alSeqpNew(ALSeqPlayer *player, ALSeqpConfig *config);
+
+/**
  * Allocate sound states and an event queue, then register the sound player with the synthesiser.
  * @param player Writable player storage, valid for the lifetime of synthesiser registration.
  * @param config Resource limits and initialised heap; allocation failure is not handled.
