@@ -23,6 +23,7 @@ if(CMAKE_CROSSCOMPILING)
       XG1_IDO_OPTIMIZATION "-O3")
   set_source_files_properties(fxloadbuffer.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
   set_source_files_properties(fxsavebuffer.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
+  set_source_files_properties(seqpreleasevoice.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
   set_source_files_properties(envmixer.c PROPERTIES XG1_IDO_OPTIONS "-Wab,-r4300_mul")
 endif()
 
@@ -40,6 +41,7 @@ xg1_add_ido_sources(xg1_n64_libultra_drafts_audio
   resample.c
   seqmidimsg.c
   seqpnew.c
+  seqpreleasevoice.c
   cspnew.c
   seqnext.c
   sndplayer.c

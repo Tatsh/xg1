@@ -573,7 +573,14 @@ char __voiceNeedsNoteKill(ALSeqPlayer *player, ALVoice *voice, s32 killTime);
 /** @ghidraAddress USA: 0x80082780 */
 s32 __vsDelta(ALSequenceVoice *voice, s32 currentMicroseconds);
 
-/** @ghidraAddress USA: 0x8008282c */
+/** Begin releasing a sequence voice and schedule its note-end event.
+ * Removes pending envelope events for the voice before starting its release ramp.
+ * @param player Sequence player whose event queue and clock are updated.
+ * @param voice Voice to release, with an attached sequence voice in client data.
+ * @param microseconds Duration of the volume ramp and delay until note end.
+ * @pre The player, synthesizer, voice, and voice client data are valid.
+ * @ghidraAddress USA: 0x8008282c
+ */
 void __seqpReleaseVoice(ALSeqPlayer *player, ALVoice *voice, s32 microseconds);
 
 enum { AL_OSC_TREMOLO = 1, AL_OSC_VIBRATO = 2 };
