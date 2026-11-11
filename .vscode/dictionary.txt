@@ -646,6 +646,7 @@ racerhealthtext
 racerimpact
 racerimpactframe
 racerimpactrender
+racerimpactsound
 racerlabels
 racermodel
 racermodeldata

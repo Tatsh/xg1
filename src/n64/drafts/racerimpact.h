@@ -76,7 +76,36 @@ extern Gfx g_adProtectiveRacerFieldSetup[24];
 /** @ghidraAddress USA: 0x801074f0 */
 extern Gfx g_adAreaDamageRacerFieldSetup[24];
 
-/** @ghidraAddress USA: 0x800b3a20 */
+/** Impact-sound callback controls recovered from the ROM. */
+enum {
+    RACER_IMPACT_SOUND_INITIAL_VOLUME = 0xAFC8,    /*!< Fixed-point starting volume. */
+    RACER_IMPACT_SOUND_CENTER_PAN = 64,            /*!< Center pan before listener offset. */
+    RACER_IMPACT_SOUND_ATTACHED_FADE_STEP = 0x400, /*!< Volume decay while effect is attached. */
+    RACER_IMPACT_SOUND_DETACH_VOLUME = 0x9C3F,     /*!< Detach when volume is at most this value. */
+    RACER_IMPACT_SOUND_FREE_FADE_STEP = 0x800      /*!< Volume decay after detaching the effect. */
+};
+
+/** Starting pitch for the impact sound, exactly 1.2f in the ROM.
+ * @ghidraAddress USA: 0x8009c260
+ */
+extern const f32 g_flRacerImpactSoundInitialPitch;
+/** Double-precision pitch increment after the effect detaches.
+ * @ghidraAddress USA: 0x8009c268
+ */
+extern const f64 g_dRacerImpactSoundFreePitchStep;
+
+/** Manage the racer impact sound through its start, update, and release events.
+ * The attached effect holds volume in its active phase. During fading it detaches when
+ * volume reaches the threshold, then later updates decay volume and raise pitch until stop.
+ * @param event Sound slot callback event selector.
+ * @param slot Writable active sound slot.
+ * @param userData1 Impact-effect pointer as a 32-bit payload, or zero after detachment.
+ * @param userData2 Unused second payload word.
+ * @return Minus one only when detached fading reaches zero volume; otherwise zero.
+ * @pre Start events have a valid effect and racer; the sound listener index and split-screen
+ * layout select a valid pan-offset table entry.
+ * @ghidraAddress USA: 0x800b3a20
+ */
 SoundEffectSlotCallback HandleRacerImpactSoundEvent;
 /**
  * @stub
