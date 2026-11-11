@@ -44,6 +44,7 @@ xg1_add_ido_sources(xg1_n64_libultra_io
   pfsdelete.c
   pfsgetinit.c
   pfsinitpak.c
+  pfsgetstatus.c
   pfsisplug.c
   pfsrequestdata.c
   pfsreadwritefile.c

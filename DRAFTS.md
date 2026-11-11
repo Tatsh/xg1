@@ -32,7 +32,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [guPositionF](src/common/libultra/drafts/gu/positionf.c)                              | `0x8007e0c0` | 100.00%             | 432            | 432            | Yes         |
 | [guRotateRPYF](src/common/libultra/drafts/gu/rotaterpyf.c)                            | `0x8007dbb0` | 98.92%              | 332            | 332            | No          |
 | [bcopy](src/common/libultra/drafts/libc/bcopy.c)                                      | `0x80091a10` | 33.65%              | 772            | 808            | No          |
-| [OpenResultRecordNameEntry](src/n64/drafts/resultnameentry.c)                         | `0x800696b4` | 100.00%             | 268            | 268            | Yes         |
+| [__osPfsGetStatus](src/n64/libultra/drafts/io/pfsgetstatus.c)                         | `0x8008f9f0` | 100.00%             | 268            | 268            | Yes         |
 | [InterpolateTrackAmbientColorAtPosition](src/n64/drafts/ambientcolor.c)               | `0x800a1d9c` | 99.86%              | 1116           | 1116           | No          |
 | [RenderAnimatedDirectionalTexturedQuad](src/n64/drafts/animateddirectionalquad.c)     | `0x800f8390` | 100.00%             | 656            | 656            | Yes         |
 | [CreateSceneAnimationBoundObject](src/n64/drafts/animationbound.c)                    | `0x800f8770` | 99.34%              | 728            | 728            | No          |

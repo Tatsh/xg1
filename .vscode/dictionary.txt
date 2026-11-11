@@ -558,6 +558,7 @@ pfsfindfile
 pfsfreeblocks
 pfsgetid
 pfsgetinit
+pfsgetstatus
 pfsidentify
 pfsinitpak
 pfsisplug

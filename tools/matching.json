@@ -708,6 +708,9 @@
   "src/n64/libultra/io/pfsgetinit.c": {
     "__osPfsGetInitData": "0x8008dd2c"
   },
+  "src/n64/libultra/io/pfsgetstatus.c": {
+    "__osPfsGetStatus": "0x8008f9f0"
+  },
   "src/n64/libultra/io/pfsinitpak.c": {
     "osPfsInitPak": "0x8008eac0"
   },
