@@ -20,6 +20,24 @@ extern void *g_pActiveCombatEffects;
  */
 extern void *g_pFreeCombatEffects;
 
+/** Spinning area-blast constructor values verified in the ROM. */
+enum {
+    SPINNING_BLAST_POOL_KIND = 58,           /*!< Combat-effect pool kind. */
+    SPINNING_BLAST_RENDER_FLAGS = 1,         /*!< Enable ordinary effect rendering. */
+    SPINNING_BLAST_SOUND_SAMPLE = 36,        /*!< Spatial blast sound sample. */
+    SPINNING_BLAST_SOUND_ALL_LISTENERS = -1, /*!< Select listeners by position. */
+    SPINNING_BLAST_SOUND_VOLUME = 0xc000     /*!< Sound volume in unsigned 16.16 units. */
+};
+
+/** Initial blast radius. @ghidraAddress USA: 0x8009c860 */
+extern const f32 g_flSpinningBlastInitialRadius;
+/** Maximum blast radius. @ghidraAddress USA: 0x8009c854 */
+extern const f32 g_flSpinningBlastMaximumRadius;
+/** Minimum impact damage. @ghidraAddress USA: 0x8009c858 */
+extern const f32 g_flSpinningBlastMinimumDamage;
+/** Maximum impact damage. @ghidraAddress USA: 0x8009c85c */
+extern const f32 g_flSpinningBlastMaximumDamage;
+
 /**
  * Allocate a spinning area-blast effect and queue its spatial sound.
  * @param position Readable three-component world-space origin, also used for sound.

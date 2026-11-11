@@ -38,7 +38,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                         | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [UpdateAndDrawSceneAnimationSlots](src/n64/drafts/animationframe.c)                   | `0x800f7254` | 85.14%              | 436            | 436            | No          |
 | [SeekSceneAnimationFrame](src/n64/drafts/animationframeseek.c)                        | `0x800f6558` | 97.41%              | 324            | 316            | No          |
-| [alSndpNew](src/n64/libultra/drafts/audio/sndpnew.c)                                  | `0x80084b24` | 93.18%              | 308            | 308            | No          |
 | [UpdateSceneAnimationLight](src/n64/drafts/animationlight.c)                          | `0x800f963c` | 92.07%              | 348            | 340            | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)                  | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
 | [AssignSceneAnimationSlot](src/n64/drafts/animationslotassign.c)                      | `0x800f6148` | 89.58%              | 380            | 380            | No          |
@@ -263,6 +262,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRacerSpeedSiphonBeam](src/n64/drafts/speedsiphon.c)                            | `0x800fd950` | 92.26%              | 1640           | 1648           | No          |
 | [RenderRacerSpeedSiphonBeam](src/n64/drafts/speedsiphonrender.c)                      | `0x800fdfb8` | 99.78%              | 1116           | 1116           | No          |
 | [RenderSpinningAreaBlast](src/n64/drafts/spinningblast.c)                             | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
+| [CreateSpinningAreaBlast](src/n64/drafts/spinningblastcreate.c)                       | `0x800b8d30` | 90.06%              | 308            | 308            | No          |
 | [UpdateSpinningAreaBlast](src/n64/drafts/spinningblastupdate.c)                       | `0x800b8e64` | 93.77%              | 992            | 980            | No          |
 | [CreateOrientedSpinningTrackEffect](src/n64/drafts/spinningeffectload.c)              | `0x80103e78` | 91.52%              | 420            | 412            | No          |
 | [RenderOrientedSpinningTrackEffect](src/n64/drafts/spinningeffectrender.c)            | `0x8010403c` | 98.83%              | 736            | 736            | No          |
@@ -358,6 +358,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ProcessSoundPlayerEvents](src/n64/libultra/drafts/audio/sndplayer.c)                 | `0x800845dc` | 94.44%              | 1352           | 1364           | No          |
 | [RemoveAudioEventsForVoice](src/n64/libultra/drafts/audio/sndplayer.c)                | `0x80084550` | 100.00%             | 124            | 124            | Yes         |
 | [ScaleSoundEnvelopeTime](src/n64/libultra/drafts/audio/sndplayer.c)                   | `0x800845cc` | 100.00%             | 8              | 8              | Yes         |
+| [alSndpNew](src/n64/libultra/drafts/audio/sndpnew.c)                                  | `0x80084b24` | 93.18%              | 308            | 308            | No          |
 | [alSynNew](src/n64/libultra/drafts/audio/synnew.c)                                    | `0x800853e0` | 95.10%              | 768            | 768            | No          |
 | [guRotateF](src/n64/libultra/drafts/gu/rotatef.c)                                     | `0x8007d9c0` | 97.23%              | 404            | 404            | No          |
 | [AssemblePrintfFloatingField](src/n64/libultra/drafts/libc/xldtob.c)                  | `0x80093290` | 97.93%              | 1384           | 1384           | No          |

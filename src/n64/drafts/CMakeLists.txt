@@ -347,6 +347,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   speedsiphon.c
   soundeffectupdate.c
   spinningblast.c
+  spinningblastcreate.c
   spinningeffectrender.c
   spinningeffectload.c
   spinningblastupdate.c
