@@ -598,6 +598,7 @@ portalnormals
 portaltransit
 portalwaves
 positionf
+positionindicator
 positiontargetframe
 postraceresults
 postracesave

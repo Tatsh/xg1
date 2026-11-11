@@ -55,6 +55,17 @@ enum {
     FULL_HUD_COLOR_MAXIMUM = 255
 };
 
+/** Draw the racer's ordinal race position and its suffix in the race HUD.
+ * Solo lap and time-trial modes and disabled finish detection suppress both textures.
+ * A finished racer uses its final position; other racers use live race position.
+ * @param racer Readable racer with valid live and finish positions.
+ * @param x Horizontal location of the position glyph in screen pixels.
+ * @param y Vertical location of the position glyph in screen pixels.
+ * @pre The HUD texture table and display-list cursor are initialised.
+ * @ghidraAddress USA: 0x800bb80c
+ */
+void DrawRacerPositionIndicator(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
+
 #define FULL_HUD_FIELD_OF_VIEW 60.0f
 #define FULL_HUD_ASPECT_RATIO (4.0f / 3.0f)
 #define FULL_HUD_NEAR_PLANE 160.0f
