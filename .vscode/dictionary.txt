@@ -643,6 +643,7 @@ resultscell
 resultsinit
 resultsmodel
 resultsrow
+resultsrowend
 resultsupdate
 rgbdither
 ripgreprc

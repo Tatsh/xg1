@@ -96,7 +96,14 @@ s32 DrawAnimatedResultsCell(s32 width,
                             s32 textInset,
                             s32 alignment,
                             s32 opacityOverride);
-/** @ghidraAddress USA: 0x800eaf44 */
+/** Close the current results row after any active cell text.
+ * A nonzero signed slide distance draws one white-to-transparent edge quad,
+ * flushes its batch, and restores the identity modelview matrix. If the slide
+ * distance is zero, only text closure and matrix restoration run.
+ * @pre Results panel geometry, graphics command storage, and menu quad batching
+ * are initialised. Queued edge geometry has room for one quad and its commands.
+ * @ghidraAddress USA: 0x800eaf44
+ */
 void EndAnimatedResultsRow(void);
 
 #define RESULTS_MIN(a, b) ((a) < (b) ? (a) : (b))
