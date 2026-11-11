@@ -22,12 +22,12 @@ s32 HandleSpatialSoundLifecycle(u32 event,
         slot->pan = SPATIAL_SOUND_DEFAULT_PAN;
         slot->effectsMix = 0;
         slot->pitchMultiplier = 1.0f;
-        return 0;
+        goto done;
     case SOUND_EFFECT_CALLBACK_RELEASE:
         if (requestHandle) {
             *requestHandle = SPATIAL_SOUND_RELEASED_HANDLE;
         }
-        return 0;
+        goto done;
     case SOUND_EFFECT_CALLBACK_UPDATE:
         break;
     default:
@@ -49,15 +49,12 @@ s32 HandleSpatialSoundLifecycle(u32 event,
         slot->effectsMix = 0;
         slot->pitchMultiplier = 1.0f;
         if (velocity) {
-            f32 velocityY = velocity[1];
-            f32 velocityZ = velocity[2];
-
             CalculateSpatialSoundParameters(position[0],
                                             position[1],
                                             position[2],
                                             velocity[0],
-                                            velocityY,
-                                            velocityZ,
+                                            velocity[1],
+                                            velocity[2],
                                             pitchMultiplier,
                                             volumeFixed16,
                                             pan,
@@ -78,13 +75,18 @@ s32 HandleSpatialSoundLifecycle(u32 event,
         }
         if (stopWhenSilent) {
             if (slot->volumeFixed16 > 0) {
-                return 0;
+                goto done;
             }
             goto stop;
         }
-        return 0;
+        goto done;
     }
+    goto fade;
 
+stop:
+    return -1;
+
+fade:
     {
         s32 volume = slot->volumeFixed16;
         s32 remaining = 0;
@@ -93,12 +95,11 @@ s32 HandleSpatialSoundLifecycle(u32 event,
             remaining = volume - SPATIAL_SOUND_FADE_STEP;
         }
         slot->volumeFixed16 = remaining;
-        if (remaining <= 0) {
-            goto stop;
+        if (remaining > 0) {
+            goto done;
         }
+        goto stop;
     }
+done:
     return 0;
-
-stop:
-    return -1;
 }

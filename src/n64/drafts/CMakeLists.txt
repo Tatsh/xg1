@@ -50,7 +50,7 @@ if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(scatterwipe.c PROPERTIES
     COMPILE_OPTIONS "-fno-rerun-cse-after-loop")
   set_source_files_properties(spatialsoundlifecycle.c PROPERTIES
-    COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
+    COMPILE_OPTIONS "-fno-force-addr;-fno-schedule-insns")
   set_source_files_properties(guidedprojectileupdate.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
   set_source_files_properties(
