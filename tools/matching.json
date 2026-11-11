@@ -714,6 +714,9 @@
   "src/n64/libultra/io/pfsisplug.c": {
     "osPfsIsPlug": "0x8008da90"
   },
+  "src/n64/libultra/io/pfsnumfiles.c": {
+    "osPfsNumFiles": "0x8008df50"
+  },
   "src/n64/libultra/io/pfsreadwritefile.c": {
     "__osPfsGetNextPage": "0x8008d0e0",
     "osPfsReadWriteFile": "0x8008d1dc"
