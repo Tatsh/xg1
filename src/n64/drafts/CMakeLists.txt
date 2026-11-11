@@ -142,6 +142,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   impactinit.c
   uncompressedasset.c
   relocatedlzssasset.c
+  assetpointerrelocate.c
   racerrankings.c
   racedifficultyitem.c
   fontbatchqueue.c

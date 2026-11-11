@@ -43,6 +43,7 @@ articulatedmounts
 artworkpanel
 artworkwidget
 asic
+assetpointerrelocate
 audiodmacache
 audioframe
 audioframetask
