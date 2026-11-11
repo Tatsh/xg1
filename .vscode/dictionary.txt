@@ -789,6 +789,7 @@ sendmesg
 seqfilenew
 seqgetloc
 seqmidimsg
+seqnewmarker
 seqnext
 seqp
 seqpnew

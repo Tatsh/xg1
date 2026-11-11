@@ -90,26 +90,39 @@ void alCSeqSetLoc(ALCSeq *sequence, ALCSeqMarker *marker);
  */
 void alCSeqNewMarker(ALCSeq *sequence, ALCSeqMarker *marker, u32 targetTicks);
 
+/** Standard MIDI sequence cursor and timing state. */
 typedef struct {
-    u8 *base;
-    u8 *trackStart;
-    u8 *location;
-    s32 ticks;
-    s32 byteLength;
-    f32 quarterNotesPerTick;
-    s16 division;
-    s16 lastStatus;
+    u8 *base;                /*!< Start of the standard MIDI sequence data. */
+    u8 *trackStart;          /*!< First event after the sequence header. */
+    u8 *location;            /*!< Cursor for the next event in the track. */
+    s32 ticks;               /*!< Total ticks consumed from the track. */
+    s32 byteLength;          /*!< Sequence data length in bytes. */
+    f32 quarterNotesPerTick; /*!< Quarter-note fraction represented by one tick. */
+    s16 division;            /*!< MIDI ticks per quarter note. */
+    s16 lastStatus;          /*!< Running MIDI status for the next event. */
 } ALSeq;
 
 /** @ghidraAddress USA: 0x80084268 */
 u32 alSeqSecToTicks(ALSeq *sequence, f32 seconds, u32 tempo);
 
+/** Playback location captured at a standard-sequence event boundary. */
 typedef struct {
-    u8 *location;
-    s32 ticks;
-    s32 nextEventTicks;
-    s16 lastStatus;
+    u8 *location;       /*!< Saved track cursor at the selected event boundary. */
+    s32 ticks;          /*!< Ticks elapsed before the selected event. */
+    s32 nextEventTicks; /*!< Tick count after decoding that event. */
+    s16 lastStatus;     /*!< Running MIDI status at the saved cursor. */
 } ALSeqMarker;
+
+/** Find the standard-sequence event boundary at or before a target tick.
+ * Scan from the first track event, then restore the input sequence's cursor,
+ * tick count, and running status. A zero target selects the track start.
+ * @param sequence Readable standard sequence, temporarily advanced during the scan.
+ * @param marker Receives the selected cursor and tick state.
+ * @param targetTicks Unsigned target tick count.
+ * @pre The sequence stream contains all events consumed by the scan.
+ * @ghidraAddress USA: 0x80084148
+ */
+void alSeqNewMarker(ALSeq *sequence, ALSeqMarker *marker, u32 targetTicks);
 
 typedef struct ALBank ALBank;
 typedef struct ALVoice ALVoice;

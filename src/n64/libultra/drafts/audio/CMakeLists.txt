@@ -19,6 +19,7 @@ if(CMAKE_CROSSCOMPILING)
     resample.c
     seqmidimsg.c
     seqnext.c
+    seqnewmarker.c
     sndplayer.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O3")
@@ -46,5 +47,6 @@ xg1_add_ido_sources(xg1_n64_libultra_drafts_audio
   seqpreleasevoice.c
   cspnew.c
   seqnext.c
+  seqnewmarker.c
   sndplayer.c
   sndpnew.c)
