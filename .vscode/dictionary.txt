@@ -434,6 +434,7 @@ monitorexception
 monitortransfer
 motorinit
 motorstart
+motorstop
 mpal
 mrsa
 mrsad

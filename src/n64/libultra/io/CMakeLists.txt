@@ -24,6 +24,7 @@ xg1_add_ido_sources(xg1_n64_libultra_io
   leointerrupt.c
   motorinit.c
   motorstart.c
+  motorstop.c
   contstartquery.c
   pfsallocatefile.c
   pfsdeclarepage.c

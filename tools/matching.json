@@ -648,6 +648,9 @@
   "src/n64/libultra/io/motorstart.c": {
     "osMotorStart": "0x8008fc68"
   },
+  "src/n64/libultra/io/motorstop.c": {
+    "osMotorStop": "0x8008fb00"
+  },
   "src/n64/libultra/io/pfsallocatefile.c": {
     "osPfsAllocateFile": "0x8008ad30"
   },
