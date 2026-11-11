@@ -2,13 +2,13 @@
 #define XG1_RACEVIEWPORT_CANDIDATE_H
 
 #include "common/matrix.h"
-#include "graphicsmemory.h"
 #include "n64/drafts/racerlabels.h"
+#include "n64/drafts/racerphysics.h"
+#include "n64/drafts/weaponrender_types.h"
+#include "n64/graphicsmemory.h"
 #include "n64/racercheatbillboard.h"
 #include "n64/raceviewport.h"
-#include "racerphysics.h"
-#include "viewoverlay.h"
-#include "weaponrender_types.h"
+#include "n64/viewoverlay.h"
 
 /** Per-racer label storage bound for each camera. */
 enum { RACER_CAMERA_LABEL_CAPACITY = 8 /*!< Maximum racers represented by label arrays. */ };
@@ -317,10 +317,4 @@ void RenderVisibleSceneObjects(RaceViewportCameraCandidate *camera, s32 bank);
  * @ghidraAddress USA: 0x80100488
  */
 void RenderLensFlaresForView(s32 cameraIndex);
-/**
- * Draw the screen flash associated with a racer.
- * @param racerIndex Valid racer index with initialised flash and graphics storage.
- * @ghidraAddress USA: 0x800f4a74
- */
-void DrawRacerScreenFlash(s32 racerIndex);
 #endif

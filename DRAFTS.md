@@ -37,7 +37,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)                  | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
 | [RenderAreaExplosionWithDebris](src/n64/drafts/areaexplosion.c)                       | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
 | [CreateAreaExplosionWithDebris](src/n64/drafts/areaexplosioncreate.c)                 | `0x800b6a90` | 95.02%              | 856            | 848            | No          |
-| [UnpackBootPayloadAndExecute](src/n64/drafts/bootunpack.c)                            | `0x8004b498` | 93.27%              | 428            | 428            | No          |
 | [UpdateAreaExplosionWithDebris](src/n64/drafts/areaexplosionupdate.c)                 | `0x800b6de8` | 85.41%              | 1304           | 1272           | No          |
 | [RenderAnimatedMenuArtworkPanel](src/n64/drafts/artworkpanel.c)                       | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
 | [HandleWavingArtworkMenuWidget](src/n64/drafts/artworkwidget.c)                       | `0x80069b98` | 98.31%              | 968            | 968            | No          |
@@ -51,6 +50,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateDeployableBeamEmitter](src/n64/drafts/beamemitter.c)                           | `0x800b4ca4` | 92.96%              | 2476           | 2476           | No          |
 | [CreateDeployableBeamEmitter](src/n64/drafts/beamemittercreate.c)                     | `0x800b5e4c` | 93.86%              | 456            | 452            | No          |
 | [RenderDeployableBeamEmitter](src/n64/drafts/beamemitterrender.c)                     | `0x800b5650` | 98.84%              | 2044           | 2036           | No          |
+| [UnpackBootPayloadAndExecute](src/n64/drafts/bootunpack.c)                            | `0x8004b498` | 93.27%              | 428            | 428            | No          |
 | [DrawBottomRightDiagonalScreenWipe](src/n64/drafts/bottomrightwipe.c)                 | `0x800d8348` | 88.79%              | 792            | 792            | No          |
 | [RenderTournamentBracketBackgroundModel](src/n64/drafts/bracketbackground.c)          | `0x800f42e4` | 99.93%              | 1148           | 1148           | No          |
 | [DrawTournamentBracketMatchBox](src/n64/drafts/bracketmatch.c)                        | `0x800f37a0` | 96.36%              | 1248           | 1244           | No          |
@@ -216,6 +216,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawVehicleSelectionStatistics](src/n64/drafts/selectionstats.c)                     | `0x800e5d68` | 94.24%              | 788            | 788            | No          |
 | [RenderStaggeredShockwaveBurst](src/n64/drafts/shockwaveburst.c)                      | `0x800b8424` | 98.09%              | 2316           | 2304           | No          |
 | [CreateStaggeredShockwaveBurst](src/n64/drafts/shockwavecreate.c)                     | `0x800b7d6c` | 96.73%              | 428            | 428            | No          |
+| [DrawRacerScreenFlash](src/n64/drafts/screenflash.c)                                  | `0x800f4a74` | 100.00%             | 424            | 424            | Yes         |
 | [UpdateStaggeredShockwaveBurst](src/n64/drafts/shockwaveupdate.c)                     | `0x800b7f18` | 92.34%              | 1292           | 1260           | No          |
 | [DispatchRacerShotOperation](src/n64/drafts/shotdispatch.c)                           | `0x800c3d08` | 99.71%              | 1964           | 1964           | No          |
 | [UpdateSoundEffectSlots](src/n64/drafts/soundeffectupdate.c)                          | `0x80059898` | 91.68%              | 1952           | 1956           | No          |

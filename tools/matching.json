@@ -1147,6 +1147,9 @@
   "src/n64/scorerecord.c": {
     "InsertRaceHighScoreAndPromptName": "0x800e8604"
   },
+  "src/n64/screenflash.c": {
+    "DrawRacerScreenFlash": "0x800f4a74"
+  },
   "src/n64/screenrectangle.c": {
     "DrawCi8TextureScreenRectangle": "0x800ba204"
   },

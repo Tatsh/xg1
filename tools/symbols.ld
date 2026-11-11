@@ -969,3 +969,4 @@ PROVIDE(g_szResultsScoreFormat = 0x8009E6A0);
 PROVIDE(g_adPhysicsTrackRecords = 0x801676E0);
 PROVIDE(g_pPostRaceResults = 0x8017AA84);
 PROVIDE(g_awPostRaceRecordPrompt = 0x8017AB70);
+PROVIDE(g_adRacerScreenFlashSetup = 0x8010D930);

@@ -129,6 +129,7 @@ endif()
 xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c)
 
 xg1_add_sn64_sources(xg1_n64
+  screenflash.c
   proceduralmenuadvance.c
   driverprofileinit.c
   impactdamage.c

@@ -1,7 +1,8 @@
-#include "raceviewport.h"
+#include "n64/drafts/raceviewport.h"
 
 #include "n64/drafts/levelresources.h"
 #include "n64/scheduledanimationrender.h"
+#include "n64/screenflash.h"
 
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))
 #define MAX(a, b) ((a) <= (b) ? (b) : (a))
