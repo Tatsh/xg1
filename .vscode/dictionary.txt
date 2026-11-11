@@ -214,6 +214,7 @@ evtq
 evtqflush
 evtqnew
 evtqnext
+evtqpost
 exceptasm
 expandingflash
 extern

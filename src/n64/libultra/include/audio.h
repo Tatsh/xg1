@@ -269,7 +269,11 @@ typedef struct {
     ALAudioEvent event;
 } ALEventListItem;
 
-enum { AL_EVENT_QUEUE_EMPTY = -1 };
+/** Audio event queue sentinel values. */
+enum {
+    AL_EVENT_QUEUE_EMPTY = -1,             /*!< No queued event was available. */
+    AL_EVENT_QUEUE_TAIL_DELAY = 0x7fffffff /*!< Append after all queued events. */
+};
 
 enum {
     AL_SEQ_REF_EVT = 0,
@@ -415,7 +419,17 @@ typedef struct {
     ALSequenceOscillatorStop *stopOscillator;
 } ALCSPlayer;
 
-/** @ghidraAddress USA: 0x80080f7c */
+/** Insert an audio event into the delta-time queue while interrupts are masked.
+ * Takes one node from the free list, copies the complete event, and adjusts the following
+ * node's delta when inserting before it. The tail sentinel appends with zero delta.
+ * If the free list is empty, the event is silently dropped.
+ * @param queue Writable queue with linked free and allocated lists.
+ * @param event Readable complete event to copy into a free node.
+ * @param delayMicroseconds Signed insertion delay, or the queue-tail sentinel.
+ * @pre Queue links and their delta times are valid; another thread does not mutate the
+ * queue outside the interrupt mask.
+ * @ghidraAddress USA: 0x80080f7c
+ */
 void alEvtqPostEvent(ALEventQueue *queue, ALAudioEvent *event, s32 delayMicroseconds);
 
 /** @ghidraAddress USA: 0x80080f0c */
