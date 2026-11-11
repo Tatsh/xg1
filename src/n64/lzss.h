@@ -27,6 +27,15 @@ typedef struct {
 } RelocatedAssetHeader;
 
 /**
+ * Allocate work-heap storage and decode one ROM LZSS resource into it.
+ * @param romAddress PI device address of the resource header and compressed stream.
+ * @return Start of the decoded allocation, or null if an arena-overflow breakpoint resumes.
+ * @pre Work heap, PI DMA, and stream services are initialised; the encoded resource is valid.
+ * @ghidraAddress USA: 0x8004d484
+ */
+void *LoadLzssResourceIntoHeap(u32 romAddress);
+
+/**
  * Allocate and decode a compressed asset, relocate its tables and root, and write back caches.
  * @param descriptor Readable ROM asset descriptor with a valid compressed resource address.
  * @return Header at the start of the decoded allocation, with its root relocated.

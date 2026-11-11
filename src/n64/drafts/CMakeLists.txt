@@ -133,6 +133,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   randomdrift.c
   impactinit.c
   uncompressedasset.c
+  relocatedlzssasset.c
   racerrankings.c
   racedifficultyitem.c
   fontbatchqueue.c

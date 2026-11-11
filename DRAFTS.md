@@ -192,6 +192,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RunRaceSimulationWorkerThread](src/n64/drafts/raceworker.c)                          | `0x800524e8` | 92.64%              | 5108           | 5060           | No          |
 | [UpdateRandomHorizontalDrift](src/n64/drafts/randomdrift.c)                           | `0x800b3288` | 96.96%              | 540            | 540            | No          |
 | [DrawRearRacerRadar](src/n64/drafts/rearradar.c)                                      | `0x800bde7c` | 90.12%              | 1696           | 1692           | No          |
+| [LoadRelocatedLzssAsset](src/n64/drafts/relocatedlzssasset.c)                         | `0x8004d8f4` | 96.00%              | 380            | 384            | No          |
 | [RenderResultNotificationPresentation](src/n64/drafts/resultnotification.c)           | `0x800ee7fc` | 94.01%              | 1096           | 1112           | No          |
 | [UpdateResultsRowFlipCascade](src/n64/drafts/resultscascade.c)                        | `0x800ea054` | 99.95%              | 744            | 744            | No          |
 | [DrawAnimatedResultsCell](src/n64/drafts/resultscell.c)                               | `0x800eb0e0` | 90.17%              | 2112           | 2072           | No          |
