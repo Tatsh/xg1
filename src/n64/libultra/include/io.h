@@ -174,7 +174,15 @@ s32 __osClearPage(OSPfs *pfs, s32 page, u8 *buffer, u8 bank);
 s32 osPfsFindFile(
     OSPfs *pfs, u16 companyCode, u32 gameCode, u8 *gameName, u8 *extensionName, s32 *fileNumber);
 
-/** @ghidraAddress USA: 0x8008de00 */
+/** Count unused Controller Pak pages across every inode bank.
+ * Skip reserved pages in bank zero and the first inode entry in later banks.
+ * @param pfs Initialised Controller Pak handle with readable inode banks.
+ * @param bytes Writable byte count, updated only after all banks are read.
+ * @return Zero on success, PFS_ERR_INVALID for an uninitialised handle,
+ * PFS_ERR_NEW_PACK for changed media, or the first inode-read error.
+ * @pre The inode bank count and first usable page are valid.
+ * @ghidraAddress USA: 0x8008de00
+ */
 s32 osPfsFreeBlocks(OSPfs *pfs, s32 *bytes);
 
 /** @ghidraAddress USA: 0x8008e0a0 */

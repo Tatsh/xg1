@@ -541,6 +541,7 @@ pfsdeletefile
 pfsfilestate
 pfsfillpage
 pfsfindfile
+pfsfreeblocks
 pfsgetid
 pfsgetinit
 pfsidentify

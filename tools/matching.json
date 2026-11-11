@@ -696,6 +696,9 @@
   "src/n64/libultra/io/pfsfindfile.c": {
     "osPfsFindFile": "0x8008d8d0"
   },
+  "src/n64/libultra/io/pfsfreeblocks.c": {
+    "osPfsFreeBlocks": "0x8008de00"
+  },
   "src/n64/libultra/io/pfsgetid.c": {
     "__osGetId": "0x8008c054"
   },
