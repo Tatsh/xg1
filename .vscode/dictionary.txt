@@ -677,6 +677,7 @@ rearradar
 recomp
 recomputation
 recoveryportal
+recvmesg
 reflow
 relocatedlzssasset
 renderable

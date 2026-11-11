@@ -863,6 +863,9 @@
   "src/n64/libultra/os/leoresume.c": {
     "__osLeoResume": "0x80090f9c"
   },
+  "src/n64/libultra/os/recvmesg.c": {
+    "osRecvMesg": "0x8007f550"
+  },
   "src/n64/libultra/os/resetglobalintmask.c": {
     "__osResetGlobalIntMask": "0x80091520"
   },

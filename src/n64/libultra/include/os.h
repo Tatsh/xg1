@@ -343,7 +343,16 @@ void __osResetGlobalIntMask(u32 mask);
  */
 void osYieldThread(void);
 
-/** @ghidraAddress USA: 0x8007f550 */
+/** Receive the oldest message from a queue under interrupt exclusion.
+ * A blocking receive sleeps the running thread while the queue is empty.
+ * After removal, wake one sender waiting for space and restore interrupts.
+ * @param queue Initialised message queue with a positive capacity when nonempty.
+ * @param message Optional pointer receiving the dequeued message.
+ * @param flags OS_MESG_NOBLOCK returns minus one when empty; other values block.
+ * @return Zero after removal, or minus one for an empty nonblocking queue.
+ * @pre The scheduler, queue sentinel threads, and message storage are initialised.
+ * @ghidraAddress USA: 0x8007f550
+ */
 s32 osRecvMesg(OSMesgQueue *queue, OSMesg *message, s32 flags);
 
 /** @ghidraAddress USA: 0x801608b0 */

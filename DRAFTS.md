@@ -38,7 +38,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                         | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [UpdateAndDrawSceneAnimationSlots](src/n64/drafts/animationframe.c)                   | `0x800f7254` | 85.14%              | 436            | 436            | No          |
 | [SeekSceneAnimationFrame](src/n64/drafts/animationframeseek.c)                        | `0x800f6558` | 97.41%              | 324            | 316            | No          |
-| [LoadCameraFacingSceneBillboard](src/n64/drafts/scenebillboardload.c)                 | `0x801018b8` | 92.66%              | 316            | 316            | No          |
 | [UpdateSceneAnimationLight](src/n64/drafts/animationlight.c)                          | `0x800f963c` | 92.07%              | 348            | 340            | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)                  | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
 | [AssignSceneAnimationSlot](src/n64/drafts/animationslotassign.c)                      | `0x800f6148` | 89.58%              | 380            | 380            | No          |
@@ -235,6 +234,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderScatteredFramebufferTile](src/n64/drafts/scatteredtile.c)                      | `0x800f0260` | 94.17%              | 1180           | 1176           | No          |
 | [PrepareFramebufferScatterFade](src/n64/drafts/scatterprepare.c)                      | `0x800f00d8` | 88.06%              | 392            | 356            | No          |
 | [DrawScatteredTileScreenWipe](src/n64/drafts/scatterwipe.c)                           | `0x80060724` | 88.01%              | 804            | 804            | No          |
+| [LoadCameraFacingSceneBillboard](src/n64/drafts/scenebillboardload.c)                 | `0x801018b8` | 92.66%              | 316            | 316            | No          |
 | [RenderEightParticleSceneEmitter](src/n64/drafts/sceneemitter.c)                      | `0x800b2b8c` | 98.60%              | 1544           | 1544           | No          |
 | [LoadSceneParticleEmitter](src/n64/drafts/sceneemitterload.c)                         | `0x800b2508` | 100.00%             | 752            | 752            | Yes         |
 | [LoadSceneObjectStream](src/n64/drafts/sceneobjectload.c)                             | `0x8009f310` | 100.00%             | 800            | 800            | Yes         |
