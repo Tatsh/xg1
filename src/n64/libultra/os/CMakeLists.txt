@@ -24,6 +24,7 @@ xg1_add_ido_sources(xg1_n64_libultra_os
   timerintr.c
   settimer.c
   setthreadpri.c
+  startthread.c
   resetglobalintmask.c
   seteventmesg.c
   setglobalintmask.c

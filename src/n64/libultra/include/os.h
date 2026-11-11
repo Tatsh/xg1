@@ -104,6 +104,8 @@ typedef struct OSThread {
 
 #define OS_STATE_STOPPED 1
 #define OS_STATE_RUNNABLE 2
+/** A thread blocked on a message or scheduler queue. */
+#define OS_STATE_WAITING 8
 
 typedef struct {
     OSThread *next;
@@ -220,7 +222,14 @@ void osInitialize(void);
 void osCreateThread(
     OSThread *thread, OSId id, void (*entry)(void *), void *argument, void *stack, OSPri priority);
 
-/** @ghidraAddress USA: 0x8007f930 */
+/** Resume a stopped or waiting thread and yield if it outranks the running thread.
+ * A stopped thread queued elsewhere wakes the head of that queue after joining it.
+ * Interrupts are restored after scheduling, including when dispatch starts a thread.
+ * @param thread Thread to start; its state and queue determine the scheduler path.
+ * @pre The thread and scheduler queues are initialised; a runnable queue head exists
+ * when comparing priorities with a running thread.
+ * @ghidraAddress USA: 0x8007f930
+ */
 void osStartThread(OSThread *thread);
 
 /** @ghidraAddress USA: 0x8007e520 */

@@ -859,6 +859,7 @@ sqrtf
 srav
 srlv
 standaloneanimation
+startthread
 statusline
 stdarg
 stdbool
