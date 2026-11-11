@@ -516,7 +516,17 @@ typedef struct {
     u8 unityPitch;
 } ALVoiceConfig;
 
-/** @ghidraAddress USA: 0x80093d50 */
+/** Allocate and attach a physical voice, stealing a lower-priority voice if needed.
+ * A stolen voice receives a volume ramp and, when an update slot remains, a stop event.
+ * The outgoing virtual voice loses its physical-voice link before the new one is attached.
+ * @param synthesizer Synthesizer with initialised voice lists and update storage.
+ * @param voice Virtual voice to link when a physical voice is found.
+ * @param configuration Priority, effect bus, and unity-pitch settings for the new voice.
+ * @return One when a physical voice was attached, otherwise zero.
+ * @pre The update free list has at least two entries for allocation to proceed. Filter
+ * handlers and a stolen voice's existing virtual-voice link are valid.
+ * @ghidraAddress USA: 0x80093d50
+ */
 s32 alSynAllocVoice(ALSynth *synthesizer, ALVoice *voice, ALVoiceConfig *configuration);
 
 /** @ghidraAddress USA: 0x80088ee0 */

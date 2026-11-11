@@ -1,9 +1,9 @@
 # Compiler identification
 
-GCC 2.7.2 is the most likely compiler for XG1 game code. Recovered SDK routines also match IDO 5.3.
-The working hypothesis is GCC game objects linked with an IDO-built libultra archive. Exact
-instruction matches support the selected compilers; original build files and precise vendor
-distributions remain unconfirmed. No recovered game routine currently requires IDO.
+GCC 2.7.2 is the most likely compiler for XG1 game code. Recovered SDK routines match both
+GCC 2.7.2 and IDO 5.3. The working hypothesis is GCC game objects linked with mixed SDK
+objects. Exact instruction matches support the selected compilers; original build files and
+precise vendor distributions remain unconfirmed. No recovered game routine currently requires IDO.
 
 [`DrawRacerWeaponEnergyText`](../src/n64/hudweaponenergy.c) matches all 256 bytes with GCC 2.7.2
 and binutils 2.9.5 using `-mcpu=4300 -mips2 -g -32` assembler options. The default binutils 2.6
@@ -34,6 +34,11 @@ matches. [The matching report](../PROGRESS.md) records accepted sources and exac
 instructions and omits one argument store. `-O2` reproduces the original sixteen bytes, including
 the two argument-home stores and the priority halfword store at voice offset `0x16`.
 Selected source properties override the default IDO `-O1` setting in CMake.
+
+[`alSynAllocVoice`](../src/n64/libultra/audio/synallocvoice.c) at `0x80093d50` matches all 336
+bytes through the GCC 2.7.2 source path. Compiling the same C with IDO 5.3 `-O1` produces a
+468-byte routine that exceeds its ROM boundary. This is direct evidence that the current SDK
+matching set is compiler-mixed; it does not identify the original archive provenance.
 
 `guRotateRPY` and `guScale` match at IDO `-O3`. The original wrappers move all three float
 arguments from integer argument registers into `f12`, `f14`, and `f16` before forwarding

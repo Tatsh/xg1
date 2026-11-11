@@ -489,6 +489,9 @@
   "src/n64/libultra/audio/synaddplayer.c": {
     "alSynAddPlayer": "0x800888d0"
   },
+  "src/n64/libultra/audio/synallocvoice.c": {
+    "alSynAllocVoice": "0x80093d50"
+  },
   "src/n64/libultra/audio/synfreevoice.c": {
     "alSynFreeVoice": "0x80088920"
   },

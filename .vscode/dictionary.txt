@@ -880,6 +880,7 @@ sweptcollision
 syms
 symtab
 synaddplayer
+synallocvoice
 synfreevoice
 synnew
 synsetfxmix
