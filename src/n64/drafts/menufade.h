@@ -77,10 +77,6 @@ extern MenuScreenDescriptor *g_pFrontendTransitionTargetScreen;
  */
 extern FrontendTransitionScreenFactory g_pFrontendTransitionScreenFactory;
 
-/** Compact allocated movable resources, preserving live handles.
- * @ghidraAddress USA: 0x80061470
- */
-void CompactMovableResourceHeap(void);
 /** Replace the menu localisation resource and publish its identifier after successful loading.
  * @param identifier Localisation identifier to publish if resource allocation succeeds.
  * @return One for a nonzero resource handle, or zero after allocation failure.

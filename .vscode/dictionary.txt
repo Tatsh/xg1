@@ -701,6 +701,7 @@ resampler's
 reserializing
 resetglobalintmask
 resetperfchanstate
+resourcecompact
 resourcehandleload
 resourceinit
 respawn

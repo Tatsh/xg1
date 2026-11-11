@@ -70,6 +70,14 @@ typedef struct ResourceHeapFreeBlock {
 /** @ghidraAddress USA: 0x8015c8c0 */
 extern ResourceHeapFreeBlock g_adMovableResourceFreeListSentinel;
 
+/** Move live allocations into the earliest free extent and merge adjacent free blocks.
+ * Each moved allocation keeps its handle; the free-list head is advanced past its new location.
+ * @pre The free list describes a valid arena and each live allocation immediately following a
+ * free extent belongs to a handle table entry. Otherwise the original search may not terminate.
+ * @ghidraAddress USA: 0x80061470
+ */
+void CompactMovableResourceHeap(void);
+
 /** @ghidraAddress USA: 0x80061580 */
 void GetResourceHeapFreeSpaceStatistics(u32 *total, u32 *largest, u32 *count);
 
