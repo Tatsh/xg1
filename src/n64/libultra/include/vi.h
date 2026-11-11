@@ -69,10 +69,33 @@ typedef struct OSViContext {
 /** Override vertical scale with the subpixel offset and use the frame-buffer base. */
 #define VI_STATE_FADE 0x0080
 
+/** Special-feature request that enables gamma correction. */
+#define OS_VI_GAMMA_ON 0x0001
 /** Special-feature request that disables gamma correction. */
 #define OS_VI_GAMMA_OFF 0x0002
+/** Special-feature request that enables gamma dithering. */
+#define OS_VI_GAMMA_DITHER_ON 0x0004
+/** Special-feature request that disables gamma dithering. */
+#define OS_VI_GAMMA_DITHER_OFF 0x0008
+/** Special-feature request that enables divot removal. */
+#define OS_VI_DIVOT_ON 0x0010
+/** Special-feature request that disables divot removal. */
+#define OS_VI_DIVOT_OFF 0x0020
 /** Special-feature request that enables the VI dither filter. */
 #define OS_VI_DITHER_FILTER_ON 0x0040
+/** Special-feature request that disables the VI dither filter. */
+#define OS_VI_DITHER_FILTER_OFF 0x0080
+
+/** Control-register bit enabling gamma dithering. */
+#define VI_CTRL_GAMMA_DITHER_ON 0x00004
+/** Control-register bit enabling gamma correction. */
+#define VI_CTRL_GAMMA_ON 0x00008
+/** Control-register bit enabling divot removal. */
+#define VI_CTRL_DIVOT_ON 0x00010
+/** Control-register bits selecting antialiasing mode. */
+#define VI_CTRL_ANTIALIAS_MASK 0x00300
+/** Control-register bit enabling dither filtering. */
+#define VI_CTRL_DITHER_FILTER_ON 0x10000
 
 /** Initial NTSC mode used by VI startup. @ghidraAddress USA: 0x8009aa48 */
 extern OSViMode g_adViNtscBootstrapMode;

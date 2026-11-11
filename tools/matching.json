@@ -813,6 +813,9 @@
   "src/n64/libultra/vi/visetmode.c": {
     "osViSetMode": "0x80089b60"
   },
+  "src/n64/libultra/vi/visetspecial.c": {
+    "osViSetSpecialFeatures": "0x80089bd0"
+  },
   "src/n64/libultra/vi/visety.c": {
     "osViSetYScale": "0x80089ec0"
   },

@@ -897,6 +897,7 @@ viregs
 virtualtophysical
 visetevent
 visetmode
+visetspecial
 visety
 visiblescene
 viswapbuf

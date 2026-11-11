@@ -15,5 +15,6 @@ xg1_add_ido_sources(xg1_n64_libultra_vi
   viblack.c
   visetevent.c
   visetmode.c
+  visetspecial.c
   visety.c
   viswapbuf.c)
