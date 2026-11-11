@@ -151,6 +151,7 @@ xg1_add_sn64_sources(xg1_n64
   racegraphicsbegin.c
   scrollingmesh.c
   menutransition.c
+  menustackrender.c
   screenrectangle.c
   monitorcommands.c
   monitortransfer.c

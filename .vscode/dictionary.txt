@@ -413,6 +413,7 @@ menuresources
 menusceneinit
 menuselected
 menustack
+menustackrender
 menutransition
 menutransitionbegin
 menuworker

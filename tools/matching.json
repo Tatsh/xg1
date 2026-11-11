@@ -980,6 +980,9 @@
   "src/n64/menuselected.c": {
     "GetSelectedMenuEntryIndex": "0x8006f1f8"
   },
+  "src/n64/menustackrender.c": {
+    "RenderMenuScreenStack": "0x8005ef40"
+  },
   "src/n64/menutransition.c": {
     "RenderMenuTransitionFrame": "0x8005c0a8"
   },
