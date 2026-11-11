@@ -3,6 +3,9 @@
 
 #include "n64/libultra/include/io.h"
 
+/** RSP task type for a graphics display list. */
+#define M_GFXTASK 1
+
 /** RSP task type for an audio command list. */
 #define M_AUDTASK 2
 

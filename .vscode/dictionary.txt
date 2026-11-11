@@ -278,6 +278,7 @@ gamesavewrite
 gamescheduler
 getthreadpri
 gettime
+gfxtask
 ghidra
 ginclude
 globl
@@ -285,6 +286,7 @@ gpack
 gprof
 gprofng
 graphicsmemory
+graphicstasksubmit
 guidedformationcreate
 guidedprojectilecreate
 guidedprojectilerender
