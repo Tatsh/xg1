@@ -334,6 +334,11 @@
     "function": "LookupFontGlyph",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/framebufferprepare.c": {
+    "address": "0x800ef69c",
+    "function": "PrepareFramebufferTileTransition",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/framebuffertiles.c": {
     "address": "0x800ef808",
     "function": "RenderFramebufferTileTransition",

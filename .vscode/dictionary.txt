@@ -230,6 +230,7 @@ foxundermoon
 fpart
 fpcsr
 framebufferfold
+framebufferprepare
 framebuffertiles
 framebuffertransition
 freeparam
