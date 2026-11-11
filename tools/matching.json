@@ -622,6 +622,7 @@
     "__osLeoInterrupt": "0x80090810"
   },
   "src/n64/libultra/io/motorinit.c": {
+    "_MakeMotorData": "0x8008fdd4",
     "osMotorInit": "0x8008ff50"
   },
   "src/n64/libultra/io/pfsallocatefile.c": {
