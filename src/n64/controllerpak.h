@@ -48,6 +48,37 @@ extern s32 g_nControllerPakFoundThisScan;
 /** @ghidraAddress USA: 0x800713fc */
 s32 FindUsableControllerPakPort(void);
 
+/** Begin the asynchronous accessory scan and report its result to completion.
+ * @param context Opaque callback context retained for completion.
+ * @param completion Called after scan completion with context and success result.
+ * @ghidraAddress USA: 0x80070f80
+ */
+void BeginControllerPakPortScan(void *context, void (*completion)(void *, s32));
+
+/** Begin the asynchronous free-capacity check for one usable Pak.
+ * @param context Opaque callback context retained for completion.
+ * @param completion Called after capacity checking with context and success result.
+ * @param port Controller port selected for the check.
+ * @param payloadBytes Serialized payload length before Pak page rounding.
+ * @ghidraAddress USA: 0x800710a4
+ */
+void BeginControllerPakCapacityCheck(void *context,
+                                     void (*completion)(void *, s32),
+                                     s32 port,
+                                     u32 payloadBytes);
+
+/** Begin asynchronous save loading and deserialization for one usable Pak.
+ * @param context Opaque callback context retained for completion.
+ * @param completion Called after loading with context and success result.
+ * @param port Controller port selected for the load.
+ * @param load Reader called with payload bytes and their signed length.
+ * @ghidraAddress USA: 0x80071168
+ */
+void BeginControllerPakSaveLoad(void *context,
+                                void (*completion)(void *, s32),
+                                s32 port,
+                                s32 (*load)(const u8 *, s32));
+
 /** @ghidraAddress USA: 0x800975c8 */
 extern MenuEntry g_adPakDialogButtonDescriptors[];
 

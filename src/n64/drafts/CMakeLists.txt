@@ -192,6 +192,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   ballisticupdate.c
   beamemitter.c
   beamemittercreate.c
+  frontendstartupupdate.c
   beamemitterrender.c
   bracketmatch.c
   bracketsubtree.c
