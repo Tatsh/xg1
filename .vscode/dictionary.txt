@@ -25,6 +25,7 @@ animationbound
 animationcamera
 animationframe
 animationinit
+animationlight
 animationlighting
 animationmodel
 animationorientation
