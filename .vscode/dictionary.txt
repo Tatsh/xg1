@@ -406,6 +406,7 @@ menuentryupdate
 menufade
 menuhooks
 menuinput
+menuinsert
 menunavigation
 menuoverlay
 menupanel

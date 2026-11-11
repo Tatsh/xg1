@@ -39,6 +39,7 @@ extern s32 g_nFrontendControllerPortOverride;
 enum { MENU_SCREEN_INDEX_NONE = -5 };
 
 enum {
+    MENU_SCREEN_ACTIVE = 2, /*!< Initial flags for a newly inserted screen layer. */
     MENU_SCREEN_CLOSE_REQUESTED = 4,
     MENU_SCREEN_REMOVAL_PENDING = 8,
     MENU_SCREEN_CLOSE_DELAY_FRAMES = 3
