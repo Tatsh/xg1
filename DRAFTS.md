@@ -174,6 +174,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateTrackGuidedProjectileFormation](src/n64/drafts/projectileformation.c)          | `0x800c49e0` | 96.59%              | 996            | 976            | No          |
 | [RenderRacerWeaponProjectile](src/n64/drafts/projectilerender.c)                      | `0x800c5f9c` | 97.57%              | 2256           | 2268           | No          |
 | [ConfigureRaceModeAndEntrants](src/n64/drafts/raceconfiguration.c)                    | `0x80068360` | 94.74%              | 2332           | 2312           | No          |
+| [ApplyRadialRacerScreenFlash](src/n64/drafts/radialflash.c)                           | `0x800f485c` | 65.00%              | 352            | 396            | No          |
 | [DrawRaceStartCountdown](src/n64/drafts/racecountdown.c)                              | `0x800bcd5c` | 93.31%              | 732            | 720            | No          |
 | [HandleRaceDifficultyMenuItem](src/n64/drafts/racedifficultyitem.c)                   | `0x800df418` | 97.89%              | 568            | 568            | No          |
 | [InitializeRaceEntrantRoster](src/n64/drafts/raceentrantroster.c)                     | `0x8006916c` | 98.71%              | 356            | 360            | No          |

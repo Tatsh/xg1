@@ -645,6 +645,7 @@ racerweapon
 racestage
 raceviewport
 raceworker
+radialflash
 ramarray
 randomdrift
 randomnext

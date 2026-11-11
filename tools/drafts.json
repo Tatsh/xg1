@@ -919,6 +919,11 @@
     "function": "RunRaceSimulationWorkerThread",
     "rodata_address": "0x8004bb14"
   },
+  "src/n64/drafts/radialflash.c": {
+    "address": "0x800f485c",
+    "function": "ApplyRadialRacerScreenFlash",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/randomdrift.c": {
     "address": "0x800b3288",
     "function": "UpdateRandomHorizontalDrift",

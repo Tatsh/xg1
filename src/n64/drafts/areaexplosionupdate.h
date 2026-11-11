@@ -46,6 +46,19 @@ enum {
 /** Multiplier for each debris spin-table component, in degrees per update. */
 #define AREA_UPDATE_DEBRIS_SPIN_SCALE 10.0f
 
+/** Maximum origin-to-racer distance affected by the radial screen flash.
+ * @ghidraAddress USA: 0x8009ea50
+ */
+extern const f32 g_flRadialFlashDistanceLimit;
+/** Full-intensity screen flash written inside the supplied radius.
+ * @ghidraAddress USA: 0x8009ea54
+ */
+extern const f32 g_flRadialFlashFullIntensity;
+/** Starting intensity for the 4096-unit linear falloff.
+ * @ghidraAddress USA: 0x8009ea58
+ */
+extern const f32 g_flRadialFlashFalloffStart;
+
 /**
  * Ten unnormalised XYZ angular increments used by debris integration.
  * Each component is multiplied by ten before addition to the corresponding angle.
