@@ -1,9 +1,9 @@
 #ifndef XG1_N64_DRAFTS_AUDIOINIT_H
 #define XG1_N64_DRAFTS_AUDIOINIT_H
 
-#include "io.h"
+#include "n64/drafts/soundeffectupdate.h"
 #include "n64/libultra/include/audioinit.h"
-#include "soundeffectupdate.h"
+#include "n64/libultra/include/io.h"
 
 /** Resources allocated once by the game audio initialiser. */
 enum {
@@ -29,6 +29,11 @@ enum {
  * @ghidraAddress USA: 0x80159bc8
  */
 extern OSMesgQueue g_sAudioDmaCompletionQueue;
+/** PI request slots used by outstanding sample cache transfers.
+ * The slot index is the outstanding sample DMA count before increment.
+ * @ghidraAddress USA: 0x8015a058
+ */
+extern OSIoMesg g_adAudioSampleDmaMessages[GAME_AUDIO_DMA_MESSAGE_COUNT];
 /** Music-sequence DMA completion queue.
  * @ghidraAddress USA: 0x80159be8
  */

@@ -39,6 +39,20 @@ extern u32 g_dwAudioDmaFrameCounter;
  */
 extern s32 g_nOutstandingAudioSampleDmaCount;
 
+/** Return a physical sample address from the cache, starting a PI DMA on a miss.
+ * A hit must cover the entire requested byte range inside a 1024-byte block.
+ * Misses insert a recycled block into the ROM-address-sorted active list and
+ * transfer one aligned block. The state argument is unused.
+ * @param romAddress ROM byte address of the requested sample data.
+ * @param byteCount Number of sample bytes required by the caller.
+ * @param state Ignored callback state supplied by the audio driver.
+ * @return Physical address of the cached sample bytes.
+ * @pre Cache lists are initialised and a free block exists on every miss.
+ * The DMA request array has capacity for the outstanding request count.
+ * @ghidraAddress USA: 0x800585b8
+ */
+s32 GetCachedAudioSampleDmaAddress(s32 romAddress, s32 byteCount, void *state);
+
 /** Submit a prepared audio frame and recycle sample DMA cache entries.
  * When no task frame is pending, return without side effects. Otherwise select output
  * (frameIndex - 1) % 3, capture AI byte length as stereo frames, and queue the selected

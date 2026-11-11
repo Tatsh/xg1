@@ -119,6 +119,11 @@
     "function": "HandleWavingArtworkMenuWidget",
     "rodata_address": "0x8004c354"
   },
+  "src/n64/drafts/audiodmacache.c": {
+    "address": "0x800585b8",
+    "function": "GetCachedAudioSampleDmaAddress",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/audioframetask.c": {
     "address": "0x80058f58",
     "function": "BuildNextAudioFrameTask",

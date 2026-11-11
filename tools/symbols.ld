@@ -13,6 +13,7 @@ PROVIDE(g_nAudioFrameIndex = 0x80095d08);
 PROVIDE(g_nAudioTaskFramePending = 0x80095d20);
 PROVIDE(g_nAudioQueuedSampleCount = 0x80095ef8);
 PROVIDE(g_nOutstandingAudioSampleDmaCount = 0x80095d00);
+PROVIDE(g_adAudioSampleDmaMessages = 0x8015a058);
 PROVIDE(g_dwAudioDmaFrameCounter = 0x8016a550);
 PROVIDE(g_pActiveAudioDmaBlocks = 0x8016ea64);
 PROVIDE(g_pFreeAudioDmaBlocks = 0x8016ea68);

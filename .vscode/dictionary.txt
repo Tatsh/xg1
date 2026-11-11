@@ -37,6 +37,7 @@ articulatedmounts
 artworkpanel
 artworkwidget
 asic
+audiodmacache
 audioframe
 audioframetask
 audioinit

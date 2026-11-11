@@ -4,6 +4,8 @@
 
 ### Added
 
+- Audio sample DMA cache draft with sorted lookup, recycled transfers, and verified PI request
+  storage.
 - Standard MIDI sequence event-decoder draft and variable-length delta reader declaration.
 - Exact verification of private IDO procedures with complete ECOFF boundaries and unit placement.
 - Exact 768-byte score-pickup artwork renderer with phase appearance, orientation, and matrix banks.
