@@ -3,17 +3,19 @@
 
 #include "os.h"
 
+/** One indexed resource in the permanent ROM archive. */
 typedef struct {
-    u32 romOffset;
-    u32 compressionType;
-    u32 decodedSize;
-    u32 compressedSize;
+    u32 romOffset;       /*!< Byte offset from the archive ROM base. */
+    u32 compressionType; /*!< Four-character COPY, LHUF, or LZSS tag. */
+    u32 decodedSize;     /*!< Number of output bytes used to allocate storage. */
+    u32 compressedSize;  /*!< Compressed byte count supplied to the LZSS decoder. */
 } ResourceArchiveEntry;
 
+/** Compression tags stored as big-endian four-character words in the archive index. */
 enum {
-    RESOURCE_COMPRESSION_COPY = 0x434F5059,
-    RESOURCE_COMPRESSION_LHUF = 0x4C485546,
-    RESOURCE_COMPRESSION_LZSS = 0x4C5A5353
+    RESOURCE_COMPRESSION_COPY = 0x434F5059, /*!< Uncompressed ROM copy. */
+    RESOURCE_COMPRESSION_LHUF = 0x4C485546, /*!< Adaptive Huffman/LZ stream. */
+    RESOURCE_COMPRESSION_LZSS = 0x4C5A5353  /*!< LZSS stream. */
 };
 
 /** @ghidraAddress USA: 0x8004b650 */
@@ -35,7 +37,15 @@ void InitializeMovableResourceHeap(void);
 /** @ghidraAddress USA: 0x80061220 */
 u16 AllocateMovableResourceHandle(u32 size);
 
-/** @ghidraAddress USA: 0x8006171c */
+/**
+ * Allocate a movable handle and load one indexed ROM resource into it.
+ * COPY, LZSS, and LHUF entries invoke their respective ROM readers. Unsupported tags free the
+ * newly allocated handle. Decoder return values are ignored.
+ * @param index Resource index in the current archive.
+ * @return New movable handle, or zero for an invalid index, allocation failure, or unsupported tag.
+ * @pre The archive index, movable heap, and ROM streaming services are initialised.
+ * @ghidraAddress USA: 0x8006171c
+ */
 u16 LoadResourceWithMovableHandle(u32 index);
 
 /** @ghidraAddress USA: 0x80061644 */

@@ -87,7 +87,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [BuildFixedScaledEulerTransform](src/n64/drafts/fixedscaledeuler.c)                   | `0x8005de84` | 98.71%              | 464            | 464            | No          |
 | [HandleFixedPointSliderMenuItem](src/n64/drafts/fixedslider.c)                        | `0x80069f60` | 98.78%              | 788            | 788            | No          |
 | [UpdateRacerFollowCamera](src/n64/drafts/followcamera.c)                              | `0x800a2e38` | 90.48%              | 8956           | 8920           | No          |
-| [FlushFontGlyphBatch](src/n64/drafts/fontbatchflush.c)                                | `0x80062ea0` | 100.00%             | 328            | 328            | Yes         |
 | [QueueDeferredFontGlyph](src/n64/drafts/fontbatchqueue.c)                             | `0x80062940` | 92.29%              | 568            | 568            | No          |
 | [LoadAndRelocateFontDatabase](src/n64/drafts/fontload.c)                              | `0x800619e8` | 99.01%              | 484            | 484            | No          |
 | [LookupFontGlyph](src/n64/drafts/fontlookup.c)                                        | `0x80061d04` | 92.10%              | 808            | 804            | No          |
@@ -214,6 +213,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRandomHorizontalDrift](src/n64/drafts/randomdrift.c)                           | `0x800b3288` | 96.96%              | 540            | 540            | No          |
 | [DrawRearRacerRadar](src/n64/drafts/rearradar.c)                                      | `0x800bde7c` | 90.12%              | 1696           | 1692           | No          |
 | [LoadRelocatedLzssAsset](src/n64/drafts/relocatedlzssasset.c)                         | `0x8004d8f4` | 96.00%              | 380            | 384            | No          |
+| [LoadResourceWithMovableHandle](src/n64/drafts/resourcehandleload.c)                  | `0x8006171c` | 92.65%              | 324            | 328            | No          |
 | [RenderResultNotificationPresentation](src/n64/drafts/resultnotification.c)           | `0x800ee7fc` | 94.01%              | 1096           | 1112           | No          |
 | [UpdateResultsRowFlipCascade](src/n64/drafts/resultscascade.c)                        | `0x800ea054` | 99.95%              | 744            | 744            | No          |
 | [DrawAnimatedResultsCell](src/n64/drafts/resultscell.c)                               | `0x800eb0e0` | 90.17%              | 2112           | 2072           | No          |

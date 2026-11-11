@@ -687,6 +687,7 @@ resampler's
 reserializing
 resetglobalintmask
 resetperfchanstate
+resourcehandleload
 resourceinit
 respawn
 respawning
