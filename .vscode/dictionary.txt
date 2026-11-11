@@ -766,6 +766,7 @@ selectionpanel
 selectionpanellayout
 selectionpanelrender
 selectionstats
+sendmesg
 seqfilenew
 seqgetloc
 seqmidimsg

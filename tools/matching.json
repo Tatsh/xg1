@@ -854,6 +854,9 @@
   "src/n64/libultra/os/resetglobalintmask.c": {
     "__osResetGlobalIntMask": "0x80091520"
   },
+  "src/n64/libultra/os/sendmesg.c": {
+    "osSendMesg": "0x8007f690"
+  },
   "src/n64/libultra/os/seteventmesg.c": {
     "osSetEventMesg": "0x8007f7e0"
   },

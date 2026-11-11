@@ -30,4 +30,5 @@ xg1_add_ido_sources(xg1_n64_libultra_os
   seteventmesg.c
   setglobalintmask.c
   settimerintr.c
+  sendmesg.c
   virtualtophysical.c)

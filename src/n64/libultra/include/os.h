@@ -341,7 +341,16 @@ extern OSMesgQueue g_adPiAccessQueue;
 /** @ghidraAddress USA: 0x80162ea8 */
 extern OSMesg g_pPiAccessTokenMessage;
 
-/** @ghidraAddress USA: 0x8007f690 */
+/** Insert a message at the back of a circular queue, waiting for space when requested.
+ * A blocked sender joins the full queue; a successful insertion starts one waiting receiver.
+ * @param queue Initialised message queue with a positive capacity and valid storage.
+ * @param message Message value to insert.
+ * @param flags OS_MESG_BLOCK waits for space; all other values return on a full queue.
+ * @return Zero after insertion, or minus one when a full queue cannot block.
+ * @pre The scheduler and queue sentinel threads are initialised. The queue has a
+ * positive msgCount whenever space is available for the modulo operation.
+ * @ghidraAddress USA: 0x8007f690
+ */
 s32 osSendMesg(OSMesgQueue *queue, OSMesg message, s32 flags);
 
 /** PI device handle with timing parameters and disk transfer state. */
