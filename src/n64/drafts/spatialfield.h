@@ -26,6 +26,20 @@ typedef struct {
     f32 vector[3]; /*!< Interpolated fixed or scaled radial field vector. */
 } TrackVectorFieldSample;
 
+/** Advance cyclically to the next field whose optional boundary permits a position.
+ * A missing boundary accepts the field. A present plane rejects a field while the
+ * point-to-plane dot product is nonnegative.
+ * @param x World-space X coordinate.
+ * @param y World-space Y coordinate.
+ * @param z World-space Z coordinate.
+ * @param currentIndex Starting field index.
+ * @return First accepted index, wrapping from the final index to one.
+ * @pre A positive final field index and readable relocated records and planes exist.
+ * Traversal reaches an accepted field.
+ * @ghidraAddress USA: 0x800a2688
+ */
+s32 FindNextTrackVectorFieldBoundary(f32 x, f32 y, f32 z, s32 currentIndex);
+
 /**
  * Bracket a position using cyclic field planes and interpolate the resulting vectors.
  * Forward traversal preserves the last nonnegative record index; reverse traversal records each
