@@ -637,6 +637,7 @@ racerreset
 racershadow
 racertrianglecreate
 racertriangleemit
+racertriangleupdate
 racerweapon
 racestage
 raceviewport

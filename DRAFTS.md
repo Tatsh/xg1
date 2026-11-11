@@ -186,7 +186,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRacerImpactAndAreaField](src/n64/drafts/racerimpact.c)                         | `0x800b3b44` | 99.78%              | 2196           | 2196           | No          |
 | [InitializeRacerImpactFrame](src/n64/drafts/racerimpactframe.c)                       | `0x800b3694` | 93.72%              | 468            | 468            | No          |
 | [RenderRacerImpactAndAreaField](src/n64/drafts/racerimpactrender.c)                   | `0x800b43d8` | 97.00%              | 1704           | 1688           | No          |
-| [DrawRacerHealthText](src/n64/drafts/racerhealthtext.c)                               | `0x800c18b4` | 100.00%             | 356            | 356            | Yes         |
 | [RenderProjectedRacerLabels](src/n64/drafts/racerlabels.c)                            | `0x8006ab30` | 90.68%              | 1620           | 1656           | No          |
 | [InitializeRacerAheadAlongTrackPath](src/n64/drafts/racerpathplacement.c)             | `0x800a6dc0` | 90.54%              | 996            | 1012           | No          |
 | [UpdateRacerPhysicsAndControl](src/n64/drafts/racerphysics.c)                         | `0x800a71a4` | 90.23%              | 15888          | 15956          | No          |
@@ -197,6 +196,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderRacerProjectedShadow](src/n64/drafts/racershadow.c)                            | `0x800d4174` | 95.92%              | 2036           | 2016           | No          |
 | [CreateRacerTriangleParticlePool](src/n64/drafts/racertrianglecreate.c)               | `0x80100fa8` | 93.64%              | 396            | 400            | No          |
 | [EmitRacerTriangleParticle](src/n64/drafts/racertriangleemit.c)                       | `0x80101704` | 90.56%              | 432            | 444            | No          |
+| [UpdateRacerTriangleParticles](src/n64/drafts/racertriangleupdate.c)                  | `0x80101134` | 87.08%              | 356            | 360            | No          |
 | [AdvanceRaceModeStage](src/n64/drafts/racestage.c)                                    | `0x80068c7c` | 97.10%              | 1028           | 1028           | No          |
 | [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                              | `0x8006b1ac` | 90.03%              | 9848           | 9844           | No          |
 | [RunRaceSimulationWorkerThread](src/n64/drafts/raceworker.c)                          | `0x800524e8` | 92.64%              | 5108           | 5060           | No          |

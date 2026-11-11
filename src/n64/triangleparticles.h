@@ -10,7 +10,9 @@ enum {
     RACER_TRIANGLE_VERTEX_COUNT = 3, /*!< Vertices allocated for each active particle. */
     RACER_TRIANGLE_RING_POINTS = 30, /*!< Shared sine/cosine positions around the local ring. */
     RACER_TRIANGLE_RING_STEP = 10,   /*!< Ring samples between successive triangle corners. */
-    RACER_TRIANGLE_MATERIAL_COMMANDS = 21 /*!< Setup commands including the end marker. */
+    RACER_TRIANGLE_MATERIAL_COMMANDS = 21, /*!< Setup commands including the end marker. */
+    RACER_TRIANGLE_FADE_TICKS = 16,        /*!< Remaining ticks when a particle enters fading. */
+    RACER_TRIANGLE_FADE_ALPHA_STEP = 8     /*!< Alpha removed on each fading tick. */
 };
 
 /** Particle update phases; rendering accepts every nonzero phase value. */
