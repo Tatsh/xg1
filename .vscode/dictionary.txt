@@ -295,6 +295,7 @@ healthgauge
 heapalloc
 heapinit
 heatstyle
+heattextureconvert
 hingedstripwipe
 hudvertex
 hudweaponenergy

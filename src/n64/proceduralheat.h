@@ -37,6 +37,22 @@ extern ProceduralHeatPool *g_pProceduralHeatPool;
  */
 extern const u16 *const g_apProceduralHeatPalettes[];
 
+/** Map heat intensities zero through 47 to a four-bit texture value.
+ * The ROM table has 48 bytes. The converter performs no upper-bound check.
+ * @ghidraAddress USA: 0x80107158
+ */
+extern const u8 g_abProceduralHeatIntensityNibbles[];
+
+/** Convert all 48 visible intensity rows into RGBA16 colour and packed I4 detail textures.
+ * Each source row colours the odd output row and colours the preceding even row after a
+ * one-unit intensity decay. Both outputs use the same intensity-to-nibble lookup table.
+ * @param style Readable palette and 32-by-49 intensity image with writable output textures.
+ * @pre Palette and nibble table indices produced by intensity bytes are readable. Output
+ * allocations contain 1536 RGBA16 texels and 768 packed I4 bytes and do not overlap inputs.
+ * @ghidraAddress USA: 0x800b1eac
+ */
+void ConvertHeatIntensityToRenderTextures(ProceduralHeatStyleView *style);
+
 /**
  * Seed and advance each active style's 32-by-49 intensity simulation.
  * Force the first source centre to sixteen and clear the hidden bottom row. Each source
