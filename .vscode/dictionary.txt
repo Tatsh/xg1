@@ -605,6 +605,7 @@ qnan
 raceconfiguration
 racecountdown
 racedifficultyitem
+raceentrantroster
 racegraphicsbegin
 racehud
 raceinit

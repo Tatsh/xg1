@@ -308,6 +308,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   raceinterface.c
   raceviewport.c
   raceconfiguration.c
+  raceentrantroster.c
   raceinit.c
   racercamerainit.c
   projectilerender.c
