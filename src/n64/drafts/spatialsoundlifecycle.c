@@ -40,6 +40,7 @@ s32 HandleSpatialSoundLifecycle(u32 event,
         s32 *pan;
         s32 *effectsMix;
 
+        slot->pitchMultiplier = 1.0f;
         slot->volumeFixed16 = SPATIAL_SOUND_INITIAL_VOLUME;
         slot->pan = SPATIAL_SOUND_DEFAULT_PAN;
         pitchMultiplier = &slot->pitchMultiplier;
@@ -47,7 +48,6 @@ s32 HandleSpatialSoundLifecycle(u32 event,
         pan = &slot->pan;
         effectsMix = &slot->effectsMix;
         slot->effectsMix = 0;
-        slot->pitchMultiplier = 1.0f;
         if (velocity) {
             CalculateSpatialSoundParameters(position[0],
                                             position[1],
