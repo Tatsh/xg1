@@ -386,6 +386,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   textentryrender.c
   textentrycharacter.c
   textentryupdate.c
+  textentrycheat.c
   textentrywidget.c
   tournamentresults.c
   tournamentresultsinit.c

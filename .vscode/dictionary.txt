@@ -891,6 +891,7 @@ teleportpair
 texrect
 textentry
 textentrycharacter
+textentrycheat
 textentryrender
 textentryupdate
 textentrywidget

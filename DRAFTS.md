@@ -121,8 +121,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DispatchMenuEntryButtonBits](src/n64/drafts/menuentryinput.c)                        | `0x8006f400` | 99.92%              | 484            | 484            | No          |
 | [UpdateMenuEntryInput](src/n64/drafts/menuentryupdate.c)                              | `0x8006f8c0` | 87.61%              | 360            | 368            | No          |
 | [UpdateMenuScreenFadeTransition](src/n64/drafts/menufade.c)                           | `0x8005f154` | 87.06%              | 980            | 964            | No          |
-| [InsertMenuScreen](src/n64/drafts/menuinsert.c)                                       | `0x8005e538` | 99.71%              | 344            | 344            | No          |
 | [UpdateMenuControllerInput](src/n64/drafts/menuinput.c)                               | `0x8005e95c` | 98.23%              | 768            | 760            | No          |
+| [InsertMenuScreen](src/n64/drafts/menuinsert.c)                                       | `0x8005e538` | 99.71%              | 344            | 344            | No          |
 | [MoveMenuSelectionByDirection](src/n64/drafts/menunavigation.c)                       | `0x8006f5e4` | 95.19%              | 732            | 732            | No          |
 | [AnimateMenuPanelTransformAndFade](src/n64/drafts/menupanel.c)                        | `0x800e0734` | 77.21%              | 1032           | 916            | No          |
 | [QueueMenuTexturedQuadWithUv](src/n64/drafts/menuquaduv.c)                            | `0x8005cd68` | 91.68%              | 964            | 956            | No          |
@@ -268,6 +268,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleTextEntryCharacterKey](src/n64/drafts/textentrycharacter.c)                    | `0x800dc1d8` | 97.43%              | 1356           | 1352           | No          |
 | [RenderTextEntryDialog](src/n64/drafts/textentryrender.c)                             | `0x800dbb88` | 98.76%              | 1616           | 1616           | No          |
 | [UpdateTextEntryDialog](src/n64/drafts/textentryupdate.c)                             | `0x800db480` | 90.23%              | 1800           | 1824           | No          |
+| [ToggleCheatFromEnteredText](src/n64/drafts/textentrycheat.c)                         | `0x800db328` | 94.13%              | 344            | 344            | No          |
 | [HandleTextEntryFieldWidget](src/n64/drafts/textentrywidget.c)                        | `0x800dc724` | 95.78%              | 2244           | 2244           | No          |
 | [DrawTextRaceHudAndOverlays](src/n64/drafts/textracehud.c)                            | `0x800c1c14` | 90.45%              | 2416           | 2416           | No          |
 | [RenderTopBottomScreenWipe](src/n64/drafts/topbottomwipe.c)                           | `0x80051aa4` | 88.87%              | 388            | 388            | No          |

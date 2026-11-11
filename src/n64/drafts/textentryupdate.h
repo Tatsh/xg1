@@ -47,7 +47,13 @@ extern s32 g_nTextEntryCharacterPage;
 /** @ghidraAddress USA: 0x8010c3a0 */
 extern const u16 g_awTextEntryCharacterVariants[TEXT_ENTRY_CHARACTER_VARIANTS];
 
-/** @ghidraAddress USA: 0x800db328 */
+/** Compare entered text with the sixteen ROM cheat names, ignoring ASCII letter case.
+ * A matching name toggles its bit in saved runtime feature flags and plays an enable or
+ * disable sound. The first matching name wins; nonmatching input leaves flags unchanged.
+ * @return One after toggling a cheat, or zero when no cheat name matches.
+ * @pre The text buffer and all sixteen cheat names are terminated and the sound service is ready.
+ * @ghidraAddress USA: 0x800db328
+ */
 s32 ToggleCheatFromEnteredText(void);
 
 /**
