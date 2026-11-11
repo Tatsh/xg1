@@ -707,6 +707,7 @@ respawn
 respawning
 resultnotification
 resultnotificationinit
+resultnotificationupdate
 resultoutcomeupdate
 resultsborder
 resultscascade

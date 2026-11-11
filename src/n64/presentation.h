@@ -27,6 +27,17 @@ extern MenuScreenDescriptor g_sResultNotificationPresentationScreen;
  */
 void InitializeResultNotificationPresentation(void);
 
+/** Advance and loop the notification animation, and handle an active skip input.
+ * At the final frame, seek back to frame 300 and reveal the full text. An A/B/G/Start press
+ * fades the music and returns to the scene playlist. Copy the menu worker frame counter into
+ * the simulation tick after either path.
+ * @param input Controller states indexed by the active frontend port; unused when inactive.
+ * @param active Nonzero enables skip input and transition processing.
+ * @pre The animation handle resolves to a complete state and the active port is valid.
+ * @ghidraAddress USA: 0x800ee6e8
+ */
+void UpdateResultNotificationPresentation(MenuControllerInput *input, s32 active);
+
 /** Advance the result animation and choose the next presentation when it ends or is skipped.
  * A half-frame animation step always runs. When active, A/B/G/Start skips directly to the
  * scene playlist with an acceptance sound and music fade. Otherwise the final thirty frames

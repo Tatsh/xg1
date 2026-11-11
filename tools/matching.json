@@ -1212,6 +1212,9 @@
   "src/n64/resultnotificationinit.c": {
     "InitializeResultNotificationPresentation": "0x800ee540"
   },
+  "src/n64/resultnotificationupdate.c": {
+    "UpdateResultNotificationPresentation": "0x800ee6e8"
+  },
   "src/n64/resultoutcomeupdate.c": {
     "UpdateResultOutcomePresentation": "0x800ee31c"
   },
