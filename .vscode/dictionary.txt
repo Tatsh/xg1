@@ -906,6 +906,7 @@ topleftwipe
 tournamentbracket
 tournamentbranch
 tournamentresults
+tournamentresultsinit
 tournamentroster
 tournamentrosterrender
 trackcategory

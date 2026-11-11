@@ -32,13 +32,13 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [bcopy](src/common/libultra/drafts/libc/bcopy.c)                                      | `0x80091a10` | 33.65%              | 772            | 808            | No          |
 | [InterpolateTrackAmbientColorAtPosition](src/n64/drafts/ambientcolor.c)               | `0x800a1d9c` | 99.86%              | 1116           | 1116           | No          |
 | [RenderAnimatedDirectionalTexturedQuad](src/n64/drafts/animateddirectionalquad.c)     | `0x800f8390` | 100.00%             | 656            | 656            | Yes         |
-| [AppendWideTextToLayout](src/n64/drafts/appendwidetext.c)                             | `0x800642a4` | 82.67%              | 352            | 344            | No          |
 | [CreateSceneAnimationBoundObject](src/n64/drafts/animationbound.c)                    | `0x800f8770` | 99.34%              | 728            | 728            | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                         | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [UpdateAndDrawSceneAnimationSlots](src/n64/drafts/animationframe.c)                   | `0x800f7254` | 85.14%              | 436            | 436            | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)                  | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
 | [AssignSceneAnimationSlot](src/n64/drafts/animationslotassign.c)                      | `0x800f6148` | 89.58%              | 380            | 380            | No          |
 | [AdvanceSceneAnimationState](src/n64/drafts/animationstateadvance.c)                  | `0x800f669c` | 93.21%              | 380            | 372            | No          |
+| [AppendWideTextToLayout](src/n64/drafts/appendwidetext.c)                             | `0x800642a4` | 82.67%              | 352            | 344            | No          |
 | [RenderAreaExplosionWithDebris](src/n64/drafts/areaexplosion.c)                       | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
 | [CreateAreaExplosionWithDebris](src/n64/drafts/areaexplosioncreate.c)                 | `0x800b6a90` | 95.02%              | 856            | 848            | No          |
 | [UpdateAreaExplosionWithDebris](src/n64/drafts/areaexplosionupdate.c)                 | `0x800b6de8` | 85.41%              | 1304           | 1272           | No          |
@@ -268,6 +268,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderTopBottomScreenWipe](src/n64/drafts/topbottomwipe.c)                           | `0x80051aa4` | 88.87%              | 388            | 388            | No          |
 | [DrawTopLeftDiagonalScreenWipe](src/n64/drafts/topleftwipe.c)                         | `0x800d8040` | 86.65%              | 776            | 776            | No          |
 | [RenderTournamentResultsScreen](src/n64/drafts/tournamentresults.c)                   | `0x800eeebc` | 93.89%              | 1840           | 1820           | No          |
+| [InitializeTournamentResultsScreen](src/n64/drafts/tournamentresultsinit.c)           | `0x800eec44` | 98.07%              | 352            | 352            | No          |
 | [UpdateTournamentRosterScreen](src/n64/drafts/tournamentroster.c)                     | `0x800f273c` | 91.88%              | 1680           | 1676           | No          |
 | [RenderTournamentRosterScreen](src/n64/drafts/tournamentrosterrender.c)               | `0x800f2dcc` | 92.66%              | 1472           | 1484           | No          |
 | [HandleTrackCategoryMenuItem](src/n64/drafts/trackcategory.c)                         | `0x800e1654` | 92.47%              | 1448           | 1452           | No          |

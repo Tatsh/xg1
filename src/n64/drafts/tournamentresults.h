@@ -8,16 +8,34 @@
 #include "tournamentbracket.h"
 
 enum {
-    TOURNAMENT_HISTORY_TITLE = 0x5b,
-    TOURNAMENT_HISTORY_WIN_TEXT = 0xa9,
-    TOURNAMENT_HISTORY_LOSS_TEXT = 0xad,
-    TOURNAMENT_HISTORY_NAME_TEXT = 0xb8,
-    TOURNAMENT_HISTORY_ROUND_TEXT = 0xbc,
-    TOURNAMENT_HISTORY_CHAMPION_TEXT = 0xc0
+    TOURNAMENT_HISTORY_TITLE = 0x5b,         /*!< Localised bracket title identifier. */
+    TOURNAMENT_HISTORY_WIN_TEXT = 0xa9,      /*!< First localised win result identifier. */
+    TOURNAMENT_HISTORY_LOSS_TEXT = 0xad,     /*!< First localised loss result identifier. */
+    TOURNAMENT_HISTORY_NAME_TEXT = 0xb8,     /*!< Localised entrant-name label identifier. */
+    TOURNAMENT_HISTORY_ROUND_TEXT = 0xbc,    /*!< Localised round label identifier. */
+    TOURNAMENT_HISTORY_CHAMPION_TEXT = 0xc0, /*!< Localised champion label identifier. */
+    TOURNAMENT_HISTORY_BACKGROUND_PALETTE_RESOURCE = 36, /*!< Procedural backdrop palette. */
+    TOURNAMENT_HISTORY_BACKGROUND_OVERLAY_RESOURCE = 35, /*!< Procedural backdrop overlay. */
+    TOURNAMENT_HISTORY_MAX_ROUNDS = 4                    /*!< Largest displayed bracket depth. */
 };
 
-/** @ghidraAddress USA: 0x8017abe0 */
+/** Background animation scales for the tournament history screen. */
+#define TOURNAMENT_HISTORY_PHASE_SCALE 1.0f
+#define TOURNAMENT_HISTORY_TEXTURE_SCALE 2.0f
+
+/** Number of bracket rounds shown in the tournament history.
+ * @ghidraAddress USA: 0x8017abe0
+ */
 extern s32 g_nTournamentHistoryRoundCount;
+
+/** Initialise the tournament results backdrop, row styles, and selected entrant.
+ * The first custom racer whose points exceed the completed stage is selected; zero is used
+ * if none does. Bracket depth decreases for entrant counts of eight or fewer.
+ * @pre Tournament entrant count is between one and sixteen, inclusive. Menu resource,
+ * background, sound, and heap services are initialised.
+ * @ghidraAddress USA: 0x800eec44
+ */
+void InitializeTournamentResultsScreen(void);
 
 /** @ghidraAddress USA: 0x8009e7a8 */
 extern const char g_szTournamentHistoryAsciiFormat[];
