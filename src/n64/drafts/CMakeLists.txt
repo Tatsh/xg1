@@ -161,6 +161,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   pakerror.c
   animationbound.c
   animationslotassign.c
+  animationframeseek.c
   animationstateadvance.c
   textbutton.c
   resultssaveprompt.c

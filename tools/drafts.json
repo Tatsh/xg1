@@ -94,6 +94,11 @@
     "function": "UpdateAndDrawSceneAnimationSlots",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/animationframeseek.c": {
+    "address": "0x800f6558",
+    "function": "SeekSceneAnimationFrame",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/animationlight.c": {
     "address": "0x800f963c",
     "function": "UpdateSceneAnimationLight",

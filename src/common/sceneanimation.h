@@ -37,7 +37,16 @@ extern const f32 g_flSceneAnimationFrameFractionUnit;
  */
 void AdvanceSceneAnimationState(SceneAnimationState *state, f32 frames);
 
-/** @ghidraAddress USA: 0x800f6558 */
+/** Seek to a frame, optionally rebuilding all animation slots from the resource.
+ * Rebuild mode clears the slots and advances one frame at a time. Direct mode positions
+ * one frame before the requested frame and advances once, clamping past the last frame.
+ * @param state Complete writable animation owner with twenty-four slots.
+ * @param frame Desired nonnegative frame index.
+ * @param rebuildSlots Nonzero to reconstruct slots from the animation resource.
+ * @pre The data pointer is valid when rebuilding, and the owner contains all slots.
+ * @stub Direct-seek control flow still compiles eight bytes shorter than the ROM.
+ * @ghidraAddress USA: 0x800f6558
+ */
 void SeekSceneAnimationFrame(SceneAnimationState *state, s32 frame, s32 rebuildSlots);
 
 /** @ghidraAddress USA: 0x800f20b0 */

@@ -25,6 +25,7 @@ animatedlensflare
 animationbound
 animationcamera
 animationframe
+animationframeseek
 animationinit
 animationlight
 animationlighting
