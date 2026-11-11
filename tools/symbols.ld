@@ -510,6 +510,7 @@ PROVIDE(g_abWeaponImpactAlphaFrames = 0x8012bbe0);
 PROVIDE(g_abWeaponImpactColorFrames = 0x8012c5e0);
 g_pTimerListSentinel = 0x8009A618;
 PROVIDE(g_dwViRetraceCounter = 0x8015F634);
+PROVIDE(g_wViRetracesUntilNotification = 0x80160898);
 PROVIDE(g_piCartridgeHandle = 0x80161DA8);
 PROVIDE(g_piDiskDriveHandle = 0x80161E28);
 PROVIDE(g_pDiskInterruptHandle = 0x80161E9C);

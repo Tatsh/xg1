@@ -149,6 +149,11 @@ extern u32 g_dwViRetraceCounter;
 /** @ghidraAddress USA: 0x8007fac0 */
 void __osTimerServicesInit(void);
 
+/** Service the next due OS timer after a counter interrupt.
+ * @ghidraAddress USA: 0x8007fb4c
+ */
+void __osTimerInterrupt(void);
+
 typedef struct __OSEventState {
     OSMesgQueue *messageQueue;
     OSMesg message;

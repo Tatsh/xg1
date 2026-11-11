@@ -110,7 +110,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateMenuControllerInput](src/n64/drafts/menuinput.c)                               | `0x8005e95c` | 98.23%              | 768            | 760            | No          |
 | [MoveMenuSelectionByDirection](src/n64/drafts/menunavigation.c)                       | `0x8006f5e4` | 95.19%              | 732            | 732            | No          |
 | [AnimateMenuPanelTransformAndFade](src/n64/drafts/menupanel.c)                        | `0x800e0734` | 77.21%              | 1032           | 916            | No          |
-| [InitializeMenuSceneState](src/n64/drafts/menusceneinit.c)                            | `0x8005ba30` | 100.00%             | 416            | 416            | Yes         |
 | [QueueMenuTexturedQuadWithUv](src/n64/drafts/menuquaduv.c)                            | `0x8005cd68` | 91.68%              | 964            | 956            | No          |
 | [QueueMenuTexturedQuadXY](src/n64/drafts/menuquadxy.c)                                | `0x8005c858` | 90.19%              | 648            | 628            | No          |
 | [QueueMenuTexturedQuadXZ](src/n64/drafts/menuquadxz.c)                                | `0x8005cae0` | 90.19%              | 648            | 628            | No          |
@@ -313,6 +312,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [_Ldtob](src/n64/libultra/drafts/libc/xldtob.c)                                       | `0x80093800` | 96.34%              | 1356           | 1352           | No          |
 | [_Printf](src/n64/libultra/drafts/libc/xprintf.c)                                     | `0x80092810` | 98.17%              | 1608           | 1600           | No          |
 | [_Putfld](src/n64/libultra/drafts/libc/xprintf.c)                                     | `0x800921a0` | 99.99%              | 1648           | 1648           | No          |
+| [viMgrMain](src/n64/libultra/drafts/vi/vimgrmain.c)                                   | `0x800897a8` | 95.19%              | 416            | 436            | No          |
 
 Regenerate with `.sbclaude-venv/bin/python tools/draft-score.py`.
 Detailed scores, linked objects, and assembly diffs are under `.wiswa-ci/drafts/`.

@@ -3,6 +3,28 @@
 
 #include "os.h"
 
+/** VI-manager event message types delivered by the hardware event dispatcher. */
+enum {
+    VI_MANAGER_RETRACE_MESSAGE = 13, /*!< Vertical retrace interrupt message. */
+    VI_MANAGER_TIMER_MESSAGE = 14    /*!< Counter/timer interrupt message. */
+};
+
+/** Remaining retraces before the current VI context event is sent.
+ * @ghidraAddress USA: 0x80160898
+ */
+extern u16 g_wViRetracesUntilNotification;
+
+/** Run the VI manager thread, dispatching retrace and timer events indefinitely.
+ * On each retrace, swap contexts, notify a registered client at its interval, advance the
+ * global retrace counter, and accumulate elapsed counter ticks into system time. A zero
+ * initial notification interval becomes one; later context intervals are copied directly.
+ * @param manager Initialised VI device manager whose event queue receives event messages.
+ * @pre VI contexts, event routing, timer services, and the manager queue are initialised.
+ * The queue supplies valid OSIoMesg pointers and calls never overlap another VI manager.
+ * @ghidraAddress USA: 0x800897a8
+ */
+void viMgrMain(OSDevMgr *manager);
+
 /** Common VI register values shared by both interlaced fields. */
 typedef struct {
     u32 ctrl;     /*!< Control bits selecting pixel format and filtering. */

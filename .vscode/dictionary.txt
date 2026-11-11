@@ -907,6 +907,7 @@ viewoverlay
 viewrotation
 vigetcontext
 vimgr
+vimgrmain
 viregs
 virtualtophysical
 visetevent
