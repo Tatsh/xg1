@@ -168,6 +168,7 @@ xg1_add_sn64_sources(xg1_n64
   namecheatartwork.c
   racercheatbillboard.c
   scorepickuprender.c
+  scoredrop.c
   menuresources.c
   screenwaving.c
   menuoverlay.c

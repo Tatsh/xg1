@@ -20,13 +20,39 @@ typedef struct {
 /** Incomplete dropped collectible view with a verified 624-byte pool stride.
  * The subtype and pool-tail ranges require reconstruction before allocating this view.
  */
-typedef struct {
+typedef struct DroppedScoreCollectible DroppedScoreCollectible;
+
+struct DroppedScoreCollectible {
     ScorePickupState pickup; /*!< Complete pickup state at the object base. */
     u8 unknown2C[540];       /*!< Unreconstructed subtype bytes at offsets 0x02c through 0x247. */
     f32 position[3];         /*!< World XYZ position at offset 0x248. */
     void *displayListStart;  /*!< First alternate graphics command emitted for this object. */
-    u8 unknownTail[24];      /*!< Unreconstructed pool-tail bytes at offsets 0x258 through 0x26f. */
-} DroppedScoreCollectible;
+    u16 renderFlags;         /*!< Pool visibility flags at offset 0x258. */
+    s16 poolKind;            /*!< Effect code assigned by the pool allocator. */
+    DroppedScoreCollectible *next; /*!< Active or free combat-effect successor. */
+    void (*update)(DroppedScoreCollectible *object, void *previous); /*!< Update callback. */
+    void (*render)(const RacerCameraState *camera,
+                   DroppedScoreCollectible *object,
+                   s32 bufferIndex); /*!< Render callback. */
+    u8 unknownPoolTail[8]; /*!< Unreconstructed pool bytes at offsets 0x268 through 0x26f. */
+};
+
+/** Dropped-score allocation, timing, and blast values from the ROM. */
+enum {
+    DROPPED_SCORE_POOL_KIND = 61,         /*!< Combat-effect pool code. */
+    DROPPED_SCORE_MINIMUM_GAP_TICKS = 60, /*!< Strictly more than this many ticks between drops. */
+    DROPPED_SCORE_RENDER_FLAGS = 1,       /*!< Enable ordinary effect rendering. */
+    DROPPED_SCORE_OWNER_EXCLUSION_TICKS = 300, /*!< Initial exclusion duration for the owner. */
+    DROPPED_SCORE_BLAST_OPACITY = 255,         /*!< Blast call's unused opacity argument. */
+    DROPPED_SCORE_BLAST_KIND = 12 /*!< Blast source kind forwarded to the effect slot. */
+};
+
+/** Advance a dropped pickup and remove it after its terminal hidden phase.
+ * @param object Writable dropped pickup with initialised placement and artwork.
+ * @param previous Unused previous-list object.
+ * @ghidraAddress USA: 0x80104aa8
+ */
+void UpdateDroppedRacerScorePickup(DroppedScoreCollectible *object, void *previous);
 
 /** Record the alternate command cursor and render a dropped pickup.
  * @param camera Readable camera whose eyePosition supplies the relative origin.

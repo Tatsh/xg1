@@ -1028,7 +1028,6 @@ PROVIDE(g_szGameOptionsHeadingFormat = 0x8004C34C);
 PROVIDE(g_dImpactDirectionBias = 0x8009C248);
 PROVIDE(g_dRacerScoreDropHealthThreshold = 0x8009C250);
 PROVIDE(g_dImpactDamageReducedScale = 0x8009C258);
-PROVIDE(DropRacerScoreItemOnDamage = 0x80104974);
 PROVIDE(g_flWeaponSoundBasePitch = 0x8009C398);
 PROVIDE(g_flSustainedWeaponSoundInitialPitch = 0x8009C37C);
 PROVIDE(g_dSustainedWeaponSoundFadePitchStep = 0x8009C380);
