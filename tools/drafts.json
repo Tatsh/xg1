@@ -1460,6 +1460,11 @@
     "rodata_address": "0x8004c9c8",
     "text_address": "0x800813d0"
   },
+  "src/n64/libultra/drafts/audio/cspnew.c": {
+    "address": "0x80082420",
+    "function": "alCSPNew",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/libultra/drafts/audio/envmixer.c": {
     "functions": {
       "AppendEnvelopeMixCommands": "0x80086ea4",

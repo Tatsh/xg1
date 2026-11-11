@@ -131,6 +131,7 @@ cseqnext
 cseqsectoticks
 cseqsetloc
 cspmidimsg
+cspnew
 cspplay
 csppostnext
 cspsetbank
