@@ -611,7 +611,8 @@
     "__osPackRequestData": "0x8008ab58"
   },
   "src/n64/libultra/io/contramread.c": {
-    "__osContRamRead": "0x8008c740"
+    "__osContRamRead": "0x8008c740",
+    "__osPackRamReadData": "0x8008c95c"
   },
   "src/n64/libultra/io/contramwrite.c": {
     "__osContRamWrite": "0x8008b4e0",

@@ -315,6 +315,10 @@ extern u8 g_bControllerChannelCount;
 #define CONT_CMD_READ_BUTTON_RX 4
 /** Controller accessory-memory read command. */
 #define CONT_CMD_READ_MEMPACK 2
+/** Accessory block read transmits command and two address bytes. */
+#define CONT_CMD_READ_MEMPACK_TX 3
+/** Accessory block read receives 32 data bytes and one CRC byte. */
+#define CONT_CMD_READ_MEMPACK_RX (BLOCKSIZE + 1)
 /** PIF command for writing one accessory-memory block. */
 #define CONT_CMD_WRITE_MEMPACK 3
 /** Transmit size for a Controller Pak write: command, address, and one block. */
