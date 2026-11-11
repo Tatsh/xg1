@@ -204,6 +204,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawScaledFontGlyph](src/n64/drafts/scaledglyph.c)                                   | `0x8006202c` | 91.94%              | 2324           | 2360           | No          |
 | [RenderScaledTiledSpriteFrame](src/n64/drafts/scaledsprite.c)                         | `0x80064c94` | 100.00%             | 5028           | 5028           | Yes         |
 | [RenderScatteredFramebufferTile](src/n64/drafts/scatteredtile.c)                      | `0x800f0260` | 94.17%              | 1180           | 1176           | No          |
+| [PrepareFramebufferScatterFade](src/n64/drafts/scatterprepare.c)                      | `0x800f00d8` | 88.06%              | 392            | 356            | No          |
 | [DrawScatteredTileScreenWipe](src/n64/drafts/scatterwipe.c)                           | `0x80060724` | 88.01%              | 804            | 804            | No          |
 | [RenderEightParticleSceneEmitter](src/n64/drafts/sceneemitter.c)                      | `0x800b2b8c` | 98.60%              | 1544           | 1544           | No          |
 | [LoadSceneParticleEmitter](src/n64/drafts/sceneemitterload.c)                         | `0x800b2508` | 100.00%             | 752            | 752            | Yes         |

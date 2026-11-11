@@ -81,4 +81,13 @@ void RenderMenuScreenStack(s32 clearIfEmpty);
  */
 void DrawFullScreenColorOverlay(s32 alpha, s32 red, s32 green, s32 blue);
 
+/** Prepare a framebuffer scatter fade using the current menu projection.
+ * Clamp signed 16.16 progress to an eight-bit gray overlay, then configure
+ * antialiased translucent rendering and inverse-alpha primitive colour.
+ * @param progress Signed 16.16 fade progress.
+ * @pre The menu projection, perspective factor, and display-list cursor are valid.
+ * @ghidraAddress USA: 0x800f00d8
+ */
+void PrepareFramebufferScatterFade(s32 progress);
+
 #endif

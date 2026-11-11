@@ -689,6 +689,7 @@ scaledsprite
 scalef
 scanline
 scatteredtile
+scatterprepare
 scatterwipe
 sceneanimation
 scenebillboard
