@@ -706,6 +706,7 @@ resourcehandleload
 resourceinit
 respawn
 respawning
+resultnameentry
 resultnotification
 resultnotificationinit
 resultnotificationupdate

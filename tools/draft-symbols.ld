@@ -675,6 +675,7 @@ PROVIDE(g_nRaceLapCount = 0x80095678);
 PROVIDE(g_nRacerMovementMode = 0x80167668);
 PROVIDE(g_pRacerNeighborResponse = 0x80169ad8);
 PROVIDE(g_sPhysicsRaceConfiguration = 0x801687a4);
+PROVIDE(g_pResultRecordNameEntryTarget = 0x8015D368);
 PROVIDE(g_adRaceViewportCameras = 0x80094b80);
 PROVIDE(g_adRaceViewportRectangles = 0x801771c8);
 PROVIDE(g_adViewportIdentityMatrix = 0x8015d730);

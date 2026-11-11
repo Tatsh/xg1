@@ -481,6 +481,7 @@ g_nFontShadowOffset = 0x80175D40;
 g_nFontQuadRenderingEnabled = 0x80169ADC;
 g_nFontQuadVertexDepth = 0x801689E8;
 g_nFrontendControllerPortOverride = 0x80096194;
+g_pResultRecordNameEntryTarget = 0x8015D368;
 g_bTextEntryControllerPort = 0x8017A998;
 g_abUppercaseHexDigits = 0x800965F0;
 g_adPreparedFontGlyphs = 0x8015C950;
