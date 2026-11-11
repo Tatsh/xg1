@@ -823,6 +823,9 @@
   "src/n64/libultra/os/createmesgqueue.c": {
     "osCreateMesgQueue": "0x8007e520"
   },
+  "src/n64/libultra/os/createthread.c": {
+    "osCreateThread": "0x8007e550"
+  },
   "src/n64/libultra/os/dequeuethread.c": {
     "__osDequeueThread": "0x8007fa80"
   },

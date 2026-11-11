@@ -218,9 +218,26 @@ extern OSThreadQueueTail g_adOsThreadTail;
  */
 void osInitialize(void);
 
-/** @ghidraAddress USA: 0x8007e550 */
+/**
+ * Initialise a stopped thread and link it into the active-thread list.
+ * The initial stack pointer reserves one argument frame, and interrupts are disabled while the
+ * thread joins the active list.
+ * @param thread Writable thread object.
+ * @param id Thread identifier.
+ * @param entry Function invoked when the thread starts.
+ * @param argument Initial argument passed to entry.
+ * @param stack Top of the thread stack.
+ * @param priority Scheduler priority.
+ * @pre The thread object and stack are valid, and the OS active-thread list is initialised.
+ * @ghidraAddress USA: 0x8007e550
+ */
 void osCreateThread(
     OSThread *thread, OSId id, void (*entry)(void *), void *argument, void *stack, OSPri priority);
+
+/** Cleanup return address installed in newly created thread contexts.
+ * @ghidraAddress USA: 0x8007efa0
+ */
+void __osCleanupThread(void);
 
 /** Resume a stopped or waiting thread and yield if it outranks the running thread.
  * A stopped thread queued elsewhere wakes the head of that queue after joining it.

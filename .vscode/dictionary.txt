@@ -131,6 +131,7 @@ countdownsprite
 coveragerc
 createmanager
 createmesgqueue
+createthread
 crosscompiling
 crossfade
 cseqgetloc
