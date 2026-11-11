@@ -5,6 +5,29 @@
 
 enum { TEXT_ENTRY_FULL_SCREEN_KEY_Y_OFFSET = 10, TEXT_ENTRY_FULL_SCREEN_CONTROL_Y_OFFSET = 16 };
 
+/** Keyboard character-table dimensions. */
+enum {
+    TEXT_ENTRY_CHARACTER_PAGES = 2,         /*!< Upper- and lower-case keyboard pages. */
+    TEXT_ENTRY_CHARACTER_KEYS_PER_PAGE = 50 /*!< Number of character keys before the text field. */
+};
+
+/** Upper- and lower-case key characters, each followed by punctuation and digits.
+ * @ghidraAddress USA: 0x8010c33c
+ */
+extern const u8 g_abTextEntryCharacterPages[TEXT_ENTRY_CHARACTER_PAGES]
+                                           [TEXT_ENTRY_CHARACTER_KEYS_PER_PAGE];
+
+/** Current upper- or lower-case keyboard page.
+ * @ghidraAddress USA: 0x8010c458
+ */
+extern s32 g_nTextEntryCharacterPage;
+
+/** Localisation table index supplied to OpenTextEntryDialog.
+ * The progress-password prompt disables vowel keys.
+ * @ghidraAddress USA: 0x8017a9a0
+ */
+extern u32 g_dwTextEntryPromptTextId;
+
 typedef void (*TextEntryCompletionCallback)(s32 accepted, void *context);
 
 /**
@@ -33,7 +56,12 @@ void OpenTextEntryDialog(u32 promptTextId,
 /** @ghidraAddress USA: 0x800db1b8 */
 void InitializeTextEntryKeyboard(void *context);
 
-/** @ghidraAddress USA: 0x800db000 */
+/** Refresh the 50 character-key values and disabled flags for the selected keyboard page.
+ * Empty keys are disabled. For the progress-password prompt, vowels in either case are also
+ * disabled; all other nonempty characters are selectable.
+ * @pre The page index selects one of the two complete 50-character tables.
+ * @ghidraAddress USA: 0x800db000
+ */
 void RefreshTextEntryCharacterKeys(void);
 
 /** @ghidraAddress USA: 0x8017a998 */

@@ -1355,6 +1355,9 @@
     "InitializeTextEntryKeyboard": "0x800db1b8",
     "ReleaseTextEntryKeyboard": "0x800db24c"
   },
+  "src/n64/textentrykeys.c": {
+    "RefreshTextEntryCharacterKeys": "0x800db000"
+  },
   "src/n64/textentryopen.c": {
     "OpenTextEntryDialog": "0x800dcfe8"
   },

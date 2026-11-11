@@ -930,6 +930,7 @@ texrect
 textentry
 textentrycharacter
 textentrycheat
+textentrykeys
 textentryopen
 textentryrender
 textentryupdate

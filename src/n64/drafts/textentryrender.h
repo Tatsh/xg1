@@ -14,8 +14,6 @@
  */
 void RenderTextEntryDialog(void *context);
 
-/** Localisation table index supplied to OpenTextEntryDialog. @ghidraAddress USA: 0x8017a9a0 */
-extern u32 g_dwTextEntryPromptTextId;
 /**
  * Optional zero-terminated 16-bit argument for percent-two escapes in the prompt.
  * The caller retains readable storage throughout the dialog lifetime.
