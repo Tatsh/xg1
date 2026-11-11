@@ -494,6 +494,7 @@ opponentmarkers
 orderedanimation
 orientationmatrix
 orientedquad
+orthof
 packedgeometry
 pakcapacity
 pakdelete
