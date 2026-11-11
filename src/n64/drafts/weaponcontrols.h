@@ -94,12 +94,32 @@ void PlayRacerWeaponSound(RacerPhysicsStateCandidate *racer, s32 sound);
  */
 s32 CalculateRacerSpatialSoundParameters(
     RacerPhysicsStateCandidate *racer, f32 *pitch, s32 *volume, s32 *pan, s32 *effectsMix);
-/** Maintain the sustained beam sound while its slot is active.
+/** Initial pitch of the sustained weapon sound, 1.2f.
+ * @ghidraAddress USA: 0x8009c37c
+ */
+extern const f32 g_flSustainedWeaponSoundInitialPitch;
+/** Pitch decrement for an orphaned sustained sound, 0.02.
+ * @ghidraAddress USA: 0x8009c380
+ */
+extern const f64 g_dSustainedWeaponSoundFadePitchStep;
+/** Pitch threshold while the sustained weapon remains requested, 0.8.
+ * @ghidraAddress USA: 0x8009c388
+ */
+extern const f64 g_dSustainedWeaponSoundActivePitchFloor;
+/** Pitch decrement while the sustained weapon remains requested, 0.04.
+ * @ghidraAddress USA: 0x8009c390
+ */
+extern const f64 g_dSustainedWeaponSoundActivePitchStep;
+/** Maintain the sustained beam sound through start, update, and release callbacks.
+ * On start, initialise pitch and controls and apply racer spatialisation. On update,
+ * fade an orphaned slot or lower pitch while the racer still requests the beam.
+ * Cancellation clears the stored racer pointer and queued sound code.
  * @param event Sound slot lifecycle event.
  * @param slot Writable sound slot.
- * @param userData1 Racer pointer supplied when the beam was queued.
+ * @param userData1 Racer pointer supplied when the beam was queued; zero during orphan fade.
  * @param userData2 Unused callback payload.
- * @return Callback status for the sound dispatcher.
+ * @return Minus one when the orphan fade reaches its stop volume; zero otherwise.
+ * @pre The slot is valid. A start callback supplies a valid racer pointer.
  * @ghidraAddress USA: 0x800b6014
  */
 s32 HandleSustainedRacerWeaponSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2);

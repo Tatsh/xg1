@@ -1000,6 +1000,7 @@ weaponmount
 weaponprojectile
 weaponrender
 weaponsound
+weaponsoundcallback
 weaponupdate
 werror
 wextra
