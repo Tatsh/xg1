@@ -485,6 +485,7 @@ pathclassify
 pathframe
 pathprobeahead
 pathresolve
+pathselect
 persp
 perspectivef
 perspnorm

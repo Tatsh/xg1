@@ -135,6 +135,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [WriteChecksummedControllerPakSave](src/n64/drafts/pakwrite.c)                        | `0x80073004` | 91.66%              | 880            | 876            | No          |
 | [InitializePathProbeAheadOfRacer](src/n64/drafts/pathprobeahead.c)                    | `0x800aafb4` | 89.92%              | 788            | 792            | No          |
 | [ResolveTrackPathProbeBranches](src/n64/drafts/pathresolve.c)                         | `0x800a63cc` | 91.14%              | 1424           | 1368           | No          |
+| [SelectNearestTrackProbeBranch](src/n64/drafts/pathselect.c)                          | `0x800a6228` | 100.00%             | 420            | 420            | Yes         |
 | [DrawRacerPickupQueue](src/n64/drafts/pickupqueue.c)                                  | `0x800ba4f8` | 87.20%              | 1256           | 1280           | No          |
 | [RenderScenePlaylistEntry](src/n64/drafts/playlistentry.c)                            | `0x800d982c` | 90.30%              | 1796           | 1788           | No          |
 | [RenderScenePlaylistPresentation](src/n64/drafts/playlistrender.c)                    | `0x800d9f30` | 95.62%              | 1932           | 1936           | No          |
@@ -216,7 +217,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawVehicleSelectionStatistics](src/n64/drafts/selectionstats.c)                     | `0x800e5d68` | 94.24%              | 788            | 788            | No          |
 | [RenderStaggeredShockwaveBurst](src/n64/drafts/shockwaveburst.c)                      | `0x800b8424` | 98.09%              | 2316           | 2304           | No          |
 | [CreateStaggeredShockwaveBurst](src/n64/drafts/shockwavecreate.c)                     | `0x800b7d6c` | 96.73%              | 428            | 428            | No          |
-| [DrawRacerScreenFlash](src/n64/drafts/screenflash.c)                                  | `0x800f4a74` | 100.00%             | 424            | 424            | Yes         |
 | [UpdateStaggeredShockwaveBurst](src/n64/drafts/shockwaveupdate.c)                     | `0x800b7f18` | 92.34%              | 1292           | 1260           | No          |
 | [DispatchRacerShotOperation](src/n64/drafts/shotdispatch.c)                           | `0x800c3d08` | 99.71%              | 1964           | 1964           | No          |
 | [UpdateSoundEffectSlots](src/n64/drafts/soundeffectupdate.c)                          | `0x80059898` | 91.68%              | 1952           | 1956           | No          |

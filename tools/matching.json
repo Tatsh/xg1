@@ -991,6 +991,9 @@
   "src/n64/pathframe.c": {
     "InterpolateTrackPathProbeFrame": "0x800a5760"
   },
+  "src/n64/pathselect.c": {
+    "SelectNearestTrackProbeBranch": "0x800a6228"
+  },
   "src/n64/pibyte.c": {
     "ReadPiMappedByte": "0x800751f4",
     "WritePiMappedByte": "0x80075460"

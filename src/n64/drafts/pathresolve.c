@@ -1,6 +1,7 @@
 #include "n64/drafts/pathresolve.h"
 
 #include "n64/drafts/racerai.h"
+#include "n64/pathselect.h"
 
 typedef struct {
     f32 values[3];
