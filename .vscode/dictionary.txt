@@ -126,6 +126,7 @@ createmesgqueue
 crosscompiling
 crossfade
 cseqgetloc
+cseqnewmarker
 cseqnext
 cseqsectoticks
 cseqsetloc

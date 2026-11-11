@@ -99,6 +99,7 @@ if(CMAKE_CROSSCOMPILING)
     fxnew.c
     auxbuspull.c
     loadparam.c
+    cseqnewmarker.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O3")
 endif()
@@ -121,6 +122,7 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   cspsetvol.c
   cspstop.c
   cseqgetloc.c
+  cseqnewmarker.c
   cseqsetloc.c
   envmixernew.c
   envmixerparam.c

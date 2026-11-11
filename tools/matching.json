@@ -289,6 +289,9 @@
   "src/n64/libultra/audio/cseqgetloc.c": {
     "alCSeqGetLoc": "0x80080360"
   },
+  "src/n64/libultra/audio/cseqnewmarker.c": {
+    "alCSeqNewMarker": "0x800809d0"
+  },
   "src/n64/libultra/audio/cseqsectoticks.c": {
     "alCSeqSecToTicks": "0x80080b44"
   },

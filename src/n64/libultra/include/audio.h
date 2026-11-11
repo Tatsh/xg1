@@ -76,6 +76,20 @@ void alCSeqGetLoc(ALCSeq *sequence, ALCSeqMarker *marker);
 /** @ghidraAddress USA: 0x80080400 */
 void alCSeqSetLoc(ALCSeq *sequence, ALCSeqMarker *marker);
 
+/** Find a compressed-sequence marker at or immediately before a target tick.
+ * Reinitialize a temporary sequence from the input's data, then copy its current
+ * playback position before each decoded event. Stop after the sequence-end event
+ * or when the temporary sequence reaches the target tick. The input sequence's
+ * playback position is not changed.
+ * @param sequence Sequence whose compressed data starts the temporary scan.
+ * @param marker Receives the last position before a decoded event.
+ * @param targetTicks Unsigned target tick count.
+ * @pre The data and every decoded track event remain readable for the scan.
+ * The marker does not overlap the temporary sequence or event storage.
+ * @ghidraAddress USA: 0x800809d0
+ */
+void alCSeqNewMarker(ALCSeq *sequence, ALCSeqMarker *marker, u32 targetTicks);
+
 typedef struct {
     u8 *base;
     u8 *trackStart;
