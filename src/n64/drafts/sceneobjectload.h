@@ -86,10 +86,19 @@ s32 CreateIntermittentTrackFlash(const void *record);
  * @ghidraAddress USA: 0x800fefb8
  */
 s32 LoadSceneLensFlareSource(const void *record, s32 kind, LensFlareSource **sources, s32 slot);
-/** Create an oriented spinning scene effect.
- * @param record Readable complete effect placement.
- * @return Byte advance supplied to the stream dispatcher.
- * @pre Scene allocation and effect resources are initialised.
+/**
+ * Allocate and initialise a 164-byte oriented spinning effect from a scene placement.
+ * Install update and render callbacks, enable the low two render flags, convert the signed
+ * position to float, and normalise the signed direction halfwords. Uniform scale is the
+ * unnormalised direction length times 0.02. The up vector is (-X, Z, Y) from the normalised
+ * direction. Angle starts at zero; its per-update step is the signed placement size in 16.16
+ * units minus five. Copy RGB, clear texture coordinates, and mark the transform cache stale.
+ * Only these fields are written; other allocated fields retain their previous contents.
+ * @param record Readable complete 32-byte effect placement, preserved through allocation.
+ * @return Always 32 bytes, including when allocation fails.
+ * @pre Scene allocation is initialised and the direction vector is nonzero. Its squared
+ * components and converted size permit finite floating-point results. Source and destination
+ * storage do not overlap, and normalization services do not invalidate the placement.
  * @ghidraAddress USA: 0x80103e78
  */
 s32 CreateOrientedSpinningTrackEffect(const void *record);

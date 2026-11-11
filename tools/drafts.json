@@ -1034,6 +1034,11 @@
     "function": "UpdateSpinningAreaBlast",
     "rodata_address": "0x8009c864"
   },
+  "src/n64/drafts/spinningeffectload.c": {
+    "address": "0x80103e78",
+    "function": "CreateOrientedSpinningTrackEffect",
+    "rodata_address": "0x8009f250"
+  },
   "src/n64/drafts/spinningeffectrender.c": {
     "address": "0x8010403c",
     "function": "RenderOrientedSpinningTrackEffect",

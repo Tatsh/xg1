@@ -777,6 +777,7 @@ spimdisasm
 spinningblast
 spinningblastupdate
 spinningeffect
+spinningeffectload
 spinningeffectrender
 splitscreen
 sprawdma
