@@ -695,6 +695,7 @@ resourceinit
 respawn
 respawning
 resultnotification
+resultnotificationinit
 resultoutcomeupdate
 resultsborder
 resultscascade

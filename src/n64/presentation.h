@@ -19,6 +19,14 @@ extern u32 g_dwRaceHudRenderFrameCounter;
  */
 extern MenuScreenDescriptor g_sResultNotificationPresentationScreen;
 
+/** Initialise the result notification animation and select its unlocked model.
+ * Save the resource heap, load presentation assets, allocate the animation state,
+ * then bind the notification animation and its framebuffer clear callback.
+ * @pre Heap allocation and resource loading succeed. The animation resource is valid.
+ * @ghidraAddress USA: 0x800ee540
+ */
+void InitializeResultNotificationPresentation(void);
+
 /** Advance the result animation and choose the next presentation when it ends or is skipped.
  * A half-frame animation step always runs. When active, A/B/G/Start skips directly to the
  * scene playlist with an acceptance sound and music fade. Otherwise the final thirty frames

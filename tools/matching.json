@@ -1189,6 +1189,9 @@
   "src/n64/resourcestream.c": {
     "DrainResourceStreamTransfers": "0x80056d1c"
   },
+  "src/n64/resultnotificationinit.c": {
+    "InitializeResultNotificationPresentation": "0x800ee540"
+  },
   "src/n64/resultoutcomeupdate.c": {
     "UpdateResultOutcomePresentation": "0x800ee31c"
   },
