@@ -430,7 +430,22 @@ void __postNextSeqEvent(ALSeqPlayer *player);
 /** @ghidraAddress USA: 0x800843a0 */
 s32 alSeqNextDelta(ALSeq *sequence, s32 *deltaTicks);
 
-/** @ghidraAddress USA: 0x80083fc4 */
+/** Read one variable-length delta from a standard MIDI sequence.
+ * @param[in,out] sequence Sequence whose location advances past the delta.
+ * @return Decoded delta tick count.
+ * @pre The sequence and all encoded bytes read must be valid.
+ * @ghidraAddress USA: 0x80083f78
+ */
+u32 ReadMidiVariableLengthValue(ALSeq *sequence);
+
+/** Decode the next event from a standard MIDI sequence.
+ * The sequence location and elapsed ticks advance. Tempo and end-of-track meta
+ * events clear running status; other meta events preserve the output event.
+ * @param[in,out] sequence Writable sequence with an available encoded event.
+ * @param[in,out] event Writable event; fields unused by the decoded event are preserved.
+ * @pre The sequence stream contains every byte consumed by the event.
+ * @ghidraAddress USA: 0x80083fc4
+ */
 void alSeqNextEvent(ALSeq *sequence, ALAudioEvent *event);
 
 /** @ghidraAddress USA: 0x80082b4c */

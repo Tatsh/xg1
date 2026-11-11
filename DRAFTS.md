@@ -315,6 +315,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [alResamplePull](src/n64/libultra/drafts/audio/resample.c)                            | `0x8008799c` | 98.23%              | 520            | 520            | No          |
 | [HandleStandardSequenceMidiMessage](src/n64/libultra/drafts/audio/seqmidimsg.c)       | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |
 | [HandleStandardSequencePlayerEvents](src/n64/libultra/drafts/audio/seqmidimsg.c)      | `0x8008360c` | 92.01%              | 1572           | 1556           | No          |
+| [ReadMidiVariableLengthValue](src/n64/libultra/drafts/audio/seqnext.c)                | `0x80083f78` | 98.95%              | 76             | 76             | No          |
+| [alSeqNextEvent](src/n64/libultra/drafts/audio/seqnext.c)                             | `0x80083fc4` | 80.98%              | 388            | 396            | No          |
 | [HandleSoundPlayerEvent](src/n64/libultra/drafts/audio/sndplayer.c)                   | `0x800845d4` | 100.00%             | 8              | 8              | Yes         |
 | [ProcessSoundPlayerEvents](src/n64/libultra/drafts/audio/sndplayer.c)                 | `0x800845dc` | 94.44%              | 1352           | 1364           | No          |
 | [RemoveAudioEventsForVoice](src/n64/libultra/drafts/audio/sndplayer.c)                | `0x80084550` | 100.00%             | 124            | 124            | Yes         |

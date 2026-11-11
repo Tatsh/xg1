@@ -726,6 +726,7 @@ selectionstats
 seqfilenew
 seqgetloc
 seqmidimsg
+seqnext
 seqp
 seqpostnext
 seqpstoposc
