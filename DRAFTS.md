@@ -351,13 +351,14 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [_loadBuffer](src/n64/libultra/drafts/audio/fxloadbuffer.c)                           | `0x80087e98` | 96.67%              | 396            | 392            | No          |
 | [alFxPull](src/n64/libultra/drafts/audio/fxpull.c)                                    | `0x800884bc` | 90.36%              | 832            | 828            | No          |
 | [_saveBuffer](src/n64/libultra/drafts/audio/fxsavebuffer.c)                           | `0x80087d10` | 96.73%              | 392            | 388            | No          |
+| [alMainBusPull](src/n64/libultra/drafts/audio/mainbuspull.c)                          | `0x80087790` | 99.44%              | 288            | 288            | No          |
 | [alRaw16Pull](src/n64/libultra/drafts/audio/raw16.c)                                  | `0x80086054` | 84.30%              | 940            | 952            | No          |
 | [alResamplePull](src/n64/libultra/drafts/audio/resample.c)                            | `0x8008799c` | 98.23%              | 520            | 520            | No          |
 | [HandleStandardSequenceMidiMessage](src/n64/libultra/drafts/audio/seqmidimsg.c)       | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |
 | [HandleStandardSequencePlayerEvents](src/n64/libultra/drafts/audio/seqmidimsg.c)      | `0x8008360c` | 92.01%              | 1572           | 1556           | No          |
+| [alSeqNewMarker](src/n64/libultra/drafts/audio/seqnewmarker.c)                        | `0x80084148` | 99.86%              | 288            | 288            | No          |
 | [ReadMidiVariableLengthValue](src/n64/libultra/drafts/audio/seqnext.c)                | `0x80083f78` | 98.95%              | 76             | 76             | No          |
 | [alSeqNextEvent](src/n64/libultra/drafts/audio/seqnext.c)                             | `0x80083fc4` | 80.98%              | 388            | 396            | No          |
-| [alSeqNewMarker](src/n64/libultra/drafts/audio/seqnewmarker.c)                        | `0x80084148` | 99.86%              | 288            | 288            | No          |
 | [alSeqpNew](src/n64/libultra/drafts/audio/seqpnew.c)                                  | `0x80083da4` | 98.91%              | 384            | 384            | No          |
 | [__seqpReleaseVoice](src/n64/libultra/drafts/audio/seqpreleasevoice.c)                | `0x8008282c` | 99.40%              | 300            | 300            | No          |
 | [HandleSoundPlayerEvent](src/n64/libultra/drafts/audio/sndplayer.c)                   | `0x800845d4` | 100.00%             | 8              | 8              | Yes         |

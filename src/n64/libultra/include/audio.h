@@ -685,11 +685,12 @@ typedef struct ALFilter {
     u32 type;
 } ALFilter;
 
+/** Bus filter with a bounded array of input filters. */
 typedef struct {
-    ALFilter filter;
-    s32 sourceCount;
-    s32 sourceCapacity;
-    ALFilter **sources;
+    ALFilter filter;    /*!< Base filter and callable pull/parameter handlers. */
+    s32 sourceCount;    /*!< Number of active input filters. */
+    s32 sourceCapacity; /*!< Allocated input-filter pointer capacity. */
+    ALFilter **sources; /*!< Input filters mixed in array order. */
 } ALBusFilter;
 
 /** Filter type tags assigned by the corresponding SDK constructors. */
@@ -728,7 +729,16 @@ void alMainBusNew(ALBusFilter *bus, ALFilter **sources, s32 capacity);
 /** @ghidraAddress USA: 0x80085778 */
 void alAuxBusNew(ALBusFilter *bus, ALFilter **sources, s32 capacity);
 
-/** @ghidraAddress USA: 0x80087790 */
+/** Clear both main output buffers, pull each source, and mix both auxiliary channels.
+ * @param bus Main bus with readable sources through sourceCount.
+ * @param output Sample output pointer forwarded unchanged to source filters.
+ * @param count Sample count, converted to bytes for audio commands.
+ * @param sampleOffset Sample offset forwarded unchanged to source filters.
+ * @param commands Writable audio-command cursor with room for initial clears and each source.
+ * @return Audio-command cursor after the last mix, or after the clears for an empty bus.
+ * @pre Source pull handlers return writable command space for three further commands.
+ * @ghidraAddress USA: 0x80087790
+ */
 Acmd *alMainBusPull(ALBusFilter *bus, s16 *output, s32 count, s32 sampleOffset, Acmd *commands);
 
 /** @ghidraAddress USA: 0x80086a00 */
