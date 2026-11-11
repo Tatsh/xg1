@@ -3,19 +3,41 @@
 
 #include "camera.h"
 #include "graphicsmemory.h"
+#include "n64/scene.h"
 #include "n64/scorepickuprender.h"
 #include "wavingartwork.h"
 
+typedef struct StaticScoreCollectible StaticScoreCollectible;
+
 /** Incomplete static collectible view with a verified 84-byte scene-object extent.
- * Scene-list and subtype ranges remain unreconstructed and must not be treated as padding.
+ * The four bytes at 0x08 and 0x24 remain unreconstructed storage.
  */
-typedef struct {
-    u8 unknown[16];          /*!< Unreconstructed scene-list prefix at offsets 0x00 through 0x0f. */
-    f32 position[3];         /*!< World XYZ position at offset 0x10. */
+struct StaticScoreCollectible {
+    void (*update)(StaticScoreCollectible *object, void *previous); /*!< Scene update callback. */
+    void (*render)(const RacerCameraState *camera,
+                   StaticScoreCollectible *object,
+                   s32 bufferIndex); /*!< Scene render callback. */
+    u8 unrecovered08[4];             /*!< Unreconstructed scene-list bytes at 0x08 through 0x0b. */
+    SceneObject *next;               /*!< Next scene object in the scene-list chain. */
+    f32 position[3];                 /*!< World XYZ position at offset 0x10. */
     void *displayListStart;  /*!< First alternate graphics command emitted for this object. */
-    u8 unknown20[8];         /*!< Unreconstructed subtype bytes at offsets 0x20 through 0x27. */
+    u32 renderFlags;         /*!< Scene renderer visibility flags at offset 0x20. */
+    u8 unrecovered24[4];     /*!< Unreconstructed subtype bytes at 0x24 through 0x27. */
     ScorePickupState pickup; /*!< Complete pickup state beginning at offset 0x28. */
-} StaticScoreCollectible;
+};
+
+/** Static score-pickup allocation and artwork values recovered from the ROM. */
+enum {
+    STATIC_SCORE_COLLECTIBLE_BYTES = 84, /*!< Size passed to the scene allocator. */
+    STATIC_SCORE_RENDER_FLAGS = 1,       /*!< Enable ordinary scene rendering. */
+    SCORE_PICKUP_ARTWORK_WIDTH = 256,    /*!< Artwork texture width in texels. */
+    SCORE_PICKUP_ARTWORK_HEIGHT = 128    /*!< Artwork texture height in texels. */
+};
+
+/** Initial artwork phase rates for static score pickups. */
+#define SCORE_PICKUP_ARTWORK_PHASE_RATE 1.0f
+/** Initial artwork displacement scale for static score pickups. */
+#define SCORE_PICKUP_ARTWORK_DISPLACEMENT_SCALE 1.8f
 
 /** Incomplete dropped collectible view with a verified 624-byte pool stride.
  * The subtype and pool-tail ranges require reconstruction before allocating this view.

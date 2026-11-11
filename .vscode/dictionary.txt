@@ -762,6 +762,7 @@ schemafile
 scoredigits
 scoredrop
 scorepickup
+scorepickupcreate
 scorepickupinit
 scorepickuprender
 scorepickupupdate
