@@ -147,3 +147,29 @@ void alCSeqNextEvent(ALCSeq *sequence, ALAudioEvent *event) {
     }
     sequence->subtractPreviousDelta = 1;
 }
+
+void alCSeqNew(ALCSeq *sequence, u8 *data) {
+    s32 track;
+    u32 offset;
+
+    sequence->data = (ALCSeqData *)data;
+    sequence->activeTrackMask = 0;
+    sequence->lastDeltaTicks = 0;
+    sequence->ticks = 0;
+    sequence->subtractPreviousDelta = 1;
+    for (track = 0; track < AL_CSEQ_TRACK_COUNT; track++) {
+        sequence->runningStatus[track] = 0;
+        sequence->backReferenceCursors[track] = 0;
+        sequence->backReferenceBytesRemaining[track] = 0;
+        offset = sequence->data->trackOffsets[track];
+        if (offset != 0) {
+            sequence->activeTrackMask |= 1U << track;
+            sequence->trackCursors[track] = data + offset;
+            sequence->trackDeltaTicks[track] =
+                ReadCompressedSequenceVariableLengthValue(sequence, track);
+        } else {
+            sequence->trackCursors[track] = 0;
+        }
+    }
+    sequence->quarterNotesPerTick = (f32)(1.0 / (f64)(f32)sequence->data->ticksPerQuarterNote);
+}
