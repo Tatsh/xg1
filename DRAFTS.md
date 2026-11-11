@@ -250,6 +250,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderTallSplitRaceHud](src/n64/drafts/tallracehud.c)                                | `0x800c0e14` | 93.89%              | 1832           | 1828           | No          |
 | [CreateRacerTeleportPortalPair](src/n64/drafts/teleportpair.c)                        | `0x800d4f8c` | 100.00%             | 780            | 780            | Yes         |
 | [HandleMenuTextButtonEvent](src/n64/drafts/textbutton.c)                              | `0x8006fcf8` | 91.97%              | 376            | 372            | No          |
+| [UpdateRaceResultsSavePromptSequence](src/n64/drafts/resultssaveprompt.c)             | `0x800e8128` | 99.73%              | 376            | 376            | No          |
 | [HandleTextEntryCharacterKey](src/n64/drafts/textentrycharacter.c)                    | `0x800dc1d8` | 97.43%              | 1356           | 1352           | No          |
 | [RenderTextEntryDialog](src/n64/drafts/textentryrender.c)                             | `0x800dbb88` | 98.76%              | 1616           | 1616           | No          |
 | [UpdateTextEntryDialog](src/n64/drafts/textentryupdate.c)                             | `0x800db480` | 90.23%              | 1800           | 1824           | No          |

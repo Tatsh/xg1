@@ -929,6 +929,11 @@
     "function": "EndAnimatedResultsRow",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/resultssaveprompt.c": {
+    "address": "0x800e8128",
+    "function": "UpdateRaceResultsSavePromptSequence",
+    "rodata_address": "0x8009e668"
+  },
   "src/n64/drafts/resultsupdate.c": {
     "address": "0x800ea33c",
     "function": "UpdatePostRaceResultsScreen",

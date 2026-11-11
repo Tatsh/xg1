@@ -665,6 +665,7 @@ resultsinit
 resultsmodel
 resultsrow
 resultsrowend
+resultssaveprompt
 resultsupdate
 rgbdither
 ripgreprc

@@ -58,7 +58,18 @@ extern MenuScreenDescriptor g_sScenePlaylistPresentationScreen;
 /** @ghidraAddress USA: 0x800976a4 */
 extern MenuScreenDescriptor g_sControllerPakFileManagerScreen;
 
-/** @ghidraAddress USA: 0x800e8128 */
+/** Advance the post-race Pak save and accessory warning sequence.
+ * Wait while the Pak-operation screen is present. Stage zero waits for name entry to close,
+ * then records Pak availability. Stage two starts an asynchronous status poll if no usable Pak
+ * exists, otherwise queues the save. Stages four and six also queue the save. Stage eight
+ * finishes the sequence unless a previously present Rumble Pak changed, in which case it
+ * opens a one-button dialog for the affected port. Stage ten and out-of-range stages signal
+ * completion; other stages wait for asynchronous callbacks.
+ * @param input Opaque menu context forwarded to Pak operations; not dereferenced here.
+ * @return One when the sequence is complete, zero while waiting or dispatching work.
+ * @pre Menu, Pak, and result state are initialised, and callbacks remain callable.
+ * @ghidraAddress USA: 0x800e8128
+ */
 s32 UpdateRaceResultsSavePromptSequence(MenuControllerInput *input);
 /** @ghidraAddress USA: 0x800ea33c */
 void UpdatePostRaceResultsScreen(MenuControllerInput *input, s32 active);
