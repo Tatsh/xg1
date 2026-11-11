@@ -596,6 +596,9 @@
   "src/n64/libultra/io/leointerrupt.c": {
     "__osLeoInterrupt": "0x80090810"
   },
+  "src/n64/libultra/io/motorinit.c": {
+    "osMotorInit": "0x8008ff50"
+  },
   "src/n64/libultra/io/pfsallocatefile.c": {
     "osPfsAllocateFile": "0x8008ad30"
   },

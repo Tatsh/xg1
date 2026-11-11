@@ -399,6 +399,7 @@ modifyvtx
 modulateia
 monitorcommands
 monitorexception
+motorinit
 mpal
 mrsa
 mrsad

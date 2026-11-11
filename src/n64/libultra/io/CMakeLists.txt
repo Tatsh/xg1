@@ -21,6 +21,7 @@ xg1_add_ido_sources(xg1_n64_libultra_io
   contdatacrc.c
   idchecksum.c
   leointerrupt.c
+  motorinit.c
   contstartquery.c
   pfsallocatefile.c
   pfsdeclarepage.c

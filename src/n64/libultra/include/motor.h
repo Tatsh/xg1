@@ -6,6 +6,32 @@
 /** Controller query status bit indicating an attached accessory. */
 #define CONT_CARD_ON 1
 
+/** Prepared motor-off PIF packets, one per controller port.
+ * @ghidraAddress USA: 0x80160998
+ */
+extern OSPifRam g_adRumbleMotorOffPifPackets[MAXCONTROLLERS];
+/** Prepared motor-on PIF packets, one per controller port.
+ * @ghidraAddress USA: 0x80160a98
+ */
+extern OSPifRam g_adRumbleMotorOnPifPackets[MAXCONTROLLERS];
+/** Zero-filled motor-off payload.
+ * @ghidraAddress USA: 0x80160b98
+ */
+extern u8 g_abRumbleMotorOffWritePattern[BLOCKSIZE];
+/** One-filled motor-on payload.
+ * @ghidraAddress USA: 0x80160bb8
+ */
+extern u8 g_abRumbleMotorOnWritePattern[BLOCKSIZE];
+
+/** Pack a controller-port motor write into one prepared PIF packet.
+ * @param channel Controller port, zero through three.
+ * @param address Motor accessory block address.
+ * @param buffer Readable 32-byte motor payload.
+ * @param packet Writable 64-byte PIF packet.
+ * @ghidraAddress USA: 0x8008fdd4
+ */
+void _MakeMotorData(s32 channel, u16 address, u8 *buffer, OSPifRam *packet);
+
 /**
  * Identify a Rumble Pak and prepare its per-channel start and stop command packets.
  * Set the PFS queue, channel, status, and active bank. Write a block of 0x80 to the bank register,

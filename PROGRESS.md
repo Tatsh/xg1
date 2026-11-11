@@ -26,17 +26,17 @@ is never requested.
 
 | Release         | Compiler                           | Implemented functions | Matching functions | C drafts | Not implemented | Matching code bytes      |
 | --------------- | ---------------------------------- | --------------------- | ------------------ | -------- | --------------- | ------------------------ |
-| Nintendo 64 USA | GCC 2.7.2 / IDO 5.3 / GNU as 2.9.5 | 803/1,166 (68.87%)    | 517/1,166 (44.34%) | 286      | 363             | 139,012/688,844 (20.18%) |
+| Nintendo 64 USA | GCC 2.7.2 / IDO 5.3 / GNU as 2.9.5 | 804/1,166 (68.95%)    | 518/1,166 (44.43%) | 286      | 362             | 139,464/688,844 (20.25%) |
 
 ## Nintendo 64
 
 | Measure                        | Count              |
 | ------------------------------ | ------------------ |
 | Functions in the USA inventory | 1,166              |
-| Implemented functions          | 803/1,166 (68.87%) |
-| Matching functions             | 517/1,166 (44.34%) |
+| Implemented functions          | 804/1,166 (68.95%) |
+| Matching functions             | 518/1,166 (44.43%) |
 | Partial C drafts               | 286                |
-| Not implemented                | 363                |
+| Not implemented                | 362                |
 
 ### By component
 
@@ -48,7 +48,7 @@ a component from provisional function identifiers.
 | Shared game code  | 32                    | 32                 | 5,276               |
 | N64 game/platform | 260                   | 260                | 85,200              |
 | SDK (shared)      | 22                    | 22                 | 2,892               |
-| SDK (N64)         | 203                   | 203                | 45,644              |
+| SDK (N64)         | 204                   | 204                | 46,096              |
 | Partial C drafts  | 286                   | 0                  | 0                   |
 
 ## Parts
@@ -61,7 +61,7 @@ Each part lists routines in a 64 KiB USA address block.
 | [n64-usa-80050000.md](progress/n64-usa-80050000.md) | `0x80050000` to `0x80060000` | 88/135 (65.19%)       | 58/135 (42.96%)    | 14,252/59,492 (23.96%) |
 | [n64-usa-80060000.md](progress/n64-usa-80060000.md) | `0x80060000` to `0x80070000` | 85/116 (73.28%)       | 58/116 (50.00%)    | 9,856/65,812 (14.98%)  |
 | [n64-usa-80070000.md](progress/n64-usa-80070000.md) | `0x80070000` to `0x80080000` | 97/163 (59.51%)       | 85/163 (52.15%)    | 18,528/41,180 (44.99%) |
-| [n64-usa-80080000.md](progress/n64-usa-80080000.md) | `0x80080000` to `0x80090000` | 177/235 (75.32%)      | 151/235 (64.26%)   | 33,044/65,184 (50.69%) |
+| [n64-usa-80080000.md](progress/n64-usa-80080000.md) | `0x80080000` to `0x80090000` | 178/235 (75.74%)      | 152/235 (64.68%)   | 33,496/65,184 (51.39%) |
 | [n64-usa-80090000.md](progress/n64-usa-80090000.md) | `0x80090000` to `0x800a0000` | 43/54 (79.63%)        | 34/54 (62.96%)     | 7,072/19,568 (36.14%)  |
 | [n64-usa-800a0000.md](progress/n64-usa-800a0000.md) | `0x800a0000` to `0x800b0000` | 27/45 (60.00%)        | 6/45 (13.33%)      | 4,952/66,412 (7.46%)   |
 | [n64-usa-800b0000.md](progress/n64-usa-800b0000.md) | `0x800b0000` to `0x800c0000` | 47/71 (66.20%)        | 14/71 (19.72%)     | 11,016/65,940 (16.71%) |
