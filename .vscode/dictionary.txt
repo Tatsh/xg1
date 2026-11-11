@@ -551,6 +551,7 @@ preparedtext
 presentationload
 proceduralbackground
 proceduralheat
+proceduralmenuadvance
 proceduralquadload
 proceduraltexture
 progbits

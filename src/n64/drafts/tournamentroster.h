@@ -66,12 +66,6 @@ extern s32 g_nTournamentRaceType;
 extern MenuScreenDescriptor g_sRaceModeSelectionScreen;
 
 /**
- * Advance the procedural menu background animation by one update.
- * @ghidraAddress USA: 0x800f0ff0
- */
-void AdvanceProceduralMenuPatterns(void);
-
-/**
  * Update roster availability, editing, and animation for one menu frame.
  * Deleting an entrant rotates its complete profile to the final inactive slot.
  * Animation and background updates also execute when input is inactive.

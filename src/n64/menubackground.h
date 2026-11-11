@@ -92,6 +92,14 @@ void InitializeProceduralPointOscillator(ProceduralPointOscillator *point, f32 s
  */
 void AdvanceProceduralPointOscillator(ProceduralPointOscillator *point);
 
+/** Advance six plasma phases and the three animated menu triangles.
+ * Each phase receives a fresh byte of random increment. Triangle oscillators advance in centre,
+ * then vertex order; colour phases wrap after ANIMATED_TRIANGLE_COLOR_PERIOD ticks.
+ * @pre The procedural background handle resolves to a complete writable allocation.
+ * @ghidraAddress USA: 0x800f0ff0
+ */
+void AdvanceProceduralMenuPatterns(void);
+
 /**
  * Initialise one centre and three vertex oscillators and clear the colour phase.
  * @param state Writable triangle animation storage.

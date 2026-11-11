@@ -17,7 +17,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 
 | Function                                                                              | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ------------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
-| [guPositionF](src/common/libultra/drafts/gu/positionf.c)                              | `0x8007e0c0` | 100.00%             | 432            | 432            | Yes         |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)       | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
 | [EvaluateCubicBezierPosition](src/common/drafts/bezierevaluate.c)                     | `0x800f75ac` | 95.21%              | 472            | 468            | No          |
 | [CalculateBezierControlPointFromBlendedTangents](src/common/drafts/beziertangent.c)   | `0x800f7784` | 98.52%              | 772            | 772            | No          |
@@ -28,6 +27,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [BuildViewRotationFromDirectionAndUp](src/common/drafts/viewrotation.c)               | `0x8005649c` | 91.79%              | 616            | 580            | No          |
 | [FormatWideDecimalTwoPlaces](src/common/drafts/widedecimal.c)                         | `0x80063330` | 98.57%              | 488            | 488            | No          |
 | [guAlignF](src/common/libultra/drafts/gu/alignf.c)                                    | `0x8007c3f0` | 93.48%              | 448            | 448            | No          |
+| [guPositionF](src/common/libultra/drafts/gu/positionf.c)                              | `0x8007e0c0` | 100.00%             | 432            | 432            | Yes         |
 | [bcopy](src/common/libultra/drafts/libc/bcopy.c)                                      | `0x80091a10` | 33.65%              | 772            | 808            | No          |
 | [InterpolateTrackAmbientColorAtPosition](src/n64/drafts/ambientcolor.c)               | `0x800a1d9c` | 99.86%              | 1116           | 1116           | No          |
 | [RenderAnimatedDirectionalTexturedQuad](src/n64/drafts/animateddirectionalquad.c)     | `0x800f8390` | 100.00%             | 656            | 656            | Yes         |

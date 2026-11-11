@@ -2,6 +2,7 @@
 
 #include "io.h"
 #include "n64/drafts/raceconfiguration.h"
+#include "n64/menubackground.h"
 #include "presentation.h"
 #include "sound.h"
 #include "textentry.h"

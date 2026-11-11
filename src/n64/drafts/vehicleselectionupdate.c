@@ -1,5 +1,7 @@
 #include "n64/drafts/vehicleselectionupdate.h"
 
+#include "n64/menubackground.h"
+
 void UpdateVehicleSelectionScreen(MenuControllerInput *input, s32 active) {
     s32 readyCount = 0;
     s32 port;
