@@ -124,10 +124,12 @@ enum {
 
 /** Non-rendering widget callback events. */
 enum {
-    MENU_ENTRY_EVENT_INITIALIZE = 0, /*!< Initialise widget geometry, state, and resources. */
-    MENU_ENTRY_EVENT_RELEASE = 1,    /*!< Ask each widget to release its resources. */
-    MENU_ENTRY_EVENT_UPDATE = 2,     /*!< Advance widget animation and state. */
-    MENU_ENTRY_EVENT_INPUT = 8       /*!< Offer controller input to a selected widget. */
+    MENU_ENTRY_EVENT_INITIALIZE = 0,   /*!< Initialise widget geometry, state, and resources. */
+    MENU_ENTRY_EVENT_RELEASE = 1,      /*!< Ask each widget to release its resources. */
+    MENU_ENTRY_EVENT_UPDATE = 2,       /*!< Advance widget animation and state. */
+    MENU_ENTRY_EVENT_INPUT = 8,        /*!< Offer newly pressed controller bits. */
+    MENU_ENTRY_EVENT_REPEAT_INPUT = 9, /*!< Offer repeated controller bits. */
+    MENU_ENTRY_EVENT_HELD_INPUT = 10   /*!< Offer currently held controller bits. */
 };
 
 /** Candidate rejection score and off-axis distance multiplier. */

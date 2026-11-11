@@ -395,6 +395,7 @@ menuedgegradient
 menuentry
 menuentryinput
 menuentryrender
+menuentryupdate
 menufade
 menuhooks
 menuinput

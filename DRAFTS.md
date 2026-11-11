@@ -116,6 +116,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RunMainGameStateThread](src/n64/drafts/mainthread.c)                                 | `0x8004de78` | 100.00%             | 884            | 884            | Yes         |
 | [InitializeProceduralMenuBackground](src/n64/drafts/menubackgroundinit.c)             | `0x800f0d74` | 96.05%              | 512            | 516            | No          |
 | [DispatchMenuEntryButtonBits](src/n64/drafts/menuentryinput.c)                        | `0x8006f400` | 99.92%              | 484            | 484            | No          |
+| [UpdateMenuEntryInput](src/n64/drafts/menuentryupdate.c)                              | `0x8006f8c0` | 87.61%              | 360            | 368            | No          |
 | [UpdateMenuScreenFadeTransition](src/n64/drafts/menufade.c)                           | `0x8005f154` | 87.06%              | 980            | 964            | No          |
 | [UpdateMenuControllerInput](src/n64/drafts/menuinput.c)                               | `0x8005e95c` | 98.23%              | 768            | 760            | No          |
 | [MoveMenuSelectionByDirection](src/n64/drafts/menunavigation.c)                       | `0x8006f5e4` | 95.19%              | 732            | 732            | No          |
