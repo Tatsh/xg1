@@ -1159,6 +1159,11 @@
     "function": "CreateRacerTeleportPortalPair",
     "rodata_address": "0x8009dde8"
   },
+  "src/n64/drafts/textbutton.c": {
+    "address": "0x8006fcf8",
+    "function": "HandleMenuTextButtonEvent",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/textentrycharacter.c": {
     "address": "0x800dc1d8",
     "function": "HandleTextEntryCharacterKey",

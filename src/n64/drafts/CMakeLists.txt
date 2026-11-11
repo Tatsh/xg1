@@ -150,6 +150,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   animationbound.c
   animationslotassign.c
   animationstateadvance.c
+  textbutton.c
   animateddirectionalquad.c
   menuquadxy.c
   menuquadxz.c
