@@ -546,6 +546,9 @@
   "src/n64/libultra/gu/scale.c": {
     "guScale": "0x8007dda4"
   },
+  "src/n64/libultra/gu/sinf.c": {
+    "sinf": "0x8007ddf0"
+  },
   "src/n64/libultra/gu/sins.c": {
     "sins": "0x8007dfb0"
   },

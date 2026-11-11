@@ -304,6 +304,7 @@ lhandle
 lhuf
 libc
 libdragon
+libm
 libultra
 libyaml
 lindex
@@ -555,6 +556,7 @@ putfld
 pycache
 pyelftools
 pylock
+qnan
 raceconfiguration
 racecountdown
 racedifficultyitem
@@ -727,6 +729,7 @@ shotdispatch
 sicreateaccessqueue
 sidevicebusy
 sigetaccess
+sinf
 sirawdma
 sirawread
 sirawwrite
