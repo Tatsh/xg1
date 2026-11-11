@@ -155,6 +155,9 @@
   "src/n64/countdownsprite.c": {
     "DrawAnimatedCountdownSprite": "0x800bc720"
   },
+  "src/n64/driverprofileinit.c": {
+    "InitializeDriverProfile": "0x80066120"
+  },
   "src/n64/elapsedlaptext.c": {
     "DrawRacerElapsedLapTimeText": "0x800c15cc"
   },

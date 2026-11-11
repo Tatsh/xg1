@@ -725,7 +725,6 @@ PROVIDE(g_nFrontendTransitionOpeningStep = 0x800961c4);
 PROVIDE(g_nFrontendTransitionClosingStep = 0x800961cc);
 PROVIDE(g_pFrontendTransitionTargetScreen = 0x8015c88c);
 PROVIDE(g_pFrontendTransitionScreenFactory = 0x8015c890);
-PROVIDE(g_apDefaultRacerNames = 0x8009677c);
 PROVIDE(g_anDefaultLapTrackFactors = 0x800967b4);
 PROVIDE(g_anDefaultLapRankFactors = 0x800967e8);
 PROVIDE(g_anModeCategoryRestingX = 0x8010c8e4);

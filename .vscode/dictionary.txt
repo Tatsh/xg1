@@ -156,6 +156,7 @@ dmawrite
 docstrings
 doublewords
 downmix
+driverprofileinit
 driversaveread
 driversavewrite
 dsdx
