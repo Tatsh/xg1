@@ -922,6 +922,9 @@
   "src/n64/menuresources.c": {
     "InitializeMenuResources": "0x8005bbd0"
   },
+  "src/n64/menusceneinit.c": {
+    "InitializeMenuSceneState": "0x8005ba30"
+  },
   "src/n64/menuselected.c": {
     "GetSelectedMenuEntryIndex": "0x8006f1f8"
   },

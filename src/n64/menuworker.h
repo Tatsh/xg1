@@ -64,7 +64,15 @@ extern s32 g_nMenuNeedsInitializationMessage;
  */
 extern s32 g_nMenuUpdateCompleteMessage;
 
-/** Reset menu input, projection matrices, exit state, and rumble suppression.
+/**
+ * Reset all four frontend controller input records, then refresh controller state.
+ * Stop music with a 40-tick fade only when no race-settings override is active.
+ * Build the identity and orthographic menu matrices, a 33-degree perspective projection,
+ * and a view aimed from (160, 120, -406) toward (160, 120, 0), with downward screen up.
+ * Combine the view and perspective matrices. Clear visual exit state and rumble suppression,
+ * and set the frontend controller-port override to negative one.
+ * @pre Controller, audio, and matrix services are initialised. The four controller records,
+ * global matrices, and perspective-normalisation output are writable.
  * @ghidraAddress USA: 0x8005ba30
  */
 void InitializeMenuSceneState(void);

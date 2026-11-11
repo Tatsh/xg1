@@ -388,6 +388,7 @@ menuquaduv
 menuquadxy
 menuquadxz
 menuresources
+menusceneinit
 menuselected
 menustack
 menutransition

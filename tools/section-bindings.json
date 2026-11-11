@@ -47,6 +47,12 @@
       "size": 36
     }
   },
+  "src/n64/menusceneinit.c": {
+    ".rdata": {
+      "address": "0x8004be80",
+      "size": 28
+    }
+  },
   "src/n64/monitorcommands.c": {
     ".rdata": {
       "address": "0x8004c7b0",

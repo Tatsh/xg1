@@ -691,6 +691,7 @@ PROVIDE(g_flSpatialSoundPitchMinimum = 0x8004bdb8);
 PROVIDE(g_flSpatialSoundPanScale = 0x8004bdbc);
 PROVIDE(g_flSpatialSoundPanMaximum = 0x8004bdc0);
 PROVIDE(g_adMenuOrthographicProjection = 0x8016a138);
+PROVIDE(g_sMenuPerspectiveViewProjection = 0x801630a8);
 PROVIDE(g_sMenuIdentityMatrix = 0x801630e8);
 PROVIDE(g_wMenuPerspectiveNormalization = 0x80175fd0);
 PROVIDE(g_awRacerTriangleParticleRing = 0x8017f560);
