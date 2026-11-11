@@ -22,6 +22,11 @@ typedef struct {
     u32 prefetchSize;   /*!< Logical byte count in the prefetched bank, zero at end of input. */
 } ResourceStreamState;
 
+/** Persistent transfer state for the byte-at-a-time LZHUF decoder.
+ * @ghidraAddress USA: 0x80159bb0
+ */
+extern ResourceStreamState g_sLzhufByteStreamState;
+
 /** Shared high-bit-first 16-bit compressed-input reservoir.
  * @ghidraAddress USA: 0x80158b56
  */

@@ -363,6 +363,7 @@ lyield
 lzhuf
 lzhufbyte
 lzhufdecode
+lzhufinit
 lzhufrebuild
 lzhuftree
 lzss

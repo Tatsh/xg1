@@ -286,6 +286,7 @@ g_awLzhufNodeChildren = 0x80158670;
 g_wLzhufInputBitBuffer = 0x80158B56;
 g_bLzhufInputBitCount = 0x80158B58;
 g_pLzhufStreamTransferState = 0x80158B5C;
+g_sLzhufByteStreamState = 0x80159BB0;
 g_abResourceStreamDmaBuffers = 0x80166CB0;
 g_adResourceStreamIoMessage = 0x80168A28;
 g_abLzhufPositionCodes = 0x80095AF8;

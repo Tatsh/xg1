@@ -60,7 +60,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawTournamentBracketMatchBox](src/n64/drafts/bracketmatch.c)                        | `0x800f37a0` | 96.36%              | 1248           | 1244           | No          |
 | [DrawTournamentBracketSubtree](src/n64/drafts/bracketsubtree.c)                       | `0x800f3c80` | 85.16%              | 1092           | 1064           | No          |
 | [InitializeCartridgeTransferHandshake](src/n64/drafts/cartridgetransferinit.c)        | `0x800758b4` | 96.15%              | 364            | 364            | No          |
-| [PrepareFramebufferTileTransition](src/n64/drafts/framebufferprepare.c)               | `0x800ef69c` | 83.63%              | 364            | 356            | No          |
 | [UpdateSixRacerChaseFormation](src/n64/drafts/chaseformation.c)                       | `0x800ab8fc` | 92.55%              | 2704           | 2700           | No          |
 | [HandleMenuCyclingChoiceEvent](src/n64/drafts/choicewidget.c)                         | `0x8006fe70` | 90.34%              | 1228           | 1220           | No          |
 | [RenderRacerCollisionTrail](src/n64/drafts/collisiontrail.c)                          | `0x800f568c` | 96.54%              | 1992           | 1996           | No          |
@@ -85,6 +84,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [QueueDeferredFontGlyph](src/n64/drafts/fontbatchqueue.c)                             | `0x80062940` | 92.29%              | 568            | 568            | No          |
 | [LoadAndRelocateFontDatabase](src/n64/drafts/fontload.c)                              | `0x800619e8` | 99.01%              | 484            | 484            | No          |
 | [LookupFontGlyph](src/n64/drafts/fontlookup.c)                                        | `0x80061d04` | 92.10%              | 808            | 804            | No          |
+| [PrepareFramebufferTileTransition](src/n64/drafts/framebufferprepare.c)               | `0x800ef69c` | 83.63%              | 364            | 356            | No          |
 | [RenderFramebufferTileTransition](src/n64/drafts/framebuffertiles.c)                  | `0x800ef808` | 90.34%              | 1648           | 1632           | No          |
 | [UpdateFrontendStartupStages](src/n64/drafts/frontendstartupupdate.c)                 | `0x80060ea0` | 93.39%              | 448            | 420            | No          |
 | [RenderFullViewportRaceHud](src/n64/drafts/fullracehud.c)                             | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |
@@ -110,6 +110,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawAnimatedLocalizedTextBanner](src/n64/drafts/localizedbanner.c)                   | `0x80060be4` | 99.70%              | 672            | 672            | No          |
 | [DecodeNextLzhufByte](src/n64/drafts/lzhufbyte.c)                                     | `0x80057f48` | 88.09%              | 1580           | 1592           | No          |
 | [DecodeLzhufStream](src/n64/drafts/lzhufdecode.c)                                     | `0x80057698` | 90.30%              | 1864           | 1864           | No          |
+| [InitializeLzhufByteStream](src/n64/drafts/lzhufinit.c)                               | `0x80057de0` | 79.94%              | 360            | 352            | No          |
 | [DecodeLzssStream](src/n64/drafts/lzssdecode.c)                                       | `0x80056fac` | 92.77%              | 888            | 892            | No          |
 | [ReadLzssStreamByte](src/n64/drafts/lzssstreambyte.c)                                 | `0x80056ba0` | 96.53%              | 380            | 380            | No          |
 | [RunMainGameStateThread](src/n64/drafts/mainthread.c)                                 | `0x8004de78` | 100.00%             | 884            | 884            | Yes         |

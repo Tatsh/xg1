@@ -34,6 +34,7 @@ if(CMAKE_CROSSCOMPILING)
     tallracehud.c
     lzhufdecode.c
     lzhufbyte.c
+    lzhufinit.c
     lzssdecode.c
     lzssstreambyte.c
     PROPERTIES
@@ -269,6 +270,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   lensflareghost.c
   lzhufdecode.c
   lzhufbyte.c
+  lzhufinit.c
   lzssdecode.c
   lzssstreambyte.c
   modecategory.c
