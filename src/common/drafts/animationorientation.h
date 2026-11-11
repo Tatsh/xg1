@@ -54,6 +54,7 @@ typedef union {
     u8 alpha;              /*!< Opacity for slot kinds with alpha modulation. */
     u8 fogDepthAdjustment; /*!< Fog adjustment subtracted from 996 on a 0..1000 scale. */
     u8 transverseScale;    /*!< Kind-40 emitter and kind-41 quad X/Z scale, in units of 1/128. */
+    u8 flareKind;          /*!< Lens-flare source style selected by a kind-42 slot. */
 } SceneAnimationKindParameter;
 
 /** Complete 152-byte N64 animation slot with naturally aligned doubles and pointers. */

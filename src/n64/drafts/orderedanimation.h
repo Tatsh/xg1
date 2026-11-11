@@ -115,8 +115,14 @@ void RenderAnimatedEightParticleEmitter(SceneAnimationSlot *slot);
  * @ghidraAddress USA: 0x800f8390
  */
 void RenderAnimatedDirectionalTexturedQuad(SceneAnimationSlot *slot);
-/** Render an animated lens-flare source.
+/** Copy animation position and RGB into a lens-flare source, catch up simulation, and render it.
+ * Position negates XYZ and exchanges Y/Z. Each late update advances the slot tick; lag
+ * greater than five jumps to the current tick. A slot scale below 0.95 sets the first
+ * view's occlusion byte, otherwise it clears it. Render with detached allocation set
+ * to one and reset that flag to zero after the callback.
  * @param slot Writable complete kind-42 slot with valid bound flare resources.
+ * @pre The bound source and callbacks remain valid through update and render calls;
+ * callbacks terminate catch-up and preserve the required scene globals.
  * @ghidraAddress USA: 0x800f8620
  */
 void RenderAnimatedLensFlareSource(SceneAnimationSlot *slot);

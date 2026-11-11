@@ -173,6 +173,7 @@ xg1_add_sn64_sources(xg1_n64
   animationlighting.c
   animatedbillboard.c
   animatedemitter.c
+  animatedlensflare.c
   trackselectionrender.c
   scenebillboard.c
   articulatedmounts.c

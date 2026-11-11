@@ -129,6 +129,9 @@
   "src/n64/animatedemitter.c": {
     "RenderAnimatedEightParticleEmitter": "0x800f8194"
   },
+  "src/n64/animatedlensflare.c": {
+    "RenderAnimatedLensFlareSource": "0x800f8620"
+  },
   "src/n64/animationlighting.c": {
     "ApplySceneAnimationLighting": "0x800f8a84"
   },

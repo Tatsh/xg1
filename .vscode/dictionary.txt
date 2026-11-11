@@ -21,6 +21,7 @@ andi
 animatedbillboard
 animateddirectionalquad
 animatedemitter
+animatedlensflare
 animationbound
 animationcamera
 animationframe
