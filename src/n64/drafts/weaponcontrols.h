@@ -11,6 +11,7 @@
 #include "n64/drafts/teleportpair.h"
 #include "n64/sound.h"
 #include "n64/spreadvolley.h"
+#include "n64/weaponcontroller.h"
 #include "pooledshots.h"
 #include "portal.h"
 #include "raceconfiguration.h"
@@ -104,8 +105,6 @@ s32 CalculateRacerSpatialSoundParameters(
 s32 HandleSustainedRacerWeaponSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2);
 /** @ghidraAddress USA: 0x800d17e8 */
 void UpdateHalfScaleWeaponMount(struct RacerWeaponControllerCandidate *controller);
-/** @ghidraAddress USA: 0x800d193c */
-void UpdateCompoundScaleWeaponMount(struct RacerWeaponControllerCandidate *controller);
 /** @ghidraAddress USA: 0x800f4c1c */
 void CreateExpandingRacerFlashEffect(RacerPhysicsStateCandidate *racer, f32 position[3]);
 

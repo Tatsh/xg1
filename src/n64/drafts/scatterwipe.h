@@ -49,11 +49,14 @@ extern const f32 g_flScatteredWipeMatrixScale;
  * their delay. Alpha is progress for every tile. Allocate one menu matrix, queue one
  * untextured quad, and flush it immediately for each tile, including transparent tiles.
  * @param progress Transition progress in zero through 255; not clamped by this function.
+ * @param red Red channel passed by the fade dispatcher and ignored.
+ * @param green Green channel passed by the fade dispatcher and ignored.
+ * @param blue Blue channel passed by the fade dispatcher and ignored.
  * @pre Projection and perspective normalisation are initialised. The current menu frame
  * has forty-eight free matrices and sufficient vertex storage. Graphics command and quad
  * buffers have sufficient space. The captured seed is initialised; global RNG is modified.
  * @ghidraAddress USA: 0x80060724
  */
-void DrawScatteredTileScreenWipe(s32 progress);
+void DrawScatteredTileScreenWipe(s32 progress, s32 red, s32 green, s32 blue);
 
 #endif

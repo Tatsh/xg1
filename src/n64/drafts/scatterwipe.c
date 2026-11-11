@@ -3,7 +3,7 @@
 #include "common/random.h"
 #include "n64/libultra/include/gu.h"
 
-void DrawScatteredTileScreenWipe(s32 progress) {
+void DrawScatteredTileScreenWipe(s32 progress, s32 red, s32 green, s32 blue) {
     s32 row, column, x, y, quadratic, depth, yaw, brightness;
     Mtx *matrix;
 

@@ -11,10 +11,13 @@ enum {
     MENU_FADE_OPAQUE = 255, /*!< Full opacity at the phase boundaries. */
     MENU_FADE_FIRST = -4,   /*!< Select the first screen. */
     MENU_FADE_CURRENT = -3, /*!< Select the executing screen, or first if outside a callback. */
-    MENU_FADE_AFTER_CURRENT = -2,   /*!< Select after the executing screen, or the stack end. */
-    MENU_FADE_END = -1,             /*!< Select the index after the final active screen. */
-    MENU_FADE_FOCUS = 1,            /*!< Focus the inserted target screen. */
-    MENU_FADE_CLEAR_FRAMEBUFFER = 1 /*!< Request framebuffer clearing before menu rendering. */
+    MENU_FADE_AFTER_CURRENT = -2,    /*!< Select after the executing screen, or the stack end. */
+    MENU_FADE_END = -1,              /*!< Select the index after the final active screen. */
+    MENU_FADE_FOCUS = 1,             /*!< Focus the inserted target screen. */
+    MENU_FADE_CLEAR_FRAMEBUFFER = 1, /*!< Request framebuffer clearing before menu rendering. */
+    MENU_FADE_DEFAULT_STEP = 4,      /*!< Initial pending transition step after insertion. */
+    MENU_FADE_DEFAULT_COLOR = 0x00ffffff, /*!< White pending transition colour. */
+    MENU_FADE_COLOR_CHANNEL_MASK = 0xff   /*!< Isolate one packed transition colour channel. */
 };
 
 /** Factory for a transition target, called only when the fixed target is null.
@@ -49,10 +52,22 @@ extern s32 g_nClearFramebufferBeforeMenuDraw;
  * @ghidraAddress USA: 0x800961c4
  */
 extern s32 g_nFrontendTransitionOpeningStep;
+/** Active outgoing transition style copied from the pending settings.
+ * @ghidraAddress USA: 0x800961c0
+ */
+extern s32 g_nFrontendTransitionOpeningStyle;
+/** Active incoming transition style copied from the pending settings.
+ * @ghidraAddress USA: 0x800961c8
+ */
+extern s32 g_nFrontendTransitionClosingStyle;
 /** Signed opacity decrement during the incoming fade; zero completes immediately.
  * @ghidraAddress USA: 0x800961cc
  */
 extern s32 g_nFrontendTransitionClosingStep;
+/** Active transition colour copied from the pending settings.
+ * @ghidraAddress USA: 0x800961d0
+ */
+extern u32 g_dwFrontendTransitionColor;
 /** Fixed target descriptor; a nonnull value takes precedence over the factory.
  * @ghidraAddress USA: 0x8015c88c
  */
@@ -80,6 +95,26 @@ s32 LoadMenuLocalization(u32 identifier);
  * @ghidraAddress USA: 0x8005e538
  */
 void InsertMenuScreen(MenuScreenDescriptor *descriptor, s32 index, u32 flags);
+
+/** Begin a fade transition at the requested screen's position in the layer stack.
+ * Capture pending opening/closing style, speed, and colour, then restore defaults.
+ * Search for the supplied descriptor and insert the fade screen before it, or at
+ * the end if absent. Negative selector handling is preserved if the scan index wraps.
+ * @param descriptor Screen descriptor to locate in the active layer stack.
+ * @pre The layer count is nonnegative and within allocated storage; insertion has
+ * capacity for one additional screen. Shared transition settings are initialised.
+ * @ghidraAddress USA: 0x8005f6bc
+ */
+void BeginFrontendScreenTransition(MenuScreenDescriptor *descriptor);
+
+/** Draw the active fade pattern with clamped opacity and packed RGB channels.
+ * The loading phase draws fully opaque colour. An opening or closing phase with
+ * a zero step draws nothing. Styles outside the pattern table use a solid fill.
+ * @pre Transition state is initialised and the active graphics command buffer
+ * has sufficient capacity for the selected pattern.
+ * @ghidraAddress USA: 0x8005f528
+ */
+void RenderMenuScreenFadeOverlay(void);
 
 /**
  * Advance the outgoing fade, target loading, or incoming fade for the current phase.

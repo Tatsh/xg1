@@ -69,6 +69,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DeserializeDriverSaveRecord](src/n64/drafts/driversaveread.c)                        | `0x80067318` | 98.94%              | 1016           | 1012           | No          |
 | [SerializeDriverSaveRecord](src/n64/drafts/driversavewrite.c)                         | `0x800666b4` | 91.53%              | 1056           | 1056           | No          |
 | [HandleRacerEngineSound](src/n64/drafts/enginecallback.c)                             | `0x8005acf8` | 97.76%              | 768            | 764            | No          |
+| [RenderMenuScreenFadeOverlay](src/n64/drafts/fadeoverlay.c)                           | `0x8005f528` | 90.00%              | 404            | 400            | No          |
 | [DrawFadingRaceStatusPanel](src/n64/drafts/fadingracestatus.c)                        | `0x800bd038` | 94.83%              | 3652           | 3664           | No          |
 | [RankRacersByProjectedFinishTime](src/n64/drafts/finishranking.c)                     | `0x800ae5ec` | 100.00%             | 524            | 524            | Yes         |
 | [BuildFixedOrientationFromDirectionAndUp](src/n64/drafts/fixedorientation.c)          | `0x80055be8` | 86.94%              | 1236           | 1300           | No          |
@@ -114,6 +115,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [QueueMenuTexturedQuadXY](src/n64/drafts/menuquadxy.c)                                | `0x8005c858` | 90.19%              | 648            | 628            | No          |
 | [QueueMenuTexturedQuadXZ](src/n64/drafts/menuquadxz.c)                                | `0x8005cae0` | 90.19%              | 648            | 628            | No          |
 | [UpdateMenuScreenStack](src/n64/drafts/menustack.c)                                   | `0x8005ec5c` | 98.81%              | 740            | 740            | No          |
+| [BeginFrontendScreenTransition](src/n64/drafts/menutransitionbegin.c)                 | `0x8005f6bc` | 63.82%              | 408            | 368            | No          |
 | [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                              | `0x800de0c0` | 93.89%              | 2928           | 2912           | No          |
 | [HandleModeCategoryMenuItem](src/n64/drafts/modecategoryitem.c)                       | `0x800dec30` | 99.96%              | 980            | 980            | No          |
 | [UpdateModeCategoryDecorativeSprites](src/n64/drafts/modecategoryupdate.c)            | `0x800dde58` | 97.92%              | 616            | 620            | No          |
@@ -124,6 +126,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [EnsureControllerPakSaveCapacity](src/n64/drafts/pakcapacity.c)                       | `0x80072a20` | 100.00%             | 652            | 652            | Yes         |
 | [DeleteControllerPakFileWithPrompt](src/n64/drafts/pakdelete.c)                       | `0x8007261c` | 98.83%              | 616            | 616            | No          |
 | [InitializeControllerPakDialogScreen](src/n64/drafts/pakdialoginit.c)                 | `0x80073a0c` | 93.59%              | 440            | 432            | No          |
+| [UpdateControllerPakDialogScreen](src/n64/drafts/pakdialogupdate.c)                   | `0x80073c00` | 95.96%              | 396            | 392            | No          |
 | [ProcessControllerPakOperations](src/n64/drafts/pakdispatcher.c)                      | `0x80070b48` | 94.87%              | 908            | 924            | No          |
 | [HandleControllerPakOperationError](src/n64/drafts/pakerror.c)                        | `0x80072884` | 91.46%              | 412            | 412            | No          |
 | [UpdateControllerPakFileManagerScreen](src/n64/drafts/pakfilemanager.c)               | `0x80074298` | 96.50%              | 880            | 868            | No          |
@@ -168,6 +171,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleRaceModeMenuItem](src/n64/drafts/racemodeitem.c)                               | `0x800df004` | 93.74%              | 1044           | 1024           | No          |
 | [DrawRaceProgressStrip](src/n64/drafts/raceprogressstrip.c)                           | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
 | [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                      | `0x800acca4` | 90.01%              | 6472           | 6508           | No          |
+| [InitializeRacerCamera](src/n64/drafts/racercamerainit.c)                             | `0x8004eca0` | 90.70%              | 400            | 400            | No          |
 | [UpdateRacerImpactAndAreaField](src/n64/drafts/racerimpact.c)                         | `0x800b3b44` | 99.78%              | 2196           | 2196           | No          |
 | [InitializeRacerImpactFrame](src/n64/drafts/racerimpactframe.c)                       | `0x800b3694` | 93.72%              | 468            | 468            | No          |
 | [RenderRacerImpactAndAreaField](src/n64/drafts/racerimpactrender.c)                   | `0x800b43d8` | 97.00%              | 1704           | 1688           | No          |
@@ -179,6 +183,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RepositionRacerAtNextFlaggedPathNode](src/n64/drafts/racerreposition.c)              | `0x800a695c` | 95.88%              | 1020           | 996            | No          |
 | [InitializeRacerRaceState](src/n64/drafts/racerreset.c)                               | `0x8004ee58` | 90.21%              | 1600           | 1576           | No          |
 | [RenderRacerProjectedShadow](src/n64/drafts/racershadow.c)                            | `0x800d4174` | 95.92%              | 2036           | 2016           | No          |
+| [CreateRacerTriangleParticlePool](src/n64/drafts/racertrianglecreate.c)               | `0x80100fa8` | 93.64%              | 396            | 400            | No          |
 | [EmitRacerTriangleParticle](src/n64/drafts/racertriangleemit.c)                       | `0x80101704` | 90.56%              | 432            | 444            | No          |
 | [AdvanceRaceModeStage](src/n64/drafts/racestage.c)                                    | `0x80068c7c` | 97.10%              | 1028           | 1028           | No          |
 | [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                              | `0x8006b1ac` | 90.03%              | 9848           | 9844           | No          |
@@ -299,7 +304,9 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CalculateEnvelopeRateFixed16](src/n64/libultra/drafts/audio/envmixer.c)              | `0x80086cd4` | 80.60%              | 464            | 428            | No          |
 | [ScaleEnvelopeGainForSamples](src/n64/libultra/drafts/audio/envmixer.c)               | `0x8008713c` | 100.00%             | 176            | 176            | Yes         |
 | [alEnvmixerPull](src/n64/libultra/drafts/audio/envmixer.c)                            | `0x800871ec` | 91.42%              | 1352           | 1356           | No          |
+| [_loadBuffer](src/n64/libultra/drafts/audio/fxloadbuffer.c)                           | `0x80087e98` | 96.67%              | 396            | 392            | No          |
 | [alFxPull](src/n64/libultra/drafts/audio/fxpull.c)                                    | `0x800884bc` | 90.36%              | 832            | 828            | No          |
+| [_saveBuffer](src/n64/libultra/drafts/audio/fxsavebuffer.c)                           | `0x80087d10` | 96.73%              | 392            | 388            | No          |
 | [alRaw16Pull](src/n64/libultra/drafts/audio/raw16.c)                                  | `0x80086054` | 84.30%              | 940            | 952            | No          |
 | [alResamplePull](src/n64/libultra/drafts/audio/resample.c)                            | `0x8008799c` | 98.23%              | 520            | 520            | No          |
 | [HandleStandardSequenceMidiMessage](src/n64/libultra/drafts/audio/seqmidimsg.c)       | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |
@@ -309,11 +316,14 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RemoveAudioEventsForVoice](src/n64/libultra/drafts/audio/sndplayer.c)                | `0x80084550` | 100.00%             | 124            | 124            | Yes         |
 | [ScaleSoundEnvelopeTime](src/n64/libultra/drafts/audio/sndplayer.c)                   | `0x800845cc` | 100.00%             | 8              | 8              | Yes         |
 | [alSynNew](src/n64/libultra/drafts/audio/synnew.c)                                    | `0x800853e0` | 95.10%              | 768            | 768            | No          |
+| [guRotateF](src/n64/libultra/drafts/gu/rotatef.c)                                     | `0x8007d9c0` | 97.23%              | 404            | 404            | No          |
 | [AssemblePrintfFloatingField](src/n64/libultra/drafts/libc/xldtob.c)                  | `0x80093290` | 97.93%              | 1384           | 1384           | No          |
 | [ClassifyPrintfFloatingValue](src/n64/libultra/drafts/libc/xldtob.c)                  | `0x800937f8` | 100.00%             | 8              | 8              | Yes         |
 | [_Ldtob](src/n64/libultra/drafts/libc/xldtob.c)                                       | `0x80093800` | 96.34%              | 1356           | 1352           | No          |
 | [_Printf](src/n64/libultra/drafts/libc/xprintf.c)                                     | `0x80092810` | 98.17%              | 1608           | 1600           | No          |
 | [_Putfld](src/n64/libultra/drafts/libc/xprintf.c)                                     | `0x800921a0` | 99.99%              | 1648           | 1648           | No          |
+| [__osInsertTimer](src/n64/libultra/drafts/os/inserttimer.c)                           | `0x8007fd38` | 91.63%              | 392            | 400            | No          |
+| [osCreateViManager](src/n64/libultra/drafts/vi/createmanager.c)                       | `0x80089620` | 93.37%              | 392            | 408            | No          |
 | [viMgrMain](src/n64/libultra/drafts/vi/vimgrmain.c)                                   | `0x800897a8` | 95.19%              | 416            | 436            | No          |
 
 Regenerate with `.sbclaude-venv/bin/python tools/draft-score.py`.

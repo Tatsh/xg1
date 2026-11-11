@@ -3,7 +3,43 @@
 
 #include "os.h"
 
-/** @ghidraAddress USA: 0x80090180 */
+/** PI manager startup constants recovered from its command and event setup. */
+enum {
+    PI_MANAGER_EVENT_MESSAGE_CAPACITY = 1,     /*!< One pending PI completion event. */
+    PI_MANAGER_THREAD_ID = 0,                  /*!< Thread identifier passed to osCreateThread. */
+    PI_MANAGER_THREAD_STACK_BYTES = 4096,      /*!< Allocated PI manager thread stack size. */
+    PI_MANAGER_PRIORITY_UNCHANGED = -1,        /*!< No previous priority to restore. */
+    PI_MANAGER_COMPLETION_MESSAGE = 0x22222222 /*!< PI completion event payload. */
+};
+
+/** Thread running the PI device manager loop.
+ * @ghidraAddress USA: 0x80160bd8
+ */
+extern OSThread g_adPiManagerThread;
+
+/** Four-KiB stack for the PI manager thread.
+ * @ghidraAddress USA: 0x80160d88
+ */
+extern u8 g_abPiManagerThreadStack[PI_MANAGER_THREAD_STACK_BYTES];
+
+/** Queue receiving PI completion events.
+ * @ghidraAddress USA: 0x80161d88
+ */
+extern OSMesgQueue g_adPiManagerEventQueue;
+
+/** Single message slot backing the PI manager event queue.
+ * @ghidraAddress USA: 0x80161da0
+ */
+extern OSMesg g_pPiManagerEventMessage;
+
+/** Start the PI manager with caller-owned command queue storage.
+ * @param priority Scheduler priority for the PI manager thread.
+ * @param queue Writable command queue retained by the manager.
+ * @param messages Writable backing array containing count message slots.
+ * @param count Number of command message slots.
+ * @pre Thread, event, and PI access services are available.
+ * @ghidraAddress USA: 0x80090180
+ */
 void osCreatePiManager(OSPri priority, OSMesgQueue *queue, OSMesg *messages, s32 count);
 
 #define BLOCKSIZE 32
@@ -487,7 +523,34 @@ typedef u32 OSYieldResult;
 #define OS_TASK_YIELDED 0x1
 #define OS_TASK_DP_WAIT 0x2
 
-/** @ghidraAddress USA: 0x8008928c */
+/** RSP task flags, yield-buffer geometry, and instruction-memory addresses. */
+enum {
+    OS_TASK_LOADABLE = 4,       /*!< Yield buffer contains a replacement microcode pointer. */
+    OS_YIELD_DATA_SIZE = 0xc00, /*!< Bytes reserved for a yielded task image. */
+    SP_IMEM_START = 0x04001000, /*!< RSP instruction-memory base address. */
+    SP_CLR_TASKDONE = 0x200,    /*!< Clear task-complete status before loading. */
+    SP_CLR_YIELD = 0x800,       /*!< Clear the yield-request status bit. */
+    SP_CLR_YIELDED = 0x2000     /*!< Clear the task-yielded status bit. */
+};
+
+/** Copy a task to SDK scratch and convert nonnull task pointers to physical addresses.
+ * @param task Readable 64-byte source task.
+ * @return Fixed scratch task at 0x8015f648, overwritten by the next conversion.
+ * @ghidraAddress USA: 0x80089170
+ */
+OSTask *_VirtualToPhysicalTask(OSTask *task);
+
+/** Load the RSP task image and boot microcode into instruction memory.
+ * Convert task pointers through SDK scratch. A yielded task takes its data
+ * from the yield buffer; a loadable yielded task reads the replacement
+ * microcode address from the last word of that buffer. Flush the scratch
+ * task, clear RSP status, then retry program-counter and DMA commands while
+ * the device reports busy. The final boot-code DMA may still be in flight.
+ * @param task Writable source task; its yielded flag is cleared when set.
+ * @pre Task pointers and yield data are valid for the selected flags. Caller
+ * owns the RSP and eventually obtains an idle device for each busy loop.
+ * @ghidraAddress USA: 0x8008928c
+ */
 void osSpTaskLoad(OSTask *task);
 
 /** @ghidraAddress USA: 0x8008941c */

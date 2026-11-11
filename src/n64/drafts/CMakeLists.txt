@@ -153,6 +153,9 @@ xg1_add_sn64_sources(xg1_n64_drafts
   menuinput.c
   menunavigation.c
   menustack.c
+  menutransitionbegin.c
+  fadeoverlay.c
+  pakdialogupdate.c
   enginecallback.c
   litparticlerender.c
   litparticlecreate.c
@@ -278,6 +281,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   racerai.c
   racerphysics.c
   racerreset.c
+  racertrianglecreate.c
   racerreposition.c
   racehud.c
   racecountdown.c
@@ -285,6 +289,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   raceviewport.c
   raceconfiguration.c
   raceinit.c
+  racercamerainit.c
   projectilerender.c
   racershadow.c
   raceprogressstrip.c

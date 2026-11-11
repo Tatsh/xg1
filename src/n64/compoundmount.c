@@ -1,0 +1,45 @@
+#include "common/drafts/orientationmatrix.h"
+#include "common/matrix.h"
+#include "n64/drafts/weaponrender_types.h"
+#include "n64/matrix.h"
+#include "n64/weaponcontroller.h"
+
+void UpdateCompoundScaleWeaponMount(RacerWeaponControllerCandidate *controller) {
+    RacerState *racer = controller->racer;
+    f32 point[3];
+    f32 transformed[3];
+    f32 firstScale[4][4];
+    f32 transform[4][4];
+    f32 firstScaleFactor;
+    f32 secondScaleFactor;
+    f32 mountZ;
+    f32 racerZ;
+
+    CalculateWeaponAttachmentDisplacement(&controller->renderable.scene);
+    controller->renderable.position[0] += racer->chassisEndpoints[1][0];
+    controller->renderable.position[1] += racer->chassisEndpoints[1][1];
+    mountZ = controller->renderable.position[2];
+    racerZ = racer->chassisEndpoints[1][2];
+    firstScaleFactor = g_flCompoundMountFirstScale;
+    controller->renderable.position[2] = mountZ + racerZ;
+    BuildScaleMatrix4x4(firstScale, firstScaleFactor, firstScaleFactor, firstScaleFactor);
+    BuildDirectionUpOrientationMatrixF(
+        transform,
+        racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0],
+        racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1],
+        racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2],
+        controller->upVector[0],
+        controller->upVector[1],
+        controller->upVector[2]);
+    MultiplyMatrices4x4AliasSafe(transform, firstScale, firstScale);
+    secondScaleFactor = g_flCompoundMountSecondScale;
+    BuildScaleMatrix4x4(transform, secondScaleFactor, secondScaleFactor, secondScaleFactor);
+    MultiplyMatrices4x4AliasSafe(transform, firstScale, transform);
+    point[0] = g_adCompoundMountLocalPoint[0];
+    point[1] = g_adCompoundMountLocalPoint[1];
+    point[2] = g_adCompoundMountLocalPoint[2];
+    TransformPointByAffineMatrix(transform, point, transformed);
+    racer->weaponMountPositions[0][0] = transformed[0] + controller->renderable.position[0];
+    racer->weaponMountPositions[0][1] = transformed[1] + controller->renderable.position[1];
+    racer->weaponMountPositions[0][2] = transformed[2] + controller->renderable.position[2];
+}

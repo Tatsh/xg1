@@ -8,6 +8,7 @@ xg1_add_ido_sources(xg1_n64_libultra_io
   epirawdma.c
   pfsreleasepages.c
   pfsgetid.c
+  pfscheckpackid.c
   pfsrepairid.c
   aidevicebusy.c
   aisetnextbuf.c
@@ -27,6 +28,7 @@ xg1_add_ido_sources(xg1_n64_libultra_io
   pfsdeclarepage.c
   pfsselectbank.c
   picreateaccessqueue.c
+  picreatemanager.c
   pigetaccess.c
   pfsfillpage.c
   pfsfilestate.c
@@ -60,6 +62,7 @@ xg1_add_ido_sources(xg1_n64_libultra_io
   spsetpc.c
   spsetstatus.c
   sptaskstartgo.c
+  sptaskload.c
   sptaskyield.c
   sptaskyielded.c
   sumcalc.c)

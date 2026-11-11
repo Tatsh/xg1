@@ -136,6 +136,9 @@
   "src/n64/cheatlabel.c": {
     "RenderAnimatedCheatCodeLabel": "0x800f99f8"
   },
+  "src/n64/compoundmount.c": {
+    "UpdateCompoundScaleWeaponMount": "0x800d193c"
+  },
   "src/n64/controller.c": {
     "InitializeControllersAndFindConnectedPort": "0x8004e224"
   },
@@ -625,6 +628,9 @@
   "src/n64/libultra/io/pfscheckid.c": {
     "__osCheckId": "0x8008c2b0"
   },
+  "src/n64/libultra/io/pfscheckpackid.c": {
+    "__osCheckPackId": "0x8008bebc"
+  },
   "src/n64/libultra/io/pfsdeclarepage.c": {
     "__osPfsDeclearPage": "0x8008b1b4"
   },
@@ -683,6 +689,9 @@
   "src/n64/libultra/io/picreateaccessqueue.c": {
     "__osPiCreateAccessQueue": "0x800916c0"
   },
+  "src/n64/libultra/io/picreatemanager.c": {
+    "osCreatePiManager": "0x80090180"
+  },
   "src/n64/libultra/io/pigetaccess.c": {
     "__osPiGetAccess": "0x80091710"
   },
@@ -733,6 +742,9 @@
   },
   "src/n64/libultra/io/spsetstatus.c": {
     "__osSpSetStatus": "0x80089490"
+  },
+  "src/n64/libultra/io/sptaskload.c": {
+    "osSpTaskLoad": "0x8008928c"
   },
   "src/n64/libultra/io/sptaskstartgo.c": {
     "osSpTaskStartGo": "0x8008941c"
@@ -1091,7 +1103,8 @@
     "GetResourceDecodedSize": "0x80061628",
     "GetResourceHandleAllocationSize": "0x800615fc",
     "GetResourceHandlePointer": "0x800615dc",
-    "GetResourceHeapFreeSpaceStatistics": "0x80061580"
+    "GetResourceHeapFreeSpaceStatistics": "0x80061580",
+    "LoadResourceIntoPermanentStorage": "0x80061860"
   },
   "src/n64/resourceinit.c": {
     "InitializeMovableResourceHeap": "0x80061128"

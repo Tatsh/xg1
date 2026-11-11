@@ -2,6 +2,7 @@
 #define XG1_N64_DRAFTS_RACERRESET_H
 
 #include "n64/impactinit.h"
+#include "n64/triangleparticles.h"
 #include "racerphysics.h"
 
 /**
@@ -48,13 +49,5 @@ s32 CreateRacerContactEffect(RacerPhysicsStateCandidate *racer);
  */
 struct RacerWeaponControllerCandidate *
 CreateRacerWeaponController(RacerPhysicsStateCandidate *racer);
-
-/**
- * Allocate the racer triangle-particle scene object and its particle storage.
- * @param racer Racer with readable model state and lifetime extending through the emitter.
- * @return Emitter pointer, or null when the scene-object allocation fails.
- * @ghidraAddress USA: 0x80100fa8
- */
-RacerTriangleParticleEmitter *CreateRacerTriangleParticlePool(RacerPhysicsStateCandidate *racer);
 
 #endif

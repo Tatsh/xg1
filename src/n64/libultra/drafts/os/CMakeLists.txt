@@ -1,0 +1,5 @@
+add_library(xg1_n64_libultra_drafts_os STATIC)
+target_link_libraries(xg1_n64_libultra_drafts_os PRIVATE xg1_options)
+set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_drafts_os)
+
+xg1_add_ido_sources(xg1_n64_libultra_drafts_os inserttimer.c)

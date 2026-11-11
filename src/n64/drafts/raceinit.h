@@ -23,6 +23,35 @@ enum {
     RACE_SESSION_DEMO_FOUR_VIEW_PERIOD = 6
 };
 
+/** Initial follow-camera settings observed in the USA ROM. */
+enum {
+    RACER_CAMERA_INITIAL_FAR_CLIP = 6000,    /*!< World-unit far clipping distance. */
+    RACER_CAMERA_INITIAL_FOG_START = 920,    /*!< Fog onset distance. */
+    RACER_CAMERA_INITIAL_FOG_PLANE = 1,      /*!< Initial fog plane selection. */
+    RACER_CAMERA_INITIAL_TURN_OPACITY = 255, /*!< Fully visible turn indicator. */
+    RACER_CAMERA_NO_TRACKED_FLASH = -1,      /*!< No tracked intermittent flash. */
+    RACER_CAMERA_RESET_FOLLOW = 1 /*!< Rebuild the follow-camera state on first update. */
+};
+
+/** Initial camera eye X coordinate. @ghidraAddress USA: 0x8004ba54 */
+extern const f32 g_flInitialRacerCameraEyeX;
+/** Initial camera eye Y coordinate. @ghidraAddress USA: 0x8004ba58 */
+extern const f32 g_flInitialRacerCameraEyeY;
+/** Initial camera eye Z coordinate. @ghidraAddress USA: 0x8004ba5c */
+extern const f32 g_flInitialRacerCameraEyeZ;
+/** Initial camera target Y coordinate. @ghidraAddress USA: 0x8004ba60 */
+extern const f32 g_flInitialRacerCameraTargetY;
+/** Initial camera target Z coordinate. @ghidraAddress USA: 0x8004ba64 */
+extern const f32 g_flInitialRacerCameraTargetZ;
+/** Initial camera up-vector Y component. @ghidraAddress USA: 0x8004ba68 */
+extern const f32 g_flInitialRacerCameraUpY;
+/** Large initial squared distance so no flash is selected. @ghidraAddress USA: 0x8004ba6c */
+extern const f32 g_flInitialRacerCameraFlashDistanceSquared;
+/** Initial path forward-vector Z component. @ghidraAddress USA: 0x8004ba70 */
+extern const f32 g_flInitialRacerCameraPathForwardZ;
+/** Initial path lateral-vector X component. @ghidraAddress USA: 0x8004ba74 */
+extern const f32 g_flInitialRacerCameraPathLateralX;
+
 /** Signed three-component placement extent or direction, interpreted by the scene kind. */
 typedef struct {
     s16 values[3]; /*!< Signed XYZ components, with kind-specific scale or direction meaning. */
@@ -99,7 +128,17 @@ void ResetIndexedObjectPointerCache(void);
  * @ghidraAddress USA: 0x8009f310
  */
 void LoadSceneObjectStream(const void *stream);
-/** @ghidraAddress USA: 0x8004eca0 */
+/** Initialise the racer view, fog, label state, and track-path probe.
+ * The eye starts at the ROM camera origin; the target and world-up vector
+ * retain their separately stored initial values. Attach the camera to the
+ * racer, clear all eight label slots, find the nearest path node, resolve
+ * path branches, then perform the first follow-camera update.
+ * @param camera Writable complete 0x1f0-byte race camera.
+ * @param racer Writable racer whose camera back-pointer is set.
+ * @pre Track path data and racer state are ready; path resolution may read
+ * the supplied initial eye position and writes the local up-vector scratch.
+ * @ghidraAddress USA: 0x8004eca0
+ */
 void InitializeRacerCamera(RaceViewportCameraCandidate *camera, RacerPhysicsStateCandidate *racer);
 /** @ghidraAddress USA: 0x8004e47c */
 void ConfigureSplitScreenViewports(void);

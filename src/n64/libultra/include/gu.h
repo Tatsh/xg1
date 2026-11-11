@@ -4,6 +4,16 @@
 #include "common/libultra/include/gu.h"
 #include "gbi.h"
 
+/** ROM degrees-to-radians multiplier, IEEE-754 value 0x3c8efa35.
+ * @ghidraAddress USA: 0x8004c868
+ */
+extern const f32 g_flGuRotateDegreesToRadiansConstant;
+
+/** Writable SDK degrees-to-radians multiplier refreshed by each guRotateF call.
+ * @ghidraAddress USA: 0x8015f398
+ */
+extern f32 g_flGuRotateDegreesToRadians;
+
 /** Layout constants for split RSP signed 16.16 matrices. */
 enum {
     GU_MTX_FRACTION_BITS = 16, /*!< Number of fractional bits per fixed-point matrix element. */

@@ -171,6 +171,7 @@ xg1_add_sn64_sources(xg1_n64
   trackselectionrender.c
   scenebillboard.c
   articulatedmounts.c
+  compoundmount.c
   pakdialogframe.c
   pakfilebackdrop.c
   nestedpakdialog.c

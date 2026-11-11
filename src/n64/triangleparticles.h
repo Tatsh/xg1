@@ -53,6 +53,26 @@ typedef s16 RacerTriangleRingPoint[2];
  */
 extern RacerTriangleRingPoint g_awRacerTriangleParticleRing[RACER_TRIANGLE_RING_POINTS];
 
+/** Initial downward acceleration of each particle, minus 0.7 world units per tick squared.
+ * @ghidraAddress USA: 0x8009f108
+ */
+extern const f32 g_flRacerTriangleParticleInitialVerticalAcceleration;
+
+/** Advance lifetimes, motion, and the emitter's racer-relative origin.
+ * @param emitter Writable scene emitter.
+ * @param previous Unused previous scene object supplied by scene traversal.
+ * @ghidraAddress USA: 0x80101134
+ */
+void UpdateRacerTriangleParticles(RacerTriangleParticleEmitter *emitter, SceneObject *previous);
+
+/** Allocate a racer triangle-particle emitter and initialize its shared trigonometric ring.
+ * @param racer Racer whose position initializes the emitter and whose later state it follows.
+ * @return New emitter, or null when allocation fails.
+ * @pre Scene allocation and sine/cosine services are initialized.
+ * @ghidraAddress USA: 0x80100fa8
+ */
+RacerTriangleParticleEmitter *CreateRacerTriangleParticlePool(RacerPhysicsStateCandidate *racer);
+
 /** Material and 32-by-32 intensity texture setup for primitive-coloured triangle particles.
  * @ghidraAddress USA: 0x8010e1d8
  */

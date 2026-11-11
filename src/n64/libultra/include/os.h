@@ -124,23 +124,32 @@ struct OSMesgQueue {
     OSMesg *msg;
 };
 
+/** OS timer linked into the delta-ordered timer queue. */
 typedef struct OSTimer {
-    struct OSTimer *next;
-    struct OSTimer *prev;
-    OSTime interval;
-    OSTime value;
-    OSMesgQueue *mq;
-    OSMesg msg;
+    struct OSTimer *next; /*!< Next timer, or the list sentinel. */
+    struct OSTimer *prev; /*!< Previous timer, or the list sentinel. */
+    OSTime interval;      /*!< Repeat interval in counter ticks; zero selects a one-shot timer. */
+    OSTime value;         /*!< Ticks remaining after the preceding timer expires. */
+    OSMesgQueue *mq;      /*!< Queue receiving the expiration message. */
+    OSMesg msg;           /*!< Message posted when the timer expires. */
 } OSTimer;
 
 /** @ghidraAddress USA: 0x8008ac50 */
 s32 osSetTimer(
     OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *queue, OSMesg message);
 
-/** @ghidraAddress USA: 0x8007fd38 */
+/** Insert a timer into the delta-ordered OS timer queue under interrupt exclusion.
+ * Subtract earlier timer delays from the inserted timer and the inserted delay from its successor.
+ * @param timer Initialised timer whose value is its delay from the current time.
+ * @return The timer's delay after insertion, relative to its predecessor.
+ * @pre The timer is not linked into another queue; timer services are initialised.
+ * @ghidraAddress USA: 0x8007fd38
+ */
 OSTime __osInsertTimer(OSTimer *timer);
 
-/** @ghidraAddress USA: 0x8009a618 */
+/** Circular timer-list sentinel; the first timer is its next member.
+ * @ghidraAddress USA: 0x8009a618
+ */
 extern OSTimer *g_pTimerListSentinel;
 
 /** @ghidraAddress USA: 0x8015f634 */
@@ -167,6 +176,10 @@ void osSetEventMesg(OSEvent event, OSMesgQueue *queue, OSMesg message);
 
 /** Signal-processor task completion event. */
 #define OS_EVENT_SP 4
+/** Video-interface retrace event. */
+#define OS_EVENT_VI 7
+/** CPU counter/timer interrupt event. */
+#define OS_EVENT_COUNTER 3
 /** Serial-interface DMA completion event. */
 #define OS_EVENT_SI 5
 /** Audio-interface DMA completion event. */
@@ -227,11 +240,29 @@ u32 osSetIntMask(u32 mask);
  */
 extern u32 g_dwOsGlobalInterruptMask;
 
-/** @ghidraAddress USA: 0x8007efb0 */
+/** Disable CPU interrupts using the primary SDK implementation.
+ * @return The previous interrupt-enable bit.
+ * @ghidraAddress USA: 0x800750d0
+ */
 u32 __osDisableInt(void);
 
-/** @ghidraAddress USA: 0x8007efd0 */
+/** Restore the previous interrupt-enable bit using the primary SDK implementation.
+ * @param mask The bit returned by __osDisableInt.
+ * @ghidraAddress USA: 0x80075108
+ */
 void __osRestoreInt(u32 mask);
+
+/** Disable CPU interrupts using the second embedded SDK implementation.
+ * @return The previous interrupt-enable bit.
+ * @ghidraAddress USA: 0x8007efb0
+ */
+u32 __osDisableInt_8007EFB0(void);
+
+/** Restore the previous interrupt-enable bit using the second embedded SDK implementation.
+ * @param mask The bit returned by __osDisableInt_8007EFB0.
+ * @ghidraAddress USA: 0x8007efd0
+ */
+void __osRestoreInt_8007EFD0(u32 mask);
 
 /** @ghidraAddress USA: 0x8007f220 */
 u32 osGetCount(void);

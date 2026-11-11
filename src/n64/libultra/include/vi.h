@@ -9,6 +9,54 @@ enum {
     VI_MANAGER_TIMER_MESSAGE = 14    /*!< Counter/timer interrupt message. */
 };
 
+/** VI manager startup constants recovered from its thread and queue setup. */
+enum {
+    VI_MANAGER_EVENT_MESSAGE_CAPACITY = 5, /*!< Number of pending VI or counter messages. */
+    VI_MANAGER_THREAD_ID = 0,              /*!< Thread identifier passed to osCreateThread. */
+    VI_MANAGER_THREAD_STACK_BYTES = 4096,  /*!< Allocated VI manager thread stack size. */
+    VI_MANAGER_PRIORITY_UNCHANGED = -1     /*!< No previous priority to restore. */
+};
+
+/** VI manager state used by the retrace thread.
+ * @ghidraAddress USA: 0x8009a918
+ */
+extern OSDevMgr g_adViDeviceManager;
+
+/** Queue receiving retrace and counter events.
+ * @ghidraAddress USA: 0x80160838
+ */
+extern OSMesgQueue g_adViManagerEventQueue;
+
+/** Five slots backing the VI manager event queue.
+ * @ghidraAddress USA: 0x80160850
+ */
+extern OSMesg g_apViManagerEventMessages[VI_MANAGER_EVENT_MESSAGE_CAPACITY];
+
+/** Retrace event delivered to the VI manager thread.
+ * @ghidraAddress USA: 0x80160868
+ */
+extern OSIoMesg g_adViRetraceEventMessage;
+
+/** Counter event delivered to the VI manager thread.
+ * @ghidraAddress USA: 0x80160880
+ */
+extern OSIoMesg g_adViCounterEventMessage;
+
+/** Thread running the VI manager event loop.
+ * @ghidraAddress USA: 0x8015f688
+ */
+extern OSThread g_adViManagerThread;
+
+/** Four-KiB stack for the VI manager thread.
+ * @ghidraAddress USA: 0x8015f838
+ */
+extern u8 g_abViManagerThreadStack[VI_MANAGER_THREAD_STACK_BYTES];
+
+/** Initialise the two VI contexts and initial video mode.
+ * @ghidraAddress USA: 0x800899a0
+ */
+void __osViInit(void);
+
 /** Remaining retraces before the current VI context event is sent.
  * @ghidraAddress USA: 0x80160898
  */

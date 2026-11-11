@@ -98,6 +98,18 @@ extern u16 g_wPakDialogBackgroundResourceHandle;
 /** @ghidraAddress USA: 0x80073bc4 */
 void ReleaseControllerPakDialogScreen(void *context);
 
+/** Advance dialog input and opacity, then close the finished nested request.
+ * Controller activity resets the timeout counter. A no-storage message chooses its
+ * second response automatically after 901 idle updates. Selection starts the fade out;
+ * reaching zero pops the request and restores the Pak operation screen.
+ * @param inputs Controller records indexed by the active frontend port.
+ * @param active Nonzero permits button selection and the idle timeout response.
+ * @pre The current request index and active controller port address valid records.
+ * The button list and frontend screen services are initialized.
+ * @ghidraAddress USA: 0x80073c00
+ */
+void UpdateControllerPakDialogScreen(MenuControllerInput *inputs, s32 active);
+
 /** @ghidraAddress USA: 0x800976b8 */
 extern MenuEntry g_adPakFileManagerFileRowDescriptors[];
 
