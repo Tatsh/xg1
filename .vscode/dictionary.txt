@@ -676,6 +676,7 @@ rmzcs
 rodata
 romdma
 romdmabuffered
+romdmaunaligned
 rosterentry
 rotatef
 rotaterpy

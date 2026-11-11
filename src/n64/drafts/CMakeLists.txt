@@ -141,6 +141,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   racedifficultyitem.c
   fontbatchqueue.c
   romdmabuffered.c
+  romdmaunaligned.c
   audiosnapshot.c
   trackpickupspawn.c
   resultsrow.c

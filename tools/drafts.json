@@ -949,6 +949,11 @@
     "function": "ReadRomWithDoubleBufferedDma",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/romdmaunaligned.c": {
+    "address": "0x8004d1a8",
+    "function": "ReadUnalignedRomDmaBlocking",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/rotatingbeamupdate.c": {
     "address": "0x800fc14c",
     "function": "UpdateRotatingCollisionBeam",
