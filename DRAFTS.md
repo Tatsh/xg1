@@ -33,10 +33,11 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [InterpolateTrackAmbientColorAtPosition](src/n64/drafts/ambientcolor.c)               | `0x800a1d9c` | 99.86%              | 1116           | 1116           | No          |
 | [RenderAnimatedDirectionalTexturedQuad](src/n64/drafts/animateddirectionalquad.c)     | `0x800f8390` | 100.00%             | 656            | 656            | Yes         |
 | [CreateSceneAnimationBoundObject](src/n64/drafts/animationbound.c)                    | `0x800f8770` | 99.34%              | 728            | 728            | No          |
-| [AssignSceneAnimationSlot](src/n64/drafts/animationslotassign.c)                      | `0x800f6148` | 89.58%              | 380            | 380            | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                         | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [UpdateAndDrawSceneAnimationSlots](src/n64/drafts/animationframe.c)                   | `0x800f7254` | 85.14%              | 436            | 436            | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)                  | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
+| [AssignSceneAnimationSlot](src/n64/drafts/animationslotassign.c)                      | `0x800f6148` | 89.58%              | 380            | 380            | No          |
+| [AdvanceSceneAnimationState](src/n64/drafts/animationstateadvance.c)                  | `0x800f669c` | 93.21%              | 380            | 372            | No          |
 | [RenderAreaExplosionWithDebris](src/n64/drafts/areaexplosion.c)                       | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
 | [CreateAreaExplosionWithDebris](src/n64/drafts/areaexplosioncreate.c)                 | `0x800b6a90` | 95.02%              | 856            | 848            | No          |
 | [UpdateAreaExplosionWithDebris](src/n64/drafts/areaexplosionupdate.c)                 | `0x800b6de8` | 85.41%              | 1304           | 1272           | No          |

@@ -1,4 +1,5 @@
 PROVIDE(g_szLapTimePopupFormat = 0x8009caa8);
+PROVIDE(g_flSceneAnimationFrameFractionUnit = 0x8009eb50);
 PROVIDE(g_dwLastQueuedGlyphColor = 0x8015c8e4);
 PROVIDE(g_nLastQueuedGlyphColorIndex = 0x8015c8e8);
 PROVIDE(g_wNextQueuedTextGlyphIndex = 0x8015c8f4);

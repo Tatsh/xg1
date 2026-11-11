@@ -20,7 +20,21 @@ struct SceneAnimationState {
 
 enum { SCENE_ANIMATION_REBUILD_SLOTS = 1 };
 
-/** @ghidraAddress USA: 0x800f669c */
+/** One full frame of fractional animation progress.
+ * @ghidraAddress USA: 0x8009eb50
+ */
+extern const f32 g_flSceneAnimationFrameFractionUnit;
+
+/** Advance playback, sound keys, and position interpolation for all 24 slots.
+ * Advance only while the current frame precedes the final frame. A fractional sum at or above
+ * one increments the integer frame once and resets the fraction to zero. Active slots dispatch
+ * their current scalar-key sound only at an exact frame boundary, then interpolate toward the
+ * next frame clamped to the final frame. Inactive assigned slots increment their idle counter.
+ * @param state Writable animation owner prefix with twenty-four complete slots following it.
+ * @param frames Fractional frames to add; the original routine does not clamp this argument.
+ * @pre The owner contains all slots and their referenced key arrays, and frameCount is positive.
+ * @ghidraAddress USA: 0x800f669c
+ */
 void AdvanceSceneAnimationState(SceneAnimationState *state, f32 frames);
 
 /** @ghidraAddress USA: 0x800f6558 */
