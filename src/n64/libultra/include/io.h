@@ -428,6 +428,23 @@ s32 __osSpRawStartDma(s32 direction, u32 spAddress, void *dramAddress, u32 size)
 #define AI_STATUS_REG (*(volatile u32 *)0xA450000C)
 #define AI_DRAM_ADDR_REG (*(volatile u32 *)0xA4500000)
 #define AI_LEN_REG (*(volatile u32 *)0xA4500004)
+/** Uncached AI sample-rate divider register. */
+#define AI_DACRATE_REG (*(volatile u32 *)0xA4500010)
+/** Uncached AI bit-rate divider register. */
+#define AI_BITRATE_REG (*(volatile u32 *)0xA4500014)
+/** Uncached AI DMA control register. */
+#define AI_CONTROL_REG (*(volatile u32 *)0xA4500008)
+
+/** Audio-interface divider and DMA configuration limits. */
+enum {
+    AI_MIN_DAC_RATE = 132,    /*!< Smallest accepted sample-rate divider. */
+    AI_BIT_RATE_DIVISOR = 66, /*!< DAC cycles per bit-rate divider step. */
+    AI_MAX_BIT_RATE = 16,     /*!< Largest accepted bit-rate divider. */
+    AI_CONTROL_DMA_ON = 1     /*!< Enable AI DMA. */
+};
+
+/** Bias used when rounding the floating sample-rate divider. */
+#define AI_DAC_ROUNDING_BIAS 0.5f
 
 /** @ghidraAddress USA: 0x8009a908 */
 extern u8 g_bAiDmaAddressAdjustmentPending;

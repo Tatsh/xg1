@@ -87,6 +87,7 @@ void alBnkfNew(ALBankFile *file, u32 sampleRomAddress);
  * Configure AI divisors using the video clock and requested frequency.
  * @param frequency Requested frequency in hertz; unsupported divisors fail.
  * @return Actual output frequency in hertz, or -1 for an unsupported divisor.
+ * @pre frequency is nonzero; the original routine divides by the requested value.
  * @ghidraAddress USA: 0x80088f30
  */
 s32 osAiSetFrequency(u32 frequency);

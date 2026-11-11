@@ -592,6 +592,9 @@
   "src/n64/libultra/io/aidevicebusy.c": {
     "__osAiDeviceBusy": "0x80089140"
   },
+  "src/n64/libultra/io/aisetfreq.c": {
+    "osAiSetFrequency": "0x80088f30"
+  },
   "src/n64/libultra/io/aisetnextbuf.c": {
     "osAiSetNextBuffer": "0x80089090"
   },

@@ -8,6 +8,7 @@ addrs
 addu
 adpcm
 aidevicebusy
+aisetfreq
 aisetnextbuf
 aladpc
 aladpcm
@@ -147,6 +148,7 @@ ctype
 culldl
 cutoff
 cycletype
+dacrate
 datacrc
 datasyms
 dbibi
