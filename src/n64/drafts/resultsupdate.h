@@ -55,8 +55,6 @@ extern MenuScreenDescriptor g_sTournamentResultsScreen;
 extern MenuScreenDescriptor g_sResultOutcomePresentationScreen;
 /** @ghidraAddress USA: 0x8010b6b8 */
 extern MenuScreenDescriptor g_sScenePlaylistPresentationScreen;
-/** @ghidraAddress USA: 0x800976a4 */
-extern MenuScreenDescriptor g_sControllerPakFileManagerScreen;
 
 /** Advance the post-race Pak save and accessory warning sequence.
  * Wait while the Pak-operation screen is present. Stage zero waits for name entry to close,

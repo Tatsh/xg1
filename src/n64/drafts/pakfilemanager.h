@@ -25,6 +25,11 @@ enum {
  */
 extern ControllerPakOperationState g_adControllerPakOperationState;
 
+/** Frontend descriptor that opens and runs the nested Controller Pak file manager.
+ * @ghidraAddress USA: 0x800976a4
+ */
+extern MenuScreenDescriptor g_sControllerPakFileManagerScreen;
+
 /** Panel opacity, clamped to zero through 255 each update.
  * @ghidraAddress USA: 0x80097a94
  */

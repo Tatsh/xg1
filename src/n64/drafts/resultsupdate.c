@@ -1,4 +1,6 @@
-#include "resultsupdate.h"
+#include "n64/drafts/resultsupdate.h"
+
+#include "n64/drafts/pakfilemanager.h"
 
 void UpdatePostRaceResultsScreen(MenuControllerInput *input, s32 active) {
     s32 update = active;
