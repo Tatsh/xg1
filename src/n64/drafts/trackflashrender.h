@@ -23,10 +23,20 @@ typedef struct {
 
 /** Alpha components and the absent selected-flash sentinel. */
 enum {
-    TRACK_FLASH_COLOR_MAXIMUM = 255,  /*!< Full primitive RGB and blue environment component. */
-    TRACK_FLASH_NONE = -1,            /*!< Camera has no selected intermittent flash. */
+    TRACK_FLASH_RECORD_BYTES = 32,       /*!< Scene-stream advance after a flash placement. */
+    TRACK_FLASH_CREATE_PLAYER_LIMIT = 2, /*!< Suppress flashes for two or more local players. */
+    TRACK_FLASH_COLOR_MAXIMUM = 255,     /*!< Full primitive RGB and blue environment component. */
+    TRACK_FLASH_NONE = -1,               /*!< Camera has no selected intermittent flash. */
     TRACK_FLASH_DISPLAY_COMMANDS = 25 /*!< Original material/quad list including its terminator. */
 };
+
+/** Initial timer value before a flash has appeared. */
+#define TRACK_FLASH_UNSEEN_TICK (-65536)
+
+/** Sequence assigned to each successfully allocated intermittent flash.
+ * @ghidraAddress USA: 0x8010e1d0
+ */
+extern s32 g_nTrackFlashCreationSequence;
 
 /** Double multiplier applied to the squared single-precision far clip distance.
  * @ghidraAddress USA: 0x8009f0f8

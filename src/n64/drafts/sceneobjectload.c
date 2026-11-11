@@ -54,7 +54,7 @@ void LoadSceneObjectStream(const void *stream) {
             cursor += LoadSceneLensFlareSource(cursor, LENS_FLARE_HALO_WITH_GHOSTS, 0, 0);
             break;
         case SCENE_STREAM_TRACK_FLASH:
-            cursor += CreateIntermittentTrackFlash(cursor);
+            cursor += CreateIntermittentTrackFlash((const RaceMarkerSceneRecordCandidate *)cursor);
             break;
         case SCENE_STREAM_BILLBOARD:
             cursor +=

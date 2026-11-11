@@ -70,13 +70,17 @@ void InitializeReusableTrackPickupPool(void);
  * @ghidraAddress USA: 0x800a5138
  */
 s32 LoadRacerStartPosition(const void *record);
-/** Create an intermittent track flash from its placement.
- * @param record Readable complete flash placement.
- * @return Byte advance supplied to the stream dispatcher.
- * @pre Scene allocation and track path services are initialised.
+/** Create an intermittent track flash from a scene placement.
+ * Suppress allocation for two or more local players. Otherwise allocate an eighty-byte object,
+ * install its callbacks, increment the flash identifier, resolve the negated path up-vector,
+ * and clear the pulse state. Allocation failure still consumes the placement.
+ * @param record Readable complete flash placement, preserved across helper calls.
+ * @return Always TRACK_FLASH_RECORD_BYTES.
+ * @pre Scene allocation and track path services are initialised. The record and allocation do
+ * not overlap, and the path resolver returns a finite up-vector.
  * @ghidraAddress USA: 0x80100920
  */
-s32 CreateIntermittentTrackFlash(const void *record);
+s32 CreateIntermittentTrackFlash(const RaceMarkerSceneRecordCandidate *record);
 /**
  * Allocate and initialise a 164-byte oriented spinning effect from a scene placement.
  * Install update and render callbacks, enable the low two render flags, convert the signed

@@ -1115,6 +1115,7 @@ PROVIDE(g_flTrackPortalInitialOpeningWeight = 0x8009dde0);
 PROVIDE(g_dTrackFlashSquaredClipScale = 0x8009f0f8);
 PROVIDE(g_flTrackFlashNoDistance = 0x8009f104);
 PROVIDE(g_adIntermittentTrackFlashDisplayList = 0x8010e108);
+PROVIDE(g_nTrackFlashCreationSequence = 0x8010e1d0);
 PROVIDE(osPfsInitPak = 0x8008eac0);
 PROVIDE(osPfsRepairId = 0x8008f790);
 PROVIDE(VerifyControllerPakFileReadWrite = 0x80071928);
