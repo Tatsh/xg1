@@ -13,6 +13,8 @@ if(CMAKE_CROSSCOMPILING)
     COMPILE_OPTIONS "-ffast-math;-fno-schedule-insns")
   set_source_files_properties(racerimpactframe.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(audiosubmit.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
+  set_source_files_properties(pakpoll.c PROPERTIES
+    COMPILE_OPTIONS "-fno-force-addr;-fno-strength-reduce")
   set_source_files_properties(beamemittercreate.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(lzssresourceload.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(lzhufresourceload.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
@@ -299,6 +301,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   pickupqueue.c
   pathresolve.c
   pakdispatcher.c
+  pakpoll.c
   postracesave.c
   playlistentry.c
   playlistrender.c

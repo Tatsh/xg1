@@ -115,8 +115,20 @@ extern MenuControllerInput g_adFrontendControllerInputs[CONTROLLER_PORT_COUNT];
  */
 void ProcessControllerPakOperations(void *screen);
 
-/** Refresh accessory status and complete the request.
- * @param inputs Four frontend controller records.
+/** Controller status changes and identification mode for a polling request. */
+enum {
+    PAK_POLL_PORT_PRESENT_BIT = 1, /*!< Bit selected after shifting the port-presence mask. */
+    PAK_POLL_STATUS_CHANGED = 2,   /*!< Query-status bit requiring accessory identification. */
+    PAK_POLL_WARN_ON_FAILURE = 1   /*!< Show the helper's storage failure warning. */
+};
+
+/** Refresh all four controller statuses and complete the current Pak request.
+ * Write back and invalidate the shared status array around the SI query. Query the
+ * accessory-presence mask, then reidentify plugged, connected ports whose status
+ * changed or whose stored accessory type is below ready. A failed presence query
+ * skips identification but still pops one operation from the request stack.
+ * @param inputs Four frontend controller records with thirty-six-byte stride.
+ * @pre The serial queue and controller statuses are initialised; callers own the SI bus.
  * @ghidraAddress USA: 0x800721c0
  */
 void PollControllerPakPortStatus(MenuControllerInput *inputs);

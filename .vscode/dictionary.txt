@@ -521,6 +521,7 @@ pakfilemanagerrender
 pakfilerow
 paklist
 pakoperationui
+pakpoll
 pakport
 pakread
 paks
