@@ -27,6 +27,7 @@ animationlighting
 animationmodel
 animationorientation
 animationposition
+animationslotassign
 animationtransform
 apfn
 areaexplosion

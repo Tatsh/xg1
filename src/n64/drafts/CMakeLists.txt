@@ -147,6 +147,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   pakdelete.c
   pakerror.c
   animationbound.c
+  animationslotassign.c
   animateddirectionalquad.c
   menuquadxy.c
   menuquadxz.c
