@@ -79,6 +79,7 @@ busparam
 busses
 bytewideformat
 cartridgemonitor
+cartridgetransferinit
 cartrominit
 ccmux
 centered

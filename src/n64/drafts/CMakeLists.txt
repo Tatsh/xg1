@@ -142,6 +142,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   fontbatchqueue.c
   romdmabuffered.c
   romdmaunaligned.c
+  cartridgetransferinit.c
   audiosnapshot.c
   trackpickupspawn.c
   resultsrow.c
