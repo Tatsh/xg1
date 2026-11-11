@@ -1123,6 +1123,9 @@
   "src/n64/racerflash.c": {
     "SetRacerScreenFlash": "0x800f4820"
   },
+  "src/n64/racerhealthtext.c": {
+    "DrawRacerHealthText": "0x800c18b4"
+  },
   "src/n64/racermodel.c": {
     "AttachPrimaryRacerModel_8004E340": "0x8004e340",
     "AttachPrimaryRacerModel_8004E3B0": "0x8004e3b0",

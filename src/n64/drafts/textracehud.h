@@ -56,7 +56,8 @@ enum {
     TEXT_HUD_PULSE_FRACTION_SHIFT = 8,
     TEXT_HUD_POSITION_FONT_MAXIMUM = 16,
     TEXT_HUD_POSITION_FONT_MINIMUM = 10,
-    TEXT_HUD_OPAQUE = 255
+    TEXT_HUD_OPAQUE = 255,
+    TEXT_HUD_HEALTH_VALUE_X_OFFSET = 12 /*!< Horizontal gap between health label and value. */
 };
 
 #define TEXT_HUD_SHAKE_SCALE (1.0 / 15.0)
@@ -81,6 +82,14 @@ extern u16 g_awHudLapRecordText[];
 extern const char g_szHudScoreFormat[];
 /** @ghidraAddress USA: 0x8009cb70 */
 extern const char g_szHudAsciiTextFormat[];
+/** Health label rendered beside its numeric value.
+ * @ghidraAddress USA: 0x8009cb80
+ */
+extern const char g_szHudHealthLabel[];
+/** Health-to-palette scale.
+ * @ghidraAddress USA: 0x8009cb88
+ */
+extern const f64 g_dHudHealthPaletteScale;
 /** @ghidraAddress USA: 0x8009cba8 */
 extern const char g_szHudLapTextFormat[];
 /** @ghidraAddress USA: 0x8009cbb0 */

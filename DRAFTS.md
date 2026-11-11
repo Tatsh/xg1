@@ -173,9 +173,9 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateTrackGuidedProjectileFormation](src/n64/drafts/projectileformation.c)          | `0x800c49e0` | 96.59%              | 996            | 976            | No          |
 | [RenderRacerWeaponProjectile](src/n64/drafts/projectilerender.c)                      | `0x800c5f9c` | 97.57%              | 2256           | 2268           | No          |
 | [ConfigureRaceModeAndEntrants](src/n64/drafts/raceconfiguration.c)                    | `0x80068360` | 94.74%              | 2332           | 2312           | No          |
-| [InitializeRaceEntrantRoster](src/n64/drafts/raceentrantroster.c)                     | `0x8006916c` | 98.71%              | 356            | 360            | No          |
 | [DrawRaceStartCountdown](src/n64/drafts/racecountdown.c)                              | `0x800bcd5c` | 93.31%              | 732            | 720            | No          |
 | [HandleRaceDifficultyMenuItem](src/n64/drafts/racedifficultyitem.c)                   | `0x800df418` | 97.89%              | 568            | 568            | No          |
+| [InitializeRaceEntrantRoster](src/n64/drafts/raceentrantroster.c)                     | `0x8006916c` | 98.71%              | 356            | 360            | No          |
 | [RenderRaceHudForViewportLayout](src/n64/drafts/racehud.c)                            | `0x8006dc64` | 94.47%              | 5388           | 5308           | No          |
 | [InitializeRaceSession](src/n64/drafts/raceinit.c)                                    | `0x80051c28` | 91.20%              | 2240           | 2216           | No          |
 | [PrepareRaceInterfaceTextAndCheats](src/n64/drafts/raceinterface.c)                   | `0x8005bdd0` | 98.63%              | 728            | 728            | No          |
@@ -186,6 +186,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRacerImpactAndAreaField](src/n64/drafts/racerimpact.c)                         | `0x800b3b44` | 99.78%              | 2196           | 2196           | No          |
 | [InitializeRacerImpactFrame](src/n64/drafts/racerimpactframe.c)                       | `0x800b3694` | 93.72%              | 468            | 468            | No          |
 | [RenderRacerImpactAndAreaField](src/n64/drafts/racerimpactrender.c)                   | `0x800b43d8` | 97.00%              | 1704           | 1688           | No          |
+| [DrawRacerHealthText](src/n64/drafts/racerhealthtext.c)                               | `0x800c18b4` | 100.00%             | 356            | 356            | Yes         |
 | [RenderProjectedRacerLabels](src/n64/drafts/racerlabels.c)                            | `0x8006ab30` | 90.68%              | 1620           | 1656           | No          |
 | [InitializeRacerAheadAlongTrackPath](src/n64/drafts/racerpathplacement.c)             | `0x800a6dc0` | 90.54%              | 996            | 1012           | No          |
 | [UpdateRacerPhysicsAndControl](src/n64/drafts/racerphysics.c)                         | `0x800a71a4` | 90.23%              | 15888          | 15956          | No          |

@@ -190,6 +190,7 @@ xg1_add_sn64_sources(xg1_n64
   menuquadbatch.c
   speedometer.c
   healthgauge.c
+  racerhealthtext.c
   energygauge.c
   expandingflash.c
   racemoderender.c

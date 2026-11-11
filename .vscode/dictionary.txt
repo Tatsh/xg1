@@ -621,6 +621,7 @@ racercheatbillboard
 racerdetach
 raceresults
 racerflash
+racerhealthtext
 racerimpact
 racerimpactframe
 racerimpactrender
