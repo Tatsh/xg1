@@ -547,6 +547,7 @@ playlistsound
 playlistupdate
 pointlight
 pointlights
+pointoscillator
 polef
 pooledshots
 pooledshotupdate

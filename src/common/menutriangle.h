@@ -3,14 +3,31 @@
 
 #include "common/libultra/include/ultratypes.h"
 
+/** Oscillator dimensions and wave positions. */
+enum {
+    PROCEDURAL_POINT_AXIS_COUNT = 2, /*!< Horizontal and vertical axes. */
+    PROCEDURAL_POINT_WAVE_COUNT = 2, /*!< Two phase components per axis. */
+    PROCEDURAL_POINT_WAVE_FIRST = 0, /*!< First phase component. */
+    PROCEDURAL_POINT_WAVE_SECOND = 1 /*!< Second phase component. */
+};
+
 /** Two-axis oscillator with two phase and modulation components per axis. */
 typedef struct {
-    f32 position[2];           /*!< Current horizontal and vertical displacement. */
-    f32 phase[2][2];           /*!< Wave phases for each axis and component. */
-    f32 modulationPhase[2][2]; /*!< Phases modulating the wave increments. */
-    f32 modulationRate[2][2];  /*!< Per-component modulation phase increments. */
-    f32 speed;                 /*!< Speed multiplier supplied at initialisation. */
+    f32 position[PROCEDURAL_POINT_AXIS_COUNT]; /*!< Current horizontal and vertical displacement. */
+    f32 phase[PROCEDURAL_POINT_AXIS_COUNT]
+             [PROCEDURAL_POINT_WAVE_COUNT]; /*!< Wave phases for each axis and component. */
+    f32 modulationPhase[PROCEDURAL_POINT_AXIS_COUNT]
+                       [PROCEDURAL_POINT_WAVE_COUNT]; /*!< Phases modulating wave increments. */
+    f32 modulationRate[PROCEDURAL_POINT_AXIS_COUNT]
+                      [PROCEDURAL_POINT_WAVE_COUNT]; /*!< Modulation phase increments. */
+    f32 speed; /*!< Speed multiplier supplied at initialisation. */
 } ProceduralPointOscillator;
+
+/** Advance both wave axes and their modulation phases by one tick.
+ * @param point Writable initialised oscillator.
+ * @ghidraAddress USA: 0x800f0874
+ */
+void AdvanceProceduralPointOscillator(ProceduralPointOscillator *point);
 
 /** Oscillating triangle centre, three vertex offsets, and cyclic colour phase. */
 typedef struct {

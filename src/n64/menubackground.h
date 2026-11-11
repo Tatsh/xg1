@@ -85,13 +85,6 @@ void InitializeProceduralMenuBackground(
  */
 void InitializeProceduralPointOscillator(ProceduralPointOscillator *point, f32 speed);
 
-/**
- * Advance the wave and modulation phases and calculate the current displacement.
- * @param point Writable initialised oscillator.
- * @ghidraAddress USA: 0x800f0874
- */
-void AdvanceProceduralPointOscillator(ProceduralPointOscillator *point);
-
 /** Advance six plasma phases and the three animated menu triangles.
  * Each phase receives a fresh byte of random increment. Triangle oscillators advance in centre,
  * then vertex order; colour phases wrap after ANIMATED_TRIANGLE_COLOR_PERIOD ticks.
