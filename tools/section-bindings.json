@@ -95,6 +95,12 @@
       "size": 8
     }
   },
+  "src/n64/spinningmesh.c": {
+    ".rdata": {
+      "address": "0x8009edb8",
+      "size": 24
+    }
+  },
   "src/n64/swaypropcreate.c": {
     ".rdata": {
       "address": "0x8009f1f0",

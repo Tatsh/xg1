@@ -811,6 +811,7 @@ spinningblastupdate
 spinningeffect
 spinningeffectload
 spinningeffectrender
+spinningmesh
 splitscreen
 sprawdma
 spreadvolley

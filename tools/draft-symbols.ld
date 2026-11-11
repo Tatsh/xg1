@@ -733,7 +733,6 @@ PROVIDE(g_adVehiclePreviewScanVertices = 0x8010d088);
 PROVIDE(g_adVehiclePreviewScanPlanes = 0x8010d108);
 PROVIDE(g_adVehiclePreviewTexturedScanVertices = 0x8010d128);
 PROVIDE(g_adVehiclePreviewTexturedScanPlane = 0x8010d168);
-PROVIDE(g_adViewportRotatingModel = 0x80153678);
 PROVIDE(g_dViewportModelRotationScale = 0x8004c448);
 PROVIDE(g_flViewportRotatingModelScale = 0x8004c450);
 PROVIDE(g_flViewportDepthTextureScale = 0x8004c454);

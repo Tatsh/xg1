@@ -195,6 +195,7 @@ xg1_add_sn64_sources(xg1_n64
   palettedrectangle.c
   swaypropcreate.c
   scrollingquadpair.c
+  spinningmesh.c
   playlistinit.c
   chaseformationinit.c
   litparticleupdate.c

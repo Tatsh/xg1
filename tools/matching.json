@@ -1228,6 +1228,9 @@
   "src/n64/spinningeffect.c": {
     "AdvanceSpinningTrackEffect": "0x8010401c"
   },
+  "src/n64/spinningmesh.c": {
+    "RenderSceneAnimationSpinningMesh": "0x800fa20c"
+  },
   "src/n64/splitscreen.c": {
     "ConfigureSplitScreenViewports": "0x8004e47c"
   },

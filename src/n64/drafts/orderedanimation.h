@@ -8,6 +8,7 @@
 #include "n64/layeredimage.h"
 #include "n64/multipartmodel.h"
 #include "n64/scrollingmesh.h"
+#include "n64/spinningmesh.h"
 
 /** Sorted slot groups and deferred presentation selections used by animation rendering. */
 enum {
@@ -66,11 +67,6 @@ void RenderOrderedSceneAnimationSlots(SceneAnimationRenderState *state,
  * @ghidraAddress USA: 0x800f963c
  */
 void UpdateSceneAnimationLight(SceneAnimationSlot *slot);
-/** Render a spinning-mesh slot through the active animation graphics state.
- * @param slot Writable complete kind-22 slot with valid bound mesh resources.
- * @ghidraAddress USA: 0x800fa20c
- */
-void RenderSceneAnimationSpinningMesh(SceneAnimationSlot *slot);
 /** Render one animated camera-facing billboard in scene coordinates.
  * Negate and reorder the slot position into the bound billboard, copy the first two scale
  * components and RGB, catch up scene updates to the simulation tick, and render in the

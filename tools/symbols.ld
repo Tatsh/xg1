@@ -938,6 +938,7 @@ g_adRaceGraphicsRspSetup = 0x800973d0;
 g_adRaceGraphicsRdpSetup = 0x80097148;
 g_awRaceDepthBuffer = 0x803da400;
 g_adSceneAnimationScrollingMeshDisplayList = 0x8010dc70;
+g_adViewportRotatingModel = 0x80153678;
 PROVIDE(g_adExpandingRacerFlashMaterial = 0x8010d8d0);
 PROVIDE(g_adExpandingRacerFlashGeometry = 0x801156b0);
 g_pSceneAnimationLayeredAtlas = 0x8017ac44;
