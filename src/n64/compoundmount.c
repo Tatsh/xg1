@@ -1,9 +1,45 @@
 #include "common/drafts/orientationmatrix.h"
 #include "common/matrix.h"
+#include "n64/drafts/weaponcontrols.h"
 #include "n64/drafts/weaponrender_types.h"
 #include "n64/drafts/weaponupdate.h"
 #include "n64/matrix.h"
 #include "n64/weaponcontroller.h"
+
+void UpdateHalfScaleWeaponMount(RacerWeaponControllerCandidate *controller) {
+    RacerState *racer = controller->racer;
+    f32 point[3];
+    f32 transformed[3];
+    f32 scale[4][4];
+    f32 orientation[4][4];
+    f32 transform[4][4];
+    f32 scaleFactor;
+
+    CalculateWeaponAttachmentDisplacement(&controller->renderable.scene);
+    controller->renderable.position[0] += racer->chassisEndpoints[1][0];
+    controller->renderable.position[1] += racer->chassisEndpoints[1][1];
+    controller->renderable.position[2] += racer->chassisEndpoints[1][2];
+
+    scaleFactor = g_flHalfScaleWeaponMountScale;
+    BuildScaleMatrix4x4(scale, scaleFactor, scaleFactor, scaleFactor);
+    BuildDirectionUpOrientationMatrixF(
+        orientation,
+        racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0],
+        racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1],
+        racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2],
+        controller->upVector[0],
+        controller->upVector[1],
+        controller->upVector[2]);
+    MultiplyMatrices4x4AliasSafe(orientation, scale, transform);
+
+    point[0] = 0.0f;
+    point[1] = g_flHalfScaleWeaponMountLocalHeight;
+    point[2] = 0.0f;
+    TransformPointByAffineMatrix(transform, point, transformed);
+    racer->weaponMountPositions[0][0] = transformed[0] + controller->renderable.position[0];
+    racer->weaponMountPositions[0][1] = transformed[1] + controller->renderable.position[1];
+    racer->weaponMountPositions[0][2] = transformed[2] + controller->renderable.position[2];
+}
 
 void UpdateCompoundScaleWeaponMount(RacerWeaponControllerCandidate *controller) {
     RacerState *racer = controller->racer;

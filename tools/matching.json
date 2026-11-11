@@ -153,6 +153,7 @@
   },
   "src/n64/compoundmount.c": {
     "UpdateCompoundScaleWeaponMount": "0x800d193c",
+    "UpdateHalfScaleWeaponMount": "0x800d17e8",
     "UpdateVerticallySeparatedWeaponMounts": "0x800d1ac8"
   },
   "src/n64/controller.c": {

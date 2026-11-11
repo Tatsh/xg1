@@ -123,7 +123,21 @@ extern const f64 g_dSustainedWeaponSoundActivePitchStep;
  * @ghidraAddress USA: 0x800b6014
  */
 s32 HandleSustainedRacerWeaponSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2);
-/** @ghidraAddress USA: 0x800d17e8 */
+/** Uniform scale for the single lower weapon mount, 0.5f.
+ * @ghidraAddress USA: 0x8009dbf0
+ */
+extern const f32 g_flHalfScaleWeaponMountScale;
+/** Local up-axis coordinate for the lower weapon mount, -85.0f.
+ * @ghidraAddress USA: 0x8009dbf4
+ */
+extern const f32 g_flHalfScaleWeaponMountLocalHeight;
+/** Update the half-scale weapon mount from chassis direction and controller up vector.
+ * Add the rear chassis endpoint to the attachment displacement, transform a local
+ * point at the fixed mount height, and store the resulting world-space mount position.
+ * @param controller Writable controller with an initialised racer and attachment state.
+ * @pre Chassis direction and controller up vector form a valid orientation basis.
+ * @ghidraAddress USA: 0x800d17e8
+ */
 void UpdateHalfScaleWeaponMount(struct RacerWeaponControllerCandidate *controller);
 /** @ghidraAddress USA: 0x800f4c1c */
 void CreateExpandingRacerFlashEffect(RacerPhysicsStateCandidate *racer, f32 position[3]);
