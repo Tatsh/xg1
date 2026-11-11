@@ -37,6 +37,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)                  | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
 | [RenderAreaExplosionWithDebris](src/n64/drafts/areaexplosion.c)                       | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
 | [CreateAreaExplosionWithDebris](src/n64/drafts/areaexplosioncreate.c)                 | `0x800b6a90` | 95.02%              | 856            | 848            | No          |
+| [UnpackBootPayloadAndExecute](src/n64/drafts/bootunpack.c)                            | `0x8004b498` | 93.27%              | 428            | 428            | No          |
 | [UpdateAreaExplosionWithDebris](src/n64/drafts/areaexplosionupdate.c)                 | `0x800b6de8` | 85.41%              | 1304           | 1272           | No          |
 | [RenderAnimatedMenuArtworkPanel](src/n64/drafts/artworkpanel.c)                       | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
 | [HandleWavingArtworkMenuWidget](src/n64/drafts/artworkwidget.c)                       | `0x80069b98` | 98.31%              | 968            | 968            | No          |

@@ -65,6 +65,7 @@ bgez
 binutils
 bnez
 bnkf
+bootunpack
 bottomrightwipe
 bracketbackground
 bracketmatch

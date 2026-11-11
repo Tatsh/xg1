@@ -1168,3 +1168,5 @@ PROVIDE(g_flShockwaveInitialMaximumPulseScale = 0x8009C7C4);
 PROVIDE(g_flShockwaveFinalMaximumPulseScale = 0x8009C7C8);
 PROVIDE(g_flShockwaveMinimumDamage = 0x8009C7CC);
 PROVIDE(g_flShockwaveMaximumDamage = 0x8009C7D0);
+PROVIDE(g_nBootImageCopyBytes = 0x2DFE0);
+PROVIDE(g_abBootPackedImageStage = 0x8024B8A0);
