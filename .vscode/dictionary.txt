@@ -267,6 +267,7 @@ hudvertex
 hudweaponenergy
 idchecksum
 imms
+impactdamage
 impactinit
 initchanstate
 initfrombank

@@ -954,3 +954,7 @@ PROVIDE(g_dSinfPiLow = 0x8004C8C0);
 PROVIDE(g_fSinfZero = 0x8004C8C8);
 PROVIDE(__libm_qnan_f = 0x8004C838);
 PROVIDE(g_szGameOptionsHeadingFormat = 0x8004C34C);
+PROVIDE(g_dImpactDirectionBias = 0x8009C248);
+PROVIDE(g_dRacerScoreDropHealthThreshold = 0x8009C250);
+PROVIDE(g_dImpactDamageReducedScale = 0x8009C258);
+PROVIDE(DropRacerScoreItemOnDamage = 0x80104974);

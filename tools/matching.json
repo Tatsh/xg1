@@ -234,6 +234,9 @@
   "src/n64/hudweaponenergy.c": {
     "DrawRacerWeaponEnergyText": "0x800c1a18"
   },
+  "src/n64/impactdamage.c": {
+    "ApplyRacerImpactDamage": "0x800b3868"
+  },
   "src/n64/interrupt.c": {
     "__osDisableInt": "0x800750d0",
     "__osRestoreInt": "0x80075108"

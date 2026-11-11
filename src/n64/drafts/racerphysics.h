@@ -495,8 +495,25 @@ enum {
 void PlayRacerSpatialSound(RacerPhysicsStateCandidate *racer, s32 sample);
 /** @ghidraAddress USA: 0x800a2e38 */
 void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset);
-/** @ghidraAddress USA: 0x800b3868 */
+/**
+ * Apply a directional hit to a racer unless a protective or area field is active.
+ * Replace an all-zero direction with a small positive vector, then store the direction.
+ * Positive damage requests rumble, records the hit tick, and can drop a score item in
+ * score mode. Negative damage is treated as unsigned magnitude without those effects.
+ * Scale damage by the racer's multiplier, halve it while finish detection is disabled,
+ * set impactPending, and clamp resulting health to zero.
+ * @param racer Writable racer whose direction, event state, and health are updated.
+ * @param direction Writable three-component direction; all-zero vectors receive a bias.
+ * @param damage Signed damage magnitude; only positive values cause rumble and score drop.
+ * @ghidraAddress USA: 0x800b3868
+ */
 void ApplyRacerImpactDamage(RacerPhysicsStateCandidate *racer, f32 *direction, f32 damage);
+/**
+ * Drop one score pickup when a qualifying racer takes damage.
+ * @param racer Writable racer with score and drop-timing state.
+ * @ghidraAddress USA: 0x80104974
+ */
+void DropRacerScoreItemOnDamage(RacerPhysicsStateCandidate *racer);
 /** @ghidraAddress USA: 0x8005a6a0 */
 void PlayRacerSpatialSoundWithParameters(RacerPhysicsStateCandidate *racer, s32 sample, s32 value);
 /** @ghidraAddress USA: 0x800b16ac */
