@@ -45,7 +45,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateAreaExplosionWithDebris](src/n64/drafts/areaexplosionupdate.c)                 | `0x800b6de8` | 85.41%              | 1304           | 1272           | No          |
 | [RenderAnimatedMenuArtworkPanel](src/n64/drafts/artworkpanel.c)                       | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
 | [HandleWavingArtworkMenuWidget](src/n64/drafts/artworkwidget.c)                       | `0x80069b98` | 98.31%              | 968            | 968            | No          |
-| [osStartThread](src/n64/libultra/drafts/os/startthread.c)                             | `0x8007f930` | 100.00%             | 336            | 336            | Yes         |
 | [RelocatePackedAssetPointers](src/n64/drafts/assetpointerrelocate.c)                  | `0x8004d7a4` | 99.76%              | 336            | 336            | No          |
 | [GetCachedAudioSampleDmaAddress](src/n64/drafts/audiodmacache.c)                      | `0x800585b8` | 91.82%              | 384            | 380            | No          |
 | [BuildNextAudioFrameTask](src/n64/drafts/audioframetask.c)                            | `0x80058f58` | 90.19%              | 536            | 528            | No          |

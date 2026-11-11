@@ -237,6 +237,19 @@ void osCreateMesgQueue(OSMesgQueue *queue, OSMesg *messages, s32 count);
 
 #define OS_MESG_NOBLOCK 0
 #define OS_MESG_BLOCK 1
+
+/** Insert a message at the front of a circular queue, waiting for space when requested.
+ * A blocked sender joins the full queue; a successful insertion starts one waiting receiver.
+ * @param queue Initialised message queue with a positive capacity and valid storage.
+ * @param message Message value to insert.
+ * @param flags OS_MESG_BLOCK waits for space; all other values return on a full queue.
+ * @return Zero after insertion, or minus one when a full queue cannot block.
+ * @pre The scheduler and queue sentinel threads are initialised. The queue has a
+ * positive msgCount whenever space is available for the modulo operation.
+ * @ghidraAddress USA: 0x80091890
+ */
+s32 osJamMesg(OSMesgQueue *queue, OSMesg message, s32 flags);
+
 #define OS_MESG_PRI_NORMAL 0
 #define OS_READ 0
 #define OS_WRITE 1

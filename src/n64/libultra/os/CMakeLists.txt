@@ -18,6 +18,7 @@ xg1_add_ido_sources(xg1_n64_libultra_os
   destroythread.c
   getthreadpri.c
   gettime.c
+  jammesg.c
   leodiskinit.c
   leoresume.c
   timerservicesinit.c
