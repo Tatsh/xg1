@@ -459,6 +459,7 @@ packedgeometry
 pakcapacity
 pakdelete
 pakdialogframe
+pakdialoginit
 pakdialogrender
 pakdispatcher
 pakfilebackdrop

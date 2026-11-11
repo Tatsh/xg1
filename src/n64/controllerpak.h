@@ -82,6 +82,16 @@ void BeginControllerPakSaveLoad(void *context,
 /** @ghidraAddress USA: 0x800975c8 */
 extern MenuEntry g_adPakDialogButtonDescriptors[];
 
+/**
+ * Configure the three dialog buttons from the current nested Pak request.
+ * Hide button text 29 and absent optional buttons; absent first text uses the default label.
+ * Reset dialog fade state, select the first menu entry, and load the dialog artwork.
+ * @param context Opaque frontend context forwarded to menu callback initialisation.
+ * @pre The Pak request stack index selects a valid record and the menu/resource services are ready.
+ * @ghidraAddress USA: 0x80073a0c
+ */
+void InitializeControllerPakDialogScreen(void *context);
+
 /** @ghidraAddress USA: 0x8015e9d8 */
 extern u16 g_wPakDialogBackgroundResourceHandle;
 

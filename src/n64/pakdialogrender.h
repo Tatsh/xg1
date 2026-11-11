@@ -9,6 +9,12 @@
  */
 extern s32 g_nPakDialogOpacity;
 
+/** Signed fade step added to dialog opacity each update. @ghidraAddress USA: 0x8009769c */
+extern s32 g_nPakDialogOpacityStep;
+
+/** Updates elapsed since the current dialog fade began. @ghidraAddress USA: 0x800976a0 */
+extern s32 g_nPakDialogElapsedFrames;
+
 /** Wrapped message style, font height, colour, opacity, region, and wide-string commands.
  * The complete eight-byte string is /mzclrs followed by its terminator.
  * @ghidraAddress USA: 0x8004c73c

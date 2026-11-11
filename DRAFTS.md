@@ -120,6 +120,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderOrderedSceneAnimationSlots](src/n64/drafts/orderedanimation.c)                 | `0x800fb15c` | 97.00%              | 1292           | 1276           | No          |
 | [EnsureControllerPakSaveCapacity](src/n64/drafts/pakcapacity.c)                       | `0x80072a20` | 100.00%             | 652            | 652            | Yes         |
 | [DeleteControllerPakFileWithPrompt](src/n64/drafts/pakdelete.c)                       | `0x8007261c` | 98.83%              | 616            | 616            | No          |
+| [InitializeControllerPakDialogScreen](src/n64/drafts/pakdialoginit.c)                 | `0x80073a0c` | 93.59%              | 440            | 432            | No          |
 | [ProcessControllerPakOperations](src/n64/drafts/pakdispatcher.c)                      | `0x80070b48` | 94.87%              | 908            | 924            | No          |
 | [UpdateControllerPakFileManagerScreen](src/n64/drafts/pakfilemanager.c)               | `0x80074298` | 96.50%              | 880            | 868            | No          |
 | [RenderControllerPakFileManagerScreen](src/n64/drafts/pakfilemanagerrender.c)         | `0x80074608` | 92.40%              | 732            | 740            | No          |
