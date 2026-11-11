@@ -58,6 +58,27 @@ extern RacerTriangleRingPoint g_awRacerTriangleParticleRing[RACER_TRIANGLE_RING_
  */
 extern Gfx g_adRacerTriangleParticleMaterial[RACER_TRIANGLE_MATERIAL_COMMANDS];
 
+/** Fifteen four-byte RGB palette entries; the fourth byte is unused by emission.
+ * @ghidraAddress USA: 0x8010e280
+ */
+extern u8 g_aRacerTriangleParticleColors[RACER_TRIANGLE_SLOT_COUNT][4];
+/** Initial scale for emission modes outside one through four.
+ * @ghidraAddress USA: 0x8009f124
+ */
+extern const f32 g_flRacerTriangleParticleDefaultScale;
+/** Initial scale for emission mode one.
+ * @ghidraAddress USA: 0x8009f128
+ */
+extern const f32 g_flRacerTriangleParticleModeOneScale;
+/** Initial scale for emission mode two.
+ * @ghidraAddress USA: 0x8009f12c
+ */
+extern const f32 g_flRacerTriangleParticleModeTwoScale;
+/** Initial scale for emission modes three and four.
+ * @ghidraAddress USA: 0x8009f130
+ */
+extern const f32 g_flRacerTriangleParticleModeThreeFourScale;
+
 /** Generate a private display list and camera-facing geometry for racer triangle particles.
  * Zero activeCount emits only an end marker. Otherwise three vertices per active particle are
  * reserved before commands. The selected racer track direction crossed with its lateral vector

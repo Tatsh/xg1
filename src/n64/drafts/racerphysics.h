@@ -538,7 +538,18 @@ void QueryCurrentTrackTwoSidedCrossings(f32 *front, f32 *rear, f32 *correction);
 void RequestRacerControllerRumble(RacerPhysicsStateCandidate *racer,
                                   s32 frames,
                                   s32 randomActivationPeriod);
-/** @ghidraAddress USA: 0x80101704 */
+/** Emit one racer triangle particle into the first inactive slot when the emitter is ready.
+ * The position, velocity, and acceleration triples are copied into the slot. Modes one and two
+ * choose one of five palette colours; modes three and four choose one of four larger-scale colours.
+ * Other nonzero modes use the first colour and the default scale. A successful emission starts a
+ * two-tick cooldown and increments the active count.
+ * @param emitter Writable emitter with fifteen particle slots.
+ * @param position Readable three-component initial position.
+ * @param velocity Readable three-component initial velocity.
+ * @param acceleration Readable three-component velocity increment.
+ * @param mode Particle palette and scale selection; zero disables emission.
+ * @ghidraAddress USA: 0x80101704
+ */
 void EmitRacerTriangleParticle(RacerTriangleParticleEmitter *emitter,
                                f32 *position,
                                f32 *velocity,

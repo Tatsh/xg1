@@ -595,6 +595,7 @@ racerrankings
 racerreposition
 racerreset
 racershadow
+racertriangleemit
 racerweapon
 racestage
 raceviewport
