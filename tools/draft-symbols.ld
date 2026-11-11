@@ -1156,3 +1156,4 @@ PROVIDE(g_nPakDialogElapsedFrames = 0x800976A0);
 PROVIDE(g_wPakDialogFirstButtonFlags = 0x800975EE);
 PROVIDE(g_wPakDialogSecondButtonFlags = 0x80097622);
 PROVIDE(g_wPakDialogThirdButtonFlags = 0x80097656);
+PROVIDE(g_flGuPositionFAngleConversionScratch = 0x8015F3B8);

@@ -17,6 +17,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 
 | Function                                                                              | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ------------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
+| [guPositionF](src/common/libultra/drafts/gu/positionf.c)                              | `0x8007e0c0` | 100.00%             | 432            | 432            | Yes         |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)       | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
 | [EvaluateCubicBezierPosition](src/common/drafts/bezierevaluate.c)                     | `0x800f75ac` | 95.21%              | 472            | 468            | No          |
 | [CalculateBezierControlPointFromBlendedTangents](src/common/drafts/beziertangent.c)   | `0x800f7784` | 98.52%              | 772            | 772            | No          |

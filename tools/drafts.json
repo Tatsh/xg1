@@ -49,6 +49,11 @@
     "function": "guAlignF",
     "rodata_address": "0x8004c7d8"
   },
+  "src/common/libultra/drafts/gu/positionf.c": {
+    "address": "0x8007e0c0",
+    "function": "guPositionF",
+    "rodata_address": "0x8004c8d8"
+  },
   "src/common/libultra/drafts/libc/bcopy.c": {
     "address": "0x80091a10",
     "function": "bcopy",

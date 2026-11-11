@@ -541,6 +541,7 @@ portalmembrane
 portalnormals
 portaltransit
 portalwaves
+positionf
 positiontargetframe
 postraceresults
 postracesave
