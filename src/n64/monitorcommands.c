@@ -58,10 +58,10 @@ void ProcessCartridgeMonitorCommands(void) {
                                         << CARTRIDGE_MONITOR_EXCEPTION_STATE_SHIFT));
                     break;
                 case CARTRIDGE_MONITOR_COMMAND_READ_MEMORY:
-                    TransferCartridgeMonitorMemory(CARTRIDGE_MONITOR_TRANSFER_READ);
+                    TransferCartridgeMonitorMemory(CARTRIDGE_MONITOR_TRANSFER_HOST_TO_TARGET);
                     break;
                 case CARTRIDGE_MONITOR_COMMAND_WRITE_MEMORY:
-                    TransferCartridgeMonitorMemory(CARTRIDGE_MONITOR_TRANSFER_WRITE);
+                    TransferCartridgeMonitorMemory(CARTRIDGE_MONITOR_TRANSFER_TARGET_TO_HOST);
                     break;
                 case CARTRIDGE_MONITOR_COMMAND_INITIALIZE_TRANSFER:
                     WriteMfsCmdReg(CARTRIDGE_MONITOR_RESPONSE_REGISTER,

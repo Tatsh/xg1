@@ -76,6 +76,7 @@ if(CMAKE_CROSSCOMPILING)
   target_sources(xg1_n64 PRIVATE monitorexception.s)
   set_source_files_properties(proceduralquadload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(monitorcommands.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
+  set_source_files_properties(monitortransfer.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(spatialsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(speedometer.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(litparticleupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -145,6 +146,7 @@ xg1_add_sn64_sources(xg1_n64
   menutransition.c
   screenrectangle.c
   monitorcommands.c
+  monitortransfer.c
   pakscan.c
   layeredimage.c
   resultsborder.c

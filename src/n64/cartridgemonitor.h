@@ -9,6 +9,24 @@
 #define CARTRIDGE_MONITOR_RESPONSE_REGISTER ((volatile u32 *)0xb1fffffcUL)
 /** Shared transfer window; the state query writes its packed response to the first word. */
 #define CARTRIDGE_MONITOR_DATA_WINDOW ((volatile u32 *)0xb1fe0000UL)
+/** Host-supplied target address. */
+#define CARTRIDGE_MONITOR_ADDRESS_REGISTER ((volatile u32 *)0xb1fffff4UL)
+/** Host-supplied byte count. */
+#define CARTRIDGE_MONITOR_LENGTH_REGISTER ((volatile u32 *)0xb1fffff8UL)
+
+/** Inclusive address limit before monitor-private high-address relocation. */
+#define CARTRIDGE_MONITOR_DIRECT_ADDRESS_LIMIT 0xefffffffUL
+
+/** One entry in the ROM monitor memory-access table. */
+typedef struct {
+    u32 endAddress;   /*!< Last address in this contiguous access region. */
+    u32 capabilities; /*!< Allowed transfer directions and required copy mechanism. */
+} CartridgeMonitorMemoryRegion;
+
+/** ROM memory regions, ordered by inclusive end address; the final entry covers all addresses.
+ * @ghidraAddress USA: 0x80097ab0
+ */
+extern const CartridgeMonitorMemoryRegion g_asCartridgeMonitorMemoryRegions[];
 
 /** Verified host commands and target handshake responses. */
 enum {
@@ -17,23 +35,27 @@ enum {
     CARTRIDGE_MONITOR_COMMAND_CANCEL = 2,      /*!< Cancel the captured command. */
     CARTRIDGE_MONITOR_COMMAND_NOP = 0x10,      /*!< Complete without changing monitor state. */
     CARTRIDGE_MONITOR_COMMAND_RESUME = 0x11,   /*!< Return only when resume is permitted. */
-    CARTRIDGE_MONITOR_COMMAND_DISABLE_INTERRUPTS = 0x12,  /*!< Clear state and live IE. */
-    CARTRIDGE_MONITOR_COMMAND_CLEAR_EXCEPTION = 0x13,     /*!< Clear code and resume permission. */
-    CARTRIDGE_MONITOR_COMMAND_ALLOW_RESUME = 0x14,        /*!< Set resume permission to 0xff. */
-    CARTRIDGE_MONITOR_COMMAND_PREVENT_RESUME = 0x15,      /*!< Clear resume permission. */
-    CARTRIDGE_MONITOR_COMMAND_READ_EXCEPTION = 0x16,      /*!< Reply with both state bytes. */
-    CARTRIDGE_MONITOR_COMMAND_READ_MEMORY = 0x17,         /*!< Target memory to host window. */
-    CARTRIDGE_MONITOR_COMMAND_WRITE_MEMORY = 0x18,        /*!< Host window to target memory. */
+    CARTRIDGE_MONITOR_COMMAND_DISABLE_INTERRUPTS = 0x12, /*!< Clear state and live IE. */
+    CARTRIDGE_MONITOR_COMMAND_CLEAR_EXCEPTION = 0x13,    /*!< Clear code and resume permission. */
+    CARTRIDGE_MONITOR_COMMAND_ALLOW_RESUME = 0x14,       /*!< Set resume permission to 0xff. */
+    CARTRIDGE_MONITOR_COMMAND_PREVENT_RESUME = 0x15,     /*!< Clear resume permission. */
+    CARTRIDGE_MONITOR_COMMAND_READ_EXCEPTION = 0x16,     /*!< Reply with both state bytes. */
+    CARTRIDGE_MONITOR_COMMAND_READ_MEMORY = 0x17, /*!< Read host-window bytes into target memory. */
+    CARTRIDGE_MONITOR_COMMAND_WRITE_MEMORY =
+        0x18, /*!< Write target-memory bytes to the host window. */
     CARTRIDGE_MONITOR_COMMAND_INITIALIZE_TRANSFER = 0x19, /*!< Reinitialise transfer. */
     CARTRIDGE_MONITOR_RESPONSE_COMPLETE = 0, /*!< Completion or cancellation response. */
     CARTRIDGE_MONITOR_RESPONSE_COMMAND_ACCEPTED = 0x101, /*!< Receipt acknowledgement. */
     CARTRIDGE_MONITOR_IDLE_DELAY = 1000,                 /*!< Idle or cancel wait iterations. */
     CARTRIDGE_MONITOR_HANDSHAKE_DELAY = 500,             /*!< Mailbox-change wait iterations. */
-    CARTRIDGE_MONITOR_RESUME_ENABLED = 0xff,      /*!< Nonzero permission byte used by the host. */
-    CARTRIDGE_MONITOR_RESUME_STATE_SHIFT = 24,    /*!< Resume byte position in the state reply. */
-    CARTRIDGE_MONITOR_EXCEPTION_STATE_SHIFT = 16, /*!< Exception reply byte shift. */
-    CARTRIDGE_MONITOR_TRANSFER_WRITE = 1, /*!< Transfer-window bytes replace target memory. */
-    CARTRIDGE_MONITOR_TRANSFER_READ = 2   /*!< Target memory replaces transfer-window bytes. */
+    CARTRIDGE_MONITOR_RESUME_ENABLED = 0xff,       /*!< Nonzero permission byte used by the host. */
+    CARTRIDGE_MONITOR_RESUME_STATE_SHIFT = 24,     /*!< Resume byte position in the state reply. */
+    CARTRIDGE_MONITOR_EXCEPTION_STATE_SHIFT = 16,  /*!< Exception reply byte shift. */
+    CARTRIDGE_MONITOR_TRANSFER_TARGET_TO_HOST = 1, /*!< Target bytes replace window bytes. */
+    CARTRIDGE_MONITOR_TRANSFER_HOST_TO_TARGET = 2, /*!< Window bytes replace target bytes. */
+    CARTRIDGE_MONITOR_REGION_PI_BYTES = 4, /*!< Both source and destination require PI byte I/O. */
+    CARTRIDGE_MONITOR_REGION_WORD_STORES =
+        8 /*!< Target destination requires aligned word stores. */
 };
 
 /** High word of the saved 64-bit CP0 status slot at context offset 0x178.
@@ -77,8 +99,8 @@ void ProcessCartridgeMonitorCommands(void);
 /** Transfer bytes between a host window and address ranges with verified access capabilities.
  * Read the target address and length from the adjacent command-mailbox words. Split copies at
  * memory-map boundaries and select PI byte access or RAM access for each range. Unreadable target
- * ranges produce zero window bytes for reads; unsupported writes are skipped.
- * @param direction CARTRIDGE_MONITOR_TRANSFER_READ or CARTRIDGE_MONITOR_TRANSFER_WRITE.
+ * ranges produce zero host-window bytes; unsupported target writes are skipped.
+ * @param direction One of the two CARTRIDGE_MONITOR_TRANSFER directions.
  * @pre Host parameters select valid mapped ranges and byte counts. PI and memory services are
  * available, destination storage is writable, and shared transfer state is exclusively managed.
  * @ghidraAddress USA: 0x80075704

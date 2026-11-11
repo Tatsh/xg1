@@ -27,6 +27,11 @@ void CopyBetweenPiMappedByteRanges(volatile u8 *destination, volatile u8 *source
 /** @ghidraAddress USA: 0x80075234 */
 void CopyPiMappedBytesToRam(volatile u8 *source, u8 *destination, u32 count);
 
+/** Copy PI-mapped source bytes into a target through aligned RAM word stores.
+ * @ghidraAddress USA: 0x8007534c
+ */
+void CopyPiMappedBytesUsingWordStores(volatile u8 *source, u8 *destination, u32 count);
+
 /** @ghidraAddress USA: 0x800754d8 */
 void WriteRamBufferThroughPiWords(volatile u8 *destination, const u8 *source, u32 count);
 
