@@ -28,6 +28,14 @@ void CopyBetweenPiMappedByteRanges(volatile u8 *destination, volatile u8 *source
 void CopyPiMappedBytesToRam(volatile u8 *source, u8 *destination, u32 count);
 
 /** Copy PI-mapped source bytes into a target through aligned RAM word stores.
+ * Peel source bytes until the PI address is word-aligned, copy whole words as
+ * four big-endian bytes, and finish any trailing bytes. Every destination write
+ * uses an aligned word read-modify-write, so neighbouring bytes retain their values.
+ * @param source Readable PI-mapped address range.
+ * @param destination Writable RAM address range, including surrounding aligned words.
+ * @param count Number of bytes to copy; zero leaves both ranges untouched.
+ * @pre Ranges cover count bytes; destination writes can safely access the containing
+ * aligned words. Source and destination do not overlap.
  * @ghidraAddress USA: 0x8007534c
  */
 void CopyPiMappedBytesUsingWordStores(volatile u8 *source, u8 *destination, u32 count);
