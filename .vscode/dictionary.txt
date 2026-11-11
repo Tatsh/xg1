@@ -1007,6 +1007,7 @@ virtualtophysical
 visetevent
 visetmode
 visetspecial
+visetx
 visety
 visiblescene
 viswapbuf
