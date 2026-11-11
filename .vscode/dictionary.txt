@@ -118,6 +118,7 @@ controllerpakthread
 controllersettings
 contstartquery
 copyend
+cosf
 coss
 countdownsprite
 coveragerc

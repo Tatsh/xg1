@@ -27,6 +27,7 @@ if(CMAKE_CROSSCOMPILING)
     mtxf2l.c
     lookatreflectf.c
     sinf.c
+    cosf.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O3"
       XG1_IDO_OPTIONS "-Wab,-r4300_mul")
@@ -49,4 +50,5 @@ xg1_add_ido_sources(xg1_n64_libultra_gu
   rotaterpy.c
   scale.c
   sinf.c
+  cosf.c
   sins.c)

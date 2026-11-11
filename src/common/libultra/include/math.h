@@ -13,7 +13,13 @@
  */
 f32 sinf(f32 angle);
 
-/** @ghidraAddress USA: 0x8007c610 */
+/**
+ * Evaluate cosine using the SDK's double-precision range reduction and polynomial.
+ * Large finite values and infinities return positive zero; NaN returns the SDK quiet NaN.
+ * @param angle Angle in radians.
+ * @return Single-precision cosine approximation.
+ * @ghidraAddress USA: 0x8007c610
+ */
 f32 cosf(f32 angle);
 
 #endif

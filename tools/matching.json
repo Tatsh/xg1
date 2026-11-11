@@ -531,6 +531,9 @@
   "src/n64/libultra/gu/align.c": {
     "guAlign": "0x8007c5b0"
   },
+  "src/n64/libultra/gu/cosf.c": {
+    "cosf": "0x8007c610"
+  },
   "src/n64/libultra/gu/coss.c": {
     "coss": "0x8007c780"
   },
