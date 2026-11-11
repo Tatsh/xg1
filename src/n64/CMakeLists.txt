@@ -159,6 +159,7 @@ xg1_add_sn64_sources(xg1_n64
   resultsborder.c
   cheatlabel.c
   elapsedlaptime.c
+  scoredigits.c
   namecheatartwork.c
   racercheatbillboard.c
   scorepickuprender.c

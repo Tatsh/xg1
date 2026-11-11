@@ -722,6 +722,7 @@ scheduledanimationload
 scheduledanimationrender
 scheduledanimationupdate
 schemafile
+scoredigits
 scorepickup
 scorepickupinit
 scorepickuprender

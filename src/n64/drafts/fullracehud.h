@@ -72,7 +72,17 @@ extern Mtx g_adFullHudScaleMatrix;
 
 /** @ghidraAddress USA: 0x800ba4f8 */
 void DrawRacerPickupQueue(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
-/** @ghidraAddress USA: 0x800bb310 */
+/** Draw three signed decimal score digits over the race HUD.
+ * Multiplayer score mode first draws the waving score artwork. The routine
+ * then selects the hundreds, tens, and ones descriptors from the HUD atlas,
+ * without clamping negative scores or values above three digits.
+ * @param racer Readable racer with its current score at offset 0x484.
+ * @param x Horizontal HUD origin; digits begin at x plus 32, 40, and 48.
+ * @param y Vertical HUD origin for the artwork and all three digits.
+ * @pre HUD textures and graphics command storage are initialised. Derived
+ * atlas indices are valid for the racer's score.
+ * @ghidraAddress USA: 0x800bb310
+ */
 void DrawRacerScoreDigits(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 
 #endif
