@@ -800,6 +800,7 @@
     "__osSpSetStatus": "0x80089490"
   },
   "src/n64/libultra/io/sptaskload.c": {
+    "_VirtualToPhysicalTask": "0x80089170",
     "osSpTaskLoad": "0x8008928c"
   },
   "src/n64/libultra/io/sptaskstartgo.c": {

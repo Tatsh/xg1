@@ -4,6 +4,7 @@ PROVIDE(__cartridgeMonitorHighAddressBias = 0x8F15E9E8);
 PROVIDE(g_adRaceViewportCameras = 0x80094b80);
 PROVIDE(g_szTournamentBracketHeadingFormat = 0x8009ea0c);
 PROVIDE(g_apProceduralHeatPalettes = 0x80107140);
+PROVIDE(g_spPhysicalTaskDescriptor = 0x8015F648);
 g_abProceduralHeatIntensityNibbles = 0x80107158;
 PROVIDE(g_szProgressPasswordAlphabet = 0x80096804);
 PROVIDE(g_szHudAsciiTextFormat = 0x8009cb70);

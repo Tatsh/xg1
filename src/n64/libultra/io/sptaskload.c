@@ -1,4 +1,34 @@
+#include "common/libultra/include/memory.h"
 #include "n64/libultra/include/io.h"
+
+OSTask *_VirtualToPhysicalTask(OSTask *task) {
+    OSTask *physicalTask = &g_spPhysicalTaskDescriptor;
+
+    bcopy(task, physicalTask, sizeof(OSTask));
+    if (physicalTask->t.ucode != 0) {
+        physicalTask->t.ucode = (u64 *)osVirtualToPhysical(physicalTask->t.ucode);
+    }
+    if (physicalTask->t.ucode_data != 0) {
+        physicalTask->t.ucode_data = (u64 *)osVirtualToPhysical(physicalTask->t.ucode_data);
+    }
+    if (physicalTask->t.dram_stack != 0) {
+        physicalTask->t.dram_stack = (u64 *)osVirtualToPhysical(physicalTask->t.dram_stack);
+    }
+    if (physicalTask->t.output_buff != 0) {
+        physicalTask->t.output_buff = (u64 *)osVirtualToPhysical(physicalTask->t.output_buff);
+    }
+    if (physicalTask->t.output_buff_size != 0) {
+        physicalTask->t.output_buff_size =
+            (u64 *)osVirtualToPhysical(physicalTask->t.output_buff_size);
+    }
+    if (physicalTask->t.data_ptr != 0) {
+        physicalTask->t.data_ptr = (u64 *)osVirtualToPhysical(physicalTask->t.data_ptr);
+    }
+    if (physicalTask->t.yield_data_ptr != 0) {
+        physicalTask->t.yield_data_ptr = (u64 *)osVirtualToPhysical(physicalTask->t.yield_data_ptr);
+    }
+    return physicalTask;
+}
 
 void osSpTaskLoad(OSTask *task) {
     OSTask *physicalTask = _VirtualToPhysicalTask(task);

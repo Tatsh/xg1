@@ -573,6 +573,11 @@ enum {
  */
 OSTask *_VirtualToPhysicalTask(OSTask *task);
 
+/** Scratch descriptor shared by RSP task conversion and loading.
+ * @ghidraAddress USA: 0x8015f648
+ */
+extern OSTask g_spPhysicalTaskDescriptor;
+
 /** Load the RSP task image and boot microcode into instruction memory.
  * Convert task pointers through SDK scratch. A yielded task takes its data
  * from the yield buffer; a loadable yielded task reads the replacement
