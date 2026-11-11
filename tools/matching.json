@@ -114,6 +114,9 @@
     "SubstituteThreeWideStringArguments": "0x8005da50",
     "SubstituteTwoWideStringArguments": "0x8005da30"
   },
+  "src/n64/animatedbillboard.c": {
+    "RenderAnimatedCameraFacingBillboard": "0x800f8018"
+  },
   "src/n64/animatedemitter.c": {
     "RenderAnimatedEightParticleEmitter": "0x800f8194"
   },

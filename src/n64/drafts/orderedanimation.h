@@ -71,8 +71,14 @@ void UpdateSceneAnimationLight(SceneAnimationSlot *slot);
  * @ghidraAddress USA: 0x800fa20c
  */
 void RenderSceneAnimationSpinningMesh(SceneAnimationSlot *slot);
-/** Render the camera-facing billboard group.
- * @param slot Writable complete kind-39 slot with valid bound billboard resources.
+/** Render one animated camera-facing billboard in scene coordinates.
+ * Negate and reorder the slot position into the bound billboard, copy the first two scale
+ * components and RGB, catch up scene updates to the simulation tick, and render in the
+ * current matrix bank. Append the billboard display list between the origin and view
+ * projections. The billboard's third scale component and alpha remain unchanged.
+ * @param slot Writable complete kind-39 slot with a valid bound billboard and callbacks.
+ * @pre Graphics command storage has room for three commands, and the bound object remains
+ * valid through update and render callbacks.
  * @ghidraAddress USA: 0x800f8018
  */
 void RenderAnimatedCameraFacingBillboard(SceneAnimationSlot *slot);
