@@ -317,6 +317,10 @@ extern u8 g_bControllerChannelCount;
 #define CONT_CMD_READ_MEMPACK 2
 /** PIF command for writing one accessory-memory block. */
 #define CONT_CMD_WRITE_MEMPACK 3
+/** Transmit size for a Controller Pak write: command, address, and one block. */
+#define CONT_CMD_WRITE_MEMPACK_TX (BLOCKSIZE + 3)
+/** Receive size for a Controller Pak write: one data CRC byte. */
+#define CONT_CMD_WRITE_MEMPACK_RX 1
 #define CONT_CMD_NOP 0xFF
 #define CONT_CMD_END 0xFE
 #define CONT_CMD_EXE 1
