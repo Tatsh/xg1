@@ -953,3 +953,4 @@ PROVIDE(g_dSinfPiHigh = 0x8004C8B8);
 PROVIDE(g_dSinfPiLow = 0x8004C8C0);
 PROVIDE(g_fSinfZero = 0x8004C8C8);
 PROVIDE(__libm_qnan_f = 0x8004C838);
+PROVIDE(g_szGameOptionsHeadingFormat = 0x8004C34C);

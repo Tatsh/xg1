@@ -8,6 +8,14 @@ enum { GAME_OPTIONS_BIKE_LABELS = 4, GAME_OPTIONS_WEAPONS = 6 };
 /** @ghidraAddress USA: 0x80069854 */
 void ReleaseGameOptionsMenu(void *context);
 
+/**
+ * Render the animated game-options screen, title, menu entries, and separators.
+ * The title uses localized text and the menu entries receive the supplied context.
+ * @param context Opaque frontend context passed to the menu-entry renderer.
+ * @ghidraAddress USA: 0x800699dc
+ */
+void RenderGameOptionsMenu(void *context);
+
 /** @ghidraAddress USA: 0x80096858 */
 extern MenuEntry g_adGameOptionsMenuEntries[];
 

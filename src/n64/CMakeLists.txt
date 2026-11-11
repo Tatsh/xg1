@@ -11,6 +11,7 @@ add_library(xg1_n64 STATIC
   frontendexit.c
   frontendstartup.c
   gameoptions.c
+  gameoptionsrender.c
   gamesave.c
   graphicsmemory.c
   hooks.c

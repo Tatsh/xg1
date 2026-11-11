@@ -237,6 +237,7 @@ fxparamhdl
 fxpull
 gameevent
 gameoptions
+gameoptionsrender
 gamesave
 gamesaveread
 gamesavestate
