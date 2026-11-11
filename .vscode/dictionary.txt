@@ -788,6 +788,7 @@ spatialised
 spatialises
 spatialize
 spatialsound
+spatialsoundlifecycle
 spdevicebusy
 speedsiphon
 speedsiphonrender

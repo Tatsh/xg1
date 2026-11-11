@@ -229,6 +229,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DispatchRacerShotOperation](src/n64/drafts/shotdispatch.c)                           | `0x800c3d08` | 99.71%              | 1964           | 1964           | No          |
 | [UpdateSoundEffectSlots](src/n64/drafts/soundeffectupdate.c)                          | `0x80059898` | 91.68%              | 1952           | 1956           | No          |
 | [SampleTrackSpatialVectorField](src/n64/drafts/spatialfield.c)                        | `0x800a28b4` | 96.30%              | 1396           | 1404           | No          |
+| [HandleSpatialSoundLifecycle](src/n64/drafts/spatialsoundlifecycle.c)                 | `0x8005a764` | 69.33%              | 388            | 388            | No          |
 | [UpdateRacerSpeedSiphonBeam](src/n64/drafts/speedsiphon.c)                            | `0x800fd950` | 92.26%              | 1640           | 1648           | No          |
 | [RenderRacerSpeedSiphonBeam](src/n64/drafts/speedsiphonrender.c)                      | `0x800fdfb8` | 99.78%              | 1116           | 1116           | No          |
 | [RenderSpinningAreaBlast](src/n64/drafts/spinningblast.c)                             | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
@@ -248,8 +249,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateTextEntryDialog](src/n64/drafts/textentryupdate.c)                             | `0x800db480` | 90.23%              | 1800           | 1824           | No          |
 | [HandleTextEntryFieldWidget](src/n64/drafts/textentrywidget.c)                        | `0x800dc724` | 95.78%              | 2244           | 2244           | No          |
 | [DrawTextRaceHudAndOverlays](src/n64/drafts/textracehud.c)                            | `0x800c1c14` | 90.45%              | 2416           | 2416           | No          |
-| [DrawTopLeftDiagonalScreenWipe](src/n64/drafts/topleftwipe.c)                         | `0x800d8040` | 86.65%              | 776            | 776            | No          |
 | [RenderTopBottomScreenWipe](src/n64/drafts/topbottomwipe.c)                           | `0x80051aa4` | 88.87%              | 388            | 388            | No          |
+| [DrawTopLeftDiagonalScreenWipe](src/n64/drafts/topleftwipe.c)                         | `0x800d8040` | 86.65%              | 776            | 776            | No          |
 | [RenderTournamentResultsScreen](src/n64/drafts/tournamentresults.c)                   | `0x800eeebc` | 93.89%              | 1840           | 1820           | No          |
 | [UpdateTournamentRosterScreen](src/n64/drafts/tournamentroster.c)                     | `0x800f273c` | 91.88%              | 1680           | 1676           | No          |
 | [RenderTournamentRosterScreen](src/n64/drafts/tournamentrosterrender.c)               | `0x800f2dcc` | 92.66%              | 1472           | 1484           | No          |
