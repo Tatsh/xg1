@@ -990,6 +990,7 @@ viblack
 viewoverlay
 viewrotation
 vigetcontext
+viinit
 vimgr
 vimgrmain
 viregs

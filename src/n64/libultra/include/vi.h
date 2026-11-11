@@ -53,6 +53,9 @@ extern OSThread g_adViManagerThread;
 extern u8 g_abViManagerThreadStack[VI_MANAGER_THREAD_STACK_BYTES];
 
 /** Initialise the two VI contexts and initial video mode.
+ * Select the default mode for the TV system, wait for a safe scanline,
+ * then clear the VI control register and swap the prepared context.
+ * @pre The VI register block is accessible and the video modes are initialised.
  * @ghidraAddress USA: 0x800899a0
  */
 void __osViInit(void);
@@ -122,6 +125,11 @@ typedef struct OSViContext {
     OSViScale yScale;        /*!< Pending vertical scaling and fade state. */
 } OSViContext;
 
+/** Two 48-byte contexts cleared before VI startup.
+ * @ghidraAddress USA: 0x8009a938
+ */
+extern OSViContext g_adViContexts[2];
+
 /** The next context supplies a newly selected mode. */
 #define VI_STATE_MODE_UPDATED 0x0001
 /** Preserve a caller-supplied horizontal scale and add the mode's upper bits. */
@@ -175,6 +183,19 @@ extern OSViMode g_adViPalBootstrapMode;
 
 /** Initial MPAL mode used by VI startup. @ghidraAddress USA: 0x8009b308 */
 extern OSViMode g_adViMpalBootstrapMode;
+
+/** Default NTSC low-resolution mode used at VI startup.
+ * @ghidraAddress USA: 0x8009b6e8
+ */
+extern OSViMode g_adViNtscLan1Mode;
+/** Default PAL low-resolution mode used at VI startup.
+ * @ghidraAddress USA: 0x8009b738
+ */
+extern OSViMode g_adViPalLan1Mode;
+/** Default MPAL low-resolution mode used at VI startup.
+ * @ghidraAddress USA: 0x8009b788
+ */
+extern OSViMode g_adViMpalLan1Mode;
 
 /** Currently displayed context. @ghidraAddress USA: 0x8009a998 */
 extern OSViContext *g_pCurrentVideoContext;

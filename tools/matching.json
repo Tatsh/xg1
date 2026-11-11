@@ -902,6 +902,9 @@
   "src/n64/libultra/vi/vigetcontext.c": {
     "__osViGetCurrentContext": "0x80089ae0"
   },
+  "src/n64/libultra/vi/viinit.c": {
+    "__osViInit": "0x800899a0"
+  },
   "src/n64/libultra/vi/visetevent.c": {
     "osViSetEvent": "0x80089af0"
   },
