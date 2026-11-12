@@ -1,7 +1,8 @@
 #ifndef XG1_SCENEPLAYLIST_H
 #define XG1_SCENEPLAYLIST_H
 
-#include "sceneanimation.h"
+#include "common/sceneanimation.h"
+#include "n64/sound.h"
 
 enum { SCENE_PLAYLIST_ANIMATION_COUNT = 7 };
 
@@ -53,6 +54,19 @@ enum { SCENE_PLAYLIST_SOUND_CHANNEL_COUNT = 8, SCENE_PLAYLIST_SOUND_INACTIVE = -
 
 /** @ghidraAddress USA: 0x8017a928 */
 extern ScenePlaylistSoundChannel *g_pScenePlaylistSoundChannels;
+
+/**
+ * Initialise, update, fade, or release one playlist sound channel.
+ * @param event Sound callback event: start, update, or release.
+ * @param slot Writable active sound-effect slot.
+ * @param userData1 ScenePlaylistSoundChannel pointer carried as a 32-bit callback word, or zero
+ * to fade an outgoing slot.
+ * @param userData2 Unused callback word.
+ * @return Minus one when an outgoing slot has faded to silence; zero otherwise.
+ * @pre A nonzero userData1 points to a writable playlist channel.
+ * @ghidraAddress USA: 0x800daef8
+ */
+s32 HandleScenePlaylistSoundChannel(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2);
 
 /** @ghidraAddress USA: 0x800da6bc */
 void StopScenePlaylistSounds(void);

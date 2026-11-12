@@ -603,6 +603,7 @@ playlistinit
 playlistoverlay
 playlistrender
 playlistsound
+playlistsoundchannel
 playlistupdate
 pointlight
 pointlights
