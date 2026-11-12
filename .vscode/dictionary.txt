@@ -390,6 +390,7 @@ lzhufinit
 lzhufrebuild
 lzhufresourceload
 lzhuftree
+lzhuftreeinit
 lzss
 lzssdecode
 lzssresourceload

@@ -12,9 +12,12 @@ enum {
     LZHUF_SYMBOL_COUNT = LZHUF_LITERAL_COUNT - LZHUF_MATCH_THRESHOLD +
         LZHUF_MAX_MATCH,                          /*!< Alphabet leaves. */
     LZHUF_TREE_SIZE = LZHUF_SYMBOL_COUNT * 2 - 1, /*!< Total leaf and internal nodes, 627. */
-    LZHUF_ROOT = LZHUF_TREE_SIZE - 1, /*!< Root index in the frequency and child arrays. */
-    LZHUF_REBUILD_FREQUENCY = 0x8000, /*!< Root frequency that triggers frequency rescaling. */
-    LZHUF_POSITION_LOW_BITS = 6,      /*!< Uncoded low bits following a distance prefix. */
+    LZHUF_ROOT = LZHUF_TREE_SIZE - 1,  /*!< Root index in the frequency and child arrays. */
+    LZHUF_INITIAL_FREQUENCY = 1,       /*!< Unit frequency assigned to every leaf. */
+    LZHUF_REBUILD_FREQUENCY = 0x8000,  /*!< Root frequency that triggers frequency rescaling. */
+    LZHUF_FREQUENCY_SENTINEL = 0xffff, /*!< Terminal frequency beyond the tree root. */
+    LZHUF_CHILD_PAIR_SIZE = 2,         /*!< Adjacent children consumed per internal node. */
+    LZHUF_POSITION_LOW_BITS = 6,       /*!< Uncoded low bits following a distance prefix. */
     LZHUF_POSITION_LOW_MASK = (1 << LZHUF_POSITION_LOW_BITS) - 1 /*!< Low distance-bit mask. */
 };
 
@@ -31,6 +34,13 @@ extern s16 g_anLzhufNodeParents[LZHUF_TREE_SIZE + LZHUF_SYMBOL_COUNT];
  * @ghidraAddress USA: 0x80158670
  */
 extern u16 g_awLzhufNodeChildren[LZHUF_TREE_SIZE];
+
+/** Initialise the adaptive Huffman tree with unit-frequency leaves and paired children.
+ * Set the frequency sentinel to 65535 and the root parent to zero.
+ * @pre The shared tree arrays are writable and exclusively owned for the call.
+ * @ghidraAddress USA: 0x80057324
+ */
+void InitializeLzhufTree(void);
 
 /** Compact leaves, rescale frequencies, rebuild internal nodes, and repair parent links.
  * Each leaf frequency becomes (oldFrequency+1)/2, rounded down.

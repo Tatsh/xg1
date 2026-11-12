@@ -20,4 +20,5 @@ xg1_add_sn64_sources(xg1_common_drafts
   widedecimal.c
   orientationmatrix.c
   trianglenormal.c
-  triangleraster.c)
+  triangleraster.c
+  lzhuftreeinit.c)

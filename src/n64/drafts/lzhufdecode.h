@@ -65,11 +65,4 @@ extern const u8 g_abLzhufPositionLengths[LZHUF_LITERAL_COUNT];
  * @ghidraAddress USA: 0x80056ba0
  */
 s32 ReadLzssStreamByte(ResourceStreamState *stream);
-/** Initialise all symbol frequencies to one and build the initial paired-child Huffman tree.
- * Set the frequency sentinel to 65535 and the root parent to zero.
- * @pre The shared tree arrays are writable and exclusively owned for the call.
- * @ghidraAddress USA: 0x80057324
- */
-void InitializeLzhufTree(void);
-
 #endif
