@@ -52,7 +52,7 @@ typedef struct {
 } TrackPickupSceneRecord;
 
 /**
- * Incomplete reusable-pool prefix through its four slot pointers, not a full allocation type.
+ * Incomplete reusable-pool prefix through its slot count, not a full allocation type.
  * The original pool allocation has 64 bytes; do not allocate or stride with this prefix.
  */
 typedef struct {
@@ -62,7 +62,20 @@ typedef struct {
     u32 flags;             /*!< Pool initialisation selects scene flags value four. */
     u8 unrecovered24[4];   /*!< No pool-specific use established at 0x24..0x27. */
     TrackPickupCandidate *slots[PICKUP_LOAD_REUSABLE_SLOTS]; /*!< Pickup pointers at 0x28. */
+    s32 nonAvailableSlotCount; /*!< Slots already non-collectible at this update, at 0x38. */
 } ReusableTrackPickupPoolPrefix;
+
+/** Forward distance past which a collectible is returned to the reusable pool. */
+#define PICKUP_POOL_RECYCLE_DISTANCE 512.0
+
+/**
+ * Return pickups behind the lead racer to dormant slots and count non-available slots.
+ * @param scene Pool scene object, containing four valid reusable pickup pointers.
+ * @param previous Unused scene-list predecessor.
+ * @pre The first racer has a valid rear chassis point and aim direction.
+ * @ghidraAddress USA: 0x800a1048
+ */
+void RecyclePassedPickupPoolSlots(SceneObject *scene, SceneObject *previous);
 
 /**
  * Variant sequences ending in -1 for restart or -2 for termination.

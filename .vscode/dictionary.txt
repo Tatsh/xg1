@@ -981,6 +981,7 @@ trackmotion
 trackparticleload
 trackpickup
 trackpickupload
+trackpickuprecycle
 trackpickuprender
 trackpickupspawn
 trackportalload
