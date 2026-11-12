@@ -138,6 +138,7 @@ xg1_add_sn64_sources(xg1_n64
   resultnotificationupdate.c
   vehicleselectionpanelinit.c
   fontbatchflush.c
+  pakdialogsession.c
   fontbegin.c
   menusceneinit.c
   pathselect.c

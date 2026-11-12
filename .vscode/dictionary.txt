@@ -521,6 +521,7 @@ pakdelete
 pakdialogframe
 pakdialoginit
 pakdialogrender
+pakdialogsession
 pakdialogupdate
 pakdispatcher
 pakerror
