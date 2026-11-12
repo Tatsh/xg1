@@ -25,8 +25,12 @@ enum {
     TRACK_SELECTION_PASSWORD_LENGTH = 8,   /*!< Maximum password characters before termination. */
     TRACK_SELECTION_SOUND_VOLUME = 0xa000, /*!< Menu sound gain in 16.16 units. */
     TRACK_SELECTION_SOUND_PAN = 64,        /*!< Centred sound pan. */
-    TRACK_SELECTION_OPACITY_ONE = 65536,   /*!< Full preview opacity in 16.16 units. */
-    TRACK_SELECTION_FADE_STEP = 4096,      /*!< Incoming and outgoing preview opacity step. */
+    TRACK_SELECTION_PASSWORD_FAILURE_SOUND = 41,       /*!< Rejected password feedback sample. */
+    TRACK_SELECTION_PASSWORD_FAILURE_VOLUME = 0x10000, /*!< Full 16.16 sound gain. */
+    TRACK_SELECTION_PASSWORD_FAILURE_BANNER = 142,     /*!< Localised rejection message. */
+    TRACK_SELECTION_PASSWORD_BANNER_RED = 255,         /*!< Initial red banner colour. */
+    TRACK_SELECTION_OPACITY_ONE = 65536,               /*!< Full preview opacity in 16.16 units. */
+    TRACK_SELECTION_FADE_STEP = 4096, /*!< Incoming and outgoing preview opacity step. */
     TRACK_SELECTION_EMPTY_FADE_STEP =
         6144, /*!< Opacity reduction while the current track is absent. */
     TRACK_SELECTION_TITLE_EXPANDED_Y = 184 << 16, /*!< Title position with an expanded category. */

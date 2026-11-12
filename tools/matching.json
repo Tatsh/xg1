@@ -948,6 +948,9 @@
   "src/n64/localization.c": {
     "ResolveLocalizedMenuText": "0x8005d840"
   },
+  "src/n64/lockedtrackpassword.c": {
+    "HandleLockedTrackPasswordResult": "0x800e20ec"
+  },
   "src/n64/lzhuf.c": {
     "DecompressLzhufRomStream": "0x80058574"
   },

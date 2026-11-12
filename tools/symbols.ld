@@ -871,6 +871,7 @@ PROVIDE(g_sTrackSelectionScreen = 0x8010cab8);
 PROVIDE(g_sTournamentRosterScreen = 0x8010d378);
 PROVIDE(g_nRaceDifficulty = 0x80167c18);
 PROVIDE(g_sPhysicsRaceConfiguration = 0x801687a4);
+PROVIDE(g_szProgressPasswordEntryBuffer = 0x80169cc8);
 PROVIDE(g_nExpandedModeCategory = 0x8017a9c8);
 PROVIDE(g_pFrontendScreenBeforeTransition = 0x8009619c);
 PROVIDE(g_nTrackSelectionOutgoingPreviewTrack = 0x8017a9e8);
