@@ -32,7 +32,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [guPositionF](src/common/libultra/drafts/gu/positionf.c)                              | `0x8007e0c0` | 100.00%             | 432            | 432            | Yes         |
 | [guRotateRPYF](src/common/libultra/drafts/gu/rotaterpyf.c)                            | `0x8007dbb0` | 98.92%              | 332            | 332            | No          |
 | [bcopy](src/common/libultra/drafts/libc/bcopy.c)                                      | `0x80091a10` | 33.65%              | 772            | 808            | No          |
-| [__osPfsGetStatus](src/n64/libultra/drafts/io/pfsgetstatus.c)                         | `0x8008f9f0` | 100.00%             | 268            | 268            | Yes         |
 | [InterpolateTrackAmbientColorAtPosition](src/n64/drafts/ambientcolor.c)               | `0x800a1d9c` | 99.86%              | 1116           | 1116           | No          |
 | [RenderAnimatedDirectionalTexturedQuad](src/n64/drafts/animateddirectionalquad.c)     | `0x800f8390` | 100.00%             | 656            | 656            | Yes         |
 | [CreateSceneAnimationBoundObject](src/n64/drafts/animationbound.c)                    | `0x800f8770` | 99.34%              | 728            | 728            | No          |
@@ -165,6 +164,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [WriteChecksummedControllerPakSave](src/n64/drafts/pakwrite.c)                        | `0x80073004` | 91.66%              | 880            | 876            | No          |
 | [InitializePathProbeAheadOfRacer](src/n64/drafts/pathprobeahead.c)                    | `0x800aafb4` | 89.92%              | 788            | 792            | No          |
 | [ResolveTrackPathProbeBranches](src/n64/drafts/pathresolve.c)                         | `0x800a63cc` | 91.14%              | 1424           | 1368           | No          |
+| [CompareTrackPathAttributeWeights](src/n64/drafts/pathweightcompare.c)                | `0x800acb98` | 86.34%              | 268            | 268            | No          |
 | [DrawRacerPickupQueue](src/n64/drafts/pickupqueue.c)                                  | `0x800ba4f8` | 87.20%              | 1256           | 1280           | No          |
 | [RenderScenePlaylistEntry](src/n64/drafts/playlistentry.c)                            | `0x800d982c` | 90.30%              | 1796           | 1788           | No          |
 | [RenderScenePlaylistPresentation](src/n64/drafts/playlistrender.c)                    | `0x800d9f30` | 95.62%              | 1932           | 1936           | No          |

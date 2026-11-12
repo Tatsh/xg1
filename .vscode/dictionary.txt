@@ -542,6 +542,7 @@ pathframe
 pathprobeahead
 pathresolve
 pathselect
+pathweightcompare
 persp
 perspectivef
 perspnorm

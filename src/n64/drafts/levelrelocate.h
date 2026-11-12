@@ -3,13 +3,13 @@
 
 #include "n64/drafts/sweptcollision.h"
 
-/**
- * Incomplete path-attribute weight record selected by TrackPathNodeCandidate::attributeIndex.
- * CompareTrackPathAttributeWeights proves a sixteen-byte stride and signed words at zero,
- * four, and twelve. Individual weight meanings and the word at eight remain unfinished.
- * This declaration permits pointer relocation; do not allocate, copy, or stride records with it.
+/** Sixteen-byte path-attribute weight record selected by a node's attribute index.
+ * The comparator reads slots zero, one, and three as signed words. The representation and
+ * semantics of slot two remain to be established before the record is fully recovered.
  */
-struct TrackPathAttributeWeightsCandidate;
+typedef struct TrackPathAttributeWeightsCandidate {
+    s32 preferenceWeights[4]; /*!< Four word-sized criteria; slot two is not yet interpreted. */
+} TrackPathAttributeWeightsCandidate;
 
 /**
  * Incomplete level-root view through offset 0x5b, including relocation and collision metadata.
@@ -18,7 +18,7 @@ struct TrackPathAttributeWeightsCandidate;
  */
 typedef struct {
     TrackCollisionResourceRootPrefix collision; /*!< Grid, field, geometry, and normal tables. */
-    const struct TrackPathAttributeWeightsCandidate
+    const TrackPathAttributeWeightsCandidate
         *pathAttributeWeights; /*!< Relocated weight table indexed by path-node attributeIndex. */
     s32 triangleCount; /*!< Signed number of eight-byte triangle descriptors at root offset 0x58. */
 } LevelRelocationRootPrefix;

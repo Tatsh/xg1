@@ -734,6 +734,11 @@
     "function": "ResolveTrackPathProbeBranches",
     "rodata_address": "0x8009bb7c"
   },
+  "src/n64/drafts/pathweightcompare.c": {
+    "address": "0x800acb98",
+    "function": "CompareTrackPathAttributeWeights",
+    "rodata_address": "0x8009bf44"
+  },
   "src/n64/drafts/pickupqueue.c": {
     "address": "0x800ba4f8",
     "function": "DrawRacerPickupQueue",

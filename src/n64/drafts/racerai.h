@@ -18,6 +18,15 @@ extern const f32 g_flAiLookAheadSpeedScale;
  */
 extern const f32 g_flAiLookAheadInitialDistance;
 
+/** First diagnostic path score, written when comparing paths for racer zero.
+ * @ghidraAddress USA: 0x800956a8
+ */
+extern f32 g_flFirstPathAttributeScore;
+/** Second diagnostic path score, written when comparing paths for racer zero.
+ * @ghidraAddress USA: 0x800956ac
+ */
+extern f32 g_flSecondPathAttributeScore;
+
 /**
  * Compare two path attribute records using their relative weights and the racer's health.
  * For the first racer, also publish both computed weights to the original diagnostic globals.

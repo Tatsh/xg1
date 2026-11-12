@@ -320,6 +320,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   portaltransit.c
   postraceresults.c
   racerai.c
+  pathweightcompare.c
   racerphysics.c
   racerreset.c
   racertrianglecreate.c
