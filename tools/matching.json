@@ -766,6 +766,9 @@
   "src/n64/libultra/io/pirelaccess.c": {
     "__osPiRelAccess": "0x80091754"
   },
+  "src/n64/libultra/io/pistartdma.c": {
+    "osPiStartDma": "0x80091780"
+  },
   "src/n64/libultra/io/sicreateaccessqueue.c": {
     "__osSiCreateAccessQueue": "0x8008a570"
   },

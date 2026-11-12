@@ -586,6 +586,7 @@ pimgr
 pirawdma
 pirawread
 pirelaccess
+pistartdma
 playlistentry
 playlistinit
 playlistoverlay

@@ -442,7 +442,23 @@ typedef struct {
     OSPiHandle *piHandle; /*!< Optional PI device handle; disk requests require this handle. */
 } OSIoMesg;
 
-/** @ghidraAddress USA: 0x80091780 */
+/** Queue an ordinary PI DMA request through the active device manager.
+ * Set the request type from the direction, copy the transfer addresses, length, priority and
+ * completion queue into the message, and clear its optional PI handle. High-priority requests
+ * are inserted at the front of the command queue; other requests go to its back. Both sends are
+ * nonblocking. An inactive manager leaves the message untouched and returns minus one.
+ * @param message Writable DMA request record retained until the manager completes it.
+ * @param priority One for front-of-queue dispatch; other values use normal queue order.
+ * @param direction OS_READ for device-to-RDRAM transfer; other values select write.
+ * @param deviceAddress Address on the PI device.
+ * @param dramAddress RDRAM transfer buffer.
+ * @param size Number of bytes to transfer.
+ * @param returnQueue Optional completion-message queue stored in the request.
+ * @return Minus one when the PI manager is inactive; otherwise the nonblocking queue-send status.
+ * @pre The PI manager and its command queue are initialised when active. The message and transfer
+ * buffer remain valid until the asynchronous DMA completes.
+ * @ghidraAddress USA: 0x80091780
+ */
 s32 osPiStartDma(OSIoMesg *message,
                  s32 priority,
                  s32 direction,

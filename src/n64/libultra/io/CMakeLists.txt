@@ -55,6 +55,7 @@ xg1_add_ido_sources(xg1_n64_libultra_io
   pirawread.c
   pirawdma.c
   pirelaccess.c
+  pistartdma.c
   sidevicebusy.c
   sirelaccess.c
   sicreateaccessqueue.c
