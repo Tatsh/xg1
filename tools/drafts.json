@@ -404,6 +404,11 @@
     "function": "RenderFullViewportRaceHud",
     "rodata_address": "0x8009cac0"
   },
+  "src/n64/drafts/gameoptionsupdate.c": {
+    "address": "0x800698d4",
+    "function": "UpdateGameOptionsMenu",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/gamesaveread.c": {
     "address": "0x80067710",
     "function": "DeserializeGameSave",

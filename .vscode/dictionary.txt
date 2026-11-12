@@ -273,6 +273,7 @@ fxsavebuffer
 gameevent
 gameoptions
 gameoptionsrender
+gameoptionsupdate
 gamesave
 gamesaveread
 gamesavestate

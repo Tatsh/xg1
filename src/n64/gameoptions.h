@@ -3,9 +3,17 @@
 
 #include "menuentry.h"
 
-enum { GAME_OPTIONS_BIKE_LABELS = 4, GAME_OPTIONS_WEAPONS = 6 };
+/** Game-options widget indices copied into persistent settings on release. */
+enum {
+    GAME_OPTIONS_BIKE_LABELS = 4, /*!< Bike-label display choice widget. */
+    GAME_OPTIONS_WEAPONS = 6      /*!< Weapons-enabled choice widget. */
+};
 
-/** @ghidraAddress USA: 0x80069854 */
+/**
+ * Release option widgets and resources, commit the two settings, and restore the menu heap.
+ * @param context Opaque release context forwarded to each widget callback.
+ * @ghidraAddress USA: 0x80069854
+ */
 void ReleaseGameOptionsMenu(void *context);
 
 /**
@@ -16,19 +24,50 @@ void ReleaseGameOptionsMenu(void *context);
  */
 void RenderGameOptionsMenu(void *context);
 
-/** @ghidraAddress USA: 0x80096858 */
+/**
+ * Terminated game-options widget array used by input, rendering, and release.
+ * @ghidraAddress USA: 0x80096858
+ */
 extern MenuEntry g_adGameOptionsMenuEntries[];
 
-/** @ghidraAddress USA: 0x8015d36c */
+/**
+ * Update game-options widgets, handle menu return or password entry, and advance scene animation.
+ * @param input Controller-state array indexed by the active frontend controller port.
+ * @param active Nonzero permits selection and button responses; widgets still update when zero.
+ * @ghidraAddress USA: 0x800698d4
+ */
+void UpdateGameOptionsMenu(MenuControllerInput *input, s32 active);
+
+/**
+ * Apply an accepted progress password and show an error banner if decoding fails.
+ * @param accepted Nonzero when the text-entry keyboard accepted its contents.
+ * @param context Unused context supplied by the game-options menu.
+ * @ghidraAddress USA: 0x8006a350
+ */
+void HandleProgressPasswordEntryResult(s32 accepted, void *context);
+
+/**
+ * Movable resource handle for the language-choice texture, freed on screen release.
+ * @ghidraAddress USA: 0x8015d36c
+ */
 extern u16 g_wGameOptionsLanguageTextureHandle;
 
-/** @ghidraAddress USA: 0x8015d36e */
+/**
+ * Movable resource handle for the slider sprite, freed on screen release.
+ * @ghidraAddress USA: 0x8015d36e
+ */
 extern u16 g_wGameOptionsSliderSpriteHandle;
 
-/** @ghidraAddress USA: 0x80167c04 */
+/**
+ * Committed bike-label display choice copied from the menu on release.
+ * @ghidraAddress USA: 0x80167c04
+ */
 extern s32 g_nBikeLabelDisplayMode;
 
-/** @ghidraAddress USA: 0x80167c1c */
+/**
+ * Nonzero when the released game-options menu enables weapons.
+ * @ghidraAddress USA: 0x80167c1c
+ */
 extern s32 g_nWeaponsEnabled;
 
 #endif
