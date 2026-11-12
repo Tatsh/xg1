@@ -421,6 +421,7 @@ menubackground
 menubackgroundinit
 menuedgegradient
 menuentry
+menuentryinit
 menuentryinput
 menuentryrender
 menuentryupdate

@@ -145,6 +145,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   graphicstaskframe.c
   contacteffectupdate.c
   menuentryinput.c
+  menuentryinit.c
   menuentryupdate.c
   proceduralheat.c
   fontload.c
