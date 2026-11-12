@@ -26,17 +26,17 @@ is never requested.
 
 | Release         | Compiler                           | Implemented functions | Matching functions | C drafts | Not implemented | Matching code bytes      |
 | --------------- | ---------------------------------- | --------------------- | ------------------ | -------- | --------------- | ------------------------ |
-| Nintendo 64 USA | GCC 2.7.2 / IDO 5.3 / GNU as 2.9.5 | 954/1,167 (81.75%)    | 590/1,167 (50.56%) | 364      | 213             | 165,228/688,844 (23.99%) |
+| Nintendo 64 USA | GCC 2.7.2 / IDO 5.3 / GNU as 2.9.5 | 955/1,167 (81.83%)    | 590/1,167 (50.56%) | 365      | 212             | 165,228/688,844 (23.99%) |
 
 ## Nintendo 64
 
 | Measure                        | Count              |
 | ------------------------------ | ------------------ |
 | Functions in the USA inventory | 1,167              |
-| Implemented functions          | 954/1,167 (81.75%) |
+| Implemented functions          | 955/1,167 (81.83%) |
 | Matching functions             | 590/1,167 (50.56%) |
-| Partial C drafts               | 364                |
-| Not implemented                | 213                |
+| Partial C drafts               | 365                |
+| Not implemented                | 212                |
 
 ### By component
 
@@ -49,7 +49,7 @@ a component from provisional function identifiers.
 | N64 game/platform | 298                   | 298                | 98,852              |
 | SDK (shared)      | 24                    | 24                 | 3,592               |
 | SDK (N64)         | 234                   | 234                | 56,756              |
-| Partial C drafts  | 364                   | 0                  | 0                   |
+| Partial C drafts  | 365                   | 0                  | 0                   |
 
 ## Parts
 
@@ -57,7 +57,7 @@ Each part lists routines in a 64 KiB USA address block.
 
 | Part                                                | Address range                | Implemented functions | Matching functions | Matching code bytes    |
 | --------------------------------------------------- | ---------------------------- | --------------------- | ------------------ | ---------------------- |
-| [n64-usa-80040000.md](progress/n64-usa-80040000.md) | `0x80040000` to `0x80050000` | 33/45 (73.33%)        | 21/45 (46.67%)     | 3,272/19,340 (16.92%)  |
+| [n64-usa-80040000.md](progress/n64-usa-80040000.md) | `0x80040000` to `0x80050000` | 34/45 (75.56%)        | 21/45 (46.67%)     | 3,272/19,340 (16.92%)  |
 | [n64-usa-80050000.md](progress/n64-usa-80050000.md) | `0x80050000` to `0x80060000` | 100/135 (74.07%)      | 62/135 (45.93%)    | 15,788/59,492 (26.54%) |
 | [n64-usa-80060000.md](progress/n64-usa-80060000.md) | `0x80060000` to `0x80070000` | 98/116 (84.48%)       | 63/116 (54.31%)    | 11,736/65,812 (17.83%) |
 | [n64-usa-80070000.md](progress/n64-usa-80070000.md) | `0x80070000` to `0x80080000` | 119/163 (73.01%)      | 97/163 (59.51%)    | 22,712/41,180 (55.15%) |

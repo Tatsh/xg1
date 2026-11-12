@@ -99,6 +99,7 @@ cheatlabel
 chnl
 choicewidget
 cleargeometrymode
+closestpathnode
 codemodel
 colc
 collisiontrail

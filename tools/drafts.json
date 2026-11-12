@@ -259,6 +259,11 @@
     "function": "HandleMenuCyclingChoiceEvent",
     "rodata_address": "0x8004c4ac"
   },
+  "src/n64/drafts/closestpathnode.c": {
+    "address": "0x8004eaec",
+    "function": "FindClosestTrackPathNode",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/collisiontrail.c": {
     "address": "0x800f568c",
     "function": "RenderRacerCollisionTrail",
