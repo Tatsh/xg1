@@ -9,6 +9,13 @@
  */
 extern const char g_szTournamentBracketHeadingFormat[7];
 
+/** Process accept or return input, then advance the bracket background.
+ * @param input Controller input array indexed by the active frontend port.
+ * @param active Nonzero while this screen accepts controller input.
+ * @ghidraAddress USA: 0x800f36a8
+ */
+void UpdateTournamentBracketScreenInput(MenuControllerInput *input, s32 active);
+
 /** Render the tournament bracket, heading, and horizontal frame separators.
  * Draw the opaque black animated background and rotating bracket background model first.
  * Place the bracket root at Y 120 and X 132 for fewer than three entrants, 172 for three

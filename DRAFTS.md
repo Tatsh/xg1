@@ -64,6 +64,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UnpackBootPayloadAndExecute](src/n64/drafts/bootunpack.c)                            | `0x8004b498` | 93.27%              | 428            | 428            | No          |
 | [DrawBottomRightDiagonalScreenWipe](src/n64/drafts/bottomrightwipe.c)                 | `0x800d8348` | 88.79%              | 792            | 792            | No          |
 | [RenderTournamentBracketBackgroundModel](src/n64/drafts/bracketbackground.c)          | `0x800f42e4` | 99.93%              | 1148           | 1148           | No          |
+| [UpdateTournamentBracketScreenInput](src/n64/drafts/bracketscreeninput.c)             | `0x800f36a8` | 99.84%              | 248            | 248            | No          |
 | [DrawTournamentBracketMatchBox](src/n64/drafts/bracketmatch.c)                        | `0x800f37a0` | 96.36%              | 1248           | 1244           | No          |
 | [DrawTournamentBracketSubtree](src/n64/drafts/bracketsubtree.c)                       | `0x800f3c80` | 85.16%              | 1092           | 1064           | No          |
 | [InitializeCartridgeTransferHandshake](src/n64/drafts/cartridgetransferinit.c)        | `0x800758b4` | 96.15%              | 364            | 364            | No          |

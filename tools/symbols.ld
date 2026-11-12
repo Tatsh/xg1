@@ -441,6 +441,7 @@ g_adFirstProgressionStages = 0x80096638;
 g_adSecondProgressionStages = 0x80096674;
 g_adThirdProgressionStages = 0x800966E0;
 g_sTournamentBracketScreen = 0x8010D87C;
+g_pTournamentBracketReturnScreen = 0x8010D890;
 g_sGameOptionsScreen = 0x80096824;
 g_pMenuGraphicsFrame = 0x80095F54;
 g_dRaceModeTitleFixedToFloatScale = 0x8009E1E8;

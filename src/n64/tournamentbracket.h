@@ -12,6 +12,11 @@
  */
 extern MenuScreenDescriptor g_sTournamentRosterScreen;
 
+/** Screen to restore when leaving the tournament bracket by cancellation.
+ * @ghidraAddress USA: 0x8010d890
+ */
+extern MenuScreenDescriptor *g_pTournamentBracketReturnScreen;
+
 /** Maximum number of entrants stored in a tournament roster. */
 #define TOURNAMENT_MAX_ENTRANTS 16
 
