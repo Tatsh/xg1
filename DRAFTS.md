@@ -151,8 +151,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderOrderedSceneAnimationSlots](src/n64/drafts/orderedanimation.c)                 | `0x800fb15c` | 97.00%              | 1292           | 1276           | No          |
 | [EnsureControllerPakSaveCapacity](src/n64/drafts/pakcapacity.c)                       | `0x80072a20` | 100.00%             | 652            | 652            | Yes         |
 | [DeleteControllerPakFileWithPrompt](src/n64/drafts/pakdelete.c)                       | `0x8007261c` | 98.83%              | 616            | 616            | No          |
-| [InitializeControllerPakDialogScreen](src/n64/drafts/pakdialoginit.c)                 | `0x80073a0c` | 93.59%              | 440            | 432            | No          |
 | [QueueControllerPakFileDeletion](src/n64/drafts/pakdeletequeue.c)                     | `0x80071820` | 88.26%              | 264            | 244            | No          |
+| [InitializeControllerPakDialogScreen](src/n64/drafts/pakdialoginit.c)                 | `0x80073a0c` | 93.59%              | 440            | 432            | No          |
 | [UpdateControllerPakDialogScreen](src/n64/drafts/pakdialogupdate.c)                   | `0x80073c00` | 95.96%              | 396            | 392            | No          |
 | [ProcessControllerPakOperations](src/n64/drafts/pakdispatcher.c)                      | `0x80070b48` | 94.87%              | 908            | 924            | No          |
 | [HandleControllerPakOperationError](src/n64/drafts/pakerror.c)                        | `0x80072884` | 91.46%              | 412            | 412            | No          |

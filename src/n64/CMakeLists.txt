@@ -139,6 +139,7 @@ xg1_add_sn64_sources(xg1_n64
   vehicleselectionpanelinit.c
   fontbatchflush.c
   pakdialogsession.c
+  racershadowcreate.c
   fontbegin.c
   menusceneinit.c
   pathselect.c

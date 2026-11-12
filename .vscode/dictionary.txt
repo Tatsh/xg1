@@ -671,6 +671,7 @@ racerrankings
 racerreposition
 racerreset
 racershadow
+racershadowcreate
 racertrianglecreate
 racertriangleemit
 racertriangleupdate

@@ -95,6 +95,12 @@
       "size": 4
     }
   },
+  "src/n64/racershadowcreate.c": {
+    ".rdata": {
+      "address": "0x8009dd10",
+      "size": 8
+    }
+  },
   "src/n64/scheduledanimationrender.c": {
     ".rdata": {
       "address": "0x8009ee20",

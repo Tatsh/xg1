@@ -1,45 +1,50 @@
-#ifndef XG1_RACERSHADOW_DRAFT_H
-#define XG1_RACERSHADOW_DRAFT_H
+#ifndef XG1_N64_DRAFTS_RACERSHADOW_H
+#define XG1_N64_DRAFTS_RACERSHADOW_H
 
-#include "graphicsmemory.h"
-#include "matrix.h"
-#include "presentation.h"
-#include "raceviewport.h"
-#include "weaponupdate.h"
+#include "n64/drafts/raceviewport.h"
+#include "n64/drafts/weaponupdate.h"
+#include "n64/graphicsmemory.h"
+#include "n64/matrix.h"
+#include "n64/presentation.h"
 
+/** Racer shadow dimensions and initial rendering state. */
 enum {
-    RACER_SHADOW_STABLE_CONTACT_FRAMES = 10,
-    RACER_SHADOW_CONTACT_OPACITY = 128,
-    RACER_SHADOW_TRANSPARENCY_MAXIMUM = 255,
-    RACER_SHADOW_CULL_MARGIN = 500,
-    RACER_SHADOW_TEXTURE_WIDTH = 16,
-    RACER_SHADOW_TEXTURE_HEIGHT = 64,
-    RACER_SHADOW_TEXTURE_MASK_S = 4,
-    RACER_SHADOW_TEXTURE_MASK_T = 6,
-    RACER_SHADOW_SETUP_COMMANDS = 18
+    RACER_SHADOW_SCENE_ENABLED = 1,          /*!< Scene flag bit enabled for a new shadow. */
+    RACER_SHADOW_STABLE_CONTACT_FRAMES = 10, /*!< Contact frames before stable projection. */
+    RACER_SHADOW_CONTACT_OPACITY = 128,      /*!< Opacity while grounded. */
+    RACER_SHADOW_INITIAL_OPACITY = 160,      /*!< Constructor alpha byte. */
+    RACER_SHADOW_TRANSPARENCY_MAXIMUM = 255, /*!< Maximum racer transparency byte. */
+    RACER_SHADOW_CULL_MARGIN = 500,          /*!< Extra world units beyond the view range. */
+    RACER_SHADOW_TEXTURE_WIDTH = 16,         /*!< Texture width in texels. */
+    RACER_SHADOW_TEXTURE_HEIGHT = 64,        /*!< Texture height in texels. */
+    RACER_SHADOW_TEXTURE_MASK_S = 4,         /*!< Horizontal texture mask bits. */
+    RACER_SHADOW_TEXTURE_MASK_T = 6,         /*!< Vertical texture mask bits. */
+    RACER_SHADOW_SETUP_COMMANDS = 18,        /*!< Commands in the setup display list. */
+    RACER_SHADOW_TEXTURES = 18               /*!< Pointers in the vehicle texture table. */
 };
 
+/** Three raw words copied as a vector by the constructor and renderer. */
 typedef struct {
-    f32 values[3];
+    f32 values[3]; /*!< X, Y, and Z components. */
 } RacerShadowVector;
 
-/* The 0xac-byte allocation is proven; two inherited ranges remain unfinished. */
+/** Projected shadow object; inherited scene-state ranges remain unfinished. */
 typedef struct {
-    SceneObject scene;
-    RacerShadowVector position;
-    Gfx *displayListStart;
-    u32 flags;
-    u8 unrecoveredSceneState[4]; /* +0x24 */
-    RacerShadowVector normal;
-    u8 unrecoveredStateBeforeTransform[0x14]; /* +0x34 */
-    f32 orientation[4][4];
-    RacerPhysicsStateCandidate *racer;
-    RacerShadowVector forwardDirection;
-    s32 enabled;
-    s32 remainingDelayTicks;
-    u8 color[4];
-    u8 *texture;
-    u32 cachedRenderFrame;
+    SceneObject scene;           /*!< Inherited update/render callbacks and list link. */
+    RacerShadowVector position;  /*!< Projected world position. */
+    Gfx *displayListStart;       /*!< First display-list command for the current render. */
+    u32 flags;                   /*!< Scene flags, including the enabled bit. */
+    u8 unrecoveredSceneState[4]; /*!< Inherited word at offset 0x24, meaning unfinished. */
+    RacerShadowVector normal;    /*!< Track surface normal. */
+    u8 unrecoveredStateBeforeTransform[0x14]; /*!< Unclassified bytes before the matrix. */
+    f32 orientation[4][4];                    /*!< Shadow transform orientation matrix. */
+    RacerPhysicsStateCandidate *racer;        /*!< Racer owning this shadow. */
+    RacerShadowVector forwardDirection;       /*!< Direction projected onto the surface. */
+    s32 enabled;                              /*!< Nonzero permits rendering the shadow. */
+    s32 remainingDelayTicks;                  /*!< Ticks before stable projection. */
+    u8 color[4];                              /*!< Primitive red, green, blue, and alpha bytes. */
+    u8 *texture;                              /*!< Vehicle-specific intensity texture. */
+    u32 cachedRenderFrame;                    /*!< Last frame in which projection was refreshed. */
 } RacerProjectedShadow;
 
 /** @ghidraAddress USA: 0x8009dd18 */
@@ -59,17 +64,38 @@ typedef struct {
 /** @ghidraAddress USA: 0x8009dd48 */
 #define RACER_SHADOW_ANTIPARALLEL_COSINE -1.0f
 
-/** @ghidraAddress USA: 0x8010acc8 */
+/** Shadow display-list setup commands. @ghidraAddress USA: 0x8010acc8 */
 extern Gfx g_adRacerShadowSetup[RACER_SHADOW_SETUP_COMMANDS];
 
-/** @ghidraAddress USA: 0x800d3ff0 */
+/** Shadow texture pointers indexed by vehicle parameters' vehicle index.
+ * @ghidraAddress USA: 0x8010ad58
+ */
+extern u8 *g_apRacerShadowTextures[RACER_SHADOW_TEXTURES];
+
+/** Allocate and initialise a racer's projected shadow scene object.
+ * On allocation failure, return -1 without changing the racer. On success,
+ * install the update and render callbacks, copy position and aim direction,
+ * set the initial colour and selected texture, and return zero.
+ * @param racer Racer providing rear chassis position, aim direction, and vehicle index.
+ * @return Zero on success or -1 if scene allocation fails.
+ * @pre The racer and vehicle parameters remain valid while the shadow exists;
+ * the vehicle index selects a valid texture table entry.
+ * @ghidraAddress USA: 0x800d3ff0
+ */
 s32 CreateRacerProjectedShadow(RacerPhysicsStateCandidate *racer);
-/** @ghidraAddress USA: 0x800d40f8 */
+/** Update the shadow's parent-scene tracking state.
+ * @param object Shadow object to update.
+ * @param previous Previous scene object in the update chain.
+ * @ghidraAddress USA: 0x800d40f8
+ */
 void UpdateRacerShadowTracking(RacerProjectedShadow *object, SceneObject *previous);
 
 /**
  * @stub
  * Exact instruction matching and inherited scene storage remain unfinished.
+ * @param camera Active viewport camera.
+ * @param object Shadow object to draw.
+ * @param bufferIndex Matrix buffer slot for this viewport.
  * @ghidraAddress USA: 0x800d4174
  */
 void RenderRacerProjectedShadow(RaceViewportCameraCandidate *camera,
