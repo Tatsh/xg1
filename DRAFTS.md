@@ -102,6 +102,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateGameOptionsMenu](src/n64/drafts/gameoptionsupdate.c)                           | `0x800698d4` | 99.85%              | 264            | 264            | No          |
 | [DeserializeGameSave](src/n64/drafts/gamesaveread.c)                                  | `0x80067710` | 97.81%              | 3152           | 3160           | No          |
 | [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                                | `0x80053978` | 91.57%              | 3308           | 3332           | No          |
+| [SubmitGraphicsTaskFromFrame](src/n64/drafts/graphicstaskframe.c)                     | `0x8006d93c` | 83.31%              | 260            | 252            | No          |
 | [SubmitGraphicsTaskFromDisplayList](src/n64/drafts/graphicstasksubmit.c)              | `0x8006d824` | 89.71%              | 280            | 272            | No          |
 | [CreateTrackGuidedProjectileFormation](src/n64/drafts/guidedformationcreate.c)        | `0x800c46b0` | 95.66%              | 816            | 812            | No          |
 | [CreateTrackGuidedAreaProjectile](src/n64/drafts/guidedprojectilecreate.c)            | `0x800fe418` | 100.00%             | 732            | 732            | Yes         |

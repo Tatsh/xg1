@@ -3,6 +3,14 @@
 
 #include "n64/drafts/raceworker_types.h"
 
+/** Graphics task microcode selection and buffer dimensions. */
+enum {
+    RACE_OPTION_ALTERNATE_RSP_GRAPHICS_MICROCODE =
+        0x10,                             /*!< Select the alternate microcode pair. */
+    GRAPHICS_MICROCODE_DATA_BYTES = 2048, /*!< Graphics microcode data size. */
+    GRAPHICS_DRAM_STACK_BYTES = 1024      /*!< RSP task DRAM stack size. */
+};
+
 /** Alternate RSP graphics microcode text selected by a runtime option.
  * @ghidraAddress USA: 0x8007b480
  */

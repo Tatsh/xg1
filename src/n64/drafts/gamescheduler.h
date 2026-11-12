@@ -1,17 +1,17 @@
-#ifndef XG1_GAMESCHEDULER_DRAFT_H
-#define XG1_GAMESCHEDULER_DRAFT_H
+#ifndef XG1_N64_DRAFTS_GAMESCHEDULER_H
+#define XG1_N64_DRAFTS_GAMESCHEDULER_H
 
-#include "controller.h"
-#include "gameevent.h"
-#include "memory.h"
+#include "common/memory.h"
 #include "n64/audioframetask.h"
 #include "n64/audiosubmit.h"
+#include "n64/controller.h"
+#include "n64/drafts/raceworker.h"
 #include "n64/fontload.h"
+#include "n64/gameevent.h"
 #include "n64/lensflareocclusion.h"
+#include "n64/libultra/include/vi.h"
 #include "n64/racegraphicsbegin.h"
-#include "raceworker.h"
-#include "resource.h"
-#include "vi.h"
+#include "n64/resource.h"
 
 enum {
     SCHEDULER_WORKER_NEEDS_INITIALIZATION = 1,
@@ -108,8 +108,16 @@ void InitializeGameAudioRuntime(void);
 void FinishMenuDisplayList(void);
 /** @ghidraAddress USA: 0x80070ed4 */
 void StartControllerPakWorkerThread(OSMesgQueue *replyQueue);
-/** @ghidraAddress USA: 0x8006d93c */
-OSTask *SubmitGraphicsTaskWithByteCount(RaceWorkerGraphicsFrameCandidate *frame, s32 byteCount);
+/** Build and start an RSP graphics task using the frame's embedded display list.
+ * The second argument is passed by the scheduler but the ROM routine does not read it;
+ * the task data-size field is zeroed. The task descriptor begins at frame offset 0x10.
+ * @param frame Writable graphics frame with resident microcode and task buffers.
+ * @param byteCount Unused byte count passed by the scheduler.
+ * @return Pointer to the frame's task descriptor.
+ * @pre The frame and all RSP buffers remain valid until task completion.
+ * @ghidraAddress USA: 0x8006d93c
+ */
+OSTask *SubmitGraphicsTaskFromFrame(RaceWorkerGraphicsFrameCandidate *frame, s32 byteCount);
 /** Draw matching top and bottom fill rectangles over the active framebuffer.
  * Clamp the extent to half the screen and the red fill component to zero;
  * negative extents and overflow of the RGBA5551 conversion follow the ROM.

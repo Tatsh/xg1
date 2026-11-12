@@ -5,12 +5,6 @@
 #include "n64/graphicsmemory.h"
 #include "n64/libultra/include/sptask.h"
 
-enum {
-    RACE_OPTION_ALTERNATE_RSP_GRAPHICS_MICROCODE = 0x10,
-    GRAPHICS_MICROCODE_DATA_BYTES = 2048,
-    GRAPHICS_DRAM_STACK_BYTES = 1024
-};
-
 OSTask *SubmitGraphicsTaskFromDisplayList(RaceWorkerGraphicsFrameCandidate *frame) {
     OSTask *task;
     Gfx *commands = frame->commands;

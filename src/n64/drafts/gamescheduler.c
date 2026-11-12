@@ -257,8 +257,7 @@ void RunGameTaskScheduler(void *argument) {
                 osSpTaskLoad(g_pCurrentRspGraphicsTask);
                 osSpTaskStartGo(g_pCurrentRspGraphicsTask);
             } else if (pendingFrame) {
-                g_pCurrentRspGraphicsTask =
-                    SubmitGraphicsTaskWithByteCount(pendingFrame, pendingBytes);
+                g_pCurrentRspGraphicsTask = SubmitGraphicsTaskFromFrame(pendingFrame, pendingBytes);
                 pendingFrame = 0;
             } else {
                 g_pCurrentRspGraphicsTask = 0;
