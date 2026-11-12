@@ -1435,6 +1435,9 @@
     "MaskUnusedLowerRightViewport": "0x8006a8bc",
     "SetCameraViewOverlayColor": "0x8006b184"
   },
+  "src/n64/wavingpanelinit.c": {
+    "InitializeWavingArtworkPanel": "0x800fc9f8"
+  },
   "src/n64/weapondisplacement.c": {
     "CalculateWeaponAttachmentDisplacement": "0x800d1258"
   },

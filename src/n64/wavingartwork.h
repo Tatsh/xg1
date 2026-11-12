@@ -1,19 +1,23 @@
-#ifndef XG1_WAVINGARTWORK_H
-#define XG1_WAVINGARTWORK_H
+#ifndef XG1_N64_WAVINGARTWORK_H
+#define XG1_N64_WAVINGARTWORK_H
 
-#include "gbi.h"
-#include "menuentry.h"
+#include "n64/libultra/include/gbi.h"
+#include "n64/menuentry.h"
 
 /** History and mesh dimensions for waving menu artwork. */
 enum {
     WAVING_ARTWORK_HISTORY_COUNT = 64,     /*!< Retained simulation samples per channel. */
     WAVING_ARTWORK_WAVE_CHANNEL_COUNT = 5, /*!< Independent displacement channels, one per row. */
+    WAVING_ARTWORK_VERTEX_BANK_COUNT = 2,  /*!< Consecutive mesh banks allocated per panel. */
     WAVING_ARTWORK_VERTEX_ROWS = 5,        /*!< Rows in each mesh bank. */
     WAVING_ARTWORK_VERTEX_COLUMNS = 8      /*!< Columns in each mesh bank. */
 };
 
 /** Phase period in radians; phase wrapping subtracts at most one revolution. */
 #define WAVING_ARTWORK_PHASE_PERIOD 6.283185307179586
+
+/** Initial scale for phase progression and mesh displacement. */
+#define WAVING_ARTWORK_INITIAL_RATE 1.0f
 
 /** One 40-vertex mesh; allocations provide two consecutive graphics banks. */
 typedef Vtx WavingArtworkVertexBank[WAVING_ARTWORK_VERTEX_ROWS][WAVING_ARTWORK_VERTEX_COLUMNS];

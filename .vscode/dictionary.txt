@@ -1045,6 +1045,7 @@ voicevolume
 wavetable
 wavingartwork
 wavingoscillators
+wavingpanelinit
 wavingpanelmesh
 wavingpanelsilhouette
 weaponcontroller

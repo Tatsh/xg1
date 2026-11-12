@@ -179,6 +179,7 @@ xg1_add_sn64_sources(xg1_n64
   scoredrop.c
   menuresources.c
   screenwaving.c
+  wavingpanelinit.c
   menuoverlay.c
   menuedgegradient.c
   playlistoverlay.c
