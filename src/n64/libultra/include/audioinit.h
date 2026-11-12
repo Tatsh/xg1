@@ -53,6 +53,22 @@ typedef struct {
     ALBank *banks[1]; /*!< Variable-length bank table beginning four bytes after the header. */
 } ALBankFile;
 
+/** Bank relocation constants used by this SDK. */
+enum {
+    AL_BANK_FILE_REVISION = 0x4231, /*!< Revision accepted by alBnkfNew. */
+    AL_BANK_POINTERS_PATCHED = 1    /*!< Bank, instrument, sound, or wave already relocated. */
+};
+
+/**
+ * Relocate an instrument's sound and sample pointers within a bank file.
+ * @param instrument Instrument whose pointers are stored as file offsets.
+ * @param bankBase Start of the loaded control file.
+ * @param unused Unused argument slot in the ROM calling convention.
+ * @param sampleRomAddress ROM byte offset of the associated sample table.
+ * @ghidraAddress USA: 0x80080020
+ */
+void _bnkfPatchInst(ALInstrument *instrument, u8 *bankBase, s32 unused, u32 sampleRomAddress);
+
 /**
  * Allocate a compressed MIDI player's channels, voices, and event queue, then register its handler.
  * @param player Writable player storage, valid for the lifetime of synthesiser registration.
@@ -80,7 +96,7 @@ void alSndpNew(ALSndPlayer *player, ALSndpConfig *config);
 
 /**
  * Relocate bank control pointers in place and add the sample ROM base to wavetable addresses.
- * @param file Writable complete bank control file with revision 0x4231. Other revisions are
+ * @param file Writable complete bank control file with AL_BANK_FILE_REVISION. Other revisions are
  * ignored; previously relocated banks are skipped.
  * @param sampleRomAddress ROM byte offset of the associated sample table.
  * @ghidraAddress USA: 0x80080114

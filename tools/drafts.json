@@ -1631,6 +1631,16 @@
     "rodata_address": "0x8004cea0",
     "text_address": "0x80085140"
   },
+  "src/n64/libultra/drafts/audio/bnkfnew.c": {
+    "address": "0x80080114",
+    "function": "alBnkfNew",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/bnkfpatchinst.c": {
+    "address": "0x80080020",
+    "function": "_bnkfPatchInst",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/libultra/drafts/audio/cseqnext.c": {
     "functions": {
       "ReadCompressedSequenceTrackByte": "0x800804a0",

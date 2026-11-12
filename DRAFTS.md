@@ -132,8 +132,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ReadLzssStreamByte](src/n64/drafts/lzssstreambyte.c)                                 | `0x80056ba0` | 96.53%              | 380            | 380            | No          |
 | [RunMainGameStateThread](src/n64/drafts/mainthread.c)                                 | `0x8004de78` | 100.00%             | 884            | 884            | Yes         |
 | [InitializeProceduralMenuBackground](src/n64/drafts/menubackgroundinit.c)             | `0x800f0d74` | 96.05%              | 512            | 516            | No          |
-| [DispatchMenuEntryButtonBits](src/n64/drafts/menuentryinput.c)                        | `0x8006f400` | 99.92%              | 484            | 484            | No          |
 | [InitializeMenuSelectionCallbacks](src/n64/drafts/menuentryinit.c)                    | `0x8006f28c` | 86.54%              | 260            | 268            | No          |
+| [DispatchMenuEntryButtonBits](src/n64/drafts/menuentryinput.c)                        | `0x8006f400` | 99.92%              | 484            | 484            | No          |
 | [UpdateMenuEntryInput](src/n64/drafts/menuentryupdate.c)                              | `0x8006f8c0` | 87.61%              | 360            | 368            | No          |
 | [UpdateMenuScreenFadeTransition](src/n64/drafts/menufade.c)                           | `0x8005f154` | 87.06%              | 980            | 964            | No          |
 | [UpdateMenuControllerInput](src/n64/drafts/menuinput.c)                               | `0x8005e95c` | 98.23%              | 768            | 760            | No          |
@@ -345,6 +345,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [__nextSampleTime](src/n64/libultra/drafts/audio/audioframe.c)                        | `0x80085000` | 100.00%             | 8              | 8              | Yes         |
 | [_timeToSamplesNoRound](src/n64/libultra/drafts/audio/audioframe.c)                   | `0x80085140` | 100.00%             | 8              | 8              | Yes         |
 | [alAudioFrame](src/n64/libultra/drafts/audio/audioframe.c)                            | `0x80085148` | 99.49%              | 664            | 664            | No          |
+| [alBnkfNew](src/n64/libultra/drafts/audio/bnkfnew.c)                                  | `0x80080114` | 79.23%              | 260            | 288            | No          |
+| [_bnkfPatchInst](src/n64/libultra/drafts/audio/bnkfpatchinst.c)                       | `0x80080020` | 74.32%              | 236            | 244            | No          |
 | [ReadCompressedSequenceTrackByte](src/n64/libultra/drafts/audio/cseqnext.c)           | `0x800804a0` | 99.59%              | 196            | 196            | No          |
 | [ReadCompressedSequenceVariableLengthValue](src/n64/libultra/drafts/audio/cseqnext.c) | `0x80080564` | 100.00%             | 88             | 88             | Yes         |
 | [alCSeqNew](src/n64/libultra/drafts/audio/cseqnext.c)                                 | `0x800808bc` | 100.00%             | 276            | 276            | Yes         |
