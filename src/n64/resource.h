@@ -34,7 +34,12 @@ extern u32 g_dwResourceArchiveEntryCount;
 /** @ghidraAddress USA: 0x80061128 */
 void InitializeMovableResourceHeap(void);
 
-/** @ghidraAddress USA: 0x80061220 */
+/** Allocate a movable handle from the free list and reserve aligned storage.
+ * @param size Requested byte count, rounded to 16 bytes with an eight-byte minimum.
+ * @return Allocated handle, or zero if no free handle or block is available.
+ * @pre The movable resource heap is initialised.
+ * @ghidraAddress USA: 0x80061220
+ */
 u16 AllocateMovableResourceHandle(u32 size);
 
 /**

@@ -718,6 +718,7 @@ reserializing
 resetglobalintmask
 resetperfchanstate
 resourcecompact
+resourcehandleallocate
 resourcehandleload
 resourceinit
 respawn
