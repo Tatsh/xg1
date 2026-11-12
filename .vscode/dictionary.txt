@@ -240,6 +240,7 @@ fixedslider
 followcamera
 fontbatchflush
 fontbatchqueue
+fontbegin
 fontheight
 fontload
 fontlookup

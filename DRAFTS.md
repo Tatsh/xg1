@@ -69,6 +69,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderCenteredViewportMessage](src/n64/drafts/centeredviewportmessage.c)             | `0x800bfd7c` | 93.01%              | 292            | 292            | No          |
 | [UpdateSixRacerChaseFormation](src/n64/drafts/chaseformation.c)                       | `0x800ab8fc` | 92.55%              | 2704           | 2700           | No          |
 | [HandleMenuCyclingChoiceEvent](src/n64/drafts/choicewidget.c)                         | `0x8006fe70` | 90.34%              | 1228           | 1220           | No          |
+| [FindClosestTrackPathNode](src/n64/drafts/closestpathnode.c)                          | `0x8004eaec` | 95.23%              | 264            | 268            | No          |
 | [RenderRacerCollisionTrail](src/n64/drafts/collisiontrail.c)                          | `0x800f568c` | 96.54%              | 1992           | 1996           | No          |
 | [CreateRacerCollisionTrail](src/n64/drafts/collisiontrailcreate.c)                    | `0x800f4f30` | 97.22%              | 352            | 352            | No          |
 | [UpdateRacerCollisionTrail](src/n64/drafts/collisiontrailupdate.c)                    | `0x800f5090` | 95.26%              | 1532           | 1544           | No          |
@@ -164,7 +165,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [WriteChecksummedControllerPakSave](src/n64/drafts/pakwrite.c)                        | `0x80073004` | 91.66%              | 880            | 876            | No          |
 | [InitializePathProbeAheadOfRacer](src/n64/drafts/pathprobeahead.c)                    | `0x800aafb4` | 89.92%              | 788            | 792            | No          |
 | [ResolveTrackPathProbeBranches](src/n64/drafts/pathresolve.c)                         | `0x800a63cc` | 91.14%              | 1424           | 1368           | No          |
-| [FindClosestTrackPathNode](src/n64/drafts/closestpathnode.c)                          | `0x8004eaec` | 95.23%              | 264            | 268            | No          |
 | [CompareTrackPathAttributeWeights](src/n64/drafts/pathweightcompare.c)                | `0x800acb98` | 86.34%              | 268            | 268            | No          |
 | [DrawRacerPickupQueue](src/n64/drafts/pickupqueue.c)                                  | `0x800ba4f8` | 87.20%              | 1256           | 1280           | No          |
 | [RenderScenePlaylistEntry](src/n64/drafts/playlistentry.c)                            | `0x800d982c` | 90.30%              | 1796           | 1788           | No          |

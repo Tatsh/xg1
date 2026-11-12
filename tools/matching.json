@@ -208,6 +208,9 @@
   "src/n64/fontbatchflush.c": {
     "FlushFontGlyphBatch": "0x80062ea0"
   },
+  "src/n64/fontbegin.c": {
+    "BeginFontRendering": "0x80062b78"
+  },
   "src/n64/fontheight.c": {
     "SetFontPixelHeight": "0x80061c28"
   },

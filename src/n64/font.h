@@ -25,6 +25,14 @@
 #define FONT_ALIGNMENT_MASK (FONT_ALIGN_LEFT | FONT_ALIGN_RIGHT)
 /** Packed ARGB mask for fully opaque alpha. */
 #define FONT_OPAQUE_ALPHA 0xff000000U
+/** Number of graphics commands in the font drawing setup list. */
+#define FONT_DRAWING_SETUP_COMMANDS 13
+
+/**
+ * Font drawing setup display list, ending after thirteen graphics commands.
+ * @ghidraAddress USA: 0x80096588
+ */
+extern const Gfx g_adFontDrawingSetupDisplayList[FONT_DRAWING_SETUP_COMMANDS];
 
 /** Relocated font-database glyph descriptor with an eight-byte N64 stride. */
 typedef struct {
