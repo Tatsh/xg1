@@ -3,6 +3,20 @@
 
 #include "n64/menu.h"
 
+/**
+ * Push a deletion request for the next Controller Pak operation stack slot.
+ * @param inputs Unused frontend input array retained for the caller's common request interface.
+ * @param port Controller port for the nested request.
+ * @param fileIndex Display-row index to delete.
+ * @param confirm Nonzero requires a confirmation dialog before deletion.
+ * @pre The request stack has room for another 44-byte entry.
+ * @ghidraAddress USA: 0x80071820
+ */
+void QueueControllerPakFileDeletion(MenuControllerInput *inputs,
+                                    s32 port,
+                                    s32 fileIndex,
+                                    s32 confirm);
+
 /** Delete a displayed Controller Pak file, optionally confirming its decoded game name.
  * An absent row pops the current request without SDK or UI calls. Confirmation decodes all
  * sixteen name bytes; an unsupported glyph resets the buffer to "OTHER GAME." and trailing

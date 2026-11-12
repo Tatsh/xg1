@@ -518,6 +518,7 @@ orthof
 packedgeometry
 pakcapacity
 pakdelete
+pakdeletequeue
 pakdialogframe
 pakdialoginit
 pakdialogrender
