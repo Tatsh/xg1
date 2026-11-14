@@ -77,6 +77,7 @@ target_link_libraries(xg1_n64 PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64)
 
 if(CMAKE_CROSSCOMPILING)
+  set_source_files_properties(fontwidth.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(pakworkerstart.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(pathselect.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   target_sources(xg1_n64 PRIVATE monitorexception.s)
@@ -168,6 +169,7 @@ xg1_add_sn64_sources(xg1_n64
   pakdialogsession.c
   racershadowcreate.c
   fontbegin.c
+  fontwidth.c
   menusceneinit.c
   pathselect.c
   screenflash.c

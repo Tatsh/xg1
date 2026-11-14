@@ -238,6 +238,9 @@
   "src/n64/fontheight.c": {
     "SetFontPixelHeight": "0x80061c28"
   },
+  "src/n64/fontwidth.c": {
+    "CalculateFontTextWidth": "0x80062fe8"
+  },
   "src/n64/framebuffer.c": {
     "ClearFramebufferToRgb": "0x800519d4"
   },

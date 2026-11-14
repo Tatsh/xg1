@@ -254,6 +254,7 @@ fontbegin
 fontheight
 fontload
 fontlookup
+fontwidth
 foxundermoon
 fpart
 fpcsr
