@@ -973,6 +973,7 @@ tournamentbranch
 tournamentresults
 tournamentresultsinit
 tournamentroster
+tournamentrosterinit
 tournamentrosterrender
 trackcategory
 trackcollisiongeometry

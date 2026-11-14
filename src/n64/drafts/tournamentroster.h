@@ -2,8 +2,8 @@
 #define XG1_N64_DRAFTS_TOURNAMENTROSTER_H
 
 #include "n64/rosterentry.h"
-#include "saveprofile.h"
-#include "tournamentbracket.h"
+#include "n64/saveprofile.h"
+#include "n64/tournamentbracket.h"
 
 /** Roster input, dialogue, sound, and transition parameters. */
 enum {
@@ -64,6 +64,13 @@ extern s32 g_nTournamentRaceType;
  * @ghidraAddress USA: 0x8010c4a0
  */
 extern MenuScreenDescriptor g_sRaceModeSelectionScreen;
+
+/** Initialise both roster menus and their animated tournament background.
+ * @param context Screen context forwarded to menu widget initialisation.
+ * @pre Tournament menu entries and background resources are available.
+ * @ghidraAddress USA: 0x800f25f4
+ */
+void InitializeTournamentRosterScreen(void *context);
 
 /**
  * Update roster availability, editing, and animation for one menu frame.

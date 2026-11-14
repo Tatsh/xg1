@@ -1405,6 +1405,9 @@
   "src/n64/tournamentbranch.c": {
     "ResolveTournamentMatchBranches": "0x800f236c"
   },
+  "src/n64/tournamentrosterinit.c": {
+    "InitializeTournamentRosterScreen": "0x800f25f4"
+  },
   "src/n64/trackflashupdate.c": {
     "UpdateIntermittentTrackFlash": "0x80100a6c"
   },

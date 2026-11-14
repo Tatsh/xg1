@@ -240,6 +240,7 @@ xg1_add_sn64_sources(xg1_n64
   vectorfieldnext.c
   vectorfieldprevious.c
   rosterentry.c
+  tournamentrosterinit.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS
