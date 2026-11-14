@@ -659,6 +659,11 @@
     "function": "AnimateMenuPanelTransformAndFade",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/menuquadtexture.c": {
+    "address": "0x8005c7b0",
+    "function": "SetMenuQuadTexture",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/menuquaduv.c": {
     "address": "0x8005cd68",
     "function": "QueueMenuTexturedQuadWithUv",

@@ -451,6 +451,7 @@ menuoverlay
 menupanel
 menuquad
 menuquadbatch
+menuquadtexture
 menuquaduv
 menuquadxy
 menuquadxz

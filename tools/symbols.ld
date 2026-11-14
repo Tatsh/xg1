@@ -757,6 +757,7 @@ ASSERT(SIZEOF(.bss.osTime) == 0 || SIZEOF(.bss.osTime) == 16, "System time stora
 PROVIDE(g_pMenuQuadBatchVertices = 0x80095f48);
 PROVIDE(g_dwMenuQuadBatchVertexCount = 0x80095f4c);
 PROVIDE(g_dwMenuQuadBatchQuadCount = 0x80095f50);
+PROVIDE(g_dwMenuQuadBatchNeedsInitialization = 0x80096048);
 PROVIDE(g_pMenuQuadBatchEntries = 0x8015c248);
 g_nSceneEmitterDepthComparison = 0x80107238;
 g_adSceneEmitterSetup = 0x80107240;

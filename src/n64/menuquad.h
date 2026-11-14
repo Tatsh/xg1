@@ -49,6 +49,12 @@ extern u32 g_dwMenuQuadBatchQuadCount;
  */
 extern MenuQuadBatchEntry *g_pMenuQuadBatchEntries;
 
+/** Nonzero requests clearing the texture pointers in all 32 batch records.
+ * Cleared by SetMenuQuadTexture after the pointers are reset.
+ * @ghidraAddress USA: 0x80096048
+ */
+extern u32 g_dwMenuQuadBatchNeedsInitialization;
+
 /**
  * Configure the texture change for the next queued quad without emitting commands.
  * @param displayList Unused display-list cursor.

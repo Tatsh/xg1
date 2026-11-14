@@ -321,6 +321,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   menupanel.c
   menuscreenlookup.c
   menuquaduv.c
+  menuquadtexture.c
   modeselection.c
   racemodeitem.c
   racestage.c
