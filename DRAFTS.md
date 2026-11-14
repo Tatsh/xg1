@@ -286,6 +286,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CreateStaggeredShockwaveBurst](src/n64/drafts/shockwavecreate.c)                     | `0x800b7d6c` | 96.73%              | 428            | 428            | No          |
 | [UpdateStaggeredShockwaveBurst](src/n64/drafts/shockwaveupdate.c)                     | `0x800b7f18` | 92.34%              | 1292           | 1260           | No          |
 | [DispatchRacerShotOperation](src/n64/drafts/shotdispatch.c)                           | `0x800c3d08` | 99.71%              | 1964           | 1964           | No          |
+| [QueueSoundEffectWithControls](src/n64/drafts/soundeffectqueue.c)                     | `0x80059584` | 90.11%              | 184            | 176            | No          |
 | [UpdateSoundEffectSlots](src/n64/drafts/soundeffectupdate.c)                          | `0x80059898` | 91.68%              | 1952           | 1956           | No          |
 | [SampleTrackSpatialVectorField](src/n64/drafts/spatialfield.c)                        | `0x800a28b4` | 96.30%              | 1396           | 1404           | No          |
 | [HandleSpatialSoundLifecycle](src/n64/drafts/spatialsoundlifecycle.c)                 | `0x8005a764` | 90.21%              | 388            | 376            | No          |

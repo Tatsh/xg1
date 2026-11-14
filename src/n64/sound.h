@@ -36,6 +36,7 @@ struct SoundEffectSlot {
 
 enum {
     SOUND_EFFECT_SLOT_COUNT = 16,
+    SOUND_EFFECT_SAMPLE_MAX_INDEX = 48, /*!< Highest sample index stored in a queued request. */
     SOUND_EFFECT_SLOT_FREE = 0,
     SOUND_EFFECT_SLOT_PLAYING = 2,
     SOUND_EFFECT_SLOT_STOPPING = 3,
@@ -99,9 +100,30 @@ extern s32 g_nMusicPlaybackControllerState;
 /** @ghidraAddress USA: 0x80095d2c */
 extern s32 g_nRequestedMusicSequenceIndex;
 
-/** @ghidraAddress USA: 0x80059584 */
+/** Queue a controlled sound effect in the first free pending slot.
+ * The sample priority is read before clamping the stored sample index. A newly assigned request
+ * token wraps to one after signed overflow; an exhausted queue returns minus one.
+ * @param sample Sample index used for priority lookup, then clamped for storage.
+ * @param pitchMultiplier Initial playback pitch.
+ * @param volumeFixed16 Initial signed 16.16 volume.
+ * @param pan Initial stereo pan.
+ * @param effectsMix Initial effects mix.
+ * @return Request token, or minus one when all pending slots are occupied.
+ * @pre Sample indexes a readable priority entry; the pending queue has exclusive access.
+ * @ghidraAddress USA: 0x80059584
+ */
 s32 QueueSoundEffectWithControls(
     s32 sample, f32 pitchMultiplier, s32 volumeFixed16, s32 pan, s32 effectsMix);
+
+/** Monotonic sound request token, reset to one after signed wrap.
+ * @ghidraAddress USA: 0x80095d4c
+ */
+extern s32 g_nNextSoundEffectRequestToken;
+
+/** Per-sample priority copied into newly queued pending slots.
+ * @ghidraAddress USA: 0x80095d51
+ */
+extern const u8 g_abSoundEffectDefaultPriorities[SOUND_EFFECT_SAMPLE_MAX_INDEX + 1];
 
 /** @ghidraAddress USA: 0x80095d28 */
 extern s32 g_nMusicVolumeScale;

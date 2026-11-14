@@ -1344,6 +1344,11 @@
     "function": "DispatchRacerShotOperation",
     "rodata_address": "0x8009cc88"
   },
+  "src/n64/drafts/soundeffectqueue.c": {
+    "address": "0x80059584",
+    "function": "QueueSoundEffectWithControls",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/soundeffectupdate.c": {
     "address": "0x80059898",
     "function": "UpdateSoundEffectSlots",
