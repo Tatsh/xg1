@@ -44,4 +44,16 @@ s32 CloseHostTransferFile(s32 file);
  */
 u32 WriteCartridgeMonitorStream(s32 file, const void *data, u32 size);
 
+/** Read a monitor host file into RAM in chunks of at most 32 KiB.
+ * A zero reply ends transfer; positive partial reads advance the destination and remaining
+ * length. Interrupt state is restored after the transfer loop.
+ * @param file Host file handle forwarded to each read request.
+ * @param data Writable destination bytes for the requested size.
+ * @param size Unsigned byte count, possibly zero.
+ * @return Total bytes received before completion or a zero reply.
+ * @pre Monitor service is available and host replies do not exceed the requested chunk.
+ * @ghidraAddress USA: 0x80075f88
+ */
+u32 ReadCartridgeMonitorStream(s32 file, void *data, u32 size);
+
 #endif

@@ -157,6 +157,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleModeCategoryMenuItem](src/n64/drafts/modecategoryitem.c)                       | `0x800dec30` | 99.96%              | 980            | 980            | No          |
 | [UpdateModeCategoryDecorativeSprites](src/n64/drafts/modecategoryupdate.c)            | `0x800dde58` | 97.92%              | 616            | 620            | No          |
 | [UpdateRaceModeSelectionMenu](src/n64/drafts/modeselection.c)                         | `0x800dd368` | 96.65%              | 1784           | 1756           | No          |
+| [ReadCartridgeMonitorStream](src/n64/drafts/monitorstreamread.c)                      | `0x80075f88` | 97.96%              | 196            | 196            | No          |
 | [WriteCartridgeMonitorStream](src/n64/drafts/monitorstreamwrite.c)                    | `0x8007604c` | 98.00%              | 200            | 200            | No          |
 | [UpdateMusicPlaybackAndFade](src/n64/drafts/musicplayback.c)                          | `0x800592e8` | 99.94%              | 668            | 668            | No          |
 | [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                      | `0x800be51c` | 82.50%              | 1536           | 1548           | No          |
