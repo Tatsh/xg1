@@ -429,6 +429,7 @@ menuentryinit
 menuentryinput
 menuentryrender
 menuentryupdate
+menufactoryrequest
 menufade
 menuhooks
 menuinput

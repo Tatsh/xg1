@@ -26,6 +26,16 @@ enum {
  */
 typedef MenuScreenDescriptor *(*FrontendTransitionScreenFactory)(void *context);
 
+/** Request a fade that creates its target screen through a callback.
+ * Active fade layers are marked for closure before the new fade is inserted.
+ * @param factory Callback used to create the target when the outgoing fade completes.
+ * @param insertionScreen Screen before which to insert the fade, or null to append it.
+ * @pre The screen-layer stack has capacity for a fade screen.
+ * @ghidraAddress USA: 0x8005f924
+ */
+void TransitionUsingFrontendScreenFactory(FrontendTransitionScreenFactory factory,
+                                          MenuScreenDescriptor *insertionScreen);
+
 /** Fade-screen initialise, cleanup, update, and render callbacks, in order.
  * Only the four-pointer prefix is exposed. Do not allocate or copy a full descriptor with it.
  * The descriptor address identifies the first active layer that permits target loading.
