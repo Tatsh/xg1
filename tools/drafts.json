@@ -889,6 +889,11 @@
     "function": "UpdateProceduralMenuTexture",
     "rodata_address": "0x8009e984"
   },
+  "src/n64/drafts/project_point_guarded.c": {
+    "address": "0x80055564",
+    "function": "ProjectPointWithGuardedHomogeneousDivide",
+    "rodata_address": "0x8004bc68"
+  },
   "src/n64/drafts/projectilecreate.c": {
     "address": "0x800c4dcc",
     "function": "CreateRacerWeaponProjectile",
