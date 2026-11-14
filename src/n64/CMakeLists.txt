@@ -140,6 +140,7 @@ xg1_add_sn64_sources(xg1_n64
   monitorhostrequest.c
   paksaveloadbegin.c
   audiolistenerrange.c
+  audiodmacacheinit.c
   romblockheap.c
   pakcapacitybegin.c
   proceduralheatinit.c

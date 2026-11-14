@@ -16,6 +16,22 @@ typedef struct AudioDmaCacheBlock {
     u8 *data;          /*!< Sample buffer; the constructor does not assign the final entry. */
 } AudioDmaCacheBlock;
 
+/** Cache allocation limits observed in the ROM initializer. */
+enum {
+    AUDIO_SAMPLE_DMA_CACHE_BLOCK_COUNT = 48 /*!< Linked entries, including one without a buffer. */
+};
+
+/** Cache entries linked during the first audio DMA factory call. The final entry
+ * is linked but does not receive a sample buffer.
+ * @ghidraAddress USA: 0x8016a640
+ */
+extern AudioDmaCacheBlock g_adAudioDmaCacheBlocks[AUDIO_SAMPLE_DMA_CACHE_BLOCK_COUNT];
+
+/** Nonzero after the shared audio sample DMA cache has been initialized.
+ * @ghidraAddress USA: 0x8016ea60
+ */
+extern u8 g_bAudioDmaCacheInitialized;
+
 /** Head of the active sample cache list, or null when no entries are active.
  * @ghidraAddress USA: 0x8016ea64
  */

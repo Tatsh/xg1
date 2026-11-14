@@ -47,6 +47,7 @@ artworkwidget
 asic
 assetpointerrelocate
 audiodmacache
+audiodmacacheinit
 audioframe
 audioframetask
 audioinit

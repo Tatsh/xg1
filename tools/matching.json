@@ -141,6 +141,9 @@
   "src/n64/articulatedmounts.c": {
     "UpdateArticulatedWeaponMounts": "0x800d1474"
   },
+  "src/n64/audiodmacacheinit.c": {
+    "InitializeAudioSampleDmaCache": "0x80058738"
+  },
   "src/n64/audiolistenerrange.c": {
     "IsPointWithinAudioListenerRange": "0x8005ab24"
   },
