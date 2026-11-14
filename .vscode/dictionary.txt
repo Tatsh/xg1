@@ -367,6 +367,7 @@ loadnew
 loadparam
 loadtlut
 localizedbanner
+localizedbannerstart
 lockedtrackpassword
 lookat
 lookatf

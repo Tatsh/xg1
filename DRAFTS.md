@@ -128,6 +128,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CreateLitTrackParticleEmitter](src/n64/drafts/litparticlecreate.c)                   | `0x80102a78` | 100.00%             | 672            | 672            | Yes         |
 | [RenderLitTrackParticles](src/n64/drafts/litparticlerender.c)                         | `0x80103108` | 96.60%              | 776            | 776            | No          |
 | [DrawAnimatedLocalizedTextBanner](src/n64/drafts/localizedbanner.c)                   | `0x80060be4` | 99.70%              | 672            | 672            | No          |
+| [StartAnimatedLocalizedTextBanner](src/n64/drafts/localizedbannerstart.c)             | `0x80060a48` | 96.86%              | 204            | 200            | No          |
 | [DecodeNextLzhufByte](src/n64/drafts/lzhufbyte.c)                                     | `0x80057f48` | 88.09%              | 1580           | 1592           | No          |
 | [DecodeLzhufStream](src/n64/drafts/lzhufdecode.c)                                     | `0x80057698` | 90.30%              | 1864           | 1864           | No          |
 | [InitializeLzhufByteStream](src/n64/drafts/lzhufinit.c)                               | `0x80057de0` | 79.94%              | 360            | 352            | No          |

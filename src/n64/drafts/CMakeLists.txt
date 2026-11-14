@@ -263,6 +263,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   vehicleselectionrender.c
   vehiclepreviewsound.c
   localizedbanner.c
+  localizedbannerstart.c
   musicplayback.c
   menuscreenrequest.c
   menufactoryrequest.c
