@@ -15,9 +15,12 @@ void OpenResultRecordNameEntry(SelectionProfilePrefixCandidate *profile,
                                const u16 *promptText,
                                s32 recordKind);
 
-/** Copy an accepted entrant name into its pending ranked-record destination.
+/** Confirm an accepted entrant name and copy it into the pending ranked-record destination.
+ * Empty or all-space names become "Anon." before confirmation. A cancelled entry leaves
+ * the profile untouched. In all cases, the frontend controller override is cleared.
  * @param accepted Nonzero when the entered name was accepted.
- * @param context Entrant profile whose name was edited.
+ * @param context Writable entrant profile whose name was edited.
+ * @pre The profile name has a terminator and room for the five-character fallback.
  * @ghidraAddress USA: 0x8006a274
  */
 void HandleEntrantNameEntryResult(s32 accepted, void *context);
