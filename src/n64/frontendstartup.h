@@ -15,6 +15,11 @@ extern MenuScreenDescriptor g_adFrontendStartupScreen;
  */
 extern s32 g_nFrontendStartupStage;
 
+/** Styled-text format for the centered startup message, `mzphcgrs`.
+ * @ghidraAddress USA: 0x8004c078
+ */
+extern const char g_szFrontendStartupMessageFormat[];
+
 /** ROM offset of the compressed frontend runtime overlay.
  * @ghidraAddress USA: 0x8004b898
  */
@@ -35,6 +40,12 @@ extern u8 g_abSecondaryRuntimeImageSize[];
  * @ghidraAddress USA: 0x80060e88
  */
 void InitializeFrontendStartupStages(void *context);
+
+/** Render the localized startup message inside the 320 by 240 menu viewport.
+ * @pre The font renderer and display-list cursor are initialized.
+ * @ghidraAddress USA: 0x80061060
+ */
+void RenderFrontendStartupMessage(void);
 
 /** Increment the startup stage after a frontend completion notification.
  * @param context Unused notification context; may be null.

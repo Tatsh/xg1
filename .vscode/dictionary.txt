@@ -261,6 +261,7 @@ freeheapcounter
 freeparam
 frontendexit
 frontendstartup
+frontendstartupmessage
 frontendstartupupdate
 ftofrac
 fullracehud
@@ -503,6 +504,7 @@ mzcgl
 mzcl
 mzclra
 mzclrs
+mzphcgrs
 namecheatartwork
 nege
 neighbor

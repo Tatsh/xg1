@@ -252,6 +252,9 @@
     "AdvanceStartupMenuStage": "0x8006110c",
     "InitializeFrontendStartupStages": "0x80060e88"
   },
+  "src/n64/frontendstartupmessage.c": {
+    "RenderFrontendStartupMessage": "0x80061060"
+  },
   "src/n64/fullscreenoverlay.c": {
     "DrawFullScreenColorOverlay": "0x8005fa28"
   },
