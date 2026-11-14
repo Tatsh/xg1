@@ -38,6 +38,7 @@ endif()
 add_subdirectory(drafts)
 
 xg1_add_sn64_sources(xg1_common affinepoint.c animationinit.c animationposition.c lzhufrebuild.c
+  vectorcrossfallback.c
   pointoscillatorinit.c scaledeuler.c)
 xg1_add_sn64_sources(xg1_common matrixrotate.c FUNCTIONS
   BuildXRotationMatrixDegrees

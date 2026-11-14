@@ -110,6 +110,9 @@
     "DotTrackCollisionVectors": "0x800ae7f8",
     "NormalizeVectorComponentsUnchecked": "0x80054668"
   },
+  "src/common/vectorcrossfallback.c": {
+    "CrossProductWithXAxisFallback": "0x8005593c"
+  },
   "src/common/vectordouble.c": {
     "NormalizeVectorComponentsWithForwardFallback": "0x800f74b4"
   },

@@ -1051,6 +1051,7 @@ unmodelled
 unnormalised
 unrecovered
 unstarted
+vectorcrossfallback
 vectordouble
 vectorfieldnext
 vectorfieldprevious

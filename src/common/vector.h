@@ -36,10 +36,19 @@ f32 DotProduct3(const f32 first[3], const f32 second[3]);
 /** @ghidraAddress USA: 0x800ae7f8 */
 f32 DotTrackCollisionVectors(const f32 first[3], const f32 second[3]);
 
-/** @ghidraAddress USA: 0x8005593c */
+/** Compute the cross product, using the X axis if it degenerates to the zero vector.
+ * Stores X, then Y, then Z; overlapping arguments can affect later component reads.
+ * @param left First readable three-component vector.
+ * @param right Second readable three-component vector.
+ * @param result Writable three-component result; zero output becomes positive X.
+ * @pre All three vector objects are accessible throughout the ordered writes.
+ * @ghidraAddress USA: 0x8005593c
+ */
 void CrossProductWithXAxisFallback(f32 left[3], f32 right[3], f32 result[3]);
 
-/** @ghidraAddress USA: 0x8004bc78 */
+/** Unit X value used for a degenerate cross product.
+ * @ghidraAddress USA: 0x8004bc78
+ */
 extern const f32 g_flDegenerateCrossProductX;
 
 /** @ghidraAddress USA: 0x800f754c */
