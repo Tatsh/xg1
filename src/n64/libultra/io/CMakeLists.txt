@@ -23,6 +23,7 @@ xg1_add_ido_sources(xg1_n64_libultra_io
   contdatacrc.c
   idchecksum.c
   leointerrupt.c
+  leo_abnormal_resume.c
   motorinit.c
   motorstart.c
   motorstop.c

@@ -657,6 +657,9 @@
   "src/n64/libultra/io/idchecksum.c": {
     "__osIdCheckSum": "0x8008ba3c"
   },
+  "src/n64/libultra/io/leo_abnormal_resume.c": {
+    "__osLeoAbnormalResume": "0x80090eb4"
+  },
   "src/n64/libultra/io/leointerrupt.c": {
     "__osLeoInterrupt": "0x80090810"
   },
