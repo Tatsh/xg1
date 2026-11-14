@@ -44,4 +44,22 @@ typedef struct {
     u16 branchAttributes[2]; /*!< Node branch discriminators after shifting right eleven. */
 } TrackPathProbeCandidate;
 
+/** Unit forward-Z component used when a path probe is initialised. */
+extern const f32 g_flInitialTrackProbeForwardZ;
+
+/** Negative lateral-X component used when a path probe is initialised. */
+extern const f32 g_flInitialTrackProbeLateralX;
+
+/** Initialise paired path tracking from a world position.
+ * @param position Readable world position, copied into the probe's initial position.
+ * @param probe Writable complete probe; nodeIndices[0] must be valid when recomputation is
+ * disabled.
+ * @param recomputeClosest Nonzero selects the closest node, zero preserves nodeIndices[0].
+ * @pre Path metadata is initialised when closest-node search is enabled.
+ * @ghidraAddress USA: 0x8004ebf4
+ */
+void InitializeTrackPathProbe(f32 position[3],
+                              TrackPathProbeCandidate *probe,
+                              s32 recomputeClosest);
+
 #endif

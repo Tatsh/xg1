@@ -41,18 +41,6 @@ extern const f32 g_flTrackPortalInitialOpeningWeight;
  */
 void InitializeGravityVector(GravityVectorCandidate *gravity);
 
-/** Initialise paired path tracking from a world position.
- * @param position Readable world position, copied into the probe's initial position.
- * @param probe Writable complete probe; nodeIndices[0] must be valid when recomputation is
- * disabled.
- * @param recomputeClosest Nonzero selects the closest node, zero preserves nodeIndices[0].
- * @pre Path metadata is initialised when closest-node search is enabled.
- * @ghidraAddress USA: 0x8004ebf4
- */
-void InitializeTrackPathProbe(f32 position[3],
-                              TrackPathProbeCandidate *probe,
-                              s32 recomputeClosest);
-
 /** Record the alternate display-list cursor and render a nondormant track portal membrane.
  * @param camera Readable racer camera for membrane rendering.
  * @param object Writable complete track endpoint with initialised transit state.
