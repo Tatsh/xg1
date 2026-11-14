@@ -1278,6 +1278,9 @@
   "src/n64/resultsborder.c": {
     "DrawResultsPanelBorder": "0x800eaa80"
   },
+  "src/n64/romblockheap.c": {
+    "LoadRomBlockIntoHeap": "0x8004d3c4"
+  },
   "src/n64/romdma.c": {
     "LoadLzhufResourceToBuffer": "0x8004d714",
     "ReadRomDmaBlocking": "0x8004d128"

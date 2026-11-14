@@ -4,6 +4,17 @@
 #include "n64/romdmabuffered.h"
 #include "ultratypes.h"
 
+/** DMA a ROM block into a 16-byte-aligned main resource heap allocation.
+ * An allocation past the race depth buffer enters the platform debugger, then attempts the
+ * transfer with a null destination if execution resumes.
+ * @param romAddress ROM offset used as the PI DMA device address.
+ * @param size Number of bytes to transfer; heap allocation rounds this upward to 16 bytes.
+ * @return Heap allocation start, or null after a resumed allocation breakpoint.
+ * @pre The heap cursor and PI DMA completion queue are initialized; the ROM range is valid.
+ * @ghidraAddress USA: 0x8004d3c4
+ */
+void *LoadRomBlockIntoHeap(u32 romAddress, u32 size);
+
 /** Size of the aligned ROM block staged for an unaligned PI DMA request. */
 enum {
     ROM_DMA_UNALIGNED_BLOCK_BYTES = 64 /*!< PI block size used by the staging DMA. */

@@ -755,6 +755,7 @@ rgbdither
 ripgreprc
 rmzcs
 rodata
+romblockheap
 romdma
 romdmabuffered
 romdmaunaligned
