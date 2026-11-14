@@ -100,6 +100,19 @@ extern const char g_szHudBoostTextFormat[];
 extern const char g_szHudBoostLabel[];
 /** @ghidraAddress USA: 0x8009c9a4 */
 extern const char g_szHudRecordTextFormat[];
+
+/**
+ * Draw the fading lap-record notice at a screen position and consume one display frame.
+ * A zero frame count skips all font work. The notice uses the shared record-text buffer,
+ * centered alignment, cyan color, and a twenty-pixel text region.
+ * @param racer Writable racer whose record-notification frame count is decremented if nonzero.
+ * @param x Horizontal center before the record-text inset.
+ * @param y Vertical text position in screen pixels.
+ * @param fontHeight Font height passed to the styled-text renderer.
+ * @pre Font state, display-list storage, and the record-text buffer are available.
+ * @ghidraAddress USA: 0x800bfa0c
+ */
+void DrawFadingRacerNotification(RacerPhysicsStateCandidate *racer, s32 x, s32 y, s32 fontHeight);
 /** Font command format for the localized game-over heading.
  * @ghidraAddress USA: 0x8009cab8
  */
