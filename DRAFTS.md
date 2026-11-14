@@ -218,6 +218,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRacerPortalEndpoint](src/n64/drafts/racerportalupdate.c)                       | `0x800d5904` | 97.76%              | 508            | 504            | No          |
 | [UpdateRacerProgressRankings](src/n64/drafts/racerrankings.c)                         | `0x800a521c` | 96.46%              | 548            | 536            | No          |
 | [RepositionRacerAtNextFlaggedPathNode](src/n64/drafts/racerreposition.c)              | `0x800a695c` | 95.88%              | 1020           | 996            | No          |
+| [LoadRacerStartPosition](src/n64/drafts/racer_start_load.c)                           | `0x800a5138` | 84.21%              | 228            | 220            | No          |
 | [InitializeRacerRaceState](src/n64/drafts/racerreset.c)                               | `0x8004ee58` | 90.21%              | 1600           | 1576           | No          |
 | [RenderRacerProjectedShadow](src/n64/drafts/racershadow.c)                            | `0x800d4174` | 95.92%              | 2036           | 2016           | No          |
 | [CreateRacerTriangleParticlePool](src/n64/drafts/racertrianglecreate.c)               | `0x80100fa8` | 93.64%              | 396            | 400            | No          |

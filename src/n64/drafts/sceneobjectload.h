@@ -64,9 +64,11 @@ void InitializeProceduralHeatTexturePool(void);
 void InitializeReusableTrackPickupPool(void);
 
 /** Install a racer start placement from the scene stream.
- * @param record Readable complete start placement.
- * @return Byte advance supplied to the stream dispatcher.
- * @pre Racer and track state are initialised.
+ * Map the placement subtype to a racer index and convert its integer position and signed
+ * direction to float. Invalid subtypes leave racer state unchanged.
+ * @param record Readable complete 32-byte start placement.
+ * @return The 32-byte advance supplied to the stream dispatcher, including invalid subtypes.
+ * @pre A valid subtype maps to an initialized racer entry; racer and track state are ready.
  * @ghidraAddress USA: 0x800a5138
  */
 s32 LoadRacerStartPosition(const void *record);
