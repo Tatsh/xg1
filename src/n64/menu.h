@@ -124,7 +124,12 @@ extern const f64 g_dLocalizedTextBannerPhaseStep;
 /** @ghidraAddress USA: 0x8004c020 */
 extern const f32 g_flLocalizedTextBannerClosePhase;
 
-/** @ghidraAddress USA: 0x80060b24 */
+/** Advance the localized banner and request closure of its executing screen at the end phase.
+ * Every active layer with the same descriptor receives the close flag and countdown. If no
+ * screen is executing, the comparison descriptor is null.
+ * @pre Banner phase state and the menu screen stack are initialized.
+ * @ghidraAddress USA: 0x80060b24
+ */
 void UpdateAnimatedLocalizedTextBanner(void);
 
 /** @ghidraAddress USA: 0x80095f58 */
