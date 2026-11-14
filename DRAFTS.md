@@ -76,6 +76,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CreateRacerCollisionTrail](src/n64/drafts/collisiontrailcreate.c)                    | `0x800f4f30` | 97.22%              | 352            | 352            | No          |
 | [UpdateRacerCollisionTrail](src/n64/drafts/collisiontrailupdate.c)                    | `0x800f5090` | 95.26%              | 1532           | 1544           | No          |
 | [RenderRacerContactEffect](src/n64/drafts/contacteffect.c)                            | `0x80106098` | 100.00%             | 884            | 884            | Yes         |
+| [CreateRacerContactEffect](src/n64/drafts/contacteffect_create.c)                     | `0x80105ba0` | 97.46%              | 236            | 236            | No          |
 | [UpdateRacerContactEffect](src/n64/drafts/contacteffectupdate.c)                      | `0x80105f44` | 99.53%              | 340            | 340            | No          |
 | [OrientEffectFromRacerContact](src/n64/drafts/contactorientation.c)                   | `0x80105c8c` | 100.00%             | 696            | 696            | Yes         |
 | [UpdateRacerContinuousSounds](src/n64/drafts/continuoussound.c)                       | `0x8005b3ac` | 95.56%              | 1068           | 1068           | No          |
