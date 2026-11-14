@@ -138,7 +138,12 @@ void SetRacerPendingWeapon(RacerState *racer, s32 weapon);
 /** @ghidraAddress USA: 0x800c6878 */
 void SelectRacerWeaponCode61(RacerState *racer);
 
-/** @ghidraAddress USA: 0x800b4b60 */
+/**
+ * Update each active combat effect and recycle slots whose callbacks request removal.
+ * The predecessor remains unchanged after removal so the next effect stays linked.
+ * @pre Active and free combat-effect lists contain valid pool slots and callbacks.
+ * @ghidraAddress USA: 0x800b4b60
+ */
 void UpdateActiveCombatEffects(void);
 
 /** @ghidraAddress USA: 0x800c2618 */

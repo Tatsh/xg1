@@ -154,6 +154,9 @@
   "src/n64/cheatlabel.c": {
     "RenderAnimatedCheatCodeLabel": "0x800f99f8"
   },
+  "src/n64/combat_effect_list_update.c": {
+    "UpdateActiveCombatEffects": "0x800b4b60"
+  },
   "src/n64/compoundmount.c": {
     "UpdateCompoundScaleWeaponMount": "0x800d193c",
     "UpdateHalfScaleWeaponMount": "0x800d17e8",
