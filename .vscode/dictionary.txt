@@ -470,6 +470,7 @@ modifyvtx
 modulateia
 monitorcommands
 monitorexception
+monitorhostrequest
 monitorstreamread
 monitorstreamwrite
 monitortransfer

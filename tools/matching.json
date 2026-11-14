@@ -1076,6 +1076,9 @@
     "RestoreOriginalExceptionVectors": "0x80076644",
     "SaveCartridgeMonitorCpuContext": "0x80076708"
   },
+  "src/n64/monitorhostrequest.c": {
+    "SubmitCartridgeMonitorHostRequest": "0x80075cdc"
+  },
   "src/n64/monitortransfer.c": {
     "TransferCartridgeMonitorMemory": "0x80075704"
   },
