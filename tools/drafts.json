@@ -1274,6 +1274,11 @@
     "function": "UpdateScorePickupState",
     "rodata_address": "0x8009f288"
   },
+  "src/n64/drafts/screenflashdecay.c": {
+    "address": "0x800f49bc",
+    "function": "UpdateRacerScreenFlashDecay",
+    "rodata_address": "0x8009ea5c"
+  },
   "src/n64/drafts/screenshot.c": {
     "address": "0x8006a3d8",
     "function": "ExportMaskedBlurScreenshotTga",

@@ -129,7 +129,11 @@ extern u8 g_abRacerScreenFlashColors[4][4];
 /** @ghidraAddress USA: 0x800f4820 */
 void SetRacerScreenFlash(RacerState *racer, f32 intensity, f32 delayFrames, s32 colorIndex);
 
-/** @ghidraAddress USA: 0x800f49bc */
+/** Advance each active racer's screen flash by one frame. The initial delay counts down
+ * before the flash intensity fades to zero.
+ * @pre The active racer count identifies valid entries in g_adRacerPhysicsStates.
+ * @ghidraAddress USA: 0x800f49bc
+ */
 void UpdateRacerScreenFlashDecay(void);
 
 /** @ghidraAddress USA: 0x800c6870 */

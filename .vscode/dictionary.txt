@@ -816,6 +816,7 @@ scorepickuprender
 scorepickupupdate
 scorerecord
 screenflash
+screenflashdecay
 screenrectangle
 screenwaving
 scrollingdecoration
