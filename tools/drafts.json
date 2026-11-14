@@ -1774,6 +1774,15 @@
     "rodata_address": "0x8004cc08",
     "text_address": "0x80082dec"
   },
+  "src/n64/libultra/drafts/audio/seqnew.c": {
+    "functions": {
+      "ReadMidiBigEndianInt16": "0x80084448",
+      "ReadMidiBigEndianUint32": "0x800843f8",
+      "alSeqNew": "0x80084478"
+    },
+    "rodata_address": "0x8004b400",
+    "text_address": "0x800843f8"
+  },
   "src/n64/libultra/drafts/audio/seqnewmarker.c": {
     "address": "0x80084148",
     "function": "alSeqNewMarker",

@@ -815,6 +815,7 @@ sendmesg
 seqfilenew
 seqgetloc
 seqmidimsg
+seqnew
 seqnewmarker
 seqnext
 seqp
@@ -860,6 +861,7 @@ sirawdma
 sirawread
 sirawwrite
 sirelaccess
+smpte
 sndp
 sndpallocate
 sndpdeallocate

@@ -102,6 +102,16 @@ typedef struct {
     s16 lastStatus;          /*!< Running MIDI status for the next event. */
 } ALSeq;
 
+/** Initialize a standard MIDI sequence from one format-zero track.
+ * Unsupported headers, formats, track counts, and SMPTE division values leave
+ * the cursor at the first rejected field. No error code is returned.
+ * @param sequence Writable sequence state.
+ * @param data Readable MIDI bytes with at least the header and track chunks.
+ * @param byteLength Available byte count stored in the sequence state.
+ * @ghidraAddress USA: 0x80084478
+ */
+void alSeqNew(ALSeq *sequence, u8 *data, s32 byteLength);
+
 /** @ghidraAddress USA: 0x80084268 */
 u32 alSeqSecToTicks(ALSeq *sequence, f32 seconds, u32 tempo);
 
