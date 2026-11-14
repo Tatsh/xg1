@@ -21,6 +21,31 @@ typedef struct {
 /** Maximum primitive colour and initial fade value. */
 enum { EXPANDING_FLASH_COLOR_MAXIMUM = 255 };
 
+/** Fade-weight increment per update. @ghidraAddress USA: 0x8009ea74 */
+extern const f32 g_flExpandingFlashFadeStep;
+/** Fixed-12 fade-weight limit. @ghidraAddress USA: 0x8009ea78 */
+extern const f32 g_flExpandingFlashFadeLimit;
+/** Initial radius supplied to interpolation. @ghidraAddress USA: 0x8009ea7c */
+extern const f32 g_flExpandingFlashInitialRadius;
+/** Final radius supplied to interpolation. @ghidraAddress USA: 0x8009ea80 */
+extern const f32 g_flExpandingFlashFinalRadius;
+
+/** Screen-flash radius multiplier following the fade interpolation.
+ * @ghidraAddress USA: 0x8009ea88
+ */
+extern const f64 g_dExpandingFlashScreenRadiusScale;
+
+/**
+ * Advance a flash effect, clamp its fade, and apply its growing radial screen flash.
+ * The owner racer is excluded from the radial flash. The opposing gravity vector is
+ * normalised as in the ROM even though the result is not used after that call.
+ * @param effect Existing writable flash effect with a valid racer owner and position.
+ * @param previous Previous active combat effect; unused by this callback.
+ * @pre The effect pool and racer states are initialised.
+ * @ghidraAddress USA: 0x800f4cb0
+ */
+void UpdateExpandingRacerFlashEffect(ExpandingRacerFlashPrefix *effect, void *previous);
+
 /** Material display list for the expanding flash. @ghidraAddress USA: 0x8010d8d0 */
 extern Gfx g_adExpandingRacerFlashMaterial[];
 /** Geometry display list for the expanding flash. @ghidraAddress USA: 0x801156b0 */

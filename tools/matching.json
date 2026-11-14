@@ -193,6 +193,9 @@
   "src/n64/energygauge.c": {
     "DrawRacerWeaponEnergyGauge": "0x800bc40c"
   },
+  "src/n64/expanding_flash_update.c": {
+    "UpdateExpandingRacerFlashEffect": "0x800f4cb0"
+  },
   "src/n64/expandingflash.c": {
     "RenderExpandingRacerFlashEffect": "0x800f4d90"
   },
