@@ -554,6 +554,7 @@ pakpoll
 pakport
 pakread
 paks
+paksaveloadbegin
 paksavewritebegin
 pakscan
 pakverify
