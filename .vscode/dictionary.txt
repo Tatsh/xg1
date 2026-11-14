@@ -737,6 +737,7 @@ resultnameentry
 resultnotification
 resultnotificationinit
 resultnotificationupdate
+resultoutcomeinit
 resultoutcomeupdate
 resultsborder
 resultscascade

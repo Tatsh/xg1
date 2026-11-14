@@ -19,6 +19,14 @@ extern u32 g_dwRaceHudRenderFrameCounter;
  */
 extern MenuScreenDescriptor g_sResultNotificationPresentationScreen;
 
+/** Initialise the result-outcome animation for the selected progression result.
+ * Save the resource heap, load the shared result presentation, allocate animation state,
+ * choose the result animation resource, and install the framebuffer clear callback.
+ * @pre Heap and resource allocation succeed; the selected animation data is valid.
+ * @ghidraAddress USA: 0x800ee1ec
+ */
+void InitializeResultOutcomePresentation(void);
+
 /** Initialise the result notification animation and select its unlocked model.
  * Save the resource heap, load presentation assets, allocate the animation state,
  * then bind the notification animation and its framebuffer clear callback.
