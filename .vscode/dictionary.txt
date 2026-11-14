@@ -893,6 +893,7 @@ sndpsetpriority
 sndpsetsound
 sndpsetvol
 sndpstop
+soundeffectcallbackqueue
 soundeffectqueue
 soundeffectupdate
 soundslots
