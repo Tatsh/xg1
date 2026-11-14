@@ -446,6 +446,7 @@ menuquadxy
 menuquadxz
 menuresources
 menusceneinit
+menuscreenlookup
 menuscreenrequest
 menuselected
 menustack

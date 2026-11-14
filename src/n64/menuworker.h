@@ -76,11 +76,19 @@ extern s32 g_nMenuUpdateCompleteMessage;
  * @ghidraAddress USA: 0x8005ba30
  */
 void InitializeMenuSceneState(void);
-/** Resolve a screen by an absolute stack index.
- * @param index Valid nonnegative index below GetMenuScreenCount().
+/** Special indices accepted by GetMenuScreenAtIndex. */
+enum {
+    MENU_SCREEN_LOOKUP_FIRST = -4,                /*!< First layer. */
+    MENU_SCREEN_LOOKUP_CURRENT_OR_FIRST = -3,     /*!< Executing layer, or first if none. */
+    MENU_SCREEN_LOOKUP_AFTER_CURRENT_OR_END = -2, /*!< After executing layer, or count if none. */
+    MENU_SCREEN_LOOKUP_END = -1 /*!< Layer count, used as an insertion position. */
+};
+
+/** Resolve a screen by an absolute or special stack index.
+ * @param index Nonnegative layer index or one of the special lookup indices.
  * @param flags Optional writable output for the screen's flags; null skips the output.
- * @return Screen descriptor for the selected slot.
- * @pre The selected slot exists; positive indices are not bounds-checked here.
+ * @return Screen descriptor for the selected slot, or null for an unrecognised negative index.
+ * @pre The selected slot exists; resolved nonnegative indices are not bounds-checked here.
  * @ghidraAddress USA: 0x8005e81c
  */
 MenuScreenDescriptor *GetMenuScreenAtIndex(s32 index, u32 *flags);
