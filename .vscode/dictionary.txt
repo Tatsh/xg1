@@ -553,6 +553,7 @@ pakfilemanagerinit
 pakfilemanagerrender
 pakfilerow
 paklist
+paklistqueue
 pakoperationui
 pakpoll
 pakport

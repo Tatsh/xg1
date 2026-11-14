@@ -201,6 +201,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   fadeoverlay.c
   pakdialogupdate.c
   pakdeletequeue.c
+  paklistqueue.c
   enginecallback.c
   litparticlerender.c
   litparticlecreate.c

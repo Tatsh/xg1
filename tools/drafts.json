@@ -789,6 +789,11 @@
     "function": "ListControllerPakFiles",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/paklistqueue.c": {
+    "address": "0x80071770",
+    "function": "QueueControllerPakFileListing",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/pakpoll.c": {
     "address": "0x800721c0",
     "function": "PollControllerPakPortStatus",

@@ -75,4 +75,12 @@ void UpdateControllerPakFileManagerScreen(MenuControllerInput *inputs, s32 activ
  */
 s32 RunNestedControllerPakFileManager(s32 port, u32 requiredBytes);
 
+/** Push a directory-listing request for one controller port.
+ * @param inputs Unused frontend callback context, retained by the request interface.
+ * @param port Zero-based controller port whose directory will be read.
+ * @pre The request stack has a free record and its index is valid.
+ * @ghidraAddress USA: 0x80071770
+ */
+void QueueControllerPakFileListing(void *inputs, s32 port);
+
 #endif
