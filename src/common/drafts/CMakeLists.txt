@@ -18,6 +18,7 @@ xg1_add_sn64_sources(xg1_common_drafts
   beziertangent.c
   bytewideformat.c
   widedecimal.c
+  wide_signed_integer.c
   orientationmatrix.c
   trianglenormal.c
   triangleraster.c

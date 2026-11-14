@@ -54,6 +54,11 @@
     "function": "BuildViewRotationFromDirectionAndUp",
     "rodata_address": "0x8004b400"
   },
+  "src/common/drafts/wide_signed_integer.c": {
+    "address": "0x8006317c",
+    "function": "FormatWideSignedInteger",
+    "rodata_address": "0x8004b400"
+  },
   "src/common/drafts/widedecimal.c": {
     "address": "0x80063330",
     "function": "FormatWideDecimalTwoPlaces",
