@@ -3,6 +3,17 @@
 
 #include "ultratypes.h"
 
+/** Transform a point through a matrix's first three columns and final translation row.
+ * Write X, then Y, then Z, rereading input elements after each store. Overlapping output changes
+ * later input reads; an in-place call therefore does not capture the original point first.
+ * @param matrix Readable affine matrix, with sixteen floating-point elements.
+ * @param point Readable three-element point in source coordinates.
+ * @param output Writable three-element transformed point.
+ * @pre All referenced input and output elements remain accessible throughout the ordered writes.
+ * @ghidraAddress USA: 0x800554b8
+ */
+void TransformPointByAffineMatrix(f32 matrix[4][4], f32 point[3], f32 output[3]);
+
 /** Build an X-axis rotation with no translation or scale.
  * @param matrix Writable, float-aligned storage for sixteen floating-point elements.
  * @param angle Rotation angle in degrees, converted using the negative-pi convention.

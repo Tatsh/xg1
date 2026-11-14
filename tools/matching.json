@@ -1,4 +1,7 @@
 {
+  "src/common/affinepoint.c": {
+    "TransformPointByAffineMatrix": "0x800554b8"
+  },
   "src/common/animationinit.c": {
     "InitializeSceneAnimationSlot": "0x800f5ec0"
   },

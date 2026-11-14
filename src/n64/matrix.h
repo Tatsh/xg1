@@ -38,17 +38,6 @@ void BuildTranslationMatrixF(f32 matrix[4][4], f32 x, f32 y, f32 z);
  */
 void BuildScaleMatrix4x4(f32 matrix[4][4], f32 x, f32 y, f32 z);
 
-/** Transform a point through a matrix's first three columns and final translation row.
- * Write X, then Y, then Z, rereading input elements after each store. Overlapping output changes
- * later input reads; an in-place call therefore does not capture the original point first.
- * @param matrix Readable affine matrix, with sixteen floating-point elements.
- * @param point Readable three-element point in source coordinates.
- * @param output Writable three-element transformed point.
- * @pre All referenced input and output elements remain accessible throughout the ordered writes.
- * @ghidraAddress USA: 0x800554b8
- */
-void TransformPointByAffineMatrix(f32 matrix[4][4], f32 point[3], f32 output[3]);
-
 /** Convert floating-point elements to the split RSP signed 16.16 representation.
  * @param source Readable sixteen-element matrix, with values representable in signed 16.16.
  * @param destination Writable 64-byte matrix. Conversion truncates towards zero.
