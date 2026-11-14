@@ -529,6 +529,7 @@ orientedquad
 orthof
 packedgeometry
 pakcapacity
+pakcapacitybegin
 pakdelete
 pakdeletequeue
 pakdialogframe

@@ -1099,6 +1099,9 @@
     "ReadPackedGeometryDecodedByte": "0x8004f850",
     "ReadPackedGeometryDecodedWord": "0x8004f870"
   },
+  "src/n64/pakcapacitybegin.c": {
+    "BeginControllerPakCapacityCheck": "0x800710a4"
+  },
   "src/n64/pakdialogframe.c": {
     "DrawControllerPakDialogFrame": "0x80073374"
   },
