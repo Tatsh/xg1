@@ -39,6 +39,7 @@ PROVIDE(g_dwAudioDmaFrameCounter = 0x8016a550);
 PROVIDE(g_adAudioDmaCacheBlocks = 0x8016a640);
 PROVIDE(g_bAudioDmaCacheInitialized = 0x8016ea60);
 PROVIDE(g_pActiveAudioDmaBlocks = 0x8016ea64);
+PROVIDE(g_apAudioDmaCacheListHeads = 0x8016ea64);
 PROVIDE(g_pFreeAudioDmaBlocks = 0x8016ea68);
 PROVIDE(g_pAudioCommandWriteCursor = 0x8015b494);
 PROVIDE(g_pCurrentAudioTask = 0x8015b498);

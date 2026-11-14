@@ -50,6 +50,7 @@ asic
 assetpointerrelocate
 audiodmacache
 audiodmacacheinit
+audiodmarecycle
 audioframe
 audioframetask
 audioinit

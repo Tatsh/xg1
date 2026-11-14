@@ -42,6 +42,26 @@ extern AudioDmaCacheBlock *g_pActiveAudioDmaBlocks;
  */
 extern AudioDmaCacheBlock *g_pFreeAudioDmaBlocks;
 
+/** Adjacent cache-list head slots used by the recycler's shared-base traversal. */
+enum {
+    AUDIO_DMA_ACTIVE_LIST = 0,    /*!< Head of blocks used by the current audio frames. */
+    AUDIO_DMA_FREE_LIST = 1,      /*!< Head of reusable blocks. */
+    AUDIO_DMA_LIST_HEAD_COUNT = 2 /*!< Number of adjacent list heads. */
+};
+
+/** Array view of the adjacent active and free head pointers at 0x8016ea64 and 0x8016ea68.
+ * This linker alias names the same storage as the two individual pointer globals above.
+ * @ghidraAddress USA: 0x8016ea64
+ */
+extern AudioDmaCacheBlock *g_apAudioDmaCacheListHeads[AUDIO_DMA_LIST_HEAD_COUNT];
+
+/** Recycle active sample DMA cache entries older than two DMA frames.
+ * Each expired entry moves to the free list; its successor is captured before unlinking.
+ * @pre Cache lists are finite and valid, and no other thread mutates them during traversal.
+ * @ghidraAddress USA: 0x800587e8
+ */
+void RecycleExpiredAudioSampleDmaBlocks(void);
+
 /** Unsigned cache age counter, incremented after each pending frame submission.
  * Expiry compares lastUsedFrame plus two against this value with unsigned arithmetic.
  * @ghidraAddress USA: 0x8016a550
