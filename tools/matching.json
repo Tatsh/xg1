@@ -1079,6 +1079,9 @@
   "src/n64/multipartmodel.c": {
     "RenderSceneAnimationMultipartModel": "0x800f9c60"
   },
+  "src/n64/musicfadedurations.c": {
+    "SetMusicFadeDurations": "0x80059218"
+  },
   "src/n64/namecheatartwork.c": {
     "LoadNameCheatBillboardArtwork": "0x8005e21c"
   },

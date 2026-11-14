@@ -133,6 +133,7 @@ endif()
 xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c)
 
 xg1_add_sn64_sources(xg1_n64
+  musicfadedurations.c
   expanding_flash_update.c
   tournament_results_update.c
   locked_mode_password.c

@@ -4,7 +4,13 @@
 #include "n64/audiosnapshot.h"
 #include "ultratypes.h"
 
-/** @ghidraAddress USA: 0x80059218 */
+/** Set fixed-point fade increments for stopping and starting music.
+ * Durations of zero or one tick use a full-scale step; longer durations are
+ * capped at 65536 ticks before computing the step.
+ * @param stopTicks Desired number of updates for fade-out.
+ * @param startTicks Desired number of updates for fade-in.
+ * @ghidraAddress USA: 0x80059218
+ */
 void SetMusicFadeDurations(s32 stopTicks, s32 startTicks);
 
 /** @ghidraAddress USA: 0x80059170 */

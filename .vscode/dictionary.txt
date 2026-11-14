@@ -483,6 +483,7 @@ mtxident
 mtxxfmf
 mtxxfml
 multipartmodel
+musicfadedurations
 musicplayback
 mzcgl
 mzcl
