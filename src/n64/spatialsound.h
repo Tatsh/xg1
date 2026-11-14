@@ -103,6 +103,16 @@ extern const f32 g_flSpatialSoundPanMaximum;
 /** Larger value using <=; arguments may be evaluated more than once. */
 #define SPATIAL_SOUND_MAX(a, b) ((a) <= (b) ? (b) : (a))
 
+/** Test whether a point is strictly within radius of any active audio listener target.
+ * Compares squared distances using the current snapshot bank; an empty listener set returns zero.
+ * @param position Readable three-component world position.
+ * @param radius Search radius in world units.
+ * @return One if any listener target is closer than radius, otherwise zero.
+ * @pre The active listener count and snapshot bank identify valid entries.
+ * @ghidraAddress USA: 0x8005ab24
+ */
+s32 IsPointWithinAudioListenerRange(const f32 *position, f32 radius);
+
 /** Apply listener selection, falloff, Doppler pitch, and stereo pan to a sound request.
  * An invalid listener index selects the nearest camera target, with strict ties favouring the
  * earlier listener. A valid explicit listener bypasses spatial processing when the source is

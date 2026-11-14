@@ -141,6 +141,9 @@
   "src/n64/articulatedmounts.c": {
     "UpdateArticulatedWeaponMounts": "0x800d1474"
   },
+  "src/n64/audiolistenerrange.c": {
+    "IsPointWithinAudioListenerRange": "0x8005ab24"
+  },
   "src/n64/bootstrap.c": {
     "BootstrapGameThreads": "0x8004dcec",
     "StartBootstrapThread": "0x8004dc8c"

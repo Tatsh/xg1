@@ -50,6 +50,7 @@ audiodmacache
 audioframe
 audioframetask
 audioinit
+audiolistenerrange
 audiosnapshot
 audiosubmit
 audtask
