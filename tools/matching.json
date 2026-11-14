@@ -1228,6 +1228,9 @@
   "src/n64/racershadowcreate.c": {
     "CreateRacerProjectedShadow": "0x800d3ff0"
   },
+  "src/n64/racerspeedtext.c": {
+    "DrawRacerSpeedText": "0x800c17e4"
+  },
   "src/n64/racerweapon.c": {
     "SelectRacerWeaponCode61": "0x800c6878",
     "SetRacerPendingWeapon": "0x800c6870"

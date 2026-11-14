@@ -14,6 +14,7 @@ PROVIDE(g_RspGraphicsYieldBuffer = 0x80153DC0);
 g_abProceduralHeatIntensityNibbles = 0x80107158;
 PROVIDE(g_szProgressPasswordAlphabet = 0x80096804);
 PROVIDE(g_szHudAsciiTextFormat = 0x8009cb70);
+PROVIDE(g_flTextHudSpeedScale = 0x8009cb7c);
 PROVIDE(g_flRadialFlashDistanceLimit = 0x8009ea50);
 PROVIDE(g_flRadialFlashFullIntensity = 0x8009ea54);
 PROVIDE(g_flRadialFlashFalloffStart = 0x8009ea58);

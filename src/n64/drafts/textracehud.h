@@ -74,6 +74,11 @@ enum {
 #define TEXT_HUD_SCORE_COLOR 0xffffffffU
 #define TEXT_HUD_SPEED_COLOR 0xffffff00U
 
+/** Display-speed multiplier used by the standalone racer speed text; value is 3.0f.
+ * @ghidraAddress USA: 0x8009cb7c
+ */
+extern const f32 g_flTextHudSpeedScale;
+
 /** @ghidraAddress USA: 0x80109158 */
 extern Gfx g_adTextRaceHudRenderState[TEXT_HUD_RENDER_STATE_COMMANDS];
 /** @ghidraAddress USA: 0x80175398 */
@@ -125,5 +130,15 @@ extern const char g_szHudGameOverTextFormat[];
 void RenderCenteredViewportMessage(RaceViewportRectangleCandidate *viewport);
 /** @ghidraAddress USA: 0x800c18b4 */
 void DrawRacerHealthText(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
+
+/** Draw a racer's cached or measured speed as right-aligned decimal text.
+ * An unfinished racer refreshes cachedHudSpeed from frame displacement.
+ * @param racer Racer state with readable displacement and writable cached speed.
+ * @param x Text origin X in pixels.
+ * @param y Text origin Y in pixels.
+ * @pre Font rendering is initialised and display-list storage is available.
+ * @ghidraAddress USA: 0x800c17e4
+ */
+void DrawRacerSpeedText(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 
 #endif

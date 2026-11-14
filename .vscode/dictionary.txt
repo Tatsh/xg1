@@ -685,6 +685,7 @@ racerreposition
 racerreset
 racershadow
 racershadowcreate
+racerspeedtext
 racertrianglecreate
 racertriangleemit
 racertriangleupdate
