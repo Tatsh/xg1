@@ -1059,6 +1059,7 @@ wavingpanelinit
 wavingpanelmesh
 wavingpanelsilhouette
 weaponcontroller
+weaponcontrollercreate
 weaponcontrols
 weapondisplacement
 weaponhud

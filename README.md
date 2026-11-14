@@ -102,7 +102,7 @@ matches and link compatibility from the provenance hypothesis.
 
 ## Binary access
 
-Access only `extreme-g.extended.z64` through `http://127.0.0.1:8090`. Always pass
+Access only `extreme-g.extended.z64` through `http://127.0.0.1:8089`. Always pass
 `program=extreme-g.extended.z64` explicitly. Correct verified Ghidra metadata as work proceeds.
 Never use decompiler output or access Extreme-G 2 or PC binaries.
 ROM images, extracted assets, and local toolchains are not distributed here.
@@ -110,7 +110,7 @@ ROM images, extracted assets, and local toolchains are not distributed here.
 ## Disassembly and matching
 
 The original USA ROM must have SHA-1 `eb9b273431970a6124319a8fd125f0b2cacd8966`.
-Open the prepared XG1 program in Ghidra on port 8090, then capture its loaded code and split it
+Open the prepared XG1 program in Ghidra on port 8089, then capture its loaded code and split it
 with [splat](https://github.com/ethteck/splat) and spimdisasm:
 
 ```shell
@@ -190,7 +190,7 @@ references, length, address, the current Ghidra signature, and a source link.
 ```
 
 The generator runs the complete byte matcher and reads metadata only from the XG1 Ghidra program
-on port 8090. A missing or inconsistent scan fails generation. Unmeasured routines contribute
+on port 8089. A missing or inconsistent scan fails generation. Unmeasured routines contribute
 zero verified bytes. The scripts under `.wiswa-ci/progress/` are versioned; generated logs and
 other scratch files remain ignored.
 

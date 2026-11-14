@@ -23,7 +23,7 @@ def query(endpoint, **parameters):
                       'disassemble_function', 'get_function_xrefs'):
     raise ValueError('Only approved read-only endpoints are permitted')
   parameters['program'] = PROGRAM
-  url = 'http://127.0.0.1:8090/' + endpoint + '?' + urlencode(parameters)
+  url = 'http://127.0.0.1:8089/' + endpoint + '?' + urlencode(parameters)
   with urlopen(url, timeout=60) as response:
     return response.read().decode()
 

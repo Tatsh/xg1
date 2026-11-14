@@ -10,7 +10,7 @@ largest routine to the smallest; partial progress is not completion of the game.
   `eb9b273431970a6124319a8fd125f0b2cacd8966`.
 - Never use Extreme-G 2, its ROM, or its PC executable as evidence. Do not import another game's
   sources, addresses, structures, compiler assumptions, or regional configuration.
-- The Ghidra HTTP bridge is `http://127.0.0.1:8090`. Explicitly specify
+- The Ghidra HTTP bridge is `http://127.0.0.1:8089`. Explicitly specify
   `program=extreme-g.extended.z64` on every program request, including writes and saves.
 - Never depend on the active Ghidra tab. Other programs may be open at the same time.
 - The ROM bootstrap at `0x1000` loads at `0x8004b400`. The LZSS payload at ROM `0x14a0` loads at

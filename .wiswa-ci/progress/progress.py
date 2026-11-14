@@ -50,7 +50,7 @@ def parse_export(text):
 
 
 def export():
-  request = Request('http://127.0.0.1:8090/run_script_inline?' +
+  request = Request('http://127.0.0.1:8089/run_script_inline?' +
                     urlencode({'program': PROGRAM}),
                     data=json.dumps({'code': (HERE / 'ExportFunctionTable.java').read_text()})
                         .encode(), headers={'Content-Type': 'application/json'})
@@ -144,7 +144,7 @@ def render(inventory, matched, metadata, drafts):
       'Counts cover the current function inventory, including SDK routines. The inventory does',
       'not prove that every routine in the ROM has been identified. Matching code bytes count',
       'complete matched routines against the total length of inventoried routines.', '',
-      'Regenerate with the XG1 Ghidra program open on port 8090. The script runs the complete',
+      'Regenerate with the XG1 Ghidra program open on port 8089. The script runs the complete',
       'byte matcher before reading current signatures and reference counts. Decompiler output',
       'is never requested.', '',
       '```shell', '.sbclaude-venv/bin/python .wiswa-ci/progress/progress.py', '```', '',
