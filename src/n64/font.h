@@ -132,6 +132,19 @@ u16 CalculateFontTextWidth(const u16 *text);
  */
 s32 RenderFormattedStyledText(Gfx **displayList, const char *format, ...);
 
+/** Styled-text command string for the on-screen free-heap byte count.
+ * @ghidraAddress USA: 0x8009c8c8
+ */
+extern const char g_szFreeHeapByteCounterFormat[];
+
+/** Draw the bytes remaining between the work-heap cursor and race depth storage.
+ * @param x Horizontal text position, with a one-pixel border offset.
+ * @param y Vertical text position, with a one-pixel border offset.
+ * @pre The font renderer is initialized and the work-heap cursor lies below the depth buffer.
+ * @ghidraAddress USA: 0x800ba448
+ */
+void DrawFreeHeapByteCounter(s32 x, s32 y);
+
 /**
  * Requested font height in pixels, stored from the low eight bits.
  * @ghidraAddress USA: 0x80175ff8

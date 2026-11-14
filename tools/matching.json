@@ -233,6 +233,9 @@
     "SelectFramebufferTileTransition": "0x800ef650",
     "SetFramebufferFoldFade": "0x800f005c"
   },
+  "src/n64/freeheapcounter.c": {
+    "DrawFreeHeapByteCounter": "0x800ba448"
+  },
   "src/n64/frontendexit.c": {
     "BeginRaceInterfacePresentation": "0x8005e50c"
   },

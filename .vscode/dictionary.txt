@@ -255,6 +255,7 @@ framebufferfold
 framebufferprepare
 framebuffertiles
 framebuffertransition
+freeheapcounter
 freeparam
 frontendexit
 frontendstartup
