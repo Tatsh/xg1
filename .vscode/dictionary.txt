@@ -688,6 +688,7 @@ racerreposition
 racerreset
 racershadow
 racershadowcreate
+racerspatialsound
 racerspeedtext
 racertrianglecreate
 racertriangleemit
@@ -889,6 +890,7 @@ soundeffectupdate
 soundslots
 spatialfield
 spatialisation
+spatialise
 spatialised
 spatialises
 spatialize

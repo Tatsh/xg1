@@ -514,7 +514,15 @@ void ApplyRacerImpactDamage(RacerPhysicsStateCandidate *racer, f32 *direction, f
  * @ghidraAddress USA: 0x80104974
  */
 void DropRacerScoreItemOnDamage(RacerPhysicsStateCandidate *racer);
-/** @ghidraAddress USA: 0x8005a6a0 */
+/** Spatialise and queue a racer sound using its position and frame displacement.
+ * A racer outside the finish state uses its assigned listener; a finished racer searches
+ * all listeners. A sound outside audible range is not queued.
+ * @param racer Readable complete racer state with position, displacement, and listener index.
+ * @param sample Sound-effect sample identifier forwarded to the queue.
+ * @param value Initial sound volume in signed 16.16 units.
+ * @pre Audio listener snapshots and the sound-effect queue are initialised.
+ * @ghidraAddress USA: 0x8005a6a0
+ */
 void PlayRacerSpatialSoundWithParameters(RacerPhysicsStateCandidate *racer, s32 sample, s32 value);
 /** @ghidraAddress USA: 0x800b16ac */
 void RunActiveTrackMovementProbe(f32 *previous,
