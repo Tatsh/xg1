@@ -995,6 +995,7 @@ topbottomwipe
 topleftwipe
 tournamentbracket
 tournamentbranch
+tournamententrantremove
 tournamentresults
 tournamentresultsinit
 tournamentroster

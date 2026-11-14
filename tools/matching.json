@@ -1459,6 +1459,9 @@
   "src/n64/tournamentbranch.c": {
     "ResolveTournamentMatchBranches": "0x800f236c"
   },
+  "src/n64/tournamententrantremove.c": {
+    "RemoveEliminatedTournamentEntrants": "0x800f253c"
+  },
   "src/n64/tournamentrosterinit.c": {
     "InitializeTournamentRosterScreen": "0x800f25f4"
   },

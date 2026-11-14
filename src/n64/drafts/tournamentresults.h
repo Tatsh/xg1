@@ -58,8 +58,15 @@ extern const char g_szTournamentHistoryRoundFormat[];
 /** @ghidraAddress USA: 0x8009e8d8 */
 extern const char g_szTournamentHistoryTitleFormat[];
 
-/** @ghidraAddress USA: 0x800f253c */
-void RemoveEliminatedTournamentEntrants(s32 *count, s32 *entrants, s32 match);
+/** Remove each entrant whose saved tournament points are below the current stage.
+ * Each removal shifts the remaining indices left and restarts the scan until no entrant qualifies.
+ * @param count Writable active length of entrants, decremented for each removal.
+ * @param entrants Writable array of custom-racer indices, with count active elements.
+ * @param stage Tournament stage used as the minimum saved-point threshold.
+ * @pre Entrant indices identify valid saved custom racers and count fits the array.
+ * @ghidraAddress USA: 0x800f253c
+ */
+void RemoveEliminatedTournamentEntrants(s32 *count, s32 *entrants, s32 stage);
 
 /**
  * @stub
