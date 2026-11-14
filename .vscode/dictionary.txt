@@ -443,6 +443,7 @@ menuquadxy
 menuquadxz
 menuresources
 menusceneinit
+menuscreenrequest
 menuselected
 menustack
 menustackrender

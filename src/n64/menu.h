@@ -48,8 +48,14 @@ enum {
 /** @ghidraAddress USA: 0x8005e690 */
 void RequestMenuScreenClose(void *descriptor);
 
-/** @ghidraAddress USA: 0x8005f854 */
-void RequestMenuScreenTransition(void *descriptor, s32 transition);
+/** Request a fade to a fixed target screen, closing any active fade screen first.
+ * @param targetScreen Screen to insert when the outgoing fade completes.
+ * @param insertionScreen Screen before which to insert the fade, or null to append it.
+ * @pre The screen-layer stack has capacity for a fade screen.
+ * @ghidraAddress USA: 0x8005f854
+ */
+void RequestMenuScreenTransition(MenuScreenDescriptor *targetScreen,
+                                 MenuScreenDescriptor *insertionScreen);
 
 /** @ghidraAddress USA: 0x8005f0a4 */
 void AdvanceMenuScreenCloseCountdowns(void);

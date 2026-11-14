@@ -155,6 +155,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateModeCategoryDecorativeSprites](src/n64/drafts/modecategoryupdate.c)            | `0x800dde58` | 97.92%              | 616            | 620            | No          |
 | [UpdateRaceModeSelectionMenu](src/n64/drafts/modeselection.c)                         | `0x800dd368` | 96.65%              | 1784           | 1756           | No          |
 | [UpdateMusicPlaybackAndFade](src/n64/drafts/musicplayback.c)                          | `0x800592e8` | 99.94%              | 668            | 668            | No          |
+| [RequestMenuScreenTransition](src/n64/drafts/menuscreenrequest.c)                     | `0x8005f854` | 92.79%              | 208            | 200            | No          |
 | [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                      | `0x800be51c` | 82.50%              | 1536           | 1548           | No          |
 | [RenderOrderedSceneAnimationSlots](src/n64/drafts/orderedanimation.c)                 | `0x800fb15c` | 97.00%              | 1292           | 1276           | No          |
 | [EnsureControllerPakSaveCapacity](src/n64/drafts/pakcapacity.c)                       | `0x80072a20` | 100.00%             | 652            | 652            | Yes         |

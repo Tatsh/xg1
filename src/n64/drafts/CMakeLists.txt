@@ -264,6 +264,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   vehiclepreviewsound.c
   localizedbanner.c
   musicplayback.c
+  menuscreenrequest.c
   pakverify.c
   portalwaves.c
   resultnotification.c
