@@ -1145,6 +1145,9 @@
   "src/n64/portal.c": {
     "UpdateTrackPortalEndpoint": "0x800d58d8"
   },
+  "src/n64/portal_membrane_create.c": {
+    "CreateSharedPortalMembraneSimulation": "0x800d6f64"
+  },
   "src/n64/positionindicator.c": {
     "DrawRacerPositionIndicator": "0x800bb80c"
   },

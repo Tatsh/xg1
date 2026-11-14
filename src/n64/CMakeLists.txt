@@ -223,6 +223,7 @@ xg1_add_sn64_sources(xg1_n64
   menuworker.c
   splitscreen.c
   recoveryportal.c
+  portal_membrane_create.c
   countdownsprite.c
   multipartmodel.c
   spriteparticleupdate.c

@@ -528,6 +528,7 @@ PROVIDE(g_adRumbleMotorOffPifPackets = 0x80160998);
 PROVIDE(g_adRumbleMotorOnPifPackets = 0x80160A98);
 PROVIDE(g_abRumbleMotorOffWritePattern = 0x80160B98);
 PROVIDE(g_abRumbleMotorOnWritePattern = 0x80160BB8);
+g_apTrackPortalMembraneVertices = 0x80183398;
 g_apRecoveryPortalMembraneVertices = 0x801833A0;
 PROVIDE(g_pLevelRuntime = 0x8016F21C);
 PROVIDE(g_nViewportReflectionCount = 0x801755a0);

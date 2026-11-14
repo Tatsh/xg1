@@ -1131,7 +1131,6 @@ PROVIDE(g_dwVideoRetraceMessage = 0x80177270);
 PROVIDE(g_dwUnboundMainEventMessage = 0x8016aa08);
 PROVIDE(g_dwAudioInterruptMessage = 0x80177278);
 PROVIDE(g_dwPreNmiMessage = 0x801712f0);
-PROVIDE(g_apTrackPortalMembraneVertices = 0x80183398);
 PROVIDE(g_flViewRotationRightFallbackX = 0x8004bcbc);
 PROVIDE(g_flViewRotationUpFallbackX = 0x8004bcc0);
 PROVIDE(g_flViewRotationHomogeneousUnit = 0x8004bcc4);
