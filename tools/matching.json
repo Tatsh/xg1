@@ -196,6 +196,9 @@
   "src/n64/countdownsprite.c": {
     "DrawAnimatedCountdownSprite": "0x800bc720"
   },
+  "src/n64/decayingsound.c": {
+    "HandleDecayingPositionalSound": "0x8005aa7c"
+  },
   "src/n64/driverprofileinit.c": {
     "InitializeDriverProfile": "0x80066120"
   },

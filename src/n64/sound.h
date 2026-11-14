@@ -19,6 +19,29 @@ void RequestMusicTrack(s32 index);
 typedef struct SoundEffectSlot SoundEffectSlot;
 typedef s32 SoundEffectSlotCallback(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2);
 
+/** Gain used when a positional sound decays after a successful spatial update.
+ * @ghidraAddress USA: 0x8004bdd8
+ */
+extern const f64 g_dDecayingPositionalSoundVolumeGain;
+
+/** Fixed-point volume amount subtracted after applying the decay gain.
+ * @ghidraAddress USA: 0x8004bde0
+ */
+extern const f64 g_dDecayingPositionalSoundVolumeOffset;
+
+/** Maintain a positional sound and decay its volume after a successful spatial update.
+ * A null position forwards a silent update without decay. Return minus one once the decayed
+ * fixed-point volume is nonpositive; otherwise preserve the lifecycle result.
+ * @param event Sound callback event forwarded to the lifecycle service.
+ * @param slot Writable sound slot with a signed 16.16 volume.
+ * @param userData1 Optional source-position pointer encoded in a callback word.
+ * @param userData2 Optional request-handle pointer encoded in a callback word.
+ * @return Zero while playing, or minus one when the sound should stop.
+ * @pre Nonzero payload words point to valid storage for their respective uses.
+ * @ghidraAddress USA: 0x8005aa7c
+ */
+s32 HandleDecayingPositionalSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2);
+
 struct SoundEffectSlot {
     s32 state;
     s32 sample;

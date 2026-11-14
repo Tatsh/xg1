@@ -176,6 +176,7 @@ dcapstone
 dcmake
 debuginfod
 decalrgba
+decayingsound
 declear
 decompals
 defaultsettings
