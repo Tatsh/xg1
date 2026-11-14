@@ -17,12 +17,12 @@ enum {
 #define SPEED_SIPHON_TRACKING_LENGTH_WEIGHT 256.0f
 
 /**
- * Incomplete speed-siphon effect prefix through its display-list pointer at offset 0x254.
+ * Incomplete speed-siphon effect prefix through its render callback at offset 0x264.
  * Never allocate, copy, or stride pool slots with this prefix; the slot stride is 0x270.
  * Constructor and both callbacks do not access offsets 0x34 through 0x247. Their original
  * shared-pool storage declarations remain unrecovered; the range is not proven padding.
  */
-typedef struct {
+typedef struct RacerSpeedSiphonBeamPrefix {
     f32 direction[3]; /*!< Smoothed owner-to-target vector, initially the weapon aim direction. */
     RacerPhysicsStateCandidate *racer; /*!< Required owning racer. */
     u8 unrecoveredInitialControl[4];   /*!< Offset 0x10; cleared at creation, purpose unproven. */
@@ -37,7 +37,19 @@ typedef struct {
     u8 unrecoveredPoolStorage[0x214]; /*!< Offset 0x34; shared-pool declarations unrecovered. */
     f32 origin[3];                    /*!< World-space position plus the controller added offset. */
     Gfx *displayListStart; /*!< Private beam and core display list for the current view. */
+    u16 flags;             /*!< Combat effect rendering flags at offset 0x258. */
+    s16 poolKind;          /*!< Effect code set by the combat pool allocator. */
+    void *next;            /*!< Active or free combat-list successor. */
+    void (*update)(struct RacerSpeedSiphonBeamPrefix *, void *); /*!< Per-frame update callback. */
+    void (*render)(RacerCameraState *,
+                   struct RacerSpeedSiphonBeamPrefix *,
+                   s32); /*!< Render callback. */
 } RacerSpeedSiphonBeamPrefix;
+
+/** Initial scale shared by the width and length of a newly created beam.
+ * @ghidraAddress USA: 0x8009ef60
+ */
+extern const f32 g_flSpeedSiphonInitialScale;
 
 /**
  * Update one live speed-siphon effect, including nearest-target selection and velocity changes.

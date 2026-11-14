@@ -1373,6 +1373,9 @@
   "src/n64/speedometer.c": {
     "DrawRacerSpeedometer": "0x800bb93c"
   },
+  "src/n64/speedsiphoncreate.c": {
+    "CreateRacerSpeedSiphonBeam": "0x800fd888"
+  },
   "src/n64/spinningeffect.c": {
     "AdvanceSpinningTrackEffect": "0x8010401c"
   },

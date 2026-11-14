@@ -896,6 +896,7 @@ spatialsound
 spatialsoundlifecycle
 spdevicebusy
 speedsiphon
+speedsiphoncreate
 speedsiphonrender
 spgetstatus
 spimdisasm

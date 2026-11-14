@@ -194,7 +194,14 @@ typedef struct {
 SoundEffectSlotCallback HandleTrackedSourceSpatialSound;
 /** @ghidraAddress USA: 0x8005a95c */
 SoundEffectSlotCallback HandleAudibleTrackedSourceSound;
-/** @ghidraAddress USA: 0x800fd888 */
+/** Allocate and initialise a racer-owned speed-siphon beam effect.
+ * Copy the second chassis endpoint and weapon aim direction into the effect, install its
+ * update and render callbacks, and start its lifetime and target-acquisition grace.
+ * A failed combat-pool allocation leaves the racer unchanged.
+ * @param racer Readable owner whose weapon code selects the combat-effect pool kind.
+ * @pre The racer supplies a complete weapon and chassis state; the combat pool is initialised.
+ * @ghidraAddress USA: 0x800fd888
+ */
 void CreateRacerSpeedSiphonBeam(WeaponUpdateRacerCandidate *racer);
 /** @ghidraAddress USA: 0x80056b40 */
 s32 InterpolateIntegersFixed12(s32 first, s32 second, s32 weight);
