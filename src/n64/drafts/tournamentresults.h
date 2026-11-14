@@ -37,6 +37,16 @@ extern s32 g_nTournamentHistoryRoundCount;
  */
 void InitializeTournamentResultsScreen(void);
 
+/**
+ * Handle a skip press, advance the tournament backdrop and row flips, and tick result timing.
+ * Any A, B, G, or Start press while active opens the result outcome presentation.
+ * @param input Controller states indexed by the active frontend port.
+ * @param active Nonzero enables the transition input; animations always advance.
+ * @pre The active controller port and tournament round count are valid.
+ * @ghidraAddress USA: 0x800eeddc
+ */
+void UpdateTournamentResultsScreen(MenuControllerInput *input, s32 active);
+
 /** @ghidraAddress USA: 0x8009e7a8 */
 extern const char g_szTournamentHistoryAsciiFormat[];
 /** @ghidraAddress USA: 0x8009e7ac */

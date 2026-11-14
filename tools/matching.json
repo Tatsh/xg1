@@ -1410,6 +1410,9 @@
   "src/n64/textwrap.c": {
     "WrapPreparedTextLine": "0x80063e78"
   },
+  "src/n64/tournament_results_update.c": {
+    "UpdateTournamentResultsScreen": "0x800eeddc"
+  },
   "src/n64/tournamentbracket.c": {
     "AdvanceTournamentRosterEntrantCount": "0x800f4760",
     "CollectTournamentBracketLeafEntrants": "0x800f22a0",
