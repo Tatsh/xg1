@@ -133,6 +133,7 @@ endif()
 xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c)
 
 xg1_add_sn64_sources(xg1_n64
+  locked_mode_password.c
   combat_effect_list_update.c
   lockedtrackpassword.c
   textentrykeys.c

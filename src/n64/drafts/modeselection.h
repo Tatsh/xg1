@@ -72,7 +72,15 @@ extern const f64 g_dRaceModeBottomTextScrollBaseSpeed;
 /** @ghidraAddress USA: 0x8009e1d8 */
 extern const f32 g_flRaceModeInactiveTextScroll;
 
-/** @ghidraAddress USA: 0x800df650 */
+/**
+ * Accept a password dialog result for a locked progression mode.
+ * A valid password that unlocks the requested series opens difficulty selection;
+ * an accepted but invalid result plays rejection feedback and displays a banner.
+ * @param accepted Nonzero when the player submitted the password dialog.
+ * @param context Requested progression mode, passed as an integer-valued pointer.
+ * @pre The password buffer and mode-selection menu are initialised.
+ * @ghidraAddress USA: 0x800df650
+ */
 void HandleLockedRaceModePasswordResult(s32 accepted, void *context);
 
 /** @ghidraAddress USA: 0x800dd368 */
