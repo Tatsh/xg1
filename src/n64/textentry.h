@@ -64,6 +64,14 @@ void InitializeTextEntryKeyboard(void *context);
  */
 void RefreshTextEntryCharacterKeys(void);
 
+/** Insert a character at the current text cursor when the buffer has capacity.
+ * Shifts the suffix, including its terminator, and advances the length and cursor.
+ * @param character Character byte to insert.
+ * @pre The text buffer is terminated and 0 <= cursor <= length <= maximumLength <= 63.
+ * @ghidraAddress USA: 0x800db110
+ */
+void InsertTextEntryCharacterAtCursor(u8 character);
+
 /** @ghidraAddress USA: 0x8017a998 */
 extern u8 g_bTextEntryControllerPort;
 

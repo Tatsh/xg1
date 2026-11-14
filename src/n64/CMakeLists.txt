@@ -170,6 +170,7 @@ xg1_add_sn64_sources(xg1_n64
   racershadowcreate.c
   fontbegin.c
   fontwidth.c
+  textentryinsert.c
   menusceneinit.c
   pathselect.c
   screenflash.c
