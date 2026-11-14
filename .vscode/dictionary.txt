@@ -467,6 +467,7 @@ modifyvtx
 modulateia
 monitorcommands
 monitorexception
+monitorstreamwrite
 monitortransfer
 motorinit
 motorstart

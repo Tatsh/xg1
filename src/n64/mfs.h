@@ -3,6 +3,18 @@
 
 #include "ultratypes.h"
 
+/** Preserve and disable the interrupt state for a cartridge monitor request.
+ * @return Previous interrupt enable state.
+ * @ghidraAddress USA: 0x800750d0
+ */
+u32 __osDisableInt_800750D0(void);
+
+/** Restore the interrupt state saved by the monitor's disable routine.
+ * @param state Previous interrupt enable state.
+ * @ghidraAddress USA: 0x80075108
+ */
+void __osRestoreInt_80075108(u32 state);
+
 /** @ghidraAddress USA: 0x8015e9e0 */
 extern volatile s32 g_nSpinDelayCounter;
 

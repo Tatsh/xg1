@@ -3,6 +3,16 @@
 
 #include "ultratypes.h"
 
+/** Submit a host file request through the cartridge monitor mailbox.
+ * @param command Host request code.
+ * @param argument1 First request argument.
+ * @param argument2 Second request argument.
+ * @param argument3 Third request argument.
+ * @return Host response word.
+ * @ghidraAddress USA: 0x80075cdc
+ */
+u32 SubmitCartridgeMonitorHostRequest(u32 command, s32 argument1, u32 argument2, u32 argument3);
+
 /** Open a named file through the cartridge monitor host request service.
  * @param name Readable terminated filename copied to the monitor transfer window.
  * @param mode Host-defined open mode forwarded unchanged; screenshot export passes zero.
