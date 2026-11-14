@@ -1,18 +1,18 @@
 #ifndef XG1_RESULTSINIT_DRAFT_H
 #define XG1_RESULTSINIT_DRAFT_H
 
-#include "controllerpak.h"
-#include "gamesavestate.h"
-#include "memory.h"
-#include "menu.h"
+#include "common/memory.h"
 #include "n64/cheatlabel.h"
+#include "n64/controllerpak.h"
 #include "n64/drafts/laprecords.h"
+#include "n64/drafts/postraceresults.h"
+#include "n64/drafts/racerai.h"
 #include "n64/drafts/resultscascade.h"
 #include "n64/finishranking.h"
-#include "postraceresults.h"
-#include "racerai.h"
-#include "racermodel.h"
-#include "tournamentbracket.h"
+#include "n64/gamesavestate.h"
+#include "n64/menu.h"
+#include "n64/racermodel.h"
+#include "n64/tournamentbracket.h"
 
 enum {
     POST_RACE_RESULTS_RESOURCE = 26,
@@ -93,7 +93,14 @@ void InsertRaceHighScoreAndPromptName(void);
 extern const char g_szResultsScoreFormat[];
 /** @ghidraAddress USA: 0x800660b8 */
 RaceProgressionStageCandidate *GetRaceModeConfigurationTable(s32 mode);
-/** @ghidraAddress USA: 0x80069080 */
+/** Check whether the current race mode has another stage or tournament match.
+ * Ordinary single and multiplayer modes report true. Progression modes inspect the
+ * next table record's track index; tournament mode compares the current stage with
+ * the final match index.
+ * @return Nonzero when another race is available, otherwise zero.
+ * @pre The current progression stage indexes a table record with a following sentinel.
+ * @ghidraAddress USA: 0x80069080
+ */
 s32 HasRemainingRaceProgression(void);
 
 /**

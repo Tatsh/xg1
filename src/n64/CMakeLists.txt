@@ -39,6 +39,7 @@ add_library(xg1_n64 STATIC
   racerweapon.c
   racermodel.c
   racemodeselection.c
+  raceprogressionremaining.c
   resource.c
   resourcestream.c
   resultoutcomeupdate.c

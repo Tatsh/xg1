@@ -440,6 +440,7 @@ g_pSwayingTrackPropDisplayList = 0x801827D4;
 g_adFirstProgressionStages = 0x80096638;
 g_adSecondProgressionStages = 0x80096674;
 g_adThirdProgressionStages = 0x800966E0;
+g_nRaceProgressionStageIndex = 0x80167C2C;
 g_sTournamentBracketScreen = 0x8010D87C;
 g_pTournamentBracketReturnScreen = 0x8010D890;
 g_sGameOptionsScreen = 0x80096824;

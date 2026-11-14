@@ -657,6 +657,7 @@ racemodeitem
 racemoderender
 racemodeselection
 racemodeselectioninit
+raceprogressionremaining
 raceprogressstrip
 racerai
 racercamerainit
