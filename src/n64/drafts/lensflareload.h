@@ -27,8 +27,19 @@ typedef struct {
     u8 unreadSceneWord[LENS_FLARE_SCENE_HEADER_TAIL_BYTES]; /*!< Unresolved word at 0x24. */
     LensFlareSource *sources[LENS_FLARE_REUSABLE_CAPACITY]; /*!< Source pointers at 0x28. */
     s32 available[LENS_FLARE_REUSABLE_CAPACITY];            /*!< Availability flags at 0x68. */
-    s32 active[LENS_FLARE_REUSABLE_CAPACITY];               /*!< Activation flags at 0xa8. */
+    s32 active[LENS_FLARE_REUSABLE_CAPACITY +
+               1]; /*!< Activation flags and cleared terminal slot at 0xa8. */
 } ReusableLensFlarePoolPrefix;
+
+/** Default all-white source placement reused to populate the flare pool.
+ * @ghidraAddress USA: 0x8010e0a8
+ */
+extern const LensFlarePlacementRecord g_sDefaultReusableLensFlarePlacement;
+
+/** Reusable flare pool shared by acquisition and release routines.
+ * @ghidraAddress USA: 0x8017f55c
+ */
+extern ReusableLensFlarePoolPrefix *g_pReusableLensFlarePool;
 
 /** Adjust each view's visibility according to projection and occlusion state.
  * @param object Writable complete flare source.

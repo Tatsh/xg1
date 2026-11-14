@@ -343,6 +343,7 @@ lensflare
 lensflareghost
 lensflareload
 lensflareocclusion
+lensflarepoolinit
 lensflareproject
 lensflarerender
 leodiskinit
