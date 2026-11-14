@@ -587,6 +587,9 @@
     "guMtxIdent": "0x8007d128",
     "guMtxIdentF": "0x8007d0a0"
   },
+  "src/n64/libultra/gu/mtxl2f.c": {
+    "guMtxL2F": "0x8007d158"
+  },
   "src/n64/libultra/gu/mtxxfml.c": {
     "guMtxXFML": "0x8007d420"
   },
