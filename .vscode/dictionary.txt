@@ -637,6 +637,7 @@ preparedtext
 presentationload
 proceduralbackground
 proceduralheat
+proceduralheatinit
 proceduralmenuadvance
 proceduralquadload
 proceduraltexture

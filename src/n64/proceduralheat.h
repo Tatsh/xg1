@@ -74,4 +74,15 @@ void ConvertHeatIntensityToRenderTextures(ProceduralHeatStyleView *style);
  */
 void UpdateProceduralHeatTextureSources(ProceduralHeatPool *pool, SceneObject *previous);
 
+/** Rebuild active heat textures when the requested graphics buffer changes.
+ * @param camera Scene camera supplied by the renderer; unused by this callback.
+ * @param pool Writable heat pool with allocated textures for each active style.
+ * @param bufferIndex Graphics buffer index to compare with the cached value.
+ * @pre Active styles have valid intensity, colour, detail, and palette allocations.
+ * @ghidraAddress USA: 0x800b22ac
+ */
+void PrepareProceduralHeatTexturesForFrame(const RacerCameraState *camera,
+                                           ProceduralHeatPool *pool,
+                                           s32 bufferIndex);
+
 #endif

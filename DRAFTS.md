@@ -129,7 +129,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderLitTrackParticles](src/n64/drafts/litparticlerender.c)                         | `0x80103108` | 96.60%              | 776            | 776            | No          |
 | [DrawAnimatedLocalizedTextBanner](src/n64/drafts/localizedbanner.c)                   | `0x80060be4` | 99.70%              | 672            | 672            | No          |
 | [StartAnimatedLocalizedTextBanner](src/n64/drafts/localizedbannerstart.c)             | `0x80060a48` | 96.86%              | 204            | 200            | No          |
-| [WriteCartridgeMonitorStream](src/n64/drafts/monitorstreamwrite.c)                    | `0x8007604c` | 98.00%              | 200            | 200            | No          |
 | [DecodeNextLzhufByte](src/n64/drafts/lzhufbyte.c)                                     | `0x80057f48` | 88.09%              | 1580           | 1592           | No          |
 | [DecodeLzhufStream](src/n64/drafts/lzhufdecode.c)                                     | `0x80057698` | 90.30%              | 1864           | 1864           | No          |
 | [InitializeLzhufByteStream](src/n64/drafts/lzhufinit.c)                               | `0x80057de0` | 79.94%              | 360            | 352            | No          |
@@ -158,6 +157,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleModeCategoryMenuItem](src/n64/drafts/modecategoryitem.c)                       | `0x800dec30` | 99.96%              | 980            | 980            | No          |
 | [UpdateModeCategoryDecorativeSprites](src/n64/drafts/modecategoryupdate.c)            | `0x800dde58` | 97.92%              | 616            | 620            | No          |
 | [UpdateRaceModeSelectionMenu](src/n64/drafts/modeselection.c)                         | `0x800dd368` | 96.65%              | 1784           | 1756           | No          |
+| [WriteCartridgeMonitorStream](src/n64/drafts/monitorstreamwrite.c)                    | `0x8007604c` | 98.00%              | 200            | 200            | No          |
 | [UpdateMusicPlaybackAndFade](src/n64/drafts/musicplayback.c)                          | `0x800592e8` | 99.94%              | 668            | 668            | No          |
 | [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                      | `0x800be51c` | 82.50%              | 1536           | 1548           | No          |
 | [RenderOrderedSceneAnimationSlots](src/n64/drafts/orderedanimation.c)                 | `0x800fb15c` | 97.00%              | 1292           | 1276           | No          |

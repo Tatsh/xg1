@@ -1173,6 +1173,9 @@
     "ReturnInactivePresentationStatus": "0x800f5e58",
     "SkipTournamentBackgroundUpdate": "0x800f42dc"
   },
+  "src/n64/proceduralheatinit.c": {
+    "InitializeProceduralHeatTexturePool": "0x800b1fcc"
+  },
   "src/n64/proceduralmenuadvance.c": {
     "AdvanceProceduralMenuPatterns": "0x800f0ff0"
   },
