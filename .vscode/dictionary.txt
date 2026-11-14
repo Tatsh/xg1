@@ -132,6 +132,7 @@ contrfail
 controllerpak
 controllerpakfont
 controllerpakthread
+controllerpakworker
 controllersettings
 contstartquery
 copyend
@@ -567,6 +568,7 @@ paksaveloadbegin
 paksavewritebegin
 pakscan
 pakverify
+pakworkerstart
 pakwrite
 paletted
 palettedrectangle

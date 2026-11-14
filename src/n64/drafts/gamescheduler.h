@@ -5,6 +5,7 @@
 #include "n64/audioframetask.h"
 #include "n64/audiosubmit.h"
 #include "n64/controller.h"
+#include "n64/controllerpakworker.h"
 #include "n64/drafts/raceworker.h"
 #include "n64/fontload.h"
 #include "n64/gameevent.h"
@@ -106,8 +107,6 @@ void ResetWorkHeap(void);
 void InitializeGameAudioRuntime(void);
 /** @ghidraAddress USA: 0x8006f170 */
 void FinishMenuDisplayList(void);
-/** @ghidraAddress USA: 0x80070ed4 */
-void StartControllerPakWorkerThread(OSMesgQueue *replyQueue);
 /** Build and start an RSP graphics task using the frame's embedded display list.
  * The second argument is passed by the scheduler but the ROM routine does not read it;
  * the task data-size field is zeroed. The task descriptor begins at frame offset 0x10.
