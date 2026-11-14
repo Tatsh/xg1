@@ -35,6 +35,7 @@ animationorientation
 animationposition
 animationslotassign
 animationstateadvance
+animationstateinit
 animationtransform
 apfn
 appendwidetext

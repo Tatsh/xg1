@@ -134,6 +134,11 @@
     "function": "AdvanceSceneAnimationState",
     "rodata_address": "0x8009eb50"
   },
+  "src/n64/drafts/animationstateinit.c": {
+    "address": "0x800f62c4",
+    "function": "InitializeSceneAnimationState",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/appendwidetext.c": {
     "address": "0x800642a4",
     "function": "AppendWideTextToLayout",

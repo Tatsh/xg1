@@ -184,6 +184,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   animationslotassign.c
   animationframeseek.c
   animationstateadvance.c
+  animationstateinit.c
   textbutton.c
   resultssaveprompt.c
   animateddirectionalquad.c
