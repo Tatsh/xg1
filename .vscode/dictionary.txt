@@ -581,6 +581,7 @@ orientationmatrix
 orientedquad
 orthof
 packedgeometry
+pairedlightinit
 pakcapacity
 pakcapacitybegin
 pakdelete

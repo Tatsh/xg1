@@ -1,4 +1,4 @@
-#include "lighting.h"
+#include "n64/lighting.h"
 
 /* Equal signed-byte components approximate the unit diagonal scaled by 127. */
 enum { LIGHT_DIRECTION_DIAGONAL_COMPONENT = 73 };

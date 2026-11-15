@@ -1236,6 +1236,9 @@
     "ReadPackedGeometryDecodedByte": "0x8004f850",
     "ReadPackedGeometryDecodedWord": "0x8004f870"
   },
+  "src/n64/pairedlightinit.c": {
+    "InitializePairedLightSets": "0x8004e2d8"
+  },
   "src/n64/pakcapacitybegin.c": {
     "BeginControllerPakCapacityCheck": "0x800710a4"
   },
