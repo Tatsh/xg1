@@ -560,6 +560,7 @@ g_pSceneObjectListRoot = 0x801833A8;
 g_nSceneObjectDetachedAllocation = 0x80106410;
 g_pLastAllocatedSceneObject = 0x80106414;
 g_nFreeCombatEffectSlots = 0x8017F558;
+PROVIDE(g_asCombatEffectPool = 0x8017B008);
 PROVIDE(g_pActiveCombatEffects = 0x8017B000);
 PROVIDE(g_nCombatEffectRemovalRequested = 0x801807CC);
 PROVIDE(g_pFreeCombatEffects = 0x80183394);
