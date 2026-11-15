@@ -907,7 +907,6 @@ PROVIDE(g_adRacerImpactFlashSetup = 0x801073e0);
 PROVIDE(g_adRacerImpactFieldMesh = 0x801484e0);
 PROVIDE(g_aabRacerImpactHealthColors = 0x801486f0);
 PROVIDE(g_abRacerImpactFlashTexture = 0x80148988);
-PROVIDE(AdvanceProceduralMenuPatterns = 0x800f0ff0);
 PROVIDE(g_aavFramebufferTransitionVertices = 0x801807d0);
 PROVIDE(g_sMenuPerspectiveViewProjection = 0x801630a8);
 PROVIDE(g_flSpeedSiphonMaximumRange = 0x8009ef64);

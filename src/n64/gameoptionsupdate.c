@@ -11,11 +11,13 @@ enum { GAME_OPTIONS_PASSWORD_ENTRY = 5 };
 
 void UpdateGameOptionsMenu(MenuControllerInput *input, s32 active) {
     s32 selected;
+    MenuControllerInput *selectedInput;
 
     selected = UpdateMenuEntryInput(g_adGameOptionsMenuEntries, input, active);
     if (active) {
-        if (selected == 0 || ((input + g_nFrontendActiveControllerPort)->pressedButtons &
-                              (CONT_START | CONT_B | CONT_G))) {
+        if (selected == 0 ||
+            ((selectedInput = input + g_nFrontendActiveControllerPort)->pressedButtons &
+             (CONT_START | CONT_B | CONT_G))) {
             QueueSoundEffectWithControls(SOUND_EFFECT_MENU_ACCEPT,
                                          1.0f,
                                          MODE_SELECTION_SOUND_VOLUME,

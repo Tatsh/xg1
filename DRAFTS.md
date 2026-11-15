@@ -67,7 +67,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawBottomRightDiagonalScreenWipe](src/n64/drafts/bottomrightwipe.c)                 | `0x800d8348` | 88.79%              | 792            | 792            | No          |
 | [RenderTournamentBracketBackgroundModel](src/n64/drafts/bracketbackground.c)          | `0x800f42e4` | 99.93%              | 1148           | 1148           | No          |
 | [DrawTournamentBracketMatchBox](src/n64/drafts/bracketmatch.c)                        | `0x800f37a0` | 96.36%              | 1248           | 1244           | No          |
-| [UpdateTournamentBracketScreenInput](src/n64/drafts/bracketscreeninput.c)             | `0x800f36a8` | 99.84%              | 248            | 248            | No          |
 | [DrawTournamentBracketSubtree](src/n64/drafts/bracketsubtree.c)                       | `0x800f3c80` | 85.16%              | 1092           | 1064           | No          |
 | [SkipCameraSetupHook](src/n64/drafts/camerasetuphook.c)                               | `0x800a2e28` | 50.00%              | 16             | 8              | No          |
 | [InitializeCartridgeTransferHandshake](src/n64/drafts/cartridgetransferinit.c)        | `0x800758b4` | 96.15%              | 364            | 364            | No          |
@@ -103,7 +102,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderFramebufferTileTransition](src/n64/drafts/framebuffertiles.c)                  | `0x800ef808` | 90.34%              | 1648           | 1632           | No          |
 | [UpdateFrontendStartupStages](src/n64/drafts/frontendstartupupdate.c)                 | `0x80060ea0` | 93.39%              | 448            | 420            | No          |
 | [RenderFullViewportRaceHud](src/n64/drafts/fullracehud.c)                             | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |
-| [UpdateGameOptionsMenu](src/n64/drafts/gameoptionsupdate.c)                           | `0x800698d4` | 99.85%              | 264            | 264            | No          |
 | [DeserializeGameSave](src/n64/drafts/gamesaveread.c)                                  | `0x80067710` | 97.81%              | 3152           | 3160           | No          |
 | [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                                | `0x80053978` | 91.57%              | 3308           | 3332           | No          |
 | [SubmitGraphicsTaskFromFrame](src/n64/drafts/graphicstaskframe.c)                     | `0x8006d93c` | 83.31%              | 260            | 252            | No          |

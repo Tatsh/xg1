@@ -203,6 +203,9 @@
   "src/n64/bracketscreen.c": {
     "RenderTournamentBracketScreen": "0x800f40c4"
   },
+  "src/n64/bracketscreeninput.c": {
+    "UpdateTournamentBracketScreenInput": "0x800f36a8"
+  },
   "src/n64/chaseformationdetach.c": {
     "DetachChaseFormationFromTrackSurface": "0x800ab898"
   },
@@ -360,6 +363,9 @@
   },
   "src/n64/gameoptionsrender.c": {
     "RenderGameOptionsMenu": "0x800699dc"
+  },
+  "src/n64/gameoptionsupdate.c": {
+    "UpdateGameOptionsMenu": "0x800698d4"
   },
   "src/n64/gamesave.c": {
     "ExportGameSaveSnapshot": "0x800672f8",

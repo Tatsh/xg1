@@ -9,7 +9,8 @@
 
 void UpdateTournamentBracketScreenInput(MenuControllerInput *input, s32 active) {
     if (active) {
-        u32 buttons = input[g_nFrontendActiveControllerPort].pressedButtons;
+        MenuControllerInput *selectedInput = input + g_nFrontendActiveControllerPort;
+        u32 buttons = selectedInput->pressedButtons;
 
         if (buttons & (CONT_A | CONT_START)) {
             QueueSoundEffectWithControls(SOUND_EFFECT_MENU_ACCEPT,

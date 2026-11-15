@@ -249,11 +249,6 @@
     "function": "DrawTournamentBracketMatchBox",
     "rodata_address": "0x8009e9e0"
   },
-  "src/n64/drafts/bracketscreeninput.c": {
-    "address": "0x800f36a8",
-    "function": "UpdateTournamentBracketScreenInput",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/bracketsubtree.c": {
     "address": "0x800f3c80",
     "function": "DrawTournamentBracketSubtree",
@@ -428,11 +423,6 @@
     "address": "0x800bfea0",
     "function": "RenderFullViewportRaceHud",
     "rodata_address": "0x8009cac0"
-  },
-  "src/n64/drafts/gameoptionsupdate.c": {
-    "address": "0x800698d4",
-    "function": "UpdateGameOptionsMenu",
-    "rodata_address": "0x8004b400"
   },
   "src/n64/drafts/gamesaveread.c": {
     "address": "0x80067710",

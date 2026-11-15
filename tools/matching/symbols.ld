@@ -1261,3 +1261,4 @@ PROVIDE(g_pMenuGraphicsFrame = 0x80095f54);
 PROVIDE(g_szPrintfSpaces = 0x8009b818);
 PROVIDE(g_szPrintfZeros = 0x8009b83c);
 PROVIDE(g_flGuPositionFAngleConversionScratch = 0x8015F3B8);
+PROVIDE(AdvanceProceduralMenuPatterns = 0x800f0ff0);

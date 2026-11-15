@@ -155,7 +155,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   menuentryupdate.c
   proceduralheat.c
   fontload.c
-  gameoptionsupdate.c
   audioframetask.c
   audiodmacache.c
   audiosubmit.c
@@ -243,7 +242,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   bracketmatch.c
   bracketsubtree.c
   bracketbackground.c
-  bracketscreeninput.c
   ambientcolor.c
   speedsiphonrender.c
   vehicleselectionupdate.c
