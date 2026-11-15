@@ -254,6 +254,7 @@ finishranking
 fixedorientation
 fixedscaledeuler
 fixedslider
+floatapproach
 followcamera
 fontbatchflush
 fontbatchqueue
