@@ -43,6 +43,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [SeekSceneAnimationFrame](src/n64/drafts/animationframeseek.c)                        | `0x800f6558` | 97.41%              | 324            | 316            | No          |
 | [UpdateSceneAnimationLight](src/n64/drafts/animationlight.c)                          | `0x800f963c` | 92.07%              | 348            | 340            | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)                  | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
+| [ResetSceneAnimationState](src/n64/drafts/animationreset.c)                           | `0x800f5e60` | 77.29%              | 96             | 104            | No          |
 | [AssignSceneAnimationSlot](src/n64/drafts/animationslotassign.c)                      | `0x800f6148` | 89.58%              | 380            | 380            | No          |
 | [ReleaseSceneAnimationSlotKinds](src/n64/drafts/animationslotrelease.c)               | `0x800f7408` | 92.81%              | 128            | 128            | No          |
 | [AdvanceSceneAnimationState](src/n64/drafts/animationstateadvance.c)                  | `0x800f669c` | 93.21%              | 380            | 372            | No          |
@@ -191,7 +192,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ResolveTrackPathProbeBranches](src/n64/drafts/pathresolve.c)                         | `0x800a63cc` | 91.14%              | 1424           | 1368           | No          |
 | [CompareTrackPathAttributeWeights](src/n64/drafts/pathweightcompare.c)                | `0x800acb98` | 86.34%              | 268            | 268            | No          |
 | [DrawRacerPickupQueue](src/n64/drafts/pickupqueue.c)                                  | `0x800ba4f8` | 87.20%              | 1256           | 1280           | No          |
-| [DrawRacerPickupCountText](src/n64/drafts/pickupcounttext.c)                          | `0x800c1bac` | 100.00%             | 104            | 104            | Yes         |
 | [RenderScenePlaylistEntry](src/n64/drafts/playlistentry.c)                            | `0x800d982c` | 90.30%              | 1796           | 1788           | No          |
 | [RenderScenePlaylistPresentation](src/n64/drafts/playlistrender.c)                    | `0x800d9f30` | 95.62%              | 1932           | 1936           | No          |
 | [UpdateScenePlaylistSpatialSoundParameters](src/n64/drafts/playlistsound.c)           | `0x800da73c` | 91.23%              | 1980           | 1968           | No          |

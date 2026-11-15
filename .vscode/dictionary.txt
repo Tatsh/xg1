@@ -33,6 +33,7 @@ animationlighting
 animationmodel
 animationorientation
 animationposition
+animationreset
 animationslotassign
 animationslotrelease
 animationstateadvance
@@ -1110,6 +1111,7 @@ unmodelled
 unnormalised
 unrecovered
 unstarted
+vectorcross
 vectorcrossfallback
 vectordouble
 vectorfieldnext

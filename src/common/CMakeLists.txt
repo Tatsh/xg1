@@ -41,6 +41,7 @@ add_subdirectory(drafts)
 xg1_add_sn64_sources(xg1_common affinepoint.c animationinit.c animationposition.c lzhufrebuild.c
   floatapproach.c
   vectorcrossfallback.c
+  vectorcross3.c
   vectornormalize.c pointoscillatorinit.c scaledeuler.c)
 xg1_add_sn64_sources(xg1_common matrixrotate.c FUNCTIONS
   BuildXRotationMatrixDegrees

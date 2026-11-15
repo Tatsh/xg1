@@ -62,7 +62,20 @@ void CrossProductWithXAxisFallback(f32 left[3], f32 right[3], f32 result[3]);
  */
 extern const f32 g_flDegenerateCrossProductX;
 
-/** @ghidraAddress USA: 0x800f754c */
+/**
+ * Calculate the double-precision cross product of two three-component vectors.
+ * @param ax First vector X component.
+ * @param ay First vector Y component.
+ * @param az First vector Z component.
+ * @param bx Second vector X component.
+ * @param by Second vector Y component.
+ * @param bz Second vector Z component.
+ * @param outX Writable result X component.
+ * @param outY Writable result Y component.
+ * @param outZ Writable result Z component.
+ * @pre Output pointers are valid.
+ * @ghidraAddress USA: 0x800f754c
+ */
 void CalculateCrossProduct3(
     f64 ax, f64 ay, f64 az, f64 bx, f64 by, f64 bz, f64 *outX, f64 *outY, f64 *outZ);
 
