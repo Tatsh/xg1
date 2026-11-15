@@ -1362,6 +1362,9 @@
     "__osGetSR_800762DC": "0x800762dc",
     "__osSetSR_800762E8": "0x800762e8"
   },
+  "src/n64/monitorstreamwrite.c": {
+    "WriteCartridgeMonitorStream": "0x8007604c"
+  },
   "src/n64/monitortransfer.c": {
     "TransferCartridgeMonitorMemory": "0x80075704"
   },

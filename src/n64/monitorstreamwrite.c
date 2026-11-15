@@ -23,7 +23,8 @@ u32 WriteCartridgeMonitorStream(s32 file, const void *data, u32 size) {
         WriteRamBufferThroughPiWords((volatile u8 *)MONITOR_STREAM_WINDOW, data, chunk);
         written = SubmitCartridgeMonitorHostRequest(MONITOR_STREAM_WRITE_REQUEST, file, chunk, 0);
         if (written == 0) {
-            break;
+            __osRestoreInt_80075108(interruptState);
+            return total;
         }
         data = (const u8 *)data + written;
         size -= written;

@@ -372,6 +372,7 @@ xg1_add_sn64_sources(xg1_n64
   presentationload.c
   vehicleselectionrender.c
   menuinput.c
+  monitorstreamwrite.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS
