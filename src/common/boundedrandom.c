@@ -9,8 +9,8 @@ enum {
 };
 
 s16 GenerateBoundedGameRandom(s16 limit) {
-    volatile u16 *xorState = &g_wBoundedRandomXorState;
-    volatile u16 *addState = &g_wBoundedRandomAddState;
+    u16 *xorState = &g_wBoundedRandomXorState;
+    u16 *addState = &g_wBoundedRandomAddState;
     s32 xorValue = *xorState;
     s32 addValue = *addState;
     s32 nextAddValue;
@@ -26,8 +26,6 @@ s16 GenerateBoundedGameRandom(s16 limit) {
     *xorState = shifted;
     *addState = (u16)nextAddValue >> 1;
     *xorState = rotated;
-    /* shortcut: target GCC emits the expected signed shift; use unsigned rotation when matching
-     * allows it. */
     *addState = ((u16)nextAddValue >> 1) | (nextAddValue << BOUNDED_RANDOM_HALF_TURN_BITS);
     return result;
 }
