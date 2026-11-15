@@ -24,8 +24,9 @@ Read the applicable `.claude/rules/` files. Reconstruction changes must follow
 - Review comments, documentation, and strings directly against the prose rules.
 - Run `yarn format` and `yarn qa` directly. Fix failures before committing.
 - For source, header, compiler-option, or symbol changes, run the relevant cross build and
-  `.sbclaude-venv/bin/python tools/match.py`.
-- For matching-tool changes, run `.sbclaude-venv/bin/python -m unittest discover -s tests`.
+  `.sbclaude-venv/bin/python .wiswa-ci/match.py`.
+- For matching-tool changes, run the affected matching command against the reference ROM and
+  inspect its output in `.wiswa-ci/`.
 - Update `CHANGELOG.md` for user-facing behaviour, CLI, public API, or installation changes.
   Skip changelog changes for instructions, CI configuration, documentation, formatting, and
   internal refactors without behaviour changes.

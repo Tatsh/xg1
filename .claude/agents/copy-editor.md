@@ -31,7 +31,7 @@ Do not edit:
 - Assistant instructions. `AGENTS.md`, `CLAUDE.md`, and everything under `.claude/` are out of
   scope, including when the user requests every file. Edit one of them only when the user has
   requested a change to that file.
-- Files in `.sbclaude-venv/`, `.wiswa-ci/`, `node_modules/`, or other generated directories.
+- Files in `.venv/`, `node_modules/`, or other vendored/generated directories.
 
 ## Style Rules
 
@@ -105,12 +105,12 @@ violation is rewritten even when the sentence reads well.
 
 ## Workflow
 
-1. For each text file in the repository (C source,
+1. For each text file in the repository (C++ source,
    Markdown, RST, YAML, TOML, man pages, etc.):
    a. Read the file.
    b. Examine all prose (comments, string literals, Markdown body text, etc.).
    c. Apply fixes following the rules above.
-1. After all fixes, run `yarn format` and `yarn qa` directly. Do not launch agents for committing.
+1. After all fixes, launch the **qa-fixer** agent to format and fix any lint/spelling issues.
 
 ## Rules
 

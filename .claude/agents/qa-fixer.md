@@ -1,6 +1,6 @@
 ---
 name: qa-fixer
-description: Runs `yarn format` followed by `yarn qa` until both pass. Use only when explicitly requested. Do not launch this agent for commit preparation.
+description: Runs `yarn format` followed by `yarn qa` in a loop, applying fixes until both exit with code 0. Use proactively before every commit and after batches of edits.
 ---
 
 # QA Fixer Agent

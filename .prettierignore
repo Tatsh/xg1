@@ -3,7 +3,6 @@
 *.lock
 *.log
 *.min.js
-*.mm
 *.n64
 *.tsbuildinfo
 *.v64
@@ -31,7 +30,6 @@
 /.claude/standing-instructions.md
 /.claude/statusline-quota-cache.sh
 /.claude/stop-failure-events.jsonl
-/.claude/worktrees/
 /.gitconfig
 /.gitmodules
 /.idea
@@ -44,10 +42,8 @@
 /.yarn/install-state.gz
 /.zprofile
 /.zshrc
-/3rdparty/
 /CMakeUserPresets.json
 /HANDOFF.md
-/asm/
 /build/
 /dist/
 /session-recover.yaml

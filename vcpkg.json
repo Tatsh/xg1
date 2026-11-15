@@ -1,0 +1,14 @@
+{
+  "dependencies": [
+
+  ],
+  "description": "Reconstructed source of Extreme-G for Nintendo 64.",
+  "documentation": "https://probe.readthedocs.org",
+  "homepage": "https://tatsh.github.io/probe/",
+  "license": "MIT",
+  "maintainers": [
+    "Andrew Udvare <audvare@gmail.com>"
+  ],
+  "name": "probe",
+  "version": "0.0.0"
+}

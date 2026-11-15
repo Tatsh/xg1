@@ -1,40 +1,45 @@
 # Agents and AI guidance
 
-Read [.claude/rules/general.md](.claude/rules/general.md) in full before editing repository files,
-then every other rule relevant to the changed paths. Read an applicable agent or skill before
-following its workflow. Use the same rules with every assistant.
+All agent definitions, skills, and project rules live under **`.claude/`**. Use that tree whether you
+use Claude Code, Cursor, GitHub Copilot, or another assistant: open or reference the files directly,
+and use each product's own mechanics for attaching repo context where needed.
 
-Read [.claude/rules/reconstruction.md](.claude/rules/reconstruction.md) before any source,
-ROM, Ghidra, disassembly, or matching-tool work. Apply it throughout the task.
+- **Hard prerequisite before any repository edit:** Read [.claude/rules/general.md](.claude/rules/general.md)
+  in full (including _Before editing repository files_), then every other relevant
+  `.claude/rules/*.md` for the paths you will change, and any applicable `.claude/agents/*.md` or
+  `.claude/skills/*/SKILL.md` (for example when the task follows CI, regen, or another named
+  workflow, or the user names an agent or skill). Do this **before** creating, modifying, or deleting
+  tracked files.
+- If the user is only adding instructions for the assistant, **do not edit the repository** unless
+  they ask for a concrete change.
 
-## Rules
+## Rules (`.claude/rules/`)
 
-| File                                              | Scope                                      |
-| ------------------------------------------------- | ------------------------------------------ |
-| [general](.claude/rules/general.md)               | Project-wide conventions                   |
-| [reconstruction](.claude/rules/reconstruction.md) | Binary evidence, types, and reconstruction |
-| [comments](.claude/rules/comments.md)             | Source comments                            |
-| [json-yaml](.claude/rules/json-yaml.md)           | JSON and YAML                              |
-| [toml-ini](.claude/rules/toml-ini.md)             | TOML and INI                               |
-| [markdown](.claude/rules/markdown.md)             | Markdown                                   |
-| [prose](.claude/rules/prose.md)                   | Documentation and prose                    |
+| File                                    | Scope                                                |
+| --------------------------------------- | ---------------------------------------------------- |
+| [general](.claude/rules/general.md)     | Project-wide conventions                             |
+| [json-yaml](.claude/rules/json-yaml.md) | JSON and YAML files                                  |
+| [toml-ini](.claude/rules/toml-ini.md)   | TOML and INI files                                   |
+| [markdown](.claude/rules/markdown.md)   | Markdown files                                       |
+| [prose](.claude/rules/prose.md)         | Prose in Markdown, comments, docstrings, and strings |
+| [cpp](.claude/rules/cpp.md)             | C++/Qt (`**/*.cc`, `**/*.cpp`, `**/*.h`)             |
 
-## Agents and skills
+## Skills (`.claude/skills/`)
 
-Run commit preparation in the current agent. Do not launch agents for commits. Keep pre-commit
-hooks enabled and follow [the commit skill](.claude/skills/ci/SKILL.md).
+Skills are folders with a `SKILL.md` file (for example [ci](.claude/skills/ci/SKILL.md) or
+[make-release](.claude/skills/make-release/SKILL.md) when present). The `make-release` skill drives
+the changelog, version bump, and push. The
+[prose-lint](.claude/skills/prose-lint/SKILL.md) skill audits prose against
+[.claude/rules/prose.md](.claude/rules/prose.md) and applies the fixes.
 
-- [qa-fixer](.claude/agents/qa-fixer.md) runs formatting and QA.
-- [markdownlint-fixer](.claude/agents/markdownlint-fixer.md) fixes Markdown lint errors.
-- [copy-editor](.claude/agents/copy-editor.md) reviews prose.
-- [workflow-shellcheck](.claude/agents/workflow-shellcheck.md) checks workflow shell commands.
-- [prose-lint](.claude/skills/prose-lint/SKILL.md) audits prose against the prose rules.
-- [ci](.claude/skills/ci/SKILL.md) defines commit scope, messages, checks, and signing.
+## Agents (`.claude/agents/`)
 
-## Ghidra access
-
-Only access `extreme-g.extended.z64` through `http://127.0.0.1:8090`. Specify
-`program=extreme-g.extended.z64` on every program query. Never rely on the active program.
-Correct verified names, types, and function boundaries in Ghidra as reconstruction proceeds.
-Never request or use decompiler output. Do not access Extreme-G 2 or PC binaries.
-Commit verified increments frequently.
+| Agent                                                      | Purpose                                                     |
+| ---------------------------------------------------------- | ----------------------------------------------------------- |
+| [markdownlint-fixer](.claude/agents/markdownlint-fixer.md) | Fix markdownlint-cli2 issues.                               |
+| [qa-fixer](.claude/agents/qa-fixer.md)                     | Run `yarn format` and `yarn qa` until clean.                |
+| [badge-sync](.claude/agents/badge-sync.md)                 | Sync `docs/badges.rst` with `README.md`.                    |
+| [changelog](.claude/agents/changelog.md)                   | Update CHANGELOG.md with entries since last release.        |
+| [copy-editor](.claude/agents/copy-editor.md)               | Fix prose style, grammar, and spelling in comments/strings. |
+| [regen](.claude/agents/regen.md)                           | Run Wiswa, post-process, verify, and commit.                |
+| [wiswa-sync](.claude/agents/wiswa-sync.md)                 | Reflect managed file changes back to `.wiswa.jsonnet`.      |

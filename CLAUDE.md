@@ -1,6 +1,7 @@
-# Extreme-G 1
+# Probe Memory
 
-Read [README.md](README.md), [AGENTS.md](AGENTS.md), and the applicable `.claude/` rules before
-editing repository files. Start with [.claude/rules/general.md](.claude/rules/general.md).
-Read [.claude/rules/reconstruction.md](.claude/rules/reconstruction.md) before reconstruction,
-Ghidra, or matching-tool work.
+See @README.md for an overview of this project.
+
+**Claude Code:** read this file, then [AGENTS.md](AGENTS.md), then `.claude/**` (rules, agents,
+skills) **before any repository edit**, in the order and depth described in AGENTS.md (start with
+[.claude/rules/general.md](.claude/rules/general.md)).

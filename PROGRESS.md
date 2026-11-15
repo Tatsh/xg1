@@ -7,7 +7,7 @@ addresses. Relocations and register differences are never masked. Routines witho
 exact matches contribute zero verified bytes.
 
 Implemented functions include exact matches and partial C drafts listed in
-`tools/drafts.json`. Drafts remain unfinished and contribute only to implementation
+`.wiswa-ci/drafts.json`. Drafts remain unfinished and contribute only to implementation
 counts, never exact-match totals or verified code bytes.
 
 Counts cover the current function inventory, including SDK routines. The inventory does

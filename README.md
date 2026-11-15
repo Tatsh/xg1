@@ -1,26 +1,39 @@
 # Extreme-G 1 source reconstruction
 
+<!-- WISWA-GENERATED-README:START -->
+
+[![C++](https://img.shields.io/badge/C++-00599C?logo=c%2B%2B)](https://isocpp.org)
+[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
+[![CMake](https://img.shields.io/badge/CMake-6E6E6E?logo=cmake)](https://cmake.org/)
+[![Prettier](https://img.shields.io/badge/Prettier-black?logo=prettier)](https://prettier.io/)
+
+[![@Tatsh](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fpublic.api.bsky.app%2Fxrpc%2Fapp.bsky.actor.getProfile%2F%3Factor=did%3Aplc%3Auq42idtvuccnmtl57nsucz72&query=%24.followersCount&label=Follow+%40Tatsh&logo=bluesky&style=social)](https://bsky.app/profile/Tatsh.bsky.social)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Tatsh-black?logo=buymeacoffee)](https://buymeacoffee.com/Tatsh)
+[![Libera.Chat](https://img.shields.io/badge/Libera.Chat-Tatsh-black?logo=liberadotchat)](irc://irc.libera.chat/Tatsh)
+[![Mastodon Follow](https://img.shields.io/mastodon/follow/109370961877277568?domain=hostux.social&style=social)](https://hostux.social/@Tatsh)
+[![Patreon](https://img.shields.io/badge/Patreon-Tatsh2-F96854?logo=patreon)](https://www.patreon.com/Tatsh2)
+
+<!-- WISWA-GENERATED-README:STOP -->
+
 Reconstruction workspace for Extreme-G 1 on Nintendo 64. Recovered routines are checked byte for
 byte against the decompressed USA ROM.
 
 ## Layout
 
-| Path                   | Purpose                                         |
-| ---------------------- | ----------------------------------------------- |
-| `src/common/`          | Portable game code shared with future ports     |
-| `src/common/drafts/`   | Partial portable game reconstructions           |
-| `src/n64/`             | Nintendo 64 game and platform code              |
-| `src/n64/drafts/`      | Partial Nintendo 64 game reconstructions        |
-| `src/common/libultra/` | Portable SDK code and headers                   |
-| `src/n64/libultra/`    | Nintendo 64 SDK code and hardware headers       |
-| `cmake/`               | Cross toolchains and build modules              |
-| `tools/common/`        | Shared host-tool code                           |
-| `tools/splat/`         | ROM splitting configuration and symbol maps     |
-| `tests/`               | Host tests and console layout checks            |
-| `3rdparty/`            | Imported dependencies and licences              |
-| `docs/`, `progress/`   | Research documentation and progress reports     |
-| `.claude/`             | Shared assistant rules, agents, and skills      |
-| `.wiswa-ci/`           | Ignored research, toolchains, and scratch files |
+| Path                   | Purpose                                                  |
+| ---------------------- | -------------------------------------------------------- |
+| `src/common/`          | Portable game code shared with future ports              |
+| `src/common/drafts/`   | Partial portable game reconstructions                    |
+| `src/n64/`             | Nintendo 64 game and platform code                       |
+| `src/n64/drafts/`      | Partial Nintendo 64 game reconstructions                 |
+| `src/common/libultra/` | Portable SDK code and headers                            |
+| `src/n64/libultra/`    | Nintendo 64 SDK code and hardware headers                |
+| `cmake/`               | Cross toolchains and build modules                       |
+| `tools/`               | Native C++ ROM build tools                               |
+| `3rdparty/`            | Imported dependencies and licences                       |
+| `docs/`, `progress/`   | Research documentation and progress reports              |
+| `.claude/`             | Shared assistant rules, agents, and skills               |
+| `.wiswa-ci/`           | Matching tools, manifests, toolchains, and scratch files |
 
 ## Development
 
@@ -29,7 +42,7 @@ inside `.sbclaude-venv`.
 
 ```shell
 python3 -m venv .sbclaude-venv
-.sbclaude-venv/bin/python -m pip install -r requirements.txt
+.sbclaude-venv/bin/python -m pip install -r .wiswa-ci/requirements.txt
 export PATH="$PWD/.sbclaude-venv/bin:$PATH"
 export PRE_COMMIT_HOME="$PWD/.wiswa-ci/cache/pre-commit"
 yarn install --immutable
@@ -69,7 +82,7 @@ selected R4300 units use binutils 2.9.5. The installer provides both under `.wis
 See [compiler identification](docs/compiler.md) for evidence, flags, pinned downloads, and limitations.
 See the [assembly audit](docs/assembly.md) for each retained assembly source and its reason.
 
-`tools/setup-sn64.sh` installs pinned SN Systems GCC, ASN64, and object-conversion tools.
+`.wiswa-ci/setup-sn64.sh` installs pinned SN Systems GCC, ASN64, and object-conversion tools.
 The weapon displacement helper and float-to-RSP matrix packer match with SN build `0001` and
 ASN64 2.72. CMake selects this toolchain for their sources; the host preset uses the host compiler.
 ASN64 2.72 reproduces the vehicle preview's eight-byte double-literal alignment.
@@ -81,12 +94,48 @@ The weapon renderer and physics/control drafts use the same compiler profile. Ph
 uses `-ffast-math` to reproduce the original hardware square-root instructions.
 
 ```shell
-./tools/setup-toolchain.sh
-./tools/setup-ido.sh
-./tools/setup-sn64.sh
+./.wiswa-ci/setup-toolchain.sh
+./.wiswa-ci/setup-ido.sh
+./.wiswa-ci/setup-sn64.sh
 cmake --preset n64-us
 cmake --build --preset n64-us
 ```
+
+To build a runnable USA test cartridge, provide the original 8 MiB ROM and the libdragon
+cross-toolchain location:
+
+```shell
+cmake --preset n64-us-libdragon -DXG1_ROM=/path/to/original.z64 -DN64_INST=/path/to/libdragon
+cmake --build --preset n64-us-libdragon --target rom
+```
+
+The preset compiles every exactly matching C routine with libdragon GCC and links it into the
+original address map. Drafts and the assembly sources are not linked, and the original bytes of
+their routines remain. The build writes `build/n64-us-libdragon/xg1-us.z64`, a 16 MiB cartridge.
+
+1. `tools/link-script.cpp` writes the linker script. A routine listed in
+   `tools/symbol_addrs.us.txt` is linked at its original address when the GCC code fits the
+   original size. A larger routine is linked elsewhere, and its original address receives a jump
+   to it. Data with an address in `.wiswa-ci/symbols.ld` or `.wiswa-ci/draft-symbols.ld` is linked
+   at that address. Constants, helper routines, and moved routines go into free space after the
+   routines of the code image. The remainder starts at the original work heap (`0x801a7000`).
+2. Libdragon's MIPS linker links the program. Every symbol without C code resolves to its original
+   address.
+3. `tools/build-rom.cpp` expands the original code image, applies the linked sections, and writes
+   the boot stub and the first code region uncompressed from cartridge offset `0x1000`. The IPL3
+   copies them into RAM with no decompression step. The routine at `0x8004b498` copies the work
+   heap program from the same IPL3 copy into place and moves the start of the heap after it. The
+   game loads its second code region with its own LZHUF loader, and the packer compresses that
+   region again and writes it after the original cartridge data. The packer then writes the
+   CIC-6102 checksum.
+
+GCC 16 sets errno for square roots unless `-fno-math-errno` is given, and `sqrtf` then calls
+itself. The toolchain file selects that flag and the others that prevent GCC from relying on
+behaviour the original compilers did not assume.
+
+Extreme-G measures game time with the CPU counter. A cartridge with different code therefore
+diverges from the original in attract-mode replays and AI lap times, as the original does when an
+emulator changes its cycle count per instruction. Compare cartridges by behaviour, not by frames.
 
 Selected libultra SDK units match IDO 5.3, with per-unit optimisation and architecture options.
 The default SDK options are `-non_shared -G0 -mips2 -O1`. The pinned IDO installer
@@ -114,8 +163,8 @@ Open the prepared XG1 program in Ghidra on port 8089, then capture its loaded co
 with [splat](https://github.com/ethteck/splat) and spimdisasm:
 
 ```shell
-.sbclaude-venv/bin/python tools/reference.py '../Extreme-G (U) [!].z64'
-.sbclaude-venv/bin/python tools/split.py
+.sbclaude-venv/bin/python .wiswa-ci/reference.py '../Extreme-G (U) [!].z64'
+.sbclaude-venv/bin/python .wiswa-ci/split.py
 ```
 
 The capture validates the original ROM hash, bootstrap bytes, and a pinned SHA-256 of the entire
@@ -125,14 +174,13 @@ Generated assembly, binary data, and the linker script go under `.wiswa-ci/splat
 `setup-toolchain.sh` also builds the big-endian MIPS linker from pinned GNU binutils 2.45
 sources into `.wiswa-ci/toolchains/bin/mips-ld`. The linker build requires a host C/C++ compiler,
 GNU Make, curl, tar with XZ support, and sha256sum. To install only the linker, run
-`./tools/setup-linker.sh`. Sources, build output, and temporary files remain under `.wiswa-ci/`.
+`./.wiswa-ci/setup-linker.sh`. Sources, build output, and temporary files remain under `.wiswa-ci/`.
 
 ```shell
-.sbclaude-venv/bin/python tools/match.py
-.sbclaude-venv/bin/python -m unittest discover -s tests
+.sbclaude-venv/bin/python .wiswa-ci/match.py
 ```
 
-`tools/matching.json` maps every reconstructed C function to its original address. The checker
+`.wiswa-ci/matching.json` maps every reconstructed C function to its original address. The checker
 compiles the sources with GCC 2.7.2, SN GCC 2.7.2, or IDO 5.3, resolves external symbols with the
 MIPS linker, and compares all original function bytes. A byte difference, an unknown source,
 an unresolved symbol, or a function crossing the original boundary fails the check.
@@ -142,12 +190,12 @@ Private IDO procedures use compiler ECOFF records from the original CMake object
 must describe every procedure and preserve the compilation unit's original layout. Verification
 checks complete instruction coverage, linked symbol addresses, and every original function byte.
 
-`tools/section-bindings.json` places compiler-generated read-only sections, including local jump
+`.wiswa-ci/section-bindings.json` places compiler-generated read-only sections, including local jump
 tables, at verified ROM addresses and sizes. The checker rejects writable or executable section
 bindings, requires the complete compiled section extent, and compares every linked section byte
 against the reference image as well as every function byte.
 
-`tools/matching-data.json` records addresses and sizes for reconstructed initialised data objects.
+`.wiswa-ci/matching-data.json` records addresses and sizes for reconstructed initialised data objects.
 The same checker links their CMake objects without changing internal section layout and compares
 every object byte, including resolved pointers. Data results go into `data-report.json` separately
 from routine totals. Racer model descriptors and preview scan geometry match all 536 bytes.
@@ -163,10 +211,10 @@ continue with the next largest routine. [Partial drafts](DRAFTS.md) record measu
 separately from exact-match progress.
 
 Drafts are under `src/common/drafts/` or `src/n64/drafts/`, compiled by CMake, and listed in
-`tools/drafts.json`. SDK drafts use the corresponding `libultra/drafts/` directory. Shared game
+`.wiswa-ci/drafts.json`. SDK drafts use the corresponding `libultra/drafts/` directory. Shared game
 and SDK sources compile without Nintendo 64 headers. Rendering, hardware access, and code bound
 to Nintendo 64 state layouts remain under `src/n64/` until portable interfaces are recovered.
-Run `.sbclaude-venv/bin/python tools/draft-score.py` to regenerate their scores and assembly diffs.
+Run `.sbclaude-venv/bin/python .wiswa-ci/draft-score.py` to regenerate their scores and assembly diffs.
 
 Each directory with C sources lists its files in its own `CMakeLists.txt` and builds a static
 library. Parent directories add their children. The `xg1` target builds all directory archives.
@@ -176,7 +224,7 @@ archiving. Host builds use the host compiler for all sources. Per-unit flags rem
 the source directory; the matching tools verify individual compiled objects.
 
 The pinned asm-differ dependency uses its default penalty weights. Draft globals have verified
-addresses in `tools/draft-symbols.ld`; compilation-unit data layout may still be provisional.
+addresses in `.wiswa-ci/draft-symbols.ld`; compilation-unit data layout may still be provisional.
 
 ## Progress reports
 
@@ -199,11 +247,11 @@ other scratch files remain ignored.
 The pinned [n64split sources](https://github.com/queueRAM/sm64tools) build locally with Capstone
 4.0.2, libyaml 0.2.5, and pinned stb headers. A host C compiler, CMake, Make, and zlib
 development headers are required. Downloads, dependencies, and executables remain under
-`.wiswa-ci/`; source archives are checked against `tools/n64split.sha256` before extraction.
+`.wiswa-ci/`; source archives are checked against `.wiswa-ci/n64split.sha256` before extraction.
 
 ```shell
-./tools/setup-n64split.sh
-.wiswa-ci/toolchains/bin/n64split -c tools/n64split/us.yaml -o .wiswa-ci/n64split-output '../Extreme-G (U) [!].z64'
+./.wiswa-ci/setup-n64split.sh
+.wiswa-ci/toolchains/bin/n64split -c .wiswa-ci/n64split/us.yaml -o .wiswa-ci/n64split-output '../Extreme-G (U) [!].z64'
 ```
 
 The configuration separates the original ROM header, IPL3, bootstrap assembly, and remaining

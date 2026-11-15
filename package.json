@@ -1,4 +1,9 @@
 {
+  "_wiswa": {
+    "commandLine": "wiswa -d",
+    "lastRun": "2026-11-15T13:20:25Z",
+    "version": "c4e430e-dirty"
+  },
   "contributors": ["Andrew Udvare <audvare@gmail.com>"],
   "cspell": {
     "cache": {
@@ -41,10 +46,10 @@
     ],
     "useGitignore": true
   },
-  "description": "Reconstructed source of Extreme-G 1 for Nintendo 64.",
+  "description": "Reconstructed source of Extreme-G for Nintendo 64.",
   "devDependencies": {
     "@prettier/plugin-xml": "^3.4.2",
-    "cspell": "^10.4.0",
+    "cspell": "^10.4.1",
     "markdownlint-cli2": "^0.24.0",
     "prettier": "^3.9.10",
     "prettier-plugin-ini": "^1.3.0",
@@ -75,7 +80,7 @@
     "noBanner": true,
     "showFound": true
   },
-  "name": "xg1-src",
+  "name": "probe",
   "packageManager": "yarn@4.18.1",
   "prettier": {
     "endOfLine": "lf",
@@ -112,10 +117,10 @@
   },
   "scripts": {
     "build": "cmake --preset default && cmake --build --preset default",
-    "check-formatting": "git ls-files --cached --others --exclude-standard -z -- 'src/*.c' 'src/*.cpp' 'src/*.h' 'tests/*.c' 'tests/*.cpp' 'tests/*.h' 'tools/*.c' 'tools/*.cpp' 'tools/*.h' | xargs -0 -r clang-format --dry-run --Werror && prettier --check . && markdownlint-cli2 --config package.json --configPointer /markdownlint-cli2",
+    "check-formatting": "git ls-files --cached --others --exclude-standard -z -- 'src/common/*.c' 'src/common/*.h' 'src/common/drafts/*.c' 'src/common/drafts/*.h' 'src/common/libultra/drafts/gu/*.c' 'src/common/libultra/drafts/libc/*.c' 'src/common/libultra/gu/*.c' 'src/common/libultra/include/*.h' 'src/common/libultra/libc/*.c' 'src/n64/*.c' 'src/n64/*.h' 'src/n64/drafts/*.c' 'src/n64/drafts/*.h' 'src/n64/libultra/audio/*.c' 'src/n64/libultra/audio/*.h' 'src/n64/libultra/drafts/audio/*.c' 'src/n64/libultra/drafts/audio/*.h' 'src/n64/libultra/drafts/gu/*.c' 'src/n64/libultra/drafts/libc/*.c' 'src/n64/libultra/drafts/libc/*.h' 'src/n64/libultra/drafts/os/*.c' 'src/n64/libultra/drafts/vi/*.c' 'src/n64/libultra/gu/*.c' 'src/n64/libultra/include/*.h' 'src/n64/libultra/io/*.c' 'src/n64/libultra/io/*.h' 'src/n64/libultra/libc/*.c' 'src/n64/libultra/os/*.c' 'src/n64/libultra/vi/*.c' 'tools/*.cpp' | xargs -0 -r clang-format --dry-run --Werror && prettier --check . && markdownlint-cli2 --config package.json --configPointer /markdownlint-cli2",
     "check-spelling": "cspell --no-progress .",
     "dict:update": "rm -f .vscode/dictionary.txt && cspell lint --no-progress --no-summary --unique --words-only | LC_ALL=C tr '[:upper:]' '[:lower:]' | LC_ALL=C sort -u > .vscode/dictionary.txt",
-    "format": "git ls-files --cached --others --exclude-standard -z -- 'src/*.c' 'src/*.cpp' 'src/*.h' 'tests/*.c' 'tests/*.cpp' 'tests/*.h' 'tools/*.c' 'tools/*.cpp' 'tools/*.h' | xargs -0 -r clang-format -i && prettier --write . && markdownlint-cli2 --config package.json --configPointer /markdownlint-cli2 --fix",
+    "format": "git ls-files --cached --others --exclude-standard -z -- 'src/common/*.c' 'src/common/*.h' 'src/common/drafts/*.c' 'src/common/drafts/*.h' 'src/common/libultra/drafts/gu/*.c' 'src/common/libultra/drafts/libc/*.c' 'src/common/libultra/gu/*.c' 'src/common/libultra/include/*.h' 'src/common/libultra/libc/*.c' 'src/n64/*.c' 'src/n64/*.h' 'src/n64/drafts/*.c' 'src/n64/drafts/*.h' 'src/n64/libultra/audio/*.c' 'src/n64/libultra/audio/*.h' 'src/n64/libultra/drafts/audio/*.c' 'src/n64/libultra/drafts/audio/*.h' 'src/n64/libultra/drafts/gu/*.c' 'src/n64/libultra/drafts/libc/*.c' 'src/n64/libultra/drafts/libc/*.h' 'src/n64/libultra/drafts/os/*.c' 'src/n64/libultra/drafts/vi/*.c' 'src/n64/libultra/gu/*.c' 'src/n64/libultra/include/*.h' 'src/n64/libultra/io/*.c' 'src/n64/libultra/io/*.h' 'src/n64/libultra/libc/*.c' 'src/n64/libultra/os/*.c' 'src/n64/libultra/vi/*.c' 'tools/*.cpp' | xargs -0 -r clang-format -i && prettier --write . && markdownlint-cli2 --config package.json --configPointer /markdownlint-cli2 --fix",
     "qa": "yarn check-spelling && yarn check-formatting"
   },
   "version": "0.0.0"

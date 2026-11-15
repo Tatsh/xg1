@@ -19,7 +19,7 @@ largest routine to the smallest; partial progress is not completion of the game.
   code bytes from its file offsets. The complete captured image is `.wiswa-ci/reference/ram.bin`,
   spanning `0x8004b400` through `0x801539b7`. Bytes after that range are loader padding.
 - Validate captures with the original ROM hash and the pinned decompressed-image SHA-256 in
-  `tools/reference.py`. Never change reference bytes or hashes to make reconstructed code pass.
+  `.wiswa-ci/reference.py`. Never change reference bytes or hashes to make reconstructed code pass.
 
 ## Disassembly only
 
@@ -43,9 +43,9 @@ largest routine to the smallest; partial progress is not completion of the game.
   Otherwise, commit the partial draft and move to the next largest routine. Record the remaining
   differences so the exact match can be finished later.
 - Keep partial C under `src/common/drafts/` or `src/n64/drafts/` and list it in
-  `tools/drafts.json`. SDK drafts belong under the corresponding `libultra/drafts/` directory.
+  `.wiswa-ci/drafts.json`. SDK drafts belong under the corresponding `libultra/drafts/` directory.
   Compile drafts with CMake
-  and measure them with `tools/draft-score.py`, using the pinned asm-differ defaults. Do not change
+  and measure them with `.wiswa-ci/draft-score.py`, using the pinned asm-differ defaults. Do not change
   penalty weights or omit instructions to reach the threshold. Assembly similarity is not exact
   byte equality, and drafts never count towards exact-match totals.
 - Correct verified function names, signatures, structures, globals, and boundaries in the XG1
@@ -60,6 +60,11 @@ largest routine to the smallest; partial progress is not completion of the game.
 - Record the evidence for corrections in `.wiswa-ci/`, save the Ghidra program
   after each verified batch, and refresh the inventory when names or boundaries change.
 - Never modify ROM or instruction bytes to compensate for a reconstruction mismatch.
+- Build test cartridges from the original USA ROM with the native unpacker, libdragon's MIPS
+  linker, and cartridge packer. The generated extended ROM is a build artifact, not the input.
+  Report exactly which linked code enters the cartridge; the current target links only the boot
+  entry and cache routine and retains the original compressed payloads. A byte-identical test
+  cartridge does not establish that the rest of the C reconstruction runs.
 
 ## Source and layout
 
@@ -123,10 +128,10 @@ largest routine to the smallest; partial progress is not completion of the game.
   modern dependency flags; this preset uses Unix Makefiles and CMake's dependency scanner.
 - Preserve per-unit assembler options. Current game units use `-Wa,-g`; the recovered audio
   accessors need `-Wa,-O2`. Verify generated delay slots rather than generalising from one unit.
-- Add exact C sources and reconstructed functions to `tools/matching.json`, and partial sources to
-  `tools/drafts.json`. Keep both manifests disjoint. Add independently
-  verified external data addresses to `tools/symbols.ld` when needed.
-- Run `.sbclaude-venv/bin/python tools/match.py`. It checks the actual CMake-built objects after
+- Add exact C sources and reconstructed functions to `.wiswa-ci/matching.json`, and partial
+  sources to `.wiswa-ci/drafts.json`. Keep both manifests disjoint. Add independently
+  verified external data addresses to `.wiswa-ci/symbols.ld` when needed.
+- Run `.sbclaude-venv/bin/python .wiswa-ci/match.py`. It checks the actual CMake-built objects after
   linking external references, compares every original function byte, and rejects boundary errors.
 - Do not mask relocations, omit differing instructions, patch compiled bytes, weaken checks, or
   alter expected data to report a match. Resolve relocations against verified symbol addresses.
@@ -138,7 +143,8 @@ largest routine to the smallest; partial progress is not completion of the game.
 
 - Use the repository's `.sbclaude-venv` for every Python command. Use `.wiswa-ci/` for research,
   generated assembly, toolchains, caches, test output, and temporary files.
-- Run `.sbclaude-venv/bin/python -m unittest discover -s tests` after matching-tool changes.
+- Run the affected matching command against the reference ROM after matching-tool changes and
+  inspect its output in `.wiswa-ci/`.
 - Run `yarn format` and `yarn qa` after repository edits. Run the relevant cross build and exact
   byte comparisons after source, header, compiler-option, or symbol changes.
 - Regenerate `PROGRESS.md` and its detailed tables every commit with
