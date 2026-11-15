@@ -60,7 +60,8 @@ function(xg1_add_sn64_sources target)
     target_compile_options(${object_target} PRIVATE -mcpu=4000 -fforce-addr)
     set_property(TARGET ${object_target} PROPERTY C_COMPILER_LAUNCHER "${launcher}")
     set_property(SOURCE ${SN64_UNPARSED_ARGUMENTS} APPEND PROPERTY OBJECT_DEPENDS
-      "${PROJECT_SOURCE_DIR}/.wiswa-ci/sn64.py")
+      "${PROJECT_SOURCE_DIR}/.wiswa-ci/sn64.py"
+      "${PROJECT_SOURCE_DIR}/.wiswa-ci/section-alignment.py")
   endif()
   target_sources(${target} PRIVATE $<TARGET_OBJECTS:${object_target}>)
   set_property(TARGET ${target} PROPERTY LINKER_LANGUAGE C)
