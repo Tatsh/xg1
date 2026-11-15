@@ -197,6 +197,7 @@ diagonalbarwipe
 dialog
 dialogs
 directionalquad
+divremi
 dmaproc
 dmaread
 dmawrite

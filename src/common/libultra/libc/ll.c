@@ -28,6 +28,11 @@ s64 __ll_mul(s64 first, s64 second) {
     return (u64)first * (u64)second;
 }
 
+void __ull_divremi(u64 *quotient, u64 *remainder, u64 dividend, u16 divisor) {
+    *quotient = dividend / divisor;
+    *remainder = dividend % divisor;
+}
+
 s64 __ll_mod(s64 value, s64 divisor) {
     s64 remainder = value % divisor;
 

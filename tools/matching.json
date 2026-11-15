@@ -62,6 +62,7 @@
     "__ll_rem": "0x80091e90",
     "__ll_rshift": "0x80092054",
     "__ull_div": "0x80091e28",
+    "__ull_divremi": "0x80091f58",
     "__ull_rem": "0x80091dec",
     "__ull_rshift": "0x80091dc0"
   },

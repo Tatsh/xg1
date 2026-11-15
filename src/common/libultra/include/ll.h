@@ -65,6 +65,18 @@ s64 __ll_div(s64 value, s64 divisor);
  */
 s64 __ll_mul(s64 first, s64 second);
 
+/** Divide an unsigned 64-bit dividend by a 16-bit divisor and store both results.
+ * The original IDO code sign-extends the halfword before unsigned division; callers must
+ * supply a divisor below 0x8000 to obtain ordinary unsigned-16-bit arithmetic.
+ * @param quotient Writable 64-bit quotient destination.
+ * @param remainder Writable 64-bit remainder destination.
+ * @param dividend Unsigned 64-bit dividend.
+ * @param divisor Nonzero 16-bit divisor, with the original IDO sign-extension behaviour.
+ * @pre Both destinations are valid; a zero divisor traps in the native runtime.
+ * @ghidraAddress USA: 0x80091f58
+ */
+void __ull_divremi(u64 *quotient, u64 *remainder, u64 dividend, u16 divisor);
+
 /** Compute a signed remainder whose nonzero result has the divisor's sign.
  * Adjust a truncating remainder by the divisor when their signs differ.
  * @param value Signed dividend.
