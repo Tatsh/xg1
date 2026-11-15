@@ -51,9 +51,8 @@ void SeekSceneAnimationFrame(SceneAnimationState *state, s32 frame, s32 rebuildS
         } else if (frame == 0) {
             previousFrame = (u32)-1;
             goto setFrame;
-        } else {
-            frameCount = state->frameCount;
         }
+        frameCount = state->frameCount;
         previousFrame = frameCount - 1 < (u32)frame ? frameCount - 2 : frame - 1;
     setFrame:
         *currentFrame = previousFrame;

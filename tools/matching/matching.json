@@ -175,6 +175,9 @@
   "src/n64/animatedlensflare.c": {
     "RenderAnimatedLensFlareSource": "0x800f8620"
   },
+  "src/n64/animationframeseek.c": {
+    "SeekSceneAnimationFrame": "0x800f6558"
+  },
   "src/n64/animationlighting.c": {
     "ApplySceneAnimationLighting": "0x800f8a84"
   },
