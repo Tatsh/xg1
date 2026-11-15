@@ -152,7 +152,14 @@ void ConfigureSplitScreenViewports(void);
  * @ghidraAddress USA: 0x801018b8
  */
 s32 LoadCameraFacingSceneBillboard(const RaceMarkerSceneRecordCandidate *record);
-/** @ghidraAddress USA: 0x8005b30c */
+/** Reset continuous sound slots for up to four active collision racers.
+ * Local racers receive their own listener index and enabled engine sound;
+ * other racers receive listener zero and disabled engine sound. Each slot's
+ * engine and wind request flags are cleared.
+ * @pre Collision racer limit and viewport count are initialised. Sound arrays
+ * have at least four entries and are not concurrently updated.
+ * @ghidraAddress USA: 0x8005b30c
+ */
 void InitializeRacerContinuousSoundSlots(void);
 
 #endif

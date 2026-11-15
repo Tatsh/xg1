@@ -127,6 +127,7 @@ contdatacrc
 contgetinit
 contgetquery
 continuoussound
+continuoussoundinit
 contpackrequest
 contramread
 contramwrite

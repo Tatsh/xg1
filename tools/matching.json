@@ -177,6 +177,9 @@
     "UpdateHalfScaleWeaponMount": "0x800d17e8",
     "UpdateVerticallySeparatedWeaponMounts": "0x800d1ac8"
   },
+  "src/n64/continuoussoundinit.c": {
+    "InitializeRacerContinuousSoundSlots": "0x8005b30c"
+  },
   "src/n64/controller.c": {
     "InitializeControllersAndFindConnectedPort": "0x8004e224"
   },
