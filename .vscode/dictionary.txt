@@ -694,6 +694,7 @@ portalwaves
 positionf
 positionindicator
 positiontargetframe
+postracenotification
 postraceresults
 postracesave
 preapproved

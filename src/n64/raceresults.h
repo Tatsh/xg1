@@ -25,6 +25,12 @@ extern u16 g_wResultsResourceHandle;
 /** @ghidraAddress USA: 0x8017ab88 */
 extern s32 g_nRaceResultsSavePromptStage;
 
+/** Clear the pending notification and advance the post-race save prompt stage.
+ * A nonzero Pak dialog result also clears progression, tournament, and progress save requests.
+ * @ghidraAddress USA: 0x800ef604
+ */
+void CompletePostRaceResultsNotification(void);
+
 /** @ghidraAddress USA: 0x800ef5ec */
 void AdvanceRaceResultsSavePromptStage(void);
 

@@ -64,11 +64,4 @@ void BeginControllerPakDialogSession(void *context,
 void BeginControllerPakSaveWrite(
     void *context, void (*complete)(void), s32 port, u32 size, s32 (*exporter)(u8 *destination));
 
-/**
- * Clear the pending notification and advance the post-race save prompt stage.
- * A nonzero Pak dialog result also clears progression, tournament, and progress save requests.
- * @ghidraAddress USA: 0x800ef604
- */
-void CompletePostRaceResultsNotification(void);
-
 #endif

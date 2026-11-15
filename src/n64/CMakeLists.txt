@@ -38,6 +38,7 @@ add_library(xg1_n64 STATIC
   packedgeometry.c
   racerflash.c
   portal.c
+  postracenotification.c
   presentation.c
   raceresults.c
   racerweapon.c
