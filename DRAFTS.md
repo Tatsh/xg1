@@ -75,6 +75,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawTournamentBracketSubtree](src/n64/drafts/bracketsubtree.c)                       | `0x800f3c80` | 85.16%              | 1092           | 1064           | No          |
 | [InitializeCartridgeTransferHandshake](src/n64/drafts/cartridgetransferinit.c)        | `0x800758b4` | 96.15%              | 364            | 364            | No          |
 | [RenderCenteredViewportMessage](src/n64/drafts/centeredviewportmessage.c)             | `0x800bfd7c` | 93.01%              | 292            | 292            | No          |
+| [SkipCameraSetupHook](src/n64/drafts/camerasetuphook.c)                               | `0x800a2e28` | 50.00%              | 16             | 8              | No          |
 | [UpdateSixRacerChaseFormation](src/n64/drafts/chaseformation.c)                       | `0x800ab8fc` | 92.55%              | 2704           | 2700           | No          |
 | [HandleMenuCyclingChoiceEvent](src/n64/drafts/choicewidget.c)                         | `0x8006fe70` | 90.34%              | 1228           | 1220           | No          |
 | [FindClosestTrackPathNode](src/n64/drafts/closestpathnode.c)                          | `0x8004eaec` | 95.23%              | 264            | 268            | No          |

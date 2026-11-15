@@ -279,6 +279,11 @@
     "function": "DrawTournamentBracketSubtree",
     "rodata_address": "0x8009e9f8"
   },
+  "src/n64/drafts/camerasetuphook.c": {
+    "address": "0x800a2e28",
+    "function": "SkipCameraSetupHook",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/cartridgetransferinit.c": {
     "address": "0x800758b4",
     "function": "InitializeCartridgeTransferHandshake",

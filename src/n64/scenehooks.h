@@ -3,6 +3,12 @@
 
 #include "ultratypes.h"
 
+/** Return without observable state changes.
+ * The routine has no verified callers; its current name is provisional.
+ * @ghidraAddress USA: 0x800a2e28
+ */
+void SkipCameraSetupHook(void);
+
 /** @ghidraAddress USA: 0x800b1988 */
 void SkipTrackCollisionHook(void *object, void *previous);
 

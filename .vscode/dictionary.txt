@@ -102,6 +102,7 @@ busparam
 busses
 bytewideformat
 bzero
+camerasetuphook
 cartridgemonitor
 cartridgetransferinit
 cartrominit
