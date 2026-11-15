@@ -5,6 +5,16 @@
 #include "common/matrix.h"
 #include "gu.h"
 
+/** Unit diagonal value used when building a translation matrix.
+ * @ghidraAddress USA: 0x8004bc5c
+ */
+extern const f32 g_flTranslationMatrixIdentity;
+
+/** Unit homogeneous value used when building a scale matrix.
+ * @ghidraAddress USA: 0x8004bc60
+ */
+extern const f32 g_flScaleMatrixIdentity;
+
 /** Scale of 65536 used before truncating floating-point matrix elements to signed 16.16.
  * @ghidraAddress USA: 0x8004bc74
  */

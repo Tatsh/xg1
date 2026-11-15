@@ -1089,6 +1089,8 @@
     "PackFloatMatrixToRspFixed": "0x80055644"
   },
   "src/n64/matrixtranslate.c": {
+    "BuildScaleMatrix4x4": "0x80054c08",
+    "BuildTranslationMatrixF": "0x80054b18",
     "CopyMatrixWithAddedTranslation": "0x80054b64"
   },
   "src/n64/memory.c": {
