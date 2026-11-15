@@ -205,6 +205,7 @@ diagonalbarwipe
 dialog
 dialogs
 directionalquad
+disableint
 divremi
 dmaproc
 dmaread
@@ -384,6 +385,7 @@ layeredimage
 lcart
 lcounter
 ldblk
+ldcache
 ldflags
 ldiv
 ldtob
@@ -416,6 +418,7 @@ libdragon
 libm
 libultra
 libyaml
+licache
 lindex
 litob
 litparticlecreate
@@ -542,6 +545,7 @@ modelview
 modeselection
 modifyvtx
 modulateia
+monitorcache
 monitorcommands
 monitorexception
 monitorhostcommand
@@ -847,6 +851,7 @@ resourcehandleload
 resourceinit
 respawn
 respawning
+restoreint
 resultnameentry
 resultnotification
 resultnotificationinit

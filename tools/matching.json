@@ -1010,6 +1010,9 @@
   "src/n64/libultra/os/destroythread.c": {
     "osDestroyThread": "0x8007f090"
   },
+  "src/n64/libultra/os/disableint.s": {
+    "__osDisableInt_8007EFB0": "0x8007efb0"
+  },
   "src/n64/libultra/os/exceptasm.s": {
     "__osCleanupThread": "0x8007efa0",
     "__osDispatchThread": "0x8007ee24",
@@ -1055,6 +1058,9 @@
   },
   "src/n64/libultra/os/resetglobalintmask.c": {
     "__osResetGlobalIntMask": "0x80091520"
+  },
+  "src/n64/libultra/os/restoreint.s": {
+    "__osRestoreInt_8007EFD0": "0x8007efd0"
   },
   "src/n64/libultra/os/sendmesg.c": {
     "osSendMesg": "0x8007f690"
@@ -1250,6 +1256,10 @@
   "src/n64/mfsread.c": {
     "BusyWaitIterations": "0x800751ac",
     "ReadMfsCmdReg": "0x80075170"
+  },
+  "src/n64/monitorcache.s": {
+    "InvalidateMonitorInstructionCache": "0x800762c0",
+    "WritebackInvalidateMonitorDataCache": "0x800762a4"
   },
   "src/n64/monitorcommands.c": {
     "ProcessCartridgeMonitorCommands": "0x80075a8c"

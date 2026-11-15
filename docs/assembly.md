@@ -1,6 +1,6 @@
 # Assembly audit
 
-The checked-in N64 build uses twelve assembly source files and two inline breakpoint macros. The
+The checked-in N64 build uses fifteen assembly source files and two inline breakpoint macros. The
 purpose of each use is recorded here so ordinary game and SDK logic stays in C. This audit covers
 source under `src/`; generated disassembly under `.wiswa-ci/` is reference material, not build input.
 
@@ -26,6 +26,11 @@ hazard spacing. C has no standard operation for those instructions.
 `src/n64/bootcache.s` and `src/n64/libultra/os/writebackdcacheall.s` are distinct copies of the
 full data-cache writeback loop. Both use the R4300 `cache` instruction. The boot copy runs before
 the unpacked SDK image is available, so it cannot call that later copy.
+
+`src/n64/libultra/os/disableint.s` and `src/n64/libultra/os/restoreint.s` read and write CP0 Status
+with the original interrupt hazard spacing. `src/n64/monitorcache.s` contains the monitor's two
+indexed cache-flush loops. These operations have no ordinary C equivalents; all four functions
+match their XG1 ROM bytes.
 
 The queue-helper exception is a layout constraint, not proof that their algorithms require assembly.
 A GCC 2.7.2 C probe for `__osPopThread` emits the same four instructions except for one temporary
