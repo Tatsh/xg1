@@ -193,6 +193,7 @@ xg1_add_sn64_sources(xg1_n64
   tournament_results_update.c
   locked_mode_password.c
   combat_effect_list_update.c
+  combateffectallocate.c
   combateffectpoolinit.c
   lockedtrackpassword.c
   textentrykeys.c

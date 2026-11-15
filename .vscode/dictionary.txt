@@ -121,6 +121,7 @@ color
 colored
 colors
 combateffect
+combateffectallocate
 combateffectpoolinit
 combatobjectsound
 compoundmount

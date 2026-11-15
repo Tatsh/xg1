@@ -184,6 +184,9 @@
   "src/n64/combat_effect_list_update.c": {
     "UpdateActiveCombatEffects": "0x800b4b60"
   },
+  "src/n64/combateffectallocate.c": {
+    "AllocateCombatEffectSlot": "0x800b4afc"
+  },
   "src/n64/combateffectpoolinit.c": {
     "InitializeCombatEffectPool": "0x800b4a80"
   },
