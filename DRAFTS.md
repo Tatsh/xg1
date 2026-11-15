@@ -57,7 +57,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RelocatePackedAssetPointers](src/n64/drafts/assetpointerrelocate.c)                  | `0x8004d7a4` | 99.76%              | 336            | 336            | No          |
 | [GetCachedAudioSampleDmaAddress](src/n64/drafts/audiodmacache.c)                      | `0x800585b8` | 91.82%              | 384            | 380            | No          |
 | [BuildNextAudioFrameTask](src/n64/drafts/audioframetask.c)                            | `0x80058f58` | 90.19%              | 536            | 528            | No          |
-| [InitializeGameAudioRuntime](src/n64/drafts/audioinit.c)                              | `0x80058890` | 99.81%              | 1260           | 1260           | No          |
 | [SnapshotRacerAudioMotion](src/n64/drafts/audiosnapshot.c)                            | `0x8005b7d8` | 92.95%              | 596            | 612            | No          |
 | [SubmitAudioFrameAndRecycleDma](src/n64/drafts/audiosubmit.c)                         | `0x80058d7c` | 92.35%              | 476            | 476            | No          |
 | [CreateBallisticRacerProjectile](src/n64/drafts/ballisticcreate.c)                    | `0x800d1c48` | 88.50%              | 1080           | 1068           | No          |
@@ -223,7 +222,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadRacerStartPosition](src/n64/drafts/racer_start_load.c)                           | `0x800a5138` | 84.21%              | 228            | 220            | No          |
 | [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                      | `0x800acca4` | 90.01%              | 6472           | 6508           | No          |
 | [InitializeRacerCamera](src/n64/drafts/racercamerainit.c)                             | `0x8004eca0` | 90.70%              | 400            | 400            | No          |
-| [UpdateRacerImpactAndAreaField](src/n64/drafts/racerimpact.c)                         | `0x800b3b44` | 99.78%              | 2196           | 2196           | No          |
+| [UpdateRacerImpactAndAreaField](src/n64/drafts/racerimpact.c)                         | `0x800b3b44` | 99.89%              | 2196           | 2196           | No          |
 | [InitializeRacerImpactFrame](src/n64/drafts/racerimpactframe.c)                       | `0x800b3694` | 93.72%              | 468            | 468            | No          |
 | [RenderRacerImpactAndAreaField](src/n64/drafts/racerimpactrender.c)                   | `0x800b43d8` | 97.00%              | 1704           | 1688           | No          |
 | [RenderProjectedRacerLabels](src/n64/drafts/racerlabels.c)                            | `0x8006ab30` | 90.68%              | 1620           | 1656           | No          |
@@ -258,7 +257,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [BeginAnimatedResultsRow](src/n64/drafts/resultsrow.c)                                | `0x800eace0` | 99.67%              | 612            | 612            | No          |
 | [EndAnimatedResultsRow](src/n64/drafts/resultsrowend.c)                               | `0x800eaf44` | 91.89%              | 412            | 416            | No          |
 | [UpdateRaceResultsSavePromptSequence](src/n64/drafts/resultssaveprompt.c)             | `0x800e8128` | 99.73%              | 376            | 376            | No          |
-| [UpdatePostRaceResultsScreen](src/n64/drafts/resultsupdate.c)                         | `0x800ea33c` | 99.96%              | 1860           | 1860           | No          |
 | [ReadRomWithDoubleBufferedDma](src/n64/drafts/romdmabuffered.c)                       | `0x80056d74` | 90.00%              | 568            | 568            | No          |
 | [ReadUnalignedRomDmaBlocking](src/n64/drafts/romdmaunaligned.c)                       | `0x8004d1a8` | 99.23%              | 364            | 364            | No          |
 | [UpdateRotatingCollisionBeam](src/n64/drafts/rotatingbeamupdate.c)                    | `0x800fc14c` | 97.61%              | 972            | 960            | No          |
@@ -283,7 +281,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ResolveSegmentThroughTrackCollisionGrid](src/n64/drafts/segmentgrid.c)               | `0x800b054c` | 94.23%              | 960            | 940            | No          |
 | [UpdateVehicleSelectionPanel](src/n64/drafts/selectionpanel.c)                        | `0x800e289c` | 93.72%              | 4780           | 4804           | No          |
 | [ArrangeVehicleSelectionPanels](src/n64/drafts/selectionpanellayout.c)                | `0x800e21f0` | 94.67%              | 724            | 724            | No          |
-| [RenderVehicleSelectionPanel](src/n64/drafts/selectionpanelrender.c)                  | `0x800e6a08` | 99.96%              | 1852           | 1852           | No          |
+| [RenderVehicleSelectionPanel](src/n64/drafts/selectionpanelrender.c)                  | `0x800e6a08` | 100.00%             | 1852           | 1852           | Yes         |
 | [DrawVehicleSelectionStatistics](src/n64/drafts/selectionstats.c)                     | `0x800e5d68` | 94.24%              | 788            | 788            | No          |
 | [RenderStaggeredShockwaveBurst](src/n64/drafts/shockwaveburst.c)                      | `0x800b8424` | 98.09%              | 2316           | 2304           | No          |
 | [CreateStaggeredShockwaveBurst](src/n64/drafts/shockwavecreate.c)                     | `0x800b7d6c` | 96.73%              | 428            | 428            | No          |
@@ -325,7 +323,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [TraverseTrackCollisionGeometry](src/n64/drafts/trackcollisiongeometry.c)             | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
 | [CreateIntermittentTrackFlash](src/n64/drafts/trackflashcreate.c)                     | `0x80100920` | 87.71%              | 332            | 332            | No          |
 | [InterpolateTrackFogAtCamera](src/n64/drafts/trackfog.c)                              | `0x800a2244` | 99.78%              | 1092           | 1092           | No          |
-| [HandleTrackSelectionItem](src/n64/drafts/trackitem.c)                                | `0x800e1bfc` | 99.97%              | 1264           | 1264           | No          |
 | [IntegrateRacerTrackConstrainedMotion](src/n64/drafts/trackmotion.c)                  | `0x800ac38c` | 99.83%              | 2060           | 2060           | No          |
 | [LoadTrackTwelveParticleEmitter](src/n64/drafts/trackparticleload.c)                  | `0x80101d70` | 94.21%              | 560            | 560            | No          |
 | [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                     | `0x800a01d8` | 90.78%              | 2244           | 2260           | No          |
@@ -336,7 +333,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadLinkedTrackPortalPair](src/n64/drafts/trackportalload.c)                         | `0x800d4c34` | 91.57%              | 856            | 860            | No          |
 | [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                      | `0x800dfe94` | 85.68%              | 1332           | 1284           | No          |
 | [InitializeTrackSelectionMenu](src/n64/drafts/trackselectioninit.c)                   | `0x800df730` | 97.27%              | 520            | 516            | No          |
-| [UpdateTrackSelectionMenu](src/n64/drafts/trackselectionupdate.c)                     | `0x800df9bc` | 99.92%              | 1240           | 1240           | No          |
 | [RenderScreenTransitionPattern](src/n64/drafts/transitionpattern.c)                   | `0x800d8660` | 96.45%              | 3936           | 3884           | No          |
 | [UpdateTrackTripwireTrap](src/n64/drafts/tripwire.c)                                  | `0x800d2d5c` | 96.43%              | 2644           | 2628           | No          |
 | [CreateTrackTripwireTrap](src/n64/drafts/tripwirecreate.c)                            | `0x800d2b88` | 95.60%              | 468            | 464            | No          |

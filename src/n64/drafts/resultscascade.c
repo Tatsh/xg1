@@ -1,7 +1,7 @@
 #include "n64/drafts/resultscascade.h"
 
 #include "common/random.h"
-#include "n64/drafts/resultsupdate.h"
+#include "n64/resultsupdate.h"
 
 void UpdateResultsRowFlipCascade(MenuControllerInput *input, s32 active, s32 step, s32 count) {
     s32 i;

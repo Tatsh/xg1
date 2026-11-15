@@ -4,9 +4,9 @@
 #include "io.h"
 #include "modecategory.h"
 #include "n64/drafts/modecategoryitem.h"
+#include "n64/resultsupdate.h"
 #include "racemodeselection.h"
 #include "random.h"
-#include "resultsupdate.h"
 #include "textentry.h"
 
 enum {

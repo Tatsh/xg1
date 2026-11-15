@@ -1,11 +1,11 @@
 #include "n64/trackselectionrender.h"
 
 #include "n64/drafts/trackrecordpreview.h"
-#include "n64/drafts/trackselectionupdate.h"
 #include "n64/libultra/include/gu.h"
 #include "n64/menuquad.h"
 #include "n64/resource.h"
 #include "n64/sprite.h"
+#include "n64/trackselectionupdate.h"
 
 void RenderTrackSelectionMenu(void *context) {
     MenuGraphicsFrame *frame = g_pMenuGraphicsFrame;

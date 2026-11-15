@@ -135,6 +135,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
 endif()
 
 xg1_add_sn64_sources(xg1_n64_drafts
+  selectionpanelrender.c
   animationslotrelease.c
   menulocalizationload.c
   bootunpack.c
@@ -237,7 +238,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   areaexplosionupdate.c
   artworkpanel.c
   artworkwidget.c
-  audioinit.c
   ballisticcreate.c
   ballisticrender.c
   ballisticupdate.c
@@ -366,7 +366,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   resultscell.c
   resultsinit.c
   resultsmodel.c
-  resultsupdate.c
   scaledglyph.c
   sceneemitter.c
   shockwaveburst.c
@@ -389,7 +388,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   segmentcollision.c
   segmentgrid.c
   selectionpanel.c
-  selectionpanelrender.c
   scorepickupupdate.c
   spatialfield.c
   spatialsoundlifecycle.c
@@ -404,8 +402,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   trackcollisiongeometry.c
   trackcategory.c
   workheapreset.c
-  trackitem.c
-  trackselectionupdate.c
   trackselectioninit.c
   scorepickupinit.c
   scorepickupcreate.c

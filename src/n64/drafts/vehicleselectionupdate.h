@@ -2,7 +2,7 @@
 #define XG1_N64_DRAFTS_VEHICLESELECTIONUPDATE_H
 
 #include "n64/drafts/selectionpanel.h"
-#include "n64/drafts/trackselectionupdate.h"
+#include "n64/trackselectionupdate.h"
 
 /** Screen update, transition, and banner parameters. */
 enum {

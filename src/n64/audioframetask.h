@@ -1,7 +1,7 @@
 #ifndef XG1_N64_AUDIOFRAMETASK_H
 #define XG1_N64_AUDIOFRAMETASK_H
 
-#include "n64/drafts/audioinit.h"
+#include "n64/audioinit.h"
 
 /** Signed stereo frame counts for the three rotating output buffers.
  * @ghidraAddress USA: 0x80095cf8

@@ -1,4 +1,4 @@
-#include "audioinit.h"
+#include "n64/audioinit.h"
 
 void alSynNew(ALSynth *synthesizer, ALSynConfig *configuration) {
     ALHeap *heap = configuration->heap;

@@ -1,8 +1,8 @@
 #include "n64/drafts/menufade.h"
 
 #include "n64/drafts/gamesaveread.h"
-#include "n64/drafts/trackselectionupdate.h"
 #include "n64/resource.h"
+#include "n64/trackselectionupdate.h"
 
 void UpdateMenuScreenFadeTransition(void *context) {
     s32 index, selected, executing, currentOrFirst;

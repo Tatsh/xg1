@@ -1,10 +1,9 @@
-#include "n64/drafts/trackitem.h"
+#include "n64/trackitem.h"
 
 #include "n64/libultra/include/io.h"
 
 s32 HandleTrackSelectionItem(MenuEntry *entries, s32 index, s32 event, u32 buttons, void *context) {
     s32 i;
-    MenuEntry *panel;
 
     (void)context;
     switch ((u32)event) {
@@ -52,22 +51,24 @@ s32 HandleTrackSelectionItem(MenuEntry *entries, s32 index, s32 event, u32 butto
                                              entries[index].flags & MENU_ENTRY_SELECTED,
                                              0);
         } else {
-            panel = entries + index;
-            if (g_nExpandedTrackCategory == (u32)panel->value.index / TRACK_CATEGORY_TRACKS) {
-                panel->flags &= ~(MENU_ENTRY_DISABLED | MENU_ENTRY_HIDDEN);
+            if (g_nExpandedTrackCategory ==
+                (u32)entries[index].value.index / TRACK_CATEGORY_TRACKS) {
+                entries[index].flags &= ~(MENU_ENTRY_DISABLED | MENU_ENTRY_HIDDEN);
                 AnimateMenuPanelTransformAndFade(
-                    panel,
+                    &entries[index],
                     TRACK_ITEM_X << TRACK_CATEGORY_FIXED_SHIFT,
-                    ((u32)panel->value.index % TRACK_CATEGORY_TRACKS + 1) * TRACK_ITEM_ROW_STEP
+                    ((u32)entries[index].value.index % TRACK_CATEGORY_TRACKS + 1) *
+                            TRACK_ITEM_ROW_STEP
                         << TRACK_CATEGORY_FIXED_SHIFT,
                     ARTWORK_SCALE_ONE,
                     ARTWORK_OPACITY_MAX,
-                    panel->flags & MENU_ENTRY_SELECTED,
+                    entries[index].flags & MENU_ENTRY_SELECTED,
                     0);
             } else {
-                panel->flags = (panel->flags | MENU_ENTRY_DISABLED) & ~MENU_ENTRY_SELECTED;
+                entries[index].flags =
+                    (entries[index].flags | MENU_ENTRY_DISABLED) & ~MENU_ENTRY_SELECTED;
                 AnimateMenuPanelTransformAndFade(
-                    panel,
+                    &entries[index],
                     -(index & 1) & (TRACK_CATEGORY_SCREEN_WIDTH << TRACK_CATEGORY_FIXED_SHIFT),
                     -((index & 2) != 0) &
                         (TRACK_CATEGORY_SCREEN_HEIGHT << TRACK_CATEGORY_FIXED_SHIFT),
@@ -76,8 +77,8 @@ s32 HandleTrackSelectionItem(MenuEntry *entries, s32 index, s32 event, u32 butto
                     0,
                     0,
                     0);
-                if (!panel->display.opacity) {
-                    panel->flags |= MENU_ENTRY_HIDDEN;
+                if (!entries[index].display.opacity) {
+                    entries[index].flags |= MENU_ENTRY_HIDDEN;
                 }
             }
         }

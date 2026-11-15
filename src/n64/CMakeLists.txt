@@ -354,6 +354,10 @@ xg1_add_sn64_sources(xg1_n64
   teleportpair.c
   trackflashrender.c
   trackinfluencelink.c
+  resultsupdate.c
+  trackitem.c
+  audioinit.c
+  trackselectionupdate.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

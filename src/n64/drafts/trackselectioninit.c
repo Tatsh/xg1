@@ -1,9 +1,9 @@
 #include "n64/trackselectioninit.h"
 
 #include "common/sceneanimation.h"
-#include "n64/drafts/trackselectionupdate.h"
 #include "n64/gamesavestate.h"
 #include "n64/resource.h"
+#include "n64/trackselectionupdate.h"
 
 enum {
     TRACK_SELECTION_LABELED_ITEM_RESOURCE = 23,

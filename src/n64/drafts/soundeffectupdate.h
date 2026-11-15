@@ -2,7 +2,7 @@
 #define XG1_SOUNDEFFECTUPDATE_DRAFT_H
 
 #include "audio.h"
-#include "sound.h"
+#include "n64/sound.h"
 
 enum {
     SOUND_EFFECT_SAMPLE_COUNT = 49,

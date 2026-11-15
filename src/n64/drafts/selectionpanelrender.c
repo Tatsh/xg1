@@ -1,4 +1,4 @@
-#include "selectionpanelrender.h"
+#include "n64/drafts/selectionpanelrender.h"
 
 void RenderVehicleSelectionPanel(VehicleSelectionPanel *panel) {
     s32 centerX;
@@ -46,16 +46,14 @@ void RenderVehicleSelectionPanel(VehicleSelectionPanel *panel) {
         gDPSetTextureLUT(g_pGraphicsCommandWriteCursor++, G_TT_RGBA16);
         if (panel->displayedVehicle >= 0) {
             if (panel->previewOpacity > 0) {
-                scanMode = PREVIEW_SCAN_NONE;
-                if (panel->state != SELECT_PANEL_READY && !panel->controlsOpen) {
-                    if (panel->previewOpacity < SELECTION_OPACITY_MAX) {
-                        scanMode =
-                            panel->displayedVehicle != panel->profile->identity.vehicleIndex ?
-                                PREVIEW_SCAN_POSITIVE_ROTATION :
-                                PREVIEW_SCAN_NEGATIVE_ROTATION;
-                    } else {
-                        scanMode = PREVIEW_SCAN_REPEATING;
-                    }
+                if (panel->state == SELECT_PANEL_READY || panel->controlsOpen) {
+                    scanMode = PREVIEW_SCAN_NONE;
+                } else if (panel->previewOpacity >= SELECTION_OPACITY_MAX) {
+                    scanMode = PREVIEW_SCAN_REPEATING;
+                } else {
+                    scanMode = panel->displayedVehicle != panel->profile->identity.vehicleIndex ?
+                                   PREVIEW_SCAN_POSITIVE_ROTATION :
+                                   PREVIEW_SCAN_NEGATIVE_ROTATION;
                 }
                 RenderVehicleSelectionModelPreview(
                     g_apVehicleSelectionModels[panel->displayedVehicle],

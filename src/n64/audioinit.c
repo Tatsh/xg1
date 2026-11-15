@@ -1,4 +1,4 @@
-#include "n64/drafts/audioinit.h"
+#include "n64/audioinit.h"
 
 #include "memory.h"
 
@@ -86,8 +86,8 @@ void InitializeGameAudioRuntime(void) {
     }
     g_sAudioSynthConfig.maxVVoices = GAME_AUDIO_VIRTUAL_VOICES;
     g_sAudioSynthConfig.maxPVoices = GAME_AUDIO_PHYSICAL_VOICES;
-    g_sAudioSynthConfig.dmaproc = InitializeAudioSampleDmaCache;
     g_sAudioSynthConfig.maxUpdates = GAME_AUDIO_EVENT_COUNT;
+    g_sAudioSynthConfig.dmaproc = InitializeAudioSampleDmaCache;
     g_sAudioSynthConfig.heap = &g_sAudioSampleHeap;
     g_sAudioSynthConfig.fxType = GAME_AUDIO_EFFECT_NONE;
     g_sAudioSynthConfig.params = g_anAudioSynthEffectParameters;

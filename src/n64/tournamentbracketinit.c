@@ -1,8 +1,8 @@
 #include "common/memory.h"
 #include "n64/drafts/tournamentresults.h"
-#include "n64/drafts/trackselectionupdate.h"
 #include "n64/menubackground.h"
 #include "n64/tournamentbracket.h"
+#include "n64/trackselectionupdate.h"
 
 void InitializeTournamentBracketScreen(void) {
     SaveHeapCheckpoint();

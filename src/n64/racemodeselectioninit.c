@@ -1,9 +1,9 @@
 #include "common/memory.h"
 #include "font.h"
 #include "n64/drafts/modeselection.h"
-#include "n64/drafts/trackselectionupdate.h"
 #include "n64/racemodeselection.h"
 #include "n64/trackselection.h"
+#include "n64/trackselectionupdate.h"
 #include "resource.h"
 #include "sceneanimation.h"
 

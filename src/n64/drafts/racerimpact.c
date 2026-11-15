@@ -34,8 +34,8 @@ void UpdateRacerImpactAndAreaField(RacerImpactEffectCandidate *effect, SceneObje
             effect->textureOffsetS = 0;
             effect->primitiveOpacity = 0;
             effect->environmentOpacity = 0;
-            effect->weight = 0;
             effect->fieldSetup = g_adProtectiveRacerFieldSetup;
+            effect->weight = 0;
             break;
         case RACER_FIELD_AREA_DAMAGE:
             initialScale = RACER_AREA_FIELD_INITIAL_SCALE;
@@ -46,8 +46,8 @@ void UpdateRacerImpactAndAreaField(RacerImpactEffectCandidate *effect, SceneObje
             effect->environmentOpacity = RACER_FIELD_OPACITY;
             effect->primitiveOpacity = RACER_FIELD_OPACITY;
             effect->textureOffsetT = 0;
-            effect->textureOffsetS = 0;
             effect->fieldSetup = g_adAreaDamageRacerFieldSetup;
+            effect->textureOffsetS = 0;
             effect->weight = 0;
             break;
         default:

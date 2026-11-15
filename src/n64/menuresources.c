@@ -6,9 +6,7 @@
 #include "n64/drafts/raceconfiguration.h"
 #include "n64/drafts/raceworker.h"
 #include "n64/drafts/resultsmodel.h"
-#include "n64/drafts/resultsupdate.h"
 #include "n64/drafts/tournamentroster.h"
-#include "n64/drafts/trackselectionupdate.h"
 #include "n64/drafts/transitionpattern.h"
 #include "n64/font.h"
 #include "n64/frontendstartup.h"
@@ -16,8 +14,10 @@
 #include "n64/menuquad.h"
 #include "n64/menuworker.h"
 #include "n64/resource.h"
+#include "n64/resultsupdate.h"
 #include "n64/scene.h"
 #include "n64/sceneplaylist.h"
+#include "n64/trackselectionupdate.h"
 
 enum {
     MENU_RESOURCES_WAVE_TABLE = 17,

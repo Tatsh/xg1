@@ -1,6 +1,6 @@
 #include "n64/drafts/musicplayback.h"
 
-#include "n64/drafts/audioinit.h"
+#include "n64/audioinit.h"
 #include "n64/sound.h"
 
 #define MUSIC_VOLUME_MIN(first, second) ((first) <= (second) ? (first) : (second))

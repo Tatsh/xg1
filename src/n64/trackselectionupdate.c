@@ -1,9 +1,8 @@
-#include "n64/drafts/trackselectionupdate.h"
+#include "n64/trackselectionupdate.h"
 
 void UpdateTrackSelectionMenu(MenuControllerInput *input, s32 active) {
     s32 track;
     s32 selected;
-    s32 titleY;
 
     if (g_nTrackSelectionFrame >= TRACK_SELECTION_INPUT_DELAY) {
         selected = UpdateMenuEntryInput(g_adTrackSelectionMenuEntries, input, active);
@@ -51,10 +50,13 @@ void UpdateTrackSelectionMenu(MenuControllerInput *input, s32 active) {
                                     0,
                                     0);
             }
-        } else if (input[g_nFrontendActiveControllerPort].pressedButtons & (CONT_B | CONT_G)) {
-            if (g_pFrontendScreenBeforeTransition == &g_sRaceModeSelectionScreen ||
-                g_pFrontendScreenBeforeTransition == &g_sVehicleSelectionScreen ||
-                g_pFrontendScreenBeforeTransition == &g_sPostRaceResultsScreen) {
+        } else {
+            MenuControllerInput *selectedInput = input + g_nFrontendActiveControllerPort;
+
+            if ((selectedInput->pressedButtons & (CONT_B | CONT_G)) &&
+                (g_pFrontendScreenBeforeTransition == &g_sRaceModeSelectionScreen ||
+                 g_pFrontendScreenBeforeTransition == &g_sVehicleSelectionScreen ||
+                 g_pFrontendScreenBeforeTransition == &g_sPostRaceResultsScreen)) {
                 QueueSoundEffectWithControls(SOUND_EFFECT_MENU_ACCEPT,
                                              1.0f,
                                              TRACK_SELECTION_SOUND_VOLUME,
@@ -113,13 +115,13 @@ void UpdateTrackSelectionMenu(MenuControllerInput *input, s32 active) {
             g_nTrackSelectionOutgoingPreviewTrack = MENU_ENTRY_NOT_FOUND;
         }
     }
-    titleY = (g_nTrackSelectionTitleYFixed16 * TRACK_SELECTION_SMOOTH_WEIGHT +
-              TRACK_SELECTION_TITLE_TARGET_Y) /
-             TRACK_SELECTION_SMOOTH_DIVISOR;
+    track = (g_nTrackSelectionTitleYFixed16 * TRACK_SELECTION_SMOOTH_WEIGHT +
+             TRACK_SELECTION_TITLE_TARGET_Y) /
+            TRACK_SELECTION_SMOOTH_DIVISOR;
     if (TRACK_SELECTION_ABS(g_nTrackSelectionTitleYFixed16 - TRACK_SELECTION_TITLE_TARGET_Y) >=
             TRACK_SELECTION_SNAP_DISTANCE &&
-        g_nTrackSelectionTitleYFixed16 != titleY) {
-        g_nTrackSelectionTitleYFixed16 = titleY;
+        g_nTrackSelectionTitleYFixed16 != track) {
+        g_nTrackSelectionTitleYFixed16 = track;
     } else {
         g_nTrackSelectionTitleYFixed16 = TRACK_SELECTION_TITLE_TARGET_Y;
     }

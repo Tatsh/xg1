@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_AUDIOINIT_H
-#define XG1_N64_DRAFTS_AUDIOINIT_H
+#ifndef XG1_N64_AUDIOINIT_H
+#define XG1_N64_AUDIOINIT_H
 
 #include "n64/drafts/soundeffectupdate.h"
 #include "n64/libultra/include/audioinit.h"

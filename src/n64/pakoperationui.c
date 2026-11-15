@@ -3,8 +3,8 @@
 #include "n64/drafts/gamescheduler.h"
 #include "n64/drafts/menufade.h"
 #include "n64/drafts/pakfilemanager.h"
-#include "n64/drafts/resultsupdate.h"
 #include "n64/nestedpakdialog.h"
+#include "n64/resultsupdate.h"
 
 void UpdateControllerPakOperationUi(void *context) {
     void *focused;

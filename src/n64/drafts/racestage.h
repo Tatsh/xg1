@@ -4,7 +4,7 @@
 #include "n64/drafts/raceconfiguration.h"
 #include "n64/drafts/resultsinit.h"
 #include "n64/drafts/tournamentresults.h"
-#include "n64/drafts/trackselectionupdate.h"
+#include "n64/trackselectionupdate.h"
 
 /** Progression table extents, tournament branch storage, and track-group mapping. */
 enum {

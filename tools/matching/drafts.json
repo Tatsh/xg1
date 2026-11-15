@@ -199,11 +199,6 @@
     "function": "BuildNextAudioFrameTask",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/audioinit.c": {
-    "address": "0x80058890",
-    "function": "InitializeGameAudioRuntime",
-    "rodata_address": "0x8004bce8"
-  },
   "src/n64/drafts/audiosnapshot.c": {
     "address": "0x8005b7d8",
     "function": "SnapshotRacerAudioMotion",
@@ -1204,11 +1199,6 @@
     "function": "UpdateRaceResultsSavePromptSequence",
     "rodata_address": "0x8009e668"
   },
-  "src/n64/drafts/resultsupdate.c": {
-    "address": "0x800ea33c",
-    "function": "UpdatePostRaceResultsScreen",
-    "rodata_address": "0x8009e694"
-  },
   "src/n64/drafts/romdmabuffered.c": {
     "address": "0x80056d74",
     "function": "ReadRomWithDoubleBufferedDma",
@@ -1539,11 +1529,6 @@
     "function": "InterpolateTrackFogAtCamera",
     "rodata_address": "0x8009b9ec"
   },
-  "src/n64/drafts/trackitem.c": {
-    "address": "0x800e1bfc",
-    "function": "HandleTrackSelectionItem",
-    "rodata_address": "0x8009b898"
-  },
   "src/n64/drafts/trackmotion.c": {
     "address": "0x800ac38c",
     "function": "IntegrateRacerTrackConstrainedMotion",
@@ -1593,11 +1578,6 @@
     "address": "0x800df730",
     "function": "InitializeTrackSelectionMenu",
     "rodata_address": "0x8004b400"
-  },
-  "src/n64/drafts/trackselectionupdate.c": {
-    "address": "0x800df9bc",
-    "function": "UpdateTrackSelectionMenu",
-    "rodata_address": "0x8009e270"
   },
   "src/n64/drafts/transitionpattern.c": {
     "address": "0x800d8660",

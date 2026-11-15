@@ -1,6 +1,6 @@
 #include "common/memory.h"
+#include "n64/audioinit.h"
 #include "n64/audiosubmit.h"
-#include "n64/drafts/audioinit.h"
 
 enum { AUDIO_SAMPLE_DMA_INITIAL_BUFFER_COUNT = 47, AUDIO_SAMPLE_DMA_INITIAL_BUFFER_BYTES = 1024 };
 

@@ -1,8 +1,8 @@
 #include "n64/drafts/racerphysics.h"
-#include "n64/drafts/trackselectionupdate.h"
 #include "n64/drafts/vehicleselectionupdate.h"
 #include "n64/progresspassword.h"
 #include "n64/trackselection.h"
+#include "n64/trackselectionupdate.h"
 
 #define TRACK_SELECTION_PASSWORD_FAILURE_PITCH 1.0f
 

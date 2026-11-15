@@ -1,4 +1,4 @@
-#include "n64/drafts/resultsupdate.h"
+#include "n64/resultsupdate.h"
 
 #include "n64/drafts/pakfilemanager.h"
 
@@ -7,6 +7,7 @@ void UpdatePostRaceResultsScreen(MenuControllerInput *input, s32 active) {
     s32 choice;
     s32 difference;
     u32 buttons;
+    MenuControllerInput *selectedInput;
 
     if (g_nRaceResultsSavePromptStage != RESULTS_SAVE_AWAIT_INPUT &&
         g_nRaceResultsSavePromptStage != RESULTS_SAVE_COMPLETE) {
@@ -18,7 +19,8 @@ void UpdatePostRaceResultsScreen(MenuControllerInput *input, s32 active) {
                 RESULTS_OPACITY_MAX :
                 g_nPauseTransitionOpacity + RESULTS_CONFIRM_FADE_IN_STEP;
         if (active) {
-            buttons = input[g_nFrontendActiveControllerPort].pressedButtons;
+            selectedInput = input + g_nFrontendActiveControllerPort;
+            buttons = selectedInput->pressedButtons;
             if (buttons & (MENU_STICK_UP | CONT_UP)) {
                 if (g_nPauseMenuSelection > RESULTS_CONFIRM_CHOICE_YES) {
                     QueueSoundEffectWithControls(RESULTS_NAVIGATE_SOUND,
@@ -168,14 +170,17 @@ void UpdatePostRaceResultsScreen(MenuControllerInput *input, s32 active) {
             RequestMenuScreenTransition(&g_sTrackSelectionScreen, 0);
             break;
         default:
-            if ((!g_nPostRaceCanContinue || g_nPostRaceResultsAnimationPhase) &&
-                (input[g_nFrontendActiveControllerPort].pressedButtons & (CONT_B | CONT_G))) {
-                QueueSoundEffectWithControls(RESULTS_ACCEPT_SOUND,
-                                             1.0f,
-                                             RESULTS_MENU_SOUND_VOLUME,
-                                             RESULTS_SOUND_PAN_CENTER,
-                                             0);
-                g_nPostRacePendingMenuChoice = RESULTS_CHOICE_EXIT;
+            if (!g_nPostRaceCanContinue || g_nPostRaceResultsAnimationPhase) {
+                MenuControllerInput *exitInput = input + g_nFrontendActiveControllerPort;
+
+                if (exitInput->pressedButtons & (CONT_B | CONT_G)) {
+                    QueueSoundEffectWithControls(RESULTS_ACCEPT_SOUND,
+                                                 1.0f,
+                                                 RESULTS_MENU_SOUND_VOLUME,
+                                                 RESULTS_SOUND_PAN_CENTER,
+                                                 0);
+                    g_nPostRacePendingMenuChoice = RESULTS_CHOICE_EXIT;
+                }
             }
             break;
         }

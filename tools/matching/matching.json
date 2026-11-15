@@ -181,6 +181,9 @@
   "src/n64/audiodmarecycle.c": {
     "RecycleExpiredAudioSampleDmaBlocks": "0x800587e8"
   },
+  "src/n64/audioinit.c": {
+    "InitializeGameAudioRuntime": "0x80058890"
+  },
   "src/n64/audiolistenerrange.c": {
     "IsPointWithinAudioListenerRange": "0x8005ab24"
   },
@@ -1614,6 +1617,9 @@
   "src/n64/resultsborder.c": {
     "DrawResultsPanelBorder": "0x800eaa80"
   },
+  "src/n64/resultsupdate.c": {
+    "UpdatePostRaceResultsScreen": "0x800ea33c"
+  },
   "src/n64/romblockheap.c": {
     "LoadRomBlockIntoHeap": "0x8004d3c4"
   },
@@ -1841,6 +1847,9 @@
   "src/n64/trackinfluencelink.c": {
     "InitializeTrackInfluenceLinkPool": "0x800a13b0"
   },
+  "src/n64/trackitem.c": {
+    "HandleTrackSelectionItem": "0x800e1bfc"
+  },
   "src/n64/trackmovementprobe.c": {
     "QueryCurrentTrackTwoSidedCrossings": "0x800b172c",
     "ResolveCurrentTrackSegmentCollision": "0x800b16f0",
@@ -1860,6 +1869,9 @@
   },
   "src/n64/trackselectionrender.c": {
     "RenderTrackSelectionMenu": "0x800e03c8"
+  },
+  "src/n64/trackselectionupdate.c": {
+    "UpdateTrackSelectionMenu": "0x800df9bc"
   },
   "src/n64/triangleparticles.c": {
     "RenderRacerTriangleParticles": "0x80101298"
