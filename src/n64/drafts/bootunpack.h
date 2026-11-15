@@ -3,6 +3,12 @@
 
 #include "common/libultra/include/ultratypes.h"
 
+/** Enter the cartridge bootstrap, installing its stack before unpacking the game image.
+ * The two empty zero-fill ranges are present in the original entry sequence.
+ * @ghidraAddress USA: 0x8004b400
+ */
+void ramMain(void);
+
 /** Expand the staged LZSS runtime image over its boot stub and enter the restored runtime.
  * Wait for the serial interface before setting the PIF game-started bit, copy the packed image
  * to the upper-RDRAM staging area, then unpack with a 4 KiB circular history buffer. Flush the
