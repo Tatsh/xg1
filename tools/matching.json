@@ -1516,6 +1516,9 @@
   "src/n64/trackpathprobeinit.c": {
     "InitializeTrackPathProbe": "0x8004ebf4"
   },
+  "src/n64/trackplane.c": {
+    "IsPointOnNonnegativeSideOfTrackPlane": "0x800a1cb4"
+  },
   "src/n64/trackselection.c": {
     "ReleaseTrackSelectionMenu": "0x800df938"
   },
