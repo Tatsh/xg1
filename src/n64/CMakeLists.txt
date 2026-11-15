@@ -149,6 +149,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     mfs.c
     PROPERTIES
       COMPILE_OPTIONS "-Wa,-O2")
+  set_source_files_properties(sceneemitterload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
 endif()
 
 xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c)
@@ -337,6 +338,22 @@ xg1_add_sn64_sources(xg1_n64
   tournamententrantremove.c
   tournamentrosterinit.c
   tournamentrosterrelease.c
+  animateddirectionalquad.c
+  contacteffect.c
+  contactorientation.c
+  guidedprojectilecreate.c
+  hostcommand101.c
+  litparticlecreate.c
+  mainthread.c
+  pakcapacity.c
+  paklist.c
+  scaledsprite.c
+  sceneemitterload.c
+  sceneobjectload.c
+  scheduledanimationload.c
+  teleportpair.c
+  trackflashrender.c
+  trackinfluencelink.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

@@ -1,4 +1,4 @@
-#include "n64/drafts/trackinfluencelink.h"
+#include "n64/trackinfluencelink.h"
 
 void InitializeTrackInfluenceLinkPool(void) {
     s32 index = 0;

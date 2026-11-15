@@ -1,6 +1,6 @@
 #include "common/animationinit.h"
 #include "n64/drafts/playlistsound.h"
-#include "n64/drafts/scheduledanimationload.h"
+#include "n64/scheduledanimationload.h"
 
 enum {
     SCENE_ANIMATION_RESOURCE_OBJECT_COUNT_OFFSET = 8,

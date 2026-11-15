@@ -3,7 +3,7 @@
 
 #include "common/drafts/animationorientation.h"
 #include "n64/drafts/raceinit.h"
-#include "n64/drafts/sceneemitterload.h"
+#include "n64/sceneemitterload.h"
 
 /** Animation kinds with detached scene objects and their initialisation parameters. */
 enum {

@@ -1,4 +1,4 @@
-#include "n64/drafts/trackflashrender.h"
+#include "n64/trackflashrender.h"
 
 #include "common/vector.h"
 #include "n64/matrix.h"

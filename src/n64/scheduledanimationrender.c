@@ -1,8 +1,8 @@
 #include "n64/scheduledanimationrender.h"
 
 #include "n64/drafts/animationmodel.h"
-#include "n64/drafts/scheduledanimationload.h"
 #include "n64/scene.h"
+#include "n64/scheduledanimationload.h"
 
 void RenderAndActivateScheduledSceneAnimations(RaceViewportCameraCandidate *camera) {
     s32 i;

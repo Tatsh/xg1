@@ -1,10 +1,10 @@
 #ifndef XG1_N64_DRAFTS_PRESENTATIONLOAD_H
 #define XG1_N64_DRAFTS_PRESENTATIONLOAD_H
 
-#include "n64/drafts/scheduledanimationload.h"
 #include "n64/layeredimage.h"
 #include "n64/lzss.h"
 #include "n64/scene.h"
+#include "n64/scheduledanimationload.h"
 #include "n64/scrollingmesh.h"
 #include "n64/sprite.h"
 

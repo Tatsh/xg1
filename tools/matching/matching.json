@@ -157,6 +157,9 @@
   "src/n64/animatedbillboard.c": {
     "RenderAnimatedCameraFacingBillboard": "0x800f8018"
   },
+  "src/n64/animateddirectionalquad.c": {
+    "RenderAnimatedDirectionalTexturedQuad": "0x800f8390"
+  },
   "src/n64/animatedemitter.c": {
     "RenderAnimatedEightParticleEmitter": "0x800f8194"
   },
@@ -222,6 +225,12 @@
     "UpdateCompoundScaleWeaponMount": "0x800d193c",
     "UpdateHalfScaleWeaponMount": "0x800d17e8",
     "UpdateVerticallySeparatedWeaponMounts": "0x800d1ac8"
+  },
+  "src/n64/contacteffect.c": {
+    "RenderRacerContactEffect": "0x80106098"
+  },
+  "src/n64/contactorientation.c": {
+    "OrientEffectFromRacerContact": "0x80105c8c"
   },
   "src/n64/continuoussoundinit.c": {
     "InitializeRacerContinuousSoundSlots": "0x8005b30c"
@@ -351,6 +360,9 @@
     "AllocateGraphicsFrameContexts": "0x800519a8",
     "AllocateSceneMatrixBuffer": "0x8004eabc"
   },
+  "src/n64/guidedprojectilecreate.c": {
+    "CreateTrackGuidedAreaProjectile": "0x800fe418"
+  },
   "src/n64/guidedprojectilerender.c": {
     "RenderTrackGuidedAreaProjectile": "0x800feaa4"
   },
@@ -368,6 +380,9 @@
     "SkipRuntimeInitializationHook": "0x8004e21c",
     "SkipSecondMainStateDispatchHook": "0x8006a3c8",
     "SkipThirdMainStateDispatchHook": "0x8006a3d0"
+  },
+  "src/n64/hostcommand101.c": {
+    "SendHostCommand101": "0x80075db4"
   },
   "src/n64/hostfileclose.c": {
     "CloseHostTransferFile": "0x80075f20"
@@ -1163,6 +1178,9 @@
   "src/n64/lighting.c": {
     "InitializeSevenDirectionalLights": "0x8004e420"
   },
+  "src/n64/litparticlecreate.c": {
+    "CreateLitTrackParticleEmitter": "0x80102a78"
+  },
   "src/n64/litparticleupdate.c": {
     "UpdateLitTrackParticles": "0x80102d18"
   },
@@ -1180,6 +1198,9 @@
   },
   "src/n64/lzss.c": {
     "DecompressLzssRomStream": "0x80058594"
+  },
+  "src/n64/mainthread.c": {
+    "RunMainGameStateThread": "0x8004de78"
   },
   "src/n64/matrix.c": {
     "UnpackRspFixedMatrixToFloat": "0x80055854"
@@ -1347,6 +1368,9 @@
   "src/n64/pairedlightinit.c": {
     "InitializePairedLightSets": "0x8004e2d8"
   },
+  "src/n64/pakcapacity.c": {
+    "EnsureControllerPakSaveCapacity": "0x80072a20"
+  },
   "src/n64/pakcapacitybegin.c": {
     "BeginControllerPakCapacityCheck": "0x800710a4"
   },
@@ -1364,6 +1388,9 @@
   },
   "src/n64/pakfilemanagerinit.c": {
     "InitializeControllerPakFileManagerScreen": "0x80074048"
+  },
+  "src/n64/paklist.c": {
+    "ListControllerPakFiles": "0x800722f0"
   },
   "src/n64/pakoperationui.c": {
     "UpdateControllerPakOperationUi": "0x80070954"
@@ -1606,6 +1633,9 @@
   "src/n64/savedpathframe.c": {
     "RefreshTrackProbeFrameAtSavedFraction": "0x800a5e60"
   },
+  "src/n64/scaledsprite.c": {
+    "RenderScaledTiledSpriteFrame": "0x80064c94"
+  },
   "src/n64/scene.c": {
     "MoveSceneObjectSuccessors": "0x8009fc40",
     "UpdateSceneObjectList": "0x8009f630"
@@ -1615,6 +1645,9 @@
   },
   "src/n64/scenebillboard.c": {
     "RenderCameraFacingSceneBillboard": "0x801019fc"
+  },
+  "src/n64/sceneemitterload.c": {
+    "LoadSceneParticleEmitter": "0x800b2508"
   },
   "src/n64/sceneemitterupdate.c": {
     "UpdateEightParticleSceneEmitter": "0x800b27f8"
@@ -1629,11 +1662,17 @@
   "src/n64/sceneobjectallocate.c": {
     "AllocateSceneObject": "0x8009fbb8"
   },
+  "src/n64/sceneobjectload.c": {
+    "LoadSceneObjectStream": "0x8009f310"
+  },
   "src/n64/sceneplaylist.c": {
     "StopScenePlaylistSounds": "0x800da6bc"
   },
   "src/n64/sceneplaylistrelease.c": {
     "ReleaseScenePlaylistPresentation": "0x800d7a68"
+  },
+  "src/n64/scheduledanimationload.c": {
+    "LoadScheduledSceneAnimationSequences": "0x800fb668"
   },
   "src/n64/scheduledanimationrender.c": {
     "RenderAndActivateScheduledSceneAnimations": "0x800fbbd0"
@@ -1739,6 +1778,9 @@
     "StartMenuTaskThread": "0x8005c714",
     "StartRaceSimulationThread": "0x800538dc"
   },
+  "src/n64/teleportpair.c": {
+    "CreateRacerTeleportPortalPair": "0x800d4f8c"
+  },
   "src/n64/textentry.c": {
     "InitializeTextEntryKeyboard": "0x800db1b8",
     "ReleaseTextEntryKeyboard": "0x800db24c"
@@ -1790,8 +1832,14 @@
   "src/n64/tournamentrosterrelease.c": {
     "ReleaseTournamentRosterScreen": "0x800f26e8"
   },
+  "src/n64/trackflashrender.c": {
+    "RenderIntermittentTrackFlash": "0x80100c4c"
+  },
   "src/n64/trackflashupdate.c": {
     "UpdateIntermittentTrackFlash": "0x80100a6c"
+  },
+  "src/n64/trackinfluencelink.c": {
+    "InitializeTrackInfluenceLinkPool": "0x800a13b0"
   },
   "src/n64/trackmovementprobe.c": {
     "QueryCurrentTrackTwoSidedCrossings": "0x800b172c",

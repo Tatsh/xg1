@@ -1,7 +1,7 @@
 #include "n64/drafts/lensflareload.h"
-#include "n64/drafts/sceneobjectload.h"
 #include "n64/sceneallocation.h"
 #include "n64/scenehooks.h"
+#include "n64/sceneobjectload.h"
 
 enum { REUSABLE_LENS_FLARE_POOL_BYTES = 240, REUSABLE_LENS_FLARE_POOL_FLAGS = 4 };
 

@@ -1,5 +1,5 @@
-#include "n64/drafts/sceneobjectload.h"
 #include "n64/sceneallocation.h"
+#include "n64/sceneobjectload.h"
 #include "n64/scrollingdecoration.h"
 
 enum {

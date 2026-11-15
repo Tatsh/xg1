@@ -1,7 +1,7 @@
 #include "n64/scheduledanimationupdate.h"
 
-#include "n64/drafts/scheduledanimationload.h"
 #include "n64/scene.h"
+#include "n64/scheduledanimationload.h"
 
 enum {
     SCHEDULED_ANIMATION_STOP = 0,

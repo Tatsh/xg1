@@ -1,4 +1,4 @@
-#include "scaledsprite.h"
+#include "n64/scaledsprite.h"
 
 void RenderScaledTiledSpriteFrame(Gfx **displayList,
                                   const SpriteFrame *frames,

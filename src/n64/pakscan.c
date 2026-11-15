@@ -2,8 +2,8 @@
 
 #include "n64/drafts/gamescheduler.h"
 #include "n64/drafts/pakfilemanager.h"
-#include "n64/drafts/paklist.h"
 #include "n64/libultra/include/pfsisplug.h"
+#include "n64/paklist.h"
 
 void ScanControllerPakPorts(MenuControllerInput *inputs) {
     s32 port, candidate, usable;

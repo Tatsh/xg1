@@ -1,4 +1,4 @@
-#include "n64/drafts/sceneemitterload.h"
+#include "n64/sceneemitterload.h"
 
 #include "common/vector.h"
 #include "n64/presentation.h"

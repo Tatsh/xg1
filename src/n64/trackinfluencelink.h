@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_TRACKINFLUENCELINK_H
-#define XG1_N64_DRAFTS_TRACKINFLUENCELINK_H
+#ifndef XG1_N64_TRACKINFLUENCELINK_H
+#define XG1_N64_TRACKINFLUENCELINK_H
 
 #include "common/libultra/include/ultratypes.h"
 

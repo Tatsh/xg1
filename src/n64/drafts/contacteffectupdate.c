@@ -1,5 +1,5 @@
-#include "n64/drafts/contacteffect.h"
-#include "n64/drafts/contactorientation.h"
+#include "n64/contacteffect.h"
+#include "n64/contactorientation.h"
 #include "n64/drafts/racerphysics.h"
 #include "n64/drafts/weaponupdate.h"
 

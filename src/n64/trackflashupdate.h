@@ -1,7 +1,7 @@
 #ifndef XG1_N64_TRACKFLASHUPDATE_H
 #define XG1_N64_TRACKFLASHUPDATE_H
 
-#include "n64/drafts/trackflashrender.h"
+#include "n64/trackflashrender.h"
 
 /** Advance a flash sequence and propagate its current opacity to selected cameras.
  * With positive remaining pulses, subtract the signed decay step from opacity. When opacity

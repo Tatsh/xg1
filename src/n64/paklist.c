@@ -1,4 +1,4 @@
-#include "n64/drafts/paklist.h"
+#include "n64/paklist.h"
 
 #include "common/memory.h"
 

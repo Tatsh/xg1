@@ -1,9 +1,9 @@
 #include "n64/pakfilemanagerinit.h"
 
 #include "n64/drafts/pakfilemanager.h"
-#include "n64/drafts/paklist.h"
 #include "n64/font.h"
 #include "n64/localization.h"
+#include "n64/paklist.h"
 
 enum {
     PAK_FILE_MANAGER_INIT_FONT_HEIGHT = 16,

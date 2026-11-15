@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_MAINTHREAD_H
-#define XG1_N64_DRAFTS_MAINTHREAD_H
+#ifndef XG1_N64_MAINTHREAD_H
+#define XG1_N64_MAINTHREAD_H
 
 #include "n64/libultra/include/os.h"
 #include "n64/taskthread.h"

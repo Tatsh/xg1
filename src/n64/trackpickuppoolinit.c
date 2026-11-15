@@ -1,6 +1,6 @@
-#include "n64/drafts/sceneobjectload.h"
 #include "n64/drafts/trackpickupload.h"
 #include "n64/drafts/trackpickupspawn.h"
+#include "n64/sceneobjectload.h"
 
 void InitializeReusableTrackPickupPool(void) {
     ReusableTrackPickupPoolPrefix *pool = AllocateSceneObject(PICKUP_POOL_BYTES);

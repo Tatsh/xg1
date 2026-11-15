@@ -1,4 +1,4 @@
-#include "n64/drafts/mainthread.h"
+#include "n64/mainthread.h"
 
 #include "n64/bootstrap.h"
 #include "n64/drafts/gamescheduler.h"

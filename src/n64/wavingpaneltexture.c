@@ -1,4 +1,4 @@
-#include "n64/drafts/scaledsprite.h"
+#include "n64/scaledsprite.h"
 #include "n64/wavingartwork.h"
 
 void SelectWavingPanelTexture(WavingArtworkPanel *panel, void *resource, s32 imageIndex) {

@@ -1,4 +1,4 @@
-#include "n64/drafts/scaledsprite.h"
+#include "n64/scaledsprite.h"
 #include "n64/sprite.h"
 
 void GetSpriteFrameBounds(

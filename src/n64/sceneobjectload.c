@@ -1,4 +1,4 @@
-#include "n64/drafts/sceneobjectload.h"
+#include "n64/sceneobjectload.h"
 
 #include "n64/resource.h"
 

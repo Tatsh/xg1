@@ -1,10 +1,10 @@
 #include "common/memory.h"
 #include "n64/drafts/portalgrid.h"
 #include "n64/drafts/portalnormals.h"
-#include "n64/drafts/sceneobjectload.h"
 #include "n64/presentation.h"
 #include "n64/recoveryportal.h"
 #include "n64/sceneallocation.h"
+#include "n64/sceneobjectload.h"
 
 enum { PORTAL_MEMBRANE_SCENE_UNCULLED = 8, PORTAL_MEMBRANE_UNRENDERED_FRAME_OFFSET = 1 };
 

@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_GUIDEDPROJECTILECREATE_H
-#define XG1_N64_DRAFTS_GUIDEDPROJECTILECREATE_H
+#ifndef XG1_N64_GUIDEDPROJECTILECREATE_H
+#define XG1_N64_GUIDEDPROJECTILECREATE_H
 
 #include "n64/drafts/guidedprojectileupdate.h"
 #include "n64/sound.h"

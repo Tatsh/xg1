@@ -1,8 +1,8 @@
 #include "common/vector.h"
-#include "n64/drafts/sceneobjectload.h"
 #include "n64/drafts/spinningeffectrender.h"
 #include "n64/presentation.h"
 #include "n64/sceneallocation.h"
+#include "n64/sceneobjectload.h"
 
 enum { SPINNING_EFFECT_RECORD_BYTES = 32, SPINNING_EFFECT_INITIAL_FLAGS = 3 };
 

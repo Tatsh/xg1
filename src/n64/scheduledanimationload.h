@@ -1,8 +1,8 @@
-#ifndef XG1_N64_DRAFTS_SCHEDULEDANIMATIONLOAD_H
-#define XG1_N64_DRAFTS_SCHEDULEDANIMATIONLOAD_H
+#ifndef XG1_N64_SCHEDULEDANIMATIONLOAD_H
+#define XG1_N64_SCHEDULEDANIMATIONLOAD_H
 
-#include "n64/drafts/litparticlecreate.h"
 #include "n64/drafts/orderedanimation.h"
+#include "n64/litparticlecreate.h"
 
 /** Schedule limits, resource selection, playback mode, and initial observation time. */
 enum {

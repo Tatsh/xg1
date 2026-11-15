@@ -1,4 +1,4 @@
-#include "n64/drafts/contacteffect.h"
+#include "n64/contacteffect.h"
 
 #include "common/random.h"
 

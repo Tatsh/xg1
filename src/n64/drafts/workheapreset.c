@@ -1,6 +1,6 @@
 #include "common/memory.h"
 #include "n64/drafts/gamescheduler.h"
-#include "n64/drafts/mainthread.h"
+#include "n64/mainthread.h"
 
 void ResetWorkHeap(void) {
     void *base = g_pHeapResetBase;

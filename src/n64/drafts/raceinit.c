@@ -1,6 +1,6 @@
 #include "raceinit.h"
 
-#include "n64/drafts/scheduledanimationload.h"
+#include "n64/scheduledanimationload.h"
 
 void InitializeRaceSession(void) {
     RaceMarkerSceneRecordCandidate copy;

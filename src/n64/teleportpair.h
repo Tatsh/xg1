@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_TELEPORTPAIR_H
-#define XG1_N64_DRAFTS_TELEPORTPAIR_H
+#ifndef XG1_N64_TELEPORTPAIR_H
+#define XG1_N64_TELEPORTPAIR_H
 
 #include "n64/recoveryportal.h"
 

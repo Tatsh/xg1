@@ -1,8 +1,8 @@
 #include "n64/drafts/animationbound.h"
 
 #include "common/memfill.h"
-#include "n64/drafts/sceneobjectload.h"
 #include "n64/scene.h"
+#include "n64/sceneobjectload.h"
 
 void CreateSceneAnimationBoundObject(s32 kind, SceneAnimationSlot *slot, s32 allocate) {
     SceneAnimationBoundPlacement placement;

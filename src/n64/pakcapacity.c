@@ -1,8 +1,8 @@
 #include "n64/drafts/pakdispatcher.h"
 #include "n64/drafts/pakfilemanager.h"
-#include "n64/drafts/paklist.h"
 #include "n64/drafts/pakwrite.h"
 #include "n64/libultra/include/pfsnumfiles.h"
+#include "n64/paklist.h"
 
 void EnsureControllerPakSaveCapacity(MenuControllerInput *inputs, s32 port, u32 payloadBytes) {
     s32 freeBytes;

@@ -1,6 +1,6 @@
-#include "n64/drafts/sceneobjectload.h"
 #include "n64/presentation.h"
 #include "n64/sceneallocation.h"
+#include "n64/sceneobjectload.h"
 #include "n64/scrollingtrackeffect.h"
 
 s32 CreateScrollingTrackEffect(const void *source) {

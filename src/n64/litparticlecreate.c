@@ -1,4 +1,4 @@
-#include "n64/drafts/litparticlecreate.h"
+#include "n64/litparticlecreate.h"
 
 #include "n64/drafts/litparticlerender.h"
 #include "n64/drafts/pathresolve.h"

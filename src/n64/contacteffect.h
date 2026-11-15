@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_CONTACTEFFECT_H
-#define XG1_N64_DRAFTS_CONTACTEFFECT_H
+#ifndef XG1_N64_CONTACTEFFECT_H
+#define XG1_N64_CONTACTEFFECT_H
 
 #include "n64/drafts/weaponrender_types.h"
 #include "n64/graphicsmemory.h"

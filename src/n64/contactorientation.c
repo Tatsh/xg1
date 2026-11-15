@@ -1,4 +1,4 @@
-#include "n64/drafts/contactorientation.h"
+#include "n64/contactorientation.h"
 
 #include "common/vector.h"
 #include "n64/drafts/trackcollisiongeometry.h"

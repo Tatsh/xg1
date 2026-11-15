@@ -1,8 +1,8 @@
 #include "common/random.h"
-#include "n64/drafts/sceneobjectload.h"
 #include "n64/proceduralheat.h"
 #include "n64/raceviewport.h"
 #include "n64/sceneallocation.h"
+#include "n64/sceneobjectload.h"
 
 enum {
     HEAT_POOL_RENDER_UNCULLED = 8,

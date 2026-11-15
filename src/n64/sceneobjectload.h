@@ -1,16 +1,16 @@
-#ifndef XG1_N64_DRAFTS_SCENEOBJECTLOAD_H
-#define XG1_N64_DRAFTS_SCENEOBJECTLOAD_H
+#ifndef XG1_N64_SCENEOBJECTLOAD_H
+#define XG1_N64_SCENEOBJECTLOAD_H
 
 #include "n64/drafts/lensflareload.h"
 #include "n64/drafts/lensflarerender.h"
 #include "n64/drafts/raceinit.h"
-#include "n64/drafts/sceneemitterload.h"
-#include "n64/drafts/scheduledanimationload.h"
 #include "n64/drafts/trackpickupload.h"
 #include "n64/drafts/trackportalload.h"
 #include "n64/pooledshots.h"
 #include "n64/proceduralquadload.h"
 #include "n64/randomdrift.h"
+#include "n64/sceneemitterload.h"
+#include "n64/scheduledanimationload.h"
 #include "n64/swaypropcreate.h"
 #include "n64/trackparticleload.h"
 

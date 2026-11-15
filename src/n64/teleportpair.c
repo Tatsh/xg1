@@ -1,4 +1,4 @@
-#include "n64/drafts/teleportpair.h"
+#include "n64/teleportpair.h"
 
 #include "n64/drafts/portalnormals.h"
 #include "n64/drafts/racerphysics.h"

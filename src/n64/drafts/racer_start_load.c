@@ -1,7 +1,7 @@
 #include "n64/drafts/racerreset.h"
 #include "n64/drafts/resultsinit.h"
-#include "n64/drafts/sceneobjectload.h"
 #include "n64/racerrankings.h"
+#include "n64/sceneobjectload.h"
 
 enum { RACER_START_FIND_CLOSEST_NODE = 1 };
 

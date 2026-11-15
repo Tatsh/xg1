@@ -1,7 +1,7 @@
-#ifndef XG1_N64_DRAFTS_CONTACTORIENTATION_H
-#define XG1_N64_DRAFTS_CONTACTORIENTATION_H
+#ifndef XG1_N64_CONTACTORIENTATION_H
+#define XG1_N64_CONTACTORIENTATION_H
 
-#include "n64/drafts/contacteffect.h"
+#include "n64/contacteffect.h"
 #include "n64/drafts/racerphysics.h"
 
 /** Orient and position an effect using an eligible racer contact correction.

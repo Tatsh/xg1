@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_PAKLIST_H
-#define XG1_N64_DRAFTS_PAKLIST_H
+#ifndef XG1_N64_PAKLIST_H
+#define XG1_N64_PAKLIST_H
 
 #include "n64/drafts/pakfilerow.h"
 #include "n64/drafts/pakport.h"

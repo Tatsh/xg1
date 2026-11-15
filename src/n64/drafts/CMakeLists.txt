@@ -30,7 +30,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(lensflareproject.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-fno-expensive-optimizations")
   set_source_files_properties(musicplayback.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(sceneemitterload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(vehicleselectioninit.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(enginecallback.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(selectionstats.c PROPERTIES COMPILE_OPTIONS "-fno-strength-reduce")
@@ -190,7 +189,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   animationstateinit.c
   textbutton.c
   resultssaveprompt.c
-  animateddirectionalquad.c
   menuquadxy.c
   menuquadxz.c
   laptimepopup.c
@@ -208,28 +206,19 @@ xg1_add_sn64_sources(xg1_n64_drafts
   paklistqueue.c
   enginecallback.c
   litparticlerender.c
-  litparticlecreate.c
   topleftwipe.c
-  teleportpair.c
   selectionstats.c
   pathprobeahead.c
   fixedslider.c
   windcallback.c
   bottomrightwipe.c
-  sceneobjectload.c
-  sceneemitterload.c
   scatterwipe.c
   scatterprepare.c
   fontlookup.c
-  paklist.c
-  pakcapacity.c
   guidedformationcreate.c
-  guidedprojectilecreate.c
   portalnormals.c
-  mainthread.c
   proceduraltexture.c
   pakport.c
-  trackflashrender.c
   trackflashcreate.c
   trackportalload.c
   areaexplosioncreate.c
@@ -241,8 +230,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   pakfilemanagerrender.c
   finishranking.c
   pakwrite.c
-  contacteffect.c
-  contactorientation.c
   scatteredtile.c
   animationcamera.c
   animationmodel.c
@@ -271,7 +258,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   localizedbanner.c
   localizedbannerstart.c
   localizedbannerupdate.c
-  hostcommand101.c
   monitorstreamwrite.c
   monitorstreamread.c
   musicplayback.c
@@ -382,7 +368,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   resultsmodel.c
   resultsupdate.c
   scaledglyph.c
-  scaledsprite.c
   sceneemitter.c
   shockwaveburst.c
   shockwaveupdate.c
@@ -413,13 +398,11 @@ xg1_add_sn64_sources(xg1_n64_drafts
   sweptcollision.c
   tripwirecreate.c
   racerimpactframe.c
-  scheduledanimationload.c
   spriteparticles.c
   styledtext.c
   appendwidetext.c
   trackcollisiongeometry.c
   trackcategory.c
-  trackinfluencelink.c
   workheapreset.c
   trackitem.c
   trackselectionupdate.c

@@ -1,8 +1,8 @@
 #include "common/sceneanimation.h"
 #include "n64/drafts/orderedanimation.h"
 #include "n64/drafts/presentationload.h"
-#include "n64/drafts/scheduledanimationload.h"
 #include "n64/resource.h"
+#include "n64/scheduledanimationload.h"
 
 void LoadMenuSceneAnimation(u32 resourceIndex) {
     SceneAnimationState *state;

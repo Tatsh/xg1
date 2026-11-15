@@ -99,11 +99,6 @@
     "function": "InterpolateTrackAmbientColorAtPosition",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/animateddirectionalquad.c": {
-    "address": "0x800f8390",
-    "function": "RenderAnimatedDirectionalTexturedQuad",
-    "rodata_address": "0x8009ed00"
-  },
   "src/n64/drafts/animationbound.c": {
     "address": "0x800f8770",
     "function": "CreateSceneAnimationBoundObject",
@@ -324,11 +319,6 @@
     "function": "UpdateRacerCollisionTrail",
     "rodata_address": "0x8009eaa8"
   },
-  "src/n64/drafts/contacteffect.c": {
-    "address": "0x80106098",
-    "function": "RenderRacerContactEffect",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/contacteffect_create.c": {
     "address": "0x80105ba0",
     "function": "CreateRacerContactEffect",
@@ -338,11 +328,6 @@
     "address": "0x80105f44",
     "function": "UpdateRacerContactEffect",
     "rodata_address": "0x8004b400"
-  },
-  "src/n64/drafts/contactorientation.c": {
-    "address": "0x80105c8c",
-    "function": "OrientEffectFromRacerContact",
-    "rodata_address": "0x8009f2f8"
   },
   "src/n64/drafts/continuoussound.c": {
     "address": "0x8005b3ac",
@@ -494,11 +479,6 @@
     "function": "CreateTrackGuidedProjectileFormation",
     "rodata_address": "0x8009cd08"
   },
-  "src/n64/drafts/guidedprojectilecreate.c": {
-    "address": "0x800fe418",
-    "function": "CreateTrackGuidedAreaProjectile",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/guidedprojectileupdate.c": {
     "address": "0x800fe6f4",
     "function": "UpdateTrackGuidedAreaProjectile",
@@ -518,11 +498,6 @@
     "address": "0x80060218",
     "function": "DrawAlternatingHingedStripWipe",
     "rodata_address": "0x8004bfe8"
-  },
-  "src/n64/drafts/hostcommand101.c": {
-    "address": "0x80075db4",
-    "function": "SendHostCommand101",
-    "rodata_address": "0x8004b400"
   },
   "src/n64/drafts/impactinit.c": {
     "address": "0x800b34a8",
@@ -579,11 +554,6 @@
     "function": "LoadLevelResources",
     "rodata_address": "0x8004ba98"
   },
-  "src/n64/drafts/litparticlecreate.c": {
-    "address": "0x80102a78",
-    "function": "CreateLitTrackParticleEmitter",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/litparticlerender.c": {
     "address": "0x80103108",
     "function": "RenderLitTrackParticles",
@@ -638,11 +608,6 @@
     "address": "0x80056ba0",
     "function": "ReadLzssStreamByte",
     "rodata_address": "0x8004b400"
-  },
-  "src/n64/drafts/mainthread.c": {
-    "address": "0x8004de78",
-    "function": "RunMainGameStateThread",
-    "rodata_address": "0x8004b980"
   },
   "src/n64/drafts/menubackgroundinit.c": {
     "address": "0x800f0d74",
@@ -789,11 +754,6 @@
     "function": "RenderOrderedSceneAnimationSlots",
     "rodata_address": "0x8009b898"
   },
-  "src/n64/drafts/pakcapacity.c": {
-    "address": "0x80072a20",
-    "function": "EnsureControllerPakSaveCapacity",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/pakdelete.c": {
     "address": "0x8007261c",
     "function": "DeleteControllerPakFileWithPrompt",
@@ -838,11 +798,6 @@
     "address": "0x800748e4",
     "function": "HandleControllerPakFileRowEvent",
     "rodata_address": "0x8004c788"
-  },
-  "src/n64/drafts/paklist.c": {
-    "address": "0x800722f0",
-    "function": "ListControllerPakFiles",
-    "rodata_address": "0x8004b400"
   },
   "src/n64/drafts/paklistqueue.c": {
     "address": "0x80071770",
@@ -1279,11 +1234,6 @@
     "function": "DrawScaledFontGlyph",
     "rodata_address": "0x0"
   },
-  "src/n64/drafts/scaledsprite.c": {
-    "address": "0x80064c94",
-    "function": "RenderScaledTiledSpriteFrame",
-    "rodata_address": "0x8004c430"
-  },
   "src/n64/drafts/scatteredtile.c": {
     "address": "0x800f0260",
     "function": "RenderScatteredFramebufferTile",
@@ -1308,21 +1258,6 @@
     "address": "0x800b2b8c",
     "function": "RenderEightParticleSceneEmitter",
     "rodata_address": "0x8009c218"
-  },
-  "src/n64/drafts/sceneemitterload.c": {
-    "address": "0x800b2508",
-    "function": "LoadSceneParticleEmitter",
-    "rodata_address": "0x8004b400"
-  },
-  "src/n64/drafts/sceneobjectload.c": {
-    "address": "0x8009f310",
-    "function": "LoadSceneObjectStream",
-    "rodata_address": "0x8004b400"
-  },
-  "src/n64/drafts/scheduledanimationload.c": {
-    "address": "0x800fb668",
-    "function": "LoadScheduledSceneAnimationSequences",
-    "rodata_address": "0x8004b400"
   },
   "src/n64/drafts/scheduledanimationupdate.c": {
     "address": "0x800fb9f0",
@@ -1519,11 +1454,6 @@
     "function": "RenderTallSplitRaceHud",
     "rodata_address": "0x8009cb30"
   },
-  "src/n64/drafts/teleportpair.c": {
-    "address": "0x800d4f8c",
-    "function": "CreateRacerTeleportPortalPair",
-    "rodata_address": "0x8009dde8"
-  },
   "src/n64/drafts/textbutton.c": {
     "address": "0x8006fcf8",
     "function": "HandleMenuTextButtonEvent",
@@ -1604,20 +1534,10 @@
     "function": "CreateIntermittentTrackFlash",
     "rodata_address": "0x8009f100"
   },
-  "src/n64/drafts/trackflashrender.c": {
-    "address": "0x80100c4c",
-    "function": "RenderIntermittentTrackFlash",
-    "rodata_address": "0x8009f100"
-  },
   "src/n64/drafts/trackfog.c": {
     "address": "0x800a2244",
     "function": "InterpolateTrackFogAtCamera",
     "rodata_address": "0x8009b9ec"
-  },
-  "src/n64/drafts/trackinfluencelink.c": {
-    "address": "0x800a13b0",
-    "function": "InitializeTrackInfluenceLinkPool",
-    "rodata_address": "0x8004b400"
   },
   "src/n64/drafts/trackitem.c": {
     "address": "0x800e1bfc",
