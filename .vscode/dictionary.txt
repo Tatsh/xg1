@@ -114,6 +114,7 @@ cleargeometrymode
 closestpathnode
 codemodel
 colc
+collisioncontact
 collisiontrail
 collisiontrailcreate
 collisiontrailupdate

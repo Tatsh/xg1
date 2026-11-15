@@ -21,12 +21,25 @@ struct RacerWeaponControllerCandidate;
 struct SixRacerChaseFormationState;
 typedef struct RacerPhysicsVehicleParametersCandidate RacerPhysicsVehicleParametersCandidate;
 
+/** Sentinel for a contact that has not intersected any surface. */
+enum {
+    RACER_CONTACT_NONE = -1 /*!< No track surface was hit. */
+};
+
+/** Track contact corrections and classification for one movement probe. */
 typedef struct {
-    f32 velocityCorrection[3];
-    f32 surfaceCorrection[3];
-    s32 kind;
-    u32 contactKindMask;
+    f32 velocityCorrection[3]; /*!< XYZ correction to the racer's movement. */
+    f32 surfaceCorrection[3];  /*!< XYZ correction from the contacted surface. */
+    s32 kind;                  /*!< Contact kind, or RACER_CONTACT_NONE. */
+    u32 contactKindMask;       /*!< Bit mask of surface kinds encountered. */
 } RacerMovementContactCandidate;
+
+/** Reset a movement contact to zero corrections and no detected surface.
+ * @param contact Writable 32-byte movement-contact record.
+ * @pre contact points to a complete writable record.
+ * @ghidraAddress USA: 0x8004ee30
+ */
+void ResetCollisionContact(RacerMovementContactCandidate *contact);
 
 typedef struct {
     f32 position[3];

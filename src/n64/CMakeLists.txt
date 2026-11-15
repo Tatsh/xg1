@@ -173,6 +173,7 @@ xg1_add_sn64_sources(xg1_n64
   racerspatialsound.c
   freeheapcounter.c
   indexedobjectcache.c
+  collisioncontact.c
   monitorhostrequest.c
   monitorhostcommand.c
   monitorinit.c

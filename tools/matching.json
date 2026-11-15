@@ -185,6 +185,9 @@
   "src/n64/cheatlabel.c": {
     "RenderAnimatedCheatCodeLabel": "0x800f99f8"
   },
+  "src/n64/collisioncontact.c": {
+    "ResetCollisionContact": "0x8004ee30"
+  },
   "src/n64/combat_effect_list_update.c": {
     "UpdateActiveCombatEffects": "0x800b4b60"
   },
