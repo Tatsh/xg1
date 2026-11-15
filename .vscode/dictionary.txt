@@ -681,6 +681,8 @@ popmtx
 portalgrid
 portalmembrane
 portalnormals
+portalrenderracer
+portalrendertrack
 portaltransit
 portalwaves
 positionf

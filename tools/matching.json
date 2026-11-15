@@ -1303,6 +1303,12 @@
   "src/n64/portal_membrane_create.c": {
     "CreateSharedPortalMembraneSimulation": "0x800d6f64"
   },
+  "src/n64/portalrenderracer.c": {
+    "RenderRacerPortalEndpoint": "0x800d68c4"
+  },
+  "src/n64/portalrendertrack.c": {
+    "RenderTrackPortalEndpoint": "0x800d6870"
+  },
   "src/n64/positionindicator.c": {
     "DrawRacerPositionIndicator": "0x800bb80c"
   },
