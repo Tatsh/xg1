@@ -6,6 +6,7 @@ xg1_add_ido_sources(xg1_n64_libultra_io
   contramread.c
   contramwrite.c
   epirawdma.c
+  epirawread.c
   pfsreleasepages.c
   pfsgetid.c
   pfscheckpackid.c

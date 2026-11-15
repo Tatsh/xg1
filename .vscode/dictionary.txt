@@ -230,6 +230,7 @@ envmixer
 envmixernew
 envmixerparam
 epirawdma
+epirawread
 eret
 errck
 esbenp

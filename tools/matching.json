@@ -767,6 +767,9 @@
   "src/n64/libultra/io/epirawdma.c": {
     "osEPiRawStartDma": "0x800903f0"
   },
+  "src/n64/libultra/io/epirawread.c": {
+    "osEPiRawReadIo": "0x80091620"
+  },
   "src/n64/libultra/io/idchecksum.c": {
     "__osIdCheckSum": "0x8008ba3c"
   },
