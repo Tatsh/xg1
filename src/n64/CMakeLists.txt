@@ -177,6 +177,7 @@ xg1_add_sn64_sources(xg1_n64
   pooledshotsreset.c
   racerspeedtext.c
   racerscoretext.c
+  pickupcounttext.c
   racerboostreserve.c
   speedsiphoncreate.c
   paksavewritebegin.c

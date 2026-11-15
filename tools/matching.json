@@ -1247,6 +1247,9 @@
   "src/n64/pibytefill.c": {
     "FillPiMappedMemoryBytes": "0x800755c4"
   },
+  "src/n64/pickupcounttext.c": {
+    "DrawRacerPickupCountText": "0x800c1bac"
+  },
   "src/n64/playlistinit.c": {
     "InitializeScenePlaylistPresentation": "0x800d77c8"
   },

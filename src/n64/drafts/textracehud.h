@@ -122,10 +122,23 @@ extern const char g_szHudLapTotalLabel[];
  * @ghidraAddress USA: 0x800c1b18
  */
 void DrawRacerLapText(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
-/** @ghidraAddress USA: 0x8009cbb4 */
+/** Styled-text command format used to draw the boost-charge count.
+ * @ghidraAddress USA: 0x8009cbb4
+ */
 extern const char g_szHudBoostTextFormat[];
-/** @ghidraAddress USA: 0x8009cbbc */
+/** Boost-charge label passed to the styled-text formatter.
+ * @ghidraAddress USA: 0x8009cbbc
+ */
 extern const char g_szHudBoostLabel[];
+
+/** Draw the racer's boost-charge count with the shared HUD label and style.
+ * @param racer Readable racer whose boost timer count is displayed.
+ * @param x Horizontal text position in pixels.
+ * @param y Vertical text position in pixels.
+ * @pre Font state and graphics command storage are initialised.
+ * @ghidraAddress USA: 0x800c1bac
+ */
+void DrawRacerPickupCountText(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 /** @ghidraAddress USA: 0x8009c9a4 */
 extern const char g_szHudRecordTextFormat[];
 
