@@ -392,7 +392,9 @@ lookaty
 lookupsoundquick
 lookupvoice
 loopunroll
+lowpassinit
 lpanic
+lpfilter
 lprenmi
 lrcp
 lredispatch
