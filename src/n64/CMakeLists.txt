@@ -195,6 +195,7 @@ xg1_add_sn64_sources(xg1_n64
   combat_effect_list_update.c
   combateffectallocate.c
   combateffectpoolinit.c
+  combateffectrender.c
   lockedtrackpassword.c
   textentrykeys.c
   resultnameentry.c

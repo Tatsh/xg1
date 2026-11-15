@@ -123,6 +123,7 @@ colors
 combateffect
 combateffectallocate
 combateffectpoolinit
+combateffectrender
 combatobjectsound
 compoundmount
 contacteffect

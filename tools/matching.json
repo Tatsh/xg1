@@ -190,6 +190,9 @@
   "src/n64/combateffectpoolinit.c": {
     "InitializeCombatEffectPool": "0x800b4a80"
   },
+  "src/n64/combateffectrender.c": {
+    "RenderActiveCombatEffects": "0x800b4c40"
+  },
   "src/n64/combatobjectsound.c": {
     "HandleCombatObjectSpatialSound": "0x8005a9d8"
   },

@@ -1,6 +1,7 @@
 #ifndef XG1_COMBATEFFECT_H
 #define XG1_COMBATEFFECT_H
 
+#include "camera.h"
 #include "n64/drafts/areaexplosioncreate.h"
 #include "ultratypes.h"
 
@@ -24,6 +25,14 @@ extern void *g_pActiveCombatEffects;
  * @ghidraAddress USA: 0x80183394
  */
 extern void *g_pFreeCombatEffects;
+
+/** Render every active combat effect in list order for one camera buffer.
+ * @param camera Camera whose view and projection the callbacks use.
+ * @param bufferIndex Target graphics buffer selected by the caller.
+ * @pre The active list is valid, each slot has a render callback, and callbacks preserve its links.
+ * @ghidraAddress USA: 0x800b4c40
+ */
+void RenderActiveCombatEffects(RacerCameraState *camera, s32 bufferIndex);
 
 /** Spinning area-blast constructor values verified in the ROM. */
 enum {
