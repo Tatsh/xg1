@@ -1,6 +1,9 @@
 /* Addresses recovered from the USA ROM disassembly. */
 PROVIDE(g_dAudioMicrosecondsPerSecond = 0x8004CE98);
 PROVIDE(g_asCartridgeMonitorMemoryRegions = 0x80097AB0);
+PROVIDE(HandleCartridgeMonitorException = 0x800762F4);
+PROVIDE(g_awGeneralExceptionMonitorVectorTemplate = 0x80076188);
+PROVIDE(g_awTlbExceptionMonitorVectorTemplate = 0x800761C0);
 PROVIDE(__cartridgeMonitorHighAddressBias = 0x8F15E9E8);
 PROVIDE(g_adRaceViewportCameras = 0x80094b80);
 PROVIDE(g_szTournamentBracketHeadingFormat = 0x8009ea0c);

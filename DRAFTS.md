@@ -170,7 +170,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRaceModeSelectionMenu](src/n64/drafts/modeselection.c)                         | `0x800dd368` | 96.65%              | 1784           | 1756           | No          |
 | [ReadCartridgeMonitorStream](src/n64/drafts/monitorstreamread.c)                      | `0x80075f88` | 97.96%              | 196            | 196            | No          |
 | [WriteCartridgeMonitorStream](src/n64/drafts/monitorstreamwrite.c)                    | `0x8007604c` | 98.00%              | 200            | 200            | No          |
-| [InstallCartridgeMonitorExceptionVectors](src/n64/drafts/monitorvectors.c)            | `0x800761f8` | 37.91%              | 172            | 180            | No          |
+| [InstallCartridgeMonitorExceptionVectors](src/n64/drafts/monitorvectors.c)            | `0x800761f8` | 43.02%              | 172            | 180            | No          |
 | [UpdateMusicPlaybackAndFade](src/n64/drafts/musicplayback.c)                          | `0x800592e8` | 99.94%              | 668            | 668            | No          |
 | [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                      | `0x800be51c` | 82.50%              | 1536           | 1548           | No          |
 | [RenderOrderedSceneAnimationSlots](src/n64/drafts/orderedanimation.c)                 | `0x800fb15c` | 97.00%              | 1292           | 1276           | No          |

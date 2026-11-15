@@ -28,6 +28,21 @@ typedef struct {
  */
 extern const CartridgeMonitorMemoryRegion g_asCartridgeMonitorMemoryRegions[];
 
+/** Instruction words copied from each monitor template into an exception vector. */
+#define CARTRIDGE_MONITOR_VECTOR_TEMPLATE_WORD_COUNT 5
+
+/** Five instruction words copied into the general exception vector.
+ * @ghidraAddress USA: 0x80076188
+ */
+extern const u32
+    g_awGeneralExceptionMonitorVectorTemplate[CARTRIDGE_MONITOR_VECTOR_TEMPLATE_WORD_COUNT];
+
+/** Five instruction words copied into the TLB exception vector.
+ * @ghidraAddress USA: 0x800761c0
+ */
+extern const u32
+    g_awTlbExceptionMonitorVectorTemplate[CARTRIDGE_MONITOR_VECTOR_TEMPLATE_WORD_COUNT];
+
 /** Verified host commands and target handshake responses. */
 enum {
     CARTRIDGE_MONITOR_COMMAND_IDLE = 0,        /*!< Wait for another host command. */
