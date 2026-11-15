@@ -1068,6 +1068,9 @@
   "src/n64/libultra/os/seteventmesg.c": {
     "osSetEventMesg": "0x8007f7e0"
   },
+  "src/n64/libultra/os/setfpccsr.s": {
+    "__osSetFpcCsr": "0x8007f4d0"
+  },
   "src/n64/libultra/os/setglobalintmask.c": {
     "__osSetGlobalIntMask": "0x80091580"
   },

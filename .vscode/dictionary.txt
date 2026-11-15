@@ -968,6 +968,7 @@ setchannelinstrument
 setcimg
 seteventmesg
 setfogcolor
+setfpccsr
 setgeometrymode
 setglobalintmask
 setintmask
