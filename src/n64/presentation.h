@@ -4,6 +4,20 @@
 #include "n64/menu.h"
 #include "ultratypes.h"
 
+/** Styled-text command string for one scene-presentation line: shadow, region,
+ * font height, RGB colour, then byte text.
+ * @ghidraAddress USA: 0x8009ec98
+ */
+extern const char g_szScenePresentationTextLineFormat[];
+
+/** Draw one byte-string line in the scene-presentation text region.
+ * @param text Nonnull zero-terminated byte string to draw.
+ * @param line Signed line index; each step advances twelve pixels vertically.
+ * @pre The font renderer and graphics command buffer are initialized.
+ * @ghidraAddress USA: 0x800f7f7c
+ */
+void DrawScenePresentationTextLine(const char *text, s32 line);
+
 /** @ghidraAddress USA: 0x8017abd8 */
 extern u16 g_wResultPresentationStateHandle;
 

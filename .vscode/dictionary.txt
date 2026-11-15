@@ -662,6 +662,7 @@ preapproved
 prenmi
 preparedtext
 presentationload
+presentationtextline
 proceduralbackground
 proceduralheat
 proceduralheatinit

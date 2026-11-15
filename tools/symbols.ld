@@ -373,6 +373,7 @@ g_wStandaloneSceneAnimationStateHandle = 0x8017ABFA;
 g_wStandaloneSceneAnimationDataHandle = 0x8017ABFC;
 g_pWorkHeapCursor = 0x80094B6C;
 PROVIDE(g_szFreeHeapByteCounterFormat = 0x8009C8C8);
+PROVIDE(g_szScenePresentationTextLineFormat = 0x8009EC98);
 g_pRomBaseAddress = 0x80000308;
 g_dBezierBlendUnit = 0x8009EC88;
 g_flLocalizedTextBannerPhase = 0x8015C8A4;
