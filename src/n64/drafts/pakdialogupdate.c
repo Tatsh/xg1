@@ -16,8 +16,9 @@ void UpdateControllerPakDialogScreen(MenuControllerInput *inputs, s32 active) {
     ControllerPakOperation *request =
         &g_adControllerPakOperations[g_nPakOperationRequestStackIndex];
     s32 opacity;
+    MenuControllerInput *selectedInput = inputs + g_nFrontendActiveControllerPort;
 
-    if (inputs[g_nFrontendActiveControllerPort].heldButtons != 0) {
+    if (selectedInput->heldButtons != 0) {
         g_nPakDialogElapsedFrames = 0;
     }
     if (g_nPakDialogOpacityStep >= 0 &&
