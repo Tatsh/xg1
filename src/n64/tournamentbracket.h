@@ -151,4 +151,11 @@ void LoadTournamentBracketBackgroundModel(void);
  */
 void ReleaseTournamentBracketScreen(void *context);
 
+/** Release both tournament roster entry groups and their screen resources.
+ * @param context Screen context forwarded to each entry callback release.
+ * @pre Roster entries and the procedural background have been initialised.
+ * @ghidraAddress USA: 0x800f26e8
+ */
+void ReleaseTournamentRosterScreen(void *context);
+
 #endif

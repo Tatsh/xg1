@@ -372,6 +372,7 @@ lensflareghost
 lensflareload
 lensflareocclusion
 lensflarepoolinit
+lensflareposition
 lensflareproject
 lensflarerender
 lensflareupdate
@@ -1074,6 +1075,7 @@ tournamentresults
 tournamentresultsinit
 tournamentroster
 tournamentrosterinit
+tournamentrosterrelease
 tournamentrosterrender
 trackcategory
 trackcollisiongeometry

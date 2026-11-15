@@ -371,6 +371,9 @@
   "src/n64/lensflarepoolinit.c": {
     "InitializeReusableLensFlarePool": "0x80100760"
   },
+  "src/n64/lensflareposition.c": {
+    "SetReusableLensFlarePosition": "0x80100888"
+  },
   "src/n64/libultra/audio/allocparam.c": {
     "__allocParam": "0x80085110"
   },
@@ -1640,6 +1643,9 @@
   },
   "src/n64/tournamentrosterinit.c": {
     "InitializeTournamentRosterScreen": "0x800f25f4"
+  },
+  "src/n64/tournamentrosterrelease.c": {
+    "ReleaseTournamentRosterScreen": "0x800f26e8"
   },
   "src/n64/trackflashupdate.c": {
     "UpdateIntermittentTrackFlash": "0x80100a6c"

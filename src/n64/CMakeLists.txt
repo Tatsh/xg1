@@ -162,6 +162,7 @@ xg1_add_sn64_sources(xg1_n64
   frontendstartupmessage.c
   lensflarepoolinit.c
   lensflareacquire.c
+  lensflareposition.c
   racerspatialsound.c
   freeheapcounter.c
   monitorhostrequest.c
@@ -316,6 +317,7 @@ xg1_add_sn64_sources(xg1_n64
   rosterentry.c
   tournamententrantremove.c
   tournamentrosterinit.c
+  tournamentrosterrelease.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

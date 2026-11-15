@@ -15,7 +15,13 @@ typedef struct LensFlareSource LensFlareSource;
  */
 s32 AcquireReusableLensFlareAtPosition(f32 position[3]);
 
-/** @ghidraAddress USA: 0x80100888 */
+/** Move an acquired reusable flare to a new world position.
+ * The ROM ignores index -1, inactive slots, and slots marked available.
+ * @param position Readable three-component world-space position.
+ * @param index Acquired reusable-flare index, or -1 for no flare.
+ * @pre Other indices are within the reusable pool and its source pointer is valid.
+ * @ghidraAddress USA: 0x80100888
+ */
 void SetReusableLensFlarePosition(f32 position[3], s32 index);
 
 /** @ghidraAddress USA: 0x801008dc */
