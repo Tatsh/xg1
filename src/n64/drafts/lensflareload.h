@@ -44,6 +44,8 @@ extern ReusableLensFlarePoolPrefix *g_pReusableLensFlarePool;
 /** Adjust each view's visibility according to projection and occlusion state.
  * @param object Writable complete flare source.
  * @param previous Unused preceding scene object.
+ * @pre The active viewport count is between zero and four, and each active
+ * visibility starts between zero and 255.
  * @ghidraAddress USA: 0x800ff128
  */
 void UpdateSceneLensFlareSource(SceneObject *object, SceneObject *previous);

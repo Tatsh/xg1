@@ -308,6 +308,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   lensflarerender.c
   lensflareproject.c
   lensflareload.c
+  lensflareupdate.c
   scenebillboardload.c
   lensflareghost.c
   lzhufdecode.c
