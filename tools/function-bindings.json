@@ -5,14 +5,5 @@
     "__osRestoreInt": "0x8007efd0",
     "__osSetSR": "0x8007f4e0"
   },
-  "sources": {
-    "src/n64/interrupt.c": {
-      "__osGetSR": "0x800762dc",
-      "__osSetSR": "0x800762e8"
-    },
-    "src/n64/monitorcommands.c": {
-      "__osGetSR": "0x800762dc",
-      "__osSetSR": "0x800762e8"
-    }
-  }
+  "sources": {}
 }

@@ -552,6 +552,7 @@ monitorexception
 monitorhostcommand
 monitorhostrequest
 monitorinit
+monitorstatus
 monitorstreamread
 monitorstreamwrite
 monitortransfer

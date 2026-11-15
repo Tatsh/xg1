@@ -1284,6 +1284,10 @@
   "src/n64/monitorinit.c": {
     "InitializeCartridgeHostMonitor": "0x80075a20"
   },
+  "src/n64/monitorstatus.s": {
+    "__osGetSR_800762DC": "0x800762dc",
+    "__osSetSR_800762E8": "0x800762e8"
+  },
   "src/n64/monitortransfer.c": {
     "TransferCartridgeMonitorMemory": "0x80075704"
   },
