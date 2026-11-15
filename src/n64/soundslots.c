@@ -20,6 +20,29 @@ void ClearSoundEffectUserData(s32 identifier) {
     }
 }
 
+void SetSoundEffectUserData(s32 identifier, u32 userData1, u32 userData2) {
+    SoundEffectSlot *slot;
+    s32 index;
+
+    for (index = 0; index < SOUND_EFFECT_SLOT_COUNT; index++) {
+        slot = &g_adActiveSoundEffectSlots[index];
+        if (slot->requestToken == identifier && slot->state != SOUND_EFFECT_SLOT_FREE) {
+            slot->userData1 = userData1;
+            slot->userData2 = userData2;
+            return;
+        }
+    }
+
+    for (index = 0; index < SOUND_EFFECT_SLOT_COUNT; index++) {
+        slot = &g_adPendingSoundEffectSlots[index];
+        if (slot->requestToken == identifier && slot->state != SOUND_EFFECT_SLOT_FREE) {
+            slot->userData1 = userData1;
+            slot->userData2 = userData2;
+            return;
+        }
+    }
+}
+
 void StopSoundEffectRequest(s32 identifier) {
     s32 index;
 

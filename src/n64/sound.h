@@ -137,7 +137,14 @@ void RequestMusicStop(void);
 /** @ghidraAddress USA: 0x800596f4 */
 void ClearSoundEffectUserData(s32 identifier);
 
-/** @ghidraAddress USA: 0x80059770 */
+/** Replace payload words on the first active or pending request with a matching token.
+ * Active slots are searched first; free slots with a matching token are skipped. No change
+ * occurs if neither array has a live matching request.
+ * @param identifier Request token to find.
+ * @param userData1 New first callback payload word.
+ * @param userData2 New second callback payload word.
+ * @ghidraAddress USA: 0x80059770
+ */
 void SetSoundEffectUserData(s32 identifier, u32 userData1, u32 userData2);
 
 /** Combat projectile carrying the sound position and request handle. */
