@@ -1,6 +1,7 @@
 #ifndef XG1_WEAPONRENDER_DRAFT_H
 #define XG1_WEAPONRENDER_DRAFT_H
 
+#include "common/interpolate.h"
 #include "n64/matrix.h"
 #include "weaponrender_types.h"
 
@@ -87,9 +88,6 @@ extern const f32 g_flWeaponAimedNegativePivotZ;
 
 /** @ghidraAddress USA: 0x8009db90 */
 extern const f32 g_flWeaponAimedGlowScale;
-
-/** @ghidraAddress USA: 0x80056b40 */
-extern s32 InterpolateIntegersFixed12(s32 first, s32 second, s32 weight);
 
 /** @ghidraAddress USA: 0x8010a010 */
 extern Gfx g_adWeaponRenderSetup[];

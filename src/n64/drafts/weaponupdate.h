@@ -220,8 +220,6 @@ SoundEffectSlotCallback HandleAudibleTrackedSourceSound;
  * @ghidraAddress USA: 0x800fd888
  */
 void CreateRacerSpeedSiphonBeam(WeaponUpdateRacerCandidate *racer);
-/** @ghidraAddress USA: 0x80056b40 */
-s32 InterpolateIntegersFixed12(s32 first, s32 second, s32 weight);
 /** Spacing in local up-axis units between the two weapon mount positions.
  * @ghidraAddress USA: 0x8009dc10
  */

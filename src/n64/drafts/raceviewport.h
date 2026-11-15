@@ -1,6 +1,7 @@
 #ifndef XG1_RACEVIEWPORT_CANDIDATE_H
 #define XG1_RACEVIEWPORT_CANDIDATE_H
 
+#include "common/interpolate.h"
 #include "common/matrix.h"
 #include "n64/drafts/racerlabels.h"
 #include "n64/drafts/racerphysics.h"
@@ -215,15 +216,6 @@ extern const f32 g_flViewportFastTextureDivisor;
  */
 extern const f32 g_flViewportCloakingLightDirectionScale;
 
-/**
- * Interpolate signed integers with a 12-bit fractional weight.
- * @param first First endpoint.
- * @param second Second endpoint.
- * @param weight Fixed-point weight; 4096 selects the second endpoint.
- * @return Interpolated signed value.
- * @ghidraAddress USA: 0x80056b40
- */
-s32 InterpolateIntegersFixed12(s32 first, s32 second, s32 weight);
 /** Viewport option bits, pass selectors, and graphics-format constants. */
 enum {
     VIEWPORT_OPTION_ROTATING_MODEL = 1,       /*!< Draw the optional rotating model. */
