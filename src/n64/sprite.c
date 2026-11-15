@@ -1,5 +1,7 @@
 #include "sprite.h"
 
+enum { SPRITE_QUAD_BATCH_ENABLED = 1 };
+
 void WriteInterfaceRenderMode(Gfx **displayList, s32 antialias) {
     gDPPipeSync((*displayList)++);
     if (antialias) {
@@ -21,6 +23,13 @@ void UseSpriteTextureRectangleRendering(Gfx **displayList) {
     gDPSetTexturePersp((*displayList)++, G_TP_NONE);
     g_nSpriteQuadBatchEnabled = 0;
     g_nSpriteQuadVertexDepth = 0;
+}
+
+void EnableBatchedSpriteQuadDrawing(Gfx **displayList, s32 depth) {
+    gDPPipeSync((*displayList)++);
+    gDPSetTexturePersp((*displayList)++, G_TP_PERSP);
+    g_nSpriteQuadBatchEnabled = SPRITE_QUAD_BATCH_ENABLED;
+    g_nSpriteQuadVertexDepth = depth;
 }
 
 void RenderSpriteWithAxisScales(Gfx **displayList,

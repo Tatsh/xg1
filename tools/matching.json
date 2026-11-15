@@ -1561,6 +1561,7 @@
   },
   "src/n64/sprite.c": {
     "BeginSpriteRendering": "0x80064ae8",
+    "EnableBatchedSpriteQuadDrawing": "0x80064bb0",
     "EndSpriteRendering": "0x80064b28",
     "RenderSpriteWithAxisScales": "0x80066038",
     "RenderSpriteWithUniformScale": "0x80066078",

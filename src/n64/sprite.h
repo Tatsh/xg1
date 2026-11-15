@@ -32,7 +32,12 @@ extern u32 g_dwSpriteBottomLeftColor;
 /** @ghidraAddress USA: 0x80064ae8 */
 void BeginSpriteRendering(Gfx **displayList);
 
-/** @ghidraAddress USA: 0x80064bb0 */
+/** Enable perspective-correct batched sprite quads after a pipeline sync.
+ * @param displayList Writable command cursor advanced past two commands.
+ * @param depth Depth used by subsequent batched sprite vertices.
+ * @pre The command buffer has room for two graphics commands.
+ * @ghidraAddress USA: 0x80064bb0
+ */
 void EnableBatchedSpriteQuadDrawing(Gfx **displayList, s32 depth);
 
 /** @ghidraAddress USA: 0x80064b64 */
