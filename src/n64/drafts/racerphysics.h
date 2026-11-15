@@ -531,7 +531,15 @@ void DropRacerScoreItemOnDamage(RacerPhysicsStateCandidate *racer);
  * @ghidraAddress USA: 0x8005a6a0
  */
 void PlayRacerSpatialSoundWithParameters(RacerPhysicsStateCandidate *racer, s32 sample, s32 value);
-/** @ghidraAddress USA: 0x800b16ac */
+/** Query movement collision against the active level's relocated data root.
+ * @param previous Readable previous world position, three floats.
+ * @param position Writable current world position, three floats.
+ * @param radius Nonnegative sweep padding in world units.
+ * @param contact Writable collision contact and correction result.
+ * @pre The active level runtime and its data root are initialized; query inputs satisfy
+ * QuerySweptTrackCollision's geometry and aliasing requirements.
+ * @ghidraAddress USA: 0x800b16ac
+ */
 void RunActiveTrackMovementProbe(f32 *previous,
                                  f32 *position,
                                  s32 radius,

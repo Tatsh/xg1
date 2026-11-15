@@ -1679,6 +1679,9 @@
   "src/n64/trackflashupdate.c": {
     "UpdateIntermittentTrackFlash": "0x80100a6c"
   },
+  "src/n64/trackmovementprobe.c": {
+    "RunActiveTrackMovementProbe": "0x800b16ac"
+  },
   "src/n64/trackpathprobeinit.c": {
     "InitializeTrackPathProbe": "0x8004ebf4"
   },

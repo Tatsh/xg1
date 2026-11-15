@@ -1091,6 +1091,7 @@ trackflashupdate
 trackfog
 trackitem
 trackmotion
+trackmovementprobe
 trackparticleload
 trackpathprobeinit
 trackpickup
