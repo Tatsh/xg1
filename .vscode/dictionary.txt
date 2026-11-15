@@ -722,6 +722,7 @@ racerrankings
 racerreposition
 racerreset
 racerrumblerequest
+racerscoretext
 racershadow
 racershadowcreate
 racerspatialsound

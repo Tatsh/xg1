@@ -105,7 +105,7 @@ typedef struct RacerPhysicsStateCandidate {
     s32 lapCrossingBalance;             /* +0x468 */
     s32 lastLapTicks;                   /* +0x46c */
     s32 lapTicks[5];       /*!< Five lap durations in ticks, or -1 before timing, at 0x470. */
-    s32 score;             /* +0x484 */
+    s32 score;             /*!< Current racer score at offset 0x484. */
     u32 raceEventFlags;    /* +0x488 */
     s32 lastScoreDropTick; /*!< Tick of the last successful dropped-score allocation, at 0x48c. */
     s32 overtakeCount;     /* +0x490 */

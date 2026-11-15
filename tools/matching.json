@@ -1303,6 +1303,9 @@
   "src/n64/racerrumblerequest.c": {
     "RequestRacerControllerRumble": "0x8007500c"
   },
+  "src/n64/racerscoretext.c": {
+    "DrawRacerScoreText": "0x800c153c"
+  },
   "src/n64/racershadowcreate.c": {
     "CreateRacerProjectedShadow": "0x800d3ff0"
   },

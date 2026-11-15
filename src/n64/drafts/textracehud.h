@@ -83,8 +83,16 @@ extern const f32 g_flTextHudSpeedScale;
 extern Gfx g_adTextRaceHudRenderState[TEXT_HUD_RENDER_STATE_COMMANDS];
 /** @ghidraAddress USA: 0x80175398 */
 extern u16 g_awHudLapRecordText[];
-/** @ghidraAddress USA: 0x8009cb68 */
+/** Zero-padded score format with a trailing line feed. @ghidraAddress USA: 0x8009cb68 */
 extern const char g_szHudScoreFormat[];
+/** Draw a zero-padded racer score when finish detection is enabled.
+ * @param racer Readable racer with the current score.
+ * @param x Horizontal text region position in screen pixels.
+ * @param y Vertical text region position in screen pixels.
+ * @pre Font state and display-list storage are initialized.
+ * @ghidraAddress USA: 0x800c153c
+ */
+void DrawRacerScoreText(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 /** @ghidraAddress USA: 0x8009cb70 */
 extern const char g_szHudAsciiTextFormat[];
 /** Health label rendered beside its numeric value.
