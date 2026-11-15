@@ -81,7 +81,21 @@ extern SoundEffectSlot g_adPendingSoundEffectSlots[SOUND_EFFECT_SLOT_COUNT];
 /** @ghidraAddress USA: 0x800597e8 */
 void StopSoundEffectRequest(s32 identifier);
 
-/** @ghidraAddress USA: 0x8005a4e8 */
+/** Unit sound volume in signed 16.16 fixed point. */
+enum { SOUND_VOLUME_UNITY_FIXED16 = 1 << 16 /*!< Full-scale signed 16.16 volume. */ };
+
+/** Submit a spatial sound with unit initial volume.
+ * @param x Source X position in world units.
+ * @param y Source Y position in world units.
+ * @param z Source Z position in world units.
+ * @param velocityX Source X velocity in snapshot units.
+ * @param velocityY Source Y velocity in snapshot units.
+ * @param velocityZ Source Z velocity in snapshot units.
+ * @param sample Sound sample index.
+ * @param listenerIndex Explicit listener index, or invalid index for nearest-listener search.
+ * @pre The sound system and listener snapshots are initialized.
+ * @ghidraAddress USA: 0x8005a4e8
+ */
 void PlaySpatialSound(f32 x,
                       f32 y,
                       f32 z,
@@ -91,7 +105,22 @@ void PlaySpatialSound(f32 x,
                       s32 sample,
                       s32 listenerIndex);
 
-/** @ghidraAddress USA: 0x8005a52c */
+/** Spatialise and queue one sound request with the supplied initial volume.
+ * Initial pitch is one, pan is centred at 64, and effects mix starts at zero.
+ * Rejected sounds are not queued. The queue's request token is discarded.
+ * @param x Source X position in world units.
+ * @param y Source Y position in world units.
+ * @param z Source Z position in world units.
+ * @param velocityX Source X velocity in snapshot units.
+ * @param velocityY Source Y velocity in snapshot units.
+ * @param velocityZ Source Z velocity in snapshot units.
+ * @param sample Sound sample index.
+ * @param listenerIndex Explicit listener index, or invalid index for nearest-listener search.
+ * @param volumeFixed16 Initial signed volume in 16.16 fixed point.
+ * @pre The sound system and listener snapshots are initialized. The sample indexes
+ * a readable priority entry if spatial calculation accepts the sound.
+ * @ghidraAddress USA: 0x8005a52c
+ */
 void PlaySpatialSoundWithParameters(f32 x,
                                     f32 y,
                                     f32 z,

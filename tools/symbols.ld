@@ -801,6 +801,7 @@ PROVIDE(g_dDecayingPositionalSoundVolumeOffset = 0x8004BDE0);
 PROVIDE(g_flSpatialSoundPitchMinimum = 0x8004bdb8);
 PROVIDE(g_flSpatialSoundPanScale = 0x8004bdbc);
 PROVIDE(g_flSpatialSoundPanMaximum = 0x8004bdc0);
+PROVIDE(g_flSpatialSoundInitialPitch = 0x8004bdc4);
 PROVIDE(g_adMenuOrthographicProjection = 0x8016a138);
 PROVIDE(g_sMenuPerspectiveViewProjection = 0x801630a8);
 PROVIDE(g_sMenuIdentityMatrix = 0x801630e8);

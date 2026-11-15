@@ -98,6 +98,11 @@ extern const f32 g_flSpatialSoundPanScale;
  */
 extern const f32 g_flSpatialSoundPanMaximum;
 
+/** Initial unit pitch passed to spatial calculation before Doppler adjustment.
+ * @ghidraAddress USA: 0x8004bdc4
+ */
+extern const f32 g_flSpatialSoundInitialPitch;
+
 /** Smaller value using <=; arguments may be evaluated more than once. */
 #define SPATIAL_SOUND_MIN(a, b) ((a) <= (b) ? (a) : (b))
 /** Larger value using <=; arguments may be evaluated more than once. */

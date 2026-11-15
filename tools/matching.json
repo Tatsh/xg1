@@ -1433,6 +1433,9 @@
   "src/n64/spatialsound.c": {
     "CalculateSpatialSoundParameters": "0x8005a038"
   },
+  "src/n64/spatialsoundplay.c": {
+    "PlaySpatialSoundWithParameters": "0x8005a52c"
+  },
   "src/n64/speedometer.c": {
     "DrawRacerSpeedometer": "0x800bb93c"
   },

@@ -8,8 +8,15 @@ void PlaySpatialSound(f32 x,
                       f32 velocityZ,
                       s32 sample,
                       s32 listenerIndex) {
-    PlaySpatialSoundWithParameters(
-        x, y, z, velocityX, velocityY, velocityZ, sample, listenerIndex, 0x10000);
+    PlaySpatialSoundWithParameters(x,
+                                   y,
+                                   z,
+                                   velocityX,
+                                   velocityY,
+                                   velocityZ,
+                                   sample,
+                                   listenerIndex,
+                                   SOUND_VOLUME_UNITY_FIXED16);
 }
 
 void RequestMusicStop(void) {

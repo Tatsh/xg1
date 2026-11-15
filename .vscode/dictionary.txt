@@ -932,6 +932,7 @@ spatialises
 spatialize
 spatialsound
 spatialsoundlifecycle
+spatialsoundplay
 spdevicebusy
 speedsiphon
 speedsiphoncreate
