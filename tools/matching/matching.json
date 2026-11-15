@@ -151,6 +151,9 @@
     "SubstituteThreeWideStringArguments": "0x8005da50",
     "SubstituteTwoWideStringArguments": "0x8005da30"
   },
+  "src/n64/ambientcolor.c": {
+    "InterpolateTrackAmbientColorAtPosition": "0x800a1d9c"
+  },
   "src/n64/ambientplaneindexnext.c": {
     "GetNextTrackAmbientColorPlaneIndex": "0x800a1d50"
   },

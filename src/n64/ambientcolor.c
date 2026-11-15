@@ -75,10 +75,10 @@ void InterpolateTrackAmbientColorAtPosition(
         }
     }
     difference = firstDistance - secondDistance;
-    if (difference == 0) {
-        fraction = 0;
-    } else {
+    if (difference != 0) {
         fraction = firstDistance / difference;
+    } else {
+        fraction = 0;
     }
     red = (second->color[0] - first->color[0]) * fraction + first->color[0];
     green = (second->color[1] - first->color[1]) * fraction + first->color[1];

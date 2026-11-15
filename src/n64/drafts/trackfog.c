@@ -72,10 +72,10 @@ void InterpolateTrackFogAtCamera(RaceViewportCameraCandidate *camera) {
         }
     }
     difference = firstDistance - secondDistance;
-    if (difference == 0) {
-        fraction = 0;
-    } else {
+    if (difference != 0) {
         fraction = firstDistance / difference;
+    } else {
+        fraction = 0;
     }
     camera->farClipDistance =
         (second->farClipDistance - first->farClipDistance) * fraction + first->farClipDistance;
