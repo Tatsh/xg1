@@ -1223,6 +1223,9 @@
   "src/n64/pooledshots.c": {
     "RenderPooledRacerShots": "0x800c2fe0"
   },
+  "src/n64/pooledshotsreset.c": {
+    "ResetPooledRacerShots": "0x800c2588"
+  },
   "src/n64/portal.c": {
     "UpdateTrackPortalEndpoint": "0x800d58d8"
   },

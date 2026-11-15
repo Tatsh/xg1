@@ -69,6 +69,20 @@ typedef struct {
 extern RacerShotPoolCandidate g_sRacerShotPool;
 /** @ghidraAddress USA: 0x801806f8 */
 extern RacerBeamPoolPrefixCandidate g_sRacerBeamPool;
+/** Beam-pool tail halfword cleared after slot reset; no reader identified.
+ * @ghidraAddress USA: 0x801807c8
+ */
+extern s16 g_nRacerBeamPoolResetWord;
+/** Initial beam reach loaded when all beam slots reset, 5.0f.
+ * @ghidraAddress USA: 0x8009cc08
+ */
+extern const f32 g_flRacerBeamInitialLength;
+
+/** Reset all shot states and all beam slots before scene loading.
+ * @pre Shared shot and beam pools are writable.
+ * @ghidraAddress USA: 0x800c2588
+ */
+void ResetPooledRacerShots(void);
 /** @ghidraAddress USA: 0x80109678 */
 extern Gfx g_adRacerShotBaseSetup[];
 /** @ghidraAddress USA: 0x801097b8 */

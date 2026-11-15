@@ -8,6 +8,7 @@
 #include "n64/drafts/scheduledanimationload.h"
 #include "n64/drafts/trackpickupload.h"
 #include "n64/drafts/trackportalload.h"
+#include "n64/pooledshots.h"
 #include "n64/proceduralquadload.h"
 #include "n64/randomdrift.h"
 #include "n64/swaypropcreate.h"
@@ -124,11 +125,6 @@ s32 CreateScrollingTrackEffect(const void *record);
  * @ghidraAddress USA: 0x800b4a80
  */
 void InitializeCombatEffectPool(void);
-/** Clear and initialise pooled racer shots after scene loading.
- * @pre Resource and racer state are initialised.
- * @ghidraAddress USA: 0x800c2588
- */
-void ResetPooledRacerShots(void);
 /** Initialise the reusable lens-flare pool after scene loading.
  * @pre Scene allocation and the flare registry are initialised.
  * @ghidraAddress USA: 0x80100760
