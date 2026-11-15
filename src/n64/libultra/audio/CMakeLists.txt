@@ -111,6 +111,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     cseqnewmarker.c
     cseqnextdelta.c
     cseqtickstosec.c
+    seqnew.c
     seqtickstosec.c
     timetosamples.c
     PROPERTIES
@@ -207,4 +208,5 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   voicepan.c
   voicequeue.c
   voicevolume.c
-  voiceneedsnotekill.c)
+  voiceneedsnotekill.c
+  seqnew.c)

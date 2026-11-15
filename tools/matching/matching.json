@@ -625,6 +625,11 @@
   "src/n64/libultra/audio/seqgetloc.c": {
     "alSeqGetLoc": "0x80083f30"
   },
+  "src/n64/libultra/audio/seqnew.c": {
+    "ReadMidiBigEndianInt16": "0x80084448",
+    "ReadMidiBigEndianUint32": "0x800843f8",
+    "alSeqNew": "0x80084478"
+  },
   "src/n64/libultra/audio/seqpostnext.c": {
     "__postNextSeqEvent": "0x80082a70"
   },

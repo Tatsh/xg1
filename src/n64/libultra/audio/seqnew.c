@@ -27,8 +27,6 @@ static s16 ReadMidiBigEndianInt16(ALSeq *sequence) {
 }
 
 void alSeqNew(ALSeq *sequence, u8 *data, s32 byteLength) {
-    f64 reciprocal;
-    f32 division;
 
     sequence->base = data;
     sequence->byteLength = byteLength;
@@ -50,9 +48,7 @@ void alSeqNew(ALSeq *sequence, u8 *data, s32 byteLength) {
     if (sequence->division & AL_MIDI_DIVISION_SMPTE_FLAG) {
         return;
     }
-    division = (f32)sequence->division;
-    reciprocal = 1.0 / (f64)division;
-    sequence->quarterNotesPerTick = (f32)reciprocal;
+    sequence->quarterNotesPerTick = 1.0 / (f32)sequence->division;
     if (ReadMidiBigEndianUint32(sequence) != AL_MIDI_TRACK_CHUNK) {
         return;
     }
