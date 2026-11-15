@@ -28,7 +28,9 @@ enum {
     SCHEDULER_GRAPHICS_BUFFER_COUNT = 2,
     SCHEDULER_MAX_PENDING_UPDATES = 3,
     SCHEDULER_MIN_RENDER_RETRACES = 2,
+    SCHEDULER_SCREENSHOT_FILL_PHASE = 2, /*!< Append the full-screen capture fill list. */
     SCHEDULER_SCREENSHOT_READY_PHASE = 4,
+    SCHEDULER_SCREENSHOT_FILL_COMMAND_COUNT = 9, /*!< Commands in the static capture fill list. */
     SCHEDULER_BLACKOUT_RETRACE = 24,
     SCHEDULER_SHUTDOWN_MUSIC_FADE = 15,
     SCHEDULER_FILL_COLOR_HALFWORD_REPEAT = 0x10001
@@ -105,7 +107,16 @@ void InitializeDefaultGameSettings(void);
 void ResetWorkHeap(void);
 /** @ghidraAddress USA: 0x80058890 */
 void InitializeGameAudioRuntime(void);
-/** @ghidraAddress USA: 0x8006f170 */
+/** Full-screen fill display list appended during screenshot capture phase two.
+ * Nine commands draw a viewport-sized rectangle and terminate the list.
+ * @ghidraAddress USA: 0x80097528
+ */
+extern const Gfx g_adScreenshotCaptureFullScreenFill[SCHEDULER_SCREENSHOT_FILL_COMMAND_COUNT];
+
+/** Terminate the current graphics command list and flush CPU cache writes.
+ * During screenshot capture phase two, first append the full-screen fill list.
+ * @ghidraAddress USA: 0x8006f170
+ */
 void FinishMenuDisplayList(void);
 /** Build and start an RSP graphics task using the frame's embedded display list.
  * The second argument is passed by the scheduler but the ROM routine does not read it;

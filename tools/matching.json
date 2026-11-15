@@ -223,6 +223,9 @@
   "src/n64/expandingflashcreate.c": {
     "CreateExpandingRacerFlashEffect": "0x800f4c1c"
   },
+  "src/n64/finishmenudisplaylist.c": {
+    "FinishMenuDisplayList": "0x8006f170"
+  },
   "src/n64/font.c": {
     "AllocateFontBatchBuffers": "0x80061bcc",
     "EndFontRendering": "0x80062c80",

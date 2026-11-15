@@ -246,6 +246,7 @@ ffcoef
 fforce
 fgain
 filternew
+finishmenudisplaylist
 finishranking
 fixedorientation
 fixedscaledeuler
@@ -750,6 +751,7 @@ ranlib
 rapidfuzz
 rdata
 rdparty
+rdpfullsync
 rdphalf
 rdploadsync
 rdppipesync

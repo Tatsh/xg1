@@ -126,6 +126,8 @@ typedef struct {
 #define G_MTX_PUSH 4
 #define G_RDPPIPESYNC 0xE7
 #define G_RDPTILESYNC 0xE8
+/** RDP full-sync command opcode. */
+#define G_RDPFULLSYNC 0xE9
 #define G_RDPLOADSYNC 0xE6
 #define G_SETTIMG 0xFD
 #define G_SETTILE 0xF5
@@ -702,6 +704,14 @@ typedef struct {
     {                                                                                              \
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = (u32)G_RDPPIPESYNC << 24;                                                   \
+        _g->words.w1 = 0;                                                                          \
+    }
+
+/** Emit an RDP full-sync command to the writable graphics packet. */
+#define gDPFullSync(packet)                                                                        \
+    {                                                                                              \
+        Gfx *_g = (packet);                                                                        \
+        _g->words.w0 = (u32)G_RDPFULLSYNC << 24;                                                   \
         _g->words.w1 = 0;                                                                          \
     }
 
