@@ -713,6 +713,7 @@ racerportalupdate
 racerrankings
 racerreposition
 racerreset
+racerrumblerequest
 racershadow
 racershadowcreate
 racerspatialsound

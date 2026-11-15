@@ -53,6 +53,19 @@ extern s32 g_anRumbleRandomActivationPeriod[CONTROLLER_PORT_COUNT];
  * @ghidraAddress USA: 0x8016ef38
  */
 extern s32 g_anRumbleDecayFrameThreshold[CONTROLLER_PORT_COUNT];
+
+/** Three adjacent per-controller request arrays, with a 48-byte N64 extent. */
+typedef struct {
+    s32 framesRemaining[CONTROLLER_PORT_COUNT]; /*!< Remaining effect updates for each port. */
+    s32 randomActivationPeriod[CONTROLLER_PORT_COUNT]; /*!< Activation divisor. */
+    s32 decayFrameThreshold[CONTROLLER_PORT_COUNT];    /*!< Decay threshold. */
+} RumbleRequestState;
+
+/** Shared view of the three contiguous, independently named rumble arrays.
+ * @ghidraAddress USA: 0x8016ef18
+ */
+extern RumbleRequestState g_sRumbleRequestState;
+
 /** Shared recovery counter; increments each call and resets when its new value exceeds sixty.
  * @ghidraAddress USA: 0x80097aa0
  */

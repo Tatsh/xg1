@@ -788,7 +788,6 @@ PROVIDE(g_nPostRaceTargetPoints = 0x8017aad0);
 PROVIDE(g_nRaceDifficulty = 0x80167c18);
 PROVIDE(g_flAiLookAheadSpeedScale = 0x8009bf4c);
 PROVIDE(g_flAiLookAheadInitialDistance = 0x8009bf50);
-PROVIDE(g_adActiveRaceEntrantProfiles = 0x801687c0);
 PROVIDE(g_anLiveRaceGridSlotMap = 0x801687e0);
 PROVIDE(g_nTournamentResumeFlag = 0x801682dc);
 PROVIDE(g_nPauseOwnerRacerIndex = 0x8016a630);
