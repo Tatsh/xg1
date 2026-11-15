@@ -4,6 +4,11 @@
 #include "n64/drafts/areaexplosioncreate.h"
 #include "ultratypes.h"
 
+/** Request code consumed after an active combat-effect update. */
+enum {
+    COMBAT_EFFECT_REMOVAL_REQUESTED = 1 /*!< Recycle the current effect slot. */
+};
+
 /** One requests recycling the current effect after its update callback.
  * The active-list traversal clears the request after removing that effect.
  * @ghidraAddress USA: 0x801807cc

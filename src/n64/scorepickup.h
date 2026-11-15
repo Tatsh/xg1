@@ -65,8 +65,9 @@ enum {
     DROPPED_SCORE_MINIMUM_GAP_TICKS = 60, /*!< Strictly more than this many ticks between drops. */
     DROPPED_SCORE_RENDER_FLAGS = 1,       /*!< Enable ordinary effect rendering. */
     DROPPED_SCORE_OWNER_EXCLUSION_TICKS = 300, /*!< Initial exclusion duration for the owner. */
-    DROPPED_SCORE_BLAST_OPACITY = 255,         /*!< Blast call's unused opacity argument. */
-    DROPPED_SCORE_BLAST_KIND = 12 /*!< Blast source kind forwarded to the effect slot. */
+    DROPPED_SCORE_LIFETIME_TICKS = 600, /*!< Available updates before a dropped pickup expires. */
+    DROPPED_SCORE_BLAST_OPACITY = 255,  /*!< Blast call's unused opacity argument. */
+    DROPPED_SCORE_BLAST_KIND = 12       /*!< Blast source kind forwarded to the effect slot. */
 };
 
 /** Advance a dropped pickup and remove it after its terminal hidden phase.

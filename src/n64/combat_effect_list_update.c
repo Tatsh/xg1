@@ -2,11 +2,7 @@
 #include "n64/racer.h"
 #include "n64/recoveryportal.h"
 
-enum {
-    COMBAT_EFFECT_REMOVAL_REQUESTED = 1,
-    COMBAT_EFFECT_FREE_KIND = -1,
-    COMBAT_EFFECT_KIND_OFFSET = 0x25a
-};
+enum { COMBAT_EFFECT_FREE_KIND = -1, COMBAT_EFFECT_KIND_OFFSET = 0x25a };
 
 typedef struct CombatEffectListNode CombatEffectListNode;
 

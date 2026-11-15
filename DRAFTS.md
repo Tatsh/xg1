@@ -280,6 +280,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateScheduledSceneAnimationSequences](src/n64/drafts/scheduledanimationupdate.c)   | `0x800fb9f0` | 93.54%              | 480            | 476            | No          |
 | [CreateTrackScorePickup](src/n64/drafts/scorepickupcreate.c)                          | `0x801047ec` | 94.39%              | 296            | 292            | No          |
 | [InitializeScorePickupPlacement](src/n64/drafts/scorepickupinit.c)                    | `0x801045e8` | 94.19%              | 516            | 508            | No          |
+| [UpdateDroppedRacerScorePickup](src/n64/drafts/scorepickupdropupdate.c)               | `0x80104aa8` | 100.00%             | 112            | 112            | Yes         |
 | [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                          | `0x80104b48` | 96.86%              | 1892           | 1900           | No          |
 | [UpdateRacerScreenFlashDecay](src/n64/drafts/screenflashdecay.c)                      | `0x800f49bc` | 99.89%              | 184            | 184            | No          |
 | [ExportMaskedBlurScreenshotTga](src/n64/drafts/screenshot.c)                          | `0x8006a3d8` | 91.83%              | 712            | 712            | No          |

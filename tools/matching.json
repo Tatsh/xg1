@@ -1444,6 +1444,7 @@
     "RenderDroppedRacerScorePickup": "0x80104b18",
     "RenderStaticScoreCollectible": "0x8010493c",
     "ResetSharedScorePickupArtwork": "0x801045d8",
+    "UpdateDroppedRacerScorePickup": "0x80104aa8",
     "UpdateStaticScoreCollectible": "0x80104914"
   },
   "src/n64/scorepickuprender.c": {
