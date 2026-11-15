@@ -387,6 +387,7 @@ g_dLocalizedTextBannerPhaseStep = 0x8004C018;
 g_flLocalizedTextBannerClosePhase = 0x8004C020;
 g_dMidiMicrosecondsPerSecondToTicks = 0x8004CE48;
 g_dCompressedSequenceMicrosecondsPerSecondToTicks = 0x8004C9B8;
+g_dCompressedSequenceMicrosecondsPerSecondToSeconds = 0x8004C9C0;
 g_adOsEventStates = 0x8015F588;
 g_wResultPresentationStateHandle = 0x8017ABD8;
 g_nPostRaceProgressionPortrait = 0x8017AABC;

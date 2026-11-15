@@ -380,6 +380,9 @@
   "src/n64/libultra/audio/cseqsetloc.c": {
     "alCSeqSetLoc": "0x80080400"
   },
+  "src/n64/libultra/audio/cseqtickstosec.c": {
+    "alCSeqTicksToSec": "0x80080c40"
+  },
   "src/n64/libultra/audio/cspplay.c": {
     "alCSPPlay": "0x80080e30"
   },

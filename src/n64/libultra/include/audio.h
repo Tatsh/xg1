@@ -37,6 +37,11 @@ extern const f64 g_dMidiMicrosecondsPerSecondToTicks;
 /** @ghidraAddress USA: 0x8004c9b8 */
 extern const f64 g_dCompressedSequenceMicrosecondsPerSecondToTicks;
 
+/** Double-precision microseconds in a second for compressed-sequence timing.
+ * @ghidraAddress USA: 0x8004c9c0
+ */
+extern const f64 g_dCompressedSequenceMicrosecondsPerSecondToSeconds;
+
 typedef struct {
     u32 trackOffsets[AL_CSEQ_TRACK_COUNT];
     u32 ticksPerQuarterNote;
@@ -58,6 +63,16 @@ typedef struct {
 
 /** @ghidraAddress USA: 0x80080b44 */
 u32 alCSeqSecToTicks(ALCSeq *sequence, f32 seconds, u32 tempo);
+
+/** Convert compressed-sequence ticks and tempo to seconds.
+ * @param sequence Readable sequence data with nonzero ticks per quarter note.
+ * @param ticks Signed sequence tick count.
+ * @param tempo Unsigned microseconds per quarter note.
+ * @return Elapsed seconds rounded to a single-precision result.
+ * @pre sequence and sequence->data are valid; ticks per quarter note is nonzero.
+ * @ghidraAddress USA: 0x80080c40
+ */
+f32 alCSeqTicksToSec(ALCSeq *sequence, s32 ticks, u32 tempo);
 
 typedef struct {
     u32 activeTrackMask;
