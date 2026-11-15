@@ -387,6 +387,9 @@
     "alAuxBusParam": "0x800869d0",
     "alMainBusParam": "0x80087760"
   },
+  "src/n64/libultra/audio/cents2ratio.c": {
+    "alCents2Ratio": "0x80088ee0"
+  },
   "src/n64/libultra/audio/close.c": {
     "alClose": "0x800802b4"
   },

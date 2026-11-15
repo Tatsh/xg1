@@ -609,7 +609,21 @@ typedef struct {
  */
 s32 alSynAllocVoice(ALSynth *synthesizer, ALVoice *voice, ALVoiceConfig *configuration);
 
-/** @ghidraAddress USA: 0x80088ee0 */
+/** Float multiplier for a positive pitch-cent step.
+ * @ghidraAddress USA: 0x8004cf98
+ */
+extern const f32 g_flPositiveCentPitchRatio;
+
+/** Float multiplier for a negative pitch-cent step.
+ * @ghidraAddress USA: 0x8004cf9c
+ */
+extern const f32 g_flNegativeCentPitchRatio;
+
+/** Convert signed cents to a pitch ratio by exponentiation by squaring.
+ * @param cents Signed pitch difference in hundredths of a semitone.
+ * @return Frequency multiplier for the given pitch difference.
+ * @ghidraAddress USA: 0x80088ee0
+ */
 f32 alCents2Ratio(s32 cents);
 
 struct ALSequenceVoice {
