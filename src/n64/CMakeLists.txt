@@ -143,6 +143,7 @@ xg1_add_sn64_sources(xg1_n64
   continuoussoundinit.c
   racerlapindicator.c
   racerrumblerequest.c
+  gameoptionsinit.c
   presentationtextline.c
   trackplane.c
   audiodmarecycle.c

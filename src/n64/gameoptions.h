@@ -3,11 +3,21 @@
 
 #include "menuentry.h"
 
-/** Game-options widget indices copied into persistent settings on release. */
+/** Widget indices and resource identifiers used by the game-options screen. */
 enum {
-    GAME_OPTIONS_BIKE_LABELS = 4, /*!< Bike-label display choice widget. */
-    GAME_OPTIONS_WEAPONS = 6      /*!< Weapons-enabled choice widget. */
+    GAME_OPTIONS_BIKE_LABELS = 4,                /*!< Bike-label display choice widget. */
+    GAME_OPTIONS_WEAPONS = 6,                    /*!< Weapons-enabled choice widget. */
+    GAME_OPTIONS_LANGUAGE_TEXTURE_RESOURCE = 30, /*!< Localized language texture resource. */
+    GAME_OPTIONS_SLIDER_SPRITE_RESOURCE = 43,    /*!< Slider sprite resource. */
+    GAME_OPTIONS_SCENE_ANIMATION = 21            /*!< Background scene animation resource. */
 };
+
+/** Save the heap, load widget resources, seed choices, and start the animation.
+ * @param context Frontend context forwarded to widget initialization.
+ * @pre The resource archive, menu widgets, scene animation, and heap are initialized.
+ * @ghidraAddress USA: 0x800697c0
+ */
+void InitializeGameOptionsMenu(void *context);
 
 /**
  * Release option widgets and resources, commit the two settings, and restore the menu heap.
@@ -63,6 +73,11 @@ extern u16 g_wGameOptionsSliderSpriteHandle;
  * @ghidraAddress USA: 0x80167c04
  */
 extern s32 g_nBikeLabelDisplayMode;
+
+/** Big-endian low halfword of the persisted bike-label choice.
+ * @ghidraAddress USA: 0x80167c06
+ */
+extern u16 g_wBikeLabelDisplayModeChoice;
 
 /**
  * Nonzero when the released game-options menu enables weapons.

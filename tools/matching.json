@@ -273,6 +273,9 @@
   "src/n64/gameoptions.c": {
     "ReleaseGameOptionsMenu": "0x80069854"
   },
+  "src/n64/gameoptionsinit.c": {
+    "InitializeGameOptionsMenu": "0x800697c0"
+  },
   "src/n64/gameoptionsrender.c": {
     "RenderGameOptionsMenu": "0x800699dc"
   },
