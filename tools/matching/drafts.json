@@ -1,0 +1,2028 @@
+{
+  "src/common/drafts/animationorientation.c": {
+    "address": "0x800f6818",
+    "function": "UpdateSceneAnimationSlotOrientation",
+    "rodata_address": "0x8009eb58"
+  },
+  "src/common/drafts/bezierevaluate.c": {
+    "address": "0x800f75ac",
+    "function": "EvaluateCubicBezierPosition",
+    "rodata_address": "0x8009ec30"
+  },
+  "src/common/drafts/beziersample.c": {
+    "address": "0x800f7b64",
+    "function": "BuildAndSampleCubicBezierSegment",
+    "rodata_address": "0x8009ec90"
+  },
+  "src/common/drafts/beziertangent.c": {
+    "address": "0x800f7784",
+    "function": "CalculateBezierControlPointFromBlendedTangents",
+    "rodata_address": "0x8004b400"
+  },
+  "src/common/drafts/boundedrandom.c": {
+    "address": "0x80056a9c",
+    "function": "GenerateBoundedGameRandom",
+    "rodata_address": "0x8004b400"
+  },
+  "src/common/drafts/bytewideformat.c": {
+    "address": "0x80063518",
+    "function": "FormatWideTextFromByteFormatString",
+    "rodata_address": "0x8004b400"
+  },
+  "src/common/drafts/lzhuftreeinit.c": {
+    "address": "0x80057324",
+    "function": "InitializeLzhufTree",
+    "rodata_address": "0x8004b400"
+  },
+  "src/common/drafts/orientationmatrix.c": {
+    "address": "0x800560bc",
+    "function": "BuildDirectionUpOrientationMatrixF",
+    "rodata_address": "0x8004b400"
+  },
+  "src/common/drafts/pointoscillator.c": {
+    "address": "0x800f0874",
+    "function": "AdvanceProceduralPointOscillator",
+    "rodata_address": "0x8009e958"
+  },
+  "src/common/drafts/trianglenormal.c": {
+    "address": "0x80055a18",
+    "function": "ComputeShortTriangleUnitNormal",
+    "rodata_address": "0x8004b400"
+  },
+  "src/common/drafts/triangleraster.c": {
+    "address": "0x800f0ad8",
+    "function": "RasterizeAnimatedTriangleToTexture",
+    "rodata_address": "0x8009e978"
+  },
+  "src/common/drafts/viewrotation.c": {
+    "address": "0x8005649c",
+    "function": "BuildViewRotationFromDirectionAndUp",
+    "rodata_address": "0x8004b400"
+  },
+  "src/common/drafts/wide_signed_integer.c": {
+    "address": "0x8006317c",
+    "function": "FormatWideSignedInteger",
+    "rodata_address": "0x8004b400"
+  },
+  "src/common/drafts/widedecimal.c": {
+    "address": "0x80063330",
+    "function": "FormatWideDecimalTwoPlaces",
+    "rodata_address": "0x8004c088"
+  },
+  "src/common/libultra/drafts/gu/alignf.c": {
+    "address": "0x8007c3f0",
+    "function": "guAlignF",
+    "rodata_address": "0x8004c7d8"
+  },
+  "src/common/libultra/drafts/gu/positionf.c": {
+    "address": "0x8007e0c0",
+    "function": "guPositionF",
+    "rodata_address": "0x8004c8d8"
+  },
+  "src/common/libultra/drafts/gu/rotaterpyf.c": {
+    "address": "0x8007dbb0",
+    "function": "guRotateRPYF",
+    "rodata_address": "0x8004b400"
+  },
+  "src/common/libultra/drafts/libc/bcopy.c": {
+    "address": "0x80091a10",
+    "function": "bcopy",
+    "rodata_address": "0x8004b400"
+  },
+  "src/common/libultra/drafts/libc/bzero.c": {
+    "address": "0x80091d20",
+    "function": "bzero",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/ambientcolor.c": {
+    "address": "0x800a1d9c",
+    "function": "InterpolateTrackAmbientColorAtPosition",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/animateddirectionalquad.c": {
+    "address": "0x800f8390",
+    "function": "RenderAnimatedDirectionalTexturedQuad",
+    "rodata_address": "0x8009ed00"
+  },
+  "src/n64/drafts/animationbound.c": {
+    "address": "0x800f8770",
+    "function": "CreateSceneAnimationBoundObject",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/animationcamera.c": {
+    "address": "0x800f9104",
+    "function": "ApplySceneAnimationCamera",
+    "rodata_address": "0x8009ed38"
+  },
+  "src/n64/drafts/animationframe.c": {
+    "address": "0x800f7254",
+    "function": "UpdateAndDrawSceneAnimationSlots",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/animationframeseek.c": {
+    "address": "0x800f6558",
+    "function": "SeekSceneAnimationFrame",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/animationlight.c": {
+    "address": "0x800f963c",
+    "function": "UpdateSceneAnimationLight",
+    "rodata_address": "0x8009ed50"
+  },
+  "src/n64/drafts/animationmodel.c": {
+    "address": "0x800fa634",
+    "function": "RenderSceneAnimationResourceModel",
+    "rodata_address": "0x8009edd0"
+  },
+  "src/n64/drafts/animationreset.c": {
+    "address": "0x800f5e60",
+    "function": "ResetSceneAnimationState",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/animationslotassign.c": {
+    "address": "0x800f6148",
+    "function": "AssignSceneAnimationSlot",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/animationslotrelease.c": {
+    "address": "0x800f7408",
+    "function": "ReleaseSceneAnimationSlotKinds",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/animationstateadvance.c": {
+    "address": "0x800f669c",
+    "function": "AdvanceSceneAnimationState",
+    "rodata_address": "0x8009eb50"
+  },
+  "src/n64/drafts/animationstateinit.c": {
+    "address": "0x800f62c4",
+    "function": "InitializeSceneAnimationState",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/appendwidetext.c": {
+    "address": "0x800642a4",
+    "function": "AppendWideTextToLayout",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/areaexplosion.c": {
+    "address": "0x800b7300",
+    "function": "RenderAreaExplosionWithDebris",
+    "rodata_address": "0x8009c7b4"
+  },
+  "src/n64/drafts/areaexplosioncreate.c": {
+    "address": "0x800b6a90",
+    "function": "CreateAreaExplosionWithDebris",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/areaexplosionupdate.c": {
+    "address": "0x800b6de8",
+    "function": "UpdateAreaExplosionWithDebris",
+    "rodata_address": "0x8009c750"
+  },
+  "src/n64/drafts/artworkpanel.c": {
+    "address": "0x800e0b3c",
+    "function": "RenderAnimatedMenuArtworkPanel",
+    "rodata_address": "0x8009e2a8"
+  },
+  "src/n64/drafts/artworkwidget.c": {
+    "address": "0x80069b98",
+    "function": "HandleWavingArtworkMenuWidget",
+    "rodata_address": "0x8004c354"
+  },
+  "src/n64/drafts/assetpointerrelocate.c": {
+    "address": "0x8004d7a4",
+    "function": "RelocatePackedAssetPointers",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/audiodmacache.c": {
+    "address": "0x800585b8",
+    "function": "GetCachedAudioSampleDmaAddress",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/audioframetask.c": {
+    "address": "0x80058f58",
+    "function": "BuildNextAudioFrameTask",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/audioinit.c": {
+    "address": "0x80058890",
+    "function": "InitializeGameAudioRuntime",
+    "rodata_address": "0x8004bce8"
+  },
+  "src/n64/drafts/audiosnapshot.c": {
+    "address": "0x8005b7d8",
+    "function": "SnapshotRacerAudioMotion",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/audiosubmit.c": {
+    "address": "0x80058d7c",
+    "function": "SubmitAudioFrameAndRecycleDma",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/ballisticcreate.c": {
+    "address": "0x800d1c48",
+    "function": "CreateBallisticRacerProjectile",
+    "rodata_address": "0x8009dc28"
+  },
+  "src/n64/drafts/ballisticrender.c": {
+    "address": "0x800d25ec",
+    "function": "RenderBallisticRacerProjectile",
+    "rodata_address": "0x8009dc64"
+  },
+  "src/n64/drafts/ballisticupdate.c": {
+    "address": "0x800d2080",
+    "function": "UpdateBallisticRacerProjectile",
+    "rodata_address": "0x8009dc48"
+  },
+  "src/n64/drafts/beamemitter.c": {
+    "address": "0x800b4ca4",
+    "function": "UpdateDeployableBeamEmitter",
+    "rodata_address": "0x8009c2c8"
+  },
+  "src/n64/drafts/beamemittercreate.c": {
+    "address": "0x800b5e4c",
+    "function": "CreateDeployableBeamEmitter",
+    "rodata_address": "0x8009c368"
+  },
+  "src/n64/drafts/beamemitterrender.c": {
+    "address": "0x800b5650",
+    "function": "RenderDeployableBeamEmitter",
+    "rodata_address": "0x8009c358"
+  },
+  "src/n64/drafts/bootunpack.c": {
+    "address": "0x8004b498",
+    "function": "UnpackBootPayloadAndExecute",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/bottomrightwipe.c": {
+    "address": "0x800d8348",
+    "function": "DrawBottomRightDiagonalScreenWipe",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/bracketbackground.c": {
+    "address": "0x800f42e4",
+    "function": "RenderTournamentBracketBackgroundModel",
+    "rodata_address": "0x8009ea14"
+  },
+  "src/n64/drafts/bracketmatch.c": {
+    "address": "0x800f37a0",
+    "function": "DrawTournamentBracketMatchBox",
+    "rodata_address": "0x8009e9e0"
+  },
+  "src/n64/drafts/bracketscreeninput.c": {
+    "address": "0x800f36a8",
+    "function": "UpdateTournamentBracketScreenInput",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/bracketsubtree.c": {
+    "address": "0x800f3c80",
+    "function": "DrawTournamentBracketSubtree",
+    "rodata_address": "0x8009e9f8"
+  },
+  "src/n64/drafts/camerasetuphook.c": {
+    "address": "0x800a2e28",
+    "function": "SkipCameraSetupHook",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/cartridgetransferinit.c": {
+    "address": "0x800758b4",
+    "function": "InitializeCartridgeTransferHandshake",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/centeredviewportmessage.c": {
+    "address": "0x800bfd7c",
+    "function": "RenderCenteredViewportMessage",
+    "rodata_address": "0x8009cab8"
+  },
+  "src/n64/drafts/chaseformation.c": {
+    "address": "0x800ab8fc",
+    "function": "UpdateSixRacerChaseFormation",
+    "rodata_address": "0x8009bec8"
+  },
+  "src/n64/drafts/choicewidget.c": {
+    "address": "0x8006fe70",
+    "function": "HandleMenuCyclingChoiceEvent",
+    "rodata_address": "0x8004c4ac"
+  },
+  "src/n64/drafts/closestpathnode.c": {
+    "address": "0x8004eaec",
+    "function": "FindClosestTrackPathNode",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/collisiontrail.c": {
+    "address": "0x800f568c",
+    "function": "RenderRacerCollisionTrail",
+    "rodata_address": "0x8009eae0"
+  },
+  "src/n64/drafts/collisiontrailcreate.c": {
+    "address": "0x800f4f30",
+    "function": "CreateRacerCollisionTrail",
+    "rodata_address": "0x8009ea90"
+  },
+  "src/n64/drafts/collisiontrailupdate.c": {
+    "address": "0x800f5090",
+    "function": "UpdateRacerCollisionTrail",
+    "rodata_address": "0x8009eaa8"
+  },
+  "src/n64/drafts/contacteffect.c": {
+    "address": "0x80106098",
+    "function": "RenderRacerContactEffect",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/contacteffect_create.c": {
+    "address": "0x80105ba0",
+    "function": "CreateRacerContactEffect",
+    "rodata_address": "0x8009f2e8"
+  },
+  "src/n64/drafts/contacteffectupdate.c": {
+    "address": "0x80105f44",
+    "function": "UpdateRacerContactEffect",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/contactorientation.c": {
+    "address": "0x80105c8c",
+    "function": "OrientEffectFromRacerContact",
+    "rodata_address": "0x8009f2f8"
+  },
+  "src/n64/drafts/continuoussound.c": {
+    "address": "0x8005b3ac",
+    "function": "UpdateRacerContinuousSounds",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/controllersettings.c": {
+    "address": "0x800e607c",
+    "function": "DrawVehicleSelectionControllerSettings",
+    "rodata_address": "0x8009e588"
+  },
+  "src/n64/drafts/defaultsettings.c": {
+    "address": "0x800662e0",
+    "function": "InitializeDefaultGameSettings",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/diagonalbarwipe.c": {
+    "address": "0x8005fba8",
+    "function": "DrawDiagonalRotatingBarWipe",
+    "rodata_address": "0x8004bfb0"
+  },
+  "src/n64/drafts/directionalquad.c": {
+    "address": "0x800b1990",
+    "function": "RenderDirectionalTexturedSceneQuad",
+    "rodata_address": "0x8009c1fc"
+  },
+  "src/n64/drafts/driversaveread.c": {
+    "address": "0x80067318",
+    "function": "DeserializeDriverSaveRecord",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/driversavewrite.c": {
+    "address": "0x800666b4",
+    "function": "SerializeDriverSaveRecord",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/enginecallback.c": {
+    "address": "0x8005acf8",
+    "function": "HandleRacerEngineSound",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/entrant_name_result.c": {
+    "address": "0x8006a274",
+    "function": "HandleEntrantNameEntryResult",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/fadeoverlay.c": {
+    "address": "0x8005f528",
+    "function": "RenderMenuScreenFadeOverlay",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/fading_racer_notification.c": {
+    "address": "0x800bfa0c",
+    "function": "DrawFadingRacerNotification",
+    "rodata_address": "0x8009caa0"
+  },
+  "src/n64/drafts/fadingracestatus.c": {
+    "address": "0x800bd038",
+    "function": "DrawFadingRaceStatusPanel",
+    "rodata_address": "0x8009c9ac"
+  },
+  "src/n64/drafts/finishranking.c": {
+    "address": "0x800ae5ec",
+    "function": "RankRacersByProjectedFinishTime",
+    "rodata_address": "0x8009c1cc"
+  },
+  "src/n64/drafts/fixedorientation.c": {
+    "address": "0x80055be8",
+    "function": "BuildFixedOrientationFromDirectionAndUp",
+    "rodata_address": "0x8004bc7c"
+  },
+  "src/n64/drafts/fixedscaledeuler.c": {
+    "address": "0x8005de84",
+    "function": "BuildFixedScaledEulerTransform",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/fixedslider.c": {
+    "address": "0x80069f60",
+    "function": "HandleFixedPointSliderMenuItem",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/followcamera.c": {
+    "address": "0x800a2e38",
+    "function": "UpdateRacerFollowCamera",
+    "rodata_address": "0x8009b9f8"
+  },
+  "src/n64/drafts/fontbatchqueue.c": {
+    "address": "0x80062940",
+    "function": "QueueDeferredFontGlyph",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/fontload.c": {
+    "address": "0x800619e8",
+    "function": "LoadAndRelocateFontDatabase",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/fontlookup.c": {
+    "address": "0x80061d04",
+    "function": "LookupFontGlyph",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/framebufferprepare.c": {
+    "address": "0x800ef69c",
+    "function": "PrepareFramebufferTileTransition",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/framebuffertiles.c": {
+    "address": "0x800ef808",
+    "function": "RenderFramebufferTileTransition",
+    "rodata_address": "0x8009e8e0"
+  },
+  "src/n64/drafts/frontendstartupupdate.c": {
+    "address": "0x80060ea0",
+    "function": "UpdateFrontendStartupStages",
+    "rodata_address": "0x8004c060"
+  },
+  "src/n64/drafts/fullracehud.c": {
+    "address": "0x800bfea0",
+    "function": "RenderFullViewportRaceHud",
+    "rodata_address": "0x8009cac0"
+  },
+  "src/n64/drafts/gameoptionsupdate.c": {
+    "address": "0x800698d4",
+    "function": "UpdateGameOptionsMenu",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/gamesaveread.c": {
+    "address": "0x80067710",
+    "function": "DeserializeGameSave",
+    "rodata_address": "0x8004c298"
+  },
+  "src/n64/drafts/gamescheduler.c": {
+    "address": "0x80053978",
+    "function": "RunGameTaskScheduler",
+    "rodata_address": "0x8004bb98"
+  },
+  "src/n64/drafts/graphicstaskframe.c": {
+    "address": "0x8006d93c",
+    "function": "SubmitGraphicsTaskFromFrame",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/graphicstasksubmit.c": {
+    "address": "0x8006d824",
+    "function": "SubmitGraphicsTaskFromDisplayList",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/guidedformationcreate.c": {
+    "address": "0x800c46b0",
+    "function": "CreateTrackGuidedProjectileFormation",
+    "rodata_address": "0x8009cd08"
+  },
+  "src/n64/drafts/guidedprojectilecreate.c": {
+    "address": "0x800fe418",
+    "function": "CreateTrackGuidedAreaProjectile",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/guidedprojectileupdate.c": {
+    "address": "0x800fe6f4",
+    "function": "UpdateTrackGuidedAreaProjectile",
+    "rodata_address": "0x8009efe8"
+  },
+  "src/n64/drafts/heatstyle.c": {
+    "address": "0x800b2324",
+    "function": "AcquireProceduralTextureStyle",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/heattextureconvert.c": {
+    "address": "0x800b1eac",
+    "function": "ConvertHeatIntensityToRenderTextures",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/hingedstripwipe.c": {
+    "address": "0x80060218",
+    "function": "DrawAlternatingHingedStripWipe",
+    "rodata_address": "0x8004bfe8"
+  },
+  "src/n64/drafts/hostcommand101.c": {
+    "address": "0x80075db4",
+    "function": "SendHostCommand101",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/impactinit.c": {
+    "address": "0x800b34a8",
+    "function": "CreateRacerImpactEffect",
+    "rodata_address": "0x8009c238"
+  },
+  "src/n64/drafts/laprecords.c": {
+    "address": "0x800e82a0",
+    "function": "UpdatePostRaceLapRecords",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/laptimepopup.c": {
+    "address": "0x800bfaf4",
+    "function": "DrawRacerLapTimePopup",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/lensflareghost.c": {
+    "address": "0x800ff45c",
+    "function": "RenderLensFlareGhostSprite",
+    "rodata_address": "0x8009f050"
+  },
+  "src/n64/drafts/lensflareload.c": {
+    "address": "0x800fefb8",
+    "function": "LoadSceneLensFlareSource",
+    "rodata_address": "0x8009f010"
+  },
+  "src/n64/drafts/lensflareocclusion.c": {
+    "address": "0x80100560",
+    "function": "UpdateLensFlareOcclusionFromDepthBuffer",
+    "rodata_address": "0x8009f0e8"
+  },
+  "src/n64/drafts/lensflareproject.c": {
+    "address": "0x800ff1c4",
+    "function": "ProjectLensFlareSourceForView",
+    "rodata_address": "0x8009f018"
+  },
+  "src/n64/drafts/lensflarerender.c": {
+    "address": "0x800ff98c",
+    "function": "RenderLensFlareSourceForView",
+    "rodata_address": "0x8009f07c"
+  },
+  "src/n64/drafts/lensflareupdate.c": {
+    "address": "0x800ff128",
+    "function": "UpdateSceneLensFlareSource",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/levelrelocate.c": {
+    "address": "0x8004f498",
+    "function": "RelocateLevelPointers",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/levelresources.c": {
+    "address": "0x8004f954",
+    "function": "LoadLevelResources",
+    "rodata_address": "0x8004ba98"
+  },
+  "src/n64/drafts/litparticlecreate.c": {
+    "address": "0x80102a78",
+    "function": "CreateLitTrackParticleEmitter",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/litparticlerender.c": {
+    "address": "0x80103108",
+    "function": "RenderLitTrackParticles",
+    "rodata_address": "0x8009f1c8"
+  },
+  "src/n64/drafts/localizedbanner.c": {
+    "address": "0x80060be4",
+    "function": "DrawAnimatedLocalizedTextBanner",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/localizedbannerstart.c": {
+    "address": "0x80060a48",
+    "function": "StartAnimatedLocalizedTextBanner",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/localizedbannerupdate.c": {
+    "address": "0x80060b24",
+    "function": "UpdateAnimatedLocalizedTextBanner",
+    "rodata_address": "0x8004c018"
+  },
+  "src/n64/drafts/lzhufbyte.c": {
+    "address": "0x80057f48",
+    "function": "DecodeNextLzhufByte",
+    "rodata_address": "0x80095af8"
+  },
+  "src/n64/drafts/lzhufdecode.c": {
+    "address": "0x80057698",
+    "function": "DecodeLzhufStream",
+    "rodata_address": "0x80095af8"
+  },
+  "src/n64/drafts/lzhufinit.c": {
+    "address": "0x80057de0",
+    "function": "InitializeLzhufByteStream",
+    "rodata_address": "0x80095af8"
+  },
+  "src/n64/drafts/lzhufresourceload.c": {
+    "address": "0x8004d5cc",
+    "function": "LoadLzhufResourceIntoHeap",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/lzssdecode.c": {
+    "address": "0x80056fac",
+    "function": "DecodeLzssStream",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/lzssresourceload.c": {
+    "address": "0x8004d484",
+    "function": "LoadLzssResourceIntoHeap",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/lzssstreambyte.c": {
+    "address": "0x80056ba0",
+    "function": "ReadLzssStreamByte",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/mainthread.c": {
+    "address": "0x8004de78",
+    "function": "RunMainGameStateThread",
+    "rodata_address": "0x8004b980"
+  },
+  "src/n64/drafts/menubackgroundinit.c": {
+    "address": "0x800f0d74",
+    "function": "InitializeProceduralMenuBackground",
+    "rodata_address": "0x8009e97c"
+  },
+  "src/n64/drafts/menuentryinit.c": {
+    "address": "0x8006f28c",
+    "function": "InitializeMenuSelectionCallbacks",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/menuentryinput.c": {
+    "address": "0x8006f400",
+    "function": "DispatchMenuEntryButtonBits",
+    "rodata_address": "0x8004c4a8"
+  },
+  "src/n64/drafts/menuentryupdate.c": {
+    "address": "0x8006f8c0",
+    "function": "UpdateMenuEntryInput",
+    "rodata_address": "0x8004c4a8"
+  },
+  "src/n64/drafts/menufactoryrequest.c": {
+    "address": "0x8005f924",
+    "function": "TransitionUsingFrontendScreenFactory",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/menufade.c": {
+    "address": "0x8005f154",
+    "function": "UpdateMenuScreenFadeTransition",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/menuinput.c": {
+    "address": "0x8005e95c",
+    "function": "UpdateMenuControllerInput",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/menuinsert.c": {
+    "address": "0x8005e538",
+    "function": "InsertMenuScreen",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/menulocalizationload.c": {
+    "address": "0x8005d7a8",
+    "function": "LoadMenuLocalization",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/menunavigation.c": {
+    "address": "0x8006f5e4",
+    "function": "MoveMenuSelectionByDirection",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/menupanel.c": {
+    "address": "0x800e0734",
+    "function": "AnimateMenuPanelTransformAndFade",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/menuquadtexture.c": {
+    "address": "0x8005c7b0",
+    "function": "SetMenuQuadTexture",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/menuquaduv.c": {
+    "address": "0x8005cd68",
+    "function": "QueueMenuTexturedQuadWithUv",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/menuquadxy.c": {
+    "address": "0x8005c858",
+    "function": "QueueMenuTexturedQuadXY",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/menuquadxz.c": {
+    "address": "0x8005cae0",
+    "function": "QueueMenuTexturedQuadXZ",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/menuscreenlookup.c": {
+    "address": "0x8005e81c",
+    "function": "GetMenuScreenAtIndex",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/menuscreenrequest.c": {
+    "address": "0x8005f854",
+    "function": "RequestMenuScreenTransition",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/menustack.c": {
+    "address": "0x8005ec5c",
+    "function": "UpdateMenuScreenStack",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/menutransitionbegin.c": {
+    "address": "0x8005f6bc",
+    "function": "BeginFrontendScreenTransition",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/modecategory.c": {
+    "address": "0x800de0c0",
+    "function": "RenderModeCategoryPanel",
+    "rodata_address": "0x8009e220"
+  },
+  "src/n64/drafts/modecategoryitem.c": {
+    "address": "0x800dec30",
+    "function": "HandleModeCategoryMenuItem",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/modecategoryupdate.c": {
+    "address": "0x800dde58",
+    "function": "UpdateModeCategoryDecorativeSprites",
+    "rodata_address": "0x8009e1f0"
+  },
+  "src/n64/drafts/modeselection.c": {
+    "address": "0x800dd368",
+    "function": "UpdateRaceModeSelectionMenu",
+    "rodata_address": "0x8009e1ac"
+  },
+  "src/n64/drafts/monitorstreamread.c": {
+    "address": "0x80075f88",
+    "function": "ReadCartridgeMonitorStream",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/monitorstreamwrite.c": {
+    "address": "0x8007604c",
+    "function": "WriteCartridgeMonitorStream",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/monitorvectors.c": {
+    "address": "0x800761f8",
+    "function": "InstallCartridgeMonitorExceptionVectors",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/musicplayback.c": {
+    "address": "0x800592e8",
+    "function": "UpdateMusicPlaybackAndFade",
+    "rodata_address": "0x8004bcf0"
+  },
+  "src/n64/drafts/opponentmarkers.c": {
+    "address": "0x800be51c",
+    "function": "DrawOffscreenOpponentMarkers",
+    "rodata_address": "0x8009ca28"
+  },
+  "src/n64/drafts/orderedanimation.c": {
+    "address": "0x800fb15c",
+    "function": "RenderOrderedSceneAnimationSlots",
+    "rodata_address": "0x8009b898"
+  },
+  "src/n64/drafts/pakcapacity.c": {
+    "address": "0x80072a20",
+    "function": "EnsureControllerPakSaveCapacity",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/pakdelete.c": {
+    "address": "0x8007261c",
+    "function": "DeleteControllerPakFileWithPrompt",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/pakdeletequeue.c": {
+    "address": "0x80071820",
+    "function": "QueueControllerPakFileDeletion",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/pakdialoginit.c": {
+    "address": "0x80073a0c",
+    "function": "InitializeControllerPakDialogScreen",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/pakdialogupdate.c": {
+    "address": "0x80073c00",
+    "function": "UpdateControllerPakDialogScreen",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/pakdispatcher.c": {
+    "address": "0x80070b48",
+    "function": "ProcessControllerPakOperations",
+    "rodata_address": "0x8004c6c8"
+  },
+  "src/n64/drafts/pakerror.c": {
+    "address": "0x80072884",
+    "function": "HandleControllerPakOperationError",
+    "rodata_address": "0x8004c718"
+  },
+  "src/n64/drafts/pakfilemanager.c": {
+    "address": "0x80074298",
+    "function": "UpdateControllerPakFileManagerScreen",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/pakfilemanagerrender.c": {
+    "address": "0x80074608",
+    "function": "RenderControllerPakFileManagerScreen",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/pakfilerow.c": {
+    "address": "0x800748e4",
+    "function": "HandleControllerPakFileRowEvent",
+    "rodata_address": "0x8004c788"
+  },
+  "src/n64/drafts/paklist.c": {
+    "address": "0x800722f0",
+    "function": "ListControllerPakFiles",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/paklistqueue.c": {
+    "address": "0x80071770",
+    "function": "QueueControllerPakFileListing",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/pakpoll.c": {
+    "address": "0x800721c0",
+    "function": "PollControllerPakPortStatus",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/pakport.c": {
+    "address": "0x80071c18",
+    "function": "InitializeControllerPakPortWithRecovery",
+    "rodata_address": "0x8004c6e8"
+  },
+  "src/n64/drafts/pakread.c": {
+    "address": "0x80072cac",
+    "function": "LoadChecksummedControllerPakSave",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/pakverify.c": {
+    "address": "0x80071928",
+    "function": "VerifyControllerPakFileReadWrite",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/pakwrite.c": {
+    "address": "0x80073004",
+    "function": "WriteChecksummedControllerPakSave",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/pathprobeahead.c": {
+    "address": "0x800aafb4",
+    "function": "InitializePathProbeAheadOfRacer",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/pathresolve.c": {
+    "address": "0x800a63cc",
+    "function": "ResolveTrackPathProbeBranches",
+    "rodata_address": "0x8009bb7c"
+  },
+  "src/n64/drafts/pathweightcompare.c": {
+    "address": "0x800acb98",
+    "function": "CompareTrackPathAttributeWeights",
+    "rodata_address": "0x8009bf44"
+  },
+  "src/n64/drafts/pickupqueue.c": {
+    "address": "0x800ba4f8",
+    "function": "DrawRacerPickupQueue",
+    "rodata_address": "0x8009c8d0"
+  },
+  "src/n64/drafts/playlistentry.c": {
+    "address": "0x800d982c",
+    "function": "RenderScenePlaylistEntry",
+    "rodata_address": "0x8009df5c"
+  },
+  "src/n64/drafts/playlistrender.c": {
+    "address": "0x800d9f30",
+    "function": "RenderScenePlaylistPresentation",
+    "rodata_address": "0x8009df74"
+  },
+  "src/n64/drafts/playlistsound.c": {
+    "address": "0x800da73c",
+    "function": "UpdateScenePlaylistSpatialSoundParameters",
+    "rodata_address": "0x8009df98"
+  },
+  "src/n64/drafts/playlistsoundchannel.c": {
+    "address": "0x800daef8",
+    "function": "HandleScenePlaylistSoundChannel",
+    "rodata_address": "0x8009e058"
+  },
+  "src/n64/drafts/playlistupdate.c": {
+    "address": "0x800d7b4c",
+    "function": "UpdateScenePlaylistPresentation",
+    "rodata_address": "0x8009df34"
+  },
+  "src/n64/drafts/pointlights.c": {
+    "address": "0x800a13e8",
+    "function": "SelectStrongestLocalPointLights",
+    "rodata_address": "0x8009b9e0"
+  },
+  "src/n64/drafts/pooledshotupdate.c": {
+    "address": "0x800c2618",
+    "function": "UpdatePooledRacerShots",
+    "rodata_address": "0x8009cc10"
+  },
+  "src/n64/drafts/portalgrid.c": {
+    "address": "0x800d4968",
+    "function": "InitializePortalMembraneGrids",
+    "rodata_address": "0x8009dd50"
+  },
+  "src/n64/drafts/portalmembrane.c": {
+    "address": "0x800d6918",
+    "function": "RenderPortalMembrane",
+    "rodata_address": "0x8009dec8"
+  },
+  "src/n64/drafts/portalnormals.c": {
+    "address": "0x800d7494",
+    "function": "UpdatePortalMembraneVertexNormals",
+    "rodata_address": "0x8009df18"
+  },
+  "src/n64/drafts/portaltransit.c": {
+    "address": "0x800d5b00",
+    "function": "UpdatePortalTransitState",
+    "rodata_address": "0x8009de08"
+  },
+  "src/n64/drafts/portalwaves.c": {
+    "address": "0x800d704c",
+    "function": "UpdatePortalMembraneWaves",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/positiontargetframe.c": {
+    "address": "0x80056704",
+    "function": "BuildFixedFrameFromPositionTargetAndUp",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/postraceresults.c": {
+    "address": "0x800ec31c",
+    "function": "RenderPostRaceResultsScreen",
+    "rodata_address": "0x8009e7a8"
+  },
+  "src/n64/drafts/postracesave.c": {
+    "address": "0x800e7ba8",
+    "function": "QueuePostRaceSaveSnapshot",
+    "rodata_address": "0x8009e668"
+  },
+  "src/n64/drafts/preparedtext.c": {
+    "address": "0x80063820",
+    "function": "RenderPreparedTextLine",
+    "rodata_address": "0x8004c098"
+  },
+  "src/n64/drafts/presentationload.c": {
+    "address": "0x800f7ca8",
+    "function": "LoadScenePresentationResources",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/proceduralbackground.c": {
+    "address": "0x800f14f0",
+    "function": "RenderProceduralMenuBackground",
+    "rodata_address": "0x8009e98c"
+  },
+  "src/n64/drafts/proceduralheat.c": {
+    "address": "0x800b2094",
+    "function": "UpdateProceduralHeatTextureSources",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/proceduraltexture.c": {
+    "address": "0x800f11a0",
+    "function": "UpdateProceduralMenuTexture",
+    "rodata_address": "0x8009e984"
+  },
+  "src/n64/drafts/project_point_guarded.c": {
+    "address": "0x80055564",
+    "function": "ProjectPointWithGuardedHomogeneousDivide",
+    "rodata_address": "0x8004bc68"
+  },
+  "src/n64/drafts/projectilecreate.c": {
+    "address": "0x800c4dcc",
+    "function": "CreateRacerWeaponProjectile",
+    "rodata_address": "0x8009cd88"
+  },
+  "src/n64/drafts/projectileformation.c": {
+    "address": "0x800c49e0",
+    "function": "UpdateTrackGuidedProjectileFormation",
+    "rodata_address": "0x8009cd40"
+  },
+  "src/n64/drafts/projectilerender.c": {
+    "address": "0x800c5f9c",
+    "function": "RenderRacerWeaponProjectile",
+    "rodata_address": "0x8009ce40"
+  },
+  "src/n64/drafts/raceconfiguration.c": {
+    "address": "0x80068360",
+    "function": "ConfigureRaceModeAndEntrants",
+    "rodata_address": "0x8004c298"
+  },
+  "src/n64/drafts/racecountdown.c": {
+    "address": "0x800bcd5c",
+    "function": "DrawRaceStartCountdown",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/racedifficultyitem.c": {
+    "address": "0x800df418",
+    "function": "HandleRaceDifficultyMenuItem",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/raceentrantroster.c": {
+    "address": "0x8006916c",
+    "function": "InitializeRaceEntrantRoster",
+    "rodata_address": "0x8004c328"
+  },
+  "src/n64/drafts/racehud.c": {
+    "address": "0x8006dc64",
+    "function": "RenderRaceHudForViewportLayout",
+    "rodata_address": "0x8004c480"
+  },
+  "src/n64/drafts/raceinit.c": {
+    "address": "0x80051c28",
+    "function": "InitializeRaceSession",
+    "rodata_address": "0x8004baf0"
+  },
+  "src/n64/drafts/raceinterface.c": {
+    "address": "0x8005bdd0",
+    "function": "PrepareRaceInterfaceTextAndCheats",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/racemodeitem.c": {
+    "address": "0x800df004",
+    "function": "HandleRaceModeMenuItem",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/raceprogressstrip.c": {
+    "address": "0x800beb40",
+    "function": "DrawRaceProgressStrip",
+    "rodata_address": "0x8009ca50"
+  },
+  "src/n64/drafts/racer_start_load.c": {
+    "address": "0x800a5138",
+    "function": "LoadRacerStartPosition",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/racerai.c": {
+    "address": "0x800acca4",
+    "function": "GenerateRacerAiInput",
+    "rodata_address": "0x8009bf58"
+  },
+  "src/n64/drafts/racercamerainit.c": {
+    "address": "0x8004eca0",
+    "function": "InitializeRacerCamera",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/racerimpact.c": {
+    "address": "0x800b3b44",
+    "function": "UpdateRacerImpactAndAreaField",
+    "rodata_address": "0x8009c270"
+  },
+  "src/n64/drafts/racerimpactframe.c": {
+    "address": "0x800b3694",
+    "function": "InitializeRacerImpactFrame",
+    "rodata_address": "0x8009c240"
+  },
+  "src/n64/drafts/racerimpactrender.c": {
+    "address": "0x800b43d8",
+    "function": "RenderRacerImpactAndAreaField",
+    "rodata_address": "0x8009c2c0"
+  },
+  "src/n64/drafts/racerlabels.c": {
+    "address": "0x8006ab30",
+    "function": "RenderProjectedRacerLabels",
+    "rodata_address": "0x8004c3b0"
+  },
+  "src/n64/drafts/racerpathplacement.c": {
+    "address": "0x800a6dc0",
+    "function": "InitializeRacerAheadAlongTrackPath",
+    "rodata_address": "0x8009bb98"
+  },
+  "src/n64/drafts/racerphysics.c": {
+    "address": "0x800a71a4",
+    "function": "UpdateRacerPhysicsAndControl",
+    "rodata_address": "0x8009bb9c"
+  },
+  "src/n64/drafts/racerportalupdate.c": {
+    "address": "0x800d5904",
+    "function": "UpdateRacerPortalEndpoint",
+    "rodata_address": "0x8009de00"
+  },
+  "src/n64/drafts/racerrankings.c": {
+    "address": "0x800a521c",
+    "function": "UpdateRacerProgressRankings",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/racerreposition.c": {
+    "address": "0x800a695c",
+    "function": "RepositionRacerAtNextFlaggedPathNode",
+    "rodata_address": "0x8009bb88"
+  },
+  "src/n64/drafts/racerreset.c": {
+    "address": "0x8004ee58",
+    "function": "InitializeRacerRaceState",
+    "rodata_address": "0x8004ba78"
+  },
+  "src/n64/drafts/racershadow.c": {
+    "address": "0x800d4174",
+    "function": "RenderRacerProjectedShadow",
+    "rodata_address": "0x8009dd18"
+  },
+  "src/n64/drafts/racershadowupdate.c": {
+    "address": "0x800d40f8",
+    "function": "UpdateRacerShadowTracking",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/racerspatialparameters.c": {
+    "address": "0x8005a5c0",
+    "function": "CalculateRacerSpatialSoundParameters",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/racerspatialsound.c": {
+    "address": "0x8005a6a0",
+    "function": "PlayRacerSpatialSoundWithParameters",
+    "rodata_address": "0x8004bdc8"
+  },
+  "src/n64/drafts/racertrianglecreate.c": {
+    "address": "0x80100fa8",
+    "function": "CreateRacerTriangleParticlePool",
+    "rodata_address": "0x8009f108"
+  },
+  "src/n64/drafts/racertriangleemit.c": {
+    "address": "0x80101704",
+    "function": "EmitRacerTriangleParticle",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/racertriangleupdate.c": {
+    "address": "0x80101134",
+    "function": "UpdateRacerTriangleParticles",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/racestage.c": {
+    "address": "0x80068c7c",
+    "function": "AdvanceRaceModeStage",
+    "rodata_address": "0x8004c2d8"
+  },
+  "src/n64/drafts/raceviewport.c": {
+    "address": "0x8006b1ac",
+    "function": "RenderRaceSceneViewport",
+    "rodata_address": "0x8004c430"
+  },
+  "src/n64/drafts/raceworker.c": {
+    "address": "0x800524e8",
+    "function": "RunRaceSimulationWorkerThread",
+    "rodata_address": "0x8004bb14"
+  },
+  "src/n64/drafts/radialflash.c": {
+    "address": "0x800f485c",
+    "function": "ApplyRadialRacerScreenFlash",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/randomdrift.c": {
+    "address": "0x800b3288",
+    "function": "UpdateRandomHorizontalDrift",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/rearradar.c": {
+    "address": "0x800bde7c",
+    "function": "DrawRearRacerRadar",
+    "rodata_address": "0x8009c9d0"
+  },
+  "src/n64/drafts/relocatedlzssasset.c": {
+    "address": "0x8004d8f4",
+    "function": "LoadRelocatedLzssAsset",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/resourcecompact.c": {
+    "address": "0x80061470",
+    "function": "CompactMovableResourceHeap",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/resourcehandleallocate.c": {
+    "address": "0x80061220",
+    "function": "AllocateMovableResourceHandle",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/resourcehandleload.c": {
+    "address": "0x8006171c",
+    "function": "LoadResourceWithMovableHandle",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/resultnotification.c": {
+    "address": "0x800ee7fc",
+    "function": "RenderResultNotificationPresentation",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/resultscascade.c": {
+    "address": "0x800ea054",
+    "function": "UpdateResultsRowFlipCascade",
+    "rodata_address": "0x8009e6d8"
+  },
+  "src/n64/drafts/resultscell.c": {
+    "address": "0x800eb0e0",
+    "function": "DrawAnimatedResultsCell",
+    "rodata_address": "0x8009e6f0"
+  },
+  "src/n64/drafts/resultsinit.c": {
+    "address": "0x800e87bc",
+    "function": "InitializePostRaceResultsScreen",
+    "rodata_address": "0x8009e6a8"
+  },
+  "src/n64/drafts/resultsmodel.c": {
+    "address": "0x800eb970",
+    "function": "RenderRotatingResultsModelPreview",
+    "rodata_address": "0x8009e74c"
+  },
+  "src/n64/drafts/resultsrow.c": {
+    "address": "0x800eace0",
+    "function": "BeginAnimatedResultsRow",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/resultsrowend.c": {
+    "address": "0x800eaf44",
+    "function": "EndAnimatedResultsRow",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/resultssaveprompt.c": {
+    "address": "0x800e8128",
+    "function": "UpdateRaceResultsSavePromptSequence",
+    "rodata_address": "0x8009e668"
+  },
+  "src/n64/drafts/resultsupdate.c": {
+    "address": "0x800ea33c",
+    "function": "UpdatePostRaceResultsScreen",
+    "rodata_address": "0x8009e694"
+  },
+  "src/n64/drafts/romdmabuffered.c": {
+    "address": "0x80056d74",
+    "function": "ReadRomWithDoubleBufferedDma",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/romdmaunaligned.c": {
+    "address": "0x8004d1a8",
+    "function": "ReadUnalignedRomDmaBlocking",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/rotatingbeamupdate.c": {
+    "address": "0x800fc14c",
+    "function": "UpdateRotatingCollisionBeam",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/rumbleupdate.c": {
+    "address": "0x80074c44",
+    "function": "UpdateControllerRumbleMotors",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/scaledglyph.c": {
+    "address": "0x8006202c",
+    "function": "DrawScaledFontGlyph",
+    "rodata_address": "0x0"
+  },
+  "src/n64/drafts/scaledsprite.c": {
+    "address": "0x80064c94",
+    "function": "RenderScaledTiledSpriteFrame",
+    "rodata_address": "0x8004c430"
+  },
+  "src/n64/drafts/scatteredtile.c": {
+    "address": "0x800f0260",
+    "function": "RenderScatteredFramebufferTile",
+    "rodata_address": "0x8009e930"
+  },
+  "src/n64/drafts/scatterprepare.c": {
+    "address": "0x800f00d8",
+    "function": "PrepareFramebufferScatterFade",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/scatterwipe.c": {
+    "address": "0x80060724",
+    "function": "DrawScatteredTileScreenWipe",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/scenebillboardload.c": {
+    "address": "0x801018b8",
+    "function": "LoadCameraFacingSceneBillboard",
+    "rodata_address": "0x8009f138"
+  },
+  "src/n64/drafts/sceneemitter.c": {
+    "address": "0x800b2b8c",
+    "function": "RenderEightParticleSceneEmitter",
+    "rodata_address": "0x8009c218"
+  },
+  "src/n64/drafts/sceneemitterload.c": {
+    "address": "0x800b2508",
+    "function": "LoadSceneParticleEmitter",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/sceneobjectload.c": {
+    "address": "0x8009f310",
+    "function": "LoadSceneObjectStream",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/scheduledanimationload.c": {
+    "address": "0x800fb668",
+    "function": "LoadScheduledSceneAnimationSequences",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/scheduledanimationupdate.c": {
+    "address": "0x800fb9f0",
+    "function": "UpdateScheduledSceneAnimationSequences",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/scorepickupcreate.c": {
+    "address": "0x801047ec",
+    "function": "CreateTrackScorePickup",
+    "rodata_address": "0x8009f27c"
+  },
+  "src/n64/drafts/scorepickupinit.c": {
+    "address": "0x801045e8",
+    "function": "InitializeScorePickupPlacement",
+    "rodata_address": "0x8009f278"
+  },
+  "src/n64/drafts/scorepickupupdate.c": {
+    "address": "0x80104b48",
+    "function": "UpdateScorePickupState",
+    "rodata_address": "0x8009f288"
+  },
+  "src/n64/drafts/screenflashdecay.c": {
+    "address": "0x800f49bc",
+    "function": "UpdateRacerScreenFlashDecay",
+    "rodata_address": "0x8009ea5c"
+  },
+  "src/n64/drafts/screenshot.c": {
+    "address": "0x8006a3d8",
+    "function": "ExportMaskedBlurScreenshotTga",
+    "rodata_address": "0x8004c370"
+  },
+  "src/n64/drafts/scrollingdecoration.c": {
+    "address": "0x801043d8",
+    "function": "RenderTwoLayerScrollingDecoration",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/scrollingdecorationcreate.c": {
+    "address": "0x80104320",
+    "function": "CreateTwoLayerScrollingDecoration",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/scrollingtrackcreate.c": {
+    "address": "0x80105838",
+    "function": "CreateScrollingTrackEffect",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/scrollingtrackeffect.c": {
+    "address": "0x801059b0",
+    "function": "RenderScrollingTrackEffect",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/segmentcollision.c": {
+    "address": "0x800afb14",
+    "function": "ResolveSegmentAgainstTrackTriangleList",
+    "rodata_address": "0x8009c1d8"
+  },
+  "src/n64/drafts/segmentgrid.c": {
+    "address": "0x800b054c",
+    "function": "ResolveSegmentThroughTrackCollisionGrid",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/selectionpanel.c": {
+    "address": "0x800e289c",
+    "function": "UpdateVehicleSelectionPanel",
+    "rodata_address": "0x8009e334"
+  },
+  "src/n64/drafts/selectionpanellayout.c": {
+    "address": "0x800e21f0",
+    "function": "ArrangeVehicleSelectionPanels",
+    "rodata_address": "0x8009e300"
+  },
+  "src/n64/drafts/selectionpanelrender.c": {
+    "address": "0x800e6a08",
+    "function": "RenderVehicleSelectionPanel",
+    "rodata_address": "0x8009e654"
+  },
+  "src/n64/drafts/selectionstats.c": {
+    "address": "0x800e5d68",
+    "function": "DrawVehicleSelectionStatistics",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/shockwaveburst.c": {
+    "address": "0x800b8424",
+    "function": "RenderStaggeredShockwaveBurst",
+    "rodata_address": "0x8009c838"
+  },
+  "src/n64/drafts/shockwavecreate.c": {
+    "address": "0x800b7d6c",
+    "function": "CreateStaggeredShockwaveBurst",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/shockwaveupdate.c": {
+    "address": "0x800b7f18",
+    "function": "UpdateStaggeredShockwaveBurst",
+    "rodata_address": "0x8009c7d0"
+  },
+  "src/n64/drafts/shotdispatch.c": {
+    "address": "0x800c3d08",
+    "function": "DispatchRacerShotOperation",
+    "rodata_address": "0x8009cc88"
+  },
+  "src/n64/drafts/soundeffectcallbackqueue.c": {
+    "address": "0x8005963c",
+    "function": "QueueCallbackSoundEffect",
+    "rodata_address": "0x8004bd20"
+  },
+  "src/n64/drafts/soundeffectqueue.c": {
+    "address": "0x80059584",
+    "function": "QueueSoundEffectWithControls",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/soundeffectupdate.c": {
+    "address": "0x80059898",
+    "function": "UpdateSoundEffectSlots",
+    "rodata_address": "0x8004bd28"
+  },
+  "src/n64/drafts/spatialfield.c": {
+    "address": "0x800a28b4",
+    "function": "SampleTrackSpatialVectorField",
+    "rodata_address": "0x8009bb38"
+  },
+  "src/n64/drafts/spatialsoundlifecycle.c": {
+    "address": "0x8005a764",
+    "function": "HandleSpatialSoundLifecycle",
+    "rodata_address": "0x8004bdcc"
+  },
+  "src/n64/drafts/speedsiphon.c": {
+    "address": "0x800fd950",
+    "function": "UpdateRacerSpeedSiphonBeam",
+    "rodata_address": "0x8009ef64"
+  },
+  "src/n64/drafts/speedsiphonrender.c": {
+    "address": "0x800fdfb8",
+    "function": "RenderRacerSpeedSiphonBeam",
+    "rodata_address": "0x8009efc8"
+  },
+  "src/n64/drafts/spinningblast.c": {
+    "address": "0x800b9244",
+    "function": "RenderSpinningAreaBlast",
+    "rodata_address": "0x8009c8b8"
+  },
+  "src/n64/drafts/spinningblastcreate.c": {
+    "address": "0x800b8d30",
+    "function": "CreateSpinningAreaBlast",
+    "rodata_address": "0x8009c854"
+  },
+  "src/n64/drafts/spinningblastupdate.c": {
+    "address": "0x800b8e64",
+    "function": "UpdateSpinningAreaBlast",
+    "rodata_address": "0x8009c864"
+  },
+  "src/n64/drafts/spinningeffectload.c": {
+    "address": "0x80103e78",
+    "function": "CreateOrientedSpinningTrackEffect",
+    "rodata_address": "0x8009f250"
+  },
+  "src/n64/drafts/spinningeffectrender.c": {
+    "address": "0x8010403c",
+    "function": "RenderOrientedSpinningTrackEffect",
+    "rodata_address": "0x8009f268"
+  },
+  "src/n64/drafts/spreadvolley.c": {
+    "address": "0x800c44b8",
+    "function": "FireRacerSpreadVolley",
+    "rodata_address": "0x8009ccf0"
+  },
+  "src/n64/drafts/spriteparticles.c": {
+    "address": "0x80102500",
+    "function": "RenderAnimatedSpriteParticles",
+    "rodata_address": "0x8009f188"
+  },
+  "src/n64/drafts/styledtext.c": {
+    "address": "0x80064404",
+    "function": "RenderFormattedStyledText",
+    "rodata_address": "0x8004c098"
+  },
+  "src/n64/drafts/swayproprender.c": {
+    "address": "0x80103a6c",
+    "function": "RenderSwayingTrackProp",
+    "rodata_address": "0x8009f230"
+  },
+  "src/n64/drafts/swaypropupdate.c": {
+    "address": "0x801036d8",
+    "function": "UpdateSwayingTrackProp",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/sweptcollision.c": {
+    "address": "0x800af5a4",
+    "function": "QuerySweptTrackCollision",
+    "rodata_address": "0x8009bf18"
+  },
+  "src/n64/drafts/tallracehud.c": {
+    "address": "0x800c0e14",
+    "function": "RenderTallSplitRaceHud",
+    "rodata_address": "0x8009cb30"
+  },
+  "src/n64/drafts/teleportpair.c": {
+    "address": "0x800d4f8c",
+    "function": "CreateRacerTeleportPortalPair",
+    "rodata_address": "0x8009dde8"
+  },
+  "src/n64/drafts/textbutton.c": {
+    "address": "0x8006fcf8",
+    "function": "HandleMenuTextButtonEvent",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/textentrycharacter.c": {
+    "address": "0x800dc1d8",
+    "function": "HandleTextEntryCharacterKey",
+    "rodata_address": "0x8009e130"
+  },
+  "src/n64/drafts/textentrycheat.c": {
+    "address": "0x800db328",
+    "function": "ToggleCheatFromEnteredText",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/textentryrender.c": {
+    "address": "0x800dbb88",
+    "function": "RenderTextEntryDialog",
+    "rodata_address": "0x8009e118"
+  },
+  "src/n64/drafts/textentryupdate.c": {
+    "address": "0x800db480",
+    "function": "UpdateTextEntryDialog",
+    "rodata_address": "0x8009e0e8"
+  },
+  "src/n64/drafts/textentrywidget.c": {
+    "address": "0x800dc724",
+    "function": "HandleTextEntryFieldWidget",
+    "rodata_address": "0x8009e180"
+  },
+  "src/n64/drafts/textracehud.c": {
+    "address": "0x800c1c14",
+    "function": "DrawTextRaceHudAndOverlays",
+    "rodata_address": "0x8009cbc0"
+  },
+  "src/n64/drafts/topbottomwipe.c": {
+    "address": "0x80051aa4",
+    "function": "RenderTopBottomScreenWipe",
+    "rodata_address": "0x8004bad8"
+  },
+  "src/n64/drafts/topleftwipe.c": {
+    "address": "0x800d8040",
+    "function": "DrawTopLeftDiagonalScreenWipe",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/tournamentresults.c": {
+    "address": "0x800eeebc",
+    "function": "RenderTournamentResultsScreen",
+    "rodata_address": "0x8009e8d4"
+  },
+  "src/n64/drafts/tournamentresultsinit.c": {
+    "address": "0x800eec44",
+    "function": "InitializeTournamentResultsScreen",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/tournamentroster.c": {
+    "address": "0x800f273c",
+    "function": "UpdateTournamentRosterScreen",
+    "rodata_address": "0x8009e9a0"
+  },
+  "src/n64/drafts/tournamentrosterrender.c": {
+    "address": "0x800f2dcc",
+    "function": "RenderTournamentRosterScreen",
+    "rodata_address": "0x8009e9b8"
+  },
+  "src/n64/drafts/trackcategory.c": {
+    "address": "0x800e1654",
+    "function": "HandleTrackCategoryMenuItem",
+    "rodata_address": "0x8009e2d8"
+  },
+  "src/n64/drafts/trackcollisiongeometry.c": {
+    "address": "0x800ae828",
+    "function": "TraverseTrackCollisionGeometry",
+    "rodata_address": "0x8009c1d8"
+  },
+  "src/n64/drafts/trackflashcreate.c": {
+    "address": "0x80100920",
+    "function": "CreateIntermittentTrackFlash",
+    "rodata_address": "0x8009f100"
+  },
+  "src/n64/drafts/trackflashrender.c": {
+    "address": "0x80100c4c",
+    "function": "RenderIntermittentTrackFlash",
+    "rodata_address": "0x8009f100"
+  },
+  "src/n64/drafts/trackfog.c": {
+    "address": "0x800a2244",
+    "function": "InterpolateTrackFogAtCamera",
+    "rodata_address": "0x8009b9ec"
+  },
+  "src/n64/drafts/trackinfluencelink.c": {
+    "address": "0x800a13b0",
+    "function": "InitializeTrackInfluenceLinkPool",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/trackitem.c": {
+    "address": "0x800e1bfc",
+    "function": "HandleTrackSelectionItem",
+    "rodata_address": "0x8009b898"
+  },
+  "src/n64/drafts/trackmotion.c": {
+    "address": "0x800ac38c",
+    "function": "IntegrateRacerTrackConstrainedMotion",
+    "rodata_address": "0x8009bf20"
+  },
+  "src/n64/drafts/trackparticleload.c": {
+    "address": "0x80101d70",
+    "function": "LoadTrackTwelveParticleEmitter",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/trackpickup.c": {
+    "address": "0x800a01d8",
+    "function": "UpdateTrackPickup",
+    "rodata_address": "0x8009b8b0"
+  },
+  "src/n64/drafts/trackpickupload.c": {
+    "address": "0x8009fc50",
+    "function": "LoadTrackPickup",
+    "rodata_address": "0x8009b898"
+  },
+  "src/n64/drafts/trackpickuprecycle.c": {
+    "address": "0x800a1048",
+    "function": "RecyclePassedPickupPoolSlots",
+    "rodata_address": "0x8009b9c8"
+  },
+  "src/n64/drafts/trackpickuprender.c": {
+    "address": "0x800a0a9c",
+    "function": "RenderTrackPickup",
+    "rodata_address": "0x8009b9c0"
+  },
+  "src/n64/drafts/trackpickupspawn.c": {
+    "address": "0x800a114c",
+    "function": "SpawnReusableTrackPickupOnSegment",
+    "rodata_address": "0x8009b9d0"
+  },
+  "src/n64/drafts/trackportalload.c": {
+    "address": "0x800d4c34",
+    "function": "LoadLinkedTrackPortalPair",
+    "rodata_address": "0x8009ddd0"
+  },
+  "src/n64/drafts/trackrecordpreview.c": {
+    "address": "0x800dfe94",
+    "function": "DrawTrackHighScorePreview",
+    "rodata_address": "0x8009e290"
+  },
+  "src/n64/drafts/trackselectioninit.c": {
+    "address": "0x800df730",
+    "function": "InitializeTrackSelectionMenu",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/trackselectionupdate.c": {
+    "address": "0x800df9bc",
+    "function": "UpdateTrackSelectionMenu",
+    "rodata_address": "0x8009e270"
+  },
+  "src/n64/drafts/transitionpattern.c": {
+    "address": "0x800d8660",
+    "function": "RenderScreenTransitionPattern",
+    "rodata_address": "0x8009df38"
+  },
+  "src/n64/drafts/tripwire.c": {
+    "address": "0x800d2d5c",
+    "function": "UpdateTrackTripwireTrap",
+    "rodata_address": "0x8009dc80"
+  },
+  "src/n64/drafts/tripwirecreate.c": {
+    "address": "0x800d2b88",
+    "function": "CreateTrackTripwireTrap",
+    "rodata_address": "0x8009dc78"
+  },
+  "src/n64/drafts/tripwirerender.c": {
+    "address": "0x800d37b0",
+    "function": "RenderTrackTripwireTrap",
+    "rodata_address": "0x8009dcf0"
+  },
+  "src/n64/drafts/turnindicator.c": {
+    "address": "0x800bad60",
+    "function": "DrawTrackTurnDirectionIndicator",
+    "rodata_address": "0x8009c908"
+  },
+  "src/n64/drafts/twosidedcollision.c": {
+    "address": "0x800b090c",
+    "function": "TestTwoSidedTrackTriangleCrossings",
+    "rodata_address": "0x8009c1d8"
+  },
+  "src/n64/drafts/twosidedgrid.c": {
+    "address": "0x800b12ec",
+    "function": "QueryTwoSidedCrossingsInTrackGrid",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/uncompressedasset.c": {
+    "address": "0x8004da70",
+    "function": "LoadUncompressedRelocatedAsset",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/vehiclepreview.c": {
+    "address": "0x800e3b48",
+    "function": "RenderVehicleSelectionModelPreview",
+    "rodata_address": "0x8009e478"
+  },
+  "src/n64/drafts/vehiclepreviewsound.c": {
+    "address": "0x800e2608",
+    "function": "HandleVehicleSelectionPreviewSound",
+    "rodata_address": "0x8009e328"
+  },
+  "src/n64/drafts/vehicleselectioninit.c": {
+    "address": "0x800e7144",
+    "function": "InitializeVehicleSelectionScreen",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/vehicleselectionrender.c": {
+    "address": "0x800e7900",
+    "function": "RenderVehicleSelectionScreen",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/vehicleselectionupdate.c": {
+    "address": "0x800e74b0",
+    "function": "UpdateVehicleSelectionScreen",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/visiblescene.c": {
+    "address": "0x8009f690",
+    "function": "RenderVisibleSceneObjects",
+    "rodata_address": "0x8009b898"
+  },
+  "src/n64/drafts/wavingoscillators.c": {
+    "address": "0x800fcb88",
+    "function": "UpdateWavingPanelOscillators",
+    "rodata_address": "0x8009ee98"
+  },
+  "src/n64/drafts/wavingpanelmesh.c": {
+    "address": "0x800fcf8c",
+    "function": "RenderWavingPanelMesh",
+    "rodata_address": "0x8009ef48"
+  },
+  "src/n64/drafts/wavingpanelsilhouette.c": {
+    "address": "0x800fd68c",
+    "function": "DrawWavingPanelSilhouette",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/weaponaudiblesound.c": {
+    "address": "0x8005a95c",
+    "function": "HandleAudibleTrackedSourceSound",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/weaponcontrols.c": {
+    "address": "0x800b6320",
+    "function": "ProcessRacerWeaponControls",
+    "rodata_address": "0x8009c3b0"
+  },
+  "src/n64/drafts/weaponprojectile.c": {
+    "address": "0x800c5180",
+    "function": "UpdateRacerWeaponProjectile",
+    "rodata_address": "0x8009cde8"
+  },
+  "src/n64/drafts/weaponrender.c": {
+    "address": "0x800c93a4",
+    "function": "RenderRacerWeaponController",
+    "rodata_address": "0x8009d8ac"
+  },
+  "src/n64/drafts/weaponsoundcallback.c": {
+    "address": "0x800b6014",
+    "function": "HandleSustainedRacerWeaponSound",
+    "rodata_address": "0x8009c37c"
+  },
+  "src/n64/drafts/weapontrackedsound.c": {
+    "address": "0x8005a8e8",
+    "function": "HandleTrackedSourceSpatialSound",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/weaponupdate.c": {
+    "address": "0x800c6978",
+    "function": "UpdateRacerWeaponController",
+    "rodata_address": "0x8009ce5c"
+  },
+  "src/n64/drafts/wideracehud.c": {
+    "address": "0x800c06e4",
+    "function": "RenderWideSplitRaceHud",
+    "rodata_address": "0x8009caf8"
+  },
+  "src/n64/drafts/windcallback.c": {
+    "address": "0x8005aff8",
+    "function": "HandleRacerWindSound",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/drafts/workheapreset.c": {
+    "address": "0x8004d344",
+    "function": "ResetWorkHeap",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/adpcm.c": {
+    "functions": {
+      "AppendAdpcmDecodeCommands": "0x80086400",
+      "alAdpcmPull": "0x8008652c"
+    },
+    "rodata_address": "0x8004b400",
+    "text_address": "0x80086400"
+  },
+  "src/n64/libultra/drafts/audio/audioframe.c": {
+    "functions": {
+      "__nextSampleTime": "0x80085000",
+      "_timeToSamplesNoRound": "0x80085140",
+      "alAudioFrame": "0x80085148"
+    },
+    "rodata_address": "0x8004cea0",
+    "text_address": "0x80085140"
+  },
+  "src/n64/libultra/drafts/audio/bnkfnew.c": {
+    "address": "0x80080114",
+    "function": "alBnkfNew",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/bnkfpatchinst.c": {
+    "address": "0x80080020",
+    "function": "_bnkfPatchInst",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/cseqnext.c": {
+    "functions": {
+      "ReadCompressedSequenceTrackByte": "0x800804a0",
+      "ReadCompressedSequenceVariableLengthValue": "0x80080564",
+      "alCSeqNew": "0x800808bc",
+      "alCSeqNextEvent": "0x800805c4"
+    },
+    "rodata_address": "0x8004b400",
+    "text_address": "0x800804a0"
+  },
+  "src/n64/libultra/drafts/audio/cspmidimsg.c": {
+    "functions": {
+      "HandleCompressedSequenceMidiMessage": "0x800815dc",
+      "HandleCompressedSequencePlayerEvents": "0x80081e0c",
+      "HandleCompressedSequenceTempoEvent": "0x8008140c",
+      "SetSequencePlayerTempo": "0x800813d0"
+    },
+    "rodata_address": "0x8004c9c8",
+    "text_address": "0x800813d0"
+  },
+  "src/n64/libultra/drafts/audio/cspnew.c": {
+    "address": "0x80082420",
+    "function": "alCSPNew",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/envmixer.c": {
+    "functions": {
+      "AppendEnvelopeMixCommands": "0x80086ea4",
+      "CalculateEnvelopeRateFixed16": "0x80086cd4",
+      "ScaleEnvelopeGainForSamples": "0x8008713c",
+      "alEnvmixerPull": "0x800871ec"
+    },
+    "rodata_address": "0x8004cec8",
+    "text_address": "0x80086cd4"
+  },
+  "src/n64/libultra/drafts/audio/evtqpost.c": {
+    "address": "0x80080f7c",
+    "function": "alEvtqPostEvent",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/fxloadbuffer.c": {
+    "address": "0x80087e98",
+    "function": "_loadBuffer",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/fxpull.c": {
+    "address": "0x800884bc",
+    "function": "alFxPull",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/fxsavebuffer.c": {
+    "address": "0x80087d10",
+    "function": "_saveBuffer",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/handlemetamsg.c": {
+    "address": "0x80082b4c",
+    "function": "__handleMetaMsg",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/lowpassinit.c": {
+    "address": "0x800859a0",
+    "function": "init_lpfilter",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/mainbuspull.c": {
+    "address": "0x80087790",
+    "function": "alMainBusPull",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/raw16.c": {
+    "address": "0x80086054",
+    "function": "alRaw16Pull",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/resample.c": {
+    "address": "0x8008799c",
+    "function": "alResamplePull",
+    "rodata_address": "0x8004cf50"
+  },
+  "src/n64/libultra/drafts/audio/seqmidimsg.c": {
+    "functions": {
+      "HandleStandardSequenceMidiMessage": "0x80082dec",
+      "HandleStandardSequencePlayerEvents": "0x8008360c"
+    },
+    "rodata_address": "0x8004cc08",
+    "text_address": "0x80082dec"
+  },
+  "src/n64/libultra/drafts/audio/seqnew.c": {
+    "functions": {
+      "ReadMidiBigEndianInt16": "0x80084448",
+      "ReadMidiBigEndianUint32": "0x800843f8",
+      "alSeqNew": "0x80084478"
+    },
+    "rodata_address": "0x8004b400",
+    "text_address": "0x800843f8"
+  },
+  "src/n64/libultra/drafts/audio/seqnewmarker.c": {
+    "address": "0x80084148",
+    "function": "alSeqNewMarker",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/seqnext.c": {
+    "functions": {
+      "ReadMidiVariableLengthValue": "0x80083f78",
+      "alSeqNextEvent": "0x80083fc4"
+    },
+    "rodata_address": "0x8004b400",
+    "text_address": "0x80083f78"
+  },
+  "src/n64/libultra/drafts/audio/seqnextdelta.c": {
+    "address": "0x800843a0",
+    "function": "alSeqNextDelta",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/seqpnew.c": {
+    "address": "0x80083da4",
+    "function": "alSeqpNew",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/seqpreleasevoice.c": {
+    "address": "0x8008282c",
+    "function": "__seqpReleaseVoice",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/sndplayer.c": {
+    "functions": {
+      "HandleSoundPlayerEvent": "0x800845d4",
+      "ProcessSoundPlayerEvents": "0x800845dc",
+      "RemoveAudioEventsForVoice": "0x80084550",
+      "ScaleSoundEnvelopeTime": "0x800845cc"
+    },
+    "rodata_address": "0x8004ce58",
+    "text_address": "0x80084550"
+  },
+  "src/n64/libultra/drafts/audio/sndpnew.c": {
+    "address": "0x80084b24",
+    "function": "alSndpNew",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/audio/synnew.c": {
+    "address": "0x800853e0",
+    "function": "alSynNew",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/gu/rotatef.c": {
+    "address": "0x8007d9c0",
+    "function": "guRotateF",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/libc/xldtob.c": {
+    "functions": {
+      "AssemblePrintfFloatingField": "0x80093290",
+      "ClassifyPrintfFloatingValue": "0x800937f8",
+      "_Ldtob": "0x80093800"
+    },
+    "rodata_address": "0x8004d120",
+    "text_address": "0x80093290"
+  },
+  "src/n64/libultra/drafts/libc/xprintf.c": {
+    "functions": {
+      "_Printf": "0x80092810",
+      "_Putfld": "0x800921a0"
+    },
+    "rodata_address": "0x8004cfc8",
+    "text_address": "0x800921a0"
+  },
+  "src/n64/libultra/drafts/os/inserttimer.c": {
+    "address": "0x8007fd38",
+    "function": "__osInsertTimer",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/vi/createmanager.c": {
+    "address": "0x80089620",
+    "function": "osCreateViManager",
+    "rodata_address": "0x8004b400"
+  },
+  "src/n64/libultra/drafts/vi/vimgrmain.c": {
+    "functions": {
+      "viMgrMain": "0x800897a8"
+    },
+    "rodata_address": "0x8004b400",
+    "text_address": "0x800897a8"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "src/common/animationposition.c": {
+    ".rdata": {
+      "address": "0x8009eb30",
+      "size": 32
+    }
+  },
+  "src/common/matrixrotate.c": {
+    ".rdata": {
+      "address": "0x8004bc18",
+      "size": 68
+    }
+  },
+  "src/common/pointoscillatorinit.c": {
+    ".rdata": {
+      "address": "0x8009e938",
+      "size": 32
+    }
+  },
+  "src/n64/animatedemitter.c": {
+    ".rdata": {
+      "address": "0x8009ecd8",
+      "size": 8
+    }
+  },
+  "src/n64/animatedlensflare.c": {
+    ".rdata": {
+      "address": "0x8009ed28",
+      "size": 8
+    }
+  },
+  "src/n64/animationtransform.c": {
+    ".rdata": {
+      "address": "0x8009ed30",
+      "size": 4
+    }
+  },
+  "src/n64/cheatlabel.c": {
+    ".rdata": {
+      "address": "0x8009eda0",
+      "size": 4
+    }
+  },
+  "src/n64/energygauge.c": {
+    ".rdata": {
+      "address": "0x8009c948",
+      "size": 8
+    }
+  },
+  "src/n64/framebufferfold.c": {
+    ".rdata": {
+      "address": "0x8009e8f0",
+      "size": 64
+    }
+  },
+  "src/n64/libultra/os/exceptasm.s": {
+    ".rodata": {
+      "address": "0x8004c908",
+      "size": 36
+    }
+  },
+  "src/n64/menusceneinit.c": {
+    ".rdata": {
+      "address": "0x8004be80",
+      "size": 28
+    }
+  },
+  "src/n64/monitorcommands.c": {
+    ".rdata": {
+      "address": "0x8004c7b0",
+      "size": 40
+    }
+  },
+  "src/n64/pathclassify.c": {
+    ".rdata": {
+      "address": "0x8009bb60",
+      "size": 4
+    }
+  },
+  "src/n64/proceduralquadload.c": {
+    ".rdata": {
+      "address": "0x8009c1e8",
+      "size": 20
+    }
+  },
+  "src/n64/racemodeselectioninit.c": {
+    ".rdata": {
+      "address": "0x8009e1a8",
+      "size": 4
+    }
+  },
+  "src/n64/raceprogressionremaining.c": {
+    ".rodata": {
+      "address": "0x8004c300",
+      "size": 40
+    }
+  },
+  "src/n64/racerdetach.c": {
+    ".rdata": {
+      "address": "0x8009bec0",
+      "size": 4
+    }
+  },
+  "src/n64/racershadowcreate.c": {
+    ".rdata": {
+      "address": "0x8009dd10",
+      "size": 8
+    }
+  },
+  "src/n64/scheduledanimationrender.c": {
+    ".rdata": {
+      "address": "0x8009ee20",
+      "size": 4
+    }
+  },
+  "src/n64/screenflash.c": {
+    ".rdata": {
+      "address": "0x8009ea68",
+      "size": 8
+    }
+  },
+  "src/n64/spinningmesh.c": {
+    ".rdata": {
+      "address": "0x8009edb8",
+      "size": 24
+    }
+  },
+  "src/n64/swaypropcreate.c": {
+    ".rdata": {
+      "address": "0x8009f1f0",
+      "size": 4
+    }
+  },
+  "src/n64/vehicleselectionpanelinit.c": {
+    ".rdata": {
+      "address": "0x8009e318",
+      "size": 16
+    }
+  },
+  "src/n64/wavingpanelinit.c": {
+    ".rdata": {
+      "address": "0x8009ee90",
+      "size": 4
+    }
+  },
+  "src/n64/weaponcontrollercreate.c": {
+    ".rdata": {
+      "address": "0x8009ce58",
+      "size": 4
+    }
+  },
+  "src/n64/weaponhud.c": {
+    ".rdata": {
+      "address": "0x8009c8d8",
+      "size": 24
+    }
+  }
+}
