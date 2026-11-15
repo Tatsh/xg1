@@ -141,6 +141,7 @@ endif()
 xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c)
 
 xg1_add_sn64_sources(xg1_n64
+  menusceneanimationload.c
   sceneobjectallocate.c
   finishmenudisplaylist.c
   objectproxsound.c

@@ -1096,6 +1096,9 @@
   "src/n64/menuresources.c": {
     "InitializeMenuResources": "0x8005bbd0"
   },
+  "src/n64/menusceneanimationload.c": {
+    "LoadMenuSceneAnimation": "0x800f1fd4"
+  },
   "src/n64/menusceneinit.c": {
     "InitializeMenuSceneState": "0x8005ba30"
   },

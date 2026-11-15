@@ -468,6 +468,7 @@ menuquaduv
 menuquadxy
 menuquadxz
 menuresources
+menusceneanimationload
 menusceneinit
 menuscreenlookup
 menuscreenrequest

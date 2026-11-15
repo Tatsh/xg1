@@ -3,7 +3,15 @@
 
 #include "ultratypes.h"
 
-/** @ghidraAddress USA: 0x800f1fd4 */
+/** Load standalone scene animation state and its selected animation resource.
+ * Loads presentation resources, allocates and resets a complete render-state buffer, then
+ * initialises it from the selected movable data resource. The data handle is reread after state
+ * reset, allowing that service to replace it. This routine does not check allocation
+ * or resource-loading failures before passing the resulting pointers to the animation services.
+ * @param resourceIndex Animation data resource index in the current archive.
+ * @pre Movable-resource and presentation services are initialised, and both allocations succeed.
+ * @ghidraAddress USA: 0x800f1fd4
+ */
 void LoadMenuSceneAnimation(u32 resourceIndex);
 
 typedef struct SceneAnimationState SceneAnimationState;
