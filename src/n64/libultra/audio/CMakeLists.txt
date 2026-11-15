@@ -98,6 +98,7 @@ if(CMAKE_CROSSCOMPILING)
     fxlowpass.c
     fxoutput.c
     fxnew.c
+    synallocfx.c
     auxbuspull.c
     loadparam.c
     cseqnewmarker.c
@@ -110,6 +111,7 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   fxoutput.c
   fxparamhdl.c
   fxnew.c
+  synallocfx.c
   allocparam.c
   auxbusnew.c
   auxbuspull.c

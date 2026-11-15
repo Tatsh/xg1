@@ -849,13 +849,16 @@ typedef struct {
         *sectionParameterHandler; /*!< Handler for section parameter changes. */
 } ALFx;
 
+/** Number of effects embedded after each auxiliary-bus filter. */
 #define AL_MAX_AUX_BUS_FX 1
 
+/** Auxiliary bus and its embedded effect; 76 bytes in the N64 ABI. */
 typedef struct {
-    ALBusFilter bus;
-    ALFx effect[AL_MAX_AUX_BUS_FX];
+    ALBusFilter bus;                /*!< Input mixer and effect source at offset zero. */
+    ALFx effect[AL_MAX_AUX_BUS_FX]; /*!< Effect beginning 32 bytes into the bus. */
 } ALAuxBus;
 
+/** Opaque reference returned for an allocated auxiliary effect. */
 typedef void *ALFxRef;
 
 /**
@@ -877,8 +880,17 @@ typedef void *ALFxRef;
  */
 void alFxNew(ALFx *effect, ALSynConfig *configuration, ALHeap *heap);
 
-/** @ghidraAddress USA: 0x80088e40 */
-ALFxRef *alSynAllocFX(ALSynth *synthesizer, s16 bus, ALSynConfig *configuration, ALHeap *heap);
+/** Construct and connect an effect embedded in an auxiliary audio bus.
+ * @param synthesizer Writable synthesizer containing the selected auxiliary bus.
+ * @param bus Signed auxiliary-bus index in the allocated bus array.
+ * @param configuration Readable effect configuration.
+ * @param heap Initialised heap from which the effect may allocate its delay buffers.
+ * @return Reference to the effect embedded in the selected auxiliary bus.
+ * @pre The bus index is valid, the selected bus and main bus are initialised, and
+ * effect allocation succeeds. The effect remains valid while its bus is allocated.
+ * @ghidraAddress USA: 0x80088e40
+ */
+ALFxRef alSynAllocFX(ALSynth *synthesizer, s16 bus, ALSynConfig *configuration, ALHeap *heap);
 
 /** N64 ADPCM decoder state occupies thirty-two bytes in sixteen signed halfwords. */
 typedef s16 ADPCM_STATE[16];

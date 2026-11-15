@@ -537,6 +537,9 @@
   "src/n64/libultra/audio/synaddplayer.c": {
     "alSynAddPlayer": "0x800888d0"
   },
+  "src/n64/libultra/audio/synallocfx.c": {
+    "alSynAllocFX": "0x80088e40"
+  },
   "src/n64/libultra/audio/synallocvoice.c": {
     "alSynAllocVoice": "0x80093d50"
   },

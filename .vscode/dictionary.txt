@@ -982,6 +982,7 @@ sweptcollision
 syms
 symtab
 synaddplayer
+synallocfx
 synallocvoice
 synfreevoice
 synnew
