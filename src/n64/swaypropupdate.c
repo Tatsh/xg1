@@ -1,4 +1,4 @@
-#include "n64/drafts/swaypropupdate.h"
+#include "n64/swaypropupdate.h"
 
 #include "common/libultra/include/math.h"
 #include "n64/drafts/racerphysics.h"
@@ -13,8 +13,8 @@ void UpdateSwayingTrackProp(SwayingTrackPropCandidate *object, SceneObject *prev
 
     if (!object->swayEnabled && (g_nSimulationTick & SWAY_PROP_REFRESH_PHASE_MASK) ==
                                     (object->phase & SWAY_PROP_REFRESH_PHASE_MASK)) {
-        nearest = -1;
         nearestDistance = g_flSwayPropSearchDistanceSquared;
+        nearest = -1;
         for (i = 0; i < g_nCollisionRacerLimit; i++) {
             x = g_adRacerPhysicsStates[i].position[0] - object->renderable.position[0];
             y = g_adRacerPhysicsStates[i].position[1] - object->renderable.position[1];

@@ -1,7 +1,7 @@
 #include "n64/drafts/resultsrow.h"
 
-#include "n64/drafts/resultscascade.h"
 #include "n64/libultra/include/gu.h"
+#include "n64/resultscascade.h"
 
 enum {
     RESULTS_ROW_DELAY = 6,

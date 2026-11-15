@@ -10,14 +10,14 @@
 s32 HandleWavingArtworkMenuWidget(
     MenuEntry *entries, s32 index, s32 event, u32 buttons, void *context) {
     WavingArtworkPanel *artwork;
-    u32 handle;
+    u16 handle;
     MenuGraphicsFrame *frame;
     Mtx *matrix;
 
     switch ((u32)event) {
     case ARTWORK_WIDGET_INITIALISE:
         handle = AllocateMovableResourceHandle(sizeof(WavingArtworkPanel));
-        artwork = GetResourceHandlePointer((u16)handle);
+        artwork = GetResourceHandlePointer(handle);
         InitializeWavingArtworkPanel(artwork, 0, 0, 0);
         artwork->phaseRate = ARTWORK_WIDGET_PHASE_RATE;
         artwork->displacementScale = ARTWORK_WIDGET_DISPLACEMENT_SCALE;
@@ -38,10 +38,9 @@ s32 HandleWavingArtworkMenuWidget(
         UpdateWavingPanelOscillators(entries[index].content.artwork);
         break;
     case ARTWORK_WIDGET_RENDER: {
-        MenuEntry *entry = &entries[index];
         void *texture;
 
-        artwork = entry->content.artwork;
+        artwork = entries[index].content.artwork;
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
                   &g_sMenuPerspectiveViewProjection,
                   G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
@@ -62,10 +61,14 @@ s32 HandleWavingArtworkMenuWidget(
         SelectWavingPanelTexture(
             artwork,
             texture,
-            g_anGameOptionsLocalizedValues[entry->value.index *
+            g_anGameOptionsLocalizedValues[entries[index].value.index *
                                            ARTWORK_WIDGET_LOCALIZED_VALUE_STRIDE]);
         RenderWavingPanelMesh(
-            artwork, (u16)(entry->fade.choiceFade / ARTWORK_WIDGET_OPACITY_DIVISOR), 0, 0, 0);
+            artwork,
+            (u16)(entries[index].fade.choiceFade / ARTWORK_WIDGET_OPACITY_DIVISOR),
+            0,
+            0,
+            0);
         frame = g_pMenuGraphicsFrame;
         matrix = &frame->matrices[frame->matrixCount++];
         guScale((u32 *)matrix,

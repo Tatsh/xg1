@@ -1,4 +1,4 @@
-#include "n64/drafts/spinningeffectrender.h"
+#include "n64/spinningeffectrender.h"
 
 #include "common/vector.h"
 #include "n64/matrix.h"
@@ -12,12 +12,14 @@ void RenderOrientedSpinningTrackEffect(const RacerCameraState *camera,
     f32 transform[4][4];
     f32 orientation[4][4];
     f32 relative[3];
+    f32 *eye;
     f32 distance;
     s32 opacity;
 
-    relative[0] = object->position[0] - camera->eyePosition[0];
-    relative[1] = object->position[1] - camera->eyePosition[1];
-    relative[2] = object->position[2] - camera->eyePosition[2];
+    eye = camera->eyePosition;
+    relative[0] = object->position[0] - eye[0];
+    relative[1] = object->position[1] - eye[1];
+    relative[2] = object->position[2] - eye[2];
     distance = DotProduct3(object->direction, relative);
     if (distance < 0.0f) {
         distance = -distance;

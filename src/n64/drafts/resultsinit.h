@@ -7,11 +7,11 @@
 #include "n64/drafts/laprecords.h"
 #include "n64/drafts/postraceresults.h"
 #include "n64/drafts/racerai.h"
-#include "n64/drafts/resultscascade.h"
 #include "n64/finishranking.h"
 #include "n64/gamesavestate.h"
 #include "n64/menu.h"
 #include "n64/racermodel.h"
+#include "n64/resultscascade.h"
 #include "n64/tournamentbracket.h"
 
 enum {

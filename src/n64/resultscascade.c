@@ -1,4 +1,4 @@
-#include "n64/drafts/resultscascade.h"
+#include "n64/resultscascade.h"
 
 #include "common/random.h"
 #include "n64/resultsupdate.h"
@@ -7,7 +7,8 @@ void UpdateResultsRowFlipCascade(MenuControllerInput *input, s32 active, s32 ste
     s32 i;
 
     if (active && g_nPostRaceMaxRowStyle > 0) {
-        u32 buttons = input[g_nFrontendActiveControllerPort].pressedButtons;
+        MenuControllerInput *selectedInput = input + g_nFrontendActiveControllerPort;
+        u32 buttons = selectedInput->pressedButtons;
 
         if (buttons & (MENU_STICK_UP | CONT_UP)) {
             if (g_anPostRaceRowFlipAngles[0] == 0) {

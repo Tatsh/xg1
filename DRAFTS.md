@@ -53,7 +53,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CreateAreaExplosionWithDebris](src/n64/drafts/areaexplosioncreate.c)                 | `0x800b6a90` | 95.02%              | 856            | 848            | No          |
 | [UpdateAreaExplosionWithDebris](src/n64/drafts/areaexplosionupdate.c)                 | `0x800b6de8` | 85.41%              | 1304           | 1272           | No          |
 | [RenderAnimatedMenuArtworkPanel](src/n64/drafts/artworkpanel.c)                       | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
-| [HandleWavingArtworkMenuWidget](src/n64/drafts/artworkwidget.c)                       | `0x80069b98` | 98.31%              | 968            | 968            | No          |
+| [HandleWavingArtworkMenuWidget](src/n64/drafts/artworkwidget.c)                       | `0x80069b98` | 100.00%             | 968            | 968            | Yes         |
 | [RelocatePackedAssetPointers](src/n64/drafts/assetpointerrelocate.c)                  | `0x8004d7a4` | 99.76%              | 336            | 336            | No          |
 | [GetCachedAudioSampleDmaAddress](src/n64/drafts/audiodmacache.c)                      | `0x800585b8` | 91.82%              | 384            | 380            | No          |
 | [BuildNextAudioFrameTask](src/n64/drafts/audioframetask.c)                            | `0x80058f58` | 90.19%              | 536            | 528            | No          |
@@ -158,7 +158,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateMenuScreenStack](src/n64/drafts/menustack.c)                                   | `0x8005ec5c` | 98.81%              | 740            | 740            | No          |
 | [BeginFrontendScreenTransition](src/n64/drafts/menutransitionbegin.c)                 | `0x8005f6bc` | 63.82%              | 408            | 368            | No          |
 | [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                              | `0x800de0c0` | 93.89%              | 2928           | 2912           | No          |
-| [HandleModeCategoryMenuItem](src/n64/drafts/modecategoryitem.c)                       | `0x800dec30` | 99.96%              | 980            | 980            | No          |
 | [UpdateModeCategoryDecorativeSprites](src/n64/drafts/modecategoryupdate.c)            | `0x800dde58` | 97.92%              | 616            | 620            | No          |
 | [UpdateRaceModeSelectionMenu](src/n64/drafts/modeselection.c)                         | `0x800dd368` | 96.65%              | 1784           | 1756           | No          |
 | [ReadCartridgeMonitorStream](src/n64/drafts/monitorstreamread.c)                      | `0x80075f88` | 97.96%              | 196            | 196            | No          |
@@ -250,7 +249,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [AllocateMovableResourceHandle](src/n64/drafts/resourcehandleallocate.c)              | `0x80061220` | 95.00%              | 248            | 240            | No          |
 | [LoadResourceWithMovableHandle](src/n64/drafts/resourcehandleload.c)                  | `0x8006171c` | 92.65%              | 324            | 328            | No          |
 | [RenderResultNotificationPresentation](src/n64/drafts/resultnotification.c)           | `0x800ee7fc` | 94.01%              | 1096           | 1112           | No          |
-| [UpdateResultsRowFlipCascade](src/n64/drafts/resultscascade.c)                        | `0x800ea054` | 99.95%              | 744            | 744            | No          |
 | [DrawAnimatedResultsCell](src/n64/drafts/resultscell.c)                               | `0x800eb0e0` | 90.17%              | 2112           | 2072           | No          |
 | [InitializePostRaceResultsScreen](src/n64/drafts/resultsinit.c)                       | `0x800e87bc` | 94.91%              | 6188           | 6220           | No          |
 | [RenderRotatingResultsModelPreview](src/n64/drafts/resultsmodel.c)                    | `0x800eb970` | 99.67%              | 2476           | 2476           | No          |
@@ -298,12 +296,10 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CreateSpinningAreaBlast](src/n64/drafts/spinningblastcreate.c)                       | `0x800b8d30` | 90.06%              | 308            | 308            | No          |
 | [UpdateSpinningAreaBlast](src/n64/drafts/spinningblastupdate.c)                       | `0x800b8e64` | 93.77%              | 992            | 980            | No          |
 | [CreateOrientedSpinningTrackEffect](src/n64/drafts/spinningeffectload.c)              | `0x80103e78` | 91.52%              | 420            | 412            | No          |
-| [RenderOrientedSpinningTrackEffect](src/n64/drafts/spinningeffectrender.c)            | `0x8010403c` | 98.83%              | 736            | 736            | No          |
 | [FireRacerSpreadVolley](src/n64/drafts/spreadvolley.c)                                | `0x800c44b8` | 99.17%              | 504            | 500            | No          |
 | [RenderAnimatedSpriteParticles](src/n64/drafts/spriteparticles.c)                     | `0x80102500` | 98.73%              | 1400           | 1400           | No          |
 | [RenderFormattedStyledText](src/n64/drafts/styledtext.c)                              | `0x80064404` | 92.24%              | 1764           | 1740           | No          |
 | [RenderSwayingTrackProp](src/n64/drafts/swayproprender.c)                             | `0x80103a6c` | 91.54%              | 1036           | 1020           | No          |
-| [UpdateSwayingTrackProp](src/n64/drafts/swaypropupdate.c)                             | `0x801036d8` | 99.39%              | 916            | 916            | No          |
 | [QuerySweptTrackCollision](src/n64/drafts/sweptcollision.c)                           | `0x800af5a4` | 76.14%              | 1392           | 1388           | No          |
 | [RenderTallSplitRaceHud](src/n64/drafts/tallracehud.c)                                | `0x800c0e14` | 93.89%              | 1832           | 1828           | No          |
 | [HandleMenuTextButtonEvent](src/n64/drafts/textbutton.c)                              | `0x8006fcf8` | 91.97%              | 376            | 372            | No          |
@@ -410,8 +406,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [AssemblePrintfFloatingField](src/n64/libultra/drafts/libc/xldtob.c)                  | `0x80093290` | 97.93%              | 1384           | 1384           | No          |
 | [ClassifyPrintfFloatingValue](src/n64/libultra/drafts/libc/xldtob.c)                  | `0x800937f8` | 100.00%             | 8              | 8              | Yes         |
 | [_Ldtob](src/n64/libultra/drafts/libc/xldtob.c)                                       | `0x80093800` | 96.34%              | 1356           | 1352           | No          |
-| [_Printf](src/n64/libultra/drafts/libc/xprintf.c)                                     | `0x80092810` | 98.17%              | 1608           | 1600           | No          |
-| [_Putfld](src/n64/libultra/drafts/libc/xprintf.c)                                     | `0x800921a0` | 99.99%              | 1648           | 1648           | No          |
+| [_Printf](src/n64/libultra/drafts/libc/xprintf.c)                                     | `0x80092810` | 100.00%             | 1608           | 1608           | Yes         |
+| [_Putfld](src/n64/libultra/drafts/libc/xprintf.c)                                     | `0x800921a0` | 100.00%             | 1648           | 1648           | Yes         |
 | [__osInsertTimer](src/n64/libultra/drafts/os/inserttimer.c)                           | `0x8007fd38` | 91.63%              | 392            | 400            | No          |
 | [osCreateViManager](src/n64/libultra/drafts/vi/createmanager.c)                       | `0x80089620` | 93.37%              | 392            | 408            | No          |
 | [viMgrMain](src/n64/libultra/drafts/vi/vimgrmain.c)                                   | `0x800897a8` | 95.19%              | 416            | 436            | No          |

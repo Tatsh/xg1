@@ -125,6 +125,12 @@
       "size": 8
     }
   },
+  "src/n64/resultscascade.c": {
+    ".rdata": {
+      "address": "0x8009e6d8",
+      "size": 24
+    }
+  },
   "src/n64/scheduledanimationrender.c": {
     ".rdata": {
       "address": "0x8009ee20",
@@ -135,6 +141,12 @@
     ".rdata": {
       "address": "0x8009ea68",
       "size": 8
+    }
+  },
+  "src/n64/spinningeffectrender.c": {
+    ".rdata": {
+      "address": "0x8009f268",
+      "size": 12
     }
   },
   "src/n64/spinningmesh.c": {

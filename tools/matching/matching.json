@@ -1307,6 +1307,9 @@
     "BusyWaitIterations": "0x800751ac",
     "ReadMfsCmdReg": "0x80075170"
   },
+  "src/n64/modecategoryitem.c": {
+    "HandleModeCategoryMenuItem": "0x800dec30"
+  },
   "src/n64/monitorcache.s": {
     "InvalidateMonitorInstructionCache": "0x800762c0",
     "WritebackInvalidateMonitorDataCache": "0x800762a4"
@@ -1617,6 +1620,9 @@
   "src/n64/resultsborder.c": {
     "DrawResultsPanelBorder": "0x800eaa80"
   },
+  "src/n64/resultscascade.c": {
+    "UpdateResultsRowFlipCascade": "0x800ea054"
+  },
   "src/n64/resultsupdate.c": {
     "UpdatePostRaceResultsScreen": "0x800ea33c"
   },
@@ -1748,6 +1754,9 @@
   "src/n64/spinningeffect.c": {
     "AdvanceSpinningTrackEffect": "0x8010401c"
   },
+  "src/n64/spinningeffectrender.c": {
+    "RenderOrientedSpinningTrackEffect": "0x8010403c"
+  },
   "src/n64/spinningmesh.c": {
     "RenderSceneAnimationSpinningMesh": "0x800fa20c"
   },
@@ -1779,6 +1788,9 @@
   },
   "src/n64/swaypropcreate.c": {
     "CreateSwayingTrackProp": "0x80103410"
+  },
+  "src/n64/swaypropupdate.c": {
+    "UpdateSwayingTrackProp": "0x801036d8"
   },
   "src/n64/taskthread.c": {
     "StartMenuTaskThread": "0x8005c714",

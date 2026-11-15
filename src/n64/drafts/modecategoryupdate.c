@@ -1,5 +1,5 @@
 #include "common/random.h"
-#include "n64/drafts/modecategoryitem.h"
+#include "n64/modecategoryitem.h"
 
 enum {
     MODE_DECORATION_RANDOM_RANGE = 200,

@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_MODECATEGORYITEM_H
-#define XG1_N64_DRAFTS_MODECATEGORYITEM_H
+#ifndef XG1_N64_MODECATEGORYITEM_H
+#define XG1_N64_MODECATEGORYITEM_H
 
 #include "n64/drafts/modecategory.h"
 #include "n64/gamesavestate.h"

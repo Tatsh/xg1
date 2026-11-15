@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_SPINNINGEFFECTRENDER_H
-#define XG1_N64_DRAFTS_SPINNINGEFFECTRENDER_H
+#ifndef XG1_N64_SPINNINGEFFECTRENDER_H
+#define XG1_N64_SPINNINGEFFECTRENDER_H
 
 #include "n64/drafts/weaponrender_types.h"
 #include "n64/spinningeffect.h"

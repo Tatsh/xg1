@@ -2,7 +2,7 @@
 #define XG1_RESULTSUPDATE_DRAFT_H
 
 #include "io.h"
-#include "n64/drafts/resultscascade.h"
+#include "n64/resultscascade.h"
 #include "raceconfiguration.h"
 #include "resultsinit.h"
 

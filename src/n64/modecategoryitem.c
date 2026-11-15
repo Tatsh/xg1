@@ -1,4 +1,4 @@
-#include "n64/drafts/modecategoryitem.h"
+#include "n64/modecategoryitem.h"
 
 #include "io.h"
 
@@ -53,14 +53,11 @@ s32 HandleModeCategoryMenuItem(
                                              entries[index].flags & MENU_ENTRY_SELECTED,
                                              0);
         } else {
-            MenuEntry *panel;
-
-            panel = &entries[index];
-            if (g_nExpandedModeCategory == panel->value.index) {
-                panel->flags = (panel->flags | MENU_ENTRY_DISABLED) &
-                               ~(MENU_ENTRY_SELECTED | MENU_ENTRY_HIDDEN);
+            if (g_nExpandedModeCategory == entries[index].value.index) {
+                entries[index].flags = (entries[index].flags | MENU_ENTRY_DISABLED) &
+                                       ~(MENU_ENTRY_SELECTED | MENU_ENTRY_HIDDEN);
                 AnimateMenuPanelTransformAndFade(
-                    panel,
+                    &entries[index],
                     MODE_CATEGORY_ITEM_EXPANDED_X << MODE_CATEGORY_ITEM_FIXED_SHIFT,
                     MODE_CATEGORY_ITEM_EXPANDED_Y << MODE_CATEGORY_ITEM_FIXED_SHIFT,
                     MODE_CATEGORY_ITEM_LARGE_SCALE,
@@ -68,9 +65,10 @@ s32 HandleModeCategoryMenuItem(
                     0,
                     0);
             } else {
-                panel->flags = (panel->flags | MENU_ENTRY_DISABLED) & ~MENU_ENTRY_SELECTED;
+                entries[index].flags =
+                    (entries[index].flags | MENU_ENTRY_DISABLED) & ~MENU_ENTRY_SELECTED;
                 AnimateMenuPanelTransformAndFade(
-                    panel,
+                    &entries[index],
                     -(index & 1) &
                         (MODE_CATEGORY_ITEM_SCREEN_WIDTH << MODE_CATEGORY_ITEM_FIXED_SHIFT),
                     -((index & 2) != 0) &
@@ -80,8 +78,8 @@ s32 HandleModeCategoryMenuItem(
                     0,
                     0,
                     0);
-                if (!panel->display.opacity) {
-                    panel->flags |= MENU_ENTRY_HIDDEN;
+                if (!entries[index].display.opacity) {
+                    entries[index].flags |= MENU_ENTRY_HIDDEN;
                 }
             }
         }

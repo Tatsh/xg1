@@ -55,8 +55,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(positiontargetframe.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(swaypropupdate.c PROPERTIES
-    COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(rotatingbeamupdate.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
   set_source_files_properties(rumbleupdate.c PROPERTIES
@@ -266,7 +264,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   pakverify.c
   portalwaves.c
   resultnotification.c
-  resultscascade.c
   trackfog.c
   chaseformation.c
   choicewidget.c
@@ -377,12 +374,10 @@ xg1_add_sn64_sources(xg1_n64_drafts
   soundeffectcallbackqueue.c
   spinningblast.c
   spinningblastcreate.c
-  spinningeffectrender.c
   spinningeffectload.c
   spinningblastupdate.c
   menufade.c
   defaultsettings.c
-  modecategoryitem.c
   rotatingbeamupdate.c
   rumbleupdate.c
   segmentcollision.c
@@ -392,7 +387,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   spatialfield.c
   spatialsoundlifecycle.c
   swayproprender.c
-  swaypropupdate.c
   sweptcollision.c
   tripwirecreate.c
   racerimpactframe.c

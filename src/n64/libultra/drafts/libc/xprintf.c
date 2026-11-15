@@ -1,7 +1,7 @@
 #include "memory.h"
 #include "xstdio.h"
 
-static void _Putfld(_Pft *field, char code, va_list *arguments, char *buffer) {
+static void _Putfld(_Pft *field, va_list *arguments, char code, char *buffer) {
     field->n0 = field->nz0 = field->n1 = field->nz1 = field->n2 = field->nz2 = 0;
     switch (code) {
     case 'c':
@@ -138,15 +138,16 @@ s32 _Printf(FormatOutputCallback output, u8 *destination, const char *format, va
     _Pft field;
     const char *next;
     const char *flag;
-    s32 length;
+    u8 code;
     char buffer[PRINTF_FIELD_BUFFER_BYTES];
-    s32 code;
 
-    for (field.nchar = 0;; format = next) {
-        for (next = format; (code = *next) != 0 && code != '%'; next++) {
+    field.nchar = 0;
+    for (;; format = next) {
+        next = format;
+        for (code = *next; code != 0 && code != '%';) {
+            code = *++next;
         }
-        length = next - format;
-        PRINTF_PUT(format, length);
+        PRINTF_PUT(format, next - format);
         if (code == 0) {
             return field.nchar;
         }
@@ -191,7 +192,7 @@ s32 _Printf(FormatOutputCallback output, u8 *destination, const char *format, va
             field.qual = 'L';
             next++;
         }
-        _Putfld(&field, *next, &arguments, buffer);
+        _Putfld(&field, &arguments, *next, buffer);
         field.width -= field.n0 + field.nz0 + field.n1 + field.nz1 + field.n2 + field.nz2;
         if (!(field.flags & PRINTF_FLAG_LEFT)) {
             PRINTF_PAD(g_szPrintfSpaces, field.width);

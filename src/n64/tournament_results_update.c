@@ -1,8 +1,8 @@
-#include "n64/drafts/resultscascade.h"
 #include "n64/drafts/tournamentresults.h"
 #include "n64/menubackground.h"
 #include "n64/presentation.h"
 #include "n64/resultsborder.h"
+#include "n64/resultscascade.h"
 #include "n64/resultsupdate.h"
 #include "n64/sound.h"
 

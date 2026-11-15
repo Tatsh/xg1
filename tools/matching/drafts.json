@@ -704,11 +704,6 @@
     "function": "RenderModeCategoryPanel",
     "rodata_address": "0x8009e220"
   },
-  "src/n64/drafts/modecategoryitem.c": {
-    "address": "0x800dec30",
-    "function": "HandleModeCategoryMenuItem",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/modecategoryupdate.c": {
     "address": "0x800dde58",
     "function": "UpdateModeCategoryDecorativeSprites",
@@ -1164,11 +1159,6 @@
     "function": "RenderResultNotificationPresentation",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/resultscascade.c": {
-    "address": "0x800ea054",
-    "function": "UpdateResultsRowFlipCascade",
-    "rodata_address": "0x8009e6d8"
-  },
   "src/n64/drafts/resultscell.c": {
     "address": "0x800eb0e0",
     "function": "DrawAnimatedResultsCell",
@@ -1404,11 +1394,6 @@
     "function": "CreateOrientedSpinningTrackEffect",
     "rodata_address": "0x8009f250"
   },
-  "src/n64/drafts/spinningeffectrender.c": {
-    "address": "0x8010403c",
-    "function": "RenderOrientedSpinningTrackEffect",
-    "rodata_address": "0x8009f268"
-  },
   "src/n64/drafts/spreadvolley.c": {
     "address": "0x800c44b8",
     "function": "FireRacerSpreadVolley",
@@ -1428,11 +1413,6 @@
     "address": "0x80103a6c",
     "function": "RenderSwayingTrackProp",
     "rodata_address": "0x8009f230"
-  },
-  "src/n64/drafts/swaypropupdate.c": {
-    "address": "0x801036d8",
-    "function": "UpdateSwayingTrackProp",
-    "rodata_address": "0x8004b400"
   },
   "src/n64/drafts/sweptcollision.c": {
     "address": "0x800af5a4",

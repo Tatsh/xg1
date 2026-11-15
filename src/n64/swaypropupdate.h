@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_SWAYPROPUPDATE_H
-#define XG1_N64_DRAFTS_SWAYPROPUPDATE_H
+#ifndef XG1_N64_SWAYPROPUPDATE_H
+#define XG1_N64_SWAYPROPUPDATE_H
 
 #include "n64/drafts/swayproprender.h"
 
