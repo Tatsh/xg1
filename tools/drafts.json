@@ -754,6 +754,11 @@
     "function": "WriteCartridgeMonitorStream",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/monitorvectors.c": {
+    "address": "0x800761f8",
+    "function": "InstallCartridgeMonitorExceptionVectors",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/musicplayback.c": {
     "address": "0x800592e8",
     "function": "UpdateMusicPlaybackAndFade",

@@ -542,6 +542,7 @@ monitorinit
 monitorstreamread
 monitorstreamwrite
 monitortransfer
+monitorvectors
 motorinit
 motorstart
 motorstop

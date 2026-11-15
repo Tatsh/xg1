@@ -83,9 +83,22 @@ extern u8 g_bCartridgeMonitorExceptionCode;
 extern u8 g_bCartridgeMonitorResumeEnabled;
 
 /** Install the monitor's exception vectors before enabling host communication.
+ * Save the resident vector words, install both monitor stubs, flush the caches,
+ * and enable the monitor's exception filter.
+ * @pre The vector locations and saved-word buffers are writable.
  * @ghidraAddress USA: 0x800761f8
  */
 void InstallCartridgeMonitorExceptionVectors(void);
+
+/** Write back and invalidate every line of the monitor-visible data cache.
+ * @ghidraAddress USA: 0x800762a4
+ */
+void WritebackInvalidateMonitorDataCache(void);
+
+/** Invalidate every line of the monitor-visible instruction cache.
+ * @ghidraAddress USA: 0x800762c0
+ */
+void InvalidateMonitorInstructionCache(void);
 
 /** Initialise host mailboxes and monitor state with interrupts temporarily disabled.
  * @pre Cartridge registers and exception-vector storage are mapped and writable.
