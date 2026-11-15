@@ -3,7 +3,7 @@ target_link_libraries(xg1_n64_libultra_os PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_os)
 
 if(CMAKE_CROSSCOMPILING)
-  target_sources(xg1_n64_libultra_os PRIVATE disableint.s exceptasm.s invaldcache.s invalicache.s maptlbrdb.s probetlb.s restoreint.s setfpccsr.s setintmask.s setsr.s writebackdcache.s writebackdcacheall.s)
+  target_sources(xg1_n64_libultra_os PRIVATE disableint.s exceptasm.s getcount.s getsr.s invaldcache.s invalicache.s maptlbrdb.s probetlb.s restoreint.s setcompare.s setfpccsr.s setintmask.s setsr.s writebackdcache.s writebackdcacheall.s)
   set_source_files_properties(
     getthreadpri.c
     PROPERTIES

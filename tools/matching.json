@@ -1023,6 +1023,12 @@
     "__osPopThread": "0x8007ee14",
     "send_mesg": "0x8007ebe4"
   },
+  "src/n64/libultra/os/getcount.s": {
+    "osGetCount": "0x8007f220"
+  },
+  "src/n64/libultra/os/getsr.s": {
+    "__osGetSR": "0x8007f4c0"
+  },
   "src/n64/libultra/os/getthreadpri.c": {
     "osGetThreadPri": "0x80089980"
   },
@@ -1064,6 +1070,9 @@
   },
   "src/n64/libultra/os/sendmesg.c": {
     "osSendMesg": "0x8007f690"
+  },
+  "src/n64/libultra/os/setcompare.s": {
+    "__osSetCompare": "0x8007fec0"
   },
   "src/n64/libultra/os/seteventmesg.c": {
     "osSetEventMesg": "0x8007f7e0"

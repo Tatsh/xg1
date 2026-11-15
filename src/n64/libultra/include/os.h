@@ -319,7 +319,10 @@ u32 __osDisableInt_8007EFB0(void);
  */
 void __osRestoreInt_8007EFD0(u32 mask);
 
-/** @ghidraAddress USA: 0x8007f220 */
+/** Read the CPU Count register used by the SDK timer service.
+ * @return Current CP0 Count value.
+ * @ghidraAddress USA: 0x8007f220
+ */
 u32 osGetCount(void);
 
 /** @ghidraAddress USA: 0x8007f190 */
@@ -331,7 +334,10 @@ extern OSTime g_qwOsCurrentTime;
 /** @ghidraAddress USA: 0x8015f630 */
 extern u32 g_dwOsBaseCounter;
 
-/** @ghidraAddress USA: 0x8007fec0 */
+/** Set the CPU Compare register used to schedule the next timer interrupt.
+ * @param value New CP0 Compare value.
+ * @ghidraAddress USA: 0x8007fec0
+ */
 void __osSetCompare(u32 value);
 
 /** @ghidraAddress USA: 0x8015f638 */
