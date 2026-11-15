@@ -909,6 +909,7 @@ seqpreleasevoice
 seqpstoposc
 seqsectoticks
 seqsetloc
+seqtickstosec
 serialevent
 setblendcolor
 setchannelinstrument

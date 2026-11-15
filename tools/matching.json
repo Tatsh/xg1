@@ -544,6 +544,9 @@
   "src/n64/libultra/audio/seqsetloc.c": {
     "alSeqSetLoc": "0x80083f4c"
   },
+  "src/n64/libultra/audio/seqtickstosec.c": {
+    "alSeqTicksToSec": "0x8008434c"
+  },
   "src/n64/libultra/audio/sequence.c": {
     "ClearAudioSynthPlayers": "0x800888c0",
     "alCSPGetState": "0x80080e20",

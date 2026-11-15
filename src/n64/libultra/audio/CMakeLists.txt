@@ -104,6 +104,7 @@ if(CMAKE_CROSSCOMPILING)
     cseqnewmarker.c
     cseqnextdelta.c
     cseqtickstosec.c
+    seqtickstosec.c
     timetosamples.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O3")
@@ -167,6 +168,7 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   timetosamples.c
   seqsetloc.c
   seqsectoticks.c
+  seqtickstosec.c
   seqpstoposc.c
   sndpallocate.c
   cseqsectoticks.c

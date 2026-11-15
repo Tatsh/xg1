@@ -34,6 +34,11 @@ enum { AL_CSEQ_TRACK_COUNT = 16 };
 /** @ghidraAddress USA: 0x8004ce48 */
 extern const f64 g_dMidiMicrosecondsPerSecondToTicks;
 
+/** Double-precision microseconds in a second for standard MIDI timing.
+ * @ghidraAddress USA: 0x8004ce50
+ */
+extern const f64 g_dMidiMicrosecondsPerSecondToSeconds;
+
 /** @ghidraAddress USA: 0x8004c9b8 */
 extern const f64 g_dCompressedSequenceMicrosecondsPerSecondToTicks;
 
@@ -129,6 +134,16 @@ void alSeqNew(ALSeq *sequence, u8 *data, s32 byteLength);
 
 /** @ghidraAddress USA: 0x80084268 */
 u32 alSeqSecToTicks(ALSeq *sequence, f32 seconds, u32 tempo);
+
+/** Convert standard MIDI ticks to elapsed seconds at a given tempo.
+ * @param sequence Readable sequence with a nonzero tick division.
+ * @param ticks Signed number of sequence ticks.
+ * @param tempo Unsigned microseconds per quarter note.
+ * @return Elapsed seconds rounded to single precision.
+ * @pre sequence is valid and its division is nonzero.
+ * @ghidraAddress USA: 0x8008434c
+ */
+f32 alSeqTicksToSec(ALSeq *sequence, s32 ticks, u32 tempo);
 
 /** Playback location captured at a standard-sequence event boundary. */
 typedef struct {
