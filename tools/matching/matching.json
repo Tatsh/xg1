@@ -181,6 +181,9 @@
   "src/n64/animationlighting.c": {
     "ApplySceneAnimationLighting": "0x800f8a84"
   },
+  "src/n64/animationstateinit.c": {
+    "InitializeSceneAnimationState": "0x800f62c4"
+  },
   "src/n64/animationtransform.c": {
     "ApplySceneAnimationModelTransform": "0x800f8dd0"
   },
