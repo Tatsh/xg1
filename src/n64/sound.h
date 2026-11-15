@@ -4,6 +4,17 @@
 #include "n64/audiosnapshot.h"
 #include "ultratypes.h"
 
+/** Music sequence request bounds and playback worker phases. */
+enum {
+    MUSIC_TRACK_NONE = -1,   /*!< Request no sequence, including a stop. */
+    MUSIC_TRACK_LAST = 15,   /*!< Highest requestable sequence index. */
+    MUSIC_PLAYBACK_IDLE = 0, /*!< Start the requested sequence when its index is nonnegative. */
+    MUSIC_PLAYBACK_FADING_IN = 1,  /*!< Increase the fixed-point fade level towards full volume. */
+    MUSIC_PLAYBACK_PLAYING = 2,    /*!< Preserve playback and process pending volume refreshes. */
+    MUSIC_PLAYBACK_FADING_OUT = 3, /*!< Decrease the fade level, then request an SDK stop. */
+    MUSIC_PLAYBACK_WAITING_FOR_STOP = 4 /*!< Poll until the SDK player reports AL_STOPPED. */
+};
+
 /** Set fixed-point fade increments for stopping and starting music.
  * Durations of zero or one tick use a full-scale step; longer durations are
  * capped at 65536 ticks before computing the step.
@@ -13,7 +24,11 @@
  */
 void SetMusicFadeDurations(s32 stopTicks, s32 startTicks);
 
-/** @ghidraAddress USA: 0x80059170 */
+/** Request a music sequence, clamping its index to minus one through fifteen.
+ * An active worker begins fading out so it can switch to the new request.
+ * @param index Requested sequence index; minus one requests silence.
+ * @ghidraAddress USA: 0x80059170
+ */
 void RequestMusicTrack(s32 index);
 
 typedef struct SoundEffectSlot SoundEffectSlot;
@@ -131,7 +146,9 @@ void PlaySpatialSoundWithParameters(f32 x,
                                     s32 listenerIndex,
                                     s32 volumeFixed16);
 
-/** @ghidraAddress USA: 0x800591c0 */
+/** Request silence and fade out an active music sequence.
+ * @ghidraAddress USA: 0x800591c0
+ */
 void RequestMusicStop(void);
 
 /** @ghidraAddress USA: 0x800596f4 */

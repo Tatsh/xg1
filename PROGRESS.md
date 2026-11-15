@@ -26,17 +26,17 @@ is never requested.
 
 | Release         | Compiler                           | Implemented functions | Matching functions | C drafts | Not implemented | Matching code bytes      |
 | --------------- | ---------------------------------- | --------------------- | ------------------ | -------- | --------------- | ------------------------ |
-| Nintendo 64 USA | GCC 2.7.2 / IDO 5.3 / GNU as 2.9.5 | 1,096/1,167 (93.92%)  | 683/1,167 (58.53%) | 413      | 71              | 179,720/688,844 (26.09%) |
+| Nintendo 64 USA | GCC 2.7.2 / IDO 5.3 / GNU as 2.9.5 | 1,097/1,167 (94.00%)  | 684/1,167 (58.61%) | 413      | 70              | 179,800/688,844 (26.10%) |
 
 ## Nintendo 64
 
 | Measure                        | Count                |
 | ------------------------------ | -------------------- |
 | Functions in the USA inventory | 1,167                |
-| Implemented functions          | 1,096/1,167 (93.92%) |
-| Matching functions             | 683/1,167 (58.53%)   |
+| Implemented functions          | 1,097/1,167 (94.00%) |
+| Matching functions             | 684/1,167 (58.61%)   |
 | Partial C drafts               | 413                  |
-| Not implemented                | 71                   |
+| Not implemented                | 70                   |
 
 ### By component
 
@@ -46,7 +46,7 @@ a component from provisional function identifiers.
 | Component         | Implemented functions | Matching functions | Matching code bytes |
 | ----------------- | --------------------- | ------------------ | ------------------- |
 | Shared game code  | 39                    | 39                 | 6,692               |
-| N64 game/platform | 378                   | 378                | 111,656             |
+| N64 game/platform | 379                   | 379                | 111,736             |
 | SDK (shared)      | 24                    | 24                 | 3,616               |
 | SDK (N64)         | 242                   | 242                | 57,756              |
 | Partial C drafts  | 413                   | 0                  | 0                   |
@@ -58,7 +58,7 @@ Each part lists routines in a 64 KiB USA address block.
 | Part                                                | Address range                | Implemented functions | Matching functions | Matching code bytes    |
 | --------------------------------------------------- | ---------------------------- | --------------------- | ------------------ | ---------------------- |
 | [n64-usa-80040000.md](progress/n64-usa-80040000.md) | `0x80040000` to `0x80050000` | 36/45 (80.00%)        | 23/45 (51.11%)     | 3,636/19,340 (18.80%)  |
-| [n64-usa-80050000.md](progress/n64-usa-80050000.md) | `0x80050000` to `0x80060000` | 129/135 (95.56%)      | 77/135 (57.04%)    | 18,064/59,492 (30.36%) |
+| [n64-usa-80050000.md](progress/n64-usa-80050000.md) | `0x80050000` to `0x80060000` | 130/135 (96.30%)      | 78/135 (57.78%)    | 18,144/59,492 (30.50%) |
 | [n64-usa-80060000.md](progress/n64-usa-80060000.md) | `0x80060000` to `0x80070000` | 115/116 (99.14%)      | 72/116 (62.07%)    | 13,156/65,812 (19.99%) |
 | [n64-usa-80070000.md](progress/n64-usa-80070000.md) | `0x80070000` to `0x80080000` | 139/163 (85.28%)      | 113/163 (69.33%)   | 25,248/41,180 (61.31%) |
 | [n64-usa-80080000.md](progress/n64-usa-80080000.md) | `0x80080000` to `0x80090000` | 224/235 (95.32%)      | 175/235 (74.47%)   | 40,768/65,184 (62.54%) |

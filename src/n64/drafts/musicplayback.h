@@ -3,15 +3,7 @@
 
 #include "n64/libultra/include/audio.h"
 #include "n64/libultra/include/os.h"
-
-/** Music worker phases, independent of the SDK player's playback state. */
-enum {
-    MUSIC_PLAYBACK_IDLE = 0, /*!< Start the requested sequence when its index is nonnegative. */
-    MUSIC_PLAYBACK_FADING_IN = 1,  /*!< Increase the fixed-point fade level towards full volume. */
-    MUSIC_PLAYBACK_PLAYING = 2,    /*!< Preserve playback and process pending volume refreshes. */
-    MUSIC_PLAYBACK_FADING_OUT = 3, /*!< Decrease the fade level, then request an SDK stop. */
-    MUSIC_PLAYBACK_WAITING_FOR_STOP = 4 /*!< Poll until the SDK player reports AL_STOPPED. */
-};
+#include "n64/sound.h"
 
 /** Current compressed-sequence state, initially the preallocated 248-byte record at 0x8015b398.
  * @ghidraAddress USA: 0x80095d10

@@ -1,4 +1,22 @@
-#include "sound.h"
+#include "n64/sound.h"
+
+void RequestMusicTrack(s32 index) {
+    s32 *state;
+    s32 previousState;
+
+    if (index > MUSIC_TRACK_LAST) {
+        index = MUSIC_TRACK_LAST;
+    }
+    if (index < MUSIC_TRACK_NONE) {
+        index = MUSIC_TRACK_NONE;
+    }
+    state = &g_nMusicPlaybackControllerState;
+    previousState = *state;
+    g_nRequestedMusicSequenceIndex = index;
+    if (previousState && previousState != MUSIC_PLAYBACK_WAITING_FOR_STOP) {
+        *state = MUSIC_PLAYBACK_FADING_OUT;
+    }
+}
 
 void PlaySpatialSound(f32 x,
                       f32 y,
@@ -23,9 +41,9 @@ void RequestMusicStop(void) {
     s32 state;
 
     state = g_nMusicPlaybackControllerState;
-    g_nRequestedMusicSequenceIndex = -1;
-    if (state && state != 4) {
-        g_nMusicPlaybackControllerState = 3;
+    g_nRequestedMusicSequenceIndex = MUSIC_TRACK_NONE;
+    if (state && state != MUSIC_PLAYBACK_WAITING_FOR_STOP) {
+        g_nMusicPlaybackControllerState = MUSIC_PLAYBACK_FADING_OUT;
     }
 }
 

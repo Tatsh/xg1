@@ -1542,6 +1542,7 @@
   "src/n64/sound.c": {
     "PlaySpatialSound": "0x8005a4e8",
     "RequestMusicStop": "0x800591c0",
+    "RequestMusicTrack": "0x80059170",
     "RequestStopAllSoundEffects": "0x80059884",
     "SetGeneralSoundEffectVolumeScale": "0x80059868",
     "SetMusicMasterVolume": "0x800591fc"
