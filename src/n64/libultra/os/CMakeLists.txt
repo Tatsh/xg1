@@ -33,4 +33,5 @@ xg1_add_ido_sources(xg1_n64_libultra_os
   settimerintr.c
   sendmesg.c
   recvmesg.c
-  virtualtophysical.c)
+  virtualtophysical.c
+  yieldthread.c)

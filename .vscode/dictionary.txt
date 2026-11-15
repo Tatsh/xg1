@@ -231,6 +231,7 @@ envmixernew
 envmixerparam
 epirawdma
 epirawread
+epirawwrite
 eret
 errck
 esbenp
@@ -1200,6 +1201,7 @@ xlitob
 xprintf
 xrefs
 xstdio
+yieldthread
 yscale
 zbuffer
 zclmr
