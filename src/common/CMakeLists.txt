@@ -32,6 +32,7 @@ if(CMAKE_CROSSCOMPILING)
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(vectornormalize.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(vectorlengthdouble.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(
     vectordouble.c
     PROPERTIES
@@ -44,7 +45,7 @@ xg1_add_sn64_sources(xg1_common affinepoint.c animationinit.c animationposition.
   floatapproach.c
   vectorcrossfallback.c
   vectorcross3.c
-  vectornormalize.c pointoscillatorinit.c scaledeuler.c)
+  vectornormalize.c vectorlengthdouble.c pointoscillatorinit.c scaledeuler.c)
 xg1_add_sn64_sources(xg1_common matrixrotate.c FUNCTIONS
   BuildXRotationMatrixDegrees
   BuildYRotationMatrixDegrees

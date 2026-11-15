@@ -123,6 +123,9 @@
   "src/common/vectordouble.c": {
     "NormalizeVectorComponentsWithForwardFallback": "0x800f74b4"
   },
+  "src/common/vectorlengthdouble.c": {
+    "CalculateDoubleVectorLengthWithFloatSqrt": "0x800f7488"
+  },
   "src/common/vectornormalize.c": {
     "NormalizeVectorComponentsOrZero": "0x800546b0"
   },

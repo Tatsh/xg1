@@ -29,6 +29,16 @@ void NormalizeVectorComponentsOrZero(f32 *x, f32 *y, f32 *z);
  */
 extern const f64 g_dVectorMinimumNormalizableLength;
 
+/**
+ * Calculate a double-precision vector length with a single-precision square root.
+ * @param x X component.
+ * @param y Y component.
+ * @param z Z component.
+ * @return Length rounded through single precision before conversion to double.
+ * @ghidraAddress USA: 0x800f7488
+ */
+f64 CalculateDoubleVectorLengthWithFloatSqrt(f64 x, f64 y, f64 z);
+
 /** @ghidraAddress USA: 0x800f74b4 */
 void NormalizeVectorComponentsWithForwardFallback(f64 *x, f64 *y, f64 *z);
 

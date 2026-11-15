@@ -1138,6 +1138,7 @@ vectorcrossfallback
 vectordouble
 vectorfieldnext
 vectorfieldprevious
+vectorlengthdouble
 vectornormalize
 vehiclepreview
 vehiclepreviewdata
