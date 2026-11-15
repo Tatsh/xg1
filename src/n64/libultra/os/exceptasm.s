@@ -12,6 +12,10 @@
 
     .set noreorder
     .set noat
+    /* Doubleword loads and stores save the complete 64-bit registers. */
+    .ifdef XG1_GP64
+    .set gp=64
+    .endif
 
 /* The RCP registers the handlers touch. */
     .equ SP_STATUS_REG, 0xA4040010

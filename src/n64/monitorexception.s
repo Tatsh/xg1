@@ -4,17 +4,16 @@
  */
     .set noreorder
     .set noat
-    .equ MONITOR_CONTEXT, 0x8015E9E8
-    .equ MONITOR_STACK_TOP, 0x8015F368
+    /* Doubleword loads and stores save the complete 64-bit registers. */
+    .ifdef XG1_GP64
+    .set gp=64
+    .endif
     .equ TLB_EXCEPTION_VECTOR, 0x80000000
     .equ GENERAL_EXCEPTION_VECTOR, 0x80000180
-    .equ ORIGINAL_TLB_VECTOR_WORDS, 0x800761D4
-    .equ ORIGINAL_GENERAL_VECTOR_WORDS, 0x8007619C
     .equ PI_STATUS_REGISTER, 0xA4600010
     .equ MONITOR_HOST_COMMAND_REGISTER, 0xB1FFFFF0
     .equ CP0_STATUS_FPU_ENABLE, 0x20000000
     .equ CP0_STATUS_FR, 0x04000000
-    .equ SIGNED_LOW_HALF_ADJUSTMENT, 0x8000
     .equ ORIGINAL_VECTOR_RETURN_DISTANCE, 0x194
     .equ MONITOR_BREAK_EXCEPTION, 9
     .equ MONITOR_BREAK_CLASS_FIRST, 0x400
@@ -26,8 +25,8 @@
     .globl HandleCartridgeMonitorException
     .type HandleCartridgeMonitorException, @function
 HandleCartridgeMonitorException:
-    lui        $k0, ((MONITOR_CONTEXT + SIGNED_LOW_HALF_ADJUSTMENT) >> 16)
-    addiu      $k0, $k0, %lo(MONITOR_CONTEXT)
+    lui        $k0, %hi(g_adCartridgeMonitorContext)
+    addiu      $k0, $k0, %lo(g_adCartridgeMonitorContext)
     sd         $at, 0x328($k0)
     sd         $v0, 0x330($k0)
     mfc0       $at, $13
@@ -42,7 +41,12 @@ HandleCartridgeMonitorException:
 .L80076328:
     ld         $at, 0x328($k0)
     ld         $v0, 0x330($k0)
-    bgez       $zero, . - ORIGINAL_VECTOR_RETURN_DISTANCE /* Resident vector template. */
+    /* Run the saved general vector words that precede their continuation. */
+    .ifdef XG1_GP64
+    bgez       $zero, g_awOriginalGeneralExceptionVectorWords
+    .else
+    bgez       $zero, . - ORIGINAL_VECTOR_RETURN_DISTANCE
+    .endif
     nop
 .L80076338:
     mfc0       $at, $13
@@ -77,16 +81,16 @@ HandleCartridgeMonitorException:
     sd         $ra, 0xF8($k0)
     jal        SaveCartridgeMonitorCpuContext
     nop
-    lui        $sp, ((MONITOR_STACK_TOP + SIGNED_LOW_HALF_ADJUSTMENT) >> 16)
-    addiu      $sp, $sp, %lo(MONITOR_STACK_TOP)
+    lui        $sp, %hi(g_abCartridgeMonitorStackTop)
+    addiu      $sp, $sp, %lo(g_abCartridgeMonitorStackTop)
     jal        ProcessCartridgeMonitorCommands
     nop
     jal        WritebackInvalidateMonitorDataCache
     nop
     jal        InvalidateMonitorInstructionCache
     nop
-    lui        $k0, ((MONITOR_CONTEXT + SIGNED_LOW_HALF_ADJUSTMENT) >> 16)
-    addiu      $k0, $k0, %lo(MONITOR_CONTEXT)
+    lui        $k0, %hi(g_adCartridgeMonitorContext)
+    addiu      $k0, $k0, %lo(g_adCartridgeMonitorContext)
     addiu      $at, $zero, 0x1
     sb         $at, 0x320($k0)
     ld         $t0, 0x108($k0)
@@ -261,8 +265,8 @@ jtbl_80076584:
 RestoreOriginalExceptionVectors:
     lui        $v1, (GENERAL_EXCEPTION_VECTOR >> 16)
     ori        $v1, $v1, (GENERAL_EXCEPTION_VECTOR & 0xFFFF)
-    lui        $v0, %hi(ORIGINAL_GENERAL_VECTOR_WORDS)
-    addiu      $v0, $v0, %lo(ORIGINAL_GENERAL_VECTOR_WORDS)
+    lui        $v0, %hi(g_awOriginalGeneralExceptionVectorWords)
+    addiu      $v0, $v0, %lo(g_awOriginalGeneralExceptionVectorWords)
     addi       $a0, $v0, 0x14
 .L80076658:
     lw         $at, 0x0($v0)
@@ -272,8 +276,8 @@ RestoreOriginalExceptionVectors:
     bne        $v0, $a0, .L80076658
     nop
     lui        $v1, %hi(TLB_EXCEPTION_VECTOR)
-    lui        $v0, %hi(ORIGINAL_TLB_VECTOR_WORDS)
-    addiu      $v0, $v0, %lo(ORIGINAL_TLB_VECTOR_WORDS)
+    lui        $v0, %hi(g_awOriginalTlbExceptionVectorWords)
+    addiu      $v0, $v0, %lo(g_awOriginalTlbExceptionVectorWords)
     addi       $a0, $v0, 0x14
 .L80076680:
     lw         $at, 0x0($v0)

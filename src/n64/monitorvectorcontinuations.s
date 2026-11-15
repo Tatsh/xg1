@@ -1,4 +1,5 @@
-/* Resume the original exception vector after its five saved instructions. */
+/* Resume the original exception vector after its five saved instructions. The monitor copies
+ * the instructions into the words that precede each continuation and runs them in place. */
     .set noreorder
     .set noat
 
@@ -8,6 +9,12 @@
 
     .text
     .balign 4
+    .globl g_awOriginalGeneralExceptionVectorWords
+    .type g_awOriginalGeneralExceptionVectorWords, @object
+g_awOriginalGeneralExceptionVectorWords:
+    .space     MONITOR_VECTOR_TEMPLATE_BYTES
+    .size g_awOriginalGeneralExceptionVectorWords, . - g_awOriginalGeneralExceptionVectorWords
+
     .globl ContinueOriginalGeneralExceptionVector
     .type ContinueOriginalGeneralExceptionVector, @function
 ContinueOriginalGeneralExceptionVector:
@@ -16,6 +23,12 @@ ContinueOriginalGeneralExceptionVector:
     jr         $k0
     nop
     .size ContinueOriginalGeneralExceptionVector, . - ContinueOriginalGeneralExceptionVector
+
+    .globl g_awOriginalTlbExceptionVectorWords
+    .type g_awOriginalTlbExceptionVectorWords, @object
+g_awOriginalTlbExceptionVectorWords:
+    .space     MONITOR_VECTOR_TEMPLATE_BYTES
+    .size g_awOriginalTlbExceptionVectorWords, . - g_awOriginalTlbExceptionVectorWords
 
     .globl ContinueOriginalTlbExceptionVector
     .type ContinueOriginalTlbExceptionVector, @function

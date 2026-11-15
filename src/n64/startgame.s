@@ -3,11 +3,6 @@
     .set noat
 
     .equ RUNTIME_STACK_TOP, 0x803FFFF0
-    .equ RUNTIME_BSS_START, 0x801549C0
-    .equ RUNTIME_BSS_END, 0x80177768
-    .equ RUNTIME_SECOND_BSS_END, 0x801833B0
-    .equ RUNTIME_HIGH_BSS_START, 0x80184000
-    .equ RUNTIME_HIGH_BSS_END, 0x801A7000
 
     .text
     .balign 4
@@ -17,10 +12,10 @@ StartGameRuntime:
     lui        $sp, (RUNTIME_STACK_TOP >> 16)
     ori        $sp, $sp, (RUNTIME_STACK_TOP & 0xFFFF)
 
-    lui        $t0, (RUNTIME_BSS_START >> 16)
-    addiu      $t0, $t0, (RUNTIME_BSS_START & 0xFFFF)
-    lui        $t1, (RUNTIME_BSS_END >> 16)
-    addiu      $t1, $t1, (RUNTIME_BSS_END & 0xFFFF)
+    lui        $t0, %hi(g_abZeroedBssStart)
+    addiu      $t0, $t0, %lo(g_abZeroedBssStart)
+    lui        $t1, %hi(g_adTrackInfluenceLinks)
+    addiu      $t1, $t1, %lo(g_adTrackInfluenceLinks)
     beq        $t0, $t1, .Lfirst_done
     nop
 .Lfirst_loop:
@@ -29,10 +24,10 @@ StartGameRuntime:
     bnez       $at, .Lfirst_loop
     sw         $zero, -4($t0)
 .Lfirst_done:
-    lui        $t0, (RUNTIME_BSS_START >> 16)
-    addiu      $t0, $t0, (RUNTIME_BSS_START & 0xFFFF)
-    lui        $t1, (RUNTIME_BSS_START >> 16)
-    addiu      $t1, $t1, (RUNTIME_BSS_START & 0xFFFF)
+    lui        $t0, %hi(g_abZeroedBssStart)
+    addiu      $t0, $t0, %lo(g_abZeroedBssStart)
+    lui        $t1, %hi(g_abZeroedBssStart)
+    addiu      $t1, $t1, %lo(g_abZeroedBssStart)
     beq        $t0, $t1, .Lsecond_done
     nop
 .Lsecond_loop:
@@ -41,10 +36,10 @@ StartGameRuntime:
     bnez       $at, .Lsecond_loop
     sw         $zero, -4($t0)
 .Lsecond_done:
-    lui        $t0, (RUNTIME_BSS_END >> 16)
-    addiu      $t0, $t0, (RUNTIME_BSS_END & 0xFFFF)
-    lui        $t1, (RUNTIME_SECOND_BSS_END >> 16)
-    addiu      $t1, $t1, (RUNTIME_SECOND_BSS_END & 0xFFFF)
+    lui        $t0, %hi(g_adTrackInfluenceLinks)
+    addiu      $t0, $t0, %lo(g_adTrackInfluenceLinks)
+    lui        $t1, %hi(g_abZeroedBssEnd)
+    addiu      $t1, $t1, %lo(g_abZeroedBssEnd)
     beq        $t0, $t1, .Lthird_done
     nop
 .Lthird_loop:
@@ -53,10 +48,10 @@ StartGameRuntime:
     bnez       $at, .Lthird_loop
     sw         $zero, -4($t0)
 .Lthird_done:
-    lui        $t0, (RUNTIME_BSS_END >> 16)
-    addiu      $t0, $t0, (RUNTIME_BSS_END & 0xFFFF)
-    lui        $t1, (RUNTIME_BSS_END >> 16)
-    addiu      $t1, $t1, (RUNTIME_BSS_END & 0xFFFF)
+    lui        $t0, %hi(g_adTrackInfluenceLinks)
+    addiu      $t0, $t0, %lo(g_adTrackInfluenceLinks)
+    lui        $t1, %hi(g_adTrackInfluenceLinks)
+    addiu      $t1, $t1, %lo(g_adTrackInfluenceLinks)
     beq        $t0, $t1, .Lfourth_done
     nop
 .Lfourth_loop:
@@ -65,10 +60,10 @@ StartGameRuntime:
     bnez       $at, .Lfourth_loop
     sw         $zero, -4($t0)
 .Lfourth_done:
-    lui        $t0, (RUNTIME_HIGH_BSS_START >> 16)
-    addiu      $t0, $t0, (RUNTIME_HIGH_BSS_START & 0xFFFF)
-    lui        $t1, (RUNTIME_HIGH_BSS_END >> 16)
-    addiu      $t1, $t1, (RUNTIME_HIGH_BSS_END & 0xFFFF)
+    lui        $t0, %hi(g_RspGraphicsDramStack)
+    addiu      $t0, $t0, %lo(g_RspGraphicsDramStack)
+    lui        $t1, %hi(g_abDefaultWorkHeap)
+    addiu      $t1, $t1, %lo(g_abDefaultWorkHeap)
     beq        $t0, $t1, .Lhigh_done
     nop
 .Lhigh_loop:

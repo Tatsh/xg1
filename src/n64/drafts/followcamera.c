@@ -148,7 +148,7 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
         eyeDelta[0] = state->view.upVector[0];
         eyeDelta[1] = state->view.upVector[1];
         eyeDelta[2] = state->view.upVector[2];
-        CrossProductWithXAxisFallback(direction, eyeDelta, direction);
+        CrossProductWithXAxisFallback(desiredTarget, eyeDelta, direction);
         NormalizeVectorComponentsUnchecked(&eyeDelta[0], &eyeDelta[1], &eyeDelta[2]);
         NormalizeVectorComponentsUnchecked(&direction[0], &direction[1], &direction[2]);
         lookDistance = DotProduct3(direction, desiredUp);
@@ -446,7 +446,7 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
         eyeDelta[0] = state->view.upVector[0];
         eyeDelta[1] = state->view.upVector[1];
         eyeDelta[2] = state->view.upVector[2];
-        CrossProductWithXAxisFallback(direction, eyeDelta, direction);
+        CrossProductWithXAxisFallback(desiredTarget, eyeDelta, direction);
         NormalizeVectorComponentsUnchecked(&eyeDelta[0], &eyeDelta[1], &eyeDelta[2]);
         NormalizeVectorComponentsUnchecked(&direction[0], &direction[1], &direction[2]);
         lookDistance = DotProduct3(direction, desiredUp);

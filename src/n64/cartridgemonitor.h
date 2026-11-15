@@ -43,6 +43,18 @@ extern const u32
 extern const u32
     g_awTlbExceptionMonitorVectorTemplate[CARTRIDGE_MONITOR_VECTOR_TEMPLATE_WORD_COUNT];
 
+/** Original general exception vector words.
+ * The monitor runs them in place, then resumes the vector.
+ * @ghidraAddress USA: 0x8007619c
+ */
+extern u32 g_awOriginalGeneralExceptionVectorWords[CARTRIDGE_MONITOR_VECTOR_TEMPLATE_WORD_COUNT];
+
+/** Original TLB exception vector words.
+ * The monitor runs them in place, then resumes the vector.
+ * @ghidraAddress USA: 0x800761d4
+ */
+extern u32 g_awOriginalTlbExceptionVectorWords[CARTRIDGE_MONITOR_VECTOR_TEMPLATE_WORD_COUNT];
+
 /** Verified host commands and target handshake responses. */
 enum {
     CARTRIDGE_MONITOR_COMMAND_IDLE = 0,        /*!< Wait for another host command. */
@@ -96,6 +108,11 @@ extern u8 g_bCartridgeMonitorExceptionCode;
  * @ghidraAddress USA: 0x8015ed0a
  */
 extern u8 g_bCartridgeMonitorResumeEnabled;
+/** Mask of exception codes that the monitor handles; installation clears the breakpoint and
+ * coprocessor-unusable bits.
+ * @ghidraAddress USA: 0x8015ed20
+ */
+extern u32 g_dwCartridgeMonitorExceptionFilter;
 
 /** Install the monitor's exception vectors before enabling host communication.
  * Save the resident vector words, install both monitor stubs, flush the caches,

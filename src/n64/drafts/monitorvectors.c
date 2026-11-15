@@ -1,31 +1,25 @@
 #include "n64/cartridgemonitor.h"
 
 enum {
-    GENERAL_VECTOR_BACKUP_ADDRESS = 0x8007619c,
     GENERAL_EXCEPTION_VECTOR_ADDRESS = 0x80000180,
-    TLB_VECTOR_BACKUP_ADDRESS = 0x800761d4,
     TLB_EXCEPTION_VECTOR_ADDRESS = 0x80000000,
-    MONITOR_EXCEPTION_FILTER_ADDRESS = 0x8015ed20,
     MONITOR_EXCEPTION_FILTER_MASK = -0x802
 };
 
 void InstallCartridgeMonitorExceptionVectors(void) {
-    const u32 *generalTemplate = g_awGeneralExceptionMonitorVectorTemplate;
-    u32 *generalBackup = (u32 *)GENERAL_VECTOR_BACKUP_ADDRESS;
     volatile u32 *generalVector = (volatile u32 *)GENERAL_EXCEPTION_VECTOR_ADDRESS;
-    const u32 *tlbTemplate = g_awTlbExceptionMonitorVectorTemplate;
-    u32 *tlbBackup = (u32 *)TLB_VECTOR_BACKUP_ADDRESS;
     volatile u32 *tlbVector = (volatile u32 *)TLB_EXCEPTION_VECTOR_ADDRESS;
+    s32 i;
 
-    do {
-        *generalBackup++ = *generalVector;
-        *generalVector++ = *generalTemplate++;
-    } while (generalTemplate != (const u32 *)GENERAL_VECTOR_BACKUP_ADDRESS);
-    do {
-        *tlbBackup++ = *tlbVector;
-        *tlbVector++ = *tlbTemplate++;
-    } while (tlbTemplate != (const u32 *)TLB_VECTOR_BACKUP_ADDRESS);
+    for (i = 0; i < CARTRIDGE_MONITOR_VECTOR_TEMPLATE_WORD_COUNT; i++) {
+        g_awOriginalGeneralExceptionVectorWords[i] = generalVector[i];
+        generalVector[i] = g_awGeneralExceptionMonitorVectorTemplate[i];
+    }
+    for (i = 0; i < CARTRIDGE_MONITOR_VECTOR_TEMPLATE_WORD_COUNT; i++) {
+        g_awOriginalTlbExceptionVectorWords[i] = tlbVector[i];
+        tlbVector[i] = g_awTlbExceptionMonitorVectorTemplate[i];
+    }
     WritebackInvalidateMonitorDataCache();
     InvalidateMonitorInstructionCache();
-    *(volatile u32 *)MONITOR_EXCEPTION_FILTER_ADDRESS = MONITOR_EXCEPTION_FILTER_MASK;
+    g_dwCartridgeMonitorExceptionFilter = MONITOR_EXCEPTION_FILTER_MASK;
 }
