@@ -544,7 +544,14 @@ void RunActiveTrackMovementProbe(f32 *previous,
                                  f32 *position,
                                  s32 radius,
                                  RacerMovementContactCandidate *contact);
-/** @ghidraAddress USA: 0x800b172c */
+/** Query two-sided track crossings against the active level's grid.
+ * @param front Readable first three-component world position.
+ * @param rear Writable second three-component world position.
+ * @param correction Writable three-component crossing correction.
+ * @pre The active level and its relocated data root are initialized; inputs satisfy
+ * QueryTwoSidedCrossingsInTrackGrid's storage and geometry requirements.
+ * @ghidraAddress USA: 0x800b172c
+ */
 void QueryCurrentTrackTwoSidedCrossings(f32 *front, f32 *rear, f32 *correction);
 /** Extend the racer's controller rumble when the requested duration exceeds the current value.
  * Reject a negative or nonlocal racer index, a finished racer, or a controller port outside

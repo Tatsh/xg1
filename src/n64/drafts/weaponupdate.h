@@ -249,7 +249,15 @@ void CreateBallisticRacerProjectile(WeaponUpdateRacerCandidate *racer,
                                     f32 origin[3],
                                     f32 offset[3],
                                     f32 angle);
-/** @ghidraAddress USA: 0x800b16f0 */
+/** Resolve a track collision segment against the active level's grid.
+ * @param start Readable first three-component world position.
+ * @param end Writable second three-component world position adjusted by the grid query.
+ * @param normal Writable sum of contact normals from the query.
+ * @return Bitwise OR of grid collision results, zero when no hit is reported.
+ * @pre The active level and its relocated data root are initialized; the vectors satisfy
+ * ResolveSegmentThroughTrackCollisionGrid's storage and geometry requirements.
+ * @ghidraAddress USA: 0x800b16f0
+ */
 s32 ResolveCurrentTrackSegmentCollision(f32 start[3], f32 end[3], f32 normal[3]);
 
 enum { WEAPON_PICKUP_CONFIGURATION_COUNT = 56 };

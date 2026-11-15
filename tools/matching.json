@@ -1689,6 +1689,8 @@
     "UpdateIntermittentTrackFlash": "0x80100a6c"
   },
   "src/n64/trackmovementprobe.c": {
+    "QueryCurrentTrackTwoSidedCrossings": "0x800b172c",
+    "ResolveCurrentTrackSegmentCollision": "0x800b16f0",
     "RunActiveTrackMovementProbe": "0x800b16ac"
   },
   "src/n64/trackpathprobeinit.c": {
