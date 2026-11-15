@@ -52,8 +52,9 @@ typedef struct {
 } TrackPickupSceneRecord;
 
 /**
- * Incomplete reusable-pool prefix through its slot count, not a full allocation type.
- * The original pool allocation has 64 bytes; do not allocate or stride with this prefix.
+ * Reusable-pool view through the full 64-byte allocation extent.
+ * Shared storage at 0x24 is not reconstructed; use the scene allocator rather than
+ * stack-allocating or copying this object.
  */
 typedef struct {
     SceneObject scene;     /*!< Scene-list callback and successor prefix. */
@@ -63,7 +64,18 @@ typedef struct {
     u8 unrecovered24[4];   /*!< No pool-specific use established at 0x24..0x27. */
     TrackPickupCandidate *slots[PICKUP_LOAD_REUSABLE_SLOTS]; /*!< Pickup pointers at 0x28. */
     s32 nonAvailableSlotCount; /*!< Slots already non-collectible at this update, at 0x38. */
+    s32 initialCounter;        /*!< Constructor writes 100 at 0x3c; no read has been identified. */
 } ReusableTrackPickupPoolPrefix;
+
+/** Reusable pool allocation, visibility, and initial counter values. */
+enum {
+    PICKUP_POOL_BYTES = 64,           /*!< Scene allocation size for the reusable pool. */
+    PICKUP_POOL_SCENE_FLAGS = 4,      /*!< Scene renderer flags assigned at construction. */
+    PICKUP_POOL_INITIAL_COUNTER = 100 /*!< Constructor value at offset 0x3c. */
+};
+
+/** Four-slot reusable pickup template. @ghidraAddress USA: 0x80106da4 */
+extern const TrackPickupSceneRecord g_adReusableTrackPickupTemplate;
 
 /** Forward distance past which a collectible is returned to the reusable pool. */
 #define PICKUP_POOL_RECYCLE_DISTANCE 512.0

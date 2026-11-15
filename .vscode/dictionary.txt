@@ -1046,6 +1046,7 @@ trackparticleload
 trackpathprobeinit
 trackpickup
 trackpickupload
+trackpickuppoolinit
 trackpickuprecycle
 trackpickuprender
 trackpickupspawn

@@ -167,6 +167,7 @@ xg1_add_sn64_sources(xg1_n64
   musicfadedurations.c
   expanding_flash_update.c
   expandingflashcreate.c
+  trackpickuppoolinit.c
   tournament_results_update.c
   locked_mode_password.c
   combat_effect_list_update.c

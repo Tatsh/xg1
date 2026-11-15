@@ -1128,7 +1128,6 @@ PROVIDE(g_flModeDecorationStartDistance = 0x8009e208);
 PROVIDE(g_dModeDecorationScaleStep = 0x8009e210);
 PROVIDE(g_dModeDecorationMinimumScale = 0x8009e218);
 PROVIDE(g_nResultsRowIndex = 0x8017aba0);
-PROVIDE(g_pReusableTrackPickupPool = 0x801806ec);
 PROVIDE(g_fGuAlignRadiansPerDegree = 0x8015F388);
 PROVIDE(g_flGuRotateRPYRadiansPerDegreeConstant = 0x8004C878);
 PROVIDE(g_flGuRotateRPYRadiansPerDegree = 0x8015F3A8);
