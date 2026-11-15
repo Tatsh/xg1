@@ -223,6 +223,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [InitializeRaceSession](src/n64/drafts/raceinit.c)                                    | `0x80051c28` | 91.20%              | 2240           | 2216           | No          |
 | [PrepareRaceInterfaceTextAndCheats](src/n64/drafts/raceinterface.c)                   | `0x8005bdd0` | 98.63%              | 728            | 728            | No          |
 | [HandleRaceModeMenuItem](src/n64/drafts/racemodeitem.c)                               | `0x800df004` | 93.74%              | 1044           | 1024           | No          |
+| [GetRaceModeConfigurationTable](src/n64/drafts/racemodeconfigtable.c)                 | `0x800660b8` | 100.00%             | 104            | 104            | Yes         |
 | [DrawRaceProgressStrip](src/n64/drafts/raceprogressstrip.c)                           | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
 | [LoadRacerStartPosition](src/n64/drafts/racer_start_load.c)                           | `0x800a5138` | 84.21%              | 228            | 220            | No          |
 | [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                      | `0x800acca4` | 90.01%              | 6472           | 6508           | No          |
@@ -384,7 +385,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ReadCompressedSequenceVariableLengthValue](src/n64/libultra/drafts/audio/cseqnext.c) | `0x80080564` | 100.00%             | 88             | 88             | Yes         |
 | [alCSeqNew](src/n64/libultra/drafts/audio/cseqnext.c)                                 | `0x800808bc` | 100.00%             | 276            | 276            | Yes         |
 | [alCSeqNextEvent](src/n64/libultra/drafts/audio/cseqnext.c)                           | `0x800805c4` | 93.42%              | 760            | 752            | No          |
-| [alCSeqTicksToSec](src/n64/libultra/drafts/audio/cseqtickstosec.c)                    | `0x80080c40` | 100.00%             | 108            | 108            | Yes         |
 | [HandleCompressedSequenceMidiMessage](src/n64/libultra/drafts/audio/cspmidimsg.c)     | `0x800815dc` | 94.39%              | 2088           | 2072           | No          |
 | [HandleCompressedSequencePlayerEvents](src/n64/libultra/drafts/audio/cspmidimsg.c)    | `0x80081e0c` | 94.38%              | 1556           | 1536           | No          |
 | [HandleCompressedSequenceTempoEvent](src/n64/libultra/drafts/audio/cspmidimsg.c)      | `0x8008140c` | 94.40%              | 464            | 452            | No          |

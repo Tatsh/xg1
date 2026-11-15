@@ -1291,6 +1291,9 @@
   "src/n64/racegraphicsbegin.c": {
     "BeginRaceGraphicsFrame": "0x8006da40"
   },
+  "src/n64/racemodeconfigtable.c": {
+    "GetRaceModeConfigurationTable": "0x800660b8"
+  },
   "src/n64/racemoderender.c": {
     "RenderRaceModeSelectionMenu": "0x800dda60"
   },

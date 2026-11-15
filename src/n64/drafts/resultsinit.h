@@ -91,8 +91,12 @@ void InsertRaceHighScoreAndPromptName(void);
  * @ghidraAddress USA: 0x8009e6a0
  */
 extern const char g_szResultsScoreFormat[];
-/** @ghidraAddress USA: 0x800660b8 */
-RaceProgressionStageCandidate *GetRaceModeConfigurationTable(s32 mode);
+/** Select the progression-stage table for race modes six through eight.
+ * @param mode Race mode selected for the current progression.
+ * @return The corresponding stage table, or null for other modes.
+ * @ghidraAddress USA: 0x800660b8
+ */
+RaceProgressionStageCandidate *GetRaceModeConfigurationTable(u32 mode);
 /** Check whether the current race mode has another stage or tournament match.
  * Ordinary single and multiplayer modes report true. Progression modes inspect the
  * next table record's track index; tournament mode compares the current stage with

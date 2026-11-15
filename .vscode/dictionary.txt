@@ -708,6 +708,7 @@ racegraphicsbegin
 racehud
 raceinit
 raceinterface
+racemodeconfigtable
 racemodeitem
 racemoderender
 racemodeselection

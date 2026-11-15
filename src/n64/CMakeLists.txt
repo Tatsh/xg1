@@ -207,6 +207,7 @@ xg1_add_sn64_sources(xg1_n64
   weaponsound.c
   scorerecord.c
   racemodeselectioninit.c
+  racemodeconfigtable.c
   scheduledanimationrender.c
   trackflashupdate.c
   trackpathprobeinit.c
