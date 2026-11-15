@@ -3,13 +3,22 @@
 
 #include "ultratypes.h"
 
-/** @ghidraAddress USA: 0x8009578c */
+/** First bounded RNG state word, XOR-mixed with the second and rotated left.
+ * @ghidraAddress USA: 0x8009578c
+ */
 extern u16 g_wBoundedRandomXorState;
 
-/** @ghidraAddress USA: 0x8009578e */
+/** Second bounded RNG state word, subtract/XOR-mixed and rotated right.
+ * @ghidraAddress USA: 0x8009578e
+ */
 extern u16 g_wBoundedRandomAddState;
 
-/** @ghidraAddress USA: 0x80056a9c */
+/** Advance the two-word generator and return a signed bounded remainder.
+ * @param limit Nonzero signed divisor.
+ * @return Signed 16-bit remainder of the generated nonnegative 15-bit value.
+ * @pre The generator state is initialised and calls are serialised with state seeding.
+ * @ghidraAddress USA: 0x80056a9c
+ */
 s16 GenerateBoundedGameRandom(s16 limit);
 
 /** @ghidraAddress USA: 0x80096050 */

@@ -21,6 +21,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [EvaluateCubicBezierPosition](src/common/drafts/bezierevaluate.c)                     | `0x800f75ac` | 95.21%              | 472            | 468            | No          |
 | [BuildAndSampleCubicBezierSegment](src/common/drafts/beziersample.c)                  | `0x800f7b64` | 90.80%              | 324            | 316            | No          |
 | [CalculateBezierControlPointFromBlendedTangents](src/common/drafts/beziertangent.c)   | `0x800f7784` | 98.52%              | 772            | 772            | No          |
+| [GenerateBoundedGameRandom](src/common/drafts/boundedrandom.c)                        | `0x80056a9c` | 97.56%              | 164            | 168            | No          |
 | [FormatWideTextFromByteFormatString](src/common/drafts/bytewideformat.c)              | `0x80063518` | 90.93%              | 776            | 772            | No          |
 | [InitializeLzhufTree](src/common/drafts/lzhuftreeinit.c)                              | `0x80057324` | 98.92%              | 260            | 260            | No          |
 | [BuildDirectionUpOrientationMatrixF](src/common/drafts/orientationmatrix.c)           | `0x800560bc` | 93.55%              | 992            | 1048           | No          |
