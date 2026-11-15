@@ -1077,6 +1077,9 @@
   "src/n64/libultra/os/setintmask.s": {
     "osSetIntMask": "0x8007eff0"
   },
+  "src/n64/libultra/os/setsr.s": {
+    "__osSetSR": "0x8007f4e0"
+  },
   "src/n64/libultra/os/setthreadpri.c": {
     "osSetThreadPri": "0x8007f850"
   },

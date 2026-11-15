@@ -976,6 +976,7 @@ setjmp
 setprimcolor
 setprimdepth
 setscissor
+setsr
 setthreadpri
 settilesize
 settimer
