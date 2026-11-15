@@ -32,7 +32,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [FormatWideSignedInteger](src/common/drafts/wide_signed_integer.c)                    | `0x8006317c` | 94.17%              | 216            | 220            | No          |
 | [FormatWideDecimalTwoPlaces](src/common/drafts/widedecimal.c)                         | `0x80063330` | 98.57%              | 488            | 488            | No          |
 | [guAlignF](src/common/libultra/drafts/gu/alignf.c)                                    | `0x8007c3f0` | 93.48%              | 448            | 448            | No          |
-| [guPositionF](src/common/libultra/drafts/gu/positionf.c)                              | `0x8007e0c0` | 100.00%             | 432            | 432            | Yes         |
 | [guRotateRPYF](src/common/libultra/drafts/gu/rotaterpyf.c)                            | `0x8007dbb0` | 98.92%              | 332            | 332            | No          |
 | [bcopy](src/common/libultra/drafts/libc/bcopy.c)                                      | `0x80091a10` | 33.65%              | 772            | 808            | No          |
 | [bzero](src/common/libultra/drafts/libc/bzero.c)                                      | `0x80091d20` | -25.90%             | 156            | 180            | No          |
@@ -53,7 +52,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CreateAreaExplosionWithDebris](src/n64/drafts/areaexplosioncreate.c)                 | `0x800b6a90` | 95.02%              | 856            | 848            | No          |
 | [UpdateAreaExplosionWithDebris](src/n64/drafts/areaexplosionupdate.c)                 | `0x800b6de8` | 85.41%              | 1304           | 1272           | No          |
 | [RenderAnimatedMenuArtworkPanel](src/n64/drafts/artworkpanel.c)                       | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
-| [HandleWavingArtworkMenuWidget](src/n64/drafts/artworkwidget.c)                       | `0x80069b98` | 100.00%             | 968            | 968            | Yes         |
 | [RelocatePackedAssetPointers](src/n64/drafts/assetpointerrelocate.c)                  | `0x8004d7a4` | 99.76%              | 336            | 336            | No          |
 | [GetCachedAudioSampleDmaAddress](src/n64/drafts/audiodmacache.c)                      | `0x800585b8` | 91.82%              | 384            | 380            | No          |
 | [BuildNextAudioFrameTask](src/n64/drafts/audioframetask.c)                            | `0x80058f58` | 90.19%              | 536            | 528            | No          |
@@ -94,7 +92,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderMenuScreenFadeOverlay](src/n64/drafts/fadeoverlay.c)                           | `0x8005f528` | 90.00%              | 404            | 400            | No          |
 | [DrawFadingRacerNotification](src/n64/drafts/fading_racer_notification.c)             | `0x800bfa0c` | 97.93%              | 232            | 232            | No          |
 | [DrawFadingRaceStatusPanel](src/n64/drafts/fadingracestatus.c)                        | `0x800bd038` | 94.83%              | 3652           | 3664           | No          |
-| [RankRacersByProjectedFinishTime](src/n64/drafts/finishranking.c)                     | `0x800ae5ec` | 100.00%             | 524            | 524            | Yes         |
 | [BuildFixedOrientationFromDirectionAndUp](src/n64/drafts/fixedorientation.c)          | `0x80055be8` | 86.94%              | 1236           | 1300           | No          |
 | [BuildFixedScaledEulerTransform](src/n64/drafts/fixedscaledeuler.c)                   | `0x8005de84` | 98.71%              | 464            | 464            | No          |
 | [HandleFixedPointSliderMenuItem](src/n64/drafts/fixedslider.c)                        | `0x80069f60` | 98.78%              | 788            | 788            | No          |
@@ -279,7 +276,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ResolveSegmentThroughTrackCollisionGrid](src/n64/drafts/segmentgrid.c)               | `0x800b054c` | 94.23%              | 960            | 940            | No          |
 | [UpdateVehicleSelectionPanel](src/n64/drafts/selectionpanel.c)                        | `0x800e289c` | 93.72%              | 4780           | 4804           | No          |
 | [ArrangeVehicleSelectionPanels](src/n64/drafts/selectionpanellayout.c)                | `0x800e21f0` | 94.67%              | 724            | 724            | No          |
-| [RenderVehicleSelectionPanel](src/n64/drafts/selectionpanelrender.c)                  | `0x800e6a08` | 100.00%             | 1852           | 1852           | Yes         |
 | [DrawVehicleSelectionStatistics](src/n64/drafts/selectionstats.c)                     | `0x800e5d68` | 94.24%              | 788            | 788            | No          |
 | [RenderStaggeredShockwaveBurst](src/n64/drafts/shockwaveburst.c)                      | `0x800b8424` | 98.09%              | 2316           | 2304           | No          |
 | [CreateStaggeredShockwaveBurst](src/n64/drafts/shockwavecreate.c)                     | `0x800b7d6c` | 96.73%              | 428            | 428            | No          |
@@ -406,8 +402,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [AssemblePrintfFloatingField](src/n64/libultra/drafts/libc/xldtob.c)                  | `0x80093290` | 97.93%              | 1384           | 1384           | No          |
 | [ClassifyPrintfFloatingValue](src/n64/libultra/drafts/libc/xldtob.c)                  | `0x800937f8` | 100.00%             | 8              | 8              | Yes         |
 | [_Ldtob](src/n64/libultra/drafts/libc/xldtob.c)                                       | `0x80093800` | 96.34%              | 1356           | 1352           | No          |
-| [_Printf](src/n64/libultra/drafts/libc/xprintf.c)                                     | `0x80092810` | 100.00%             | 1608           | 1608           | Yes         |
-| [_Putfld](src/n64/libultra/drafts/libc/xprintf.c)                                     | `0x800921a0` | 100.00%             | 1648           | 1648           | Yes         |
 | [__osInsertTimer](src/n64/libultra/drafts/os/inserttimer.c)                           | `0x8007fd38` | 91.63%              | 392            | 400            | No          |
 | [osCreateViManager](src/n64/libultra/drafts/vi/createmanager.c)                       | `0x80089620` | 93.37%              | 392            | 408            | No          |
 | [viMgrMain](src/n64/libultra/drafts/vi/vimgrmain.c)                                   | `0x800897a8` | 95.19%              | 416            | 436            | No          |

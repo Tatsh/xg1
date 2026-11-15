@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_ARTWORKWIDGET_H
-#define XG1_N64_DRAFTS_ARTWORKWIDGET_H
+#ifndef XG1_N64_ARTWORKWIDGET_H
+#define XG1_N64_ARTWORKWIDGET_H
 
 #include "wavingartwork.h"
 

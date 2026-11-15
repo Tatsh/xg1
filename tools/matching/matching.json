@@ -44,6 +44,9 @@
   "src/common/libultra/gu/perspective.c": {
     "guPerspectiveF": "0x8007d730"
   },
+  "src/common/libultra/gu/positionf.c": {
+    "guPositionF": "0x8007e0c0"
+  },
   "src/common/libultra/gu/scalef.c": {
     "guScaleF": "0x8007dd50"
   },
@@ -175,6 +178,9 @@
   "src/n64/articulatedmounts.c": {
     "UpdateArticulatedWeaponMounts": "0x800d1474"
   },
+  "src/n64/artworkwidget.c": {
+    "HandleWavingArtworkMenuWidget": "0x80069b98"
+  },
   "src/n64/audiodmacacheinit.c": {
     "InitializeAudioSampleDmaCache": "0x80058738"
   },
@@ -283,6 +289,9 @@
   },
   "src/n64/finishmenudisplaylist.c": {
     "FinishMenuDisplayList": "0x8006f170"
+  },
+  "src/n64/finishranking.c": {
+    "RankRacersByProjectedFinishTime": "0x800ae5ec"
   },
   "src/n64/fogplaneindexnext.c": {
     "GetNextTrackFogPlaneIndex": "0x800a21f8"
@@ -1024,6 +1033,10 @@
   "src/n64/libultra/libc/xlitob.c": {
     "_Litob": "0x80092e60"
   },
+  "src/n64/libultra/libc/xprintf.c": {
+    "_Printf": "0x80092810",
+    "_Putfld": "0x800921a0"
+  },
   "src/n64/libultra/os/cartrominit.c": {
     "osCartRomInit": "0x80090620"
   },
@@ -1722,6 +1735,9 @@
   },
   "src/n64/scrollingquadpair.c": {
     "RenderSceneAnimationScrollingQuadPair": "0x800fa384"
+  },
+  "src/n64/selectionpanelrender.c": {
+    "RenderVehicleSelectionPanel": "0x800e6a08"
   },
   "src/n64/serialevent.c": {
     "RunSerialEventRelayThread": "0x8004ddfc"

@@ -1,4 +1,4 @@
-#include "n64/drafts/artworkwidget.h"
+#include "n64/artworkwidget.h"
 
 #include "gameoptions.h"
 #include "graphicsmemory.h"

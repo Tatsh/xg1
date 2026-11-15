@@ -133,7 +133,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
 endif()
 
 xg1_add_sn64_sources(xg1_n64_drafts
-  selectionpanelrender.c
   animationslotrelease.c
   menulocalizationload.c
   bootunpack.c
@@ -227,7 +226,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   laprecords.c
   pakfilemanager.c
   pakfilemanagerrender.c
-  finishranking.c
   pakwrite.c
   scatteredtile.c
   animationcamera.c
@@ -235,7 +233,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   areaexplosion.c
   areaexplosionupdate.c
   artworkpanel.c
-  artworkwidget.c
   ballisticcreate.c
   ballisticrender.c
   ballisticupdate.c

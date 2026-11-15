@@ -1,11 +1,11 @@
 #include "n64/drafts/vehicleselectionrender.h"
 
-#include "n64/drafts/selectionpanelrender.h"
 #include "n64/drafts/vehicleselectionupdate.h"
 #include "n64/font.h"
 #include "n64/graphicsmemory.h"
 #include "n64/localization.h"
 #include "n64/menubackground.h"
+#include "n64/selectionpanelrender.h"
 
 enum {
     VEHICLE_HINT_FIRST_TICK = 31,

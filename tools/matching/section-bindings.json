@@ -5,6 +5,12 @@
       "size": 32
     }
   },
+  "src/common/libultra/gu/positionf.c": {
+    ".rodata": {
+      "address": "0x8004c8d8",
+      "size": 16
+    }
+  },
   "src/common/matrixrotate.c": {
     ".rdata": {
       "address": "0x8004bc18",
@@ -41,6 +47,12 @@
       "size": 4
     }
   },
+  "src/n64/artworkwidget.c": {
+    ".rdata": {
+      "address": "0x8004c354",
+      "size": 28
+    }
+  },
   "src/n64/cheatlabel.c": {
     ".rdata": {
       "address": "0x8009eda0",
@@ -59,10 +71,22 @@
       "size": 8
     }
   },
+  "src/n64/finishranking.c": {
+    ".rdata": {
+      "address": "0x8009c1cc",
+      "size": 12
+    }
+  },
   "src/n64/framebufferfold.c": {
     ".rdata": {
       "address": "0x8009e8f0",
       "size": 64
+    }
+  },
+  "src/n64/libultra/libc/xprintf.c": {
+    ".rodata": {
+      "address": "0x8004cfc8",
+      "size": 256
     }
   },
   "src/n64/libultra/os/exceptasm.s": {
@@ -141,6 +165,12 @@
     ".rdata": {
       "address": "0x8009ea68",
       "size": 8
+    }
+  },
+  "src/n64/selectionpanelrender.c": {
+    ".rdata": {
+      "address": "0x8009e654",
+      "size": 20
     }
   },
   "src/n64/spinningeffectrender.c": {

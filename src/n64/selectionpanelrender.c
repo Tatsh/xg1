@@ -1,4 +1,4 @@
-#include "n64/drafts/selectionpanelrender.h"
+#include "n64/selectionpanelrender.h"
 
 void RenderVehicleSelectionPanel(VehicleSelectionPanel *panel) {
     s32 centerX;

@@ -364,6 +364,9 @@ xg1_add_sn64_sources(xg1_n64
   resultscascade.c
   spinningeffectrender.c
   swaypropupdate.c
+  artworkwidget.c
+  finishranking.c
+  selectionpanelrender.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

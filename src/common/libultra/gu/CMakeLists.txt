@@ -17,6 +17,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     mtxxfmf.c
     lookatf.c
     perspective.c
+    positionf.c
     mtxcatf.c
     orthof.c
     PROPERTIES
@@ -31,4 +32,5 @@ xg1_add_ido_sources(xg1_common_libultra_gu
   normalize.c
   orthof.c
   perspective.c
+  positionf.c
   scalef.c)

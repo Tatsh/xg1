@@ -74,11 +74,6 @@
     "function": "guAlignF",
     "rodata_address": "0x8004c7d8"
   },
-  "src/common/libultra/drafts/gu/positionf.c": {
-    "address": "0x8007e0c0",
-    "function": "guPositionF",
-    "rodata_address": "0x8004c8d8"
-  },
   "src/common/libultra/drafts/gu/rotaterpyf.c": {
     "address": "0x8007dbb0",
     "function": "guRotateRPYF",
@@ -178,11 +173,6 @@
     "address": "0x800e0b3c",
     "function": "RenderAnimatedMenuArtworkPanel",
     "rodata_address": "0x8009e2a8"
-  },
-  "src/n64/drafts/artworkwidget.c": {
-    "address": "0x80069b98",
-    "function": "HandleWavingArtworkMenuWidget",
-    "rodata_address": "0x8004c354"
   },
   "src/n64/drafts/assetpointerrelocate.c": {
     "address": "0x8004d7a4",
@@ -383,11 +373,6 @@
     "address": "0x800bd038",
     "function": "DrawFadingRaceStatusPanel",
     "rodata_address": "0x8009c9ac"
-  },
-  "src/n64/drafts/finishranking.c": {
-    "address": "0x800ae5ec",
-    "function": "RankRacersByProjectedFinishTime",
-    "rodata_address": "0x8009c1cc"
   },
   "src/n64/drafts/fixedorientation.c": {
     "address": "0x80055be8",
@@ -1309,11 +1294,6 @@
     "function": "ArrangeVehicleSelectionPanels",
     "rodata_address": "0x8009e300"
   },
-  "src/n64/drafts/selectionpanelrender.c": {
-    "address": "0x800e6a08",
-    "function": "RenderVehicleSelectionPanel",
-    "rodata_address": "0x8009e654"
-  },
   "src/n64/drafts/selectionstats.c": {
     "address": "0x800e5d68",
     "function": "DrawVehicleSelectionStatistics",
@@ -1879,14 +1859,6 @@
     },
     "rodata_address": "0x8004d120",
     "text_address": "0x80093290"
-  },
-  "src/n64/libultra/drafts/libc/xprintf.c": {
-    "functions": {
-      "_Printf": "0x80092810",
-      "_Putfld": "0x800921a0"
-    },
-    "rodata_address": "0x8004cfc8",
-    "text_address": "0x800921a0"
   },
   "src/n64/libultra/drafts/os/inserttimer.c": {
     "address": "0x8007fd38",

@@ -7,9 +7,10 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     sprintf.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O2")
-  set_source_files_properties(xlitob.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
+  set_source_files_properties(xlitob.c xprintf.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
 endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_libc
   sprintf.c
-  xlitob.c)
+  xlitob.c
+  xprintf.c)
