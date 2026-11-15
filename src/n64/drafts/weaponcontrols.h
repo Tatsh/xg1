@@ -9,6 +9,7 @@
 #include "n64/drafts/guidedprojectilecreate.h"
 #include "n64/drafts/projectilecreate.h"
 #include "n64/drafts/teleportpair.h"
+#include "n64/expandingflash.h"
 #include "n64/sound.h"
 #include "n64/spreadvolley.h"
 #include "n64/weaponcontroller.h"
@@ -139,9 +140,6 @@ extern const f32 g_flHalfScaleWeaponMountLocalHeight;
  * @ghidraAddress USA: 0x800d17e8
  */
 void UpdateHalfScaleWeaponMount(struct RacerWeaponControllerCandidate *controller);
-/** @ghidraAddress USA: 0x800f4c1c */
-void CreateExpandingRacerFlashEffect(RacerPhysicsStateCandidate *racer, f32 position[3]);
-
 /**
  * @stub Exact instruction matching remains unfinished.
  * @ghidraAddress USA: 0x800b6320

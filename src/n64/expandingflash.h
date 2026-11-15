@@ -4,11 +4,14 @@
 #include "n64/camera.h"
 #include "n64/graphicsmemory.h"
 
-/** View of an expanding flash effect through its render-time display-list pointer.
+/** Racer state referenced by the flash effect without accessing its fields here. */
+struct RacerPhysicsStateCandidate;
+
+/** View of an expanding flash effect through its render callback.
  * The intervening combat-pool storage is not yet reconstructed; do not allocate,
  * copy, or stride objects using this prefix.
  */
-typedef struct {
+typedef struct ExpandingRacerFlashPrefix {
     f32 scale;             /*!< Equal scale applied to all three matrix axes. */
     f32 fadeWeight;        /*!< Expansion phase, truncated to a fixed-12 fade weight. */
     s32 remainingFrames;   /*!< Lifetime assigned by the constructor. */
@@ -16,10 +19,33 @@ typedef struct {
     u8 poolStorage[0x238]; /*!< Unreconstructed combat-pool state through offset 0x247. */
     f32 position[3];       /*!< World-space flash centre at offset 0x248. */
     Gfx *displayListStart; /*!< First emitted command at offset 0x254. */
+    u16 renderFlags;       /*!< Combat pool visibility flags at offset 0x258. */
+    s16 poolKind;          /*!< Effect kind assigned by the pool allocator. */
+    void *next;            /*!< Active or free combat-effect successor. */
+    void (*update)(struct ExpandingRacerFlashPrefix *, void *); /*!< Per-frame update callback. */
+    void (*render)(RacerCameraState *,
+                   struct ExpandingRacerFlashPrefix *,
+                   s32); /*!< Render callback. */
 } ExpandingRacerFlashPrefix;
 
 /** Maximum primitive colour and initial fade value. */
-enum { EXPANDING_FLASH_COLOR_MAXIMUM = 255 };
+enum {
+    EXPANDING_FLASH_COLOR_MAXIMUM = 255,  /*!< Maximum primitive colour component. */
+    EXPANDING_FLASH_POOL_KIND = 1,        /*!< Combat pool kind assigned to this effect. */
+    EXPANDING_FLASH_RENDER_FLAGS = 1,     /*!< Enable ordinary effect rendering. */
+    EXPANDING_FLASH_LIFETIME_FRAMES = 100 /*!< Initial effect lifetime. */
+};
+
+/** Initial flash scale, 1.0f. @ghidraAddress USA: 0x8009ea70 */
+extern const f32 g_flExpandingFlashInitialScale;
+
+/** Allocate an expanding racer flash at a world-space position.
+ * @param racer Owning racer excluded from the flash's radial effect.
+ * @param position Readable three-component flash centre.
+ * @pre The combat-effect pool is initialised.
+ * @ghidraAddress USA: 0x800f4c1c
+ */
+void CreateExpandingRacerFlashEffect(struct RacerPhysicsStateCandidate *racer, f32 position[3]);
 
 /** Fade-weight increment per update. @ghidraAddress USA: 0x8009ea74 */
 extern const f32 g_flExpandingFlashFadeStep;

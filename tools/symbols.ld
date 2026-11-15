@@ -1028,6 +1028,7 @@ g_awRaceDepthBuffer = 0x803da400;
 g_adSceneAnimationScrollingMeshDisplayList = 0x8010dc70;
 g_adViewportRotatingModel = 0x80153678;
 PROVIDE(g_adExpandingRacerFlashMaterial = 0x8010d8d0);
+PROVIDE(g_flExpandingFlashInitialScale = 0x8009EA70);
 PROVIDE(g_flExpandingFlashFadeStep = 0x8009EA74);
 PROVIDE(g_flExpandingFlashFadeLimit = 0x8009EA78);
 PROVIDE(g_flExpandingFlashInitialRadius = 0x8009EA7C);

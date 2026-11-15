@@ -231,6 +231,7 @@ evtqnext
 evtqpost
 exceptasm
 expandingflash
+expandingflashcreate
 extern
 extraout
 extremeg
