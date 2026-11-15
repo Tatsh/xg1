@@ -1,4 +1,4 @@
-#include "n64/libultra/drafts/audio/envmixer.h"
+#include "n64/libultra/include/mantissa_exponent.h"
 
 f64 ExtractDoubleMantissaExponent(f64 value, s32 *exponent) {
     f64 magnitude;
@@ -20,4 +20,11 @@ f64 ExtractDoubleMantissaExponent(f64 value, s32 *exponent) {
         --*exponent;
     }
     return value > 0.0 ? magnitude : -magnitude;
+}
+
+f64 ScaleDoubleByIntegerPowerOfTwo(f64 value, s32 exponent) {
+    if (exponent != 0) {
+        value *= (f64)(1 << exponent);
+    }
+    return value;
 }

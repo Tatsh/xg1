@@ -2,6 +2,7 @@
 #define XG1_N64_LIBULTRA_DRAFTS_AUDIO_ENVMIXER_H
 
 #include "n64/libultra/include/audio.h"
+#include "n64/libultra/include/mantissa_exponent.h"
 
 /** Fixed-point envelope and RSP buffer limits. */
 enum {
@@ -33,15 +34,6 @@ enum {
  * @ghidraAddress USA: 0x8009a7c8
  */
 extern s16 g_asAudioEqualPowerTable[128];
-
-/**
- * Split a finite double into a signed mantissa and a binary exponent by repeated scaling.
- * @param value Finite input, including zero.
- * @param exponent Writable exponent output; zero for a zero input.
- * @return Signed mantissa with magnitude in [0.5,1), or the original zero.
- * @ghidraAddress USA: 0x80086b08
- */
-f64 ExtractDoubleMantissaExponent(f64 value, s32 *exponent);
 
 /**
  * Mix a sample interval, applying queued voice controls whose timestamps fall within it.

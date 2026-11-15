@@ -336,7 +336,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CreateIntermittentTrackFlash](src/n64/drafts/trackflashcreate.c)                     | `0x80100920` | 87.71%              | 332            | 332            | No          |
 | [RenderIntermittentTrackFlash](src/n64/drafts/trackflashrender.c)                     | `0x80100c4c` | 100.00%             | 856            | 856            | Yes         |
 | [InterpolateTrackFogAtCamera](src/n64/drafts/trackfog.c)                              | `0x800a2244` | 99.78%              | 1092           | 1092           | No          |
-| [ResetWorkHeap](src/n64/drafts/workheapreset.c)                                       | `0x8004d344` | 39.50%              | 40             | 40             | No          |
 | [InitializeTrackInfluenceLinkPool](src/n64/drafts/trackinfluencelink.c)               | `0x800a13b0` | 100.00%             | 56             | 56             | Yes         |
 | [HandleTrackSelectionItem](src/n64/drafts/trackitem.c)                                | `0x800e1bfc` | 99.97%              | 1264           | 1264           | No          |
 | [IntegrateRacerTrackConstrainedMotion](src/n64/drafts/trackmotion.c)                  | `0x800ac38c` | 99.83%              | 2060           | 2060           | No          |
@@ -376,6 +375,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRacerWeaponController](src/n64/drafts/weaponupdate.c)                          | `0x800c6978` | 90.16%              | 10796          | 10816          | No          |
 | [RenderWideSplitRaceHud](src/n64/drafts/wideracehud.c)                                | `0x800c06e4` | 94.38%              | 1840           | 1836           | No          |
 | [HandleRacerWindSound](src/n64/drafts/windcallback.c)                                 | `0x8005aff8` | 97.72%              | 788            | 788            | No          |
+| [ResetWorkHeap](src/n64/drafts/workheapreset.c)                                       | `0x8004d344` | 39.50%              | 40             | 40             | No          |
 | [AppendAdpcmDecodeCommands](src/n64/libultra/drafts/audio/adpcm.c)                    | `0x80086400` | 100.00%             | 300            | 300            | Yes         |
 | [alAdpcmPull](src/n64/libultra/drafts/audio/adpcm.c)                                  | `0x8008652c` | 90.12%              | 1184           | 1172           | No          |
 | [__nextSampleTime](src/n64/libultra/drafts/audio/audioframe.c)                        | `0x80085000` | 100.00%             | 8              | 8              | Yes         |
@@ -403,7 +403,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [__handleMetaMsg](src/n64/libultra/drafts/audio/handlemetamsg.c)                      | `0x80082b4c` | 66.33%              | 120            | 124            | No          |
 | [init_lpfilter](src/n64/libultra/drafts/audio/lowpassinit.c)                          | `0x800859a0` | 99.50%              | 160            | 160            | No          |
 | [alMainBusPull](src/n64/libultra/drafts/audio/mainbuspull.c)                          | `0x80087790` | 99.44%              | 288            | 288            | No          |
-| [ExtractDoubleMantissaExponent](src/n64/libultra/drafts/audio/mantissa_exponent.c)    | `0x80086b08` | 93.22%              | 236            | 236            | No          |
 | [alRaw16Pull](src/n64/libultra/drafts/audio/raw16.c)                                  | `0x80086054` | 84.30%              | 940            | 952            | No          |
 | [alResamplePull](src/n64/libultra/drafts/audio/resample.c)                            | `0x8008799c` | 98.23%              | 520            | 520            | No          |
 | [HandleStandardSequenceMidiMessage](src/n64/libultra/drafts/audio/seqmidimsg.c)       | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |

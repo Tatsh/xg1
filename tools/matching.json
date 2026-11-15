@@ -526,6 +526,10 @@
   "src/n64/libultra/audio/mainbusnew.c": {
     "alMainBusNew": "0x80085724"
   },
+  "src/n64/libultra/audio/mantissa_exponent.c": {
+    "ExtractDoubleMantissaExponent": "0x80086b08",
+    "ScaleDoubleByIntegerPowerOfTwo": "0x80086ae0"
+  },
   "src/n64/libultra/audio/mapvoice.c": {
     "__mapVoice": "0x80082c80"
   },
