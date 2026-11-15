@@ -1,15 +1,10 @@
-#include "vehiclepreview.h"
+#include "n64/drafts/vehiclepreview.h"
 
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define CLAMP(value, minimum, maximum)                                                             \
     (MIN(value, maximum) <= (minimum) ? (minimum) : MIN(value, maximum))
 
-/*
- * @ghidraAddress USA: 0x800e3b48
- * @stub
- * Exact instruction matching remains unfinished.
- */
 void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                                         Lights7 *lights,
                                         s32 opacity,

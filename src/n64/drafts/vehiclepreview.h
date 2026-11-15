@@ -1,12 +1,12 @@
 #ifndef XG1_VEHICLEPREVIEW_DRAFT_H
 #define XG1_VEHICLEPREVIEW_DRAFT_H
 
-#include "graphicsmemory.h"
-#include "racerphysics.h"
-#include "raceviewport.h"
-#include "resource.h"
-#include "vehiclepreviewdata.h"
-#include "vehicleselection.h"
+#include "n64/drafts/racerphysics.h"
+#include "n64/drafts/raceviewport.h"
+#include "n64/graphicsmemory.h"
+#include "n64/resource.h"
+#include "n64/vehiclepreviewdata.h"
+#include "n64/vehicleselection.h"
 
 #define PREVIEW_FIELD_OF_VIEW 33.0f
 #define PREVIEW_ASPECT (4.0f / 3.0f)
@@ -125,7 +125,27 @@ enum {
     PREVIEW_ACTIVE_LIGHT_COUNT = 3
 };
 
-/** @ghidraAddress USA: 0x800e3b48 */
+/** Render the selected vehicle and its animated scan planes into the menu display list.
+ * @param model Readable vehicle model and chassis origins.
+ * @param lights Writable seven-light record for the preview.
+ * @param opacity Signed preview opacity used by material and scan effects.
+ * @param ticks Animation tick count for colour and scan movement.
+ * @param roll Roll angle in degrees.
+ * @param pitch Pitch angle in degrees.
+ * @param yaw Yaw angle in degrees.
+ * @param x Horizontal screen placement.
+ * @param y Vertical screen placement.
+ * @param z Depth placement.
+ * @param scale Model and scan scale; the scan path divides by this value.
+ * @param left Left scissor edge in pixels.
+ * @param right Right scissor edge in pixels.
+ * @param top Top scissor edge in pixels.
+ * @param bottom Bottom scissor edge in pixels.
+ * @param scanMode Zero disables scans; one repeats, two and three rotate in opposite directions.
+ * Other nonzero values draw only the common textured scans.
+ * @pre Model, lights, menu frame, resource handles, and display-list cursors are valid.
+ * @ghidraAddress USA: 0x800e3b48
+ */
 void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                                         Lights7 *lights,
                                         s32 opacity,
