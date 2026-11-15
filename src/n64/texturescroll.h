@@ -3,9 +3,9 @@
 
 #include "n64/drafts/weaponrender_types.h"
 
-/** Incomplete decoration view with a verified 144-byte scene allocation extent.
- * Common scene and subtype ranges remain unreconstructed. Do not allocate or initialise this
- * view as a replacement for the original constructor until those ranges are understood.
+/** Decoration view with a verified 144-byte scene allocation extent.
+ * The constructor initialises only the named fields it writes. Other bytes are
+ * left as the scene allocator supplies them; their semantic layout is unfinished.
  */
 typedef struct {
     RenderableSceneObjectCandidate renderable; /*!< Verified scene prefix through flags at 0x20. */

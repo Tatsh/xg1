@@ -100,9 +100,10 @@ s32 CreateIntermittentTrackFlash(const RaceMarkerSceneRecordCandidate *record);
  */
 s32 CreateOrientedSpinningTrackEffect(const void *record);
 /** Create a decoration with two scrolling texture layers.
- * @param record Readable complete decoration placement.
- * @return Byte advance supplied to the stream dispatcher.
- * @pre Scene allocation and decoration resources are initialised.
+ * @param record Readable complete 32-byte decoration placement.
+ * @return Always 32 bytes, including allocation failure.
+ * @pre Scene allocation and decoration resources are initialised. The record
+ * contains three signed integer world coordinates at offsets 8, 12, and 16.
  * @ghidraAddress USA: 0x80104320
  */
 s32 CreateTwoLayerScrollingDecoration(const void *record);

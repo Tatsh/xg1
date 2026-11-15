@@ -844,6 +844,7 @@ screenflashdecay
 screenrectangle
 screenwaving
 scrollingdecoration
+scrollingdecorationcreate
 scrollingmesh
 scrollingquadpair
 scrollingtrackcreate
