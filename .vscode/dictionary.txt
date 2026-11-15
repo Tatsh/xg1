@@ -1100,6 +1100,7 @@ vectorcrossfallback
 vectordouble
 vectorfieldnext
 vectorfieldprevious
+vectornormalize
 vehiclepreview
 vehiclepreviewdata
 vehiclepreviewsound

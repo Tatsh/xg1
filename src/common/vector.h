@@ -15,8 +15,19 @@ void CalculateFloatTriangleCrossProduct(f32 first[3], f32 second[3], f32 third[3
 /** @ghidraAddress USA: 0x80054668 */
 void NormalizeVectorComponentsUnchecked(f32 *x, f32 *y, f32 *z);
 
-/** @ghidraAddress USA: 0x800546b0 */
+/** Normalize a three-component vector, clearing it when its length is below 0.001.
+ * @param x Writable X component.
+ * @param y Writable Y component.
+ * @param z Writable Z component.
+ * @pre All component pointers are valid; components may alias, so writes occur in X/Y/Z order.
+ * @ghidraAddress USA: 0x800546b0
+ */
 void NormalizeVectorComponentsOrZero(f32 *x, f32 *y, f32 *z);
+
+/** Minimum length for nonzero three-component float normalisation (0.001).
+ * @ghidraAddress USA: 0x8004bc10
+ */
+extern const f64 g_dVectorMinimumNormalizableLength;
 
 /** @ghidraAddress USA: 0x800f74b4 */
 void NormalizeVectorComponentsWithForwardFallback(f64 *x, f64 *y, f64 *z);

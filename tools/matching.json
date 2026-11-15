@@ -116,6 +116,9 @@
   "src/common/vectordouble.c": {
     "NormalizeVectorComponentsWithForwardFallback": "0x800f74b4"
   },
+  "src/common/vectornormalize.c": {
+    "NormalizeVectorComponentsOrZero": "0x800546b0"
+  },
   "src/common/wideformat.c": {
     "FormatWideHexInteger": "0x80063298",
     "FormatWideTwoDigitInteger": "0x80063254"

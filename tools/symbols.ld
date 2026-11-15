@@ -542,6 +542,7 @@ RenderPreparedTextLine = 0x80063820;
 AppendWideTextToLayout = 0x800642A4;
 FormatWideDecimalTwoPlaces = 0x80063330;
 g_dVectorNormalizationMinimumLength = 0x8009EC18;
+g_dVectorMinimumNormalizableLength = 0x8004BC10;
 g_dVectorNormalizationUnit = 0x8009EC20;
 g_dVectorForwardFallbackZ = 0x8009EC28;
 g_nStandaloneAnimationTickDivider = 0x8010D370;
