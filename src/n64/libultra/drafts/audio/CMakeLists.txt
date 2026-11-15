@@ -18,6 +18,7 @@ if(CMAKE_CROSSCOMPILING)
     cseqnext.c
     cspmidimsg.c
     envmixer.c
+    handlemetamsg.c
     fxpull.c
     mainbuspull.c
     raw16.c
@@ -49,6 +50,7 @@ xg1_add_ido_sources(xg1_n64_libultra_drafts_audio
   adpcm.c
   cspmidimsg.c
   envmixer.c
+  handlemetamsg.c
   mantissa_exponent.c
   evtqpost.c
   raw16.c

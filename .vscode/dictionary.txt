@@ -314,6 +314,7 @@ guidedformationcreate
 guidedprojectilecreate
 guidedprojectilerender
 guidedprojectileupdate
+handlemetamsg
 handoff
 hdlr
 healthgauge
