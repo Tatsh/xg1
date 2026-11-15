@@ -135,6 +135,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 xg1_add_sn64_sources(xg1_n64_drafts
+  animationslotrelease.c
   menulocalizationload.c
   bootunpack.c
   racertriangleemit.c

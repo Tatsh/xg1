@@ -34,6 +34,7 @@ animationmodel
 animationorientation
 animationposition
 animationslotassign
+animationslotrelease
 animationstateadvance
 animationstateinit
 animationtransform

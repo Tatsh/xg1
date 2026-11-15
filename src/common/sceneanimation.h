@@ -84,7 +84,13 @@ extern u16 g_wStandaloneSceneAnimationStateHandle;
 /** @ghidraAddress USA: 0x8017abfc */
 extern u16 g_wStandaloneSceneAnimationDataHandle;
 
-/** @ghidraAddress USA: 0x800f7408 */
+/** Release every assigned animation slot kind in a complete render-state allocation.
+ * Each nonnegative kind is passed to the reuse-cleanup hook with release enabled, then set to
+ * the unassigned sentinel. Slots with negative kinds remain unchanged.
+ * @param state Writable animation state with twenty-four complete slots following its header.
+ * @pre The state allocation includes all twenty-four slots.
+ * @ghidraAddress USA: 0x800f7408
+ */
 void ReleaseSceneAnimationSlotKinds(SceneAnimationState *state);
 
 /** Update active animation slots, sort orientation-enabled slots by kind, and render them.

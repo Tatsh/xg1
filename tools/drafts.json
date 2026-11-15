@@ -134,6 +134,11 @@
     "function": "AssignSceneAnimationSlot",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/animationslotrelease.c": {
+    "address": "0x800f7408",
+    "function": "ReleaseSceneAnimationSlotKinds",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/animationstateadvance.c": {
     "address": "0x800f669c",
     "function": "AdvanceSceneAnimationState",

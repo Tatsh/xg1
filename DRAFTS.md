@@ -44,6 +44,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateSceneAnimationLight](src/n64/drafts/animationlight.c)                          | `0x800f963c` | 92.07%              | 348            | 340            | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)                  | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
 | [AssignSceneAnimationSlot](src/n64/drafts/animationslotassign.c)                      | `0x800f6148` | 89.58%              | 380            | 380            | No          |
+| [ReleaseSceneAnimationSlotKinds](src/n64/drafts/animationslotrelease.c)               | `0x800f7408` | 92.81%              | 128            | 128            | No          |
 | [AdvanceSceneAnimationState](src/n64/drafts/animationstateadvance.c)                  | `0x800f669c` | 93.21%              | 380            | 372            | No          |
 | [InitializeSceneAnimationState](src/n64/drafts/animationstateinit.c)                  | `0x800f62c4` | 99.07%              | 172            | 172            | No          |
 | [AppendWideTextToLayout](src/n64/drafts/appendwidetext.c)                             | `0x800642a4` | 82.67%              | 352            | 344            | No          |
