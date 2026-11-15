@@ -317,6 +317,9 @@
     "SkipSecondMainStateDispatchHook": "0x8006a3c8",
     "SkipThirdMainStateDispatchHook": "0x8006a3d0"
   },
+  "src/n64/hostfileclose.c": {
+    "CloseHostTransferFile": "0x80075f20"
+  },
   "src/n64/hostfilenamerequest.c": {
     "SendHostFilenameRequest": "0x80075e90"
   },

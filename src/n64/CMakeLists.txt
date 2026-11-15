@@ -163,6 +163,7 @@ xg1_add_sn64_sources(xg1_n64
   monitorhostrequest.c
   monitorinit.c
   hostfileopen.c
+  hostfileclose.c
   hostfilenamerequest.c
   paksaveloadbegin.c
   audiolistenerrange.c

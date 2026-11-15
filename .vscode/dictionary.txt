@@ -326,6 +326,7 @@ heatstyle
 heattextureconvert
 heattextureprepare
 hingedstripwipe
+hostfileclose
 hostfilenamerequest
 hostfileopen
 hudvertex
