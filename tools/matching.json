@@ -1730,6 +1730,9 @@
   "src/n64/wavingpanelrelease.c": {
     "ReleaseWavingArtworkResources": "0x800fcb00"
   },
+  "src/n64/wavingpaneltexture.c": {
+    "SelectWavingPanelTexture": "0x800fcb44"
+  },
   "src/n64/weaponcontrollercreate.c": {
     "CreateRacerWeaponController": "0x800c6884"
   },
