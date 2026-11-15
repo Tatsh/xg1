@@ -1319,6 +1319,9 @@
     "SelectRacerWeaponCode61": "0x800c6878",
     "SetRacerPendingWeapon": "0x800c6870"
   },
+  "src/n64/randomdriftinit.c": {
+    "InitializeRandomHorizontalDrift": "0x800b31f8"
+  },
   "src/n64/recoveryportal.c": {
     "CreateRacerRecoveryPortalPair": "0x800d5298"
   },

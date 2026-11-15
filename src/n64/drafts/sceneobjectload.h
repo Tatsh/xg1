@@ -9,6 +9,7 @@
 #include "n64/drafts/trackpickupload.h"
 #include "n64/drafts/trackportalload.h"
 #include "n64/proceduralquadload.h"
+#include "n64/randomdrift.h"
 #include "n64/swaypropcreate.h"
 #include "n64/trackparticleload.h"
 
@@ -118,11 +119,6 @@ s32 CreateTwoLayerScrollingDecoration(const void *record);
  */
 s32 CreateScrollingTrackEffect(const void *record);
 
-/** Initialise shared horizontal particle drift after a nonnull stream terminates.
- * @pre The game's random generator is initialised.
- * @ghidraAddress USA: 0x800b31f8
- */
-void InitializeRandomHorizontalDrift(void);
 /** Initialise the shared combat-effect pool after scene loading.
  * @pre The resource allocator is initialised.
  * @ghidraAddress USA: 0x800b4a80

@@ -14,6 +14,19 @@ typedef struct {
     s32 targetTicks; /*!< Zero selects new targets; other values decrement once per update. */
 } RandomDriftSceneObject;
 
+/** Scene-position Y initializer, 1.0f. @ghidraAddress USA: 0x8009c220 */
+extern const f32 g_flRandomDriftInitialPositionY;
+/** Scene-position Z initializer, 2.0f. @ghidraAddress USA: 0x8009c224 */
+extern const f32 g_flRandomDriftInitialPositionZ;
+/** Initial horizontal target, 5.0f. @ghidraAddress USA: 0x8009c228 */
+extern const f32 g_flRandomDriftInitialTargetX;
+
+/** Allocate a scene controller for randomized horizontal particle drift.
+ * @pre Scene allocation is initialized and can provide a 56-byte object.
+ * @ghidraAddress USA: 0x800b31f8
+ */
+void InitializeRandomHorizontalDrift(void);
+
 /** X displacement step per update, equal to 0.2 in single precision.
  * @ghidraAddress USA: 0x8009c22c
  */

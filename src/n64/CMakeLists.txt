@@ -163,6 +163,7 @@ xg1_add_sn64_sources(xg1_n64
   pakstatuspollbegin.c
   pakportscanbegin.c
   proceduralheatinit.c
+  randomdriftinit.c
   racerspeedtext.c
   racerscoretext.c
   speedsiphoncreate.c

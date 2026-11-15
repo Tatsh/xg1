@@ -738,6 +738,7 @@ raceworker
 radialflash
 ramarray
 randomdrift
+randomdriftinit
 randomnext
 ranlib
 rapidfuzz
