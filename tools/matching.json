@@ -1056,6 +1056,9 @@
   "src/n64/libultra/os/setglobalintmask.c": {
     "__osSetGlobalIntMask": "0x80091580"
   },
+  "src/n64/libultra/os/setintmask.s": {
+    "osSetIntMask": "0x8007eff0"
+  },
   "src/n64/libultra/os/setthreadpri.c": {
     "osSetThreadPri": "0x8007f850"
   },

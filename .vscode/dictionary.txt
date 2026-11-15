@@ -419,6 +419,7 @@ litparticlerender
 litparticleupdate
 lldiv
 lline
+lmask
 lnext
 loadadpcm
 loadnew
@@ -954,6 +955,7 @@ seteventmesg
 setfogcolor
 setgeometrymode
 setglobalintmask
+setintmask
 setjmp
 setprimcolor
 setprimdepth

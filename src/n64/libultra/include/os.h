@@ -279,7 +279,11 @@ s32 osJamMesg(OSMesgQueue *queue, OSMesg message, s32 flags);
 
 #define OS_IM_NONE 1U
 
-/** @ghidraAddress USA: 0x8007eff0 */
+/** Set the enabled CPU and RCP interrupt sources under the global interrupt policy.
+ * @param mask Combined CPU and RCP interrupt mask to install.
+ * @return The previous combined CPU and RCP interrupt mask.
+ * @ghidraAddress USA: 0x8007eff0
+ */
 u32 osSetIntMask(u32 mask);
 
 /** Global CPU and RCP interrupt policy mask, initially 0x003fff01.
