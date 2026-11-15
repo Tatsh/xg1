@@ -377,6 +377,7 @@ lensflareocclusion
 lensflarepoolinit
 lensflareposition
 lensflareproject
+lensflarerelease
 lensflarerender
 lensflareupdate
 leodiskinit

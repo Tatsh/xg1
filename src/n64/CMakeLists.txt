@@ -20,6 +20,7 @@ add_library(xg1_n64 STATIC
   hudvertex.c
   hudweaponenergy.c
   lensflare.c
+  lensflarerelease.c
   lighting.c
   pairedlightinit.c
   localization.c

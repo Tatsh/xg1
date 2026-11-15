@@ -24,7 +24,12 @@ s32 AcquireReusableLensFlareAtPosition(f32 position[3]);
  */
 void SetReusableLensFlarePosition(f32 position[3], s32 index);
 
-/** @ghidraAddress USA: 0x801008dc */
+/** Mark an acquired reusable flare available and hide its source.
+ * The ROM ignores index -1, inactive slots, and slots already available.
+ * @param index Acquired reusable-flare index, or -1 for no flare.
+ * @pre Other indices are within the reusable pool and its source pointer is valid.
+ * @ghidraAddress USA: 0x801008dc
+ */
 void ReleaseReusableLensFlare(s32 index);
 
 enum { LENS_FLARE_SOURCE_CAPACITY = 32 };

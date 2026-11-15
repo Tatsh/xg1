@@ -377,6 +377,9 @@
   "src/n64/lensflareposition.c": {
     "SetReusableLensFlarePosition": "0x80100888"
   },
+  "src/n64/lensflarerelease.c": {
+    "ReleaseReusableLensFlare": "0x801008dc"
+  },
   "src/n64/libultra/audio/allocparam.c": {
     "__allocParam": "0x80085110"
   },
