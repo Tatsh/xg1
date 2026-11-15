@@ -118,7 +118,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [AcquireProceduralTextureStyle](src/n64/drafts/heatstyle.c)                           | `0x800b2324` | 99.34%              | 484            | 484            | No          |
 | [ConvertHeatIntensityToRenderTextures](src/n64/drafts/heattextureconvert.c)           | `0x800b1eac` | 61.18%              | 288            | 288            | No          |
 | [DrawAlternatingHingedStripWipe](src/n64/drafts/hingedstripwipe.c)                    | `0x80060218` | 98.42%              | 1292           | 1288           | No          |
-| [CloseHostTransferFile](src/n64/drafts/hostfileclose.c)                               | `0x80075f20` | 100.00%             | 104            | 104            | Yes         |
 | [CreateRacerImpactEffect](src/n64/drafts/impactinit.c)                                | `0x800b34a8` | 96.22%              | 492            | 492            | No          |
 | [UpdatePostRaceLapRecords](src/n64/drafts/laprecords.c)                               | `0x800e82a0` | 94.35%              | 868            | 860            | No          |
 | [DrawRacerLapTimePopup](src/n64/drafts/laptimepopup.c)                                | `0x800bfaf4` | 91.05%              | 648            | 648            | No          |
@@ -227,6 +226,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawRaceProgressStrip](src/n64/drafts/raceprogressstrip.c)                           | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
 | [LoadRacerStartPosition](src/n64/drafts/racer_start_load.c)                           | `0x800a5138` | 84.21%              | 228            | 220            | No          |
 | [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                      | `0x800acca4` | 90.01%              | 6472           | 6508           | No          |
+| [ReserveRacerPickupSlot](src/n64/drafts/racerboostreserve.c)                          | `0x800a6d58` | 100.00%             | 104            | 104            | Yes         |
 | [InitializeRacerCamera](src/n64/drafts/racercamerainit.c)                             | `0x8004eca0` | 90.70%              | 400            | 400            | No          |
 | [UpdateRacerImpactAndAreaField](src/n64/drafts/racerimpact.c)                         | `0x800b3b44` | 99.78%              | 2196           | 2196           | No          |
 | [InitializeRacerImpactFrame](src/n64/drafts/racerimpactframe.c)                       | `0x800b3694` | 93.72%              | 468            | 468            | No          |

@@ -717,6 +717,7 @@ racemodeselectioninit
 raceprogressionremaining
 raceprogressstrip
 racerai
+racerboostreserve
 racercamerainit
 racercheatbillboard
 racerdetach

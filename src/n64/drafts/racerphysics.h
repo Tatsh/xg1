@@ -563,6 +563,14 @@ void EmitRacerTriangleParticle(RacerTriangleParticleEmitter *emitter,
                                f32 *velocity,
                                f32 *acceleration,
                                s32 mode);
+/** Insert a ready boost charge at the front of a racer's six-slot timer queue.
+ * Existing timers shift toward the tail. A full queue is left unchanged.
+ * @param racer Writable racer with a valid boost-timer count from zero through six.
+ * @return One when a slot was inserted; zero when all six slots are occupied.
+ * @ghidraAddress USA: 0x800a6d58
+ */
+s32 ReserveRacerPickupSlot(RacerPhysicsStateCandidate *racer);
+
 /** @ghidraAddress USA: 0x800a71a4 */
 void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                                   s32 racerIndex,

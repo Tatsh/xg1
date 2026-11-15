@@ -1309,6 +1309,9 @@
   "src/n64/raceprogressionremaining.c": {
     "HasRemainingRaceProgression": "0x80069080"
   },
+  "src/n64/racerboostreserve.c": {
+    "ReserveRacerPickupSlot": "0x800a6d58"
+  },
   "src/n64/racercheatbillboard.c": {
     "RenderRacerCheatBillboard": "0x8005e054"
   },
