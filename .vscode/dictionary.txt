@@ -327,6 +327,7 @@ gprofng
 graphicsmemory
 graphicstaskframe
 graphicstasksubmit
+gravityinit
 guidedformationcreate
 guidedprojectilecreate
 guidedprojectilerender

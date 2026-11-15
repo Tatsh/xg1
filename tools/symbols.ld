@@ -122,6 +122,7 @@ g_abRacerShotImpactAlpha = 0x80109B94;
 g_apRacerShotImpactMeshes = 0x80109BA8;
 PROVIDE(g_flMatrixFloatToFixedScale = 0x8004BC74);
 g_flDegenerateCrossProductX = 0x8004BC78;
+g_flInitialGravityY = 0x8004B998;
 g_bControllerChannelCount = 0x80160909;
 g_nControllerInterfaceInitialized = 0x8009B6D8;
 g_adOsEepromTimerQueue = 0x80160930;

@@ -3,11 +3,27 @@
 
 #include "ultratypes.h"
 
-/* Portal transfer copies the full record; the header semantics remain unfinished. */
+/** Gravity record copied in full during portal transfer.
+ * The meaning of its leading word remains to be recovered.
+ */
 typedef struct {
     s32 unrecoveredLightingTail[1]; /*!< Reset to one; remaining header semantics are unfinished. */
-    f32 acceleration[3];
+    f32 acceleration[3];            /*!< World-space X, Y, and Z gravitational acceleration. */
 } GravityVectorCandidate;
+
+/** ROM value written to the leading word of a new gravity record. */
+enum { GRAVITY_VECTOR_INITIAL_WORD = 1 /*!< Initial leading-word value. */ };
+
+/** Original downward acceleration used when initialising a gravity record.
+ * @ghidraAddress USA: 0x8004b998
+ */
+extern const f32 g_flInitialGravityY;
+
+/** Initialise a gravity record with the original downward acceleration.
+ * @param gravity Writable complete sixteen-byte gravity record.
+ * @ghidraAddress USA: 0x8004e320
+ */
+void InitializeGravityVector(GravityVectorCandidate *gravity);
 
 /** @ghidraAddress USA: 0x8005587c */
 void CalculateFloatTriangleCrossProduct(f32 first[3], f32 second[3], f32 third[3], f32 result[3]);

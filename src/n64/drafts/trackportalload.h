@@ -34,13 +34,6 @@ extern const f64 g_dTrackPortalDestinationWidthScale;
  */
 extern const f32 g_flTrackPortalInitialOpeningWeight;
 
-/** Initialise the gravity vector to zero X/Z and the original downward Y acceleration.
- * The unfinished leading word becomes one.
- * @param gravity Writable complete sixteen-byte gravity record.
- * @ghidraAddress USA: 0x8004e320
- */
-void InitializeGravityVector(GravityVectorCandidate *gravity);
-
 /** Record the alternate display-list cursor and render a nondormant track portal membrane.
  * @param camera Readable racer camera for membrane rendering.
  * @param object Writable complete track endpoint with initialised transit state.
