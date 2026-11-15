@@ -514,6 +514,11 @@
     "function": "DrawAlternatingHingedStripWipe",
     "rodata_address": "0x8004bfe8"
   },
+  "src/n64/drafts/hostcommand101.c": {
+    "address": "0x80075db4",
+    "function": "SendHostCommand101",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/impactinit.c": {
     "address": "0x800b34a8",
     "function": "CreateRacerImpactEffect",

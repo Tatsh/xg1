@@ -16,6 +16,14 @@
  */
 u32 SubmitCartridgeMonitorHostRequest(u32 command, s32 argument1, u32 argument2, u32 argument3);
 
+/** Submit the first host-transfer request while preserving interrupt state.
+ * The request opcode is 0x101; its host-side operation has not been identified.
+ * @return Host result after restoring the previous interrupt state.
+ * @pre Cartridge monitor register access is available.
+ * @ghidraAddress USA: 0x80075db4
+ */
+u32 SendHostCommand101(void);
+
 /** Submit monitor command 0x707 while interrupts are disabled.
  * @param argument1 First monitor request argument, forwarded unchanged.
  * @param argument2 Second monitor request argument, forwarded unchanged.

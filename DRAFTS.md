@@ -120,6 +120,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [AcquireProceduralTextureStyle](src/n64/drafts/heatstyle.c)                           | `0x800b2324` | 99.34%              | 484            | 484            | No          |
 | [ConvertHeatIntensityToRenderTextures](src/n64/drafts/heattextureconvert.c)           | `0x800b1eac` | 61.18%              | 288            | 288            | No          |
 | [DrawAlternatingHingedStripWipe](src/n64/drafts/hingedstripwipe.c)                    | `0x80060218` | 98.42%              | 1292           | 1288           | No          |
+| [SendHostCommand101](src/n64/drafts/hostcommand101.c)                                 | `0x80075db4` | 100.00%             | 76             | 76             | Yes         |
 | [CreateRacerImpactEffect](src/n64/drafts/impactinit.c)                                | `0x800b34a8` | 96.22%              | 492            | 492            | No          |
 | [UpdatePostRaceLapRecords](src/n64/drafts/laprecords.c)                               | `0x800e82a0` | 94.35%              | 868            | 860            | No          |
 | [DrawRacerLapTimePopup](src/n64/drafts/laptimepopup.c)                                | `0x800bfaf4` | 91.05%              | 648            | 648            | No          |
