@@ -555,6 +555,7 @@ monitorstreamread
 monitorstreamwrite
 monitortransfer
 monitorvector
+monitorvectorcontinuations
 monitorvectors
 monitorvectortemplates
 motorinit
