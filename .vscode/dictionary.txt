@@ -1154,6 +1154,7 @@ weaponprojectile
 weaponrender
 weaponsound
 weaponsoundcallback
+weapontrackedsound
 weaponupdate
 werror
 wextra

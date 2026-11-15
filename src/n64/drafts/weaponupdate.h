@@ -190,7 +190,16 @@ typedef struct {
     s32 unrecoveredWeaponParameter;
 } WeaponActivationConfigurationCandidate;
 
-/** @ghidraAddress USA: 0x8005a8e8 */
+/** Maintain a tracked-source sound through the spatial lifecycle helper.
+ * A null source supplies null position and velocity and nearest-listener selection.
+ * The helper keeps the request alive when it becomes inaudible.
+ * @param event Sound callback event.
+ * @param slot Writable sound slot.
+ * @param userData1 Optional pointer to a tracked source with a snapshot-compatible prefix.
+ * @param userData2 Unused callback payload.
+ * @return Lifecycle result, including stop requests unrelated to audibility.
+ * @ghidraAddress USA: 0x8005a8e8
+ */
 SoundEffectSlotCallback HandleTrackedSourceSpatialSound;
 /** Maintain an audible tracked-source sound through the spatial lifecycle helper.
  * @param event Sound callback event.

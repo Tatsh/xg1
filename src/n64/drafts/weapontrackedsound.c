@@ -1,0 +1,30 @@
+#include "n64/drafts/continuoussound.h"
+#include "n64/drafts/spatialsoundlifecycle.h"
+#include "n64/drafts/weaponupdate.h"
+
+enum { TRACKED_SOUND_KEEP_WHEN_SILENT = 0 };
+
+s32 HandleTrackedSourceSpatialSound(s32 event,
+                                    SoundEffectSlot *slot,
+                                    u32 userData1,
+                                    u32 userData2) {
+    AudioRacerSnapshot *source;
+    f32 position[3];
+
+    source = (AudioRacerSnapshot *)userData1;
+    if (source == 0) {
+        return HandleSpatialSoundLifecycle(
+            event, slot, 0, 0, SPATIAL_SOUND_NEAREST_LISTENER, TRACKED_SOUND_KEEP_WHEN_SILENT, 0);
+    }
+
+    position[0] = source->position[0];
+    position[1] = source->position[1];
+    position[2] = source->position[2];
+    return HandleSpatialSoundLifecycle(event,
+                                       slot,
+                                       position,
+                                       source->displacement,
+                                       source->soundRacerIndex,
+                                       TRACKED_SOUND_KEEP_WHEN_SILENT,
+                                       0);
+}
