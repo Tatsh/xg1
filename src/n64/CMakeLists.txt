@@ -102,7 +102,7 @@ if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(speedometer.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racerspeedtext.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(litparticleupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  target_sources(xg1_n64 PRIVATE racermodeldata.c vehiclepreviewdata.c)
+  target_sources(xg1_n64 PRIVATE racermodeldata.c screenflashdata.c vehiclepreviewdata.c)
 endif()
 
 if(CMAKE_CROSSCOMPILING)

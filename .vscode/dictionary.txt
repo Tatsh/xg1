@@ -937,6 +937,7 @@ scorepickuprender
 scorepickupupdate
 scorerecord
 screenflash
+screenflashdata
 screenflashdecay
 screenrectangle
 screenwaving
