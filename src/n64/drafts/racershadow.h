@@ -20,7 +20,9 @@ enum {
     RACER_SHADOW_TEXTURE_MASK_S = 4,         /*!< Horizontal texture mask bits. */
     RACER_SHADOW_TEXTURE_MASK_T = 6,         /*!< Vertical texture mask bits. */
     RACER_SHADOW_SETUP_COMMANDS = 18,        /*!< Commands in the setup display list. */
-    RACER_SHADOW_TEXTURES = 18               /*!< Pointers in the vehicle texture table. */
+    RACER_SHADOW_TEXTURES = 18,              /*!< Pointers in the vehicle texture table. */
+    RACER_SHADOW_TRACKING_PLAYER_LIMIT =
+        3 /*!< Shadow tracking is enabled only below three local players. */
 };
 
 /** Three raw words copied as a vector by the constructor and renderer. */
@@ -83,9 +85,11 @@ extern u8 *g_apRacerShadowTextures[RACER_SHADOW_TEXTURES];
  * @ghidraAddress USA: 0x800d3ff0
  */
 s32 CreateRacerProjectedShadow(RacerPhysicsStateCandidate *racer);
-/** Update the shadow's parent-scene tracking state.
+/** Copy the racer's second chassis endpoint and advance shadow activation.
+ * Before activation, the delay ticks decrease only when fewer than three local players are
+ * active. The shadow becomes enabled when the decremented delay reaches zero.
  * @param object Shadow object to update.
- * @param previous Previous scene object in the update chain.
+ * @param previous Unused previous scene object in the update chain.
  * @ghidraAddress USA: 0x800d40f8
  */
 void UpdateRacerShadowTracking(RacerProjectedShadow *object, SceneObject *previous);

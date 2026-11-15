@@ -735,6 +735,7 @@ racerrumblerequest
 racerscoretext
 racershadow
 racershadowcreate
+racershadowupdate
 racerspatialparameters
 racerspatialsound
 racerspeedtext

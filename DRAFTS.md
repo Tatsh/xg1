@@ -238,6 +238,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RepositionRacerAtNextFlaggedPathNode](src/n64/drafts/racerreposition.c)              | `0x800a695c` | 95.88%              | 1020           | 996            | No          |
 | [InitializeRacerRaceState](src/n64/drafts/racerreset.c)                               | `0x8004ee58` | 90.21%              | 1600           | 1576           | No          |
 | [RenderRacerProjectedShadow](src/n64/drafts/racershadow.c)                            | `0x800d4174` | 95.92%              | 2036           | 2016           | No          |
+| [UpdateRacerShadowTracking](src/n64/drafts/racershadowupdate.c)                       | `0x800d40f8` | 93.06%              | 124            | 124            | No          |
 | [CalculateRacerSpatialSoundParameters](src/n64/drafts/racerspatialparameters.c)       | `0x8005a5c0` | 51.77%              | 124            | 104            | No          |
 | [PlayRacerSpatialSoundWithParameters](src/n64/drafts/racerspatialsound.c)             | `0x8005a6a0` | 98.16%              | 196            | 196            | No          |
 | [CreateRacerTriangleParticlePool](src/n64/drafts/racertrianglecreate.c)               | `0x80100fa8` | 93.64%              | 396            | 400            | No          |
@@ -363,8 +364,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateWavingPanelOscillators](src/n64/drafts/wavingoscillators.c)                    | `0x800fcb88` | 92.24%              | 1028           | 1032           | No          |
 | [RenderWavingPanelMesh](src/n64/drafts/wavingpanelmesh.c)                             | `0x800fcf8c` | 92.13%              | 1792           | 1772           | No          |
 | [DrawWavingPanelSilhouette](src/n64/drafts/wavingpanelsilhouette.c)                   | `0x800fd68c` | 90.98%              | 508            | 504            | No          |
-| [ProcessRacerWeaponControls](src/n64/drafts/weaponcontrols.c)                         | `0x800b6320` | 95.88%              | 1904           | 1904           | No          |
 | [HandleAudibleTrackedSourceSound](src/n64/drafts/weaponaudiblesound.c)                | `0x8005a95c` | 68.06%              | 124            | 124            | No          |
+| [ProcessRacerWeaponControls](src/n64/drafts/weaponcontrols.c)                         | `0x800b6320` | 95.88%              | 1904           | 1904           | No          |
 | [UpdateRacerWeaponProjectile](src/n64/drafts/weaponprojectile.c)                      | `0x800c5180` | 90.75%              | 3612           | 3572           | No          |
 | [RenderRacerWeaponController](src/n64/drafts/weaponrender.c)                          | `0x800c93a4` | 90.14%              | 32436          | 32616          | No          |
 | [HandleSustainedRacerWeaponSound](src/n64/drafts/weaponsoundcallback.c)               | `0x800b6014` | 94.94%              | 340            | 348            | No          |

@@ -1104,6 +1104,11 @@
     "function": "RenderRacerProjectedShadow",
     "rodata_address": "0x8009dd18"
   },
+  "src/n64/drafts/racershadowupdate.c": {
+    "address": "0x800d40f8",
+    "function": "UpdateRacerShadowTracking",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/racerspatialparameters.c": {
     "address": "0x8005a5c0",
     "function": "CalculateRacerSpatialSoundParameters",
