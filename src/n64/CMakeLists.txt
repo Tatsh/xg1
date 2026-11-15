@@ -256,6 +256,7 @@ xg1_add_sn64_sources(xg1_n64
   triangleparticles.c
   spatialsound.c
   spatialsoundplay.c
+  heattextureprepare.c
   rotatingbeam.c
   rotatingbeamcreate.c
   guidedprojectilerender.c

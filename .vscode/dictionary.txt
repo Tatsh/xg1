@@ -322,6 +322,7 @@ heapalloc
 heapinit
 heatstyle
 heattextureconvert
+heattextureprepare
 hingedstripwipe
 hostfilenamerequest
 hostfileopen
