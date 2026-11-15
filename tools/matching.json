@@ -17,6 +17,9 @@
   "src/common/floatapproach.c": {
     "ApproachFloatUsingTruncatedDifference": "0x800b3194"
   },
+  "src/common/interpolate.c": {
+    "InterpolateFloatWith4096Weight": "0x80056b64"
+  },
   "src/common/libultra/gu/lookatf.c": {
     "guLookAtF": "0x8007c7b0"
   },

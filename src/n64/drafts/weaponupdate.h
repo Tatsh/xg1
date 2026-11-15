@@ -1,6 +1,7 @@
 #ifndef XG1_WEAPONUPDATE_DRAFT_H
 #define XG1_WEAPONUPDATE_DRAFT_H
 
+#include "common/interpolate.h"
 #include "gu.h"
 #include "memory.h"
 #include "racerphysics.h"
@@ -418,8 +419,6 @@ extern const f32 g_flLauncherAddedForward;
 extern const f32 g_flAnimatedMountAddedUp;
 /** @ghidraAddress USA: 0x8009d8a8 */
 extern const f32 g_flAnimatedMountAddedForward;
-
-f32 InterpolateFloatWith4096Weight(f32 first, f32 second, f32 weight);
 
 /** @ghidraAddress USA: 0x8009d510 */
 extern const f32 g_flOpposingDeploySecondaryStep;

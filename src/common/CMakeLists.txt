@@ -1,6 +1,7 @@
 add_library(xg1_common STATIC
   bezierbuild.c
   checksum.c
+  interpolate.c
   memfill.c
   memorymove.c
   numberedwidestring.c
@@ -20,6 +21,7 @@ if(CMAKE_CROSSCOMPILING)
     bezierbuild.c
     PROPERTIES
       COMPILE_OPTIONS "-mcpu=r4000")
+  set_source_files_properties(interpolate.c PROPERTIES COMPILE_OPTIONS "-mcpu=r4000;-Wa,-O2")
   set_source_files_properties(
     wideformat.c
     randomnext.c
