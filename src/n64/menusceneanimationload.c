@@ -1,6 +1,6 @@
 #include "common/sceneanimation.h"
 #include "n64/drafts/orderedanimation.h"
-#include "n64/drafts/presentationload.h"
+#include "n64/presentationload.h"
 #include "n64/resource.h"
 #include "n64/scheduledanimationload.h"
 

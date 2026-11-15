@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_PRESENTATIONLOAD_H
-#define XG1_N64_DRAFTS_PRESENTATIONLOAD_H
+#ifndef XG1_N64_PRESENTATIONLOAD_H
+#define XG1_N64_PRESENTATIONLOAD_H
 
 #include "n64/layeredimage.h"
 #include "n64/lzss.h"

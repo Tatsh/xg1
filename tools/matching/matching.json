@@ -1507,6 +1507,9 @@
     "ReturnInactivePresentationStatus": "0x800f5e58",
     "SkipTournamentBackgroundUpdate": "0x800f42dc"
   },
+  "src/n64/presentationload.c": {
+    "LoadScenePresentationResources": "0x800f7ca8"
+  },
   "src/n64/presentationtextline.c": {
     "DrawScenePresentationTextLine": "0x800f7f7c"
   },

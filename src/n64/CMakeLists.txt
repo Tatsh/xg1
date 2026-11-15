@@ -369,6 +369,7 @@ xg1_add_sn64_sources(xg1_n64
   selectionpanelrender.c
   bracketscreeninput.c
   gameoptionsupdate.c
+  presentationload.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

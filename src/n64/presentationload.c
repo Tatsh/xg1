@@ -1,4 +1,4 @@
-#include "n64/drafts/presentationload.h"
+#include "n64/presentationload.h"
 
 #include "common/memory.h"
 #include "n64/drafts/swayproprender.h"
@@ -10,6 +10,7 @@
 ScheduledSceneAnimationRecord *LoadScenePresentationResources(s32 selection) {
     ScheduledSceneAnimationRecord *schedule = 0;
     s32 index;
+    ScenePresentationPairedRoot *pairedRoot;
 
     for (index = 0; index < sizeof(g_adSceneAnimationModelResources) /
                                 sizeof(g_adSceneAnimationModelResources[0]);
@@ -67,21 +68,17 @@ ScheduledSceneAnimationRecord *LoadScenePresentationResources(s32 selection) {
         schedule = root->schedule;
     }
     if (selection == SCENE_PRESENTATION_SPINNING_SCHEDULE) {
-        ScenePresentationPairedRoot *root =
-            LoadRelocatedLzssAsset(g_adScenePresentationSpinningAsset)->root;
-
-        g_adSceneAnimationModelResources[4].displayList = root->models[0];
-        g_adSceneAnimationModelResources[5].displayList = root->models[1];
-        schedule = root->schedule;
+        pairedRoot = LoadRelocatedLzssAsset(g_adScenePresentationSpinningAsset)->root;
+        g_adSceneAnimationModelResources[4].displayList = pairedRoot->models[0];
+        g_adSceneAnimationModelResources[5].displayList = pairedRoot->models[1];
+        schedule = pairedRoot->schedule;
     }
     if ((u32)selection - SCENE_PRESENTATION_SWAY_MODELS_ONLY < 2) {
-        ScenePresentationPairedRoot *root =
-            LoadRelocatedLzssAsset(g_adScenePresentationSwayAsset)->root;
-
-        g_adSceneAnimationModelResources[10].displayList = root->models[0];
-        g_adSceneAnimationModelResources[11].displayList = root->models[1];
+        pairedRoot = LoadRelocatedLzssAsset(g_adScenePresentationSwayAsset)->root;
+        g_adSceneAnimationModelResources[10].displayList = pairedRoot->models[0];
+        g_adSceneAnimationModelResources[11].displayList = pairedRoot->models[1];
         if (selection != SCENE_PRESENTATION_SWAY_MODELS_ONLY) {
-            schedule = root->schedule;
+            schedule = pairedRoot->schedule;
         }
     }
     g_pSwayingTrackPropDisplayList = g_adSceneAnimationModelResources[11].displayList;
