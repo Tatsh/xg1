@@ -1026,6 +1026,9 @@
   "src/n64/libultra/os/initialize.c": {
     "osInitialize": "0x8007f230"
   },
+  "src/n64/libultra/os/invaldcache.s": {
+    "osInvalDCache": "0x8007e2e0"
+  },
   "src/n64/libultra/os/jammesg.c": {
     "osJamMesg": "0x80091890"
   },

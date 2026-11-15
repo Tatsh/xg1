@@ -84,6 +84,7 @@ beziersample
 beziertangent
 bgez
 binutils
+blez
 bnez
 bnkf
 bnkfnew
@@ -186,6 +187,7 @@ datacrc
 datasyms
 dbibi
 dbuild
+dcache
 dcapstone
 dcmake
 debuginfod
@@ -361,6 +363,8 @@ insns
 interpolateinteger
 intr
 inttypes
+inval
+invaldcache
 iwyu
 jalr
 jammesg
@@ -368,6 +372,7 @@ jinja
 jsonnet
 jsonschema
 jtbl
+lall
 laprecords
 laptimepopup
 layeredimage
@@ -412,6 +417,7 @@ litparticlecreate
 litparticlerender
 litparticleupdate
 lldiv
+lline
 lnext
 loadadpcm
 loadnew
@@ -439,6 +445,7 @@ lprobe
 lrcp
 lredispatch
 lrestore
+lreturn
 lsavecause
 lsavercp
 lsaverest
@@ -1045,6 +1052,7 @@ strchr
 stringutil
 styledtext
 subalign
+subu
 sumcalc
 sustrel
 swaypropcreate

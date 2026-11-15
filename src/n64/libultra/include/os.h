@@ -473,7 +473,13 @@ s32 osPiStartDma(OSIoMesg *message,
                  u32 size,
                  OSMesgQueue *returnQueue);
 
-/** @ghidraAddress USA: 0x8007e2e0 */
+/** Invalidate data-cache lines covering an address range.
+ * Write back the first and last line when the range does not cover them in full.
+ * Ranges at least as large as the cache invalidate every indexed line.
+ * @param address Start of the range.
+ * @param size Number of bytes; nonpositive values leave the cache unchanged.
+ * @ghidraAddress USA: 0x8007e2e0
+ */
 void osInvalDCache(void *address, s32 size);
 
 /** @ghidraAddress USA: 0x8007e470 */
