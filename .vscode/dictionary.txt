@@ -1055,6 +1055,7 @@ tlut
 topbottomwipe
 topleftwipe
 tournamentbracket
+tournamentbracketinit
 tournamentbranch
 tournamententrantremove
 tournamentresults

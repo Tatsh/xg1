@@ -64,6 +64,7 @@ add_library(xg1_n64 STATIC
   textureutil.c
   texturequad.c
   tournamentbracket.c
+  tournamentbracketinit.c
   trackselection.c
   viewoverlay.c
   vehicleselection.c

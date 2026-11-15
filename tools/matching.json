@@ -1596,6 +1596,9 @@
     "RefreshTournamentRosterMenuSelection": "0x800f47ac",
     "ReleaseTournamentBracketScreen": "0x800f3680"
   },
+  "src/n64/tournamentbracketinit.c": {
+    "InitializeTournamentBracketScreen": "0x800f361c"
+  },
   "src/n64/tournamentbranch.c": {
     "ResolveTournamentMatchBranches": "0x800f236c"
   },

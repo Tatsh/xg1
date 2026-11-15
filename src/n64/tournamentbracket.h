@@ -17,6 +17,15 @@ extern MenuScreenDescriptor g_sTournamentRosterScreen;
  */
 extern MenuScreenDescriptor *g_pTournamentBracketReturnScreen;
 
+/**
+ * Save the heap, initialise the procedural backdrop, and load the bracket model.
+ * Preserve the previous return screen when entering from vehicle selection; otherwise
+ * remember the screen that preceded the transition.
+ * @pre Frontend screen state and menu resource services are initialised.
+ * @ghidraAddress USA: 0x800f361c
+ */
+void InitializeTournamentBracketScreen(void);
+
 /** Maximum number of entrants stored in a tournament roster. */
 #define TOURNAMENT_MAX_ENTRANTS 16
 
