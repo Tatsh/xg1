@@ -1930,6 +1930,9 @@
   "src/n64/vehicleselectionpanelinit.c": {
     "InitializeVehicleSelectionPanel": "0x800e24c4"
   },
+  "src/n64/vehicleselectionrender.c": {
+    "RenderVehicleSelectionScreen": "0x800e7900"
+  },
   "src/n64/viewoverlay.c": {
     "DrawFourViewportDividers": "0x8006a7f4",
     "DrawHorizontalSplitAndLowerDivider": "0x8006aa68",

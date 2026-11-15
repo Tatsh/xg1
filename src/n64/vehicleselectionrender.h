@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_VEHICLESELECTIONRENDER_H
-#define XG1_N64_DRAFTS_VEHICLESELECTIONRENDER_H
+#ifndef XG1_N64_VEHICLESELECTIONRENDER_H
+#define XG1_N64_VEHICLESELECTIONRENDER_H
 
 /** Render the vehicle-selection background, active panels, and timed instructional hints.
  * Update the procedural texture and draw the opaque black-bordered background. With no local

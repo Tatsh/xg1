@@ -370,6 +370,7 @@ xg1_add_sn64_sources(xg1_n64
   bracketscreeninput.c
   gameoptionsupdate.c
   presentationload.c
+  vehicleselectionrender.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

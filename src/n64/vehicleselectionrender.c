@@ -1,4 +1,4 @@
-#include "n64/drafts/vehicleselectionrender.h"
+#include "n64/vehicleselectionrender.h"
 
 #include "n64/drafts/vehicleselectionupdate.h"
 #include "n64/font.h"
@@ -91,11 +91,11 @@ void RenderVehicleSelectionScreen(void) {
                                   text);
         EndFontRendering(&g_pGraphicsCommandWriteCursor);
         if (g_nVehicleSelectionPlayerCount >= VEHICLE_SELECTION_LAYOUT_HINT_MIN_PLAYERS) {
-            ticks = g_nVehicleSelectionControlsHintTicks;
-            if (ticks < VEHICLE_CONTROLS_HINT_END - VEHICLE_HINT_FADE_TICKS) {
-                ticks = VEHICLE_CONTROLS_HINT_END - VEHICLE_HINT_FADE_TICKS;
-            }
-            g_nVehicleSelectionControlsHintTicks = ticks;
+            g_nVehicleSelectionControlsHintTicks =
+                g_nVehicleSelectionControlsHintTicks >
+                        VEHICLE_CONTROLS_HINT_END - VEHICLE_HINT_FADE_TICKS ?
+                    g_nVehicleSelectionControlsHintTicks :
+                    VEHICLE_CONTROLS_HINT_END - VEHICLE_HINT_FADE_TICKS;
         }
     }
     ticks = g_nVehicleSelectionLayoutHintTicks;
