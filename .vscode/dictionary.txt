@@ -121,6 +121,7 @@ color
 colored
 colors
 combateffect
+combatobjectsound
 compoundmount
 contacteffect
 contacteffectupdate

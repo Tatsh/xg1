@@ -150,6 +150,7 @@ xg1_add_sn64_sources(xg1_n64
   objectenginesound.c
   decayingsound.c
   continuoussoundinit.c
+  combatobjectsound.c
   racerlapindicator.c
   racerlaptext.c
   racerrumblerequest.c

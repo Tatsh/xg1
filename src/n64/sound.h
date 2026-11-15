@@ -158,11 +158,15 @@ struct RacerWeaponProjectileCandidate;
 void UpdateObjectEngineSfx(struct RacerWeaponProjectileCandidate *object);
 
 /** Maintain the sound attached to a combat object.
+ * A null object passes no position, velocity, or request handle. Otherwise the
+ * projectile supplies its current position, velocity, and request handle. Spatial
+ * rejection leaves the sound active.
  * @param event Sound lifecycle event.
  * @param slot Active sound effect slot.
  * @param userData1 Combat object pointer encoded as a callback word.
  * @param userData2 Unused callback payload.
  * @return Sound lifecycle result.
+ * @pre The slot is writable and any nonnull combat object is valid.
  * @ghidraAddress USA: 0x8005a9d8
  */
 s32 HandleCombatObjectSpatialSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2);
