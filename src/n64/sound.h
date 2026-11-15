@@ -140,8 +140,25 @@ void ClearSoundEffectUserData(s32 identifier);
 /** @ghidraAddress USA: 0x80059770 */
 void SetSoundEffectUserData(s32 identifier, u32 userData1, u32 userData2);
 
-/** @ghidraAddress USA: 0x8005ac6c */
-void UpdateObjectEngineSfx(void *object);
+/** Combat projectile carrying the sound position and request handle. */
+struct RacerWeaponProjectileCandidate;
+
+/** Request a projectile's spatial sound when a listener enters range.
+ * Checks every fifth simulation tick until a sound request succeeds.
+ * @param object Projectile with a current position and sound request handle.
+ * @ghidraAddress USA: 0x8005ac6c
+ */
+void UpdateObjectEngineSfx(struct RacerWeaponProjectileCandidate *object);
+
+/** Maintain the sound attached to a combat object.
+ * @param event Sound lifecycle event.
+ * @param slot Active sound effect slot.
+ * @param userData1 Combat object pointer encoded as a callback word.
+ * @param userData2 Unused callback payload.
+ * @return Sound lifecycle result.
+ * @ghidraAddress USA: 0x8005a9d8
+ */
+s32 HandleCombatObjectSpatialSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2);
 
 /** @ghidraAddress USA: 0x8005abe4 */
 void UpdateObjectProxSfx(s32 sample, f32 position[3], s32 *soundHandle);

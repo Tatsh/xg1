@@ -96,7 +96,9 @@ enum {
     PROJECTILE_NO_LISTENER = -1,      /*!< Unspecified listener argument for spatial sound. */
     PROJECTILE_SOUND_NONE = -1,       /*!< Projectile has no active spatial sound. */
     PROJECTILE_SOUND_PENDING = -2,    /*!< Request initialisation of projectile spatial sound. */
-    PROJECTILE_INVISIBLE = 255,       /*!< Racer transparency value excluded from targeting. */
+    PROJECTILE_ENGINE_SOUND_SAMPLE = 25,       /*!< Sample requested for a nearby projectile. */
+    PROJECTILE_ENGINE_SOUND_REFRESH_TICKS = 5, /*!< Listener-range check interval. */
+    PROJECTILE_INVISIBLE = 255,           /*!< Racer transparency value excluded from targeting. */
     PROJECTILE_ANGLE_THIRD_TURN = 0x5555, /*!< Binary-angle spacing between trail normals. */
     PROJECTILE_RANDOM_DIRECTIONS = 16,    /*!< Discrete trail jitter directions. */
     PROJECTILE_RANDOM_ANGLE_SHIFT = 12,   /*!< Convert a jitter choice to a binary angle. */

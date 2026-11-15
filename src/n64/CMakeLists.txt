@@ -88,6 +88,7 @@ if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(monitortransfer.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(romblockheap.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(spatialsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(objectenginesound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(speedometer.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racerspeedtext.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(litparticleupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -140,6 +141,7 @@ endif()
 xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c)
 
 xg1_add_sn64_sources(xg1_n64
+  objectenginesound.c
   decayingsound.c
   continuoussoundinit.c
   racerlapindicator.c

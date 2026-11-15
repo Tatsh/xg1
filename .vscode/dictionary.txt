@@ -549,6 +549,7 @@ numlights
 numpydoc
 objcopy
 objdump
+objectenginesound
 offscreen
 opponentmarkers
 orderedanimation

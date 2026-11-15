@@ -1145,6 +1145,9 @@
   "src/n64/nestedpakfilemanager.c": {
     "RunNestedControllerPakFileManager": "0x80071650"
   },
+  "src/n64/objectenginesound.c": {
+    "UpdateObjectEngineSfx": "0x8005ac6c"
+  },
   "src/n64/orientedquad.c": {
     "DrawCi8TextureOrientedQuad": "0x800b9d5c"
   },
