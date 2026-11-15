@@ -66,6 +66,18 @@ enum {
  */
 void DrawRacerPositionIndicator(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 
+/** Draw the current lap indicator from the signed upper half of path progress.
+ * A nonzero finish-detection disable flag skips all graphics work. Any nonzero
+ * lap is decremented, then the index is capped at the configured last lap.
+ * @param racer Readable racer with a valid path-progress word.
+ * @param x Horizontal HUD location in screen pixels.
+ * @param y Vertical HUD location in screen pixels.
+ * @pre The HUD atlas and display-list cursor are initialised, the configured
+ * lap count is positive, and the resulting descriptor index is valid.
+ * @ghidraAddress USA: 0x800bb76c
+ */
+void DrawRacerLapIndicator(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
+
 #define FULL_HUD_FIELD_OF_VIEW 60.0f
 #define FULL_HUD_ASPECT_RATIO (4.0f / 3.0f)
 #define FULL_HUD_NEAR_PLANE 160.0f

@@ -704,6 +704,7 @@ racerimpactframe
 racerimpactrender
 racerimpactsound
 racerlabels
+racerlapindicator
 racermodel
 racermodeldata
 racerpathplacement

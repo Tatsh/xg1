@@ -1270,6 +1270,9 @@
   "src/n64/racerimpactsound.c": {
     "HandleRacerImpactSoundEvent": "0x800b3a20"
   },
+  "src/n64/racerlapindicator.c": {
+    "DrawRacerLapIndicator": "0x800bb76c"
+  },
   "src/n64/racermodel.c": {
     "AttachPrimaryRacerModel_8004E340": "0x8004e340",
     "AttachPrimaryRacerModel_8004E3B0": "0x8004e3b0",

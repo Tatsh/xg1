@@ -667,7 +667,6 @@ PROVIDE(g_flTravelPhasePeriod = 0x8009bdd8);
 PROVIDE(g_nCollisionRacerLimit = 0x80095340);
 PROVIDE(g_nFinishRecordCount = 0x80171300);
 PROVIDE(g_nLoadedRaceTrackIndex = 0x80095688);
-PROVIDE(g_nRaceLapCount = 0x80095678);
 PROVIDE(g_nRacerMovementMode = 0x80167668);
 PROVIDE(g_pRacerNeighborResponse = 0x80169ad8);
 PROVIDE(g_sPhysicsRaceConfiguration = 0x801687a4);

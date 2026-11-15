@@ -128,6 +128,7 @@ g_adControllerPadState = 0x80186010;
 g_bAiDmaAddressAdjustmentPending = 0x8009A908;
 g_wBoundedRandomXorState = 0x8009578C;
 g_wBoundedRandomAddState = 0x8009578E;
+g_nRaceLapCount = 0x80095678;
 g_anRacerSoundListeners = 0x8015BFB8;
 g_anRacerEngineSoundRequested = 0x8015BFD8;
 g_anRacerEngineSoundEnabled = 0x8015BFF8;
