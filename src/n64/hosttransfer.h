@@ -16,6 +16,16 @@
  */
 u32 SubmitCartridgeMonitorHostRequest(u32 command, s32 argument1, u32 argument2, u32 argument3);
 
+/** Submit monitor command 0x707 while interrupts are disabled.
+ * @param argument1 First monitor request argument, forwarded unchanged.
+ * @param argument2 Second monitor request argument, forwarded unchanged.
+ * @param argument3 Third monitor request argument, forwarded unchanged.
+ * @return Monitor result after restoring the previous interrupt state.
+ * @pre Cartridge monitor register access is available.
+ * @ghidraAddress USA: 0x80076114
+ */
+u32 SendHostCommand707(s32 argument1, u32 argument2, u32 argument3);
+
 /** Count a terminated byte string including its terminator.
  * @param string Readable terminated byte string.
  * @return Number of bytes transferred when copying the full string.

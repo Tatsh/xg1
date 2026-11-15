@@ -505,6 +505,7 @@ modifyvtx
 modulateia
 monitorcommands
 monitorexception
+monitorhostcommand
 monitorhostrequest
 monitorinit
 monitorstreamread

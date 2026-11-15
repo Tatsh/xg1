@@ -165,6 +165,7 @@ xg1_add_sn64_sources(xg1_n64
   racerspatialsound.c
   freeheapcounter.c
   monitorhostrequest.c
+  monitorhostcommand.c
   monitorinit.c
   hostfileopen.c
   hostfileclose.c
