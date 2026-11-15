@@ -395,7 +395,9 @@ levelgeometry
 levelrelocate
 levelresources
 lfirst
+lfourth
 lhandle
+lhigh
 lhuf
 libc
 libdragon
@@ -436,8 +438,10 @@ lrestore
 lsavecause
 lsavercp
 lsaverest
+lsecond
 lsend
 lshift
+lthird
 lyield
 lzhuf
 lzhufbyte
@@ -964,6 +968,7 @@ sirawdma
 sirawread
 sirawwrite
 sirelaccess
+sltu
 smpte
 sndp
 sndpallocate
@@ -1023,6 +1028,7 @@ sqrtf
 srav
 srlv
 standaloneanimation
+startgame
 startthread
 statusline
 stdarg

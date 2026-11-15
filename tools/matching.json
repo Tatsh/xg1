@@ -1658,6 +1658,9 @@
     "StopStandaloneSceneAnimationPlayback": "0x800f2058",
     "UpdateStandaloneSceneAnimationPlayback": "0x800f20b0"
   },
+  "src/n64/startgame.s": {
+    "StartGameRuntime": "0x8004b8a0"
+  },
   "src/n64/swaypropcreate.c": {
     "CreateSwayingTrackProp": "0x80103410"
   },
