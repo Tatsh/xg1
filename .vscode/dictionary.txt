@@ -575,6 +575,7 @@ paklistqueue
 pakoperationui
 pakpoll
 pakport
+pakportscanbegin
 pakread
 paks
 paksaveloadbegin

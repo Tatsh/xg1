@@ -1168,6 +1168,9 @@
   "src/n64/pakoperationui.c": {
     "UpdateControllerPakOperationUi": "0x80070954"
   },
+  "src/n64/pakportscanbegin.c": {
+    "BeginControllerPakPortScan": "0x80070f80"
+  },
   "src/n64/paksaveloadbegin.c": {
     "BeginControllerPakSaveLoad": "0x80071168"
   },

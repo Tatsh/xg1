@@ -49,8 +49,8 @@ extern s32 g_nControllerPakFoundThisScan;
 s32 FindUsableControllerPakPort(void);
 
 /** Begin the asynchronous accessory scan and report its result to completion.
- * @param context Opaque callback context retained for completion.
- * @param completion Called after scan completion with context and success result.
+ * @param context Unused argument retained by the original interface.
+ * @param completion Called after scanning with the operation screen and success result.
  * @ghidraAddress USA: 0x80070f80
  */
 void BeginControllerPakPortScan(void *context, void (*completion)(void *, s32));
