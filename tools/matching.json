@@ -305,6 +305,9 @@
     "SkipSecondMainStateDispatchHook": "0x8006a3c8",
     "SkipThirdMainStateDispatchHook": "0x8006a3d0"
   },
+  "src/n64/hostfileopen.c": {
+    "OpenHostTransferFile": "0x80075e00"
+  },
   "src/n64/hudvertex.c": {
     "SetHudSpriteVertex": "0x800beb1c"
   },

@@ -16,6 +16,13 @@
  */
 u32 SubmitCartridgeMonitorHostRequest(u32 command, s32 argument1, u32 argument2, u32 argument3);
 
+/** Count a terminated byte string including its terminator.
+ * @param string Readable terminated byte string.
+ * @return Number of bytes transferred when copying the full string.
+ * @ghidraAddress USA: 0x80075d94
+ */
+u32 GetStringSizeIncludingTerminator(const char *string);
+
 /** Open a named file through the cartridge monitor host request service.
  * @param name Readable terminated filename copied to the monitor transfer window.
  * @param mode Host-defined open mode forwarded unchanged; screenshot export passes zero.

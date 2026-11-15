@@ -154,6 +154,7 @@ xg1_add_sn64_sources(xg1_n64
   lensflarepoolinit.c
   freeheapcounter.c
   monitorhostrequest.c
+  hostfileopen.c
   paksaveloadbegin.c
   audiolistenerrange.c
   audiodmacacheinit.c
