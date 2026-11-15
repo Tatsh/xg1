@@ -29,15 +29,15 @@ static __inline__ f32 ApproachDriftComponent(f32 current, f32 target, f32 step) 
 }
 
 void UpdateRandomHorizontalDrift(RandomDriftSceneObject *object, SceneObject *previous) {
-    if (object->targetTicks == 0) {
+    if (object->targetTicks != 0) {
+        object->targetTicks--;
+    } else {
         object->target[0] = (GenerateBoundedGameRandom(DRIFT_RANDOM_RANGE) - DRIFT_RANDOM_CENTER) /
                             DRIFT_TARGET_DIVISOR;
         object->target[2] = (GenerateBoundedGameRandom(DRIFT_RANDOM_RANGE) - DRIFT_RANDOM_CENTER) /
                             DRIFT_TARGET_DIVISOR;
         object->targetTicks =
             GenerateBoundedGameRandom(DRIFT_RANDOM_RANGE) + DRIFT_MINIMUM_TARGET_TICKS;
-    } else {
-        object->targetTicks--;
     }
 
     g_adSceneParticleDrift[0] = ApproachDriftComponent(
