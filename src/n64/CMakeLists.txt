@@ -155,6 +155,7 @@ xg1_add_sn64_sources(xg1_n64
   freeheapcounter.c
   monitorhostrequest.c
   hostfileopen.c
+  hostfilenamerequest.c
   paksaveloadbegin.c
   audiolistenerrange.c
   audiodmacacheinit.c

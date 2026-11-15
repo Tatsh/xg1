@@ -320,6 +320,7 @@ heapinit
 heatstyle
 heattextureconvert
 hingedstripwipe
+hostfilenamerequest
 hostfileopen
 hudvertex
 hudweaponenergy

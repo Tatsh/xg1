@@ -34,6 +34,16 @@ u32 GetStringSizeIncludingTerminator(const char *string);
  */
 s32 OpenHostTransferFile(const char *name, s32 mode);
 
+/** Submit the monitor's second filename request with caller flags.
+ * The ROM has no identified caller, so the request's file operation is unresolved.
+ * @param name Readable terminated filename copied to the monitor transfer window.
+ * @param flags Request argument forwarded unchanged.
+ * @return Host result with the upper halfword set when result bit fifteen is set.
+ * @pre Monitor service is available and the filename fits its transfer window.
+ * @ghidraAddress USA: 0x80075e90
+ */
+s32 SendHostFilenameRequest(const char *name, s32 flags);
+
 /** Close a host file through the cartridge monitor while preserving interrupt state.
  * @param file Host file handle forwarded to the close request.
  * @return Host result with its upper halfword set to ones when result bit fifteen is set.
