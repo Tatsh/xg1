@@ -2,7 +2,7 @@ add_library(xg1_n64_libultra_libc STATIC)
 target_link_libraries(xg1_n64_libultra_libc PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_libc)
 
-if(CMAKE_CROSSCOMPILING)
+if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(
     sprintf.c
     PROPERTIES

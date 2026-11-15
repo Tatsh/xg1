@@ -20,20 +20,21 @@ byte against the decompressed USA ROM.
 
 ## Layout
 
-| Path                   | Purpose                                                  |
-| ---------------------- | -------------------------------------------------------- |
-| `src/common/`          | Portable game code shared with future ports              |
-| `src/common/drafts/`   | Partial portable game reconstructions                    |
-| `src/n64/`             | Nintendo 64 game and platform code                       |
-| `src/n64/drafts/`      | Partial Nintendo 64 game reconstructions                 |
-| `src/common/libultra/` | Portable SDK code and headers                            |
-| `src/n64/libultra/`    | Nintendo 64 SDK code and hardware headers                |
-| `cmake/`               | Cross toolchains and build modules                       |
-| `tools/`               | Native C++ ROM build tools                               |
-| `3rdparty/`            | Imported dependencies and licences                       |
-| `docs/`, `progress/`   | Research documentation and progress reports              |
-| `.claude/`             | Shared assistant rules, agents, and skills               |
-| `.wiswa-ci/`           | Matching tools, manifests, toolchains, and scratch files |
+| Path                   | Purpose                                       |
+| ---------------------- | --------------------------------------------- |
+| `src/common/`          | Portable game code shared with future ports   |
+| `src/common/drafts/`   | Partial portable game reconstructions         |
+| `src/n64/`             | Nintendo 64 game and platform code            |
+| `src/n64/drafts/`      | Partial Nintendo 64 game reconstructions      |
+| `src/common/libultra/` | Portable SDK code and headers                 |
+| `src/n64/libultra/`    | Nintendo 64 SDK code and hardware headers     |
+| `cmake/`               | Cross toolchains and build modules            |
+| `tools/`               | Native C++ ROM build tools                    |
+| `3rdparty/`            | Imported dependencies and licences            |
+| `docs/`, `progress/`   | Research documentation and progress reports   |
+| `.claude/`             | Shared assistant rules, agents, and skills    |
+| `tools/matching/`      | Matching manifests and symbol scripts         |
+| `.wiswa-ci/`           | Matching tools, toolchains, and scratch files |
 
 ## Development
 
@@ -109,25 +110,26 @@ cmake --preset n64-us-libdragon -DXG1_ROM=/path/to/original.z64 -DN64_INST=/path
 cmake --build --preset n64-us-libdragon --target rom
 ```
 
-The preset compiles every exactly matching C routine with libdragon GCC and links it into the
-original address map. Drafts and the assembly sources are not linked, and the original bytes of
-their routines remain. The build writes `build/n64-us-libdragon/xg1-us.z64`, a 16 MiB cartridge.
+The preset compiles every C routine, drafts included, with libdragon GCC and links it by symbol
+with the hand-written assembly under `src/`. Code is not copied from the original cartridge, and
+no routine is placed at its original address. The build writes `build/n64-us-libdragon/xg1-us.z64`,
+a 16 MiB cartridge.
 
-1. `tools/link-script.cpp` writes the linker script. A routine listed in
-   `tools/symbol_addrs.us.txt` is linked at its original address when the GCC code fits the
-   original size. A larger routine is linked elsewhere, and its original address receives a jump
-   to it. Data with an address in `.wiswa-ci/symbols.ld` or `.wiswa-ci/draft-symbols.ld` is linked
-   at that address. Constants, helper routines, and moved routines go into free space after the
-   routines of the code image. The remainder starts at the original work heap (`0x801a7000`).
-2. Libdragon's MIPS linker links the program. Every symbol without C code resolves to its original
-   address.
-3. `tools/build-rom.cpp` expands the original code image, applies the linked sections, and writes
-   the boot stub and the first code region uncompressed from cartridge offset `0x1000`. The IPL3
-   copies them into RAM with no decompression step. The routine at `0x8004b498` copies the work
-   heap program from the same IPL3 copy into place and moves the start of the heap after it. The
-   game loads its second code region with its own LZHUF loader, and the packer compresses that
-   region again and writes it after the original cartridge data. The packer then writes the
-   CIC-6102 checksum.
+1. Libdragon's MIPS linker links the program with `libdragon/xg1-us.ld` and
+   `libdragon/data/us/symbols.ld`. The program starts after the two frame buffers in low RDRAM,
+   and the work heap starts after the BSS. The boot routine `libdragon/bootdirect.c` replaces the
+   original decompressor, and `libdragon/gccruntime.c` provides the helpers that GCC calls.
+2. `libdragon/data/us/` describes the game's initialised data that has no C definition yet. Each
+   file includes its bytes from the code image that the unpacker extracts from the original
+   cartridge, and replaces every pointer with a symbol.
+3. `tools/build-rom.cpp` takes the header, IPL3, and assets from the original cartridge. It
+   writes the complete program after the original 8 MiB, and the start of the program at
+   cartridge offset `0x1000` for the IPL3 to load the boot code. The boot routine copies the
+   complete program into place with one PI transfer. The game loads its second code region with
+   its own LZHUF loader. The packer compresses that part of the program after it and sets the
+   program's pointer to the stream, then writes the CIC-6102 checksum.
+
+`.wiswa-ci/data-skeleton.py` regenerates `libdragon/data/us/` after C defines more data objects.
 
 GCC 16 sets errno for square roots unless `-fno-math-errno` is given, and `sqrtf` then calls
 itself. The toolchain file selects that flag and the others that prevent GCC from relying on
@@ -180,7 +182,7 @@ GNU Make, curl, tar with XZ support, and sha256sum. To install only the linker, 
 .sbclaude-venv/bin/python .wiswa-ci/match.py
 ```
 
-`.wiswa-ci/matching.json` maps every reconstructed C function to its original address. The checker
+`tools/matching/matching.json` maps every reconstructed C function to its original address. The checker
 compiles the sources with GCC 2.7.2, SN GCC 2.7.2, or IDO 5.3, resolves external symbols with the
 MIPS linker, and compares all original function bytes. A byte difference, an unknown source,
 an unresolved symbol, or a function crossing the original boundary fails the check.
@@ -190,12 +192,12 @@ Private IDO procedures use compiler ECOFF records from the original CMake object
 must describe every procedure and preserve the compilation unit's original layout. Verification
 checks complete instruction coverage, linked symbol addresses, and every original function byte.
 
-`.wiswa-ci/section-bindings.json` places compiler-generated read-only sections, including local jump
-tables, at verified ROM addresses and sizes. The checker rejects writable or executable section
+`tools/matching/section-bindings.json` places compiler-generated read-only sections, including
+local jump tables, at verified ROM addresses and sizes. The checker rejects writable or executable section
 bindings, requires the complete compiled section extent, and compares every linked section byte
 against the reference image as well as every function byte.
 
-`.wiswa-ci/matching-data.json` records addresses and sizes for reconstructed initialised data objects.
+`tools/matching/matching-data.json` records addresses and sizes for reconstructed initialised data objects.
 The same checker links their CMake objects without changing internal section layout and compares
 every object byte, including resolved pointers. Data results go into `data-report.json` separately
 from routine totals. Racer model descriptors and preview scan geometry match all 536 bytes.
@@ -211,9 +213,9 @@ continue with the next largest routine. [Partial drafts](DRAFTS.md) record measu
 separately from exact-match progress.
 
 Drafts are under `src/common/drafts/` or `src/n64/drafts/`, compiled by CMake, and listed in
-`.wiswa-ci/drafts.json`. SDK drafts use the corresponding `libultra/drafts/` directory. Shared game
-and SDK sources compile without Nintendo 64 headers. Rendering, hardware access, and code bound
-to Nintendo 64 state layouts remain under `src/n64/` until portable interfaces are recovered.
+`tools/matching/drafts.json`. SDK drafts use the corresponding `libultra/drafts/` directory.
+Shared game and SDK sources compile without Nintendo 64 headers. Rendering, hardware access, and
+code bound to Nintendo 64 state layouts remain under `src/n64/` until portable interfaces are recovered.
 Run `.sbclaude-venv/bin/python .wiswa-ci/draft-score.py` to regenerate their scores and assembly diffs.
 
 Each directory with C sources lists its files in its own `CMakeLists.txt` and builds a static
@@ -224,7 +226,7 @@ archiving. Host builds use the host compiler for all sources. Per-unit flags rem
 the source directory; the matching tools verify individual compiled objects.
 
 The pinned asm-differ dependency uses its default penalty weights. Draft globals have verified
-addresses in `.wiswa-ci/draft-symbols.ld`; compilation-unit data layout may still be provisional.
+addresses in `tools/matching/draft-symbols.ld`; compilation-unit data layout may still be provisional.
 
 ## Progress reports
 

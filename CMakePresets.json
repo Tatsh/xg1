@@ -1,12 +1,24 @@
 {
   "buildPresets": [
-    { "configurePreset": "default", "name": "default" },
-    { "configurePreset": "n64-us", "name": "n64-us" }
+    {
+      "configurePreset": "default",
+      "name": "default"
+    },
+    {
+      "configurePreset": "n64-us",
+      "name": "n64-us"
+    },
+    {
+      "configurePreset": "n64-us-libdragon",
+      "name": "n64-us-libdragon"
+    }
   ],
   "configurePresets": [
     {
       "binaryDir": "${sourceDir}/build/${presetName}",
-      "cacheVariables": { "CMAKE_EXPORT_COMPILE_COMMANDS": "ON" },
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      },
       "generator": "Ninja",
       "name": "default"
     },
@@ -17,6 +29,14 @@
       "generator": "Unix Makefiles",
       "inherits": "default",
       "name": "n64-us"
+    },
+    {
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/n64-libdragon-toolchain.cmake"
+      },
+      "generator": "Ninja",
+      "inherits": "default",
+      "name": "n64-us-libdragon"
     }
   ],
   "version": 6

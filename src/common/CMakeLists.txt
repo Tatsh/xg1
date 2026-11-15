@@ -15,7 +15,7 @@ add_library(xg1_common STATIC
 target_link_libraries(xg1_common PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_common)
 
-if(CMAKE_CROSSCOMPILING)
+if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(matrixrotate.c PROPERTIES COMPILE_OPTIONS "-O3")
   set_source_files_properties(
     bezierbuild.c

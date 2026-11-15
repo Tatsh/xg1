@@ -1,4 +1,4 @@
-if(CMAKE_CROSSCOMPILING)
+if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   find_program(XG1_IDO_CC NAMES cc PATHS "${PROJECT_SOURCE_DIR}/.wiswa-ci/toolchains/ido-5.3"
     NO_DEFAULT_PATH REQUIRED)
   file(MAKE_DIRECTORY "${PROJECT_SOURCE_DIR}/.wiswa-ci/tmp")
@@ -6,7 +6,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 function(xg1_add_ido_sources target)
-  if(NOT CMAKE_CROSSCOMPILING)
+  if(NOT CMAKE_CROSSCOMPILING OR XG1_LIBDRAGON_BUILD)
     target_sources(${target} PRIVATE ${ARGN})
     return()
   endif()

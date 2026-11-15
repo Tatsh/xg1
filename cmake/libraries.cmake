@@ -19,7 +19,7 @@ target_include_directories(xg1_sn64_options INTERFACE
   "${PROJECT_SOURCE_DIR}/src/n64/libultra/include"
   "${PROJECT_SOURCE_DIR}/src/common/libultra/include")
 
-if(CMAKE_CROSSCOMPILING)
+if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   find_program(XG1_R4300_AS NAMES as
     PATHS "${PROJECT_SOURCE_DIR}/.wiswa-ci/toolchains/binutils-2.9.5"
     NO_DEFAULT_PATH REQUIRED)
@@ -30,9 +30,13 @@ include("${PROJECT_SOURCE_DIR}/cmake/ido.cmake")
 
 function(xg1_add_sn64_sources target)
   cmake_parse_arguments(SN64 "" "FRONTEND_RELEASE" "FUNCTIONS" ${ARGN})
+  if(XG1_LIBDRAGON_BUILD)
+    target_sources(${target} PRIVATE ${SN64_UNPARSED_ARGUMENTS})
+    return()
+  endif()
   set(object_target ${target}_sn64)
   set(launcher "${PROJECT_SOURCE_DIR}/.sbclaude-venv/bin/python"
-    "${PROJECT_SOURCE_DIR}/tools/sn64.py")
+    "${PROJECT_SOURCE_DIR}/.wiswa-ci/sn64.py")
   if(SN64_FRONTEND_RELEASE)
     if(NOT SN64_FRONTEND_RELEASE MATCHES "^(0001|0006)$")
       message(FATAL_ERROR "Unsupported SN64 frontend release")
@@ -56,7 +60,7 @@ function(xg1_add_sn64_sources target)
     target_compile_options(${object_target} PRIVATE -mcpu=4000 -fforce-addr)
     set_property(TARGET ${object_target} PROPERTY C_COMPILER_LAUNCHER "${launcher}")
     set_property(SOURCE ${SN64_UNPARSED_ARGUMENTS} APPEND PROPERTY OBJECT_DEPENDS
-      "${PROJECT_SOURCE_DIR}/tools/sn64.py")
+      "${PROJECT_SOURCE_DIR}/.wiswa-ci/sn64.py")
   endif()
   target_sources(${target} PRIVATE $<TARGET_OBJECTS:${object_target}>)
   set_property(TARGET ${target} PROPERTY LINKER_LANGUAGE C)

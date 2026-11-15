@@ -4,6 +4,8 @@
 
 ### Added
 
+- `n64-us-libdragon` preset that builds a runnable 16 MiB USA cartridge from the reconstructed C
+  and assembly, linked by symbol with libdragon GCC, with a native ROM unpacker and packer.
 - Audio sample DMA cache draft with sorted lookup, recycled transfers, and verified PI request
   storage.
 - Standard MIDI sequence event-decoder draft and variable-length delta reader declaration.

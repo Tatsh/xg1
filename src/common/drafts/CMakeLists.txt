@@ -2,7 +2,7 @@ add_library(xg1_common_drafts STATIC)
 target_link_libraries(xg1_common_drafts PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_common_drafts)
 
-if(CMAKE_CROSSCOMPILING)
+if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(trianglenormal.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(viewrotation.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(beziertangent.c PROPERTIES COMPILE_OPTIONS "-ffast-math")

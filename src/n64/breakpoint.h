@@ -9,7 +9,12 @@
 #define N64_DEBUG_BREAK() __asm__ volatile("break 0")
 /** Enter the cartridge monitor's status-error breakpoint, code one. */
 /** SN ASN64 places the single break operand in the low code field. */
+#if defined(XG1_LIBDRAGON_BUILD)
+/* GCC's assembler rejects SN's 0x400 operand; this is the same MIPS break instruction. */
+#define N64_MONITOR_STATUS_BREAK() __asm__ volatile(".word 0x0001000d")
+#else
 #define N64_MONITOR_STATUS_BREAK() __asm__ volatile("break 0x400")
+#endif
 #else
 #include <signal.h>
 

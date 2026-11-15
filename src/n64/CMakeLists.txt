@@ -87,12 +87,16 @@ set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64)
 
 if(CMAKE_CROSSCOMPILING)
   target_sources(xg1_n64 PRIVATE bootcache.s rammain.s startgame.s)
+  target_sources(xg1_n64 PRIVATE monitorcache.s monitorexception.s monitorstatus.s monitorvectorcontinuations.s monitorvectortemplates.s)
+  target_sources(xg1_n64 PRIVATE racermodeldata.c screenflashdata.c vehiclepreviewdata.c)
+endif()
+
+if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(expandingflashcreate.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(trackplane.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns;-Wa,-O00")
   set_source_files_properties(fontwidth.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(pakworkerstart.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(pathselect.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  target_sources(xg1_n64 PRIVATE monitorcache.s monitorexception.s monitorstatus.s monitorvectorcontinuations.s monitorvectortemplates.s)
   set_source_files_properties(proceduralquadload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(monitorcommands.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(monitortransfer.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
@@ -102,10 +106,9 @@ if(CMAKE_CROSSCOMPILING)
   set_source_files_properties(speedometer.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racerspeedtext.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(litparticleupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  target_sources(xg1_n64 PRIVATE racermodeldata.c screenflashdata.c vehiclepreviewdata.c)
 endif()
 
-if(CMAKE_CROSSCOMPILING)
+if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(
     hudweaponenergy.c
     PROPERTIES

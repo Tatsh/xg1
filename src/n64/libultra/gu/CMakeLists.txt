@@ -2,7 +2,7 @@ add_library(xg1_n64_libultra_gu STATIC)
 target_link_libraries(xg1_n64_libultra_gu PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_gu)
 
-if(CMAKE_CROSSCOMPILING)
+if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(
     coss.c
     mtxcatl.c
