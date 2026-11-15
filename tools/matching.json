@@ -554,6 +554,17 @@
   "src/n64/libultra/audio/mapvoice.c": {
     "__mapVoice": "0x80082c80"
   },
+  "src/n64/libultra/audio/noophooks.c": {
+    "SkipAudioBankConstructionHook": "0x8008010c",
+    "SkipCompressedSequenceDecodeHook": "0x800805bc",
+    "SkipCompressedSequenceMetaHook": "0x80081404",
+    "SkipCompressedVoiceEventHook": "0x80081e04",
+    "SkipFirstAudioBankPatchHook": "0x80080010",
+    "SkipMidiByteReaderHook": "0x80083f70",
+    "SkipSecondAudioBankPatchHook": "0x80080018",
+    "SkipSequenceDeltaHook": "0x80082778",
+    "SkipStandardVoiceEventHook": "0x80083604"
+  },
   "src/n64/libultra/audio/physicalvoice.c": {
     "SelectPhysicalSynthVoiceForPriority": "0x80093ea0"
   },

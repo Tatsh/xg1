@@ -58,6 +58,7 @@ audiodmacacheinit
 audiodmarecycle
 audioframe
 audioframetask
+audiohooks
 audioinit
 audiolistenerrange
 audiosnapshot
@@ -608,6 +609,7 @@ nonoverlapping
 nonpositive
 nonterminal
 noone
+noophooks
 noreorder
 noteoff
 numberedwidestring

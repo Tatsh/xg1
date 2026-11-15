@@ -1,7 +1,8 @@
 add_library(xg1_n64_libultra_audio STATIC
   sequence.c
   physicalvoice.c
-  synallocvoice.c)
+  synallocvoice.c
+  noophooks.c)
 target_link_libraries(xg1_n64_libultra_audio PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_audio)
 
