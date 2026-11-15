@@ -710,6 +710,7 @@ racerimpactrender
 racerimpactsound
 racerlabels
 racerlapindicator
+racerlaptext
 racermodel
 racermodeldata
 racerpathplacement

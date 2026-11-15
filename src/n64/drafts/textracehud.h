@@ -95,10 +95,25 @@ extern const char g_szHudHealthLabel[];
  * @ghidraAddress USA: 0x8009cb88
  */
 extern const f64 g_dHudHealthPaletteScale;
-/** @ghidraAddress USA: 0x8009cba8 */
+/** Styled-text commands for right-aligned lap count and total label.
+ * @ghidraAddress USA: 0x8009cba8
+ */
 extern const char g_szHudLapTextFormat[];
-/** @ghidraAddress USA: 0x8009cbb0 */
+/** Byte string containing the lap-total suffix `/3`.
+ * @ghidraAddress USA: 0x8009cbb0
+ */
 extern const char g_szHudLapTotalLabel[];
+
+/** Draw the current racer lap followed by the lap-total suffix.
+ * Any nonzero signed lap is decremented before the upper lap-count clamp.
+ * Finish-detection disable suppresses rendering entirely.
+ * @param racer Readable racer with path progress at the verified field offset.
+ * @param x Horizontal text region position in screen pixels.
+ * @param y Vertical text region position in screen pixels.
+ * @pre Font state, display-list storage, and lap-count configuration are initialized.
+ * @ghidraAddress USA: 0x800c1b18
+ */
+void DrawRacerLapText(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 /** @ghidraAddress USA: 0x8009cbb4 */
 extern const char g_szHudBoostTextFormat[];
 /** @ghidraAddress USA: 0x8009cbbc */
