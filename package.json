@@ -32,9 +32,10 @@
       "man/**",
       ".claude/worktrees/**",
       "3rdparty/**",
-      "asm/**",
+      "libdragon/data/**",
       "docs/*.tags",
       "progress/**",
+      "tools/matching/**",
       "tools/splat/symbol_addrs.*.txt"
     ],
     "language": "en-GB",

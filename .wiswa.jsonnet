@@ -8,7 +8,6 @@
   repository_uri: '',
   want_tests: false,
   want_winget: false,
-  want_ai: false,
 
   local c_sources = std.join(' ', [
     "'src/common/*.c'",
@@ -95,9 +94,10 @@
       ignorePaths+: [
         '.claude/worktrees/**',
         '3rdparty/**',
-        'asm/**',
+        'libdragon/data/**',
         'docs/*.tags',
         'progress/**',
+        'tools/matching/**',
       ],
     },
     'markdownlint-cli2'+: {
@@ -111,8 +111,9 @@
       qa: 'yarn check-spelling && yarn check-formatting',
     },
   },
-  pre_commit_config+: { exclude: '^(3rdparty|asm)/' },
-
+  pre_commit_config+: { exclude: '^(3rdparty|libdragon/data)/' },
+  gitattributes+: ['/libdragon/data/** linguist-generated'],
+  prettierignore+: ['/libdragon/data/'],
   vscode+: {
     c_cpp: {
       configurations: [{

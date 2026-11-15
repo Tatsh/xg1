@@ -46,6 +46,7 @@
 /HANDOFF.md
 /build/
 /dist/
+/libdragon/data/
 /session-recover.yaml
 /vcpkg_installed/
 __pycache__/

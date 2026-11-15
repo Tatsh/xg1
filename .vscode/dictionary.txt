@@ -128,7 +128,6 @@ collisioncontact
 collisiontrail
 collisiontrailcreate
 collisiontrailupdate
-color
 colored
 combateffect
 combateffectallocate
@@ -182,7 +181,6 @@ cspsetchlpriority
 cspsetseq
 cspsetvol
 cspstop
-cswtch
 ctype
 culldl
 cycletype
@@ -197,6 +195,7 @@ decayingsound
 declear
 decompals
 defaultsettings
+defsym
 dequeuethread
 destroythread
 devmgr
@@ -211,6 +210,7 @@ dmaproc
 dmaread
 dmawrite
 docstrings
+doubleword
 doublewords
 downmix
 driverprofileinit
@@ -256,12 +256,10 @@ fbcoef
 fccoef
 fcntl
 fcvec
-fdata
 ffast
 ffcoef
 fforce
 ffreestanding
-ffunction
 fgain
 filternew
 finishmenudisplaylist
@@ -354,6 +352,7 @@ hostfileopen
 hudvertex
 hudweaponenergy
 idchecksum
+ifdef
 impactdamage
 impactinit
 indexedobjectcache
@@ -420,7 +419,6 @@ litob
 litparticlecreate
 litparticlerender
 litparticleupdate
-lldiv
 lline
 lmask
 lnext
@@ -490,8 +488,8 @@ maxcontrollers
 maxfbz
 mcgl
 mcpu
+mdebug
 mdsft
-memcpy
 memfill
 memorymove
 menubackground
@@ -589,6 +587,7 @@ nege
 nestedpakdialog
 nestedpakfilemanager
 noat
+noload
 nolod
 nondecimal
 nondegenerate
@@ -597,7 +596,6 @@ nondormant
 nonfinite
 nonhidden
 nonmaskable
-nonnegative
 nonoverlapping
 nonpositive
 nonterminal
@@ -616,6 +614,7 @@ objectenginesound
 objectproxsound
 offscreen
 okumura
+okumura's
 oneline
 opponentmarkers
 orderedanimation
@@ -753,7 +752,6 @@ progresspassword
 projectilecreate
 projectileformation
 projectilerender
-prox
 putfld
 pycache
 pylock
@@ -832,7 +830,9 @@ recoveryportal
 recvmesg
 reflow
 regen
+reginfo
 relocatedlzssasset
+relocator
 renderable
 rendermode
 rendertile
@@ -895,6 +895,7 @@ savenew
 saveparam
 savepull
 sbclaude
+sbss
 scaledeuler
 scaledglyph
 scaledsprite
@@ -935,6 +936,7 @@ scrollingmesh
 scrollingquadpair
 scrollingtrackcreate
 scrollingtrackeffect
+sdata
 segmentcollision
 segmentgrid
 selectionpanel

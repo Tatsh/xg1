@@ -2,3 +2,4 @@
 *.lock binary
 /.github/workflows/actions.lock text diff merge
 /.yarn/**/*.cjs binary
+/libdragon/data/** linguist-generated
