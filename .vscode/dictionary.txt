@@ -100,6 +100,7 @@ bracketsubtree
 busparam
 busses
 bytewideformat
+bzero
 cartridgemonitor
 cartridgetransferinit
 cartrominit

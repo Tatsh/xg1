@@ -35,6 +35,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [guPositionF](src/common/libultra/drafts/gu/positionf.c)                              | `0x8007e0c0` | 100.00%             | 432            | 432            | Yes         |
 | [guRotateRPYF](src/common/libultra/drafts/gu/rotaterpyf.c)                            | `0x8007dbb0` | 98.92%              | 332            | 332            | No          |
 | [bcopy](src/common/libultra/drafts/libc/bcopy.c)                                      | `0x80091a10` | 33.65%              | 772            | 808            | No          |
+| [bzero](src/common/libultra/drafts/libc/bzero.c)                                      | `0x80091d20` | -25.90%             | 156            | 180            | No          |
 | [InterpolateTrackAmbientColorAtPosition](src/n64/drafts/ambientcolor.c)               | `0x800a1d9c` | 99.86%              | 1116           | 1116           | No          |
 | [RenderAnimatedDirectionalTexturedQuad](src/n64/drafts/animateddirectionalquad.c)     | `0x800f8390` | 100.00%             | 656            | 656            | Yes         |
 | [CreateSceneAnimationBoundObject](src/n64/drafts/animationbound.c)                    | `0x800f8770` | 99.34%              | 728            | 728            | No          |
@@ -67,7 +68,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CreateDeployableBeamEmitter](src/n64/drafts/beamemittercreate.c)                     | `0x800b5e4c` | 93.86%              | 456            | 452            | No          |
 | [RenderDeployableBeamEmitter](src/n64/drafts/beamemitterrender.c)                     | `0x800b5650` | 98.84%              | 2044           | 2036           | No          |
 | [UnpackBootPayloadAndExecute](src/n64/drafts/bootunpack.c)                            | `0x8004b498` | 93.27%              | 428            | 428            | No          |
-| [InstallCartridgeMonitorExceptionVectors](src/n64/drafts/monitorvectors.c)            | `0x800761f8` | 37.91%              | 172            | 180            | No          |
 | [DrawBottomRightDiagonalScreenWipe](src/n64/drafts/bottomrightwipe.c)                 | `0x800d8348` | 88.79%              | 792            | 792            | No          |
 | [RenderTournamentBracketBackgroundModel](src/n64/drafts/bracketbackground.c)          | `0x800f42e4` | 99.93%              | 1148           | 1148           | No          |
 | [DrawTournamentBracketMatchBox](src/n64/drafts/bracketmatch.c)                        | `0x800f37a0` | 96.36%              | 1248           | 1244           | No          |
@@ -169,6 +169,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRaceModeSelectionMenu](src/n64/drafts/modeselection.c)                         | `0x800dd368` | 96.65%              | 1784           | 1756           | No          |
 | [ReadCartridgeMonitorStream](src/n64/drafts/monitorstreamread.c)                      | `0x80075f88` | 97.96%              | 196            | 196            | No          |
 | [WriteCartridgeMonitorStream](src/n64/drafts/monitorstreamwrite.c)                    | `0x8007604c` | 98.00%              | 200            | 200            | No          |
+| [InstallCartridgeMonitorExceptionVectors](src/n64/drafts/monitorvectors.c)            | `0x800761f8` | 37.91%              | 172            | 180            | No          |
 | [UpdateMusicPlaybackAndFade](src/n64/drafts/musicplayback.c)                          | `0x800592e8` | 99.94%              | 668            | 668            | No          |
 | [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                      | `0x800be51c` | 82.50%              | 1536           | 1548           | No          |
 | [RenderOrderedSceneAnimationSlots](src/n64/drafts/orderedanimation.c)                 | `0x800fb15c` | 97.00%              | 1292           | 1276           | No          |
