@@ -1268,3 +1268,7 @@ PROVIDE(g_nVehicleSelectionControlsHintTicks = 0x8017aa30);
 PROVIDE(g_nVehicleSelectionLayoutHintTicks = 0x8017aa34);
 PROVIDE(g_nVehicleSelectionUnusedPanelOpacity = 0x8017aa44);
 PROVIDE(g_nVehicleSelectionPlayerCount = 0x8017aa38);
+PROVIDE(g_adRacerControlInputs = 0x80177248);
+PROVIDE(g_nFrontendInputUpdateCount = 0x800961a4);
+PROVIDE(g_adFrontendControllerInputs = 0x8016a470);
+PROVIDE(g_abPakFileManagerRequests = 0x800961a0);

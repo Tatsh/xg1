@@ -1,4 +1,4 @@
-#include "n64/drafts/menuinput.h"
+#include "n64/menuinput.h"
 
 #include "n64/drafts/followcamera.h"
 #include "n64/drafts/pakdispatcher.h"
@@ -9,25 +9,25 @@
 void UpdateMenuControllerInput(void) {
     u32 port;
     MenuControllerInput *input;
-    OSContPad *pad;
     s32 magnitude;
 
     for (port = 0; port < MAXCONTROLLERS; port++) {
         input = &g_adFrontendControllerInputs[port];
-        pad = &g_adRacerControlInputs[port];
-        if (pad->error) {
+        if (g_adRacerControlInputs[port].error) {
             input->connected = 0;
             input->heldButtons = 0;
             input->stickX = 0;
             input->stickY = 0;
         } else {
             input->connected = 1;
-            input->heldButtons = pad->button;
-            input->stickY = -(s32)pad->stickY * MENU_INPUT_STICK_SCALE / MENU_INPUT_STICK_DIVISOR;
+            input->heldButtons = g_adRacerControlInputs[port].button;
+            input->stickY = -(s32)g_adRacerControlInputs[port].stickY * MENU_INPUT_STICK_SCALE /
+                            MENU_INPUT_STICK_DIVISOR;
             if (MENU_INPUT_ABS(input->stickY) < MENU_INPUT_STICK_DEAD_ZONE) {
                 input->stickY = 0;
             }
-            input->stickX = (s32)pad->stickX * MENU_INPUT_STICK_SCALE / MENU_INPUT_STICK_DIVISOR;
+            input->stickX = (s32)g_adRacerControlInputs[port].stickX * MENU_INPUT_STICK_SCALE /
+                            MENU_INPUT_STICK_DIVISOR;
             if (MENU_INPUT_ABS(input->stickX) < MENU_INPUT_STICK_DEAD_ZONE) {
                 input->stickX = 0;
             }

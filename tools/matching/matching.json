@@ -1296,6 +1296,9 @@
     "SkipTransientMessageCleanup": "0x80060b1c",
     "SkipTransientMessageInitialization": "0x80060b14"
   },
+  "src/n64/menuinput.c": {
+    "UpdateMenuControllerInput": "0x8005e95c"
+  },
   "src/n64/menuoverlay.c": {
     "DrawMenuBackgroundOverlayTexture": "0x800f1af8"
   },

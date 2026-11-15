@@ -1,9 +1,9 @@
 #include "n64/drafts/framebuffertiles.h"
-#include "n64/drafts/menuinput.h"
 #include "n64/drafts/pakdispatcher.h"
 #include "n64/drafts/raceworker.h"
 #include "n64/graphicsmemory.h"
 #include "n64/libultra/include/gu.h"
+#include "n64/menuinput.h"
 #include "n64/menuworker.h"
 #include "n64/sound.h"
 

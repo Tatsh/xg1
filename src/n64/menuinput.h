@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_MENUINPUT_H
-#define XG1_N64_DRAFTS_MENUINPUT_H
+#ifndef XG1_N64_MENUINPUT_H
+#define XG1_N64_MENUINPUT_H
 
 #include "n64/menu.h"
 
