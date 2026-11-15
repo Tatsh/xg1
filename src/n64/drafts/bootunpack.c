@@ -38,11 +38,11 @@ void UnpackBootPayloadAndExecute(void) {
     s32 historyPosition;
     s32 flags;
     s32 i;
+    s32 copied;
     s32 length;
     s32 offset;
     s32 clearCount;
     u8 value;
-    u8 second;
 
     do {
     } while (*status & BOOT_SI_BUSY_MASK);
@@ -61,36 +61,35 @@ void UnpackBootPayloadAndExecute(void) {
     output = (u8 *)StartGameRuntime;
     header = (u32 *)(g_abBootPackedImageStage + BOOT_HEADER_OFFSET);
     packed = (u8 *)header + (header[BOOT_HEADER_PACKED_OFFSET_WORD] - BOOT_HEADER_OFFSET);
-    clearCount = BOOT_HISTORY_SIZE - BOOT_HISTORY_LOOKAHEAD - 1;
-    clearCursor = &history[clearCount];
-    do {
-        *clearCursor = 0;
-        clearCount--;
-        clearCursor--;
-    } while (clearCount >= 0);
+    clearCursor = &history[BOOT_HISTORY_SIZE - BOOT_HISTORY_LOOKAHEAD - 1];
+    for (clearCount = BOOT_HISTORY_SIZE - BOOT_HISTORY_LOOKAHEAD - 1; clearCount >= 0;
+         clearCount--) {
+        *clearCursor-- = 0;
+    }
     remaining = header[BOOT_HEADER_UNPACKED_SIZE_WORD];
     flags = 0;
     historyPosition = BOOT_HISTORY_SIZE - BOOT_HISTORY_LOOKAHEAD;
     while (remaining > 0) {
         flags >>= 1;
         if (!(flags & BOOT_FLAG_RELOAD_BIT)) {
-            flags = *packed++ | BOOT_FLAG_RELOAD_HIGH;
+            value = *packed++;
+            flags = value | BOOT_FLAG_RELOAD_HIGH;
         }
         if (flags & BOOT_FLAG_LITERAL_BIT) {
             value = *packed++;
-            history[historyPosition] = value;
-            historyPosition = (historyPosition + 1) & BOOT_HISTORY_MASK;
+            history[historyPosition++] = value;
+            historyPosition &= BOOT_HISTORY_MASK;
             remaining--;
             *output++ = value;
         } else {
             offset = *packed++;
-            second = *packed++;
-            offset |= (second & BOOT_OFFSET_HIGH_MASK) << BOOT_OFFSET_HIGH_SHIFT;
-            length = (second & BOOT_LENGTH_MASK) + BOOT_LENGTH_BIAS;
-            for (i = 0; i <= length; i++) {
-                value = history[(offset + i) & BOOT_HISTORY_MASK];
-                history[historyPosition] = value;
-                historyPosition = (historyPosition + 1) & BOOT_HISTORY_MASK;
+            length = *packed++;
+            offset |= (length & BOOT_OFFSET_HIGH_MASK) << BOOT_OFFSET_HIGH_SHIFT;
+            length = (length & BOOT_LENGTH_MASK) + BOOT_LENGTH_BIAS;
+            for (copied = 0; copied <= length; copied++) {
+                value = history[(offset + copied) & BOOT_HISTORY_MASK];
+                history[historyPosition++] = value;
+                historyPosition &= BOOT_HISTORY_MASK;
                 remaining--;
                 *output++ = value;
             }
