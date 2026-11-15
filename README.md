@@ -13,7 +13,6 @@ byte against the decompressed USA ROM.
 | `src/n64/drafts/`      | Partial Nintendo 64 game reconstructions        |
 | `src/common/libultra/` | Portable SDK code and headers                   |
 | `src/n64/libultra/`    | Nintendo 64 SDK code and hardware headers       |
-| `asm/us/`              | Original assembly and unconverted data          |
 | `cmake/`               | Cross toolchains and build modules              |
 | `tools/common/`        | Shared host-tool code                           |
 | `tools/splat/`         | ROM splitting configuration and symbol maps     |
@@ -68,6 +67,7 @@ After changing compiler paths, run `C/C++: Reset IntelliSense Database` and relo
 GCC 2.7.2 reproduces recovered XG1 game routines exactly. The default assembler is binutils 2.6;
 selected R4300 units use binutils 2.9.5. The installer provides both under `.wiswa-ci/toolchains/`.
 See [compiler identification](docs/compiler.md) for evidence, flags, pinned downloads, and limitations.
+See the [assembly audit](docs/assembly.md) for each retained assembly source and its reason.
 
 `tools/setup-sn64.sh` installs pinned SN Systems GCC, ASN64, and object-conversion tools.
 The weapon displacement helper and float-to-RSP matrix packer match with SN build `0001` and
