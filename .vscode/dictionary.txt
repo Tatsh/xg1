@@ -1203,6 +1203,7 @@ wideracehud
 widestring
 windcallback
 wiswa
+workheapreset
 worktrees
 writable
 writeback

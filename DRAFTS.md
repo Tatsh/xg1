@@ -336,6 +336,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CreateIntermittentTrackFlash](src/n64/drafts/trackflashcreate.c)                     | `0x80100920` | 87.71%              | 332            | 332            | No          |
 | [RenderIntermittentTrackFlash](src/n64/drafts/trackflashrender.c)                     | `0x80100c4c` | 100.00%             | 856            | 856            | Yes         |
 | [InterpolateTrackFogAtCamera](src/n64/drafts/trackfog.c)                              | `0x800a2244` | 99.78%              | 1092           | 1092           | No          |
+| [ResetWorkHeap](src/n64/drafts/workheapreset.c)                                       | `0x8004d344` | 39.50%              | 40             | 40             | No          |
 | [InitializeTrackInfluenceLinkPool](src/n64/drafts/trackinfluencelink.c)               | `0x800a13b0` | 100.00%             | 56             | 56             | Yes         |
 | [HandleTrackSelectionItem](src/n64/drafts/trackitem.c)                                | `0x800e1bfc` | 99.97%              | 1264           | 1264           | No          |
 | [IntegrateRacerTrackConstrainedMotion](src/n64/drafts/trackmotion.c)                  | `0x800ac38c` | 99.83%              | 2060           | 2060           | No          |

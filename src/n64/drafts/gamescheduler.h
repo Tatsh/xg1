@@ -103,7 +103,9 @@ extern s32 g_nExportScreenshotMessage;
 
 /** @ghidraAddress USA: 0x800662e0 */
 void InitializeDefaultGameSettings(void);
-/** @ghidraAddress USA: 0x8004d344 */
+/** Reset the work-heap cursor to its saved base, or the default heap before one is saved.
+ * @ghidraAddress USA: 0x8004d344
+ */
 void ResetWorkHeap(void);
 /** @ghidraAddress USA: 0x80058890 */
 void InitializeGameAudioRuntime(void);

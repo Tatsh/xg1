@@ -418,6 +418,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   trackcollisiongeometry.c
   trackcategory.c
   trackinfluencelink.c
+  workheapreset.c
   trackitem.c
   trackselectionupdate.c
   trackselectioninit.c
