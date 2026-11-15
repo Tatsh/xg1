@@ -1150,3 +1150,5 @@ PROVIDE(g_flShockwaveMaximumDamage = 0x8009C7D0);
 PROVIDE(g_nBootImageCopyBytes = 0x2DFE0);
 PROVIDE(g_abBootPackedImageStage = 0x8024B8A0);
 PROVIDE(g_abRomDmaAlignmentBuffer = 0x801579C0);
+PROVIDE(g_pTrackInfluenceLinkFreeHead = 0x80106DC8);
+PROVIDE(g_adTrackInfluenceLinks = 0x80177768);
