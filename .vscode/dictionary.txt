@@ -456,6 +456,7 @@ menufade
 menuhooks
 menuinput
 menuinsert
+menulocalizationload
 menunavigation
 menuoverlay
 menupanel
