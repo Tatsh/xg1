@@ -8,7 +8,8 @@
 enum {
     SPATIAL_SOUND_LISTENERS = 4, /*!< Maximum camera/listener slots before the next sound array. */
     SPATIAL_SOUND_BANKS = 2,     /*!< Alternating snapshots per listener. */
-    SPATIAL_SOUND_LAYOUTS = 7    /*!< Screen arrangements represented in the pan-offset table. */
+    SPATIAL_SOUND_LAYOUTS = 7,   /*!< Screen arrangements represented in the pan-offset table. */
+    SPATIAL_SOUND_NEAREST_LISTENER = -1 /*!< Select the closest active listener. */
 };
 
 /** One complete 60-byte camera/listener snapshot, copied before the active bank changes. */

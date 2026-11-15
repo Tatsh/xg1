@@ -353,6 +353,7 @@ xg1_add_sn64_sources(xg1_n64_drafts
   pathweightcompare.c
   racerphysics.c
   racerspatialsound.c
+  racerspatialparameters.c
   racerreset.c
   racertrianglecreate.c
   racertriangleupdate.c

@@ -2,11 +2,7 @@
 #include "n64/sound.h"
 #include "n64/spatialsound.h"
 
-enum {
-    RACER_SPATIAL_SOUND_DEFAULT_PAN = 64,
-    RACER_SPATIAL_SOUND_DEFAULT_EFFECTS_MIX = 0,
-    RACER_SPATIAL_SOUND_ALL_LISTENERS = -1
-};
+enum { RACER_SPATIAL_SOUND_DEFAULT_PAN = 64, RACER_SPATIAL_SOUND_DEFAULT_EFFECTS_MIX = 0 };
 
 #define RACER_SPATIAL_SOUND_DEFAULT_PITCH 1.0f
 
@@ -23,7 +19,7 @@ void PlayRacerSpatialSoundWithParameters(RacerPhysicsStateCandidate *racer, s32 
     f32 velocityY;
     f32 velocityZ;
 
-    listenerIndex = racer->finishState ? RACER_SPATIAL_SOUND_ALL_LISTENERS : racer->soundRacerIndex;
+    listenerIndex = racer->finishState ? SPATIAL_SOUND_NEAREST_LISTENER : racer->soundRacerIndex;
     x = racer->position[0];
     y = racer->position[1];
     z = racer->position[2];

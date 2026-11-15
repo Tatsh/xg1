@@ -1,0 +1,20 @@
+#include "n64/drafts/weaponcontrols.h"
+#include "n64/spatialsound.h"
+
+s32 CalculateRacerSpatialSoundParameters(
+    RacerPhysicsStateCandidate *racer, f32 *pitch, s32 *volume, s32 *pan, s32 *effectsMix) {
+    s32 listenerIndex;
+
+    listenerIndex = racer->finishState ? SPATIAL_SOUND_NEAREST_LISTENER : racer->soundRacerIndex;
+    return CalculateSpatialSoundParameters(racer->position[0],
+                                           racer->position[1],
+                                           racer->position[2],
+                                           racer->frameDisplacement[0],
+                                           racer->frameDisplacement[1],
+                                           racer->frameDisplacement[2],
+                                           pitch,
+                                           volume,
+                                           pan,
+                                           effectsMix,
+                                           listenerIndex);
+}

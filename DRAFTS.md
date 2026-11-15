@@ -239,6 +239,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [InitializeRacerRaceState](src/n64/drafts/racerreset.c)                               | `0x8004ee58` | 90.21%              | 1600           | 1576           | No          |
 | [RenderRacerProjectedShadow](src/n64/drafts/racershadow.c)                            | `0x800d4174` | 95.92%              | 2036           | 2016           | No          |
 | [PlayRacerSpatialSoundWithParameters](src/n64/drafts/racerspatialsound.c)             | `0x8005a6a0` | 98.16%              | 196            | 196            | No          |
+| [CalculateRacerSpatialSoundParameters](src/n64/drafts/racerspatialparameters.c)       | `0x8005a5c0` | 51.77%              | 124            | 104            | No          |
 | [CreateRacerTriangleParticlePool](src/n64/drafts/racertrianglecreate.c)               | `0x80100fa8` | 93.64%              | 396            | 400            | No          |
 | [EmitRacerTriangleParticle](src/n64/drafts/racertriangleemit.c)                       | `0x80101704` | 90.56%              | 432            | 444            | No          |
 | [UpdateRacerTriangleParticles](src/n64/drafts/racertriangleupdate.c)                  | `0x80101134` | 87.08%              | 356            | 360            | No          |
