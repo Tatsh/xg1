@@ -1,9 +1,10 @@
 #ifndef XG1_RACERAI_DRAFT_H
 #define XG1_RACERAI_DRAFT_H
 
-#include "levelresources.h"
+#include "n64/drafts/levelresources.h"
+#include "n64/drafts/weaponrender_types.h"
 #include "n64/savedpathframe.h"
-#include "weaponrender_types.h"
+#include "n64/trackpath.h"
 
 /** Race difficulty selector consumed by AI decisions.
  * @ghidraAddress USA: 0x80167c18
@@ -56,10 +57,6 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
                           RacerPhysicsStateCandidate *racer,
                           const RacerPhysicsInputMapping *mapping);
 
-/** Exact terminal link value; the same high bit also marks encoded next-node links. */
-#define PATH_LINK_END 0x8000
-/** Low bits selecting a node from an encoded link. */
-#define PATH_LINK_INDEX_MASK 0x7fff
 /**
  * Select the following path node, including encoded links and terminal records.
  * @param nodes Readable node array; the argument expression must not modify state.

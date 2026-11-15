@@ -25,6 +25,7 @@ add_library(xg1_n64 STATIC
   lzss.c
   matrix.c
   matrixtranslate.c
+  pathnode.c
   memory.c
   menu.c
   resourceinit.c

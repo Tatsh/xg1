@@ -1283,6 +1283,10 @@
   "src/n64/pathframe.c": {
     "InterpolateTrackPathProbeFrame": "0x800a5760"
   },
+  "src/n64/pathnode.c": {
+    "GetNextTrackPathNode": "0x800a5484",
+    "GetPreviousTrackPathNode": "0x800a5440"
+  },
   "src/n64/pathselect.c": {
     "SelectNearestTrackProbeBranch": "0x800a6228"
   },

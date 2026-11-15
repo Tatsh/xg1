@@ -1,8 +1,9 @@
 #ifndef XG1_N64_RECOVERYPORTAL_H
 #define XG1_N64_RECOVERYPORTAL_H
 
-#include "camera.h"
-#include "portal.h"
+#include "n64/camera.h"
+#include "n64/portal.h"
+#include "n64/trackpath.h"
 
 /** Incomplete racer-portal view of a combat pool slot with a 0x270-byte stride. */
 typedef struct RacerPortalEndpointPrefix RacerPortalEndpointPrefix;
@@ -62,15 +63,6 @@ void CreateRacerRecoveryPortalPair(struct RacerPhysicsStateCandidate *racer);
  * @ghidraAddress USA: 0x800b4afc
  */
 void *AllocateCombatEffectSlot(s32 kind);
-
-/**
- * Resolve a successor using the current and following node link encodings.
- * @param nodes Readable path-node table with a following record when the current link permits it.
- * @param node Current valid node index.
- * @return Successor index, or -1 when the current link is the terminal sentinel.
- * @ghidraAddress USA: 0x800a5484
- */
-s32 GetNextTrackPathNode(TrackPathNodeCandidate *nodes, s32 node);
 
 /**
  * Update racer endpoint prediction and then advance common portal transit.

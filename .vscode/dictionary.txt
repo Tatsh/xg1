@@ -616,6 +616,7 @@ paletted
 palettedrectangle
 pathclassify
 pathframe
+pathnode
 pathprobeahead
 pathresolve
 pathselect

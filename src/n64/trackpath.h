@@ -3,6 +3,13 @@
 
 #include "ultratypes.h"
 
+/** Path-link encoding and sentinel values. */
+enum {
+    PATH_NODE_MISSING = -1,       /*!< No predecessor or successor node. */
+    PATH_LINK_END = 0x8000,       /*!< Exact terminal link or encoded-link marker bit. */
+    PATH_LINK_INDEX_MASK = 0x7fff /*!< Node index encoded below the marker bit. */
+};
+
 /**
  * N64 path node of 28 bytes used by frame interpolation and branch traversal.
  * Natural N64 alignment is four bytes.
@@ -19,6 +26,22 @@ typedef struct {
     u8 negativeSideWidth; /*!< Packed width decoded into the negative-side corridor bound. */
     u8 positiveSideWidth; /*!< Packed width decoded into the positive-side corridor bound. */
 } TrackPathNodeCandidate;
+
+/** Resolve the preceding node from the previous record's link.
+ * @param nodes Readable node table containing a record before the current index.
+ * @param node Current valid node index.
+ * @return Previous index, encoded alternate index, or PATH_NODE_MISSING.
+ * @ghidraAddress USA: 0x800a5440
+ */
+s32 GetPreviousTrackPathNode(TrackPathNodeCandidate *nodes, s32 node);
+
+/** Resolve the next node from the current and following records' links.
+ * @param nodes Readable node table containing a following record for nonterminal links.
+ * @param node Current valid node index.
+ * @return Next index, encoded alternate index, or PATH_NODE_MISSING.
+ * @ghidraAddress USA: 0x800a5484
+ */
+s32 GetNextTrackPathNode(TrackPathNodeCandidate *nodes, s32 node);
 
 /**
  * Complete N64 path frame probe of 164 bytes with two alternative branch samples.
