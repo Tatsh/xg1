@@ -324,6 +324,9 @@
   "src/n64/guidedprojectilerender.c": {
     "RenderTrackGuidedAreaProjectile": "0x800feaa4"
   },
+  "src/n64/guidedprojectilesound.c": {
+    "HandleTrackGuidedProjectileSound": "0x8005aa34"
+  },
   "src/n64/healthgauge.c": {
     "DrawRacerHealthGauge": "0x800bc00c"
   },

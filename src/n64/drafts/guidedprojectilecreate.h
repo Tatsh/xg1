@@ -25,24 +25,6 @@ extern const f64 g_dGuidedProjectileLaunchForwardDistance;
 extern const f32 g_flGuidedProjectileLaunchPositionWeight;
 
 /**
- * Forward projectile position and velocity to the shared spatial sound lifecycle service.
- * A zero payload supplies null position and velocity pointers. The listener selector is
- * minus one and the final two control arguments are zero.
- * @param event Sound slot lifecycle event forwarded unchanged.
- * @param slot Sound slot forwarded unchanged.
- * @param userData1 Zero or a complete projectile-slot pointer encoded as a 32-bit payload.
- * @param userData2 Unused second callback payload.
- * @return Result forwarded from the shared spatial lifecycle service; dispatcher ignores it.
- * @pre A nonzero payload provides readable position at 0x248 and velocity at 0x1c0 for the
- * lifecycle service. Slot and spatial sound state satisfy the service's requirements.
- * @ghidraAddress USA: 0x8005aa34
- */
-s32 HandleTrackGuidedProjectileSound(s32 event,
-                                     SoundEffectSlot *slot,
-                                     u32 userData1,
-                                     u32 userData2);
-
-/**
  * Allocate and initialise a track-guided area projectile and its six-sample trail.
  * Request the racer's current weapon pool kind. Allocation failure returns without further
  * reads or writes. Copy chassis endpoint zero and the complete path probe, retain owner,

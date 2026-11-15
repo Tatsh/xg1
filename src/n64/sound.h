@@ -34,6 +34,21 @@ void RequestMusicTrack(s32 index);
 typedef struct SoundEffectSlot SoundEffectSlot;
 typedef s32 SoundEffectSlotCallback(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2);
 
+/** Forward a guided projectile's position and velocity to the spatial sound lifecycle service.
+ * A zero payload supplies null vectors; the nearest listener is selected.
+ * @param event Sound slot lifecycle event forwarded unchanged.
+ * @param slot Sound slot forwarded unchanged.
+ * @param userData1 Zero or a projectile-slot pointer encoded as a 32-bit payload.
+ * @param userData2 Unused second callback payload.
+ * @return Result forwarded from the shared spatial lifecycle service.
+ * @pre A nonzero payload provides readable position and velocity vectors.
+ * @ghidraAddress USA: 0x8005aa34
+ */
+s32 HandleTrackGuidedProjectileSound(s32 event,
+                                     SoundEffectSlot *slot,
+                                     u32 userData1,
+                                     u32 userData2);
+
 /** Gain used when a positional sound decays after a successful spatial update.
  * @ghidraAddress USA: 0x8004bdd8
  */

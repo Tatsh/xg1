@@ -325,6 +325,7 @@ graphicstasksubmit
 guidedformationcreate
 guidedprojectilecreate
 guidedprojectilerender
+guidedprojectilesound
 guidedprojectileupdate
 handlemetamsg
 handoff

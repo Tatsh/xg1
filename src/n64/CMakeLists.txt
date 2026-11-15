@@ -15,6 +15,7 @@ add_library(xg1_n64 STATIC
   gameoptionsrender.c
   gamesave.c
   graphicsmemory.c
+  guidedprojectilesound.c
   hooks.c
   hudvertex.c
   hudweaponenergy.c
