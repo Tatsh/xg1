@@ -478,9 +478,9 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                             scanAlpha);
             gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewScanPlanes);
             gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
+            guTranslate(&scanTranslation, 0, 0, opacity / 2);
             scanPool = g_pMenuGraphicsFrame;
             scanMatrix = &scanPool->matrices[scanPool->matrixCount++];
-            guTranslate(&scanTranslation, 0, 0, opacity / 2);
             scanRoll = -PREVIEW_SCAN_QUARTER_TURN;
             goto drawLastTransitionScan;
         case PREVIEW_SCAN_POSITIVE_ROTATION:
