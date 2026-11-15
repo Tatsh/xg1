@@ -282,6 +282,7 @@ xg1_add_sn64_sources(xg1_n64
   spinningmesh.c
   playlistinit.c
   chaseformationinit.c
+  chaseformationdetach.c
   litparticleupdate.c
   menuworker.c
   splitscreen.c

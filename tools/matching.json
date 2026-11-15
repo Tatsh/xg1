@@ -166,6 +166,9 @@
   "src/n64/bracketscreen.c": {
     "RenderTournamentBracketScreen": "0x800f40c4"
   },
+  "src/n64/chaseformationdetach.c": {
+    "DetachChaseFormationFromTrackSurface": "0x800ab898"
+  },
   "src/n64/chaseformationinit.c": {
     "InitializeSixRacerChaseFormation": "0x800ab2c8"
   },

@@ -104,6 +104,7 @@ centeredviewportmessage
 centiseconds
 cflags
 chaseformation
+chaseformationdetach
 chaseformationinit
 cheatlabel
 chnl

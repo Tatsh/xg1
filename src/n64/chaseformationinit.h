@@ -70,4 +70,12 @@ void InitializeRacerAheadAlongTrackPath(struct RacerPhysicsStateCandidate *refer
  */
 void InitializeSixRacerChaseFormation(struct SixRacerChaseFormationState *state);
 
+/**
+ * Offset each active chase racer away from the track surface.
+ * @param state Readable formation with valid racer pointers for every active member.
+ * @pre The member count fits the six-member array.
+ * @ghidraAddress USA: 0x800ab898
+ */
+void DetachChaseFormationFromTrackSurface(struct SixRacerChaseFormationState *state);
+
 #endif
