@@ -840,6 +840,7 @@ sceneemitter
 sceneemitterload
 sceneemitterupdate
 scenehooks
+sceneobjectallocate
 sceneobjectload
 sceneplaylist
 sceneplaylistrelease

@@ -1,7 +1,18 @@
 #ifndef XG1_N64_SCENEALLOCATION_H
 #define XG1_N64_SCENEALLOCATION_H
 
+#include "n64/libultra/include/gbi.h"
 #include "n64/scene.h"
+
+/** Shared 36-byte rendering prefix of allocated ordinary scene objects.
+ * Subtype storage follows this prefix; callers must use their subtype's allocation size.
+ */
+typedef struct {
+    SceneObject scene;     /*!< Update and render callbacks with scene-list linkage. */
+    f32 position[3];       /*!< World-space position used by scene visibility tests. */
+    Gfx *displayListStart; /*!< First display-list command emitted for the object. */
+    u32 renderFlags;       /*!< Visibility and deferred-render flags. */
+} SceneObjectRenderablePrefix;
 
 /**
  * Allocate scene storage and append it to the scene list unless detached allocation is active.

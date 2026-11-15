@@ -1413,6 +1413,9 @@
     "SkipWeaponFormationControllerRendering": "0x800c4dc4",
     "UpdateReusableLensFlarePoolNoOp": "0x80100818"
   },
+  "src/n64/sceneobjectallocate.c": {
+    "AllocateSceneObject": "0x8009fbb8"
+  },
   "src/n64/sceneplaylist.c": {
     "StopScenePlaylistSounds": "0x800da6bc"
   },
