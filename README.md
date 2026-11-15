@@ -102,6 +102,20 @@ cmake --preset n64-us
 cmake --build --preset n64-us
 ```
 
+With the original USA ROM supplied, the `rom` target assembles a cartridge at retail addresses:
+
+```shell
+cmake --preset n64-us -DXG1_ROM=/path/to/original.z64
+cmake --build --preset n64-us --target rom
+```
+
+`tools/assemble-rom.cpp` starts from the retail code image, clears every inventoried routine, and
+places each routine from its compiled object with its relocations resolved. Routines without C
+remain cleared. It then compresses the first code region with LZSS and the second with LZHUF into
+their retail positions and writes `build/n64-us/xg1-us.z64`. `build/n64-us/xg1-us-report.txt`
+lists every routine as matching, differing, too large for its retail range, or unresolved, and
+the tool prints the share of code bytes and image bytes that equal retail.
+
 To build a runnable USA test cartridge, provide the original 8 MiB ROM and the libdragon
 cross-toolchain location:
 

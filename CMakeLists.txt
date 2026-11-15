@@ -90,5 +90,29 @@ if(XG1_ROM)
       COMMENT "Building the Extreme-G cartridge"
       VERBATIM)
     add_custom_target(rom ALL DEPENDS "${XG1_TEST_ROM}")
+  elseif(CMAKE_CROSSCOMPILING)
+    # Each routine's object is placed at its retail address, and both code regions are compressed
+    # again into their retail positions. The report lists every routine that differs.
+    set(XG1_ASSEMBLE_ROM_TOOL "${CMAKE_BINARY_DIR}/xg1-assemble-rom")
+    add_custom_command(
+      OUTPUT "${XG1_ASSEMBLE_ROM_TOOL}"
+      COMMAND "${XG1_HOST_CXX}" -std=c++17 -O2 "-I${PROJECT_SOURCE_DIR}/tools"
+              "${PROJECT_SOURCE_DIR}/tools/assemble-rom.cpp" -o "${XG1_ASSEMBLE_ROM_TOOL}"
+      DEPENDS "${PROJECT_SOURCE_DIR}/tools/assemble-rom.cpp"
+              "${PROJECT_SOURCE_DIR}/tools/xg1codec.h"
+      COMMENT "Building the native ROM assembler"
+      VERBATIM)
+    get_property(libraries GLOBAL PROPERTY XG1_LIBRARIES)
+    file(GLOB manifests CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/tools/matching/*")
+    set(XG1_MATCHING_ROM "${CMAKE_BINARY_DIR}/xg1-us.z64")
+    add_custom_command(
+      OUTPUT "${XG1_MATCHING_ROM}" "${CMAKE_BINARY_DIR}/xg1-us-report.txt"
+      COMMAND "${XG1_ASSEMBLE_ROM_TOOL}" "${XG1_ROM}" "${CMAKE_BINARY_DIR}"
+              "${PROJECT_SOURCE_DIR}/tools/matching" "${XG1_MATCHING_ROM}"
+              "${CMAKE_BINARY_DIR}/xg1-us-report.txt"
+      DEPENDS "${XG1_ASSEMBLE_ROM_TOOL}" "${XG1_ROM}" ${libraries} ${manifests}
+      COMMENT "Assembling the Extreme-G cartridge at retail addresses"
+      VERBATIM)
+    add_custom_target(rom DEPENDS "${XG1_MATCHING_ROM}")
   endif()
 endif()

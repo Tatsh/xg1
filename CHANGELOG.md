@@ -4,6 +4,8 @@
 
 ### Added
 
+- `rom` target for the `n64-us` preset that assembles a cartridge at retail addresses from the
+  compiled routines and reports how many code bytes match retail.
 - `n64-us-libdragon` preset that builds a runnable 16 MiB USA cartridge from the reconstructed C
   and assembly, linked by symbol with libdragon GCC, with a native ROM unpacker and packer.
 - Audio sample DMA cache draft with sorted lookup, recycled transfers, and verified PI request
