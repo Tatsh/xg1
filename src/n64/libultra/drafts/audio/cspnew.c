@@ -34,11 +34,10 @@ void alCSPNew(ALCSPlayer *player, ALSeqpConfig *config) {
 
     voices = alHeapDBAlloc(0, 0, heap, config->maxVoices, sizeof(ALSequenceVoice));
     player->freeVoices = 0;
-    voice = voices;
     for (index = 0; index < config->maxVoices; index++) {
+        voice = &voices[index];
         voice->next = player->freeVoices;
         player->freeVoices = voice;
-        voice++;
     }
     player->activeVoiceHead = 0;
     player->activeVoiceTail = 0;

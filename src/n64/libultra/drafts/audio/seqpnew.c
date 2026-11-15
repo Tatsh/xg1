@@ -13,7 +13,7 @@ void alSeqpNew(ALSeqPlayer *player, ALSeqpConfig *config) {
     ALHeap *heap = config->heap;
     s32 index;
 
-    player->currentMicroseconds = 0;
+    player->bank = 0;
     player->sequence = 0;
     player->synthesizer = g_pAudioDriver;
     player->channelMask = SEQP_INITIAL_CHANNEL_MASK;
@@ -23,7 +23,7 @@ void alSeqpNew(ALSeqPlayer *player, ALSeqpConfig *config) {
     player->volume = SEQP_INITIAL_VOLUME;
     player->debugFlags = config->debugFlags;
     player->frameMicroseconds = SEQP_FRAME_MICROSECONDS;
-    player->bank = 0;
+    player->currentMicroseconds = 0;
     player->initOscillator = config->initOsc;
     player->updateOscillator = config->updateOsc;
     player->stopOscillator = config->stopOsc;
@@ -38,11 +38,10 @@ void alSeqpNew(ALSeqPlayer *player, ALSeqpConfig *config) {
 
     voices = alHeapDBAlloc(0, 0, heap, config->maxVoices, sizeof(ALSequenceVoice));
     player->freeVoices = 0;
-    voice = voices;
-    for (index = 0; index < config->maxVoices; ++index) {
+    for (index = 0; index < config->maxVoices; index++) {
+        voice = &voices[index];
         voice->next = player->freeVoices;
         player->freeVoices = voice;
-        ++voice;
     }
     player->activeVoiceHead = 0;
     player->activeVoiceTail = 0;
