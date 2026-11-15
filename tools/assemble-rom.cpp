@@ -836,6 +836,17 @@ int main(int argc, char **argv) {
             }
         }
 
+        // The encoders must reproduce the retail streams from the retail image byte for byte.
+        const auto retailLzss = Xg1::compressLzss(runtime.bytes);
+        const auto retailLzhuf = Xg1::Lzhuf::compress(overlay.bytes);
+        const bool lzssExact =
+            retailLzss.size() == runtime.consumed &&
+            std::equal(retailLzss.begin(), retailLzss.end(), original.begin() + lzssStream);
+        const bool lzhufExact = retailLzhuf.size() == overlay.consumed &&
+                                std::equal(retailLzhuf.begin(),
+                                           retailLzhuf.end(),
+                                           original.begin() + overlayOffset + 4);
+
         // The cartridge: compressed regions in the original positions.
         Bytes rom = original;
         std::copy_n(image.begin(), kBootSize, rom.begin() + kBootRomOffset);
@@ -887,6 +898,10 @@ int main(int argc, char **argv) {
                   << codeBytes << " (" << 100.0 * matched / codeBytes << "%)\n"
                   << "code image bytes equal to retail: " << imageMatch << '/' << image.size()
                   << " (" << 100.0 * imageMatch / image.size() << "%)\n"
+                  << "retail LZSS stream (" << runtime.consumed << " bytes) re-encoded "
+                  << (lzssExact ? "identically" : "DIFFERENTLY") << "; retail LZHUF stream ("
+                  << overlay.consumed << " bytes) re-encoded "
+                  << (lzhufExact ? "identically" : "DIFFERENTLY") << '\n'
                   << "compressed streams " << (placedStreams ? "placed" : "too large to place")
                   << "; cartridge "
                   << (rom == original ? "IDENTICAL to retail" : "differs from retail") << '\n';
