@@ -23,7 +23,13 @@ u32 osVirtualToPhysical(void *virtualAddress);
 /** @ghidraAddress USA: 0x80089090 */
 s32 osAiSetNextBuffer(void *buffer, u32 size);
 
-/** @ghidraAddress USA: 0x8007ff50 */
+/** Translate a mapped virtual address through the R4300 TLB.
+ * Preserve EntryHi across the probe and return the physical address only when
+ * the selected even or odd entry is valid.
+ * @param virtualAddress Address to translate.
+ * @return Physical address, or 0xffffffff when no valid mapping exists.
+ * @ghidraAddress USA: 0x8007ff50
+ */
 u32 __osProbeTLB(void *virtualAddress);
 
 typedef union {

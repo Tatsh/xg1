@@ -51,6 +51,7 @@ articulatedmounts
 artworkpanel
 artworkwidget
 asic
+asid
 assetpointerrelocate
 audiodmacache
 audiodmacacheinit
@@ -388,6 +389,7 @@ lensflareproject
 lensflarerelease
 lensflarerender
 lensflareupdate
+lentry
 leodiskinit
 leointerrupt
 leoresume
@@ -419,6 +421,7 @@ localizedbanner
 localizedbannerstart
 localizedbannerupdate
 lockedtrackpassword
+lodd
 lookat
 lookatf
 lookatreflect
@@ -432,6 +435,7 @@ lowpassinit
 lpanic
 lpfilter
 lprenmi
+lprobe
 lrcp
 lredispatch
 lrestore
@@ -715,6 +719,7 @@ prenmi
 preparedtext
 presentationload
 presentationtextline
+probetlb
 proceduralbackground
 proceduralheat
 proceduralheatinit
@@ -1085,6 +1090,8 @@ textwrap
 timerintr
 timerservicesinit
 timetosamples
+tlbp
+tlbr
 tlnext
 tlut
 topbottomwipe

@@ -3,7 +3,7 @@ target_link_libraries(xg1_n64_libultra_os PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_os)
 
 if(CMAKE_CROSSCOMPILING)
-  target_sources(xg1_n64_libultra_os PRIVATE exceptasm.s)
+  target_sources(xg1_n64_libultra_os PRIVATE exceptasm.s probetlb.s)
   set_source_files_properties(
     getthreadpri.c
     PROPERTIES
