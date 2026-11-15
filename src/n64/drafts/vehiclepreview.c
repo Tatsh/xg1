@@ -381,8 +381,7 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
         switch ((u32)scanMode) {
         case PREVIEW_SCAN_REPEATING:
             firstTransitionAlpha = transitionAlpha * 2 / 3;
-            scanPool = g_pMenuGraphicsFrame;
-            scanMatrix = &scanPool->matrices[scanPool->matrixCount++];
+            scanMatrix = &g_pMenuGraphicsFrame->matrices[g_pMenuGraphicsFrame->matrixCount++];
             guTranslate(&scanTranslation,
                         0,
                         0,
