@@ -148,7 +148,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   project_point_guarded.c
   entrant_name_result.c
   racer_start_load.c
-  fading_racer_notification.c
   contacteffect_create.c
   menuentryinput.c
   menuentryinit.c

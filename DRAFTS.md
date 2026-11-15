@@ -86,7 +86,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleRacerEngineSound](src/n64/drafts/enginecallback.c)                             | `0x8005acf8` | 97.76%              | 768            | 764            | No          |
 | [HandleEntrantNameEntryResult](src/n64/drafts/entrant_name_result.c)                  | `0x8006a274` | 96.18%              | 220            | 220            | No          |
 | [RenderMenuScreenFadeOverlay](src/n64/drafts/fadeoverlay.c)                           | `0x8005f528` | 90.00%              | 404            | 400            | No          |
-| [DrawFadingRacerNotification](src/n64/drafts/fading_racer_notification.c)             | `0x800bfa0c` | 97.93%              | 232            | 232            | No          |
 | [DrawFadingRaceStatusPanel](src/n64/drafts/fadingracestatus.c)                        | `0x800bd038` | 94.83%              | 3652           | 3664           | No          |
 | [BuildFixedOrientationFromDirectionAndUp](src/n64/drafts/fixedorientation.c)          | `0x80055be8` | 86.94%              | 1236           | 1300           | No          |
 | [BuildFixedScaledEulerTransform](src/n64/drafts/fixedscaledeuler.c)                   | `0x8005de84` | 98.71%              | 464            | 464            | No          |

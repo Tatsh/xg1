@@ -71,6 +71,12 @@
       "size": 8
     }
   },
+  "src/n64/fading_racer_notification.c": {
+    ".rdata": {
+      "address": "0x8009caa0",
+      "size": 8
+    }
+  },
   "src/n64/finishranking.c": {
     ".rdata": {
       "address": "0x8009c1cc",

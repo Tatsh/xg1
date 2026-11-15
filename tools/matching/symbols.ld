@@ -1272,3 +1272,5 @@ PROVIDE(g_adRacerControlInputs = 0x80177248);
 PROVIDE(g_nFrontendInputUpdateCount = 0x800961a4);
 PROVIDE(g_adFrontendControllerInputs = 0x8016a470);
 PROVIDE(g_abPakFileManagerRequests = 0x800961a0);
+PROVIDE(g_awHudLapRecordText = 0x80175398);
+PROVIDE(g_szHudRecordTextFormat = 0x8009c9a4);
