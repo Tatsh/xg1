@@ -12,8 +12,8 @@ void InitializeRaceEntrantRoster(s32 first, s32 second, s32 third, s32 fourth) {
     }
     g_sLiveGameSave.raceSetupLocalPlayerCount = 0;
     if (first) {
-        g_sLiveGameSave.raceSetupLocalPlayerCount = 1;
-        g_sLiveGameSave.activeEntrantProfiles[0] = &g_sLiveGameSave.primaryPlayers[0];
+        count = g_sLiveGameSave.raceSetupLocalPlayerCount++;
+        g_sLiveGameSave.activeEntrantProfiles[count] = &g_sLiveGameSave.primaryPlayers[0];
     }
     if (second) {
         count = g_sLiveGameSave.raceSetupLocalPlayerCount++;

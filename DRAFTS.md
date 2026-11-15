@@ -202,7 +202,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ConfigureRaceModeAndEntrants](src/n64/drafts/raceconfiguration.c)                    | `0x80068360` | 94.74%              | 2332           | 2312           | No          |
 | [DrawRaceStartCountdown](src/n64/drafts/racecountdown.c)                              | `0x800bcd5c` | 93.31%              | 732            | 720            | No          |
 | [HandleRaceDifficultyMenuItem](src/n64/drafts/racedifficultyitem.c)                   | `0x800df418` | 97.89%              | 568            | 568            | No          |
-| [InitializeRaceEntrantRoster](src/n64/drafts/raceentrantroster.c)                     | `0x8006916c` | 98.71%              | 356            | 360            | No          |
 | [RenderRaceHudForViewportLayout](src/n64/drafts/racehud.c)                            | `0x8006dc64` | 94.47%              | 5388           | 5308           | No          |
 | [InitializeRaceSession](src/n64/drafts/raceinit.c)                                    | `0x80051c28` | 91.20%              | 2240           | 2216           | No          |
 | [PrepareRaceInterfaceTextAndCheats](src/n64/drafts/raceinterface.c)                   | `0x8005bdd0` | 98.63%              | 728            | 728            | No          |

@@ -374,6 +374,7 @@ xg1_add_sn64_sources(xg1_n64
   menuinput.c
   monitorstreamwrite.c
   ambientcolor.c
+  raceentrantroster.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

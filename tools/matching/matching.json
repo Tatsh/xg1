@@ -1543,6 +1543,9 @@
     "DecodeProgressUnlockPassword": "0x800694a8",
     "EncodeProgressUnlockPassword": "0x800692d0"
   },
+  "src/n64/raceentrantroster.c": {
+    "InitializeRaceEntrantRoster": "0x8006916c"
+  },
   "src/n64/racegraphicsbegin.c": {
     "BeginRaceGraphicsFrame": "0x8006da40"
   },

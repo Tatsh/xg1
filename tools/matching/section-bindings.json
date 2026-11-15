@@ -125,6 +125,12 @@
       "size": 20
     }
   },
+  "src/n64/raceentrantroster.c": {
+    ".rdata": {
+      "address": "0x8004c328",
+      "size": 36
+    }
+  },
   "src/n64/racemodeselectioninit.c": {
     ".rdata": {
       "address": "0x8009e1a8",
