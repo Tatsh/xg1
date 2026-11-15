@@ -366,6 +366,7 @@ intr
 inttypes
 inval
 invaldcache
+invalicache
 iwyu
 jalr
 jammesg
@@ -444,6 +445,7 @@ lpanic
 lpfilter
 lprenmi
 lprobe
+lrange
 lrcp
 lredispatch
 lrestore
@@ -1239,6 +1241,7 @@ workheapreset
 worktrees
 writable
 writeback
+writebackdcache
 xfmf
 xfml
 xldtob

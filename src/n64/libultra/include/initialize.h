@@ -52,6 +52,7 @@ u32 __osSetFpcCsr(u32 control);
  */
 void __osExceptionPreamble(void);
 /** Invalidate instruction-cache lines intersecting an address range.
+ * Ranges at least as large as the cache invalidate every indexed line.
  * @param address Start of the virtual-address range.
  * @param size Byte count; nonpositive counts perform no invalidation.
  * @pre The caller can execute cache instructions in kernel mode.

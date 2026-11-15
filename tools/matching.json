@@ -1029,6 +1029,9 @@
   "src/n64/libultra/os/invaldcache.s": {
     "osInvalDCache": "0x8007e2e0"
   },
+  "src/n64/libultra/os/invalicache.s": {
+    "osInvalICache": "0x8007e390"
+  },
   "src/n64/libultra/os/jammesg.c": {
     "osJamMesg": "0x80091890"
   },
@@ -1079,6 +1082,9 @@
   },
   "src/n64/libultra/os/virtualtophysical.c": {
     "osVirtualToPhysical": "0x8007fed0"
+  },
+  "src/n64/libultra/os/writebackdcache.s": {
+    "osWritebackDCache": "0x8007e470"
   },
   "src/n64/libultra/os/yieldthread.c": {
     "osYieldThread": "0x800915d0"

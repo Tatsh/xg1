@@ -486,7 +486,12 @@ s32 osPiStartDma(OSIoMesg *message,
  */
 void osInvalDCache(void *address, s32 size);
 
-/** @ghidraAddress USA: 0x8007e470 */
+/** Write back data-cache lines covering an address range.
+ * Ranges at least as large as the cache write back every indexed line.
+ * @param address Start of the range.
+ * @param size Number of bytes; nonpositive values leave the cache unchanged.
+ * @ghidraAddress USA: 0x8007e470
+ */
 void osWritebackDCache(void *address, s32 size);
 
 /** Device-manager thread, queues, and raw DMA entry points. */
