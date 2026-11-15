@@ -346,6 +346,7 @@ idchecksum
 imms
 impactdamage
 impactinit
+indexedobjectcache
 initchanstate
 initfrombank
 inserttimer

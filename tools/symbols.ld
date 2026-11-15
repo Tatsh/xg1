@@ -1143,3 +1143,5 @@ PROVIDE(g_awPostRaceRecordPrompt = 0x8017AB70);
 PROVIDE(g_adRacerScreenFlashSetup = 0x8010D930);
 PROVIDE(g_adHudFullViewportSetup = 0x800971D8);
 PROVIDE(osWritebackDCacheAll = 0x8007E4F0);
+PROVIDE(g_adIndexedObjectCacheSlots = 0x8017ED40);
+PROVIDE(g_dwIndexedObjectCacheState = 0x80106EEC);

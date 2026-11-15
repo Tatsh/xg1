@@ -172,6 +172,7 @@ xg1_add_sn64_sources(xg1_n64
   lensflareposition.c
   racerspatialsound.c
   freeheapcounter.c
+  indexedobjectcache.c
   monitorhostrequest.c
   monitorhostcommand.c
   monitorinit.c

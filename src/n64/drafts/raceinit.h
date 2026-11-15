@@ -5,6 +5,7 @@
 #include "gamescheduler.h"
 #include "lensflare.h"
 #include "memfill.h"
+#include "n64/indexedobjectcache.h"
 #include "raceconfiguration.h"
 #include "raceprogressstrip.h"
 #include "scorepickup.h"
@@ -110,8 +111,6 @@ extern const u8 g_abRaceMarkerGreen[];
 /** @ghidraAddress USA: 0x80095ae8 */
 extern const u8 g_abRaceMarkerBlue[];
 
-/** @ghidraAddress USA: 0x8004e1f0 */
-void ResetIndexedObjectPointerCache(void);
 /** Allocate a scene-list sentinel and dispatch the supplied tagged object stream.
  * Allocation failure clears the root pointer without resetting the frame counter.
  * Successful allocation resets the counter and initialises only the sentinel callbacks,
