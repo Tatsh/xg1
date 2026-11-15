@@ -157,6 +157,7 @@ xg1_add_sn64_sources(xg1_n64
   audiodmacacheinit.c
   romblockheap.c
   pakcapacitybegin.c
+  pakstatuspollbegin.c
   proceduralheatinit.c
   racerspeedtext.c
   speedsiphoncreate.c
