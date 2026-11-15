@@ -108,7 +108,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateFrontendStartupStages](src/n64/drafts/frontendstartupupdate.c)                 | `0x80060ea0` | 93.39%              | 448            | 420            | No          |
 | [RenderFullViewportRaceHud](src/n64/drafts/fullracehud.c)                             | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |
 | [UpdateGameOptionsMenu](src/n64/drafts/gameoptionsupdate.c)                           | `0x800698d4` | 99.85%              | 264            | 264            | No          |
-| [HandleProgressPasswordEntryResult](src/n64/drafts/gameoptionspassword.c)             | `0x8006a350` | 100.00%             | 108            | 108            | Yes         |
 | [DeserializeGameSave](src/n64/drafts/gamesaveread.c)                                  | `0x80067710` | 97.81%              | 3152           | 3160           | No          |
 | [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                                | `0x80053978` | 91.57%              | 3308           | 3332           | No          |
 | [SubmitGraphicsTaskFromFrame](src/n64/drafts/graphicstaskframe.c)                     | `0x8006d93c` | 83.31%              | 260            | 252            | No          |
@@ -166,6 +165,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleModeCategoryMenuItem](src/n64/drafts/modecategoryitem.c)                       | `0x800dec30` | 99.96%              | 980            | 980            | No          |
 | [UpdateModeCategoryDecorativeSprites](src/n64/drafts/modecategoryupdate.c)            | `0x800dde58` | 97.92%              | 616            | 620            | No          |
 | [UpdateRaceModeSelectionMenu](src/n64/drafts/modeselection.c)                         | `0x800dd368` | 96.65%              | 1784           | 1756           | No          |
+| [InitializeCartridgeHostMonitor](src/n64/drafts/monitorinit.c)                        | `0x80075a20` | 100.00%             | 108            | 108            | Yes         |
 | [ReadCartridgeMonitorStream](src/n64/drafts/monitorstreamread.c)                      | `0x80075f88` | 97.96%              | 196            | 196            | No          |
 | [WriteCartridgeMonitorStream](src/n64/drafts/monitorstreamwrite.c)                    | `0x8007604c` | 98.00%              | 200            | 200            | No          |
 | [UpdateMusicPlaybackAndFade](src/n64/drafts/musicplayback.c)                          | `0x800592e8` | 99.94%              | 668            | 668            | No          |

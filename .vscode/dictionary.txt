@@ -498,6 +498,7 @@ modulateia
 monitorcommands
 monitorexception
 monitorhostrequest
+monitorinit
 monitorstreamread
 monitorstreamwrite
 monitortransfer

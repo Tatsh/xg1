@@ -48,8 +48,10 @@ enum {
     CARTRIDGE_MONITOR_RESPONSE_COMMAND_ACCEPTED = 0x101, /*!< Receipt acknowledgement. */
     CARTRIDGE_MONITOR_IDLE_DELAY = 1000,                 /*!< Idle or cancel wait iterations. */
     CARTRIDGE_MONITOR_HANDSHAKE_DELAY = 500,             /*!< Mailbox-change wait iterations. */
-    CARTRIDGE_MONITOR_RESUME_ENABLED = 0xff,       /*!< Nonzero permission byte used by the host. */
-    CARTRIDGE_MONITOR_RESUME_STATE_SHIFT = 24,     /*!< Resume byte position in the state reply. */
+    CARTRIDGE_MONITOR_RESUME_ENABLED = 0xff, /*!< Nonzero permission byte used by the host. */
+    CARTRIDGE_MONITOR_INITIAL_EXCEPTION_CODE =
+        1,                                     /*!< Initial exception state before host commands. */
+    CARTRIDGE_MONITOR_RESUME_STATE_SHIFT = 24, /*!< Resume byte position in the state reply. */
     CARTRIDGE_MONITOR_EXCEPTION_STATE_SHIFT = 16,  /*!< Exception reply byte shift. */
     CARTRIDGE_MONITOR_TRANSFER_TARGET_TO_HOST = 1, /*!< Target bytes replace window bytes. */
     CARTRIDGE_MONITOR_TRANSFER_HOST_TO_TARGET = 2, /*!< Window bytes replace target bytes. */
@@ -79,6 +81,17 @@ extern u8 g_bCartridgeMonitorExceptionCode;
  * @ghidraAddress USA: 0x8015ed0a
  */
 extern u8 g_bCartridgeMonitorResumeEnabled;
+
+/** Install the monitor's exception vectors before enabling host communication.
+ * @ghidraAddress USA: 0x800761f8
+ */
+void InstallCartridgeMonitorExceptionVectors(void);
+
+/** Initialise host mailboxes and monitor state with interrupts temporarily disabled.
+ * @pre Cartridge registers and exception-vector storage are mapped and writable.
+ * @ghidraAddress USA: 0x80075a20
+ */
+void InitializeCartridgeHostMonitor(void);
 
 /** Service cartridge monitor commands until a resume request is permitted.
  * Poll idle commands with a delay. A direct cancellation clears the response and delays again.

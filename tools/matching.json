@@ -1142,6 +1142,9 @@
   "src/n64/monitorhostrequest.c": {
     "SubmitCartridgeMonitorHostRequest": "0x80075cdc"
   },
+  "src/n64/monitorinit.c": {
+    "InitializeCartridgeHostMonitor": "0x80075a20"
+  },
   "src/n64/monitortransfer.c": {
     "TransferCartridgeMonitorMemory": "0x80075704"
   },

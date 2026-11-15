@@ -161,6 +161,7 @@ xg1_add_sn64_sources(xg1_n64
   lensflarepoolinit.c
   freeheapcounter.c
   monitorhostrequest.c
+  monitorinit.c
   hostfileopen.c
   hostfilenamerequest.c
   paksaveloadbegin.c
