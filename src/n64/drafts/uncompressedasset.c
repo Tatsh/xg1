@@ -57,7 +57,7 @@ RelocatedAssetHeader *LoadUncompressedRelocatedAsset(RomAssetDescriptor *descrip
             value = *location;
             relocations++;
             *location =
-                (((u32)(unsigned long)assetBase + (value & mask & ASSET_RELOCATION_OFFSET_MASK)) &
+                (((value & mask & ASSET_RELOCATION_OFFSET_MASK) + (u32)(unsigned long)assetBase) &
                  mask) |
                 (value & ~mask);
         }
@@ -65,8 +65,8 @@ RelocatedAssetHeader *LoadUncompressedRelocatedAsset(RomAssetDescriptor *descrip
     if (segments && *segments) {
         do {
             command = (Gfx *)(assetBase + (*segments & ASSET_RELOCATION_OFFSET_MASK));
-            segments++;
             gSPSegment(command, descriptor->segmentSelector, osVirtualToPhysical(assetBase));
+            segments++;
         } while (*segments);
     }
     finalBase = g_pWorkHeapCursor;

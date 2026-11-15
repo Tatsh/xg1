@@ -329,7 +329,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawTrackTurnDirectionIndicator](src/n64/drafts/turnindicator.c)                     | `0x800bad60` | 97.35%              | 1456           | 1456           | No          |
 | [TestTwoSidedTrackTriangleCrossings](src/n64/drafts/twosidedcollision.c)              | `0x800b090c` | 93.27%              | 2528           | 2556           | No          |
 | [QueryTwoSidedCrossingsInTrackGrid](src/n64/drafts/twosidedgrid.c)                    | `0x800b12ec` | 94.23%              | 960            | 940            | No          |
-| [LoadUncompressedRelocatedAsset](src/n64/drafts/uncompressedasset.c)                  | `0x8004da70` | 98.56%              | 540            | 536            | No          |
+| [LoadUncompressedRelocatedAsset](src/n64/drafts/uncompressedasset.c)                  | `0x8004da70` | 99.85%              | 540            | 540            | No          |
 | [RenderVehicleSelectionModelPreview](src/n64/drafts/vehiclepreview.c)                 | `0x800e3b48` | 65.33%              | 8736           | 8752           | No          |
 | [HandleVehicleSelectionPreviewSound](src/n64/drafts/vehiclepreviewsound.c)            | `0x800e2608` | 90.64%              | 660            | 676            | No          |
 | [InitializeVehicleSelectionScreen](src/n64/drafts/vehicleselectioninit.c)             | `0x800e7144` | 91.61%              | 760            | 752            | No          |
