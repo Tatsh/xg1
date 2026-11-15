@@ -285,6 +285,9 @@
   "src/n64/gameoptionsinit.c": {
     "InitializeGameOptionsMenu": "0x800697c0"
   },
+  "src/n64/gameoptionspassword.c": {
+    "HandleProgressPasswordEntryResult": "0x8006a350"
+  },
   "src/n64/gameoptionsrender.c": {
     "RenderGameOptionsMenu": "0x800699dc"
   },

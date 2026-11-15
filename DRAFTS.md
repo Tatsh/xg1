@@ -108,6 +108,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateFrontendStartupStages](src/n64/drafts/frontendstartupupdate.c)                 | `0x80060ea0` | 93.39%              | 448            | 420            | No          |
 | [RenderFullViewportRaceHud](src/n64/drafts/fullracehud.c)                             | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |
 | [UpdateGameOptionsMenu](src/n64/drafts/gameoptionsupdate.c)                           | `0x800698d4` | 99.85%              | 264            | 264            | No          |
+| [HandleProgressPasswordEntryResult](src/n64/drafts/gameoptionspassword.c)             | `0x8006a350` | 100.00%             | 108            | 108            | Yes         |
 | [DeserializeGameSave](src/n64/drafts/gamesaveread.c)                                  | `0x80067710` | 97.81%              | 3152           | 3160           | No          |
 | [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                                | `0x80053978` | 91.57%              | 3308           | 3332           | No          |
 | [SubmitGraphicsTaskFromFrame](src/n64/drafts/graphicstaskframe.c)                     | `0x8006d93c` | 83.31%              | 260            | 252            | No          |
@@ -280,7 +281,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateScheduledSceneAnimationSequences](src/n64/drafts/scheduledanimationupdate.c)   | `0x800fb9f0` | 93.54%              | 480            | 476            | No          |
 | [CreateTrackScorePickup](src/n64/drafts/scorepickupcreate.c)                          | `0x801047ec` | 94.39%              | 296            | 292            | No          |
 | [InitializeScorePickupPlacement](src/n64/drafts/scorepickupinit.c)                    | `0x801045e8` | 94.19%              | 516            | 508            | No          |
-| [UpdateDroppedRacerScorePickup](src/n64/drafts/scorepickupdropupdate.c)               | `0x80104aa8` | 100.00%             | 112            | 112            | Yes         |
 | [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                          | `0x80104b48` | 96.86%              | 1892           | 1900           | No          |
 | [UpdateRacerScreenFlashDecay](src/n64/drafts/screenflashdecay.c)                      | `0x800f49bc` | 99.89%              | 184            | 184            | No          |
 | [ExportMaskedBlurScreenshotTga](src/n64/drafts/screenshot.c)                          | `0x8006a3d8` | 91.83%              | 712            | 712            | No          |

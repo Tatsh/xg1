@@ -291,6 +291,7 @@ fxsavebuffer
 gameevent
 gameoptions
 gameoptionsinit
+gameoptionspassword
 gameoptionsrender
 gameoptionsupdate
 gamesave
