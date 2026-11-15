@@ -231,6 +231,7 @@ endforeach
 endfunction
 energygauge
 enginecallback
+entrylo
 entsize
 envmix
 envmixer
@@ -475,6 +476,7 @@ magicsq
 mainbusnew
 mainbuspull
 mainthread
+maptlbrdb
 mapvoice
 maskt
 math
@@ -1107,6 +1109,7 @@ timerservicesinit
 timetosamples
 tlbp
 tlbr
+tlbwi
 tlnext
 tlut
 topbottomwipe

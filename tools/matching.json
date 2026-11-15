@@ -1041,6 +1041,9 @@
   "src/n64/libultra/os/leoresume.c": {
     "__osLeoResume": "0x80090f9c"
   },
+  "src/n64/libultra/os/maptlbrdb.s": {
+    "osMapTLBRdb": "0x8007f4f0"
+  },
   "src/n64/libultra/os/probetlb.s": {
     "__osProbeTLB": "0x8007ff50"
   },
