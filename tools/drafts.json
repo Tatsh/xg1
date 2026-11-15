@@ -1729,6 +1729,11 @@
     "function": "DrawWavingPanelSilhouette",
     "rodata_address": "0x8004b400"
   },
+  "src/n64/drafts/weaponaudiblesound.c": {
+    "address": "0x8005a95c",
+    "function": "HandleAudibleTrackedSourceSound",
+    "rodata_address": "0x8004b400"
+  },
   "src/n64/drafts/weaponcontrols.c": {
     "address": "0x800b6320",
     "function": "ProcessRacerWeaponControls",

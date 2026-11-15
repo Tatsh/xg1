@@ -1140,6 +1140,7 @@ wavingoscillators
 wavingpanelinit
 wavingpanelmesh
 wavingpanelsilhouette
+weaponaudiblesound
 weaponcontroller
 weaponcontrollercreate
 weaponcontrols

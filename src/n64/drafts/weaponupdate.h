@@ -192,7 +192,14 @@ typedef struct {
 
 /** @ghidraAddress USA: 0x8005a8e8 */
 SoundEffectSlotCallback HandleTrackedSourceSpatialSound;
-/** @ghidraAddress USA: 0x8005a95c */
+/** Maintain an audible tracked-source sound through the spatial lifecycle helper.
+ * @param event Sound callback event.
+ * @param slot Writable sound slot.
+ * @param userData1 Optional pointer to a tracked source with snapshot-compatible prefix.
+ * @param userData2 Unused callback payload.
+ * @return Lifecycle result, including stop requests.
+ * @ghidraAddress USA: 0x8005a95c
+ */
 SoundEffectSlotCallback HandleAudibleTrackedSourceSound;
 /** Allocate and initialise a racer-owned speed-siphon beam effect.
  * Copy the second chassis endpoint and weapon aim direction into the effect, install its
