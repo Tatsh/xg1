@@ -896,6 +896,7 @@ seqmidimsg
 seqnew
 seqnewmarker
 seqnext
+seqnextdelta
 seqp
 seqpnew
 seqpostnext
@@ -1052,6 +1053,7 @@ textureutil
 textwrap
 timerintr
 timerservicesinit
+timetosamples
 tlnext
 tlut
 topbottomwipe

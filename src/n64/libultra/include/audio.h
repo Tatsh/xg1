@@ -493,7 +493,14 @@ enum {
 /** @ghidraAddress USA: 0x80082a70 */
 void __postNextSeqEvent(ALSeqPlayer *player);
 
-/** @ghidraAddress USA: 0x800843a0 */
+/**
+ * Peek the next standard MIDI delta without consuming it.
+ * @param sequence Sequence with a readable track cursor and byte length.
+ * @param deltaTicks Writable decoded delta when another event is available.
+ * @return One when a delta is available, zero at or beyond the track end.
+ * @pre The sequence base and cursor refer to the same readable track allocation.
+ * @ghidraAddress USA: 0x800843a0
+ */
 s32 alSeqNextDelta(ALSeq *sequence, s32 *deltaTicks);
 
 /** Read one variable-length delta from a standard MIDI sequence.
@@ -1184,7 +1191,16 @@ void alSynSetPitch(ALSynth *synthesizer, ALVoice *voice, f32 pitchMultiplier);
 /** @ghidraAddress USA: 0x80088c60 */
 void alSynSetVol(ALSynth *synthesizer, ALVoice *voice, s16 volume, s32 rampMicroseconds);
 
-/** @ghidraAddress USA: 0x80085008 */
+/**
+ * Convert a microsecond interval to the nearest aligned synthesis sample count.
+ * Multiply in float precision, divide by one million in double precision, add a
+ * half-sample bias, truncate, and round down to a multiple of sixteen.
+ * @param synthesizer Synthesizer supplying its output sample rate.
+ * @param microseconds Signed interval in microseconds.
+ * @return Truncated sample count with the low four bits cleared.
+ * @pre The intermediate result is finite and representable as a signed 32-bit integer.
+ * @ghidraAddress USA: 0x80085008
+ */
 s32 _timeToSamples(ALSynth *synthesizer, s32 microseconds);
 
 /** @ghidraAddress USA: 0x80088da0 */

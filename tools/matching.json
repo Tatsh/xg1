@@ -615,6 +615,9 @@
   "src/n64/libultra/audio/synstopvoice.c": {
     "alSynStopVoice": "0x800889d0"
   },
+  "src/n64/libultra/audio/timetosamples.c": {
+    "_timeToSamples": "0x80085008"
+  },
   "src/n64/libultra/audio/unlink.c": {
     "alUnlink": "0x80080260"
   },

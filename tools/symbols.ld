@@ -1,4 +1,5 @@
 /* Addresses recovered from the USA ROM disassembly. */
+PROVIDE(g_dAudioMicrosecondsPerSecond = 0x8004CE98);
 PROVIDE(g_asCartridgeMonitorMemoryRegions = 0x80097AB0);
 PROVIDE(__cartridgeMonitorHighAddressBias = 0x8F15E9E8);
 PROVIDE(g_adRaceViewportCameras = 0x80094b80);
@@ -150,7 +151,6 @@ g_adMenuTaskThread = 0x8016EA78;
 g_abRaceSimulationThreadStackEnd = 0x80175390;
 g_abMenuTaskThreadStackEnd = 0x8016EA60;
 RunRaceSimulationWorkerThread = 0x800524E8;
-_timeToSamples = 0x80085008;
 g_wProceduralMenuBackgroundHandle = 0x8017ABF8;
 g_adOsControllerPifRam = 0x801608C8;
 g_bOsControllerLastCommand = 0x80160908;
