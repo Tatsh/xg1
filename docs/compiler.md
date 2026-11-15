@@ -110,11 +110,11 @@ The vendor distribution used for XG1 remains unconfirmed.
 
 The installer provides both builds, their ASN64 assemblers, Wibo 1.2.0, and a PsyQ
 object-to-ELF converter under `.wiswa-ci/toolchains/`. All four downloads have pinned SHA-256
-checks in `tools/sn64.sha256`. Wibo runs the original Windows executables on Linux. The
+checks in `.wiswa-ci/sn64.sha256`. Wibo runs the original Windows executables on Linux. The
 converter preserves relocations for normal linking; ASN64 produces PsyQ objects rather than ELF.
 
 ```shell
-./tools/setup-sn64.sh
+./.wiswa-ci/setup-sn64.sh
 ```
 
 [`CalculateWeaponAttachmentDisplacement`](../src/n64/weapondisplacement.c) matches all 540
@@ -129,7 +129,7 @@ matching the original straight-line code. Each row converts four signed fixed-po
 before storing the integer and fractional word planes. The scale at `0x8004bc74` is `65536.0f`.
 The routine accepts a real `Mtx` output and uses the original ROM-backed scale without a copy.
 
-CMake compiles both sources through `tools/sn64.py`. The launcher preprocesses the actual CMake
+CMake compiles both sources through `.wiswa-ci/sn64.py`. The launcher preprocesses the actual CMake
 command, runs the original SN compiler and assembler, and converts the resulting PsyQ object.
 The launcher now uses ASN64 2.72 with compiler build `0001`. Both exact helper matches remain
 unchanged. ASN64 2.72 aligns a double literal after a float on an eight-byte boundary;
@@ -182,22 +182,22 @@ matching.
   supplies assembler and archive tools. The assembler reports `mips-kmc-elf`.
 - [decompals/mips-binutils-egcs-2.9.5 0.6](https://github.com/decompals/mips-binutils-egcs-2.9.5/releases/tag/0.6)
   supplies the alternate R4300 assembler under `.wiswa-ci/toolchains/binutils-2.9.5/`.
-  `tools/setup-toolchain.sh` validates both binutils archives against `tools/toolchain.sha256`.
+  `.wiswa-ci/setup-toolchain.sh` validates both binutils archives against `.wiswa-ci/toolchain.sha256`.
 - [decompals/ido-static-recomp v1.2](https://github.com/decompals/ido-static-recomp/releases/tag/v1.2)
-  supplies the IDO 5.3 Linux compiler. `tools/setup-ido.sh` validates its archive against
-  `tools/ido.sha256` and installs it under `.wiswa-ci/toolchains/ido-5.3/`.
+  supplies the IDO 5.3 Linux compiler. `.wiswa-ci/setup-ido.sh` validates its archive against
+  `.wiswa-ci/ido.sha256` and installs it under `.wiswa-ci/toolchains/ido-5.3/`.
 - The installer also validates `stdarg.h` and `sgidefs.h` from the
   [archived SGI headers](https://github.com/calmsacibis995/irix-655-src/tree/5b07f88e77bf9d0a567f96ec473e61e59f75157d/f/root/usr/include)
   against the same checksum file. The headers are installed under the compiler's `include` directory.
   Existing installations require another installer run. Host builds use host system headers.
 - GCC and GNU assembler executables are installed under `.wiswa-ci/toolchains/gcc-2.7.2/`.
-- Pinned downloads and SHA-256 checks are in `tools/setup-toolchain.sh` and
-  `tools/toolchain.sha256`. Run the installer from the repository root on Linux x86_64.
+- Pinned downloads and SHA-256 checks are in `.wiswa-ci/setup-toolchain.sh` and
+  `.wiswa-ci/toolchain.sha256`. Run the installer from the repository root on Linux x86_64.
 
 ```shell
-./tools/setup-toolchain.sh
-./tools/setup-ido.sh
-./tools/setup-sn64.sh
+./.wiswa-ci/setup-toolchain.sh
+./.wiswa-ci/setup-ido.sh
+./.wiswa-ci/setup-sn64.sh
 cmake --preset n64-us
 cmake --build --preset n64-us
 ```
@@ -251,10 +251,10 @@ Only the rotation-matrix unit receives the option; broader coverage remains unco
 
 ## Local comparison artifacts
 
-`tools/setup-linker.sh` builds GNU binutils 2.45 for `mips-elf` and installs only the
+`.wiswa-ci/setup-linker.sh` builds GNU binutils 2.45 for `mips-elf` and installs only the
 linker into `.wiswa-ci/toolchains/bin/mips-ld`. `setup-toolchain.sh` invokes this step
 after installing the historical compiler and assembler. The archive hash is pinned
-in `tools/linker.sha256` against the
+in `.wiswa-ci/linker.sha256` against the
 [GNU release announcement](https://lists.gnu.org/archive/html/info-gnu/2025-07/msg00009.html).
 The comparison linker resolves addresses; it does not generate instructions.
 

@@ -2,7 +2,7 @@
 
 The N64 build has 23 checked-in assembly files defining 34 functions and two data objects, plus
 two inline `break` macros. The matching manifests list every function and data object for exact
-USA ROM byte comparison by `tools/match.py`. This audit covers source under `src/`; generated
+USA ROM byte comparison by `.wiswa-ci/match.py`. This audit covers source under `src/`; generated
 disassembly under `.wiswa-ci/` is reference material, not build input.
 
 | Source                                     | Functions                                                                                                                                                     | Why assembly remains                                                                                                                                                                                                                                                                                     |
@@ -42,5 +42,6 @@ the queue algorithms themselves. Extraction remains open: C versions must preser
 unit's layout, jump-table targets, and runtime behaviour. Probe sources and output are in
 `.wiswa-ci/assembly-audit-20261115.md` and `.wiswa-ci/assembly-audit-match.log`.
 
-No other inline assembly or `INCLUDE_ASM` appears in `src/`. The N64 preset builds static libraries;
-it does not yet produce a runnable ROM, so byte matching does not establish runtime correctness.
+No other inline assembly or `INCLUDE_ASM` appears in `src/`. The N64 preset builds static libraries.
+Byte matching does not establish runtime correctness. The libdragon preset links every routine
+from the C and the assembly listed here into a runnable test cartridge.

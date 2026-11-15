@@ -436,5 +436,5 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [osCreateViManager](src/n64/libultra/drafts/vi/createmanager.c)                       | `0x80089620` | 93.37%              | 392            | 408            | No          |
 | [viMgrMain](src/n64/libultra/drafts/vi/vimgrmain.c)                                   | `0x800897a8` | 95.19%              | 416            | 436            | No          |
 
-Regenerate with `.sbclaude-venv/bin/python tools/draft-score.py`.
+Regenerate with `.sbclaude-venv/bin/python .wiswa-ci/draft-score.py`.
 Detailed scores, linked objects, and assembly diffs are under `.wiswa-ci/drafts/`.
