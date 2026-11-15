@@ -10,7 +10,6 @@ if(CMAKE_CROSSCOMPILING)
       COMPILE_OPTIONS "-ffast-math;-Wa,-O2")
   set_source_files_properties(
     scalef.c
-    translatef.c
     normalize.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O2")
@@ -32,5 +31,4 @@ xg1_add_ido_sources(xg1_common_libultra_gu
   normalize.c
   orthof.c
   perspective.c
-  scalef.c
-  translatef.c)
+  scalef.c)

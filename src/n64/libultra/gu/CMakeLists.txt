@@ -21,6 +21,7 @@ if(CMAKE_CROSSCOMPILING)
     rotate.c
     rotaterpy.c
     scale.c
+    translate.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O3")
   set_source_files_properties(
@@ -53,4 +54,5 @@ xg1_add_ido_sources(xg1_n64_libultra_gu
   scale.c
   sinf.c
   cosf.c
-  sins.c)
+  sins.c
+  translate.c)

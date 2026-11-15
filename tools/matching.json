@@ -41,9 +41,6 @@
   "src/common/libultra/gu/sqrt.c": {
     "sqrtf": "0x8007c600"
   },
-  "src/common/libultra/gu/translatef.c": {
-    "guTranslateF": "0x8007e020"
-  },
   "src/common/libultra/libc/copy.c": {
     "memcpy": "0x80092100"
   },
@@ -707,6 +704,10 @@
   },
   "src/n64/libultra/gu/sins.c": {
     "sins": "0x8007dfb0"
+  },
+  "src/n64/libultra/gu/translate.c": {
+    "guTranslate": "0x8007e068",
+    "guTranslateF": "0x8007e020"
   },
   "src/n64/libultra/io/aidevicebusy.c": {
     "__osAiDeviceBusy": "0x80089140"
