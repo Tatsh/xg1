@@ -160,6 +160,7 @@ xg1_add_sn64_sources(xg1_n64
   frontendstartupmessage.c
   lensflarepoolinit.c
   lensflareacquire.c
+  racerspatialsound.c
   freeheapcounter.c
   monitorhostrequest.c
   monitorinit.c

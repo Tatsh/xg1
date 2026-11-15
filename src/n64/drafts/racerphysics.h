@@ -491,7 +491,14 @@ enum {
     RACER_PARTICLE_RANDOM_CENTER = 5
 };
 
-/** @ghidraAddress USA: 0x8005a63c */
+/**
+ * Play a racer's spatial sound at full initial volume.
+ * Finished racers use the nearest listener; other racers use their assigned listener.
+ * @param racer Racer supplying position, frame displacement, and listener state.
+ * @param sample Sound sample index.
+ * @pre The racer and sound system are initialised.
+ * @ghidraAddress USA: 0x8005a63c
+ */
 void PlayRacerSpatialSound(RacerPhysicsStateCandidate *racer, s32 sample);
 /** @ghidraAddress USA: 0x800a2e38 */
 void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset);

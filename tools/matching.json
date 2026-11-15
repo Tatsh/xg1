@@ -1360,6 +1360,9 @@
   "src/n64/racershadowcreate.c": {
     "CreateRacerProjectedShadow": "0x800d3ff0"
   },
+  "src/n64/racerspatialsound.c": {
+    "PlayRacerSpatialSound": "0x8005a63c"
+  },
   "src/n64/racerspeedtext.c": {
     "DrawRacerSpeedText": "0x800c17e4"
   },
