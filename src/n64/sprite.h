@@ -3,7 +3,21 @@
 
 #include "gbi.h"
 
+/** One 24-byte indexed sprite atlas record. */
 typedef struct SpriteFrame SpriteFrame;
+
+/** Copy the logical bounds of one sprite frame to four signed outputs.
+ * @param frames Readable array of 24-byte sprite frame records.
+ * @param frameIndex Valid frame index; this routine does not check bounds.
+ * @param left Writable left bound.
+ * @param right Writable right bound.
+ * @param top Writable top bound.
+ * @param bottom Writable bottom bound.
+ * @pre The indexed frame and all four output halfwords are valid and nonoverlapping.
+ * @ghidraAddress USA: 0x80064c58
+ */
+void GetSpriteFrameBounds(
+    SpriteFrame *frames, s32 frameIndex, s16 *left, s16 *right, s16 *top, s16 *bottom);
 
 /** @ghidraAddress USA: 0x80064c04 */
 void WriteInterfaceRenderMode(Gfx **displayList, s32 antialias);

@@ -61,6 +61,7 @@ add_library(xg1_n64 STATIC
   soundslots.c
   spinningeffect.c
   sprite.c
+  spritebounds.c
   standaloneanimation.c
   taskthread.c
   textentry.c

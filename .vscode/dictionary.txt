@@ -1001,6 +1001,7 @@ splitscreen
 sprawdma
 spreadvolley
 sprintf
+spritebounds
 spriteparticles
 spriteparticleupdate
 spsetpc
