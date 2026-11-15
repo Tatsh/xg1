@@ -7,6 +7,7 @@ typedef struct LensFlareSource LensFlareSource;
 
 /**
  * Acquire the first available reusable lens flare and assign its world position.
+ * Stop with failure if an uninitialised source is reached before an available slot.
  * @param position Readable three-component world-space position copied into the source.
  * @return Acquired index from zero through fifteen, or -1 if no slot is available.
  * @pre The reusable flare pool and source pointers are initialised.

@@ -359,6 +359,7 @@ ldiv
 ldtob
 lenqueue
 lensflare
+lensflareacquire
 lensflareghost
 lensflareload
 lensflareocclusion
