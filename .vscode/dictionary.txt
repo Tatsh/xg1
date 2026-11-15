@@ -89,6 +89,7 @@ bnez
 bnkf
 bnkfnew
 bnkfpatchinst
+bootcache
 bootunpack
 bottomrightwipe
 boundedrandom
@@ -1247,6 +1248,7 @@ worktrees
 writable
 writeback
 writebackdcache
+writebackdcacheall
 xfmf
 xfml
 xldtob

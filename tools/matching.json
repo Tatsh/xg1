@@ -181,6 +181,9 @@
   "src/n64/audiolistenerrange.c": {
     "IsPointWithinAudioListenerRange": "0x8005ab24"
   },
+  "src/n64/bootcache.s": {
+    "osWritebackDCacheAll_8004B464": "0x8004b464"
+  },
   "src/n64/bootstrap.c": {
     "BootstrapGameThreads": "0x8004dcec",
     "StartBootstrapThread": "0x8004dc8c"
@@ -1088,6 +1091,9 @@
   },
   "src/n64/libultra/os/writebackdcache.s": {
     "osWritebackDCache": "0x8007e470"
+  },
+  "src/n64/libultra/os/writebackdcacheall.s": {
+    "osWritebackDCacheAll": "0x8007e4f0"
   },
   "src/n64/libultra/os/yieldthread.c": {
     "osYieldThread": "0x800915d0"
