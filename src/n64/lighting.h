@@ -3,6 +3,56 @@
 
 #include "n64/libultra/include/gbi.h"
 
+/** Cyclic ambient and fog plane index bounds. */
+enum {
+    TRACK_LIGHTING_PLANE_SENTINEL_INDEX = 0, /*!< Index before the first usable plane. */
+    TRACK_LIGHTING_PLANE_FIRST_INDEX = 1     /*!< First usable plane index. */
+};
+
+/** Advance an ambient-plane cursor, wrapping after the level's final plane.
+ * @param unused0 First retained ABI argument; this routine does not read it.
+ * @param unused1 Second retained ABI argument; this routine does not read it.
+ * @param unused2 Third retained ABI argument; this routine does not read it.
+ * @param currentIndex Current cyclic ambient-plane index.
+ * @return Next index in the range one through the signed last index.
+ * @pre The current level runtime and data root are valid.
+ * @ghidraAddress USA: 0x800a1d50
+ */
+s32 GetNextTrackAmbientColorPlaneIndex(s32 unused0, s32 unused1, s32 unused2, s32 currentIndex);
+
+/** Advance a fog-plane cursor, wrapping after the level's final plane.
+ * @param unused0 First retained ABI argument; this routine does not read it.
+ * @param unused1 Second retained ABI argument; this routine does not read it.
+ * @param unused2 Third retained ABI argument; this routine does not read it.
+ * @param currentIndex Current cyclic fog-plane index.
+ * @return Next index in the range one through the signed last index.
+ * @pre The current level runtime and data root are valid.
+ * @ghidraAddress USA: 0x800a21f8
+ */
+s32 GetNextTrackFogPlaneIndex(s32 unused0, s32 unused1, s32 unused2, s32 currentIndex);
+
+/** Retreat an ambient-plane cursor, wrapping from one to the final plane.
+ * @param unused0 First retained ABI argument; this routine does not read it.
+ * @param unused1 Second retained ABI argument; this routine does not read it.
+ * @param unused2 Third retained ABI argument; this routine does not read it.
+ * @param currentIndex Current cyclic ambient-plane index.
+ * @return Previous index, wrapping one to the signed last index.
+ * @pre The current level runtime and data root are valid when currentIndex is one.
+ * @ghidraAddress USA: 0x800a1d78
+ */
+s32 GetPreviousTrackAmbientColorPlaneIndex(s32 unused0, s32 unused1, s32 unused2, s32 currentIndex);
+
+/** Retreat a fog-plane cursor, wrapping from one to the final plane.
+ * @param unused0 First retained ABI argument; this routine does not read it.
+ * @param unused1 Second retained ABI argument; this routine does not read it.
+ * @param unused2 Third retained ABI argument; this routine does not read it.
+ * @param currentIndex Current cyclic fog-plane index.
+ * @return Previous index, wrapping one to the signed last index.
+ * @pre The current level runtime and data root are valid when currentIndex is one.
+ * @ghidraAddress USA: 0x800a2220
+ */
+s32 GetPreviousTrackFogPlaneIndex(s32 unused0, s32 unused1, s32 unused2, s32 currentIndex);
+
 /** Ambient-colour record with a verified 28-byte stride and an uninterpreted final byte. */
 typedef struct {
     s32 origin[3];         /*!< Integer world-space point on the plane. */

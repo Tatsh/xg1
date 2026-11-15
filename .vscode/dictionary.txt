@@ -18,6 +18,8 @@ alignf
 allocparam
 alphadither
 ambientcolor
+ambientplaneindexnext
+ambientplaneindexprevious
 andi
 animatedbillboard
 animateddirectionalquad
@@ -264,6 +266,8 @@ fixedorientation
 fixedscaledeuler
 fixedslider
 floatapproach
+fogplaneindexnext
+fogplaneindexprevious
 followcamera
 fontbatchflush
 fontbatchqueue

@@ -174,6 +174,10 @@ xg1_add_sn64_sources(xg1_n64
   freeheapcounter.c
   indexedobjectcache.c
   collisioncontact.c
+  ambientplaneindexnext.c
+  fogplaneindexnext.c
+  ambientplaneindexprevious.c
+  fogplaneindexprevious.c
   monitorhostrequest.c
   monitorhostcommand.c
   monitorinit.c
