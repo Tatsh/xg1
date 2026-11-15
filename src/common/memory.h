@@ -12,7 +12,14 @@ s32 CompareMemoryBytes(const u8 *first, const u8 *second, s32 count);
  */
 void MoveOverlappingMemory(u8 *destination, const u8 *source, s32 count);
 
-/** @ghidraAddress USA: 0x8004d37c */
+/** Allocate 16-byte-aligned bytes from the main resource arena.
+ * The allocator advances its cursor only when the result does not cross the race depth buffer.
+ * Overflow executes the N64 debug break and returns null if execution resumes.
+ * @param size Requested byte count; addition and alignment use 32-bit wraparound.
+ * @return Previous arena cursor, or null after an overflow break.
+ * @pre The arena cursor points into writable RDRAM below the race depth buffer.
+ * @ghidraAddress USA: 0x8004d37c
+ */
 void *AllocateMainResourceArena(u32 size);
 
 /** @ghidraAddress USA: 0x80094b6c */

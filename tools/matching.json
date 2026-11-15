@@ -1100,6 +1100,7 @@
     "CopyMatrixWithAddedTranslation": "0x80054b64"
   },
   "src/n64/memory.c": {
+    "AllocateMainResourceArena": "0x8004d37c",
     "CompareMemoryBytes": "0x8005dc74",
     "GetWorkHeapCursor": "0x8004d36c",
     "RestoreHeapCheckpoint": "0x8004d32c",
