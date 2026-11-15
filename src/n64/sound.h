@@ -160,7 +160,13 @@ void UpdateObjectEngineSfx(struct RacerWeaponProjectileCandidate *object);
  */
 s32 HandleCombatObjectSpatialSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2);
 
-/** @ghidraAddress USA: 0x8005abe4 */
+/** Request a stationary object's sound while it is near a listener.
+ * Checks every fourth simulation tick until a sound request succeeds.
+ * @param sample Sound effect sample to request.
+ * @param position Readable three-component world position retained by the callback.
+ * @param soundHandle Writable request token, negative before a request succeeds.
+ * @ghidraAddress USA: 0x8005abe4
+ */
 void UpdateObjectProxSfx(s32 sample, f32 position[3], s32 *soundHandle);
 
 /** @ghidraAddress USA: 0x80095d24 */

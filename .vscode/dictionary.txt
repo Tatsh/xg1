@@ -550,6 +550,7 @@ numpydoc
 objcopy
 objdump
 objectenginesound
+objectproxsound
 offscreen
 opponentmarkers
 orderedanimation
@@ -683,6 +684,7 @@ progresspassword
 projectilecreate
 projectileformation
 projectilerender
+prox
 psyq
 putfld
 pycache

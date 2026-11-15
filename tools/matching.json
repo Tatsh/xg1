@@ -1148,6 +1148,9 @@
   "src/n64/objectenginesound.c": {
     "UpdateObjectEngineSfx": "0x8005ac6c"
   },
+  "src/n64/objectproxsound.c": {
+    "UpdateObjectProxSfx": "0x8005abe4"
+  },
   "src/n64/orientedquad.c": {
     "DrawCi8TextureOrientedQuad": "0x800b9d5c"
   },
