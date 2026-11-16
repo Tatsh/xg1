@@ -387,7 +387,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   menubackgroundinit.c
   menuinsert.c
   lensflareocclusion.c
-  animationreset.c
   scrollingdecoration.c
   scrollingdecorationcreate.c
   scrollingtrackeffect.c

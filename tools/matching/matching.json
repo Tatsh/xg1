@@ -184,6 +184,9 @@
   "src/n64/animationlighting.c": {
     "ApplySceneAnimationLighting": "0x800f8a84"
   },
+  "src/n64/animationreset.c": {
+    "ResetSceneAnimationState": "0x800f5e60"
+  },
   "src/n64/animationstateinit.c": {
     "InitializeSceneAnimationState": "0x800f62c4"
   },

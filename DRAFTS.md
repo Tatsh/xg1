@@ -38,7 +38,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateAndDrawSceneAnimationSlots](src/n64/drafts/animationframe.c)                   | `0x800f7254` | 85.14%              | 436            | 436            | No          |
 | [UpdateSceneAnimationLight](src/n64/drafts/animationlight.c)                          | `0x800f963c` | 92.07%              | 348            | 340            | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)                  | `0x800fa634` | 94.92%              | 2296           | 2280           | No          |
-| [ResetSceneAnimationState](src/n64/drafts/animationreset.c)                           | `0x800f5e60` | 77.29%              | 96             | 104            | No          |
 | [AssignSceneAnimationSlot](src/n64/drafts/animationslotassign.c)                      | `0x800f6148` | 89.58%              | 380            | 380            | No          |
 | [ReleaseSceneAnimationSlotKinds](src/n64/drafts/animationslotrelease.c)               | `0x800f7408` | 92.81%              | 128            | 128            | No          |
 | [AdvanceSceneAnimationState](src/n64/drafts/animationstateadvance.c)                  | `0x800f669c` | 93.21%              | 380            | 372            | No          |
