@@ -78,12 +78,12 @@ void InitializeRacerRaceState(RacerPhysicsStateCandidate *racer,
         racer->upVectorOffset[1] = 0.0f;
         racer->upVectorOffset[2] = 0.0f;
         racer->upVector[1] = RACER_RESET_UP_Y;
-        racer->velocity[0] = 0.0f;
         racer->velocity[1] = 0.0f;
         racer->velocity[2] = 0.0f;
-        racer->previousVelocity[0] = 0.0f;
+        racer->velocity[0] = 0.0f;
         racer->previousVelocity[1] = 0.0f;
         racer->previousVelocity[2] = 0.0f;
+        racer->previousVelocity[0] = 0.0f;
         memcpy(racer->secondaryChassisPoints[0], racer->chassisEndpoints[0], sizeof(offset));
         memcpy(racer->secondaryChassisPoints[1], racer->chassisEndpoints[1], sizeof(offset));
         memcpy(racer->secondaryPointVelocities[0], racer->velocity, sizeof(offset));
@@ -165,18 +165,18 @@ void InitializeRacerRaceState(RacerPhysicsStateCandidate *racer,
         for (i = RACER_RESET_LAP_TIMES - 1; i >= 0; i--) {
             racer->lapTicks[i] = RACER_RESET_MISSING;
         }
-        racer->score = 0;
-        racer->raceEventFlags = 0;
         racer->lastScoreDropTick = 0;
-        racer->overtakeCount = 0;
-        racer->weaponEnergy = RACER_RESET_FULL_RESOURCE;
-        racer->primaryWeaponBarrelSide = 0;
+        racer->raceEventFlags = 0;
         racer->weaponFireEvent = 0;
-        racer->nPendingWeapon = RACER_RESET_MISSING;
+        racer->overtakeCount = 0;
+        racer->weaponAimDirection[0] = 0;
         racer->nWeaponCode = RACER_WEAPON_UNEQUIPPED;
         racer->health = RACER_RESET_FULL_RESOURCE;
+        racer->weaponEnergy = RACER_RESET_FULL_RESOURCE;
         racer->activeFieldMode = 0;
-        racer->weaponAimDirection[0] = 0;
+        racer->primaryWeaponBarrelSide = 0;
+        racer->score = 0;
+        racer->nPendingWeapon = RACER_RESET_MISSING;
         racer->weaponAimDirection[1] = 0;
         racer->weaponAimDirection[2] = RACER_RESET_AIM_Z;
         racer->primaryWeaponType = racer->vehicleParameters->primaryWeaponType;
@@ -211,7 +211,6 @@ void InitializeRacerRaceState(RacerPhysicsStateCandidate *racer,
         racer->frontTrackContact.velocityCorrection[0] = 0;
         racer->frontTrackContact.velocityCorrection[1] = 0;
         racer->frontTrackContact.velocityCorrection[2] = 0;
-        racer->frontTrackContact.surfaceCorrection[0] = 0;
         racer->frontTrackContact.surfaceCorrection[1] = 0;
         racer->frontTrackContact.surfaceCorrection[2] = 0;
         racer->frontTrackContact.kind = RACER_RESET_MISSING;
@@ -250,6 +249,7 @@ void InitializeRacerRaceState(RacerPhysicsStateCandidate *racer,
         racer->finishMotionFlag = 0;
         racer->steeringDisruption = 0;
         racer->lastProjectileLaunchTick = RACER_RESET_MISSING;
+        racer->frontTrackContact.surfaceCorrection[0] = 0;
         racer->lastHitTick = RACER_RESET_MISSING;
         racer->weaponActiveFrames = 0;
         racer->weaponActivityFrames = 0;

@@ -198,7 +198,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRacerPortalEndpoint](src/n64/drafts/racerportalupdate.c)                       | `0x800d5904` | 97.76%              | 508            | 504            | No          |
 | [UpdateRacerProgressRankings](src/n64/drafts/racerrankings.c)                         | `0x800a521c` | 96.46%              | 548            | 536            | No          |
 | [RepositionRacerAtNextFlaggedPathNode](src/n64/drafts/racerreposition.c)              | `0x800a695c` | 95.88%              | 1020           | 996            | No          |
-| [InitializeRacerRaceState](src/n64/drafts/racerreset.c)                               | `0x8004ee58` | 90.21%              | 1600           | 1576           | No          |
+| [InitializeRacerRaceState](src/n64/drafts/racerreset.c)                               | `0x8004ee58` | 90.74%              | 1600           | 1576           | No          |
 | [RenderRacerProjectedShadow](src/n64/drafts/racershadow.c)                            | `0x800d4174` | 97.01%              | 2036           | 2016           | No          |
 | [CalculateRacerSpatialSoundParameters](src/n64/drafts/racerspatialparameters.c)       | `0x8005a5c0` | 51.77%              | 124            | 104            | No          |
 | [PlayRacerSpatialSoundWithParameters](src/n64/drafts/racerspatialsound.c)             | `0x8005a6a0` | 98.16%              | 196            | 196            | No          |
