@@ -402,6 +402,7 @@ xg1_add_sn64_sources(xg1_n64
   racerspatialparameters.c
   weapontrackedsound.c
   weaponaudiblesound.c
+  weaponsoundcallback.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

@@ -2062,6 +2062,9 @@
   "src/n64/weaponsound.c": {
     "PlayRacerWeaponSound": "0x800b6168"
   },
+  "src/n64/weaponsoundcallback.c": {
+    "HandleSustainedRacerWeaponSound": "0x800b6014"
+  },
   "src/n64/weapontrackedsound.c": {
     "HandleTrackedSourceSpatialSound": "0x8005a8e8"
   }

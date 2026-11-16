@@ -28,7 +28,7 @@ s32 HandleSustainedRacerWeaponSound(s32 event,
         }
         racer->sustainedWeaponSoundCode = RACER_WEAPON_SOUND_INACTIVE;
         slot->userData1 = 0;
-        return 0;
+        break;
 
     case SOUND_EFFECT_CALLBACK_UPDATE:
         if (racer == 0) {
@@ -45,13 +45,13 @@ s32 HandleSustainedRacerWeaponSound(s32 event,
             slot->pitchMultiplier =
                 (f32)((f64)slot->pitchMultiplier - g_dSustainedWeaponSoundActivePitchStep);
         }
-        return 0;
+        break;
 
     case SOUND_EFFECT_CALLBACK_RELEASE:
         if (racer != 0) {
             racer->sustainedWeaponSoundCode = RACER_WEAPON_SOUND_INACTIVE;
         }
-        return 0;
+        break;
     }
     return 0;
 }

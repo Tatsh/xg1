@@ -402,7 +402,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   vehiclepreview.c
   visiblescene.c
   weaponcontrols.c
-  weaponsoundcallback.c
   weaponrender.c
   weaponupdate.c
   wavingpanelmesh.c
