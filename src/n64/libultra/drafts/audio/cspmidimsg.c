@@ -15,6 +15,8 @@ static void SetSequencePlayerTempo(ALCSPlayer *player, f32 microsecondsPerQuarte
 
 /** @stub @ghidraAddress USA: 0x8008140c */
 static void HandleCompressedSequenceTempoEvent(ALCSPlayer *player, ALAudioEvent *event) {
+    ALSequenceTempoPayload *tempoEvent = &event->payload.tempoEvent;
+    ALEventQueue *queue = &player->eventQueue;
     ALEventListItem *item;
     ALEventListItem *next;
     s32 absolute = 0;
@@ -24,6 +26,7 @@ static void HandleCompressedSequenceTempoEvent(ALCSPlayer *player, ALAudioEvent 
     s32 eventTime;
     s32 oldMicrosecondsPerTick;
     s32 tempo;
+    s32 ticks;
     u32 interruptMask;
 
     if (event->payload.tempoEvent.status != CSP_META_STATUS ||
@@ -31,9 +34,8 @@ static void HandleCompressedSequenceTempoEvent(ALCSPlayer *player, ALAudioEvent 
         return;
     }
     oldMicrosecondsPerTick = player->microsecondsPerTick;
-    tempo = (event->payload.tempoEvent.tempoHigh << CSP_TEMPO_HIGH_SHIFT) |
-            (event->payload.tempoEvent.tempoMiddle << CSP_TEMPO_MIDDLE_SHIFT) |
-            event->payload.tempoEvent.tempoLow;
+    tempo = (tempoEvent->tempoHigh << CSP_TEMPO_HIGH_SHIFT) |
+            (tempoEvent->tempoMiddle << CSP_TEMPO_MIDDLE_SHIFT) | tempoEvent->tempoLow;
     SetSequencePlayerTempo(player, tempo);
     item = (ALEventListItem *)player->eventQueue.allocList.next;
     while (item) {
@@ -60,22 +62,22 @@ static void HandleCompressedSequenceTempoEvent(ALCSPlayer *player, ALAudioEvent 
     item = pending;
     while (item) {
         next = (ALEventListItem *)item->node.next;
-        item->delta = (u32)player->microsecondsPerTick * (item->delta / oldMicrosecondsPerTick);
+        ticks = item->delta / oldMicrosecondsPerTick;
+        item->delta = ticks * player->microsecondsPerTick;
         interruptMask = osSetIntMask(OS_IM_NONE);
-        previous = &player->eventQueue.allocList;
-        while (previous) {
+        for (previous = &queue->allocList; previous != 0; previous = previous->next) {
             if (!previous->next) {
                 alLink(&item->node, previous);
                 break;
+            } else {
+                following = (ALEventListItem *)previous->next;
+                if (item->delta < following->delta) {
+                    following->delta -= item->delta;
+                    alLink(&item->node, previous);
+                    break;
+                }
+                item->delta -= following->delta;
             }
-            following = (ALEventListItem *)previous->next;
-            if (item->delta < following->delta) {
-                following->delta -= item->delta;
-                alLink(&item->node, previous);
-                break;
-            }
-            item->delta -= following->delta;
-            previous = previous->next;
         }
         osSetIntMask(interruptMask);
         item = next;

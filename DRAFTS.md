@@ -341,8 +341,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [alCSeqNew](src/n64/libultra/drafts/audio/cseqnext.c)                                 | `0x800808bc` | 100.00%             | 276            | 276            | Yes         |
 | [alCSeqNextEvent](src/n64/libultra/drafts/audio/cseqnext.c)                           | `0x800805c4` | 93.42%              | 760            | 752            | No          |
 | [HandleCompressedSequenceMidiMessage](src/n64/libultra/drafts/audio/cspmidimsg.c)     | `0x800815dc` | 94.39%              | 2088           | 2072           | No          |
-| [HandleCompressedSequencePlayerEvents](src/n64/libultra/drafts/audio/cspmidimsg.c)    | `0x80081e0c` | 94.38%              | 1556           | 1536           | No          |
-| [HandleCompressedSequenceTempoEvent](src/n64/libultra/drafts/audio/cspmidimsg.c)      | `0x8008140c` | 94.40%              | 464            | 452            | No          |
+| [HandleCompressedSequencePlayerEvents](src/n64/libultra/drafts/audio/cspmidimsg.c)    | `0x80081e0c` | 98.08%              | 1556           | 1556           | No          |
+| [HandleCompressedSequenceTempoEvent](src/n64/libultra/drafts/audio/cspmidimsg.c)      | `0x8008140c` | 100.00%             | 464            | 464            | Yes         |
 | [SetSequencePlayerTempo](src/n64/libultra/drafts/audio/cspmidimsg.c)                  | `0x800813d0` | 100.00%             | 52             | 52             | Yes         |
 | [alCSPNew](src/n64/libultra/drafts/audio/cspnew.c)                                    | `0x80082420` | 99.89%              | 364            | 364            | No          |
 | [AppendEnvelopeMixCommands](src/n64/libultra/drafts/audio/envmixer.c)                 | `0x80086ea4` | 96.45%              | 664            | 664            | No          |
