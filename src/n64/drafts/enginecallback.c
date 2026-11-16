@@ -5,7 +5,6 @@
 s32 HandleRacerEngineSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2) {
     AudioRacerSnapshot *racer = &g_adAudioRacerSnapshots[userData2][g_nAudioSnapshotBank];
     s32 volume;
-    s32 difference;
 
     switch ((u32)event) {
     case SOUND_EFFECT_CALLBACK_START:
@@ -56,9 +55,8 @@ s32 HandleRacerEngineSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 
             if (slot->volumeFixed16 >= volume) {
                 slot->volumeFixed16 = volume;
             } else {
-                difference = volume - slot->volumeFixed16;
-                slot->volumeFixed16 = difference < ENGINE_SOUND_VOLUME_STEP ?
-                                          slot->volumeFixed16 + difference :
+                slot->volumeFixed16 = (volume - slot->volumeFixed16) < ENGINE_SOUND_VOLUME_STEP ?
+                                          slot->volumeFixed16 + (volume - slot->volumeFixed16) :
                                           slot->volumeFixed16 + ENGINE_SOUND_VOLUME_STEP;
             }
         }
