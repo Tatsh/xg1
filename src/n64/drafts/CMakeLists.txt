@@ -263,7 +263,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   collisiontrail.c
   collisiontrailcreate.c
   collisiontrailupdate.c
-  fadingracestatus.c
   fixedorientation.c
   fixedscaledeuler.c
   followcamera.c

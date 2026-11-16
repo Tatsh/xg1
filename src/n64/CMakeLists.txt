@@ -384,6 +384,7 @@ xg1_add_sn64_sources(xg1_n64
   laptimepopup.c
   tournamentresultsinit.c
   racedifficultyitem.c
+  fadingracestatus.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

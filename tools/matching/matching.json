@@ -317,6 +317,9 @@
   "src/n64/fading_racer_notification.c": {
     "DrawFadingRacerNotification": "0x800bfa0c"
   },
+  "src/n64/fadingracestatus.c": {
+    "DrawFadingRaceStatusPanel": "0x800bd038"
+  },
   "src/n64/finishmenudisplaylist.c": {
     "FinishMenuDisplayList": "0x8006f170"
   },

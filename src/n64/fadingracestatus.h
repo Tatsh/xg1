@@ -33,8 +33,8 @@ enum {
     PAUSE_PANEL_DIVIDER = 100,
     PAUSE_PANEL_EXPANDED_DIVIDER = 90
 };
-#define PAUSE_PANEL_MIN(a, b) ((a) > (b) ? (b) : (a))
-#define PAUSE_PANEL_MAX(a, b) ((a) < (b) ? (b) : (a))
+#define PAUSE_PANEL_MIN(a, b) ((a) <= (b) ? (a) : (b))
+#define PAUSE_PANEL_MAX(a, b) ((a) >= (b) ? (a) : (b))
 #define PAUSE_PANEL_CLAMP(a) PAUSE_PANEL_MAX(0, PAUSE_PANEL_MIN(a, PAUSE_PANEL_MAX_ALPHA))
 #define PAUSE_PANEL_ABS(a) ((a) < 0 ? -(a) : (a))
 #define PAUSE_PANEL_TRIANGLE(a)                                                                    \

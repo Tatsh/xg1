@@ -1,4 +1,4 @@
-#include "fadingracestatus.h"
+#include "n64/fadingracestatus.h"
 
 void DrawFadingRaceStatusPanel(s32 x, s32 y, s32 inRace, s32 allowRestart) {
     s32 firstColor;
