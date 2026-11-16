@@ -9,6 +9,12 @@ static __inline__ s32 ClampSaveValue(s32 value, s32 low, s32 high) {
     }
     return result;
 }
+#define CLAMP_SAVE_VALUE(value, low, high)                                                         \
+    if ((value) < (low)) {                                                                         \
+        (value) = (low);                                                                           \
+    } else if ((high) < (value)) {                                                                 \
+        (value) = (high);                                                                          \
+    }
 
 static __inline__ s8 ReadSaveByte(const u8 **source, s32 *remaining) {
     u8 value;
@@ -84,9 +90,11 @@ s32 DeserializeGameSave(const u8 *source, s32 remaining) {
         }
     }
     value = ReadSaveWord(&source, &remaining);
-    g_sLiveGameSave.musicVolume = ClampSaveValue(value, 0, GAME_SAVE_FULL_VOLUME);
+    CLAMP_SAVE_VALUE(value, 0, GAME_SAVE_FULL_VOLUME)
+    g_sLiveGameSave.musicVolume = value;
     value = ReadSaveWord(&source, &remaining);
-    g_sLiveGameSave.soundEffectVolume = ClampSaveValue(value, 0, GAME_SAVE_FULL_VOLUME);
+    CLAMP_SAVE_VALUE(value, 0, GAME_SAVE_FULL_VOLUME)
+    g_sLiveGameSave.soundEffectVolume = value;
     g_sLiveGameSave.multiplayerVerticalSplit = (s8)ReadSaveByte(&source, &remaining);
     g_sLiveGameSave.threePlayerWidePanel = (s8)ReadSaveByte(&source, &remaining);
     value = (s8)ReadSaveByte(&source, &remaining);

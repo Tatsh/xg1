@@ -93,7 +93,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderFramebufferTileTransition](src/n64/drafts/framebuffertiles.c)                  | `0x800ef808` | 90.34%              | 1648           | 1632           | No          |
 | [UpdateFrontendStartupStages](src/n64/drafts/frontendstartupupdate.c)                 | `0x80060ea0` | 93.39%              | 448            | 420            | No          |
 | [RenderFullViewportRaceHud](src/n64/drafts/fullracehud.c)                             | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |
-| [DeserializeGameSave](src/n64/drafts/gamesaveread.c)                                  | `0x80067710` | 97.81%              | 3152           | 3160           | No          |
+| [DeserializeGameSave](src/n64/drafts/gamesaveread.c)                                  | `0x80067710` | 98.15%              | 3152           | 3152           | No          |
 | [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                                | `0x80053978` | 91.57%              | 3308           | 3332           | No          |
 | [SubmitGraphicsTaskFromFrame](src/n64/drafts/graphicstaskframe.c)                     | `0x8006d93c` | 83.31%              | 260            | 252            | No          |
 | [SubmitGraphicsTaskFromDisplayList](src/n64/drafts/graphicstasksubmit.c)              | `0x8006d824` | 89.71%              | 280            | 272            | No          |
@@ -192,7 +192,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderRacerWeaponProjectile](src/n64/drafts/projectilerender.c)                      | `0x800c5f9c` | 97.57%              | 2256           | 2268           | No          |
 | [ConfigureRaceModeAndEntrants](src/n64/drafts/raceconfiguration.c)                    | `0x80068360` | 94.74%              | 2332           | 2312           | No          |
 | [DrawRaceStartCountdown](src/n64/drafts/racecountdown.c)                              | `0x800bcd5c` | 93.31%              | 732            | 720            | No          |
-| [HandleRaceDifficultyMenuItem](src/n64/drafts/racedifficultyitem.c)                   | `0x800df418` | 97.89%              | 568            | 568            | No          |
 | [RenderRaceHudForViewportLayout](src/n64/drafts/racehud.c)                            | `0x8006dc64` | 94.47%              | 5388           | 5308           | No          |
 | [InitializeRaceSession](src/n64/drafts/raceinit.c)                                    | `0x80051c28` | 91.20%              | 2240           | 2216           | No          |
 | [PrepareRaceInterfaceTextAndCheats](src/n64/drafts/raceinterface.c)                   | `0x8005bdd0` | 98.63%              | 728            | 728            | No          |
