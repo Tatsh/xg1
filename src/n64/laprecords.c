@@ -1,4 +1,4 @@
-#include "n64/drafts/laprecords.h"
+#include "n64/laprecords.h"
 
 #include "common/widestring.h"
 #include "n64/drafts/postraceresults.h"
@@ -16,7 +16,7 @@ void UpdatePostRaceLapRecords(s32 updateProgress) {
     RacerTrackRecordCandidate *track =
         &g_adPhysicsTrackRecords[g_sPhysicsRaceConfiguration.recordTrackIndex];
     PostRaceResultCandidate *result;
-    s32 racer, lap, rank, shift, nameLength;
+    s32 racer, lap, nameLength;
 
     if (g_dwSavedRuntimeFeatureFlags &
         (RACER_OPTION_INCREASED_ACCELERATION | RACER_OPTION_UNLIMITED_BOOST)) {
@@ -44,19 +44,19 @@ void UpdatePostRaceLapRecords(s32 updateProgress) {
         result = &g_pPostRaceResults[humanRacer];
         if (updateProgress && result->profile->humanControlled &&
             humanTicks < track->lapRecords[TRACK_RECORD_RANKS - 1].ticks) {
-            for (rank = 0; humanTicks >= track->lapRecords[rank].ticks; rank++) {
+            for (racer = 0; humanTicks >= track->lapRecords[racer].ticks; racer++) {
             }
-            if (rank == 0) {
+            if (racer == 0) {
                 result->awardedPoints++;
             }
-            for (shift = TRACK_RECORD_RANKS - 1; shift > rank; shift--) {
-                track->lapRecords[shift] = track->lapRecords[shift - 1];
+            for (lap = TRACK_RECORD_RANKS - 1; lap > racer; lap--) {
+                track->lapRecords[lap] = track->lapRecords[lap - 1];
             }
-            track->lapRecords[rank].ticks = humanTicks;
+            track->lapRecords[racer].ticks = humanTicks;
             for (nameLength = 0; result->profile->name[nameLength]; nameLength++) {
-                track->lapRecords[rank].name[nameLength] = result->profile->name[nameLength];
+                track->lapRecords[racer].name[nameLength] = result->profile->name[nameLength];
             }
-            track->lapRecords[rank].name[nameLength] = 0;
+            track->lapRecords[racer].name[nameLength] = 0;
             FormatWideTextFromByteFormatString(
                 g_awPostRaceRecordPrompt,
                 g_szResultsFinishTimeFormat,
@@ -70,9 +70,9 @@ void UpdatePostRaceLapRecords(s32 updateProgress) {
                                          LAP_RECORD_SOUND_PAN,
                                          0);
             OpenResultRecordNameEntry((SelectionProfilePrefixCandidate *)result->profile,
-                                      track->lapRecords[rank].name,
+                                      track->lapRecords[racer].name,
                                       g_awPostRaceRecordPrompt,
-                                      rank + 1);
+                                      racer + 1);
         }
     }
     if (fastestRacer >= 0) {

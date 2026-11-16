@@ -715,7 +715,6 @@ PROVIDE(g_nPostRaceResultsRowHeight = 0x8017ab9c);
 PROVIDE(g_nPostRacePasswordVisible = 0x8017aad4);
 PROVIDE(g_nMenuWorkerFrameCounter = 0x80095f44);
 PROVIDE(g_szProgressPasswordEntryBuffer = 0x80169cc8);
-PROVIDE(g_szResultsFinishTimeFormat = 0x8009e694);
 PROVIDE(g_szResultsColorFormat = 0x8009e748);
 PROVIDE(g_nPostRaceSessionSavePending = 0x8017ab48);
 PROVIDE(g_nPostRaceTournamentSavePending = 0x8017ab4c);

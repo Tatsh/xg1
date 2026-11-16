@@ -99,7 +99,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ConvertHeatIntensityToRenderTextures](src/n64/drafts/heattextureconvert.c)           | `0x800b1eac` | 61.18%              | 288            | 288            | No          |
 | [DrawAlternatingHingedStripWipe](src/n64/drafts/hingedstripwipe.c)                    | `0x80060218` | 98.42%              | 1292           | 1288           | No          |
 | [CreateRacerImpactEffect](src/n64/drafts/impactinit.c)                                | `0x800b34a8` | 96.22%              | 492            | 492            | No          |
-| [UpdatePostRaceLapRecords](src/n64/drafts/laprecords.c)                               | `0x800e82a0` | 98.73%              | 868            | 868            | No          |
 | [RenderLensFlareGhostSprite](src/n64/drafts/lensflareghost.c)                         | `0x800ff45c` | 98.46%              | 1328           | 1324           | No          |
 | [LoadSceneLensFlareSource](src/n64/drafts/lensflareload.c)                            | `0x800fefb8` | 92.50%              | 368            | 368            | No          |
 | [UpdateLensFlareOcclusionFromDepthBuffer](src/n64/drafts/lensflareocclusion.c)        | `0x80100560` | 97.58%              | 512            | 512            | No          |

@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_LAPRECORDS_H
-#define XG1_N64_DRAFTS_LAPRECORDS_H
+#ifndef XG1_N64_LAPRECORDS_H
+#define XG1_N64_LAPRECORDS_H
 
 #include "ultratypes.h"
 
