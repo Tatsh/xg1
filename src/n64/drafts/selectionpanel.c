@@ -72,14 +72,16 @@ s32 HandleVehicleSelectionPreviewSound(s32 event,
             }
             if (slot->volumeFixed16 < volume) {
                 difference = volume - slot->volumeFixed16;
-                slot->volumeFixed16 = difference < PREVIEW_SOUND_VOLUME_STEP ?
-                                          slot->volumeFixed16 + difference :
-                                          slot->volumeFixed16 + PREVIEW_SOUND_VOLUME_STEP;
+                if (difference >= PREVIEW_SOUND_VOLUME_STEP) {
+                    difference = PREVIEW_SOUND_VOLUME_STEP;
+                }
+                slot->volumeFixed16 += difference;
             } else {
                 difference = slot->volumeFixed16 - volume;
-                slot->volumeFixed16 = difference < PREVIEW_SOUND_VOLUME_STEP ?
-                                          slot->volumeFixed16 - difference :
-                                          slot->volumeFixed16 - PREVIEW_SOUND_VOLUME_STEP;
+                if (difference >= PREVIEW_SOUND_VOLUME_STEP) {
+                    difference = PREVIEW_SOUND_VOLUME_STEP;
+                }
+                slot->volumeFixed16 -= difference;
             }
         } else {
             slot->volumeFixed16 = slot->volumeFixed16 < PREVIEW_SOUND_VOLUME_STEP ?
