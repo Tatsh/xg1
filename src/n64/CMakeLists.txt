@@ -400,6 +400,7 @@ xg1_add_sn64_sources(xg1_n64
   menustack.c
   impactinit.c
   racerspatialparameters.c
+  weapontrackedsound.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

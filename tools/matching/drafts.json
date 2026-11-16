@@ -1469,11 +1469,6 @@
     "function": "HandleSustainedRacerWeaponSound",
     "rodata_address": "0x8009c37c"
   },
-  "src/n64/drafts/weapontrackedsound.c": {
-    "address": "0x8005a8e8",
-    "function": "HandleTrackedSourceSpatialSound",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/weaponupdate.c": {
     "address": "0x800c6978",
     "function": "UpdateRacerWeaponController",

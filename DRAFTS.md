@@ -311,7 +311,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRacerWeaponProjectile](src/n64/drafts/weaponprojectile.c)                      | `0x800c5180` | 90.75%              | 3612           | 3572           | No          |
 | [RenderRacerWeaponController](src/n64/drafts/weaponrender.c)                          | `0x800c93a4` | 90.14%              | 32436          | 32616          | No          |
 | [HandleSustainedRacerWeaponSound](src/n64/drafts/weaponsoundcallback.c)               | `0x800b6014` | 94.94%              | 340            | 348            | No          |
-| [HandleTrackedSourceSpatialSound](src/n64/drafts/weapontrackedsound.c)                | `0x8005a8e8` | 72.59%              | 116            | 116            | No          |
 | [UpdateRacerWeaponController](src/n64/drafts/weaponupdate.c)                          | `0x800c6978` | 90.16%              | 10796          | 10816          | No          |
 | [RenderWideSplitRaceHud](src/n64/drafts/wideracehud.c)                                | `0x800c06e4` | 94.38%              | 1840           | 1836           | No          |
 | [HandleRacerWindSound](src/n64/drafts/windcallback.c)                                 | `0x8005aff8` | 97.72%              | 788            | 788            | No          |
