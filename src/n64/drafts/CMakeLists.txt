@@ -244,7 +244,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   localizedbanner.c
   localizedbannerstart.c
   localizedbannerupdate.c
-  monitorstreamread.c
   musicplayback.c
   menuscreenrequest.c
   menufactoryrequest.c

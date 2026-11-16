@@ -22,7 +22,8 @@ u32 ReadCartridgeMonitorStream(s32 file, void *data, u32 size) {
         }
         received = SubmitCartridgeMonitorHostRequest(MONITOR_STREAM_READ_REQUEST, file, chunk, 0);
         if (received == 0) {
-            break;
+            __osRestoreInt_80075108(interruptState);
+            return total;
         }
         CopyPiMappedBytesToRam((volatile u8 *)MONITOR_READ_WINDOW, data, received);
         data = (u8 *)data + received;

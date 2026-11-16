@@ -378,6 +378,7 @@ xg1_add_sn64_sources(xg1_n64
   animationframeseek.c
   fading_racer_notification.c
   animationstateinit.c
+  monitorstreamread.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

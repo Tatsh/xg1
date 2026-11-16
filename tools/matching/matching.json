@@ -1380,6 +1380,9 @@
     "__osGetSR_800762DC": "0x800762dc",
     "__osSetSR_800762E8": "0x800762e8"
   },
+  "src/n64/monitorstreamread.c": {
+    "ReadCartridgeMonitorStream": "0x80075f88"
+  },
   "src/n64/monitorstreamwrite.c": {
     "WriteCartridgeMonitorStream": "0x8007604c"
   },
