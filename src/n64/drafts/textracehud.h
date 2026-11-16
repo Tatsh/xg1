@@ -2,9 +2,9 @@
 #define XG1_TEXTRACEHUD_DRAFT_H
 
 #include "hud.h"
-#include "n64/drafts/laptimepopup.h"
 #include "n64/drafts/opponentmarkers.h"
 #include "n64/elapsedlaptext.h"
+#include "n64/laptimepopup.h"
 #include "n64/weaponhud.h"
 #include "printf.h"
 #include "racehud.h"

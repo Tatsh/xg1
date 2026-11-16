@@ -448,6 +448,9 @@
     "__osDisableInt": "0x800750d0",
     "__osRestoreInt": "0x80075108"
   },
+  "src/n64/laptimepopup.c": {
+    "DrawRacerLapTimePopup": "0x800bfaf4"
+  },
   "src/n64/layeredimage.c": {
     "RenderSceneAnimationLayeredImage": "0x800f9798"
   },

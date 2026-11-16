@@ -1274,3 +1274,5 @@ PROVIDE(g_adFrontendControllerInputs = 0x8016a470);
 PROVIDE(g_abPakFileManagerRequests = 0x800961a0);
 PROVIDE(g_awHudLapRecordText = 0x80175398);
 PROVIDE(g_szHudRecordTextFormat = 0x8009c9a4);
+PROVIDE(g_szLapTimePopupFormat = 0x8009caa8);
+PROVIDE(g_dLapTimePopupFadeScale = 0x8009cab0);

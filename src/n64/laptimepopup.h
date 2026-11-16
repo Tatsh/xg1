@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_LAPTIMEPOPUP_H
-#define XG1_N64_DRAFTS_LAPTIMEPOPUP_H
+#ifndef XG1_N64_LAPTIMEPOPUP_H
+#define XG1_N64_LAPTIMEPOPUP_H
 
 #include "n64/drafts/racerphysics.h"
 

@@ -381,6 +381,7 @@ xg1_add_sn64_sources(xg1_n64
   monitorstreamread.c
   animationreset.c
   racertriangleupdate.c
+  laptimepopup.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

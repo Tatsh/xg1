@@ -106,7 +106,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawAlternatingHingedStripWipe](src/n64/drafts/hingedstripwipe.c)                    | `0x80060218` | 98.42%              | 1292           | 1288           | No          |
 | [CreateRacerImpactEffect](src/n64/drafts/impactinit.c)                                | `0x800b34a8` | 96.22%              | 492            | 492            | No          |
 | [UpdatePostRaceLapRecords](src/n64/drafts/laprecords.c)                               | `0x800e82a0` | 98.73%              | 868            | 868            | No          |
-| [DrawRacerLapTimePopup](src/n64/drafts/laptimepopup.c)                                | `0x800bfaf4` | 91.05%              | 648            | 648            | No          |
 | [RenderLensFlareGhostSprite](src/n64/drafts/lensflareghost.c)                         | `0x800ff45c` | 98.46%              | 1328           | 1324           | No          |
 | [LoadSceneLensFlareSource](src/n64/drafts/lensflareload.c)                            | `0x800fefb8` | 92.50%              | 368            | 368            | No          |
 | [UpdateLensFlareOcclusionFromDepthBuffer](src/n64/drafts/lensflareocclusion.c)        | `0x80100560` | 97.58%              | 512            | 512            | No          |
@@ -221,7 +220,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CreateRacerTriangleParticlePool](src/n64/drafts/racertrianglecreate.c)               | `0x80100fa8` | 98.59%              | 396            | 396            | No          |
 | [EmitRacerTriangleParticle](src/n64/drafts/racertriangleemit.c)                       | `0x80101704` | 90.56%              | 432            | 444            | No          |
 | [AdvanceRaceModeStage](src/n64/drafts/racestage.c)                                    | `0x80068c7c` | 97.10%              | 1028           | 1028           | No          |
-| [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                              | `0x8006b1ac` | 90.03%              | 9848           | 9844           | No          |
+| [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                              | `0x8006b1ac` | 92.20%              | 9848           | 9912           | No          |
 | [RunRaceSimulationWorkerThread](src/n64/drafts/raceworker.c)                          | `0x800524e8` | 92.64%              | 5108           | 5060           | No          |
 | [ApplyRadialRacerScreenFlash](src/n64/drafts/radialflash.c)                           | `0x800f485c` | 65.00%              | 352            | 396            | No          |
 | [UpdateRandomHorizontalDrift](src/n64/drafts/randomdrift.c)                           | `0x800b3288` | 98.44%              | 540            | 540            | No          |

@@ -1,4 +1,4 @@
-#include "n64/drafts/laptimepopup.h"
+#include "n64/laptimepopup.h"
 
 #include "n64/elapsedlaptime.h"
 #include "n64/font.h"
@@ -34,7 +34,6 @@ void DrawRacerLapTimePopup(RacerPhysicsStateCandidate *racer, s32 x, s32 y, s32 
             opacity = LAP_POPUP_MAX_OPACITY;
         }
         ticks = racer->lastLapTicks;
-        text[LAP_POPUP_TEXT_CAPACITY - 1] = 0;
         component = ticks / LAP_CLOCK_TICKS_PER_MINUTE;
         text[0] = component / LAP_CLOCK_DECIMAL_BASE + '0';
         text[1] = component % LAP_CLOCK_DECIMAL_BASE + '0';
@@ -48,6 +47,7 @@ void DrawRacerLapTimePopup(RacerPhysicsStateCandidate *racer, s32 x, s32 y, s32 
                     LAP_CLOCK_HUNDREDTHS_PER_SECOND / LAP_CLOCK_TICKS_PER_SECOND;
         text[6] = component / LAP_CLOCK_DECIMAL_BASE + '0';
         text[7] = component % LAP_CLOCK_DECIMAL_BASE + '0';
+        text[LAP_POPUP_TEXT_CAPACITY - 1] = 0;
         RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                   g_szLapTimePopupFormat,
                                   FONT_ALIGN_CENTER,

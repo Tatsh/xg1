@@ -185,7 +185,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   resultssaveprompt.c
   menuquadxy.c
   menuquadxz.c
-  laptimepopup.c
   portalgrid.c
   screenshot.c
   selectionpanellayout.c
