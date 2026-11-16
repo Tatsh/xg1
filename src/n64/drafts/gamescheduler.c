@@ -1,5 +1,7 @@
 #include "gamescheduler.h"
 
+#include "n64/gamesavestate.h"
+
 void RunGameTaskScheduler(void *argument) {
     s32 graphicsYielded = 0;
     s32 audioFramePending = 0;
@@ -182,7 +184,7 @@ void RunGameTaskScheduler(void *argument) {
                 break;
             }
             if (!(raceState & SCHEDULER_WORKER_NEEDS_INITIALIZATION)) {
-                for (i = 0; i < g_nRaceSetupLocalPlayerCount; ++i) {
+                for (i = 0; i < g_sLiveGameSave.raceSetupLocalPlayerCount; ++i) {
                     g_adRacerControlInputs[i] =
                         g_adControllerPadState[g_adActiveRaceEntrantProfiles[i]->controllerIndex];
                 }

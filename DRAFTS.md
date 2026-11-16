@@ -92,7 +92,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateFrontendStartupStages](src/n64/drafts/frontendstartupupdate.c)                 | `0x80060ea0` | 93.39%              | 448            | 420            | No          |
 | [RenderFullViewportRaceHud](src/n64/drafts/fullracehud.c)                             | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |
 | [DeserializeGameSave](src/n64/drafts/gamesaveread.c)                                  | `0x80067710` | 98.15%              | 3152           | 3152           | No          |
-| [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                                | `0x80053978` | 91.57%              | 3308           | 3332           | No          |
+| [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                                | `0x80053978` | 91.87%              | 3308           | 3332           | No          |
 | [SubmitGraphicsTaskFromFrame](src/n64/drafts/graphicstaskframe.c)                     | `0x8006d93c` | 83.31%              | 260            | 252            | No          |
 | [SubmitGraphicsTaskFromDisplayList](src/n64/drafts/graphicstasksubmit.c)              | `0x8006d824` | 89.71%              | 280            | 272            | No          |
 | [CreateTrackGuidedProjectileFormation](src/n64/drafts/guidedformationcreate.c)        | `0x800c46b0` | 95.66%              | 816            | 812            | No          |
@@ -252,7 +252,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderScrollingTrackEffect](src/n64/drafts/scrollingtrackeffect.c)                   | `0x801059b0` | 97.74%              | 496            | 496            | No          |
 | [ResolveSegmentAgainstTrackTriangleList](src/n64/drafts/segmentcollision.c)           | `0x800afb14` | 96.06%              | 2616           | 2640           | No          |
 | [ResolveSegmentThroughTrackCollisionGrid](src/n64/drafts/segmentgrid.c)               | `0x800b054c` | 95.27%              | 960            | 952            | No          |
-| [UpdateVehicleSelectionPanel](src/n64/drafts/selectionpanel.c)                        | `0x800e289c` | 93.72%              | 4780           | 4804           | No          |
+| [UpdateVehicleSelectionPanel](src/n64/drafts/selectionpanel.c)                        | `0x800e289c` | 94.51%              | 4780           | 4816           | No          |
 | [ArrangeVehicleSelectionPanels](src/n64/drafts/selectionpanellayout.c)                | `0x800e21f0` | 98.90%              | 724            | 724            | No          |
 | [DrawVehicleSelectionStatistics](src/n64/drafts/selectionstats.c)                     | `0x800e5d68` | 94.24%              | 788            | 788            | No          |
 | [RenderStaggeredShockwaveBurst](src/n64/drafts/shockwaveburst.c)                      | `0x800b8424` | 98.09%              | 2316           | 2304           | No          |
@@ -286,7 +286,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderTopBottomScreenWipe](src/n64/drafts/topbottomwipe.c)                           | `0x80051aa4` | 88.87%              | 388            | 388            | No          |
 | [DrawTopLeftDiagonalScreenWipe](src/n64/drafts/topleftwipe.c)                         | `0x800d8040` | 86.65%              | 776            | 776            | No          |
 | [RenderTournamentResultsScreen](src/n64/drafts/tournamentresults.c)                   | `0x800eeebc` | 93.89%              | 1840           | 1820           | No          |
-| [UpdateTournamentRosterScreen](src/n64/drafts/tournamentroster.c)                     | `0x800f273c` | 91.88%              | 1680           | 1676           | No          |
+| [UpdateTournamentRosterScreen](src/n64/drafts/tournamentroster.c)                     | `0x800f273c` | 94.85%              | 1680           | 1664           | No          |
 | [RenderTournamentRosterScreen](src/n64/drafts/tournamentrosterrender.c)               | `0x800f2dcc` | 92.66%              | 1472           | 1484           | No          |
 | [HandleTrackCategoryMenuItem](src/n64/drafts/trackcategory.c)                         | `0x800e1654` | 92.47%              | 1448           | 1452           | No          |
 | [TraverseTrackCollisionGeometry](src/n64/drafts/trackcollisiongeometry.c)             | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |

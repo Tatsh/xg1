@@ -1,5 +1,7 @@
 #include "selectionpanel.h"
 
+#include "n64/gamesavestate.h"
+
 s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
                                 MenuControllerInput *input,
                                 s32 active) {
@@ -211,20 +213,21 @@ s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
                                                  SELECTION_OPTION_SOUND_VOLUME,
                                                  SELECT_SOUND_PAN(panel),
                                                  0);
-                    g_nMultiplayerVerticalSplit = !g_nMultiplayerVerticalSplit;
+                    g_sLiveGameSave.multiplayerVerticalSplit =
+                        !g_sLiveGameSave.multiplayerVerticalSplit;
                 } else if (g_nVehicleSelectionPlayerCount == 3) {
                     QueueSoundEffectWithControls(SELECTION_LAYOUT_SOUND,
                                                  1.0f,
                                                  SELECTION_OPTION_SOUND_VOLUME,
                                                  SELECT_SOUND_PAN(panel),
                                                  0);
-                    if (!g_nThreePlayerWidePanel) {
-                        g_nThreePlayerWidePanel = 1;
-                        g_nMultiplayerVerticalSplit = 1;
-                    } else if (g_nMultiplayerVerticalSplit) {
-                        g_nMultiplayerVerticalSplit = 0;
+                    if (!g_sLiveGameSave.threePlayerWidePanel) {
+                        g_sLiveGameSave.threePlayerWidePanel = 1;
+                        g_sLiveGameSave.multiplayerVerticalSplit = 1;
+                    } else if (g_sLiveGameSave.multiplayerVerticalSplit) {
+                        g_sLiveGameSave.multiplayerVerticalSplit = 0;
                     } else {
-                        g_nThreePlayerWidePanel = 0;
+                        g_sLiveGameSave.threePlayerWidePanel = 0;
                     }
                 }
                 ArrangeVehicleSelectionPanels(-1, 0);
