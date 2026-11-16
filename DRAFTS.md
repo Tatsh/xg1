@@ -149,7 +149,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleControllerPakFileRowEvent](src/n64/drafts/pakfilerow.c)                        | `0x800748e4` | 96.83%              | 864            | 860            | No          |
 | [QueueControllerPakFileListing](src/n64/drafts/paklistqueue.c)                        | `0x80071770` | 87.39%              | 176            | 164            | No          |
 | [PollControllerPakPortStatus](src/n64/drafts/pakpoll.c)                               | `0x800721c0` | 98.49%              | 304            | 308            | No          |
-| [InitializeControllerPakPortWithRecovery](src/n64/drafts/pakport.c)                   | `0x80071c18` | 95.07%              | 848            | 844            | No          |
+| [InitializeControllerPakPortWithRecovery](src/n64/drafts/pakport.c)                   | `0x80071c18` | 98.61%              | 848            | 848            | No          |
 | [LoadChecksummedControllerPakSave](src/n64/drafts/pakread.c)                          | `0x80072cac` | 92.45%              | 856            | 852            | No          |
 | [WriteChecksummedControllerPakSave](src/n64/drafts/pakwrite.c)                        | `0x80073004` | 92.68%              | 880            | 876            | No          |
 | [InitializePathProbeAheadOfRacer](src/n64/drafts/pathprobeahead.c)                    | `0x800aafb4` | 89.92%              | 788            | 792            | No          |
@@ -187,7 +187,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleRaceModeMenuItem](src/n64/drafts/racemodeitem.c)                               | `0x800df004` | 93.74%              | 1044           | 1024           | No          |
 | [DrawRaceProgressStrip](src/n64/drafts/raceprogressstrip.c)                           | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
 | [LoadRacerStartPosition](src/n64/drafts/racer_start_load.c)                           | `0x800a5138` | 84.21%              | 228            | 220            | No          |
-| [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                      | `0x800acca4` | 90.01%              | 6472           | 6508           | No          |
+| [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                      | `0x800acca4` | 90.97%              | 6472           | 6500           | No          |
 | [InitializeRacerCamera](src/n64/drafts/racercamerainit.c)                             | `0x8004eca0` | 93.00%              | 400            | 400            | No          |
 | [UpdateRacerImpactAndAreaField](src/n64/drafts/racerimpact.c)                         | `0x800b3b44` | 99.98%              | 2196           | 2196           | No          |
 | [InitializeRacerImpactFrame](src/n64/drafts/racerimpactframe.c)                       | `0x800b3694` | 93.72%              | 468            | 468            | No          |

@@ -32,7 +32,10 @@ void InitializeControllerPakPortWithRecovery(MenuControllerInput *inputs,
                     finished = 0;
                     break;
                 }
-                goto warning;
+                if (recoveryMode != PAK_RECOVERY_REQUIRE_STORAGE) {
+                    RunNestedControllerPakDialog(PAK_SAVE_WARNING_TEXT, port, 0, 0, 0, 0, 0);
+                }
+                break;
             }
             if (g_anControllerAccessoryTypes[port] != PAK_PORT_UNIDENTIFIED &&
                 g_anControllerAccessoryTypes[port] != CONTROLLER_PAK_SAVE_CAPACITY_REJECTED) {

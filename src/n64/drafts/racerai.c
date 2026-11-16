@@ -167,7 +167,11 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
                 break;
             }
             if (g_adRacerPhysicsStates[frontIndex].controlMode != 1) {
-                goto checkPrimaryAim;
+                if (((dot < -0.99) & (distance < 2000.0f)) && distance > 200.0f &&
+                    racer->weaponEnergy > 0.0f) {
+                    input->buttons |= mapping->primaryFireMask;
+                }
+                break;
             }
             if (GenerateBoundedGameRandom(100) >= 80) {
                 goto checkPrimaryAim;
