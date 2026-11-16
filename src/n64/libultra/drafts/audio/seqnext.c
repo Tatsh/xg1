@@ -9,7 +9,7 @@ enum {
     AL_SEQ_DELTA_BITS = 7
 };
 
-u32 ReadMidiVariableLengthValue(ALSeq *sequence) {
+static u32 ReadMidiVariableLengthValue(ALSeq *sequence) {
     u8 byte;
     u32 value;
 
@@ -83,4 +83,16 @@ void alSeqNextEvent(ALSeq *sequence, ALAudioEvent *event) {
         }
         event->payload.midiEvent.data2 = 0;
     }
+}
+
+s32 alSeqNextDelta(ALSeq *sequence, s32 *deltaTicks) {
+    u8 *location;
+
+    if (sequence->location >= sequence->base + sequence->byteLength) {
+        return 0;
+    }
+    location = sequence->location;
+    *deltaTicks = ReadMidiVariableLengthValue(sequence);
+    sequence->location = location;
+    return 1;
 }

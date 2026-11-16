@@ -345,9 +345,9 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleStandardSequenceMidiMessage](src/n64/libultra/drafts/audio/seqmidimsg.c)       | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |
 | [HandleStandardSequencePlayerEvents](src/n64/libultra/drafts/audio/seqmidimsg.c)      | `0x8008360c` | 92.01%              | 1572           | 1556           | No          |
 | [alSeqNewMarker](src/n64/libultra/drafts/audio/seqnewmarker.c)                        | `0x80084148` | 99.86%              | 288            | 288            | No          |
-| [ReadMidiVariableLengthValue](src/n64/libultra/drafts/audio/seqnext.c)                | `0x80083f78` | 98.95%              | 76             | 76             | No          |
-| [alSeqNextEvent](src/n64/libultra/drafts/audio/seqnext.c)                             | `0x80083fc4` | 80.98%              | 388            | 396            | No          |
-| [alSeqNextDelta](src/n64/libultra/drafts/audio/seqnextdelta.c)                        | `0x800843a0` | 31.14%              | 88             | 100            | No          |
+| [ReadMidiVariableLengthValue](src/n64/libultra/drafts/audio/seqnext.c)                | `0x80083f78` | 100.00%             | 76             | 76             | Yes         |
+| [alSeqNextDelta](src/n64/libultra/drafts/audio/seqnext.c)                             | `0x800843a0` | 98.41%              | 88             | 88             | No          |
+| [alSeqNextEvent](src/n64/libultra/drafts/audio/seqnext.c)                             | `0x80083fc4` | 87.42%              | 388            | 388            | No          |
 | [alSeqpNew](src/n64/libultra/drafts/audio/seqpnew.c)                                  | `0x80083da4` | 99.90%              | 384            | 384            | No          |
 | [__seqpReleaseVoice](src/n64/libultra/drafts/audio/seqpreleasevoice.c)                | `0x8008282c` | 99.40%              | 300            | 300            | No          |
 | [HandleSoundPlayerEvent](src/n64/libultra/drafts/audio/sndplayer.c)                   | `0x800845d4` | 100.00%             | 8              | 8              | Yes         |
