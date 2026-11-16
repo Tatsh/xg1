@@ -4,6 +4,7 @@
 #include "common/memory.h"
 #include "n64/drafts/pakwrite.h"
 #include "n64/libultra/include/pfsdeletefile.h"
+#include "n64/paklist.h"
 
 s32 VerifyControllerPakFileReadWrite(s32 port) {
     u8 original[PAK_VERIFY_TRANSFER_BYTES];
@@ -15,7 +16,7 @@ s32 VerifyControllerPakFileReadWrite(s32 port) {
     s32 index;
 
     memcpy(extension, g_abPakVerificationExtension, sizeof(extension));
-    result = osPfsAllocateFile(&g_adControllerAccessoryPfs[port],
+    result = osPfsAllocateFile(&g_adControllerPakDirectoryRuntime.ports[port],
                                g_wPakSaveCompanyCode,
                                g_dwPakSaveGameCode,
                                g_adPakSaveGameName,
@@ -25,13 +26,13 @@ s32 VerifyControllerPakFileReadWrite(s32 port) {
     switch (result) {
     case 0:
     case PFS_ERR_EXIST:
-        result = osPfsFindFile(&g_adControllerAccessoryPfs[port],
+        result = osPfsFindFile(&g_adControllerPakDirectoryRuntime.ports[port],
                                g_wPakSaveCompanyCode,
                                g_dwPakSaveGameCode,
                                g_adPakSaveGameName,
                                extension,
                                &file);
-        osPfsDeleteFile(&g_adControllerAccessoryPfs[port],
+        osPfsDeleteFile(&g_adControllerPakDirectoryRuntime.ports[port],
                         g_wPakSaveCompanyCode,
                         g_dwPakSaveGameCode,
                         g_adPakSaveGameName,
@@ -39,7 +40,7 @@ s32 VerifyControllerPakFileReadWrite(s32 port) {
         return !result;
     case PFS_DATA_FULL:
     case PFS_DIR_FULL:
-        if (osPfsFindFile(&g_adControllerAccessoryPfs[port],
+        if (osPfsFindFile(&g_adControllerPakDirectoryRuntime.ports[port],
                           g_wPakSaveCompanyCode,
                           g_dwPakSaveGameCode,
                           g_adPakSaveGameName,
@@ -47,8 +48,12 @@ s32 VerifyControllerPakFileReadWrite(s32 port) {
                           &file)) {
             return 1;
         }
-        result = osPfsReadWriteFile(
-            &g_adControllerAccessoryPfs[port], file, PFS_READ, 0, sizeof(original), original);
+        result = osPfsReadWriteFile(&g_adControllerPakDirectoryRuntime.ports[port],
+                                    file,
+                                    PFS_READ,
+                                    0,
+                                    sizeof(original),
+                                    original);
         if (result == PFS_ERR_BAD_DATA) {
             return 1;
         }
@@ -59,7 +64,7 @@ s32 VerifyControllerPakFileReadWrite(s32 port) {
         for (index = 0; index < PAK_VERIFY_TRANSFER_BYTES; index++) {
             modified[index] = original[index] + index;
         }
-        if (osPfsReadWriteFile(&g_adControllerAccessoryPfs[port],
+        if (osPfsReadWriteFile(&g_adControllerPakDirectoryRuntime.ports[port],
                                file,
                                PFS_WRITE,
                                0,
@@ -67,11 +72,15 @@ s32 VerifyControllerPakFileReadWrite(s32 port) {
                                modified)) {
             succeeded = 0;
         }
-        if (osPfsReadWriteFile(
-                &g_adControllerAccessoryPfs[port], file, PFS_READ, 0, sizeof(modified), modified)) {
+        if (osPfsReadWriteFile(&g_adControllerPakDirectoryRuntime.ports[port],
+                               file,
+                               PFS_READ,
+                               0,
+                               sizeof(modified),
+                               modified)) {
             succeeded = 0;
         }
-        if (osPfsReadWriteFile(&g_adControllerAccessoryPfs[port],
+        if (osPfsReadWriteFile(&g_adControllerPakDirectoryRuntime.ports[port],
                                file,
                                PFS_WRITE,
                                0,

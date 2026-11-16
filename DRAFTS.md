@@ -158,7 +158,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [PollControllerPakPortStatus](src/n64/drafts/pakpoll.c)                               | `0x800721c0` | 98.49%              | 304            | 308            | No          |
 | [InitializeControllerPakPortWithRecovery](src/n64/drafts/pakport.c)                   | `0x80071c18` | 95.07%              | 848            | 844            | No          |
 | [LoadChecksummedControllerPakSave](src/n64/drafts/pakread.c)                          | `0x80072cac` | 92.45%              | 856            | 852            | No          |
-| [VerifyControllerPakFileReadWrite](src/n64/drafts/pakverify.c)                        | `0x80071928` | 94.97%              | 752            | 760            | No          |
+| [VerifyControllerPakFileReadWrite](src/n64/drafts/pakverify.c)                        | `0x80071928` | 97.98%              | 752            | 760            | No          |
 | [WriteChecksummedControllerPakSave](src/n64/drafts/pakwrite.c)                        | `0x80073004` | 92.68%              | 880            | 876            | No          |
 | [InitializePathProbeAheadOfRacer](src/n64/drafts/pathprobeahead.c)                    | `0x800aafb4` | 89.92%              | 788            | 792            | No          |
 | [ResolveTrackPathProbeBranches](src/n64/drafts/pathresolve.c)                         | `0x800a63cc` | 91.14%              | 1424           | 1368           | No          |
