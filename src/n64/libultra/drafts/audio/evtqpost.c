@@ -6,8 +6,8 @@ void alEvtqPostEvent(ALEventQueue *queue, ALAudioEvent *event, s32 delayMicrosec
     ALEventListItem *next;
     ALLink *link;
     s32 appendAtEnd = 0;
-    ALLink *following;
     u32 interruptMask;
+    ALLink *following;
 
     interruptMask = osSetIntMask(OS_IM_NONE);
     item = (ALEventListItem *)queue->freeList.next;

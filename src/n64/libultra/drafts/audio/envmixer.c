@@ -51,8 +51,8 @@ static s16 CalculateEnvelopeRateFixed16(f64 initial, f64 target, s32 count, u16 
         for (; count; count >>= 1) {
             if (count & 1) {
                 rate *= power;
+                power *= power;
             }
-            power *= power;
         }
         power = rate * rate;
         step = power * power;
@@ -140,10 +140,10 @@ Acmd *alEnvmixerPull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acm
     Acmd *next = commands;
     ALVoiceUpdate *update;
     s32 previousTime = sampleOffset;
+    f32 pitch;
     s32 samples, volume;
     s16 inputOffset = 0;
     s16 outputOffset = 0;
-    f32 pitch;
 
     while (mixer->controlList) {
         samples = mixer->controlList->sampleTime - previousTime;

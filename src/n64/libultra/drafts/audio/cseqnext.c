@@ -46,10 +46,10 @@ static u32 ReadCompressedSequenceVariableLengthValue(ALCSeq *sequence, s32 track
 }
 
 void alCSeqNextEvent(ALCSeq *sequence, ALAudioEvent *event) {
-    u32 delta;
-    u32 previousDelta;
     s32 track;
+    u32 delta;
     s32 nextTrack;
+    u32 previousDelta;
     u32 byte;
     u8 status;
     u8 type;

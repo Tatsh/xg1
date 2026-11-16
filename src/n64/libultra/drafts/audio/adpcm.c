@@ -75,13 +75,13 @@ static Acmd *AppendAdpcmDecodeCommands(Acmd *commands,
 }
 
 Acmd *alAdpcmPull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *commands) {
+    s32 remaining, overrun, extra, availableBytes, clearOffset;
     ALLoadFilter *filter = state;
     Acmd *next = commands;
-    s32 looping, samples;
     s32 cached;
     s32 decodeCount, frames, bytes;
     s32 destination, scratch;
-    s32 remaining, overrun, extra, availableBytes, clearOffset;
+    s32 looping, samples;
     s32 restarted = 0;
 
     if (count == 0) {
