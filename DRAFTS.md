@@ -86,7 +86,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [BuildFixedScaledEulerTransform](src/n64/drafts/fixedscaledeuler.c)                   | `0x8005de84` | 98.71%              | 464            | 464            | No          |
 | [HandleFixedPointSliderMenuItem](src/n64/drafts/fixedslider.c)                        | `0x80069f60` | 98.78%              | 788            | 788            | No          |
 | [UpdateRacerFollowCamera](src/n64/drafts/followcamera.c)                              | `0x800a2e38` | 90.73%              | 8956           | 8920           | No          |
-| [QueueDeferredFontGlyph](src/n64/drafts/fontbatchqueue.c)                             | `0x80062940` | 92.39%              | 568            | 568            | No          |
+| [QueueDeferredFontGlyph](src/n64/drafts/fontbatchqueue.c)                             | `0x80062940` | 95.81%              | 568            | 568            | No          |
 | [LoadAndRelocateFontDatabase](src/n64/drafts/fontload.c)                              | `0x800619e8` | 99.01%              | 484            | 484            | No          |
 | [LookupFontGlyph](src/n64/drafts/fontlookup.c)                                        | `0x80061d04` | 92.10%              | 808            | 804            | No          |
 | [PrepareFramebufferTileTransition](src/n64/drafts/framebufferprepare.c)               | `0x800ef69c` | 83.63%              | 364            | 356            | No          |

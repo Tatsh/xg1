@@ -2,7 +2,6 @@
 
 s32 QueueDeferredFontGlyph(FontGlyphCandidate *glyph, u32 scaleFixed16, s16 x, s16 y, u32 color) {
     u32 index;
-    FontGlyphGroup *group;
 
     if ((u16)(x + FONT_BATCH_CULL_WIDTH) > 3 * FONT_BATCH_CULL_WIDTH ||
         y < -FONT_BATCH_CULL_HEIGHT || y > 2 * FONT_BATCH_CULL_HEIGHT) {
@@ -42,18 +41,17 @@ s32 QueueDeferredFontGlyph(FontGlyphCandidate *glyph, u32 scaleFixed16, s16 x, s
         g_pQueuedTextGlyphGroups[index].glyph = glyph;
         g_wQueuedTextGlyphGroupCount++;
     }
-    group = &g_pQueuedTextGlyphGroups[index];
     g_pQueuedTextGlyphRecords[g_wNextQueuedTextGlyphIndex].nextAndColorIndex =
         (g_pQueuedTextGlyphRecords[g_wNextQueuedTextGlyphIndex].nextAndColorIndex &
          FONT_BATCH_COLOR_MASK) |
-        (group->firstGlyphIndex << FONT_BATCH_LINK_SHIFT);
+        (g_pQueuedTextGlyphGroups[index].firstGlyphIndex << FONT_BATCH_LINK_SHIFT);
     g_pQueuedTextGlyphRecords[g_wNextQueuedTextGlyphIndex].x = x;
     g_pQueuedTextGlyphRecords[g_wNextQueuedTextGlyphIndex].y = y;
     g_pQueuedTextGlyphRecords[g_wNextQueuedTextGlyphIndex].nextAndColorIndex =
         (g_pQueuedTextGlyphRecords[g_wNextQueuedTextGlyphIndex].nextAndColorIndex &
          FONT_BATCH_LINK_MASK) |
         (g_nLastQueuedGlyphColorIndex & FONT_BATCH_COLOR_MASK);
-    group->firstGlyphIndex = g_wNextQueuedTextGlyphIndex;
+    g_pQueuedTextGlyphGroups[index].firstGlyphIndex = g_wNextQueuedTextGlyphIndex;
     g_wNextQueuedTextGlyphIndex++;
     return 1;
 }
