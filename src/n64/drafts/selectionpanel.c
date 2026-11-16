@@ -153,7 +153,12 @@ s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
                             OpenResultRecordNameEntry(panel->profile, 0, 0, 0);
                         } else if (input[g_nFrontendActiveControllerPort].pressedButtons &
                                    (CONT_B | CONT_G | CONT_R)) {
-                            goto closeControls;
+                            QueueSoundEffectWithControls(SELECTION_ACTION_SOUND,
+                                                         1.0f,
+                                                         SELECTION_MENU_SOUND_VOLUME,
+                                                         SELECT_SOUND_PAN(panel),
+                                                         0);
+                            panel->controlsOpen = 0;
                         }
                         break;
                     case SELECT_CONTROL_SPEED:
@@ -226,7 +231,12 @@ s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
                             panel->profile->bindings.actions = g_sPlayerControlResetMapping;
                         } else if (input[g_nFrontendActiveControllerPort].pressedButtons &
                                    (CONT_B | CONT_G | CONT_R)) {
-                            goto closeControls;
+                            QueueSoundEffectWithControls(SELECTION_ACTION_SOUND,
+                                                         1.0f,
+                                                         SELECTION_MENU_SOUND_VOLUME,
+                                                         SELECT_SOUND_PAN(panel),
+                                                         0);
+                            panel->controlsOpen = 0;
                         }
                         break;
                     case SELECT_CONTROL_CLOSE:
