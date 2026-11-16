@@ -35,19 +35,21 @@ void UpdateScorePickupState(ScorePickupState *state, f32 position[3]) {
         UPDATE_ARTWORK(artwork);
         state->phaseProgress = (s32)((u32)state->phaseProgress + 1);
         for (i = 0; i < g_nCollisionRacerLimit; i++) {
-            racer = &g_adRacerPhysicsStates[i];
-            if (state->excludedRacer == racer) {
+            if (state->excludedRacer == &g_adRacerPhysicsStates[i]) {
                 continue;
             }
-            if ((f64)sqrtf((racer->position[0] - position[0]) * (racer->position[0] - position[0]) +
-                           (racer->position[1] - position[1]) * (racer->position[1] - position[1]) +
-                           (racer->position[2] - position[2]) *
-                               (racer->position[2] - position[2])) <
+            if ((f64)sqrtf((g_adRacerPhysicsStates[i].position[0] - position[0]) *
+                               (g_adRacerPhysicsStates[i].position[0] - position[0]) +
+                           (g_adRacerPhysicsStates[i].position[1] - position[1]) *
+                               (g_adRacerPhysicsStates[i].position[1] - position[1]) +
+                           (g_adRacerPhysicsStates[i].position[2] - position[2]) *
+                               (g_adRacerPhysicsStates[i].position[2] - position[2])) <
                 SCORE_PICKUP_COLLECTION_RADIUS) {
-                racer->score = (s32)((u32)racer->score + 1);
-                racer->health = (f32)MIN((f64)racer->health + SCORE_PICKUP_HEALTH_GAIN,
-                                         SCORE_PICKUP_HEALTH_MAXIMUM);
-                PlayRacerSpatialSound(racer, SCORE_PICKUP_COLLECT_SOUND);
+                g_adRacerPhysicsStates[i].score = (s32)((u32)g_adRacerPhysicsStates[i].score + 1);
+                g_adRacerPhysicsStates[i].health =
+                    (f32)MIN((f64)g_adRacerPhysicsStates[i].health + SCORE_PICKUP_HEALTH_GAIN,
+                             SCORE_PICKUP_HEALTH_MAXIMUM);
+                PlayRacerSpatialSound(&g_adRacerPhysicsStates[i], SCORE_PICKUP_COLLECT_SOUND);
                 state->phaseProgress = SCORE_PICKUP_FULL_PROGRESS;
                 state->phase = SCORE_PICKUP_COLLECTED;
                 break;

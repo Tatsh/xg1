@@ -134,14 +134,15 @@ void UpdateScenePlaylistSpatialSoundParameters(ScenePlaylistAnimationPrefixCandi
         }
     }
     for (; channelIndex < SCENE_PLAYLIST_SPATIAL_CHANNEL_COUNT; channelIndex++) {
-        channel = &channels[channelIndex];
-        channel->basePitchMultiplier = PLAYLIST_SOUND_IDLE_PITCH;
-        channel->dopplerMultiplier = PLAYLIST_SOUND_IDLE_PITCH;
-        channel->baseVolumeFixed16 = channel->baseVolumeFixed16 >= PLAYLIST_SOUND_FADE_STEP ?
-                                         channel->baseVolumeFixed16 - PLAYLIST_SOUND_FADE_STEP :
-                                         0.0f;
-        channel->volumeFixed16 = channel->volumeFixed16 >= PLAYLIST_SOUND_FADE_STEP ?
-                                     channel->volumeFixed16 - PLAYLIST_SOUND_FADE_STEP :
-                                     0.0f;
+        channels[channelIndex].basePitchMultiplier = PLAYLIST_SOUND_IDLE_PITCH;
+        channels[channelIndex].dopplerMultiplier = PLAYLIST_SOUND_IDLE_PITCH;
+        channels[channelIndex].baseVolumeFixed16 =
+            channels[channelIndex].baseVolumeFixed16 >= PLAYLIST_SOUND_FADE_STEP ?
+                channels[channelIndex].baseVolumeFixed16 - PLAYLIST_SOUND_FADE_STEP :
+                0.0f;
+        channels[channelIndex].volumeFixed16 =
+            channels[channelIndex].volumeFixed16 >= PLAYLIST_SOUND_FADE_STEP ?
+                channels[channelIndex].volumeFixed16 - PLAYLIST_SOUND_FADE_STEP :
+                0.0f;
     }
 }

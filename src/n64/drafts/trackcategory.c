@@ -72,12 +72,11 @@ s32 HandleTrackCategoryMenuItem(
                                              entries[index].flags & MENU_ENTRY_SELECTED,
                                              0);
         } else {
-            panel = &entries[index];
-            if (g_nExpandedTrackCategory == panel->value.index) {
-                panel->flags = (panel->flags | MENU_ENTRY_DISABLED) &
-                               ~(MENU_ENTRY_SELECTED | MENU_ENTRY_HIDDEN);
+            if (g_nExpandedTrackCategory == entries[index].value.index) {
+                entries[index].flags = (entries[index].flags | MENU_ENTRY_DISABLED) &
+                                       ~(MENU_ENTRY_SELECTED | MENU_ENTRY_HIDDEN);
                 AnimateMenuPanelTransformAndFade(
-                    panel,
+                    &entries[index],
                     TRACK_CATEGORY_EXPANDED_X << TRACK_CATEGORY_FIXED_SHIFT,
                     TRACK_CATEGORY_EXPANDED_Y << TRACK_CATEGORY_FIXED_SHIFT,
                     TRACK_CATEGORY_EXPANDED_SCALE,
@@ -85,9 +84,10 @@ s32 HandleTrackCategoryMenuItem(
                     0,
                     0);
             } else {
-                panel->flags = (panel->flags | MENU_ENTRY_DISABLED) & ~MENU_ENTRY_SELECTED;
+                entries[index].flags =
+                    (entries[index].flags | MENU_ENTRY_DISABLED) & ~MENU_ENTRY_SELECTED;
                 AnimateMenuPanelTransformAndFade(
-                    panel,
+                    &entries[index],
                     -(index & 1) & (TRACK_CATEGORY_SCREEN_WIDTH << TRACK_CATEGORY_FIXED_SHIFT),
                     -((index & 2) != 0) &
                         (TRACK_CATEGORY_SCREEN_HEIGHT << TRACK_CATEGORY_FIXED_SHIFT),
@@ -96,8 +96,8 @@ s32 HandleTrackCategoryMenuItem(
                     0,
                     0,
                     0);
-                if (!panel->display.opacity) {
-                    panel->flags |= MENU_ENTRY_HIDDEN;
+                if (!entries[index].display.opacity) {
+                    entries[index].flags |= MENU_ENTRY_HIDDEN;
                 }
             }
         }

@@ -96,12 +96,12 @@ void UpdateScenePlaylistPresentation(MenuControllerInput *inputs, s32 allowExit)
                     ConfigureRaceModeAndEntrants(RACE_CONFIGURATION_ATTRACT);
                 }
             } else {
-                entry = &g_adScenePlaylistSequence[g_nScenePlaylistSequenceIndex];
-                g_nScenePlaylistCurrentEntry = entry->animationIndex;
+                g_nScenePlaylistCurrentEntry =
+                    g_adScenePlaylistSequence[g_nScenePlaylistSequenceIndex].animationIndex;
                 g_nScenePlaylistCurrentOverlayEnabled =
                     (u32)g_nScenePlaylistTextClockFixed16 - PLAYLIST_UPDATE_TEXT_START >
                             PLAYLIST_UPDATE_TEXT_SPAN - 1 ?
-                        entry->overlayEnabled :
+                        g_adScenePlaylistSequence[g_nScenePlaylistSequenceIndex].overlayEnabled :
                         0;
                 SeekSceneAnimationFrame(
                     g_adScenePlaylistAnimations[g_nScenePlaylistCurrentEntry].state,

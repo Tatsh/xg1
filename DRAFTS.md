@@ -155,13 +155,13 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [WriteChecksummedControllerPakSave](src/n64/drafts/pakwrite.c)                        | `0x80073004` | 92.68%              | 880            | 876            | No          |
 | [InitializePathProbeAheadOfRacer](src/n64/drafts/pathprobeahead.c)                    | `0x800aafb4` | 89.92%              | 788            | 792            | No          |
 | [ResolveTrackPathProbeBranches](src/n64/drafts/pathresolve.c)                         | `0x800a63cc` | 91.14%              | 1424           | 1368           | No          |
-| [CompareTrackPathAttributeWeights](src/n64/drafts/pathweightcompare.c)                | `0x800acb98` | 92.46%              | 268            | 268            | No          |
+| [CompareTrackPathAttributeWeights](src/n64/drafts/pathweightcompare.c)                | `0x800acb98` | 92.61%              | 268            | 268            | No          |
 | [DrawRacerPickupQueue](src/n64/drafts/pickupqueue.c)                                  | `0x800ba4f8` | 87.20%              | 1256           | 1280           | No          |
 | [RenderScenePlaylistEntry](src/n64/drafts/playlistentry.c)                            | `0x800d982c` | 90.30%              | 1796           | 1788           | No          |
 | [RenderScenePlaylistPresentation](src/n64/drafts/playlistrender.c)                    | `0x800d9f30` | 95.62%              | 1932           | 1936           | No          |
-| [UpdateScenePlaylistSpatialSoundParameters](src/n64/drafts/playlistsound.c)           | `0x800da73c` | 91.23%              | 1980           | 1968           | No          |
+| [UpdateScenePlaylistSpatialSoundParameters](src/n64/drafts/playlistsound.c)           | `0x800da73c` | 92.21%              | 1980           | 1972           | No          |
 | [HandleScenePlaylistSoundChannel](src/n64/drafts/playlistsoundchannel.c)              | `0x800daef8` | 87.31%              | 260            | 260            | No          |
-| [UpdateScenePlaylistPresentation](src/n64/drafts/playlistupdate.c)                    | `0x800d7b4c` | 96.55%              | 1268           | 1260           | No          |
+| [UpdateScenePlaylistPresentation](src/n64/drafts/playlistupdate.c)                    | `0x800d7b4c` | 97.54%              | 1268           | 1260           | No          |
 | [SelectStrongestLocalPointLights](src/n64/drafts/pointlights.c)                       | `0x800a13e8` | 93.74%              | 2252           | 2240           | No          |
 | [UpdatePooledRacerShots](src/n64/drafts/pooledshotupdate.c)                           | `0x800c2618` | 91.76%              | 2504           | 2512           | No          |
 | [InitializePortalMembraneGrids](src/n64/drafts/portalgrid.c)                          | `0x800d4968` | 97.96%              | 716            | 716            | No          |
@@ -234,7 +234,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateScheduledSceneAnimationSequences](src/n64/drafts/scheduledanimationupdate.c)   | `0x800fb9f0` | 93.54%              | 480            | 476            | No          |
 | [CreateTrackScorePickup](src/n64/drafts/scorepickupcreate.c)                          | `0x801047ec` | 94.39%              | 296            | 292            | No          |
 | [InitializeScorePickupPlacement](src/n64/drafts/scorepickupinit.c)                    | `0x801045e8` | 94.19%              | 516            | 508            | No          |
-| [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                          | `0x80104b48` | 96.86%              | 1892           | 1900           | No          |
+| [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                          | `0x80104b48` | 97.48%              | 1892           | 1892           | No          |
 | [ExportMaskedBlurScreenshotTga](src/n64/drafts/screenshot.c)                          | `0x8006a3d8` | 91.83%              | 712            | 712            | No          |
 | [RenderTwoLayerScrollingDecoration](src/n64/drafts/scrollingdecoration.c)             | `0x801043d8` | 91.56%              | 512            | 512            | No          |
 | [CreateTwoLayerScrollingDecoration](src/n64/drafts/scrollingdecorationcreate.c)       | `0x80104320` | 73.97%              | 156            | 160            | No          |
@@ -278,7 +278,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderTournamentResultsScreen](src/n64/drafts/tournamentresults.c)                   | `0x800eeebc` | 94.11%              | 1840           | 1820           | No          |
 | [UpdateTournamentRosterScreen](src/n64/drafts/tournamentroster.c)                     | `0x800f273c` | 94.85%              | 1680           | 1664           | No          |
 | [RenderTournamentRosterScreen](src/n64/drafts/tournamentrosterrender.c)               | `0x800f2dcc` | 92.66%              | 1472           | 1484           | No          |
-| [HandleTrackCategoryMenuItem](src/n64/drafts/trackcategory.c)                         | `0x800e1654` | 92.47%              | 1448           | 1452           | No          |
+| [HandleTrackCategoryMenuItem](src/n64/drafts/trackcategory.c)                         | `0x800e1654` | 92.71%              | 1448           | 1452           | No          |
 | [TraverseTrackCollisionGeometry](src/n64/drafts/trackcollisiongeometry.c)             | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
 | [CreateIntermittentTrackFlash](src/n64/drafts/trackflashcreate.c)                     | `0x80100920` | 87.71%              | 332            | 332            | No          |
 | [InterpolateTrackFogAtCamera](src/n64/drafts/trackfog.c)                              | `0x800a2244` | 99.93%              | 1092           | 1092           | No          |
