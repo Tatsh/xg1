@@ -215,7 +215,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [EmitRacerTriangleParticle](src/n64/drafts/racertriangleemit.c)                       | `0x80101704` | 90.56%              | 432            | 444            | No          |
 | [AdvanceRaceModeStage](src/n64/drafts/racestage.c)                                    | `0x80068c7c` | 97.10%              | 1028           | 1028           | No          |
 | [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                              | `0x8006b1ac` | 92.20%              | 9848           | 9912           | No          |
-| [RunRaceSimulationWorkerThread](src/n64/drafts/raceworker.c)                          | `0x800524e8` | 92.64%              | 5108           | 5060           | No          |
+| [RunRaceSimulationWorkerThread](src/n64/drafts/raceworker.c)                          | `0x800524e8` | 92.68%              | 5108           | 5060           | No          |
 | [ApplyRadialRacerScreenFlash](src/n64/drafts/radialflash.c)                           | `0x800f485c` | 65.00%              | 352            | 396            | No          |
 | [UpdateRandomHorizontalDrift](src/n64/drafts/randomdrift.c)                           | `0x800b3288` | 98.44%              | 540            | 540            | No          |
 | [DrawRearRacerRadar](src/n64/drafts/rearradar.c)                                      | `0x800bde7c` | 90.12%              | 1696           | 1692           | No          |

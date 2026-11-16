@@ -2,12 +2,14 @@
 
 #include "n64/scheduledanimationupdate.h"
 
+#define RACE_AUDIO_FULL_FADE 1.0f
+
 void RunRaceSimulationWorkerThread(void *argument) {
     OSContPad neutralInput;
     OSMesg message;
     OSMesgQueue *replyQueue;
     OSMesgQueue *commandQueue;
-    f32 audioFade = g_flRaceAudioInitialFade;
+    f32 audioFade = RACE_AUDIO_FULL_FADE;
     OSTime seed;
     s32 generateAi;
     s32 finishCount;
@@ -71,10 +73,10 @@ void RunRaceSimulationWorkerThread(void *argument) {
             }
             if (!g_nRacePaused) {
                 g_nSimulationTick++;
-                if (audioFade < g_flRaceAudioMaximumFade) {
+                if (audioFade < RACE_AUDIO_FULL_FADE) {
                     audioFade += RACE_AUDIO_FADE_IN_STEP;
-                    if (audioFade > g_flRaceAudioMaximumFade) {
-                        audioFade = g_flRaceAudioMaximumFade;
+                    if (audioFade > RACE_AUDIO_FULL_FADE) {
+                        audioFade = RACE_AUDIO_FULL_FADE;
                     }
                     SetMusicMasterVolume((s32)(g_nConfiguredMusicVolume * audioFade));
                     SetGeneralSoundEffectVolumeScale(
@@ -546,7 +548,7 @@ void RunRaceSimulationWorkerThread(void *argument) {
             break;
         case GAME_EVENT_EXPORT_SCREENSHOT:
             ExportMaskedBlurScreenshotTga(
-                g_szRaceScreenshotName,
+                "d:\\screen",
                 ((RaceWorkerGraphicsFrameCandidate *)
                      g_pDoubleBufferedGraphicsTaskMemory)[g_nGraphicsTaskBufferIndex]
                     .framebuffer,

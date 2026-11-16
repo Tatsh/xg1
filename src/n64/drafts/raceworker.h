@@ -70,12 +70,6 @@ extern s32 g_nRenderCompleteMessage;
 extern s32 g_nScreenshotCompleteMessage;
 /** @ghidraAddress USA: 0x8016a528 */
 extern s32 g_nRaceExitRequestedMessage;
-/** @ghidraAddress USA: 0x8004bb08 */
-extern const char g_szRaceScreenshotName[];
-/** @ghidraAddress USA: 0x8004bb14 */
-extern const f32 g_flRaceAudioInitialFade;
-/** @ghidraAddress USA: 0x8004bb38 */
-extern const f32 g_flRaceAudioMaximumFade;
 
 /**
  * @stub

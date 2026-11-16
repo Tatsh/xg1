@@ -992,7 +992,7 @@
   "src/n64/drafts/raceworker.c": {
     "address": "0x800524e8",
     "function": "RunRaceSimulationWorkerThread",
-    "rodata_address": "0x8004bb14"
+    "rodata_address": "0x8004bb08"
   },
   "src/n64/drafts/radialflash.c": {
     "address": "0x800f485c",
