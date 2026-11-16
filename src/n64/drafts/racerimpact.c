@@ -46,9 +46,9 @@ void UpdateRacerImpactAndAreaField(RacerImpactEffectCandidate *effect, SceneObje
             effect->environmentOpacity = RACER_FIELD_OPACITY;
             effect->primitiveOpacity = RACER_FIELD_OPACITY;
             effect->textureOffsetT = 0;
+            effect->weight = 0;
             effect->fieldSetup = g_adAreaDamageRacerFieldSetup;
             effect->textureOffsetS = 0;
-            effect->weight = 0;
             break;
         default:
             if (InitializeRacerImpactFrame(racer, effect)) {
