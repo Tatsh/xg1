@@ -95,7 +95,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CreateTrackGuidedProjectileFormation](src/n64/drafts/guidedformationcreate.c)        | `0x800c46b0` | 95.66%              | 816            | 812            | No          |
 | [UpdateTrackGuidedAreaProjectile](src/n64/drafts/guidedprojectileupdate.c)            | `0x800fe6f4` | 91.57%              | 944            | 928            | No          |
 | [AcquireProceduralTextureStyle](src/n64/drafts/heatstyle.c)                           | `0x800b2324` | 99.34%              | 484            | 484            | No          |
-| [ConvertHeatIntensityToRenderTextures](src/n64/drafts/heattextureconvert.c)           | `0x800b1eac` | 61.18%              | 288            | 288            | No          |
+| [ConvertHeatIntensityToRenderTextures](src/n64/drafts/heattextureconvert.c)           | `0x800b1eac` | 63.82%              | 288            | 288            | No          |
 | [DrawAlternatingHingedStripWipe](src/n64/drafts/hingedstripwipe.c)                    | `0x80060218` | 98.42%              | 1292           | 1288           | No          |
 | [RenderLensFlareGhostSprite](src/n64/drafts/lensflareghost.c)                         | `0x800ff45c` | 98.46%              | 1328           | 1324           | No          |
 | [LoadSceneLensFlareSource](src/n64/drafts/lensflareload.c)                            | `0x800fefb8` | 92.50%              | 368            | 368            | No          |

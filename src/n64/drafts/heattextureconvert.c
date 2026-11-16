@@ -30,12 +30,11 @@ void ConvertHeatIntensityToRenderTextures(ProceduralHeatStyleView *style) {
             *evenColor++ = style->palette[firstFaded];
             firstOddNibble = g_abProceduralHeatIntensityNibbles[firstIntensity];
             firstEvenNibble = g_abProceduralHeatIntensityNibbles[firstFaded];
-
             secondIntensity = *intensity;
-            *oddColor++ = style->palette[secondIntensity];
             intensity++;
             secondFaded = secondIntensity - (secondIntensity != 0);
             *evenColor++ = style->palette[secondFaded];
+            *oddColor++ = style->palette[secondIntensity];
             *oddDetail++ =
                 (firstOddNibble << 4) | g_abProceduralHeatIntensityNibbles[secondIntensity];
             *evenDetail++ =
