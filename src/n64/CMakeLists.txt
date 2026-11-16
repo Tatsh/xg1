@@ -399,6 +399,7 @@ xg1_add_sn64_sources(xg1_n64
   contacteffect_create.c
   menustack.c
   impactinit.c
+  racerspatialparameters.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

@@ -1675,6 +1675,9 @@
   "src/n64/racershadowupdate.c": {
     "UpdateRacerShadowTracking": "0x800d40f8"
   },
+  "src/n64/racerspatialparameters.c": {
+    "CalculateRacerSpatialSoundParameters": "0x8005a5c0"
+  },
   "src/n64/racerspatialsound.c": {
     "PlayRacerSpatialSound": "0x8005a63c"
   },
