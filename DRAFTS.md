@@ -245,9 +245,9 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateVehicleSelectionPanel](src/n64/drafts/selectionpanel.c)                        | `0x800e289c` | 99.47%              | 4780           | 4780           | No          |
 | [ArrangeVehicleSelectionPanels](src/n64/drafts/selectionpanellayout.c)                | `0x800e21f0` | 98.90%              | 724            | 724            | No          |
 | [DrawVehicleSelectionStatistics](src/n64/drafts/selectionstats.c)                     | `0x800e5d68` | 94.24%              | 788            | 788            | No          |
+| [CreateStaggeredShockwaveBurst](src/n64/drafts/shockwaveburst.c)                      | `0x800b7d6c` | 96.68%              | 428            | 428            | No          |
 | [RenderStaggeredShockwaveBurst](src/n64/drafts/shockwaveburst.c)                      | `0x800b8424` | 98.09%              | 2316           | 2304           | No          |
-| [CreateStaggeredShockwaveBurst](src/n64/drafts/shockwavecreate.c)                     | `0x800b7d6c` | 96.73%              | 428            | 428            | No          |
-| [UpdateStaggeredShockwaveBurst](src/n64/drafts/shockwaveupdate.c)                     | `0x800b7f18` | 95.20%              | 1292           | 1280           | No          |
+| [UpdateStaggeredShockwaveBurst](src/n64/drafts/shockwaveburst.c)                      | `0x800b7f18` | 95.31%              | 1292           | 1280           | No          |
 | [DispatchRacerShotOperation](src/n64/drafts/shotdispatch.c)                           | `0x800c3d08` | 99.71%              | 1964           | 1964           | No          |
 | [QueueCallbackSoundEffect](src/n64/drafts/soundeffectcallbackqueue.c)                 | `0x8005963c` | 90.11%              | 184            | 176            | No          |
 | [QueueSoundEffectWithControls](src/n64/drafts/soundeffectqueue.c)                     | `0x80059584` | 90.11%              | 184            | 176            | No          |

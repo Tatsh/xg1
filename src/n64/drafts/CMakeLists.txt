@@ -87,9 +87,9 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(
     followcamera.c
     areaexplosionupdate.c
+    shockwaveburst.c
     spinningblastupdate.c
-    shockwaveupdate.c
-    playlistsound.c
+      playlistsound.c
     racerai.c
     racerphysics.c
     ballisticcreate.c
@@ -132,6 +132,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     COMPILE_OPTIONS "-fno-schedule-insns")
 endif()
 
+xg1_add_sn64_sources(xg1_n64_drafts shockwaveburst.c FUNCTIONS
+  CreateStaggeredShockwaveBurst UpdateStaggeredShockwaveBurst RenderStaggeredShockwaveBurst)
 xg1_add_sn64_sources(xg1_n64_drafts selectionpanel.c FUNCTIONS
   HandleVehicleSelectionPreviewSound UpdateVehicleSelectionPanel
   RenderVehicleSelectionModelPreview)
@@ -207,7 +209,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   trackflashcreate.c
   trackportalload.c
   areaexplosioncreate.c
-  shockwavecreate.c
   pakread.c
   pakfilerow.c
   pakfilemanager.c
@@ -334,8 +335,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   resultsinit.c
   resultsmodel.c
   scaledglyph.c
-  shockwaveburst.c
-  shockwaveupdate.c
   shotdispatch.c
   speedsiphon.c
   soundeffectupdate.c

@@ -24,6 +24,16 @@ enum {
 #define SHOCKWAVE_HEIGHT_MAXIMUM 2.5
 #define SHOCKWAVE_LOCAL_Y_OFFSET 40.0f
 #define SHOCKWAVE_UP_AXIS 1.0f
+/** Initial scale of each inactive shockwave pulse. */
+#define SHOCKWAVE_INITIAL_PULSE_SCALE 0.1f
+/** Initial maximum scale for each pulse before the final pulse override. */
+#define SHOCKWAVE_INITIAL_MAXIMUM_PULSE_SCALE 6.0f
+/** Final pulse maximum scale after allocation. */
+#define SHOCKWAVE_FINAL_MAXIMUM_PULSE_SCALE 4.0f
+/** Minimum damage applied by the initial impact. */
+#define SHOCKWAVE_MINIMUM_DAMAGE 20.0f
+/** Maximum damage applied by the initial impact. */
+#define SHOCKWAVE_MAXIMUM_DAMAGE 30.0f
 
 typedef struct StaggeredShockwaveBurstPrefixCandidate StaggeredShockwaveBurstPrefixCandidate;
 
@@ -62,26 +72,6 @@ extern Gfx g_adShockwaveRingShell[45];
  * @ghidraAddress USA: 0x80108e60
  */
 extern Gfx g_adShockwavePulseMaterial[SHOCKWAVE_PULSE_MATERIAL_COMMANDS];
-/** Initial scale of each inactive shockwave pulse.
- * @ghidraAddress USA: 0x8009c7c0
- */
-extern const f32 g_flShockwaveInitialPulseScale;
-/** Initial maximum scale for each pulse before the final pulse override.
- * @ghidraAddress USA: 0x8009c7c4
- */
-extern const f32 g_flShockwaveInitialMaximumPulseScale;
-/** Final pulse maximum scale after allocation.
- * @ghidraAddress USA: 0x8009c7c8
- */
-extern const f32 g_flShockwaveFinalMaximumPulseScale;
-/** Minimum damage applied by the initial impact.
- * @ghidraAddress USA: 0x8009c7cc
- */
-extern const f32 g_flShockwaveMinimumDamage;
-/** Maximum damage applied by the initial impact.
- * @ghidraAddress USA: 0x8009c7d0
- */
-extern const f32 g_flShockwaveMaximumDamage;
 
 /** @ghidraAddress USA: 0x800b7f18 */
 void UpdateStaggeredShockwaveBurst(StaggeredShockwaveBurstPrefixCandidate *object, void *previous);
