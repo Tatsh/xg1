@@ -12,19 +12,19 @@ s32 HandleAudibleTrackedSourceSound(s32 event,
     f32 position[3];
 
     source = (AudioRacerSnapshot *)userData1;
-    if (source == 0) {
+    if (source) {
+        position[0] = source->position[0];
+        position[1] = source->position[1];
+        position[2] = source->position[2];
+        return HandleSpatialSoundLifecycle(event,
+                                           slot,
+                                           position,
+                                           source->displacement,
+                                           source->soundRacerIndex,
+                                           TRACKED_SOUND_STOP_WHEN_SILENT,
+                                           0);
+    } else {
         return HandleSpatialSoundLifecycle(
             event, slot, 0, 0, SPATIAL_SOUND_NEAREST_LISTENER, TRACKED_SOUND_STOP_WHEN_SILENT, 0);
     }
-
-    position[0] = source->position[0];
-    position[1] = source->position[1];
-    position[2] = source->position[2];
-    return HandleSpatialSoundLifecycle(event,
-                                       slot,
-                                       position,
-                                       source->displacement,
-                                       source->soundRacerIndex,
-                                       TRACKED_SOUND_STOP_WHEN_SILENT,
-                                       0);
 }

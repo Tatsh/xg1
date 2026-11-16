@@ -2047,6 +2047,9 @@
   "src/n64/wavingpaneltexture.c": {
     "SelectWavingPanelTexture": "0x800fcb44"
   },
+  "src/n64/weaponaudiblesound.c": {
+    "HandleAudibleTrackedSourceSound": "0x8005a95c"
+  },
   "src/n64/weaponcontrollercreate.c": {
     "CreateRacerWeaponController": "0x800c6884"
   },
