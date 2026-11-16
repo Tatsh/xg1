@@ -1,5 +1,9 @@
 #include "resultsmodel.h"
 
+#include "postraceresults.h"
+
+const char g_szResultsColorFormat[] = "C";
+
 /**
  * @stub
  * @ghidraAddress USA: 0x800eb970
