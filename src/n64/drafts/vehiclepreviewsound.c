@@ -65,7 +65,7 @@ s32 HandleVehicleSelectionPreviewSound(s32 event,
                     shortPulse = phase * PREVIEW_SOUND_SHORT_GAIN;
                 }
                 shortPulse *= PREVIEW_SOUND_SHORT_MULTIPLIER;
-                volume = longPulse < shortPulse ? shortPulse : longPulse;
+                volume = longPulse <= shortPulse ? shortPulse : longPulse;
                 volume = volume * panel->previewOpacity / PREVIEW_SOUND_OPACITY_DIVISOR;
             }
             if (slot->volumeFixed16 < volume) {

@@ -313,7 +313,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [QueryTwoSidedCrossingsInTrackGrid](src/n64/drafts/twosidedgrid.c)                    | `0x800b12ec` | 95.27%              | 960            | 952            | No          |
 | [LoadUncompressedRelocatedAsset](src/n64/drafts/uncompressedasset.c)                  | `0x8004da70` | 99.85%              | 540            | 540            | No          |
 | [RenderVehicleSelectionModelPreview](src/n64/drafts/vehiclepreview.c)                 | `0x800e3b48` | 65.33%              | 8736           | 8752           | No          |
-| [HandleVehicleSelectionPreviewSound](src/n64/drafts/vehiclepreviewsound.c)            | `0x800e2608` | 90.64%              | 660            | 676            | No          |
+| [HandleVehicleSelectionPreviewSound](src/n64/drafts/vehiclepreviewsound.c)            | `0x800e2608` | 91.88%              | 660            | 676            | No          |
 | [InitializeVehicleSelectionScreen](src/n64/drafts/vehicleselectioninit.c)             | `0x800e7144` | 91.61%              | 760            | 752            | No          |
 | [UpdateVehicleSelectionScreen](src/n64/drafts/vehicleselectionupdate.c)               | `0x800e74b0` | 98.42%              | 1104           | 1104           | No          |
 | [RenderVisibleSceneObjects](src/n64/drafts/visiblescene.c)                            | `0x8009f690` | 99.50%              | 1320           | 1320           | No          |
