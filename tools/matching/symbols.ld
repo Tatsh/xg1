@@ -1288,3 +1288,5 @@ PROVIDE(g_awPauseQuitLabel = 0x80162ed0);
 PROVIDE(g_awPauseRestartLabel = 0x8016f2a8);
 PROVIDE(g_awPauseYesLabel = 0x80175d20);
 PROVIDE(g_awPauseNoLabel = 0x8016a578);
+PROVIDE(g_nPakDialogOpacityStep = 0x8009769C);
+PROVIDE(g_nPakDialogElapsedFrames = 0x800976A0);

@@ -1458,6 +1458,9 @@
   "src/n64/pakdialogsession.c": {
     "BeginControllerPakDialogSession": "0x800712f4"
   },
+  "src/n64/pakdialogupdate.c": {
+    "UpdateControllerPakDialogScreen": "0x80073c00"
+  },
   "src/n64/pakfilebackdrop.c": {
     "DrawControllerPakFileManagerBackdrop": "0x80073800"
   },

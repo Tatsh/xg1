@@ -3,6 +3,7 @@
 #include "n64/drafts/pakdispatcher.h"
 #include "n64/menu.h"
 #include "n64/pakdialogrender.h"
+#include "n64/paklist.h"
 #include "n64/pakscan.h"
 
 enum {
@@ -14,7 +15,7 @@ enum {
 
 void UpdateControllerPakDialogScreen(MenuControllerInput *inputs, s32 active) {
     ControllerPakOperation *request =
-        &g_adControllerPakOperations[g_nPakOperationRequestStackIndex];
+        &g_adControllerPakOperations[g_adControllerPakDirectoryRuntime.operations.stackIndex];
     s32 opacity;
     MenuControllerInput *selectedInput = inputs + g_nFrontendActiveControllerPort;
 
@@ -43,7 +44,7 @@ void UpdateControllerPakDialogScreen(MenuControllerInput *inputs, s32 active) {
     } else if (opacity <= 0) {
         g_nPakDialogOpacity = 0;
         g_nPakDialogOpacityStep = 0;
-        g_nPakOperationRequestStackIndex--;
+        g_adControllerPakDirectoryRuntime.operations.stackIndex--;
         RequestMenuScreenClose(GetCurrentMenuScreen());
         FocusMenuScreen(g_apfnPakOperationCallbacks);
     }

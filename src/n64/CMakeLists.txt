@@ -388,6 +388,7 @@ xg1_add_sn64_sources(xg1_n64
   racedifficultyitem.c
   fadingracestatus.c
   entrant_name_result.c
+  pakdialogupdate.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

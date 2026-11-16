@@ -149,7 +149,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DeleteControllerPakFileWithPrompt](src/n64/drafts/pakdelete.c)                       | `0x8007261c` | 98.83%              | 616            | 616            | No          |
 | [QueueControllerPakFileDeletion](src/n64/drafts/pakdeletequeue.c)                     | `0x80071820` | 88.26%              | 264            | 244            | No          |
 | [InitializeControllerPakDialogScreen](src/n64/drafts/pakdialoginit.c)                 | `0x80073a0c` | 93.59%              | 440            | 432            | No          |
-| [UpdateControllerPakDialogScreen](src/n64/drafts/pakdialogupdate.c)                   | `0x80073c00` | 96.06%              | 396            | 392            | No          |
 | [ProcessControllerPakOperations](src/n64/drafts/pakdispatcher.c)                      | `0x80070b48` | 94.87%              | 908            | 924            | No          |
 | [HandleControllerPakOperationError](src/n64/drafts/pakerror.c)                        | `0x80072884` | 91.46%              | 412            | 412            | No          |
 | [UpdateControllerPakFileManagerScreen](src/n64/drafts/pakfilemanager.c)               | `0x80074298` | 96.50%              | 880            | 868            | No          |
