@@ -45,6 +45,7 @@ xg1_add_sn64_sources(xg1_common affinepoint.c animationinit.c animationposition.
   floatapproach.c
   vectorcrossfallback.c
   vectorcross3.c
+  widedecimal.c
   pointoscillator.c
   boundedrandom.c
   vectornormalize.c vectorlengthdouble.c interpolateinteger.c gravityinit.c pointoscillatorinit.c scaledeuler.c)

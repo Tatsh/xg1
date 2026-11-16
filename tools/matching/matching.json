@@ -144,6 +144,9 @@
   "src/common/vectornormalize.c": {
     "NormalizeVectorComponentsOrZero": "0x800546b0"
   },
+  "src/common/widedecimal.c": {
+    "FormatWideDecimalTwoPlaces": "0x80063330"
+  },
   "src/common/wideformat.c": {
     "FormatWideHexInteger": "0x80063298",
     "FormatWideTwoDigitInteger": "0x80063254"

@@ -29,6 +29,12 @@
       "size": 32
     }
   },
+  "src/common/widedecimal.c": {
+    ".rdata": {
+      "address": "0x8004c088",
+      "size": 16
+    }
+  },
   "src/n64/animateddirectionalquad.c": {
     ".rdata": {
       "address": "0x8009ed00",

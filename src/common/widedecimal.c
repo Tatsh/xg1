@@ -9,7 +9,6 @@ void FormatWideDecimalTwoPlaces(u16 *destination, f64 value) {
     s32 remainder;
     u32 count = 0;
     u32 index;
-    u16 digit;
     u16 *cursor;
 
     if (integer < 0) {
@@ -28,20 +27,20 @@ void FormatWideDecimalTwoPlaces(u16 *destination, f64 value) {
     }
     destination[count] = 0;
     for (index = 0; index < count / 2; index++) {
-        digit = destination[index];
+        remainder = destination[index];
         destination[index] = destination[count - index - 1];
-        destination[count - index - 1] = digit;
+        destination[count - index - 1] = remainder;
     }
     if (scaled < 0) {
         scaled = (s32)(0u - (u32)scaled);
     }
-    count = 0;
     cursor = destination;
+    index = 0;
     while (*cursor) {
         cursor++;
-        count++;
+        index++;
     }
-    destination += (u16)count;
+    destination += (u16)index;
     *destination++ = '.';
     *destination++ = scaled % WIDE_DECIMAL_FRACTION_SCALE / WIDE_DECIMAL_RADIX + '0';
     *destination++ = scaled % WIDE_DECIMAL_RADIX + '0';
