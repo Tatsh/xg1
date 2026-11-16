@@ -1,4 +1,4 @@
-#include "n64/drafts/menustack.h"
+#include "n64/menustack.h"
 
 #include "n64/drafts/pakdispatcher.h"
 #include "n64/menuinput.h"
@@ -10,10 +10,9 @@ s32 UpdateMenuScreenStack(void) {
     MenuScreenLayer *layer;
 
     for (i = 0; i < (u32)g_nMenuScreenCount; i++) {
-        layer = &g_adFrontendScreenLayers[i];
-        if (layer->flags & MENU_STACK_INITIALIZE_PENDING) {
+        if (g_adFrontendScreenLayers[i].flags & MENU_STACK_INITIALIZE_PENDING) {
             g_nExecutingFrontendScreenLayerIndex = i;
-            ((MenuScreenLifecyclePrefix *)layer->descriptor)
+            ((MenuScreenLifecyclePrefix *)g_adFrontendScreenLayers[i].descriptor)
                 ->initialize(g_adFrontendControllerInputs);
             i = g_nExecutingFrontendScreenLayerIndex;
             g_nExecutingFrontendScreenLayerIndex = MENU_SCREEN_INDEX_NONE;
@@ -21,9 +20,10 @@ s32 UpdateMenuScreenStack(void) {
             g_adFrontendScreenLayers[i].updateFrameCount =
                 ((MenuScreenLifecyclePrefix *)g_adFrontendScreenLayers[i].descriptor)
                     ->updateInterval;
-        } else if (layer->flags & MENU_SCREEN_REMOVAL_PENDING) {
+        } else if (g_adFrontendScreenLayers[i].flags & MENU_SCREEN_REMOVAL_PENDING) {
             g_nExecutingFrontendScreenLayerIndex = i;
-            ((MenuScreenLifecyclePrefix *)layer->descriptor)->release(g_adFrontendControllerInputs);
+            ((MenuScreenLifecyclePrefix *)g_adFrontendScreenLayers[i].descriptor)
+                ->release(g_adFrontendControllerInputs);
             g_nExecutingFrontendScreenLayerIndex = MENU_SCREEN_INDEX_NONE;
             g_nMenuScreenCount--;
             if ((u32)g_nFocusedFrontendScreenLayerIndex >= i) {

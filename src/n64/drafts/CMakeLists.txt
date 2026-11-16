@@ -184,7 +184,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   screenshot.c
   selectionpanellayout.c
   menunavigation.c
-  menustack.c
   menutransitionbegin.c
   fadeoverlay.c
   pakdeletequeue.c

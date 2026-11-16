@@ -132,7 +132,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [QueueMenuTexturedQuadXZ](src/n64/drafts/menuquadxz.c)                                | `0x8005cae0` | 90.19%              | 648            | 628            | No          |
 | [GetMenuScreenAtIndex](src/n64/drafts/menuscreenlookup.c)                             | `0x8005e81c` | 99.48%              | 192            | 192            | No          |
 | [RequestMenuScreenTransition](src/n64/drafts/menuscreenrequest.c)                     | `0x8005f854` | 92.79%              | 208            | 200            | No          |
-| [UpdateMenuScreenStack](src/n64/drafts/menustack.c)                                   | `0x8005ec5c` | 98.81%              | 740            | 740            | No          |
 | [BeginFrontendScreenTransition](src/n64/drafts/menutransitionbegin.c)                 | `0x8005f6bc` | 63.82%              | 408            | 368            | No          |
 | [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                              | `0x800de0c0` | 94.04%              | 2928           | 2916           | No          |
 | [UpdateModeCategoryDecorativeSprites](src/n64/drafts/modecategoryupdate.c)            | `0x800dde58` | 97.92%              | 616            | 620            | No          |

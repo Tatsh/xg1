@@ -1,7 +1,7 @@
-#include "n64/drafts/menustack.h"
 #include "n64/drafts/pakdispatcher.h"
 #include "n64/framebuffer.h"
 #include "n64/graphicsmemory.h"
+#include "n64/menustack.h"
 #include "n64/menutransition.h"
 
 enum { MENU_EMPTY_BACKGROUND_WHITE = 255 };

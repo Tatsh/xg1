@@ -1,6 +1,6 @@
 #include "n64/menuworker.h"
 
-#include "n64/drafts/menustack.h"
+#include "n64/menustack.h"
 
 void MenuTaskThreadMain(void *argument) {
     s32 phase = MENU_WORKER_INACTIVE;
