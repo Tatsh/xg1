@@ -1207,11 +1207,6 @@
     "function": "FireRacerSpreadVolley",
     "rodata_address": "0x8009ccf0"
   },
-  "src/n64/drafts/spriteparticles.c": {
-    "address": "0x80102500",
-    "function": "RenderAnimatedSpriteParticles",
-    "rodata_address": "0x8009f188"
-  },
   "src/n64/drafts/styledtext.c": {
     "address": "0x80064404",
     "function": "RenderFormattedStyledText",

@@ -404,6 +404,7 @@ xg1_add_sn64_sources(xg1_n64
   weaponaudiblesound.c
   weaponsoundcallback.c
   visiblescene.c
+  spriteparticles.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_SPRITEPARTICLES_H
-#define XG1_N64_DRAFTS_SPRITEPARTICLES_H
+#ifndef XG1_N64_SPRITEPARTICLES_H
+#define XG1_N64_SPRITEPARTICLES_H
 
 #include "common/vector.h"
 #include "n64/drafts/raceviewport.h"

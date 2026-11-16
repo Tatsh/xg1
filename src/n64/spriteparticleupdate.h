@@ -1,7 +1,7 @@
 #ifndef XG1_N64_SPRITEPARTICLEUPDATE_H
 #define XG1_N64_SPRITEPARTICLEUPDATE_H
 
-#include "n64/drafts/spriteparticles.h"
+#include "n64/spriteparticles.h"
 
 /** Particle lifetime, visibility, and random-selection limits verified in the updater. */
 enum {

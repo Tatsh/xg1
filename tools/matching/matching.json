@@ -1898,6 +1898,9 @@
   "src/n64/spritebounds.c": {
     "GetSpriteFrameBounds": "0x80064c58"
   },
+  "src/n64/spriteparticles.c": {
+    "RenderAnimatedSpriteParticles": "0x80102500"
+  },
   "src/n64/spriteparticleupdate.c": {
     "UpdateAnimatedSpriteParticles": "0x80101fa0"
   },

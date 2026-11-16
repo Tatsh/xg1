@@ -1,4 +1,4 @@
-#include "n64/drafts/spriteparticles.h"
+#include "n64/spriteparticles.h"
 
 void RenderAnimatedSpriteParticles(RaceViewportCameraCandidate *camera,
                                    SceneObject *sceneObject,
@@ -27,8 +27,8 @@ void RenderAnimatedSpriteParticles(RaceViewportCameraCandidate *camera,
     delta[0] = camera->view.eyePosition[0] - object->position[0];
     delta[1] = camera->view.eyePosition[1] - object->position[1];
     delta[2] = camera->view.eyePosition[2] - object->position[2];
-    farSquared = farDistance * farDistance;
     distanceSquared = delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2];
+    farSquared = farDistance * farDistance;
     if (distanceSquared < farSquared * ANIMATED_PARTICLE_VISIBILITY_RANGE_SQUARED &&
         DotProduct3(delta, forward) < 0.0) {
         if (distanceSquared < farSquared * ANIMATED_PARTICLE_DRAW_RANGE_SQUARED) {

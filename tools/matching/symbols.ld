@@ -1294,3 +1294,7 @@ PROVIDE(g_nBootImageCopyBytes = 0x2DFE0);
 PROVIDE(g_abBootPackedImageStage = 0x8024B8A0);
 PROVIDE(g_abPakVerificationExtension = 0x8004c6e4);
 PROVIDE(g_szResultsFinishTimeFormat = 0x8009e694);
+PROVIDE(g_sAnimatedParticleTexture = 0x80151a18);
+PROVIDE(g_sDirectionalParticleTexture = 0x80152398);
+PROVIDE(g_adAnimatedParticleFrames = 0x8010e330);
+PROVIDE(g_adAnimatedParticleSetup = 0x8010e530);
