@@ -1145,7 +1145,7 @@
   "src/n64/drafts/shockwaveupdate.c": {
     "address": "0x800b7f18",
     "function": "UpdateStaggeredShockwaveBurst",
-    "rodata_address": "0x8009c7d0"
+    "rodata_address": "0x8009c7d4"
   },
   "src/n64/drafts/shotdispatch.c": {
     "address": "0x800c3d08",
