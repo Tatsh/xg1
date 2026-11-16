@@ -5,6 +5,8 @@
 void InitializePostRaceResultsScreen(void *context) {
     PostRaceResultCandidate temporary;
     PostRaceResultCandidate *pointer;
+    PostRaceResultCandidate *first;
+    PostRaceResultCandidate *second;
     RaceProgressionStageCandidate *stages;
     s32 index;
     s32 place;
@@ -96,33 +98,28 @@ void InitializePostRaceResultsScreen(void *context) {
         do {
             sorted = 1;
             for (index = 0; index < g_nPostRaceResultCount - 1; index++) {
-                if (g_adRankedPostRaceResults[index]->profile->points <
-                    g_adRankedPostRaceResults[index + 1]->profile->points) {
+                first = g_adRankedPostRaceResults[index];
+                second = g_adRankedPostRaceResults[index + 1];
+                if (first->profile->points < second->profile->points) {
                     comparison = 1;
-                } else if (g_adRankedPostRaceResults[index + 1]->profile->points <
-                           g_adRankedPostRaceResults[index]->profile->points) {
+                } else if (second->profile->points < first->profile->points) {
                     comparison = -1;
                 } else {
                     comparison = 0;
                     for (place = 0; place < 8; place++) {
-                        if (g_adRankedPostRaceResults[index]->profile->finishPlaceCounts[place] <
-                            g_adRankedPostRaceResults[index + 1]
-                                ->profile->finishPlaceCounts[place]) {
+                        if (first->profile->finishPlaceCounts[place] <
+                            second->profile->finishPlaceCounts[place]) {
                             comparison = 1;
                             break;
                         }
-                        if (g_adRankedPostRaceResults[index + 1]
-                                ->profile->finishPlaceCounts[place] <
-                            g_adRankedPostRaceResults[index]->profile->finishPlaceCounts[place]) {
+                        if (second->profile->finishPlaceCounts[place] <
+                            first->profile->finishPlaceCounts[place]) {
                             comparison = -1;
                             break;
                         }
                     }
                     if (!comparison) {
-                        comparison = g_adRankedPostRaceResults[index + 1]->initialPlace <
-                                             g_adRankedPostRaceResults[index]->initialPlace ?
-                                         1 :
-                                         -1;
+                        comparison = second->initialPlace < first->initialPlace ? 1 : -1;
                     }
                 }
                 if (comparison > 0) {
