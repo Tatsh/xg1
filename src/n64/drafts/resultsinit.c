@@ -51,9 +51,9 @@ void InitializePostRaceResultsScreen(void *context) {
         if (g_pPostRaceResults[index].finishTicks > 35999) {
             g_pPostRaceResults[index].finishTicks = 35999;
         }
-        for (place = 0; place < 3; place++) {
-            if (g_pPostRaceResults[index].racer->lapTicks[place] > 35999) {
-                g_pPostRaceResults[index].racer->lapTicks[place] = 35999;
+        for (comparison = 0; comparison < 3; comparison++) {
+            if (g_pPostRaceResults[index].racer->lapTicks[comparison] > 35999) {
+                g_pPostRaceResults[index].racer->lapTicks[comparison] = 35999;
             }
         }
         g_pPostRaceResults[index].gapTicks =
