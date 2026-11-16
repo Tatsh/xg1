@@ -16,31 +16,31 @@ void DrawOffscreenOpponentMarkers(RacerPhysicsStateCandidate *racer,
     f32 parameter, horizontalParameter, verticalParameter;
     f32 x, y;
     s32 centerPixelX, centerPixelY;
-    s32 i, alpha;
-    s32 edge;
+    s32 alpha;
+    s32 value;
     Ci8Texture *texture;
     RacerPhysicsStateCandidate *other;
 
-    edge = viewport->left;
-    if (edge < OPPONENT_MARKER_LEFT) {
-        edge = OPPONENT_MARKER_LEFT;
+    value = viewport->left;
+    if (value < OPPONENT_MARKER_LEFT) {
+        value = OPPONENT_MARKER_LEFT;
     }
-    left = edge;
-    edge = viewport->left + viewport->width;
-    if (edge > OPPONENT_MARKER_RIGHT) {
-        edge = OPPONENT_MARKER_RIGHT;
+    left = value;
+    value = viewport->left + viewport->width;
+    if (value > OPPONENT_MARKER_RIGHT) {
+        value = OPPONENT_MARKER_RIGHT;
     }
-    right = edge;
-    edge = viewport->top;
-    if (edge < OPPONENT_MARKER_TOP) {
-        edge = OPPONENT_MARKER_TOP;
+    right = value;
+    value = viewport->top;
+    if (value < OPPONENT_MARKER_TOP) {
+        value = OPPONENT_MARKER_TOP;
     }
-    top = edge;
-    edge = viewport->top + viewport->height;
-    if (edge > OPPONENT_MARKER_BOTTOM) {
-        edge = OPPONENT_MARKER_BOTTOM;
+    top = value;
+    value = viewport->top + viewport->height;
+    if (value > OPPONENT_MARKER_BOTTOM) {
+        value = OPPONENT_MARKER_BOTTOM;
     }
-    bottom = edge;
+    bottom = value;
     forward[0] = camera->view.targetPosition[0] - camera->view.eyePosition[0];
     forward[1] = camera->view.targetPosition[1] - camera->view.eyePosition[1];
     forward[2] = camera->view.targetPosition[2] - camera->view.eyePosition[2];
@@ -49,7 +49,7 @@ void DrawOffscreenOpponentMarkers(RacerPhysicsStateCandidate *racer,
     up[2] = camera->view.upVector[2];
     centerX = (left + right) * OPPONENT_MARKER_HALF;
     centerY = (top + bottom) * OPPONENT_MARKER_HALF;
-    i = 0;
+    value = 0;
     NormalizeVectorComponentsUnchecked(&forward[0], &forward[1], &forward[2]);
     CrossProductWithXAxisFallback(forward, up, rightDirection);
     gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adRaceHudTextureSetup);
@@ -66,14 +66,14 @@ void DrawOffscreenOpponentMarkers(RacerPhysicsStateCandidate *racer,
     centerPixelX = centerX;
     centerPixelY = centerY;
     do {
-        if (i == racer->soundRacerIndex) {
+        if (value == racer->soundRacerIndex) {
             continue;
         }
-        other = &g_adRacerPhysicsStates[i];
+        other = &g_adRacerPhysicsStates[value];
         if (other->transparency != 0) {
             continue;
         }
-        alpha = OPPONENT_MARKER_MAX_ALPHA - (camera->racerLabelOpacity[i] * 3) / 2;
+        alpha = OPPONENT_MARKER_MAX_ALPHA - (camera->racerLabelOpacity[value] * 3) / 2;
         if (alpha <= 0) {
             continue;
         }
@@ -134,5 +134,5 @@ void DrawOffscreenOpponentMarkers(RacerPhysicsStateCandidate *racer,
             &g_pRaceHudTextures[mode ? OPPONENT_MARKER_ALTERNATE_TEXTURE : OPPONENT_MARKER_TEXTURE];
         gDPLoadTLUT_pal256(g_pGraphicsCommandWriteCursor++, texture->data + texture->paletteOffset);
         DrawCi8TextureOrientedQuad(texture, (s32)x, (s32)y, 0, 0, 0, centerPixelX, centerPixelY);
-    } while (++i < g_nCollisionRacerLimit);
+    } while (++value < g_nCollisionRacerLimit);
 }

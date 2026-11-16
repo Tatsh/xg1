@@ -13,7 +13,7 @@ void QuerySweptTrackCollision(LevelDataRootPrefixCandidate *dataRoot,
     LevelSpatialCellCandidate **cells;
     LevelSpatialCellCandidate *cell;
     s32 minimumX, minimumY, minimumZ, maximumX, maximumY, maximumZ;
-    s32 firstX, firstY, firstZ, lastX, lastY, lastZ;
+    s32 firstX, firstY, firstZ, lastX, lastY;
     s32 size, countX, countZ, originX, originY, originZ;
     s32 x, z, temporary;
 
@@ -69,7 +69,7 @@ void QuerySweptTrackCollision(LevelDataRootPrefixCandidate *dataRoot,
     maximumX += radius;
     lastX = (maximumX - originX) / size;
     maximumZ += radius;
-    lastZ = (maximumZ - originZ) / size;
+    temporary = (maximumZ - originZ) / size;
     minimumY -= radius;
     firstY = (minimumY - originY) / size;
     g_sTrackCollisionContext.minimum[0] = minimumX;
@@ -93,11 +93,11 @@ void QuerySweptTrackCollision(LevelDataRootPrefixCandidate *dataRoot,
     if (lastX >= countX) {
         lastX = countX - 1;
     }
-    if (lastZ >= countZ) {
-        lastZ = countZ - 1;
+    if (temporary >= countZ) {
+        temporary = countZ - 1;
     }
     for (x = firstX; x <= lastX; x++) {
-        for (z = firstZ; z <= lastZ; z++) {
+        for (z = firstZ; z <= temporary; z++) {
             if (cells[z * countX + x]) {
                 node.bounds.origin.values[0] = x * size + originX;
                 node.bounds.origin.values[2] = z * size + originZ;

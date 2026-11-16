@@ -12,7 +12,7 @@ CreateRacerWeaponProjectile(RacerPhysicsStateCandidate *racer,
                             s32 requestSound) {
     RacerWeaponProjectileCandidate *result;
     RacerWeaponProjectileCandidate *object;
-    s32 i, point, side;
+    s32 i, side;
 
     result = AllocateCombatEffectSlot(racer->nWeaponCode);
     if (result == 0) {
@@ -92,14 +92,14 @@ CreateRacerWeaponProjectile(RacerPhysicsStateCandidate *racer,
     object->velocity.values[2] = racer->weaponAimDirection[2] * g_dProjectileInitialSpeed;
     object->trailUp = *(ProjectileVector3 *)racer->upVector;
     object->cachedTrailVertices = 0;
-    for (point = 0; point < PROJECTILE_TRAIL_POINT_CAPACITY; point++) {
-        object->trailPositions[point].values[0] = position[0];
-        object->trailPositions[point].values[1] = position[1];
-        object->trailPositions[point].values[2] = position[2];
+    for (i = 0; i < PROJECTILE_TRAIL_POINT_CAPACITY; i++) {
+        object->trailPositions[i].values[0] = position[0];
+        object->trailPositions[i].values[1] = position[1];
+        object->trailPositions[i].values[2] = position[2];
         for (side = 0; side < PROJECTILE_TRAIL_SIDES; side++) {
-            object->trailNormals[side][point][0] = 0;
-            object->trailNormals[side][point][1] = 0;
-            object->trailNormals[side][point][2] = 0;
+            object->trailNormals[side][i][0] = 0;
+            object->trailNormals[side][i][1] = 0;
+            object->trailNormals[side][i][2] = 0;
         }
     }
     object->formation = formation;

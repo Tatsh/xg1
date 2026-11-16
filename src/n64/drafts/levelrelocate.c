@@ -22,7 +22,7 @@ void RelocateLevelPointers(LevelRelocationRootPrefix *dataRoot, void *assetBase)
     Vtx *vertices;
     const s16 *firstVertex, *secondVertex, *thirdVertex;
     u32 address, vertexFormat;
-    s32 first, second, third, generated;
+    s32 first, second, third;
 
     if (dataRoot->collision.level.ambientColorPlanes) {
         dataRoot->collision.level.ambientColorPlanes =
@@ -105,9 +105,9 @@ void RelocateLevelPointers(LevelRelocationRootPrefix *dataRoot, void *assetBase)
     triangles = dataRoot->collision.triangles;
     batches = dataRoot->collision.level.vertexBatches;
     normal = dataRoot->collision.normals;
-    generated = 0;
+    j = 0;
     for (i = 0, triangle = triangles; i < dataRoot->triangleCount; i++, triangle++) {
-        if (triangles[i].normalIndex == generated) {
+        if (triangles[i].normalIndex == j) {
             address = batches[triangles[i].groupIndex].vertexAddressAndFlags;
             vertexFormat = address & LEVEL_POSITION_BATCH_FLAG;
             address |= LEVEL_RELOCATION_ADDRESS_BIT;
@@ -129,7 +129,7 @@ void RelocateLevelPointers(LevelRelocationRootPrefix *dataRoot, void *assetBase)
             }
             ComputeShortTriangleUnitNormal(firstVertex, secondVertex, thirdVertex, *normal);
             normal++;
-            generated++;
+            j++;
         }
     }
 }

@@ -103,7 +103,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ProjectLensFlareSourceForView](src/n64/drafts/lensflareproject.c)                    | `0x800ff1c4` | 91.84%              | 664            | 664            | No          |
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                      | `0x800ff98c` | 91.14%              | 2812           | 2720           | No          |
 | [UpdateSceneLensFlareSource](src/n64/drafts/lensflareupdate.c)                        | `0x800ff128` | 98.21%              | 156            | 156            | No          |
-| [RelocateLevelPointers](src/n64/drafts/levelrelocate.c)                               | `0x8004f498` | 91.04%              | 920            | 932            | No          |
+| [RelocateLevelPointers](src/n64/drafts/levelrelocate.c)                               | `0x8004f498` | 91.54%              | 920            | 932            | No          |
 | [LoadLevelResources](src/n64/drafts/levelresources.c)                                 | `0x8004f954` | 91.74%              | 8272           | 8200           | No          |
 | [DrawAnimatedLocalizedTextBanner](src/n64/drafts/localizedbanner.c)                   | `0x80060be4` | 99.70%              | 672            | 672            | No          |
 | [StartAnimatedLocalizedTextBanner](src/n64/drafts/localizedbannerstart.c)             | `0x80060a48` | 96.86%              | 204            | 200            | No          |
@@ -137,7 +137,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRaceModeSelectionMenu](src/n64/drafts/modeselection.c)                         | `0x800dd368` | 96.65%              | 1784           | 1756           | No          |
 | [InstallCartridgeMonitorExceptionVectors](src/n64/drafts/monitorvectors.c)            | `0x800761f8` | 35.93%              | 172            | 184            | No          |
 | [UpdateMusicPlaybackAndFade](src/n64/drafts/musicplayback.c)                          | `0x800592e8` | 99.94%              | 668            | 668            | No          |
-| [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                      | `0x800be51c` | 82.50%              | 1536           | 1548           | No          |
+| [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                      | `0x800be51c` | 84.13%              | 1536           | 1548           | No          |
 | [RenderOrderedSceneAnimationSlots](src/n64/drafts/orderedanimation.c)                 | `0x800fb15c` | 97.00%              | 1292           | 1276           | No          |
 | [DeleteControllerPakFileWithPrompt](src/n64/drafts/pakdelete.c)                       | `0x8007261c` | 98.83%              | 616            | 616            | No          |
 | [QueueControllerPakFileDeletion](src/n64/drafts/pakdeletequeue.c)                     | `0x80071820` | 88.26%              | 264            | 244            | No          |
@@ -176,7 +176,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateProceduralHeatTextureSources](src/n64/drafts/proceduralheat.c)                 | `0x800b2094` | 93.81%              | 536            | 532            | No          |
 | [UpdateProceduralMenuTexture](src/n64/drafts/proceduraltexture.c)                     | `0x800f11a0` | 91.01%              | 848            | 824            | No          |
 | [ProjectPointWithGuardedHomogeneousDivide](src/n64/drafts/project_point_guarded.c)    | `0x80055564` | 99.55%              | 224            | 224            | No          |
-| [CreateRacerWeaponProjectile](src/n64/drafts/projectilecreate.c)                      | `0x800c4dcc` | 92.81%              | 948            | 932            | No          |
+| [CreateRacerWeaponProjectile](src/n64/drafts/projectilecreate.c)                      | `0x800c4dcc` | 94.16%              | 948            | 940            | No          |
 | [UpdateTrackGuidedProjectileFormation](src/n64/drafts/projectileformation.c)          | `0x800c49e0` | 97.11%              | 996            | 988            | No          |
 | [RenderRacerWeaponProjectile](src/n64/drafts/projectilerender.c)                      | `0x800c5f9c` | 97.57%              | 2256           | 2268           | No          |
 | [ConfigureRaceModeAndEntrants](src/n64/drafts/raceconfiguration.c)                    | `0x80068360` | 94.74%              | 2332           | 2312           | No          |
@@ -263,7 +263,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderAnimatedSpriteParticles](src/n64/drafts/spriteparticles.c)                     | `0x80102500` | 99.33%              | 1400           | 1400           | No          |
 | [RenderFormattedStyledText](src/n64/drafts/styledtext.c)                              | `0x80064404` | 92.24%              | 1764           | 1740           | No          |
 | [RenderSwayingTrackProp](src/n64/drafts/swayproprender.c)                             | `0x80103a6c` | 91.54%              | 1036           | 1020           | No          |
-| [QuerySweptTrackCollision](src/n64/drafts/sweptcollision.c)                           | `0x800af5a4` | 76.14%              | 1392           | 1388           | No          |
+| [QuerySweptTrackCollision](src/n64/drafts/sweptcollision.c)                           | `0x800af5a4` | 76.36%              | 1392           | 1388           | No          |
 | [RenderTallSplitRaceHud](src/n64/drafts/tallracehud.c)                                | `0x800c0e14` | 93.89%              | 1832           | 1828           | No          |
 | [HandleMenuTextButtonEvent](src/n64/drafts/textbutton.c)                              | `0x8006fcf8` | 92.07%              | 376            | 372            | No          |
 | [HandleTextEntryCharacterKey](src/n64/drafts/textentrycharacter.c)                    | `0x800dc1d8` | 97.43%              | 1356           | 1352           | No          |
