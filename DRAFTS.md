@@ -226,7 +226,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadResourceWithMovableHandle](src/n64/drafts/resourcehandleload.c)                  | `0x8006171c` | 96.91%              | 324            | 328            | No          |
 | [RenderResultNotificationPresentation](src/n64/drafts/resultnotification.c)           | `0x800ee7fc` | 94.01%              | 1096           | 1112           | No          |
 | [DrawAnimatedResultsCell](src/n64/drafts/resultscell.c)                               | `0x800eb0e0` | 93.18%              | 2112           | 2072           | No          |
-| [InitializePostRaceResultsScreen](src/n64/drafts/resultsinit.c)                       | `0x800e87bc` | 95.07%              | 6188           | 6220           | No          |
+| [InitializePostRaceResultsScreen](src/n64/drafts/resultsinit.c)                       | `0x800e87bc` | 95.29%              | 6188           | 6216           | No          |
 | [RenderRotatingResultsModelPreview](src/n64/drafts/resultsmodel.c)                    | `0x800eb970` | 99.67%              | 2476           | 2476           | No          |
 | [BeginAnimatedResultsRow](src/n64/drafts/resultsrow.c)                                | `0x800eace0` | 99.67%              | 612            | 612            | No          |
 | [EndAnimatedResultsRow](src/n64/drafts/resultsrowend.c)                               | `0x800eaf44` | 95.78%              | 412            | 416            | No          |

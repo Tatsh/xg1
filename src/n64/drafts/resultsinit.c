@@ -67,12 +67,12 @@ void InitializePostRaceResultsScreen(void *context) {
         g_nPostRacePasswordVisible = 1;
         UpdatePostRaceLapRecords(1);
         for (index = 0; index < g_nPostRaceResultCount; index++) {
-            g_anLiveRaceGridSlotMap[index] = g_pPostRaceResults[index].racerIndex;
+            g_sLiveGameSave.gridSlotMap[index] = g_pPostRaceResults[index].racerIndex;
             if (g_pPostRaceResults[index].profile->humanControlled && index < 7) {
                 if (!(g_pPostRaceResults[index].racer->raceEventFlags & 1)) {
                     g_pPostRaceResults[index].awardedPoints++;
                 }
-                if (g_adRaceProgressionUnlocks.secondSeriesUnlocked) {
+                if (g_sLiveGameSave.weaponsEnabled) {
                     if (!(g_pPostRaceResults[index].racer->raceEventFlags & 2)) {
                         g_pPostRaceResults[index].awardedPoints++;
                     }
