@@ -72,7 +72,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRacerContinuousSounds](src/n64/drafts/continuoussound.c)                       | `0x8005b3ac` | 95.56%              | 1068           | 1068           | No          |
 | [DrawVehicleSelectionControllerSettings](src/n64/drafts/controllersettings.c)         | `0x800e607c` | 96.96%              | 2444           | 2428           | No          |
 | [InitializeDefaultGameSettings](src/n64/drafts/defaultsettings.c)                     | `0x800662e0` | 88.76%              | 980            | 992            | No          |
-| [DrawDiagonalRotatingBarWipe](src/n64/drafts/diagonalbarwipe.c)                       | `0x8005fba8` | 90.39%              | 1648           | 1636           | No          |
+| [DrawDiagonalRotatingBarWipe](src/n64/drafts/diagonalbarwipe.c)                       | `0x8005fba8` | 90.69%              | 1648           | 1636           | No          |
 | [DeserializeDriverSaveRecord](src/n64/drafts/driversaveread.c)                        | `0x80067318` | 98.94%              | 1016           | 1012           | No          |
 | [SerializeDriverSaveRecord](src/n64/drafts/driversavewrite.c)                         | `0x800666b4` | 91.53%              | 1056           | 1056           | No          |
 | [HandleRacerEngineSound](src/n64/drafts/enginecallback.c)                             | `0x8005acf8` | 99.84%              | 768            | 768            | No          |

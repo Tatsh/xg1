@@ -277,7 +277,7 @@
   "src/n64/drafts/diagonalbarwipe.c": {
     "address": "0x8005fba8",
     "function": "DrawDiagonalRotatingBarWipe",
-    "rodata_address": "0x8004bfb0"
+    "rodata_address": "0x8004bfac"
   },
   "src/n64/drafts/driversaveread.c": {
     "address": "0x80067318",
