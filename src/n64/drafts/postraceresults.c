@@ -60,12 +60,12 @@ void RenderPostRaceResultsScreen(void *context) {
                 FlushMenuQuadBatch(&g_pGraphicsCommandWriteCursor);
             }
         }
-        gSPClearGeometryMode(g_pGraphicsCommandWriteCursor++, G_CULL_FRONT | G_CULL_BACK);
-        g_nPostRaceResultsX = 32;
         g_nPostRaceResultsY = 44 + (8 - g_nPostRaceResultCount) * (8 - g_nPostRaceResultCount) / 3;
+        g_nPostRaceResultsX = 32;
         g_nPostRaceResultsWidth = 256;
         g_nPostRaceResultsHeight = (27 - g_nPostRaceResultCount) * g_nPostRaceResultCount;
         g_nPostRaceResultsRowHeight = 27 - g_nPostRaceResultCount;
+        gSPClearGeometryMode(g_pGraphicsCommandWriteCursor++, G_CULL_FRONT | G_CULL_BACK);
         for (row = 0; row < g_nPostRaceResultCount; row++) {
             color = 0x00ffffff;
             if (g_nPostRaceResultCount >= 5) {
