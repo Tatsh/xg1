@@ -308,17 +308,17 @@ static void HandleCompressedSequenceMidiMessage(ALCSPlayer *player, ALAudioEvent
 
 s32 HandleCompressedSequencePlayerEvents(void *clientData) {
     ALCSPlayer *player = clientData;
-    ALAudioEvent event;
     ALAudioEvent nextEvent;
     ALVoice *voice;
     ALSequenceVoice *state;
     void *oscillatorState;
-    f32 oscillatorValue;
     f32 pitch;
+    f32 oscillatorValue;
+    u8 channel;
     s32 delay;
     s32 ramp;
     s16 volume;
-    u8 channel;
+    ALAudioEvent event;
 
     do {
         switch (player->nextEvent.type) {
