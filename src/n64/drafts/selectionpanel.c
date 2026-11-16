@@ -346,10 +346,14 @@ s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
     }
 updateAnimations:
     if (panel->controlsOpen) {
-        panel->controlsOpacity += SELECT_MIN(SELECTION_OPACITY_MAX - panel->controlsOpacity,
-                                             SELECTION_CONTROLS_FADE_STEP);
+        panel->controlsOpacity =
+            SELECTION_OPACITY_MAX - panel->controlsOpacity < SELECTION_CONTROLS_FADE_STEP ?
+                SELECTION_OPACITY_MAX :
+                panel->controlsOpacity + SELECTION_CONTROLS_FADE_STEP;
     } else {
-        panel->controlsOpacity -= SELECT_MIN(panel->controlsOpacity, SELECTION_CONTROLS_FADE_STEP);
+        panel->controlsOpacity = panel->controlsOpacity < SELECTION_CONTROLS_FADE_STEP ?
+                                     0 :
+                                     panel->controlsOpacity - SELECTION_CONTROLS_FADE_STEP;
     }
     if (panel->state == SELECT_PANEL_BROWSING && !panel->controlsOpen) {
         if (panel->displayedVehicle != panel->profile->identity.vehicleIndex) {
@@ -359,13 +363,17 @@ updateAnimations:
                 panel->displayedVehicle = panel->profile->identity.vehicleIndex;
             }
         } else if (panel->previewOpacity < SELECTION_OPACITY_MAX) {
-            panel->previewOpacity += SELECT_MIN(SELECTION_OPACITY_MAX - panel->previewOpacity,
-                                                SELECTION_VEHICLE_FADE_STEP);
+            panel->previewOpacity =
+                SELECTION_OPACITY_MAX - panel->previewOpacity < SELECTION_VEHICLE_FADE_STEP ?
+                    SELECTION_OPACITY_MAX :
+                    panel->previewOpacity + SELECTION_VEHICLE_FADE_STEP;
         }
         if (panel->displayedVehicle >= 0) {
             if (panel->statisticsOpacity < SELECTION_OPACITY_MAX) {
-                panel->statisticsOpacity += SELECT_MIN(
-                    SELECTION_OPACITY_MAX - panel->statisticsOpacity, SELECTION_VEHICLE_FADE_STEP);
+                panel->statisticsOpacity =
+                    SELECTION_OPACITY_MAX - panel->statisticsOpacity < SELECTION_VEHICLE_FADE_STEP ?
+                        SELECTION_OPACITY_MAX :
+                        panel->statisticsOpacity + SELECTION_VEHICLE_FADE_STEP;
             }
             for (i = 0; i < SELECTION_STATISTIC_COUNT; i++) {
                 if (panel->statistics[i] <
@@ -382,8 +390,9 @@ updateAnimations:
                 }
             }
         } else {
-            panel->statisticsOpacity -=
-                SELECT_MIN(panel->statisticsOpacity, SELECTION_STATS_FADE_STEP);
+            panel->statisticsOpacity = panel->statisticsOpacity < SELECTION_STATS_FADE_STEP ?
+                                           0 :
+                                           panel->statisticsOpacity - SELECTION_STATS_FADE_STEP;
         }
     } else if (!panel->controlsOpen) {
         panel->displayedVehicle = panel->profile->identity.vehicleIndex;
@@ -393,7 +402,9 @@ updateAnimations:
         if (panel->previewOpacity < SELECTION_READY_PREVIEW_OPACITY) {
             panel->previewOpacity += SELECTION_READY_PREVIEW_FADE_STEP;
         }
-        panel->statisticsOpacity -= SELECT_MIN(panel->statisticsOpacity, SELECTION_STATS_FADE_STEP);
+        panel->statisticsOpacity = panel->statisticsOpacity < SELECTION_STATS_FADE_STEP ?
+                                       0 :
+                                       panel->statisticsOpacity - SELECTION_STATS_FADE_STEP;
     } else {
         if (panel->previewOpacity > SELECTION_CONTROLS_PREVIEW_OPACITY) {
             panel->previewOpacity -= SELECTION_CONTROLS_PREVIEW_FADE_STEP;
