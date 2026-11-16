@@ -16,7 +16,7 @@ enum {
 void LoadAndRelocateFontDatabase(void) {
     u32 size = g_dwFontDatabaseRomSize;
     u32 romAddress = g_dwFontDatabaseRomAddress;
-    u32 i, j, k;
+    u32 i, j;
     FontCharacterRange *range;
     FontFaceStrike *strike;
     FontGlyphCandidate *glyph;
@@ -31,8 +31,8 @@ void LoadAndRelocateFontDatabase(void) {
         for (j = 0; j < range->strikeCount; j++) {
             strike = &range->strikes[j];
             strike->glyphs = (FontGlyphCandidate *)((u8 *)g_pFontDatabase + (u32)strike->glyphs);
-            for (k = 0; k < strike->glyphCount; k++) {
-                glyph = strike->glyphs + k;
+            for (j = 0; j < strike->glyphCount; j++) {
+                glyph = strike->glyphs + j;
                 glyph->pixels = (u8 *)g_pFontDatabase + (u32)glyph->pixels;
             }
         }

@@ -108,10 +108,10 @@ void UpdateRacerCollisionTrail(RacerCollisionTrailPrefixCandidate *object, void 
         distance = __builtin_sqrtf(point[0] * point[0] + point[1] * point[1] + point[2] * point[2]);
         nearestRadius = COLLISION_TRAIL_SEARCH_RADIUS;
         nearest = COLLISION_TRAIL_NO_POINT;
-        for (side = 0; side < COLLISION_TRAIL_POINT_CAPACITY; side++) {
-            if (distance < radii[side] && radii[side] < nearestRadius) {
-                nearest = side;
-                nearestRadius = radii[side];
+        for (pointIndex = 0; pointIndex < COLLISION_TRAIL_POINT_CAPACITY; pointIndex++) {
+            if (distance < radii[pointIndex] && radii[pointIndex] < nearestRadius) {
+                nearest = pointIndex;
+                nearestRadius = radii[pointIndex];
             }
         }
         if (nearest != COLLISION_TRAIL_NO_POINT) {

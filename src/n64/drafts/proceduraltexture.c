@@ -70,20 +70,20 @@ void UpdateProceduralMenuTexture(void) {
                                            &background->triangles[1],
                                            scale);
         for (x = 0; x < PROCEDURAL_MENU_SCRATCH_WIDTH; x++) {
-            for (y = 0; y < PROCEDURAL_MENU_SCRATCH_HEIGHT; y++) {
-                value = background->scratchPixels[y][x];
+            for (i = 0; i < PROCEDURAL_MENU_SCRATCH_HEIGHT; i++) {
+                value = background->scratchPixels[i][x];
                 if (value) {
                     (&background->textures[g_nViewportMatrixBank]
-                          .pixels[0][0])[y * PROCEDURAL_MENU_TEXTURE_WIDTH + x] = value;
+                          .pixels[0][0])[i * PROCEDURAL_MENU_TEXTURE_WIDTH + x] = value;
                     (&background->textures[g_nViewportMatrixBank]
-                          .pixels[0][0])[y * PROCEDURAL_MENU_TEXTURE_WIDTH +
+                          .pixels[0][0])[i * PROCEDURAL_MENU_TEXTURE_WIDTH +
                                          (PROCEDURAL_MENU_TEXTURE_WIDTH - 1) - x] = value;
                     (&background->textures[g_nViewportMatrixBank]
-                          .pixels[0][0])[(PROCEDURAL_MENU_TEXTURE_HEIGHT - 1 - y) *
+                          .pixels[0][0])[(PROCEDURAL_MENU_TEXTURE_HEIGHT - 1 - i) *
                                              PROCEDURAL_MENU_TEXTURE_WIDTH +
                                          x] = value;
                     (&background->textures[g_nViewportMatrixBank]
-                          .pixels[0][0])[(PROCEDURAL_MENU_TEXTURE_HEIGHT - 1 - y) *
+                          .pixels[0][0])[(PROCEDURAL_MENU_TEXTURE_HEIGHT - 1 - i) *
                                              PROCEDURAL_MENU_TEXTURE_WIDTH +
                                          (PROCEDURAL_MENU_TEXTURE_WIDTH - 1) - x] = value;
                 }

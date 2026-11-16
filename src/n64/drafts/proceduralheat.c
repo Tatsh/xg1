@@ -58,13 +58,13 @@ void UpdateProceduralHeatTextureSources(ProceduralHeatPool *pool, SceneObject *p
                 }
             }
             for (y = 0; y < HEAT_TEXTURE_HEIGHT; y++) {
-                for (x = 0; x < HEAT_TEXTURE_WIDTH; x++) {
+                for (j = 0; j < HEAT_TEXTURE_WIDTH; j++) {
                     value = pool->styles[i]
-                                .view.intensity[y * HEAT_TEXTURE_WIDTH + x + HEAT_TEXTURE_WIDTH];
+                                .view.intensity[y * HEAT_TEXTURE_WIDTH + j + HEAT_TEXTURE_WIDTH];
                     if (value > 0) {
                         value--;
                     }
-                    pool->styles[i].view.intensity[y * HEAT_TEXTURE_WIDTH + x] = value;
+                    pool->styles[i].view.intensity[y * HEAT_TEXTURE_WIDTH + j] = value;
                 }
             }
         }

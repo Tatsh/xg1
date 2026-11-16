@@ -14,7 +14,6 @@ void DecodeLzssStream(u32 romAddress, u8 *destination, s32 decodedSize, u32 comp
     s32 character;
     s32 sourcePosition;
     s32 length;
-    s32 copied;
 
     stream.nextRomAddress = romAddress;
     stream.remainingSize = compressedSize;
@@ -77,8 +76,8 @@ void DecodeLzssStream(u32 romAddress, u8 *destination, s32 decodedSize, u32 comp
             }
             sourcePosition |= (length & LZSS_POSITION_HIGH_MASK) << LZSS_POSITION_HIGH_SHIFT;
             length = (length & LZSS_LENGTH_MASK) + LZSS_MATCH_THRESHOLD;
-            for (copied = 0; copied <= length; copied++) {
-                character = window[(sourcePosition + copied) & LZSS_HISTORY_MASK];
+            for (index = 0; index <= length; index++) {
+                character = window[(sourcePosition + index) & LZSS_HISTORY_MASK];
                 window[writePosition++] = character;
                 writePosition &= LZSS_HISTORY_MASK;
                 *destination++ = character;

@@ -29,7 +29,6 @@ void *LoadLevelResources(s32 levelIndex) {
     u32 romAddress;
     u32 objectHeadersRomAddress;
     s32 index;
-    s32 boundingVertexIndex;
     u8 vertexIndex;
     LevelObjectRomHeaderCandidate objectHeader;
     RaceViewportTrackObjectCandidate *object;
@@ -176,11 +175,10 @@ void *LoadLevelResources(s32 levelIndex) {
         zBounds[1] = objectHeader.maximum[2] - objectHeader.origin[2];
         gSPVertex(cursor++, vertices, LEVEL_BOUNDING_BOX_VERTEX_COUNT, 0);
         gSPCullDisplayList(cursor++, 0, LEVEL_BOUNDING_BOX_VERTEX_COUNT);
-        for (boundingVertexIndex = 0; boundingVertexIndex < LEVEL_BOUNDING_BOX_VERTEX_COUNT;
-             ++boundingVertexIndex) {
-            vertices->v.ob[0] = xBounds[boundingVertexIndex & 1];
-            vertices->v.ob[1] = yBounds[(boundingVertexIndex >> 1) & 1];
-            vertices->v.ob[2] = zBounds[(boundingVertexIndex >> 2) & 1];
+        for (index = 0; index < LEVEL_BOUNDING_BOX_VERTEX_COUNT; ++index) {
+            vertices->v.ob[0] = xBounds[index & 1];
+            vertices->v.ob[1] = yBounds[(index >> 1) & 1];
+            vertices->v.ob[2] = zBounds[(index >> 2) & 1];
             vertices->v.flag = 0;
             vertices->v.tc[0] = 0;
             vertices->v.tc[1] = 0;

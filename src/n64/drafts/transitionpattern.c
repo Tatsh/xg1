@@ -247,16 +247,16 @@ void RenderScreenTransitionPattern(s32 red, s32 green, s32 blue) {
             gDPSetRenderMode(
                 g_pGraphicsCommandWriteCursor++, TRANSITION_COLOR_RENDER_MODE, G_RM_NOOP2);
         }
-        for (x = 0; x < TRANSITION_TILE_COLUMNS; x++) {
+        for (i = 0; i < TRANSITION_TILE_COLUMNS; i++) {
             for (y = 0; y < TRANSITION_TILE_ROWS; y++) {
-                if (g_aabScreenTransitionTileOrder[x][y] >
+                if (g_aabScreenTransitionTileOrder[i][y] >
                     (TRANSITION_TILE_COUNT * g_nScreenTransitionProgressFixed16) /
                         TRANSITION_FIXED_ONE) {
                     gSPTextureRectangle(
                         g_pGraphicsCommandWriteCursor++,
-                        ((x * TRANSITION_TILE_WIDTH) << G_TEXTURE_IMAGE_FRAC),
+                        ((i * TRANSITION_TILE_WIDTH) << G_TEXTURE_IMAGE_FRAC),
                         ((y * TRANSITION_TILE_HEIGHT) << G_TEXTURE_IMAGE_FRAC),
-                        (((x + 1) * TRANSITION_TILE_WIDTH) << G_TEXTURE_IMAGE_FRAC),
+                        (((i + 1) * TRANSITION_TILE_WIDTH) << G_TEXTURE_IMAGE_FRAC),
                         (((y + 1) * TRANSITION_TILE_HEIGHT) << G_TEXTURE_IMAGE_FRAC),
                         G_TX_RENDERTILE,
                         0,
