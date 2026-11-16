@@ -1,7 +1,7 @@
 #include "common/libultra/include/gu.h"
-#include "n64/drafts/visiblescene.h"
 #include "n64/sceneallocation.h"
 #include "n64/triangleparticles.h"
+#include "n64/visiblescene.h"
 
 enum {
     RACER_TRIANGLE_RING_RADIUS = 25,

@@ -1,9 +1,9 @@
 #include "n64/proceduralquadload.h"
 
 #include "n64/drafts/pathresolve.h"
-#include "n64/drafts/visiblescene.h"
 #include "n64/sceneallocation.h"
 #include "n64/scenehooks.h"
+#include "n64/visiblescene.h"
 
 enum {
     PROCEDURAL_QUAD_RECORD_BYTES = 32,

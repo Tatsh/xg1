@@ -302,7 +302,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadUncompressedRelocatedAsset](src/n64/drafts/uncompressedasset.c)                  | `0x8004da70` | 99.85%              | 540            | 540            | No          |
 | [InitializeVehicleSelectionScreen](src/n64/drafts/vehicleselectioninit.c)             | `0x800e7144` | 91.61%              | 760            | 752            | No          |
 | [UpdateVehicleSelectionScreen](src/n64/drafts/vehicleselectionupdate.c)               | `0x800e74b0` | 98.42%              | 1104           | 1104           | No          |
-| [RenderVisibleSceneObjects](src/n64/drafts/visiblescene.c)                            | `0x8009f690` | 99.50%              | 1320           | 1320           | No          |
 | [UpdateWavingPanelOscillators](src/n64/drafts/wavingoscillators.c)                    | `0x800fcb88` | 92.24%              | 1028           | 1032           | No          |
 | [RenderWavingPanelMesh](src/n64/drafts/wavingpanelmesh.c)                             | `0x800fcf8c` | 94.41%              | 1792           | 1800           | No          |
 | [DrawWavingPanelSilhouette](src/n64/drafts/wavingpanelsilhouette.c)                   | `0x800fd68c` | 90.98%              | 508            | 504            | No          |

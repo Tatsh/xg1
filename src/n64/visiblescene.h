@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_VISIBLESCENE_H
-#define XG1_N64_DRAFTS_VISIBLESCENE_H
+#ifndef XG1_N64_VISIBLESCENE_H
+#define XG1_N64_VISIBLESCENE_H
 
 #include "n64/combateffect.h"
 #include "n64/drafts/areaexplosion.h"

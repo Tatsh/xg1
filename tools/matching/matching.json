@@ -2038,6 +2038,9 @@
     "MaskUnusedLowerRightViewport": "0x8006a8bc",
     "SetCameraViewOverlayColor": "0x8006b184"
   },
+  "src/n64/visiblescene.c": {
+    "RenderVisibleSceneObjects": "0x8009f690"
+  },
   "src/n64/wavingpanelinit.c": {
     "InitializeWavingArtworkPanel": "0x800fc9f8"
   },

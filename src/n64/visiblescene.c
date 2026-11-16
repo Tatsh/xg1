@@ -1,4 +1,4 @@
-#include "n64/drafts/visiblescene.h"
+#include "n64/visiblescene.h"
 
 void RenderVisibleSceneObjects(RaceViewportCameraCandidate *camera, s32 bank) {
     SceneObject *root = g_pSceneObjectListRoot;
@@ -6,7 +6,7 @@ void RenderVisibleSceneObjects(RaceViewportCameraCandidate *camera, s32 bank) {
     f32 relative[3], forward[3];
     RenderableSceneObjectCandidate *object;
     AreaExplosion *effect;
-    s32 count, range, hidden, x, y, z, pass, i, distance;
+    s32 count, range, hidden, x, y, z, i, j, distance;
     Gfx *displayList;
 
     object = (RenderableSceneObjectCandidate *)root->next;
@@ -97,15 +97,15 @@ void RenderVisibleSceneObjects(RaceViewportCameraCandidate *camera, s32 bank) {
         RenderPooledRacerShots((WeaponRenderCameraCandidate *)camera, bank);
     }
     if (count) {
-        for (pass = count - 1; pass > 0; pass--) {
-            for (i = 0; i < pass; i++) {
-                if (deferred[i].squaredDistance < deferred[i + 1].squaredDistance) {
-                    distance = deferred[i + 1].squaredDistance;
-                    deferred[i + 1].squaredDistance = deferred[i].squaredDistance;
-                    deferred[i].squaredDistance = distance;
-                    displayList = deferred[i + 1].displayList;
-                    deferred[i + 1].displayList = deferred[i].displayList;
-                    deferred[i].displayList = displayList;
+        for (i = count - 1; i > 0; i--) {
+            for (j = 0; j < i; j++) {
+                if (deferred[j].squaredDistance < deferred[j + 1].squaredDistance) {
+                    distance = deferred[j + 1].squaredDistance;
+                    deferred[j + 1].squaredDistance = deferred[j].squaredDistance;
+                    deferred[j].squaredDistance = distance;
+                    displayList = deferred[j + 1].displayList;
+                    deferred[j + 1].displayList = deferred[j].displayList;
+                    deferred[j].displayList = displayList;
                 }
             }
         }

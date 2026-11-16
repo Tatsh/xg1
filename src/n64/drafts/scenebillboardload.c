@@ -1,8 +1,8 @@
 #include "n64/drafts/raceinit.h"
-#include "n64/drafts/visiblescene.h"
 #include "n64/sceneallocation.h"
 #include "n64/scenebillboard.h"
 #include "n64/scenehooks.h"
+#include "n64/visiblescene.h"
 
 const f32 g_flCameraBillboardInitialScale = 1.0f;
 const f64 g_dCameraBillboardExtentScale = 0.02;

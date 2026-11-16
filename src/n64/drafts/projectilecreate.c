@@ -1,8 +1,8 @@
 #include "n64/drafts/projectilecreate.h"
 
 #include "n64/drafts/projectilerender.h"
-#include "n64/drafts/visiblescene.h"
 #include "n64/recoveryportal.h"
+#include "n64/visiblescene.h"
 
 RacerWeaponProjectileCandidate *
 CreateRacerWeaponProjectile(RacerPhysicsStateCandidate *racer,

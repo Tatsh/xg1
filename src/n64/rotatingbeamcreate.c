@@ -1,7 +1,7 @@
 #include "n64/rotatingbeamcreate.h"
 
-#include "n64/drafts/visiblescene.h"
 #include "n64/recoveryportal.h"
+#include "n64/visiblescene.h"
 #include "vector.h"
 
 typedef struct {

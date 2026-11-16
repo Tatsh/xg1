@@ -3,8 +3,8 @@
 #include "common/vector.h"
 #include "n64/drafts/pathresolve.h"
 #include "n64/drafts/racerreset.h"
-#include "n64/drafts/visiblescene.h"
 #include "n64/sceneallocation.h"
+#include "n64/visiblescene.h"
 
 enum {
     TRACK_PARTICLE_PLAYER_LIMIT = 2,

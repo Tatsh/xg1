@@ -1,9 +1,9 @@
 #include "n64/tripwirecreate.h"
 
 #include "common/random.h"
-#include "n64/drafts/visiblescene.h"
 #include "n64/lighting.h"
 #include "n64/recoveryportal.h"
+#include "n64/visiblescene.h"
 
 enum {
     TRIPWIRE_CREATE_POOL_KIND = 1,
