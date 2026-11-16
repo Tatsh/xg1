@@ -236,7 +236,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                          | `0x80104b48` | 97.48%              | 1892           | 1892           | No          |
 | [ExportMaskedBlurScreenshotTga](src/n64/drafts/screenshot.c)                          | `0x8006a3d8` | 91.83%              | 712            | 712            | No          |
 | [RenderTwoLayerScrollingDecoration](src/n64/drafts/scrollingdecoration.c)             | `0x801043d8` | 91.56%              | 512            | 512            | No          |
-| [CreateTwoLayerScrollingDecoration](src/n64/drafts/scrollingdecorationcreate.c)       | `0x80104320` | 90.00%              | 156            | 156            | No          |
+| [CreateTwoLayerScrollingDecoration](src/n64/drafts/scrollingdecorationcreate.c)       | `0x80104320` | 93.08%              | 156            | 156            | No          |
 | [CreateScrollingTrackEffect](src/n64/drafts/scrollingtrackcreate.c)                   | `0x80105838` | 91.67%              | 348            | 348            | No          |
 | [RenderScrollingTrackEffect](src/n64/drafts/scrollingtrackeffect.c)                   | `0x801059b0` | 97.74%              | 496            | 496            | No          |
 | [ResolveSegmentAgainstTrackTriangleList](src/n64/drafts/segmentcollision.c)           | `0x800afb14` | 96.06%              | 2616           | 2640           | No          |
