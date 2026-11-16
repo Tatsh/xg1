@@ -168,9 +168,8 @@ s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
                         button = 1;
                         bindings = panel->profile->bindings.buttons;
                         pressedButtons = input[g_nFrontendActiveControllerPort].pressedButtons;
-                        while (!(pressedButtons & button)) {
-                            button <<= 1;
-                            if (button > SELECTION_PHYSICAL_BUTTON_MASK) {
+                        for (; button <= SELECTION_PHYSICAL_BUTTON_MASK; button <<= 1) {
+                            if (pressedButtons & button) {
                                 break;
                             }
                         }
