@@ -4,7 +4,6 @@ target_link_libraries(xg1_n64_drafts PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_drafts)
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set_source_files_properties(vehiclepreview.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(radialflash.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(scrollingtrackcreate.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(lensflareload.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
@@ -134,7 +133,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
 endif()
 
 xg1_add_sn64_sources(xg1_n64_drafts selectionpanel.c FUNCTIONS
-  HandleVehicleSelectionPreviewSound UpdateVehicleSelectionPanel)
+  HandleVehicleSelectionPreviewSound UpdateVehicleSelectionPanel
+  RenderVehicleSelectionModelPreview)
 xg1_add_sn64_sources(xg1_n64_drafts
   animationslotrelease.c
   menulocalizationload.c
@@ -400,7 +400,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   twosidedcollision.c
   twosidedgrid.c
   turnindicator.c
-  vehiclepreview.c
   visiblescene.c
   weaponcontrols.c
   weaponrender.c

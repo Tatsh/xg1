@@ -241,6 +241,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ResolveSegmentAgainstTrackTriangleList](src/n64/drafts/segmentcollision.c)           | `0x800afb14` | 96.06%              | 2616           | 2640           | No          |
 | [ResolveSegmentThroughTrackCollisionGrid](src/n64/drafts/segmentgrid.c)               | `0x800b054c` | 95.27%              | 960            | 952            | No          |
 | [HandleVehicleSelectionPreviewSound](src/n64/drafts/selectionpanel.c)                 | `0x800e2608` | 92.06%              | 660            | 660            | No          |
+| [RenderVehicleSelectionModelPreview](src/n64/drafts/selectionpanel.c)                 | `0x800e3b48` | 65.42%              | 8736           | 8720           | No          |
 | [UpdateVehicleSelectionPanel](src/n64/drafts/selectionpanel.c)                        | `0x800e289c` | 99.47%              | 4780           | 4780           | No          |
 | [ArrangeVehicleSelectionPanels](src/n64/drafts/selectionpanellayout.c)                | `0x800e21f0` | 98.90%              | 724            | 724            | No          |
 | [DrawVehicleSelectionStatistics](src/n64/drafts/selectionstats.c)                     | `0x800e5d68` | 94.24%              | 788            | 788            | No          |
@@ -299,7 +300,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [TestTwoSidedTrackTriangleCrossings](src/n64/drafts/twosidedcollision.c)              | `0x800b090c` | 93.35%              | 2528           | 2556           | No          |
 | [QueryTwoSidedCrossingsInTrackGrid](src/n64/drafts/twosidedgrid.c)                    | `0x800b12ec` | 95.27%              | 960            | 952            | No          |
 | [LoadUncompressedRelocatedAsset](src/n64/drafts/uncompressedasset.c)                  | `0x8004da70` | 99.85%              | 540            | 540            | No          |
-| [RenderVehicleSelectionModelPreview](src/n64/drafts/vehiclepreview.c)                 | `0x800e3b48` | 65.42%              | 8736           | 8720           | No          |
 | [InitializeVehicleSelectionScreen](src/n64/drafts/vehicleselectioninit.c)             | `0x800e7144` | 91.61%              | 760            | 752            | No          |
 | [UpdateVehicleSelectionScreen](src/n64/drafts/vehicleselectionupdate.c)               | `0x800e74b0` | 98.42%              | 1104           | 1104           | No          |
 | [RenderVisibleSceneObjects](src/n64/drafts/visiblescene.c)                            | `0x8009f690` | 99.50%              | 1320           | 1320           | No          |
