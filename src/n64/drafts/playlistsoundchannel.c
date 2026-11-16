@@ -4,7 +4,7 @@ enum { PLAYLIST_CHANNEL_CENTER_PAN = 64, PLAYLIST_CHANNEL_FADE_STEP = 1024 };
 
 #define PLAYLIST_CHANNEL_PITCH_ONE 1.0f
 #define PLAYLIST_CHANNEL_MAX_VOLUME 65536.0f
-#define PLAYLIST_CHANNEL_MIN(a, b) ((a) <= (b) ? (a) : (b))
+#define PLAYLIST_CHANNEL_MIN(a, b) ((a) >= (b) ? (b) : (a))
 
 s32 HandleScenePlaylistSoundChannel(s32 event,
                                     SoundEffectSlot *slot,

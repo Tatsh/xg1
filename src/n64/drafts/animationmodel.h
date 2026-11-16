@@ -44,7 +44,7 @@ typedef struct {
 #define SCENE_MODEL_UP_ATTACHMENT_DISTANCE 192.0
 #define SCENE_MODEL_UP_ATTACHMENT_SCALE 8.0
 #define SCENE_MODEL_MIN(a, b) ((a) < (b) ? (a) : (b))
-#define SCENE_MODEL_MAX(a, b) ((a) > (b) ? (a) : (b))
+#define SCENE_MODEL_MAX(a, b) ((a) <= (b) ? (b) : (a))
 #define SCENE_MODEL_CC_LIT_TEXTURE TEXEL0, 0, SHADE, 0, 0, 0, 0, TEXEL0
 #define SCENE_MODEL_CC_WIPE PRIMITIVE, 0, SHADE, 0, PRIMITIVE, 0, TEXEL0, 0
 #define SCENE_MODEL_CC_PASS 0, 0, 0, COMBINED, 0, 0, 0, COMBINED

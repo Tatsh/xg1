@@ -12,7 +12,7 @@ enum {
 };
 
 #define WAVING_PANEL_MIN(a, b) ((a) < (b) ? (a) : (b))
-#define WAVING_PANEL_MAX(a, b) ((a) > (b) ? (a) : (b))
+#define WAVING_PANEL_MAX(a, b) ((a) <= (b) ? (b) : (a))
 #define WAVING_PANEL_TEXTURE_COMBINE TEXEL0, 0, SHADE, 0, TEXEL0, 0, PRIMITIVE, 0
 #define WAVING_PANEL_OPAQUE_MODE                                                                   \
     (AA_EN | IM_RD | ALPHA_CVG_SEL | GBL_c1(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM) |    \

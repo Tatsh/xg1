@@ -24,8 +24,8 @@ enum {
 #define TEXT_ENTRY_OPEN_AMOUNT 1.0
 #define TEXT_ENTRY_CLOSE_STEP 0.2
 #define TEXT_ENTRY_OPACITY_SCALE 255.0
-#define TEXT_ENTRY_MIN(a, b) ((a) < (b) ? (a) : (b))
-#define TEXT_ENTRY_MAX(a, b) ((a) > (b) ? (a) : (b))
+#define TEXT_ENTRY_MIN(a, b) ((a) <= (b) ? (a) : (b))
+#define TEXT_ENTRY_MAX(a, b) ((a) >= (b) ? (a) : (b))
 
 /** @ghidraAddress USA: 0x8017a950 */
 extern u8 g_szTextEntryBuffer[TEXT_ENTRY_BUFFER_CAPACITY];
