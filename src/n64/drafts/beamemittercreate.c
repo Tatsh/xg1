@@ -61,8 +61,8 @@ void CreateDeployableBeamEmitter(RacerPhysicsStateCandidate *racer, f32 position
     object->unrecoveredInitialValue = BEAM_EMITTER_INITIAL_VALUE;
     object->remainingActiveTicks =
         g_nFinishDetectionDisabled ? BEAM_EMITTER_SHORT_LIFETIME : BEAM_EMITTER_LONG_LIFETIME;
-    object->phase = BEAM_EMITTER_TRAVELLING;
     object->radius = 0;
+    object->phase = BEAM_EMITTER_TRAVELLING;
     object->modelScale = BEAM_EMITTER_INITIAL_SCALE;
     object->path = racer->trackProbe.path;
     object->rotationDegrees = 0;
@@ -70,8 +70,8 @@ void CreateDeployableBeamEmitter(RacerPhysicsStateCandidate *racer, f32 position
     InitializePairedLightSets(&object->lighting);
     object->color[0] = BEAM_EMITTER_INITIAL_RED;
     object->color[1] = BEAM_EMITTER_INITIAL_GREEN;
-    object->color[2] = 0;
     object->pulseAngle = 0;
+    object->color[2] = 0;
     object->unrecoveredColorControl = BEAM_EMITTER_INITIAL_COLOR_CONTROL;
     object->health = BEAM_EMITTER_INITIAL_HEALTH;
 }

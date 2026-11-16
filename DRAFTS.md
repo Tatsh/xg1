@@ -53,7 +53,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderBallisticRacerProjectile](src/n64/drafts/ballisticrender.c)                    | `0x800d25ec` | 95.78%              | 1436           | 1436           | No          |
 | [UpdateBallisticRacerProjectile](src/n64/drafts/ballisticupdate.c)                    | `0x800d2080` | 97.46%              | 1388           | 1372           | No          |
 | [UpdateDeployableBeamEmitter](src/n64/drafts/beamemitter.c)                           | `0x800b4ca4` | 93.19%              | 2476           | 2476           | No          |
-| [CreateDeployableBeamEmitter](src/n64/drafts/beamemittercreate.c)                     | `0x800b5e4c` | 93.86%              | 456            | 452            | No          |
+| [CreateDeployableBeamEmitter](src/n64/drafts/beamemittercreate.c)                     | `0x800b5e4c` | 94.43%              | 456            | 452            | No          |
 | [RenderDeployableBeamEmitter](src/n64/drafts/beamemitterrender.c)                     | `0x800b5650` | 98.84%              | 2044           | 2036           | No          |
 | [DrawBottomRightDiagonalScreenWipe](src/n64/drafts/bottomrightwipe.c)                 | `0x800d8348` | 88.79%              | 792            | 792            | No          |
 | [RenderTournamentBracketBackgroundModel](src/n64/drafts/bracketbackground.c)          | `0x800f42e4` | 99.93%              | 1148           | 1148           | No          |
@@ -188,7 +188,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawRaceProgressStrip](src/n64/drafts/raceprogressstrip.c)                           | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
 | [LoadRacerStartPosition](src/n64/drafts/racer_start_load.c)                           | `0x800a5138` | 84.21%              | 228            | 220            | No          |
 | [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                      | `0x800acca4` | 90.01%              | 6472           | 6508           | No          |
-| [InitializeRacerCamera](src/n64/drafts/racercamerainit.c)                             | `0x8004eca0` | 90.70%              | 400            | 400            | No          |
+| [InitializeRacerCamera](src/n64/drafts/racercamerainit.c)                             | `0x8004eca0` | 93.00%              | 400            | 400            | No          |
 | [UpdateRacerImpactAndAreaField](src/n64/drafts/racerimpact.c)                         | `0x800b3b44` | 99.98%              | 2196           | 2196           | No          |
 | [InitializeRacerImpactFrame](src/n64/drafts/racerimpactframe.c)                       | `0x800b3694` | 93.72%              | 468            | 468            | No          |
 | [RenderRacerImpactAndAreaField](src/n64/drafts/racerimpactrender.c)                   | `0x800b43d8` | 97.00%              | 1704           | 1688           | No          |

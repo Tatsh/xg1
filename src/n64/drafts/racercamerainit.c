@@ -8,9 +8,9 @@ void InitializeRacerCamera(RaceViewportCameraCandidate *camera, RacerPhysicsStat
     f32 up[3];
     u32 initialX, initialY, initialZ;
 
+    camera->view.upVector[0] = 0.0f;
     camera->fogStart = RACER_CAMERA_INITIAL_FOG_START;
     camera->farClipDistance = RACER_CAMERA_INITIAL_FAR_CLIP;
-    camera->view.upVector[0] = 0.0f;
     camera->view.upVector[2] = 0.0f;
     camera->fogPlaneIndex = RACER_CAMERA_INITIAL_FOG_PLANE;
     camera->racer = racer;
@@ -53,12 +53,12 @@ void InitializeRacerCamera(RaceViewportCameraCandidate *camera, RacerPhysicsStat
     ((u32 *)camera->pathTracking.initialPosition)[0] = initialX;
     ((u32 *)camera->pathTracking.initialPosition)[1] = initialY;
     ((u32 *)camera->pathTracking.initialPosition)[2] = initialZ;
-    camera->pathTracking.activeSample = 0;
-    camera->pathTracking.progress = 0;
-    camera->pathTracking.transitionNodeIndex = PATH_PROBE_MISSING_NODE;
     camera->pathTracking.sampleDirections[0][0] = 0.0f;
     camera->pathTracking.sampleDirections[0][1] = 0.0f;
     camera->pathTracking.sampleLateralDirections[0][1] = 0.0f;
+    camera->pathTracking.activeSample = 0;
+    camera->pathTracking.progress = 0;
+    camera->pathTracking.transitionNodeIndex = PATH_PROBE_MISSING_NODE;
     camera->pathTracking.sampleLateralDirections[0][2] = 0.0f;
     camera->pathTracking.sampleDirections[0][2] = g_flInitialRacerCameraPathForwardZ;
     camera->pathTracking.sampleLateralDirections[0][0] = g_flInitialRacerCameraPathLateralX;
