@@ -10,6 +10,7 @@ s32 CreateTrackScorePickup(const TrackPickupSceneRecord *record) {
 
     object = AllocateSceneObject(STATIC_SCORE_COLLECTIBLE_BYTES);
     if (object) {
+        state = &object->pickup;
         object->renderFlags = STATIC_SCORE_RENDER_FLAGS;
         object->update = UpdateStaticScoreCollectible;
         object->render = RenderStaticScoreCollectible;
@@ -18,7 +19,6 @@ s32 CreateTrackScorePickup(const TrackPickupSceneRecord *record) {
         object->position[2] = record->position[2];
 
         position = object->position;
-        state = &object->pickup;
         if (!g_pSharedScorePickupArtwork) {
             g_pSharedScorePickupArtwork = AllocateMainResourceArena(sizeof(WavingArtworkPanel));
             InitializeWavingArtworkPanel(g_pSharedScorePickupArtwork, 0, 0, 1);
