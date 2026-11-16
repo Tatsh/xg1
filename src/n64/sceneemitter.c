@@ -1,12 +1,13 @@
-#include "n64/drafts/sceneemitter.h"
+#include "n64/sceneemitter.h"
 
 #include "n64/libultra/include/gu.h"
 #include "n64/matrix.h"
 #include "n64/presentation.h"
 
 void RenderEightParticleSceneEmitter(RaceViewportCameraCandidate *camera,
-                                     EightParticleSceneEmitter *object,
+                                     SceneObject *sceneObject,
                                      s32 bufferIndex) {
+    EightParticleSceneEmitter *object = (EightParticleSceneEmitter *)sceneObject;
     f32 transform[4][4];
     f32 orientation[4][4];
     s32 i;

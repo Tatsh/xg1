@@ -392,6 +392,9 @@ xg1_add_sn64_sources(xg1_n64
   bootunpack.c
   pakverify.c
   racershadowupdate.c
+  directionalquad.c
+  sceneemitter.c
+  litparticlerender.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_DIRECTIONALQUAD_H
-#define XG1_N64_DRAFTS_DIRECTIONALQUAD_H
+#ifndef XG1_N64_DIRECTIONALQUAD_H
+#define XG1_N64_DIRECTIONALQUAD_H
 
 #include "n64/drafts/raceviewport.h"
 #include "n64/matrix.h"
@@ -67,7 +67,7 @@ extern Vtx g_adDirectionalQuadVertices[DIRECTIONAL_QUAD_VERTICES];
  * @ghidraAddress USA: 0x800b1990
  */
 void RenderDirectionalTexturedSceneQuad(RaceViewportCameraCandidate *camera,
-                                        DirectionalTexturedSceneQuad *object,
+                                        SceneObject *sceneObject,
                                         s32 bufferIndex);
 
 #endif

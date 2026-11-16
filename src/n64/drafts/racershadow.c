@@ -1,8 +1,9 @@
 #include "racershadow.h"
 
 void RenderRacerProjectedShadow(RaceViewportCameraCandidate *camera,
-                                RacerProjectedShadow *object,
+                                SceneObject *sceneObject,
                                 s32 bufferIndex) {
+    RacerProjectedShadow *object = (RacerProjectedShadow *)sceneObject;
     f32 world[4][4];
     RacerShadowVector separation;
     RacerShadowVector gravity;

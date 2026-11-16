@@ -1,9 +1,9 @@
 #include "common/sceneanimation.h"
-#include "n64/drafts/sceneemitter.h"
 #include "n64/graphicsmemory.h"
 #include "n64/presentation.h"
 #include "n64/resource.h"
 #include "n64/scene.h"
+#include "n64/sceneemitter.h"
 
 enum { STANDALONE_ANIMATION_UPDATES_PER_TICK = 2 };
 

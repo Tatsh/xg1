@@ -1,7 +1,7 @@
 #ifndef XG1_N64_SCENEEMITTERUPDATE_H
 #define XG1_N64_SCENEEMITTERUPDATE_H
 
-#include "n64/drafts/sceneemitter.h"
+#include "n64/sceneemitter.h"
 
 /**
  * Shared XYZ displacement supplied by the random-drift scene object.

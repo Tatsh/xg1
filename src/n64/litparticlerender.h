@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_LITPARTICLERENDER_H
-#define XG1_N64_DRAFTS_LITPARTICLERENDER_H
+#ifndef XG1_N64_LITPARTICLERENDER_H
+#define XG1_N64_LITPARTICLERENDER_H
 
 #include "n64/litparticleupdate.h"
 
@@ -50,7 +50,7 @@ enum {
  * @ghidraAddress USA: 0x80103108
  */
 void RenderLitTrackParticles(WeaponRenderCameraCandidate *camera,
-                             LitTrackParticleEmitter *object,
+                             SceneObject *sceneObject,
                              s32 bank);
 
 #endif

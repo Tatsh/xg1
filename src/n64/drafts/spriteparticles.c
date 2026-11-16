@@ -1,8 +1,9 @@
 #include "n64/drafts/spriteparticles.h"
 
 void RenderAnimatedSpriteParticles(RaceViewportCameraCandidate *camera,
-                                   AnimatedSpriteParticleEmitter *object,
+                                   SceneObject *sceneObject,
                                    s32 bufferIndex) {
+    AnimatedSpriteParticleEmitter *object = (AnimatedSpriteParticleEmitter *)sceneObject;
     f32 orientation[4][4];
     f32 translated[4][4];
     f32 forward[3], cameraUp[3], side[3], delta[3];

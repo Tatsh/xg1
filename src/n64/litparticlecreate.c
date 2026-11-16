@@ -1,9 +1,9 @@
 #include "n64/litparticlecreate.h"
 
-#include "n64/drafts/litparticlerender.h"
 #include "n64/drafts/pathresolve.h"
 #include "n64/drafts/racerreset.h"
 #include "n64/drafts/visiblescene.h"
+#include "n64/litparticlerender.h"
 #include "n64/sceneallocation.h"
 
 enum {

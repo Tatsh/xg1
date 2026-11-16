@@ -39,8 +39,6 @@ typedef struct TrackPickupCandidate {
 } TrackPickupCandidate;
 
 /** @ghidraAddress USA: 0x800a0a9c */
-void RenderTrackPickup(const RacerCameraState *camera,
-                       TrackPickupCandidate *object,
-                       s32 bufferIndex);
+void RenderTrackPickup(const RacerCameraState *camera, SceneObject *sceneObject, s32 bufferIndex);
 
 #endif

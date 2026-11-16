@@ -284,11 +284,6 @@
     "function": "DrawDiagonalRotatingBarWipe",
     "rodata_address": "0x8004bfb0"
   },
-  "src/n64/drafts/directionalquad.c": {
-    "address": "0x800b1990",
-    "function": "RenderDirectionalTexturedSceneQuad",
-    "rodata_address": "0x8009c1fc"
-  },
   "src/n64/drafts/driversaveread.c": {
     "address": "0x80067318",
     "function": "DeserializeDriverSaveRecord",
@@ -458,11 +453,6 @@
     "address": "0x8004f954",
     "function": "LoadLevelResources",
     "rodata_address": "0x8004ba98"
-  },
-  "src/n64/drafts/litparticlerender.c": {
-    "address": "0x80103108",
-    "function": "RenderLitTrackParticles",
-    "rodata_address": "0x8009f1c8"
   },
   "src/n64/drafts/localizedbanner.c": {
     "address": "0x80060be4",
@@ -1093,11 +1083,6 @@
     "address": "0x801018b8",
     "function": "LoadCameraFacingSceneBillboard",
     "rodata_address": "0x8009f138"
-  },
-  "src/n64/drafts/sceneemitter.c": {
-    "address": "0x800b2b8c",
-    "function": "RenderEightParticleSceneEmitter",
-    "rodata_address": "0x8009c218"
   },
   "src/n64/drafts/scheduledanimationupdate.c": {
     "address": "0x800fb9f0",

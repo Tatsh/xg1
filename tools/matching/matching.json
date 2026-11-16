@@ -296,6 +296,9 @@
   "src/n64/decayingsound.c": {
     "HandleDecayingPositionalSound": "0x8005aa7c"
   },
+  "src/n64/directionalquad.c": {
+    "RenderDirectionalTexturedSceneQuad": "0x800b1990"
+  },
   "src/n64/driverprofileinit.c": {
     "InitializeDriverProfile": "0x80066120"
   },
@@ -1247,6 +1250,9 @@
   "src/n64/litparticlecreate.c": {
     "CreateLitTrackParticleEmitter": "0x80102a78"
   },
+  "src/n64/litparticlerender.c": {
+    "RenderLitTrackParticles": "0x80103108"
+  },
   "src/n64/litparticleupdate.c": {
     "UpdateLitTrackParticles": "0x80102d18"
   },
@@ -1750,6 +1756,9 @@
   },
   "src/n64/scenebillboard.c": {
     "RenderCameraFacingSceneBillboard": "0x801019fc"
+  },
+  "src/n64/sceneemitter.c": {
+    "RenderEightParticleSceneEmitter": "0x800b2b8c"
   },
   "src/n64/sceneemitterload.c": {
     "LoadSceneParticleEmitter": "0x800b2508"

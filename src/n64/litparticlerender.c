@@ -1,4 +1,4 @@
-#include "n64/drafts/litparticlerender.h"
+#include "n64/litparticlerender.h"
 
 #include "common/vector.h"
 #include "n64/drafts/raceviewport.h"
@@ -6,8 +6,9 @@
 #include "n64/libultra/include/gu.h"
 
 void RenderLitTrackParticles(WeaponRenderCameraCandidate *camera,
-                             LitTrackParticleEmitter *object,
+                             SceneObject *sceneObject,
                              s32 bank) {
+    LitTrackParticleEmitter *object = (LitTrackParticleEmitter *)sceneObject;
     f32 forward[3];
     f32 relative[3];
     f32 farClip;

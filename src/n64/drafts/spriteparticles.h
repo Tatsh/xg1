@@ -88,7 +88,7 @@ extern Gfx g_adAnimatedParticleSetup[ANIMATED_PARTICLE_SETUP_COMMANDS];
  * @ghidraAddress USA: 0x80102500
  */
 void RenderAnimatedSpriteParticles(RaceViewportCameraCandidate *camera,
-                                   AnimatedSpriteParticleEmitter *object,
+                                   SceneObject *sceneObject,
                                    s32 bufferIndex);
 
 #endif

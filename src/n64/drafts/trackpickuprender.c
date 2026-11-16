@@ -1,8 +1,7 @@
 #include "n64/drafts/trackpickuprender.h"
 
-void RenderTrackPickup(const RacerCameraState *camera,
-                       TrackPickupCandidate *object,
-                       s32 bufferIndex) {
+void RenderTrackPickup(const RacerCameraState *camera, SceneObject *sceneObject, s32 bufferIndex) {
+    TrackPickupCandidate *object = (TrackPickupCandidate *)sceneObject;
     f32 transform[4][4], temporary[4][4];
 
     object->displayListStart = g_pAlternateDisplayListCursor;

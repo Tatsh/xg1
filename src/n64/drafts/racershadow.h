@@ -103,7 +103,7 @@ void UpdateRacerShadowTracking(SceneObject *object, SceneObject *previous);
  * @ghidraAddress USA: 0x800d4174
  */
 void RenderRacerProjectedShadow(RaceViewportCameraCandidate *camera,
-                                RacerProjectedShadow *object,
+                                SceneObject *sceneObject,
                                 s32 bufferIndex);
 
 #endif

@@ -63,8 +63,6 @@ extern Gfx g_adTrackPickupHaloQuad[14];
  * object storage is preserved and remains unfinished reconstruction.
  * @ghidraAddress USA: 0x800a0a9c
  */
-void RenderTrackPickup(const RacerCameraState *camera,
-                       TrackPickupCandidate *object,
-                       s32 bufferIndex);
+void RenderTrackPickup(const RacerCameraState *camera, SceneObject *sceneObject, s32 bufferIndex);
 
 #endif

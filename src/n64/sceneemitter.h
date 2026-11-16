@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_SCENEEMITTER_H
-#define XG1_N64_DRAFTS_SCENEEMITTER_H
+#ifndef XG1_N64_SCENEEMITTER_H
+#define XG1_N64_SCENEEMITTER_H
 
 #include "n64/drafts/raceviewport.h"
 #include "n64/scene.h"
@@ -83,7 +83,7 @@ extern Gfx g_adSceneEmitterSetup[SCENE_EMITTER_SETUP_COMMANDS];
  * @ghidraAddress USA: 0x800b2b8c
  */
 void RenderEightParticleSceneEmitter(RaceViewportCameraCandidate *camera,
-                                     EightParticleSceneEmitter *object,
+                                     SceneObject *sceneObject,
                                      s32 bufferIndex);
 
 #endif

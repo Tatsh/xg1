@@ -1,4 +1,4 @@
-#include "n64/drafts/directionalquad.h"
+#include "n64/directionalquad.h"
 #include "n64/drafts/orderedanimation.h"
 #include "n64/presentationload.h"
 #include "n64/scene.h"

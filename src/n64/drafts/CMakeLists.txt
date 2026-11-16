@@ -191,7 +191,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   pakdeletequeue.c
   paklistqueue.c
   enginecallback.c
-  litparticlerender.c
   topleftwipe.c
   selectionstats.c
   pathprobeahead.c
@@ -249,7 +248,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   controllersettings.c
   continuoussound.c
   diagonalbarwipe.c
-  directionalquad.c
   driversavewrite.c
   driversaveread.c
   racerpathplacement.c
@@ -339,7 +337,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   resultsinit.c
   resultsmodel.c
   scaledglyph.c
-  sceneemitter.c
   shockwaveburst.c
   shockwaveupdate.c
   shotdispatch.c

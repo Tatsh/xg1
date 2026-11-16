@@ -1,8 +1,9 @@
-#include "n64/drafts/directionalquad.h"
+#include "n64/directionalquad.h"
 
 void RenderDirectionalTexturedSceneQuad(RaceViewportCameraCandidate *camera,
-                                        DirectionalTexturedSceneQuad *object,
+                                        SceneObject *sceneObject,
                                         s32 bufferIndex) {
+    DirectionalTexturedSceneQuad *object = (DirectionalTexturedSceneQuad *)sceneObject;
     f32 transform[4][4], orientation[4][4];
     f32(*scaled)[4];
 

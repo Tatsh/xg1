@@ -77,6 +77,12 @@
       "size": 24
     }
   },
+  "src/n64/directionalquad.c": {
+    ".rdata": {
+      "address": "0x8009c1fc",
+      "size": 4
+    }
+  },
   "src/n64/energygauge.c": {
     ".rdata": {
       "address": "0x8009c948",
@@ -111,6 +117,12 @@
     ".rodata": {
       "address": "0x8004c908",
       "size": 36
+    }
+  },
+  "src/n64/litparticlerender.c": {
+    ".rdata": {
+      "address": "0x8009f1c8",
+      "size": 40
     }
   },
   "src/n64/mainthread.c": {
@@ -177,6 +189,12 @@
     ".rdata": {
       "address": "0x8009e6d8",
       "size": 24
+    }
+  },
+  "src/n64/sceneemitter.c": {
+    ".rdata": {
+      "address": "0x8009c218",
+      "size": 8
     }
   },
   "src/n64/scheduledanimationrender.c": {

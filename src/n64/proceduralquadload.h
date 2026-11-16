@@ -1,7 +1,7 @@
 #ifndef XG1_N64_PROCEDURALQUADLOAD_H
 #define XG1_N64_PROCEDURALQUADLOAD_H
 
-#include "n64/drafts/directionalquad.h"
+#include "n64/directionalquad.h"
 #include "n64/drafts/raceinit.h"
 
 /** One four-byte heat source contributing to the bottom intensity row. */
