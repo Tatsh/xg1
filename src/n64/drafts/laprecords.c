@@ -16,7 +16,6 @@ void UpdatePostRaceLapRecords(s32 updateProgress) {
     RacerTrackRecordCandidate *track =
         &g_adPhysicsTrackRecords[g_sPhysicsRaceConfiguration.recordTrackIndex];
     PostRaceResultCandidate *result;
-    RacerLapRecordCandidate *record;
     s32 racer, lap, rank, shift, nameLength;
 
     if (g_dwSavedRuntimeFeatureFlags &
@@ -53,12 +52,11 @@ void UpdatePostRaceLapRecords(s32 updateProgress) {
             for (shift = TRACK_RECORD_RANKS - 1; shift > rank; shift--) {
                 track->lapRecords[shift] = track->lapRecords[shift - 1];
             }
-            record = &track->lapRecords[rank];
-            record->ticks = humanTicks;
+            track->lapRecords[rank].ticks = humanTicks;
             for (nameLength = 0; result->profile->name[nameLength]; nameLength++) {
-                record->name[nameLength] = result->profile->name[nameLength];
+                track->lapRecords[rank].name[nameLength] = result->profile->name[nameLength];
             }
-            record->name[nameLength] = 0;
+            track->lapRecords[rank].name[nameLength] = 0;
             FormatWideTextFromByteFormatString(
                 g_awPostRaceRecordPrompt,
                 g_szResultsFinishTimeFormat,

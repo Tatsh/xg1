@@ -10,7 +10,6 @@ void RenderProjectedRacerLabels(s32 cameraIndex) {
     f32 forward[3];
     f32 toEye[3];
     RaceViewportCameraCandidate *camera = &g_adRaceViewportCameras[cameraIndex];
-    RaceViewportRectangleCandidate *viewport;
     RacerPhysicsStateCandidate *racer;
     s32 index;
     s32 opacity;
@@ -33,7 +32,6 @@ void RenderProjectedRacerLabels(s32 cameraIndex) {
                      PROJECTED_LABEL_RENDER_MODE(1),
                      PROJECTED_LABEL_RENDER_MODE(2));
     gDPSetDepthSource(g_pGraphicsCommandWriteCursor++, G_ZS_PRIM);
-    viewport = &g_adRaceViewportRectangles[cameraIndex];
     for (index = 0; index < g_nCollisionRacerLimit; index++) {
         racer = &g_adRacerPhysicsStates[index];
         if (racer->finishState || index == camera->racer->soundRacerIndex) {
@@ -68,12 +66,20 @@ void RenderProjectedRacerLabels(s32 cameraIndex) {
             camera->racerLabelNear[index] = g_sLiveGameSave.projectedRacerLabelMode &&
                                             (f64)point[2] < PROJECTED_LABEL_NEAR_DEPTH;
         }
-        point[0] = viewport->projectionOffset[0] + point[0] * viewport->projectionScale[0];
-        point[1] = viewport->projectionOffset[1] - point[1] * viewport->projectionScale[1];
-        if (!(point[0] >= viewport->left - PROJECTED_LABEL_HORIZONTAL_MARGIN &&
-              point[0] < viewport->left + viewport->width + PROJECTED_LABEL_HORIZONTAL_MARGIN &&
-              point[1] >= viewport->top - PROJECTED_LABEL_VERTICAL_MARGIN &&
-              point[1] < viewport->top + viewport->height + PROJECTED_LABEL_VERTICAL_MARGIN)) {
+        point[0] = g_adRaceViewportRectangles[cameraIndex].projectionOffset[0] +
+                   point[0] * g_adRaceViewportRectangles[cameraIndex].projectionScale[0];
+        point[1] = g_adRaceViewportRectangles[cameraIndex].projectionOffset[1] -
+                   point[1] * g_adRaceViewportRectangles[cameraIndex].projectionScale[1];
+        if (!(point[0] >= g_adRaceViewportRectangles[cameraIndex].left -
+                              PROJECTED_LABEL_HORIZONTAL_MARGIN &&
+              point[0] < g_adRaceViewportRectangles[cameraIndex].left +
+                             g_adRaceViewportRectangles[cameraIndex].width +
+                             PROJECTED_LABEL_HORIZONTAL_MARGIN &&
+              point[1] >=
+                  g_adRaceViewportRectangles[cameraIndex].top - PROJECTED_LABEL_VERTICAL_MARGIN &&
+              point[1] < g_adRaceViewportRectangles[cameraIndex].top +
+                             g_adRaceViewportRectangles[cameraIndex].height +
+                             PROJECTED_LABEL_VERTICAL_MARGIN)) {
             goto hideLabel;
         }
         if (camera->racerLabelOpacity[index] == 0) {

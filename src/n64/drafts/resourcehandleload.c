@@ -4,7 +4,6 @@
 #include "n64/romdma.h"
 
 u16 LoadResourceWithMovableHandle(u32 index) {
-    ResourceArchiveEntry *entry;
     void *destination;
     u16 handle;
     s32 decoded;
@@ -16,26 +15,28 @@ u16 LoadResourceWithMovableHandle(u32 index) {
     if (handle == 0) {
         return 0;
     }
-    entry = &g_pResourceArchiveIndex[index];
     destination = g_pMovableResourceHandleEntries[handle].data;
-    switch (entry->compressionType) {
+    switch (g_pResourceArchiveIndex[index].compressionType) {
     case RESOURCE_COMPRESSION_COPY:
-        ReadRomWithDoubleBufferedDma(g_dwPermanentResourceArchiveRomOffset + entry->romOffset,
-                                     entry->decodedSize,
+        ReadRomWithDoubleBufferedDma(g_dwPermanentResourceArchiveRomOffset +
+                                         g_pResourceArchiveIndex[index].romOffset,
+                                     g_pResourceArchiveIndex[index].decodedSize,
                                      destination);
         decoded = 1;
         break;
     case RESOURCE_COMPRESSION_LZSS:
-        DecodeLzssStream(g_dwPermanentResourceArchiveRomOffset + entry->romOffset,
+        DecodeLzssStream(g_dwPermanentResourceArchiveRomOffset +
+                             g_pResourceArchiveIndex[index].romOffset,
                          destination,
-                         (s32)entry->decodedSize,
-                         entry->compressedSize);
+                         (s32)g_pResourceArchiveIndex[index].decodedSize,
+                         g_pResourceArchiveIndex[index].compressedSize);
         decoded = 1;
         break;
     case RESOURCE_COMPRESSION_LHUF:
-        DecodeLzhufStream(g_dwPermanentResourceArchiveRomOffset + entry->romOffset,
+        DecodeLzhufStream(g_dwPermanentResourceArchiveRomOffset +
+                              g_pResourceArchiveIndex[index].romOffset,
                           destination,
-                          entry->decodedSize);
+                          g_pResourceArchiveIndex[index].decodedSize);
         decoded = 1;
         break;
     default:

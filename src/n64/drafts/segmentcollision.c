@@ -153,7 +153,6 @@ s32 ResolveSegmentAgainstTrackTriangleList(
     f32 localEnd[3];
     f32 direction[3];
     TrackCollisionTriangleCandidate *triangle;
-    LevelVertexBatchCandidate *group;
     s32 translationX, translationY, translationZ;
     u32 compact;
     u32 vertexAddress;
@@ -184,11 +183,10 @@ s32 ResolveSegmentAgainstTrackTriangleList(
             } while (*stream & TRACK_COLLISION_SPLIT);
         }
         triangle = &g_pTrackCollisionTriangles[*stream];
-        group = &g_pTrackCollisionVertexBatches[triangle->groupIndex];
-        translationX = group->origin[0];
-        vertexAddress = group->vertexAddressAndFlags;
-        translationY = group->origin[1];
-        translationZ = group->origin[2];
+        translationX = g_pTrackCollisionVertexBatches[triangle->groupIndex].origin[0];
+        vertexAddress = g_pTrackCollisionVertexBatches[triangle->groupIndex].vertexAddressAndFlags;
+        translationY = g_pTrackCollisionVertexBatches[triangle->groupIndex].origin[1];
+        translationZ = g_pTrackCollisionVertexBatches[triangle->groupIndex].origin[2];
         localPosition[0] = position[0] - translationX;
         localPosition[1] = position[1] - translationY;
         localPosition[2] = position[2] - translationZ;

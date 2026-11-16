@@ -6,7 +6,6 @@ void UpdateTrackTripwireTrap(TrackTripwireTrap *object, void *previous) {
     f32 explosionDirection[4];
     TripwireVector direction;
     TripwireVector relative;
-    RacerPhysicsStateCandidate *racer;
     s32 endpointsTooFar;
     s32 checkTripwire;
     s32 detonate;
@@ -197,13 +196,12 @@ void UpdateTrackTripwireTrap(TrackTripwireTrap *object, void *previous) {
         length = TRIPWIRE_LENGTH(direction);
         guNormalize(&direction.values[0], &direction.values[1], &direction.values[2]);
         for (i = 0; i < g_nCollisionRacerLimit; i++) {
-            racer = &g_adRacerPhysicsStates[i];
-            relative.values[0] =
-                racer->chassisEndpoints[0][0] - object->endpointPositions[1].values[0];
-            relative.values[1] =
-                racer->chassisEndpoints[0][1] - object->endpointPositions[1].values[1];
-            relative.values[2] =
-                racer->chassisEndpoints[0][2] - object->endpointPositions[1].values[2];
+            relative.values[0] = g_adRacerPhysicsStates[i].chassisEndpoints[0][0] -
+                                 object->endpointPositions[1].values[0];
+            relative.values[1] = g_adRacerPhysicsStates[i].chassisEndpoints[0][1] -
+                                 object->endpointPositions[1].values[1];
+            relative.values[2] = g_adRacerPhysicsStates[i].chassisEndpoints[0][2] -
+                                 object->endpointPositions[1].values[2];
             projection = DotProduct3(relative.values, direction.values);
             if (!(projection < 0.0 || projection > length)) {
                 relative.values[0] =
@@ -212,9 +210,12 @@ void UpdateTrackTripwireTrap(TrackTripwireTrap *object, void *previous) {
                     direction.values[1] * projection + object->endpointPositions[1].values[1];
                 relative.values[2] =
                     direction.values[2] * projection + object->endpointPositions[1].values[2];
-                relative.values[0] = racer->chassisEndpoints[0][0] - relative.values[0];
-                relative.values[1] = racer->chassisEndpoints[0][1] - relative.values[1];
-                relative.values[2] = racer->chassisEndpoints[0][2] - relative.values[2];
+                relative.values[0] =
+                    g_adRacerPhysicsStates[i].chassisEndpoints[0][0] - relative.values[0];
+                relative.values[1] =
+                    g_adRacerPhysicsStates[i].chassisEndpoints[0][1] - relative.values[1];
+                relative.values[2] =
+                    g_adRacerPhysicsStates[i].chassisEndpoints[0][2] - relative.values[2];
                 if (TRIPWIRE_LENGTH(relative) < TRIPWIRE_TRIGGER_DISTANCE) {
                     object->phase = TRIPWIRE_REMOVING;
                     detonate = 1;

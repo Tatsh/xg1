@@ -15,7 +15,6 @@ void UpdateLensFlareOcclusionFromDepthBuffer(u16 *depthBuffer) {
     s32 viewIndex;
     LensFlareView *view;
     RaceViewportRectangleCandidate *rectangle;
-    const LensFlareDepthExpansionEntry *expansion;
     s32 x, y;
     f32 projectedDepth;
     f32 depth;
@@ -50,11 +49,12 @@ void UpdateLensFlareOcclusionFromDepthBuffer(u16 *depthBuffer) {
                 depth = projectedDepth * LENS_OCCLUSION_FULL_DEPTH * LENS_OCCLUSION_DEPTH_BIAS;
             }
             packed = depthBuffer[y * RACE_GRAPHICS_SCREEN_WIDTH + x];
-            expansion = &g_adLensFlareDepthExpansion[packed >> LENS_OCCLUSION_EXPONENT_SHIFT];
             expanded =
                 ((s32)(packed & LENS_OCCLUSION_MANTISSA_MASK) >> LENS_OCCLUSION_MANTISSA_SHIFT)
-                << expansion->mantissaShift;
-            expanded += expansion->baseDepth;
+                << g_adLensFlareDepthExpansion[packed >> LENS_OCCLUSION_EXPONENT_SHIFT]
+                       .mantissaShift;
+            expanded +=
+                g_adLensFlareDepthExpansion[packed >> LENS_OCCLUSION_EXPONENT_SHIFT].baseDepth;
             if ((f32)expanded < depth) {
                 g_adLensFlareSources[sourceIndex]->views[viewIndex].occluded = 1;
             }

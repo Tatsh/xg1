@@ -65,9 +65,8 @@ s32 QueryTwoSidedCrossingsInTrackGrid(LevelDataRootPrefixCandidate *dataRoot,
         lastZ = countZ - 1;
     }
     for (x = firstX; x <= lastX; x++) {
-        column = &cells[x];
         for (z = firstZ; z <= lastZ; z++) {
-            cell = column[z * countX];
+            cell = &cells[x][z * countX];
             if (cell != 0) {
                 for (; cell->payload.data != 0; cell++) {
                     if (cell->minimumY + 1 < firstY || lastY < cell->minimumY) {

@@ -380,6 +380,7 @@ xg1_add_sn64_sources(xg1_n64
   animationstateinit.c
   monitorstreamread.c
   animationreset.c
+  racertriangleupdate.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

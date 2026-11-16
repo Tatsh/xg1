@@ -5,7 +5,6 @@ void RenderLensFlareSourceForView(LensFlareSource *source, s32 viewIndex, s32 *i
     f32 orientation[4][4];
     f32 transform[4][4];
     LensFlareView *view;
-    RaceViewportRectangleCandidate *viewport;
     const u8 *pixels;
     f32 x;
     f32 y;
@@ -37,13 +36,16 @@ void RenderLensFlareSourceForView(LensFlareSource *source, s32 viewIndex, s32 *i
             *initialized = 1;
         }
         if (source->kind) {
-            viewport = &g_adRaceViewportRectangles[viewIndex];
-            x = viewport->projectionOffset[0] + view->projected[0] * viewport->projectionScale[0];
-            y = viewport->projectionOffset[1] - view->projected[1] * viewport->projectionScale[1];
-            if (viewport->left - LENS_FLARE_CULL_MARGIN < x &&
-                x < viewport->left + viewport->width + LENS_FLARE_CULL_MARGIN &&
-                viewport->top - LENS_FLARE_CULL_MARGIN < y &&
-                y < viewport->top + viewport->height + LENS_FLARE_CULL_MARGIN) {
+            x = g_adRaceViewportRectangles[viewIndex].projectionOffset[0] +
+                view->projected[0] * g_adRaceViewportRectangles[viewIndex].projectionScale[0];
+            y = g_adRaceViewportRectangles[viewIndex].projectionOffset[1] -
+                view->projected[1] * g_adRaceViewportRectangles[viewIndex].projectionScale[1];
+            if (g_adRaceViewportRectangles[viewIndex].left - LENS_FLARE_CULL_MARGIN < x &&
+                x < g_adRaceViewportRectangles[viewIndex].left +
+                        g_adRaceViewportRectangles[viewIndex].width + LENS_FLARE_CULL_MARGIN &&
+                g_adRaceViewportRectangles[viewIndex].top - LENS_FLARE_CULL_MARGIN < y &&
+                y < g_adRaceViewportRectangles[viewIndex].top +
+                        g_adRaceViewportRectangles[viewIndex].height + LENS_FLARE_CULL_MARGIN) {
                 gDPPipeSync(g_pGraphicsCommandWriteCursor++);
                 gDPSetTextureLUT(g_pGraphicsCommandWriteCursor++, G_TT_NONE);
                 gDPSetRenderMode(g_pGraphicsCommandWriteCursor++,

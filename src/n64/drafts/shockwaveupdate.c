@@ -7,7 +7,6 @@ void UpdateStaggeredShockwaveBurst(StaggeredShockwaveBurstPrefixCandidate *objec
     f32 radius, distance, falloff, impulse, damage, damping;
     s32 i, active;
     u32 angle;
-    RacerPhysicsStateCandidate *racer;
 
     active = 0;
     for (i = 0; i < SHOCKWAVE_PULSE_COUNT; i++) {
@@ -55,10 +54,9 @@ void UpdateStaggeredShockwaveBurst(StaggeredShockwaveBurstPrefixCandidate *objec
     if (object->impactPending) {
         radius = object->pulseMaximumScales[0] * SHOCK_UPDATE_RADIUS_SCALE;
         for (i = 0; i < g_nCollisionRacerLimit; i++) {
-            racer = &g_adRacerPhysicsStates[i];
-            displacement[0] = racer->position[0] - object->position[0];
-            displacement[1] = racer->position[1] - object->position[1];
-            displacement[2] = racer->position[2] - object->position[2];
+            displacement[0] = g_adRacerPhysicsStates[i].position[0] - object->position[0];
+            displacement[1] = g_adRacerPhysicsStates[i].position[1] - object->position[1];
+            displacement[2] = g_adRacerPhysicsStates[i].position[2] - object->position[2];
             distance = __builtin_sqrtf(displacement[0] * displacement[0] +
                                        displacement[1] * displacement[1] +
                                        displacement[2] * displacement[2]);
@@ -67,37 +65,38 @@ void UpdateStaggeredShockwaveBurst(StaggeredShockwaveBurstPrefixCandidate *objec
                 impulse = falloff * SHOCK_UPDATE_IMPULSE_RANGE + SHOCK_UPDATE_IMPULSE_BASE;
                 damage = (object->maximumDamage - object->minimumDamage) * falloff +
                          object->minimumDamage;
-                gravity[0] = racer->gravity.acceleration[0];
-                gravity[1] = racer->gravity.acceleration[1];
-                gravity[2] = racer->gravity.acceleration[2];
-                CrossProductWithXAxisFallback(racer->weaponAimDirection, gravity, axis);
+                gravity[0] = g_adRacerPhysicsStates[i].gravity.acceleration[0];
+                gravity[1] = g_adRacerPhysicsStates[i].gravity.acceleration[1];
+                gravity[2] = g_adRacerPhysicsStates[i].gravity.acceleration[2];
+                CrossProductWithXAxisFallback(
+                    g_adRacerPhysicsStates[i].weaponAimDirection, gravity, axis);
                 if (DotProduct3(displacement, axis) < 0.0) {
                     impulse = -impulse;
                 }
-                impulse *=
-                    (f32)(SHOCK_UPDATE_MASS_SCALE /
-                          (racer->vehicleParameters->collisionWeight + SHOCK_UPDATE_MASS_OFFSET));
+                impulse *= (f32)(SHOCK_UPDATE_MASS_SCALE /
+                                 (g_adRacerPhysicsStates[i].vehicleParameters->collisionWeight +
+                                  SHOCK_UPDATE_MASS_OFFSET));
                 displacement[0] = axis[0] * impulse;
                 displacement[1] = axis[1] * impulse;
                 displacement[2] = axis[2] * impulse;
                 gravity[0] = -displacement[0];
                 gravity[1] = -displacement[1];
                 gravity[2] = -displacement[2];
-                ApplyRacerImpactDamage(racer, gravity, damage);
-                damping = racer->health * SHOCK_UPDATE_HEALTH_DAMPING;
-                racer->velocity[0] *= damping;
-                racer->velocity[1] *= damping;
-                racer->velocity[2] *= damping;
-                racer->previousVelocity[0] *= damping;
-                racer->previousVelocity[1] *= damping;
-                racer->previousVelocity[2] *= damping;
-                racer->velocity[0] += displacement[0];
-                racer->velocity[1] += displacement[1];
-                racer->velocity[2] += displacement[2];
-                racer->previousVelocity[0] += displacement[0];
-                racer->previousVelocity[1] += displacement[1];
-                racer->previousVelocity[2] += displacement[2];
-                racer->inputEffectFrames = SHOCK_UPDATE_INPUT_FRAMES;
+                ApplyRacerImpactDamage(&g_adRacerPhysicsStates[i], gravity, damage);
+                damping = g_adRacerPhysicsStates[i].health * SHOCK_UPDATE_HEALTH_DAMPING;
+                g_adRacerPhysicsStates[i].velocity[0] *= damping;
+                g_adRacerPhysicsStates[i].velocity[1] *= damping;
+                g_adRacerPhysicsStates[i].velocity[2] *= damping;
+                g_adRacerPhysicsStates[i].previousVelocity[0] *= damping;
+                g_adRacerPhysicsStates[i].previousVelocity[1] *= damping;
+                g_adRacerPhysicsStates[i].previousVelocity[2] *= damping;
+                g_adRacerPhysicsStates[i].velocity[0] += displacement[0];
+                g_adRacerPhysicsStates[i].velocity[1] += displacement[1];
+                g_adRacerPhysicsStates[i].velocity[2] += displacement[2];
+                g_adRacerPhysicsStates[i].previousVelocity[0] += displacement[0];
+                g_adRacerPhysicsStates[i].previousVelocity[1] += displacement[1];
+                g_adRacerPhysicsStates[i].previousVelocity[2] += displacement[2];
+                g_adRacerPhysicsStates[i].inputEffectFrames = SHOCK_UPDATE_INPUT_FRAMES;
             }
         }
         object->impactPending = 0;

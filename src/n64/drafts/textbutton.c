@@ -5,7 +5,6 @@
 
 s32 HandleMenuTextButtonEvent(
     MenuEntry *entries, s32 index, s32 event, u32 buttons, void *context) {
-    MenuEntry *entry;
     u16 *text;
     s32 x;
     s32 y;
@@ -19,13 +18,12 @@ s32 HandleMenuTextButtonEvent(
     (void)context;
     switch (event) {
     case MENU_ENTRY_EVENT_RECTANGLE_TEXT:
-        entry = &entries[index];
-        text = ResolveLocalizedMenuText(entry->content.textId);
-        x = entry->x;
-        y = entry->y;
-        width = entry->width;
-        height = entry->height;
-        flags = entry->flags;
+        text = ResolveLocalizedMenuText(entries[index].content.textId);
+        x = entries[index].x;
+        y = entries[index].y;
+        width = entries[index].width;
+        height = entries[index].height;
+        flags = entries[index].flags;
         opacity = ((flags & MENU_ENTRY_DISABLED) ? 0 : CHOICE_WIDGET_OPACITY_MAX) |
                   MENU_TEXT_BUTTON_DIM_ALPHA;
         color = flags & MENU_ENTRY_SELECTED ? g_dwMenuWidgetSecondaryTextColorRgb :

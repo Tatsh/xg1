@@ -8,7 +8,6 @@ void AppendWideTextToLayout(Gfx **displayList, PreparedFontGlyph *glyphs, const 
     s32 nextY;
     u16 character;
     u16 count;
-    PreparedFontGlyph *prepared;
 
     while ((character = *text) != 0) {
         if (character == '\n' || character == '\r') {
@@ -27,11 +26,10 @@ void AppendWideTextToLayout(Gfx **displayList, PreparedFontGlyph *glyphs, const 
                 WrapPreparedTextLine(displayList, glyphs);
             }
             count = g_wPreparedFontGlyphCount;
-            prepared = &glyphs[count];
-            prepared->glyph = glyph;
-            prepared->secondGlyph = companion;
-            prepared->scaleFixed16 = scaleFixed16;
-            prepared->color = g_dwFontPrimaryColor;
+            glyphs[count].glyph = glyph;
+            glyphs[count].secondGlyph = companion;
+            glyphs[count].scaleFixed16 = scaleFixed16;
+            glyphs[count].color = g_dwFontPrimaryColor;
             g_wPreparedFontGlyphCount = count + 1;
         }
         text++;

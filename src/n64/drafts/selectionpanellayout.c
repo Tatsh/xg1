@@ -5,7 +5,6 @@
 void ArrangeVehicleSelectionPanels(s32 changedController, s32 snapToTargets) {
     s32 *layout;
     VehicleSelectionPanel *changed;
-    VehicleSelectionPanel *donor;
     s32 index;
     s32 coordinateIndex;
     s32 selected;
@@ -85,18 +84,17 @@ void ArrangeVehicleSelectionPanels(s32 changedController, s32 snapToTargets) {
                 }
             }
         }
-        donor = &g_pVehicleSelectionPanels[selected];
-        changed->left = donor->left;
-        changed->right = donor->right;
-        changed->top = donor->top;
-        changed->bottom = donor->bottom;
-        changed->leftVelocity = donor->leftVelocity;
-        changed->rightVelocity = donor->rightVelocity;
-        changed->topVelocity = donor->topVelocity;
-        changed->bottomVelocity = donor->bottomVelocity;
+        changed->left = g_pVehicleSelectionPanels[selected].left;
+        changed->right = g_pVehicleSelectionPanels[selected].right;
+        changed->top = g_pVehicleSelectionPanels[selected].top;
+        changed->bottom = g_pVehicleSelectionPanels[selected].bottom;
+        changed->leftVelocity = g_pVehicleSelectionPanels[selected].leftVelocity;
+        changed->rightVelocity = g_pVehicleSelectionPanels[selected].rightVelocity;
+        changed->topVelocity = g_pVehicleSelectionPanels[selected].topVelocity;
+        changed->bottomVelocity = g_pVehicleSelectionPanels[selected].bottomVelocity;
         changed->opacity = 0;
-        if (donor->opacity > SELECTION_LAYOUT_DONOR_OPACITY) {
-            donor->opacity = SELECTION_LAYOUT_DONOR_OPACITY;
+        if (g_pVehicleSelectionPanels[selected].opacity > SELECTION_LAYOUT_DONOR_OPACITY) {
+            g_pVehicleSelectionPanels[selected].opacity = SELECTION_LAYOUT_DONOR_OPACITY;
         }
     }
 }
