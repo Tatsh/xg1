@@ -1,4 +1,4 @@
-#include "n64/drafts/bootunpack.h"
+#include "n64/bootunpack.h"
 
 #include "n64/libultra/include/io.h"
 
@@ -40,8 +40,7 @@ void UnpackBootPayloadAndExecute(void) {
     s32 copied;
     s32 length;
     s32 offset;
-    s32 clearCount;
-    u8 value;
+    s32 value;
 
     do {
     } while (*status & BOOT_SI_BUSY_MASK);
@@ -60,9 +59,8 @@ void UnpackBootPayloadAndExecute(void) {
     output = (u8 *)StartGameRuntime;
     header = (u32 *)(g_abBootPackedImageStage + BOOT_HEADER_OFFSET);
     packed = (u8 *)header + (header[BOOT_HEADER_PACKED_OFFSET_WORD] - BOOT_HEADER_OFFSET);
-    for (clearCount = BOOT_HISTORY_SIZE - BOOT_HISTORY_LOOKAHEAD - 1; clearCount >= 0;
-         clearCount--) {
-        history[clearCount] = 0;
+    for (value = BOOT_HISTORY_SIZE - BOOT_HISTORY_LOOKAHEAD - 1; value >= 0; value--) {
+        history[value] = 0;
     }
     remaining = header[BOOT_HEADER_UNPACKED_SIZE_WORD];
     flags = 0;

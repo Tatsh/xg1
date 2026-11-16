@@ -224,6 +224,9 @@
     "BootstrapGameThreads": "0x8004dcec",
     "StartBootstrapThread": "0x8004dc8c"
   },
+  "src/n64/bootunpack.c": {
+    "UnpackBootPayloadAndExecute": "0x8004b498"
+  },
   "src/n64/bracketscreen.c": {
     "RenderTournamentBracketScreen": "0x800f40c4"
   },

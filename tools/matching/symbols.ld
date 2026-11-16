@@ -1290,3 +1290,5 @@ PROVIDE(g_awPauseYesLabel = 0x80175d20);
 PROVIDE(g_awPauseNoLabel = 0x8016a578);
 PROVIDE(g_nPakDialogOpacityStep = 0x8009769C);
 PROVIDE(g_nPakDialogElapsedFrames = 0x800976A0);
+PROVIDE(g_nBootImageCopyBytes = 0x2DFE0);
+PROVIDE(g_abBootPackedImageStage = 0x8024B8A0);

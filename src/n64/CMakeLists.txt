@@ -389,6 +389,7 @@ xg1_add_sn64_sources(xg1_n64
   fadingracestatus.c
   entrant_name_result.c
   pakdialogupdate.c
+  bootunpack.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

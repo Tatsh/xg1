@@ -189,11 +189,6 @@
     "function": "RenderDeployableBeamEmitter",
     "rodata_address": "0x8009c358"
   },
-  "src/n64/drafts/bootunpack.c": {
-    "address": "0x8004b498",
-    "function": "UnpackBootPayloadAndExecute",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/bottomrightwipe.c": {
     "address": "0x800d8348",
     "function": "DrawBottomRightDiagonalScreenWipe",
