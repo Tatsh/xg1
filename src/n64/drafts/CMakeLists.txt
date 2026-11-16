@@ -27,7 +27,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     COMPILE_OPTIONS "-fno-expensive-optimizations")
   set_source_files_properties(romdmabuffered.c PROPERTIES
     COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
-  set_source_files_properties(vehiclepreviewsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(selectionpanel.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(lensflareproject.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-fno-expensive-optimizations")
   set_source_files_properties(musicplayback.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -133,6 +133,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     COMPILE_OPTIONS "-fno-schedule-insns")
 endif()
 
+xg1_add_sn64_sources(xg1_n64_drafts selectionpanel.c FUNCTIONS
+  HandleVehicleSelectionPreviewSound UpdateVehicleSelectionPanel)
 xg1_add_sn64_sources(xg1_n64_drafts
   animationslotrelease.c
   menulocalizationload.c
@@ -230,7 +232,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   speedsiphonrender.c
   vehicleselectionupdate.c
   vehicleselectioninit.c
-  vehiclepreviewsound.c
   localizedbanner.c
   localizedbannerstart.c
   localizedbannerupdate.c
@@ -350,7 +351,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   rumbleupdate.c
   segmentcollision.c
   segmentgrid.c
-  selectionpanel.c
   scorepickupupdate.c
   spatialfield.c
   spatialsoundlifecycle.c

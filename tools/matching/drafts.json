@@ -1115,9 +1115,12 @@
     "rodata_address": "0x8004b400"
   },
   "src/n64/drafts/selectionpanel.c": {
-    "address": "0x800e289c",
-    "function": "UpdateVehicleSelectionPanel",
-    "rodata_address": "0x8009e334"
+    "functions": {
+      "HandleVehicleSelectionPreviewSound": "0x800e2608",
+      "UpdateVehicleSelectionPanel": "0x800e289c"
+    },
+    "rodata_address": "0x8009e328",
+    "text_address": "0x800e2608"
   },
   "src/n64/drafts/selectionpanellayout.c": {
     "address": "0x800e21f0",
@@ -1408,11 +1411,6 @@
     "address": "0x800e3b48",
     "function": "RenderVehicleSelectionModelPreview",
     "rodata_address": "0x8009e478"
-  },
-  "src/n64/drafts/vehiclepreviewsound.c": {
-    "address": "0x800e2608",
-    "function": "HandleVehicleSelectionPreviewSound",
-    "rodata_address": "0x8009e328"
   },
   "src/n64/drafts/vehicleselectioninit.c": {
     "address": "0x800e7144",
