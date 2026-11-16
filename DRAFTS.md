@@ -52,7 +52,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CreateBallisticRacerProjectile](src/n64/drafts/ballisticcreate.c)                    | `0x800d1c48` | 88.50%              | 1080           | 1068           | No          |
 | [RenderBallisticRacerProjectile](src/n64/drafts/ballisticrender.c)                    | `0x800d25ec` | 95.78%              | 1436           | 1436           | No          |
 | [UpdateBallisticRacerProjectile](src/n64/drafts/ballisticupdate.c)                    | `0x800d2080` | 97.46%              | 1388           | 1372           | No          |
-| [UpdateDeployableBeamEmitter](src/n64/drafts/beamemitter.c)                           | `0x800b4ca4` | 92.96%              | 2476           | 2476           | No          |
+| [UpdateDeployableBeamEmitter](src/n64/drafts/beamemitter.c)                           | `0x800b4ca4` | 93.19%              | 2476           | 2476           | No          |
 | [CreateDeployableBeamEmitter](src/n64/drafts/beamemittercreate.c)                     | `0x800b5e4c` | 93.86%              | 456            | 452            | No          |
 | [RenderDeployableBeamEmitter](src/n64/drafts/beamemitterrender.c)                     | `0x800b5650` | 98.84%              | 2044           | 2036           | No          |
 | [UnpackBootPayloadAndExecute](src/n64/drafts/bootunpack.c)                            | `0x8004b498` | 99.63%              | 428            | 428            | No          |
@@ -225,7 +225,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadResourceWithMovableHandle](src/n64/drafts/resourcehandleload.c)                  | `0x8006171c` | 96.91%              | 324            | 328            | No          |
 | [RenderResultNotificationPresentation](src/n64/drafts/resultnotification.c)           | `0x800ee7fc` | 94.01%              | 1096           | 1112           | No          |
 | [DrawAnimatedResultsCell](src/n64/drafts/resultscell.c)                               | `0x800eb0e0` | 93.18%              | 2112           | 2072           | No          |
-| [InitializePostRaceResultsScreen](src/n64/drafts/resultsinit.c)                       | `0x800e87bc` | 95.50%              | 6188           | 6208           | No          |
+| [InitializePostRaceResultsScreen](src/n64/drafts/resultsinit.c)                       | `0x800e87bc` | 95.76%              | 6188           | 6200           | No          |
 | [RenderRotatingResultsModelPreview](src/n64/drafts/resultsmodel.c)                    | `0x800eb970` | 99.67%              | 2476           | 2476           | No          |
 | [BeginAnimatedResultsRow](src/n64/drafts/resultsrow.c)                                | `0x800eace0` | 99.67%              | 612            | 612            | No          |
 | [EndAnimatedResultsRow](src/n64/drafts/resultsrowend.c)                               | `0x800eaf44` | 95.78%              | 412            | 416            | No          |
@@ -293,7 +293,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [InterpolateTrackFogAtCamera](src/n64/drafts/trackfog.c)                              | `0x800a2244` | 99.93%              | 1092           | 1092           | No          |
 | [IntegrateRacerTrackConstrainedMotion](src/n64/drafts/trackmotion.c)                  | `0x800ac38c` | 99.83%              | 2060           | 2060           | No          |
 | [LoadTrackTwelveParticleEmitter](src/n64/drafts/trackparticleload.c)                  | `0x80101d70` | 94.21%              | 560            | 560            | No          |
-| [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                     | `0x800a01d8` | 90.81%              | 2244           | 2260           | No          |
+| [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                     | `0x800a01d8` | 91.29%              | 2244           | 2260           | No          |
 | [LoadTrackPickup](src/n64/drafts/trackpickupload.c)                                   | `0x8009fc50` | 93.15%              | 1416           | 1424           | No          |
 | [RecyclePassedPickupPoolSlots](src/n64/drafts/trackpickuprecycle.c)                   | `0x800a1048` | 88.54%              | 260            | 260            | No          |
 | [RenderTrackPickup](src/n64/drafts/trackpickuprender.c)                               | `0x800a0a9c` | 93.57%              | 1304           | 1308           | No          |

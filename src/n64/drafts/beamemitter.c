@@ -81,8 +81,8 @@ void UpdateDeployableBeamEmitter(DeployableBeamEmitterPrefixCandidate *object, v
             object->color[1] = BEAM_EMITTER_INITIAL_GREEN;
             object->color[2] = 0;
             object->unrecoveredColorControl = BEAM_EMITTER_EXPANDED_COLOR_CONTROL;
-            object->pulseAngle = 0;
             object->triggeringRacerMask = 0;
+            object->pulseAngle = 0;
             object->radius = BEAM_EMITTER_RADIUS_MAXIMUM;
         }
         break;

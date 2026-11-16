@@ -334,8 +334,8 @@ void InitializePostRaceResultsScreen(void *context) {
         g_pPostRaceResults[0].awardedPoints = 0;
         g_pPostRaceResults[0].profile = g_adActiveRaceEntrantProfiles[0];
         InsertRaceHighScoreAndPromptName();
-        g_nPostRacePasswordVisible = 0;
         g_nPostRaceMaxRowStyle = 0;
+        g_nPostRacePasswordVisible = 0;
         break;
     case 1:
         UpdatePostRaceLapRecords(1);

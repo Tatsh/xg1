@@ -82,8 +82,8 @@ void UpdateTrackPickup(TrackPickupCandidate *object, SceneObject *previous) {
                 object->scale -= TRACK_PICKUP_SCALE_STEP;
                 object->angles[2] += TRACK_PICKUP_SPIN_STEP;
                 if (object->scale < 0.0) {
-                    object->remainingFrames = 1;
                     object->scale = 0;
+                    object->remainingFrames = 1;
                     object->phase = TRACK_PICKUP_WAITING;
                 }
             }
@@ -227,8 +227,8 @@ void UpdateTrackPickup(TrackPickupCandidate *object, SceneObject *previous) {
         object->scale -= TRACK_PICKUP_SCALE_STEP;
         object->angles[2] += TRACK_PICKUP_SPIN_STEP;
         if (object->scale < 0.0) {
-            object->remainingFrames = 1;
             object->scale = 0;
+            object->remainingFrames = 1;
             object->phase = TRACK_PICKUP_WAITING;
         }
         break;
