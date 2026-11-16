@@ -5,6 +5,7 @@ set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_drafts)
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(vehiclepreview.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(radialflash.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(scrollingtrackcreate.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(lensflareload.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(scenebillboardload.c PROPERTIES
