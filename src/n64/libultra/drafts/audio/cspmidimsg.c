@@ -7,7 +7,7 @@
 static void SetSequencePlayerTempo(ALCSPlayer *player, f32 microsecondsPerQuarterNote) {
     if (player->sequence) {
         player->microsecondsPerTick =
-            player->sequence->quarterNotesPerTick * microsecondsPerQuarterNote;
+            (f32)microsecondsPerQuarterNote * player->sequence->quarterNotesPerTick;
     } else {
         player->microsecondsPerTick = CSP_DEFAULT_MICROSECONDS_PER_TICK;
     }
