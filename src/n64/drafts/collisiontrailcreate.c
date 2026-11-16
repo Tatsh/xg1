@@ -4,14 +4,16 @@
 
 void CreateRacerCollisionTrail(RacerPhysicsStateCandidate *racer) {
     RacerCollisionTrailPrefixCandidate *object;
+    void *slot;
     volatile f32 *radius;
     s32 point;
     s32 side;
 
-    object = AllocateCombatEffectSlot(racer->nWeaponCode);
-    if (object == 0) {
+    slot = AllocateCombatEffectSlot(racer->nWeaponCode);
+    if (slot == 0) {
         return;
     }
+    object = slot;
     object->update = UpdateRacerCollisionTrail;
     object->render = RenderRacerCollisionTrail;
     object->flags |= COLLISION_TRAIL_POOL_FLAGS;

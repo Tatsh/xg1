@@ -66,7 +66,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleMenuCyclingChoiceEvent](src/n64/drafts/choicewidget.c)                         | `0x8006fe70` | 90.34%              | 1228           | 1220           | No          |
 | [FindClosestTrackPathNode](src/n64/drafts/closestpathnode.c)                          | `0x8004eaec` | 95.23%              | 264            | 268            | No          |
 | [RenderRacerCollisionTrail](src/n64/drafts/collisiontrail.c)                          | `0x800f568c` | 96.54%              | 1992           | 1996           | No          |
-| [CreateRacerCollisionTrail](src/n64/drafts/collisiontrailcreate.c)                    | `0x800f4f30` | 97.22%              | 352            | 352            | No          |
+| [CreateRacerCollisionTrail](src/n64/drafts/collisiontrailcreate.c)                    | `0x800f4f30` | 98.35%              | 352            | 348            | No          |
 | [UpdateRacerCollisionTrail](src/n64/drafts/collisiontrailupdate.c)                    | `0x800f5090` | 95.26%              | 1532           | 1544           | No          |
 | [CreateRacerContactEffect](src/n64/drafts/contacteffect_create.c)                     | `0x80105ba0` | 97.46%              | 236            | 236            | No          |
 | [UpdateRacerContactEffect](src/n64/drafts/contacteffectupdate.c)                      | `0x80105f44` | 99.53%              | 340            | 340            | No          |
