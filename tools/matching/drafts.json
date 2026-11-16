@@ -254,11 +254,6 @@
     "function": "UpdateRacerCollisionTrail",
     "rodata_address": "0x8009eaa8"
   },
-  "src/n64/drafts/contacteffect_create.c": {
-    "address": "0x80105ba0",
-    "function": "CreateRacerContactEffect",
-    "rodata_address": "0x8009f2e8"
-  },
   "src/n64/drafts/contacteffectupdate.c": {
     "address": "0x80105f44",
     "function": "UpdateRacerContactEffect",

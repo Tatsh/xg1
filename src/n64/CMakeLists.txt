@@ -396,6 +396,7 @@ xg1_add_sn64_sources(xg1_n64
   sceneemitter.c
   litparticlerender.c
   laprecords.c
+  contacteffect_create.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

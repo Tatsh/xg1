@@ -71,6 +71,12 @@
       "size": 4
     }
   },
+  "src/n64/contacteffect_create.c": {
+    ".rdata": {
+      "address": "0x8009f2e8",
+      "size": 16
+    }
+  },
   "src/n64/contactorientation.c": {
     ".rdata": {
       "address": "0x8009f2f8",
