@@ -1,5 +1,3 @@
-#include <stddef.h>
-
 #include "n64/menu.h"
 #include "n64/resultnameentry.h"
 #include "n64/saveprofile.h"
@@ -10,20 +8,8 @@ void HandleEntrantNameEntryResult(s32 accepted, void *context) {
 
     if (accepted) {
         if (profile->identity.name[0] != 0) {
-            const u8 *cursor;
-
-            index = 0;
-            cursor = (const u8 *)profile;
-            for (;;) {
-                u8 character = cursor[offsetof(SelectionProfilePrefixCandidate, identity.name)];
-
-                if (character != ' ') {
-                    break;
-                }
-                cursor++;
-                character = cursor[offsetof(SelectionProfilePrefixCandidate, identity.name)];
-                index++;
-                if (character == 0) {
+            for (index = 0; profile->identity.name[index] != 0; index++) {
+                if (profile->identity.name[index] != ' ') {
                     break;
                 }
             }

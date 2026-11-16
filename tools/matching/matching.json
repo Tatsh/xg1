@@ -305,6 +305,9 @@
   "src/n64/energygauge.c": {
     "DrawRacerWeaponEnergyGauge": "0x800bc40c"
   },
+  "src/n64/entrant_name_result.c": {
+    "HandleEntrantNameEntryResult": "0x8006a274"
+  },
   "src/n64/expanding_flash_update.c": {
     "UpdateExpandingRacerFlashEffect": "0x800f4cb0"
   },

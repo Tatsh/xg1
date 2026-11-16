@@ -146,7 +146,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   graphicstaskframe.c
   contacteffectupdate.c
   project_point_guarded.c
-  entrant_name_result.c
   racer_start_load.c
   contacteffect_create.c
   menuentryinput.c
