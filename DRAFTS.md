@@ -300,7 +300,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderTrackPickup](src/n64/drafts/trackpickuprender.c)                               | `0x800a0a9c` | 93.57%              | 1304           | 1308           | No          |
 | [SpawnReusableTrackPickupOnSegment](src/n64/drafts/trackpickupspawn.c)                | `0x800a114c` | 88.32%              | 608            | 608            | No          |
 | [LoadLinkedTrackPortalPair](src/n64/drafts/trackportalload.c)                         | `0x800d4c34` | 91.57%              | 856            | 860            | No          |
-| [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                      | `0x800dfe94` | 85.68%              | 1332           | 1284           | No          |
+| [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                      | `0x800dfe94` | 87.61%              | 1332           | 1288           | No          |
 | [InitializeTrackSelectionMenu](src/n64/drafts/trackselectioninit.c)                   | `0x800df730` | 97.27%              | 520            | 516            | No          |
 | [RenderScreenTransitionPattern](src/n64/drafts/transitionpattern.c)                   | `0x800d8660` | 99.79%              | 3936           | 3936           | No          |
 | [UpdateTrackTripwireTrap](src/n64/drafts/tripwire.c)                                  | `0x800d2d5c` | 96.75%              | 2644           | 2636           | No          |

@@ -81,7 +81,7 @@ void DrawTrackHighScorePreview(s32 trackIndex, s32 opacity, s32 stationary) {
             fraction = TRACK_PREVIEW_MIN(fraction, 0.0f);
             offset = fraction;
         }
-        if (g_sPhysicsRaceConfiguration.mode == TRACK_PREVIEW_POINTS_MODE) {
+        if (g_sLiveGameSave.selectedRaceMode == TRACK_PREVIEW_POINTS_MODE) {
             x = TRACK_PREVIEW_VALUE_X + offset;
             y = baseline + row * TRACK_PREVIEW_ROW_HEIGHT;
             RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
