@@ -137,6 +137,9 @@ ASN64 2.56 uses four-byte alignment. With the preview's wave expressions as C li
 ASN64 2.72 reproduces the first 144 bytes of its original mixed float and double pool.
 Two extra rotation literals and the final float placement remain unfinished. The alignment
 comparison supports the assembler selection but does not establish the original vendor release.
+`UpdateRacerScreenFlashDecay` places its `0.01` double four bytes after `1.0f` at `0x8009ea60`.
+ASN64 2.56 reproduces that 12-byte pool and the routine byte for byte, and ASN64 2.72 places
+the double four bytes later. CMake selects 2.56 for that unit with `ASSEMBLER_RELEASE 2.56`.
 The converter preserves function types and relocations but omits function sizes. By default,
 the launcher requires one function and restores its size from its complete text extent after
 checking the assembler's entry and end directives. A compilation unit with several functions

@@ -191,6 +191,12 @@
       "size": 8
     }
   },
+  "src/n64/screenflashdecay.c": {
+    ".rdata": {
+      "address": "0x8009ea5c",
+      "size": 12
+    }
+  },
   "src/n64/selectionpanelrender.c": {
     ".rdata": {
       "address": "0x8009e654",

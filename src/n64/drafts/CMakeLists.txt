@@ -162,7 +162,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   relocatedlzssasset.c
   assetpointerrelocate.c
   racerrankings.c
-  screenflashdecay.c
   fontbatchqueue.c
   romdmabuffered.c
   romdmaunaligned.c

@@ -91,6 +91,8 @@ The shared rotation unit matches all four functions and its complete constant se
 build `0001` and `-O3`, including automatic inlining of axis builders into Euler composition.
 The procedural quad loader matches with SN build `0006` and `-ffast-math`.
 Its CMake object target selects that frontend explicitly; other SN units retain build `0001`.
+`xg1_add_sn64_sources` also accepts `ASSEMBLER_RELEASE 2.56` for units whose original double
+literal follows a float on a four-byte boundary, such as the screen flash decay routine.
 The weapon renderer and physics/control drafts use the same compiler profile. Physics also
 uses `-ffast-math` to reproduce the original hardware square-root instructions.
 
