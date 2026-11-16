@@ -21,8 +21,8 @@ s32 HandleRaceDifficultyMenuItem(
                        ~(MENU_ENTRY_SELECTED | MENU_PANEL_ANIMATING);
         panel->animatedX = RACE_DIFFICULTY_CLOSED_X << RACE_DIFFICULTY_FIXED_SHIFT;
         panel->animatedY = RACE_DIFFICULTY_CLOSED_Y << RACE_DIFFICULTY_FIXED_SHIFT;
-        panel->content.scale = RACE_DIFFICULTY_CLOSED_SCALE;
         panel->height = 0;
+        panel->content.scale = RACE_DIFFICULTY_CLOSED_SCALE;
         panel->width = 0;
         panel->display.opacity = 0;
         panel->transition.highlightOpacity = 0;

@@ -1276,3 +1276,4 @@ PROVIDE(g_awHudLapRecordText = 0x80175398);
 PROVIDE(g_szHudRecordTextFormat = 0x8009c9a4);
 PROVIDE(g_szLapTimePopupFormat = 0x8009caa8);
 PROVIDE(g_dLapTimePopupFadeScale = 0x8009cab0);
+PROVIDE(g_wRaceModeSelectionItemSpriteHandle = 0x8017a9c0);

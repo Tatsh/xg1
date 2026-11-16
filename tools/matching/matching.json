@@ -1570,6 +1570,9 @@
     "DecodeProgressUnlockPassword": "0x800694a8",
     "EncodeProgressUnlockPassword": "0x800692d0"
   },
+  "src/n64/racedifficultyitem.c": {
+    "HandleRaceDifficultyMenuItem": "0x800df418"
+  },
   "src/n64/raceentrantroster.c": {
     "InitializeRaceEntrantRoster": "0x8006916c"
   },
