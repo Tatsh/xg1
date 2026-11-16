@@ -239,7 +239,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateControllerRumbleMotors](src/n64/drafts/rumbleupdate.c)                         | `0x80074c44` | 88.18%              | 968            | 928            | No          |
 | [DrawScaledFontGlyph](src/n64/drafts/scaledglyph.c)                                   | `0x8006202c` | 91.94%              | 2324           | 2360           | No          |
 | [RenderScatteredFramebufferTile](src/n64/drafts/scatteredtile.c)                      | `0x800f0260` | 94.17%              | 1180           | 1176           | No          |
-| [PrepareFramebufferScatterFade](src/n64/drafts/scatterprepare.c)                      | `0x800f00d8` | 88.06%              | 392            | 356            | No          |
+| [PrepareFramebufferScatterFade](src/n64/drafts/scatterprepare.c)                      | `0x800f00d8` | 93.06%              | 392            | 384            | No          |
 | [DrawScatteredTileScreenWipe](src/n64/drafts/scatterwipe.c)                           | `0x80060724` | 88.01%              | 804            | 804            | No          |
 | [LoadCameraFacingSceneBillboard](src/n64/drafts/scenebillboardload.c)                 | `0x801018b8` | 92.66%              | 316            | 316            | No          |
 | [RenderEightParticleSceneEmitter](src/n64/drafts/sceneemitter.c)                      | `0x800b2b8c` | 98.60%              | 1544           | 1544           | No          |
@@ -305,7 +305,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadLinkedTrackPortalPair](src/n64/drafts/trackportalload.c)                         | `0x800d4c34` | 91.57%              | 856            | 860            | No          |
 | [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                      | `0x800dfe94` | 85.68%              | 1332           | 1284           | No          |
 | [InitializeTrackSelectionMenu](src/n64/drafts/trackselectioninit.c)                   | `0x800df730` | 97.27%              | 520            | 516            | No          |
-| [RenderScreenTransitionPattern](src/n64/drafts/transitionpattern.c)                   | `0x800d8660` | 96.45%              | 3936           | 3884           | No          |
+| [RenderScreenTransitionPattern](src/n64/drafts/transitionpattern.c)                   | `0x800d8660` | 99.79%              | 3936           | 3936           | No          |
 | [UpdateTrackTripwireTrap](src/n64/drafts/tripwire.c)                                  | `0x800d2d5c` | 96.75%              | 2644           | 2636           | No          |
 | [CreateTrackTripwireTrap](src/n64/drafts/tripwirecreate.c)                            | `0x800d2b88` | 95.60%              | 468            | 464            | No          |
 | [RenderTrackTripwireTrap](src/n64/drafts/tripwirerender.c)                            | `0x800d37b0` | 99.52%              | 2112           | 2112           | No          |

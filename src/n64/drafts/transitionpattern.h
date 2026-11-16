@@ -36,5 +36,5 @@ enum {
      GBL_c1(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM) |                                    \
      GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM))
 #define TRANSITION_MIN(a, b) ((a) < (b) ? (a) : (b))
-#define TRANSITION_MAX(a, b) ((a) > (b) ? (a) : (b))
+#define TRANSITION_MAX(a, b) ((a) <= (b) ? (b) : (a))
 #endif
