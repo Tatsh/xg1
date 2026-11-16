@@ -13,10 +13,9 @@ void RenderModeCategoryPanel(MenuEntry *panel, s32 category) {
     s32 height;
     s32 centerX;
     s32 centerY;
-    s32 scaledWidth;
+    s32 level;
     s32 scaledHeight;
     s32 opacity;
-    s32 brightness;
     s32 red;
     s32 textY;
     const u16 *text;
@@ -27,13 +26,13 @@ void RenderModeCategoryPanel(MenuEntry *panel, s32 category) {
     transform = &frame->matrices[frame->matrixCount++];
     centerX = (s32)(panel->animatedX * MODE_PANEL_SUBPIXELS * MODE_PANEL_FIXED_TO_FLOAT);
     centerY = (s32)(panel->animatedY * MODE_PANEL_SUBPIXELS * MODE_PANEL_FIXED_TO_FLOAT);
-    scaledWidth = (s32)(panel->content.scale * (f32)MODE_PANEL_WIDTH * MODE_PANEL_FIXED_TO_FLOAT);
+    level = (s32)(panel->content.scale * (f32)MODE_PANEL_WIDTH * MODE_PANEL_FIXED_TO_FLOAT);
     scaledHeight = (s32)(panel->content.scale * (f32)MODE_PANEL_HEIGHT * MODE_PANEL_FIXED_TO_FLOAT);
-    centerX -= scaledWidth / 2;
+    centerX -= level / 2;
     centerY -= scaledHeight / 2;
     x = (centerX + 1) & MODE_PANEL_QUARTER_PIXEL_MASK;
     y = (centerY + 1) & MODE_PANEL_QUARTER_PIXEL_MASK;
-    width = (scaledWidth + 1) & MODE_PANEL_QUARTER_PIXEL_MASK;
+    width = (level + 1) & MODE_PANEL_QUARTER_PIXEL_MASK;
     height = (scaledHeight + 1) & MODE_PANEL_QUARTER_PIXEL_MASK;
     if (panel->display.opacity > MODE_PANEL_BACKGROUND_FADE_START) {
         opacity = ((panel->display.opacity - MODE_PANEL_BACKGROUND_FADE_START) * 2 +
@@ -68,7 +67,7 @@ void RenderModeCategoryPanel(MenuEntry *panel, s32 category) {
                0);
     gSPMatrix(
         g_pGraphicsCommandWriteCursor++, transform, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
-    brightness = (u16)(panel->transition.highlightOpacity / 3) + MODE_PANEL_SPRITE_BASE_BRIGHTNESS;
+    level = (u16)(panel->transition.highlightOpacity / 3) + MODE_PANEL_SPRITE_BASE_BRIGHTNESS;
     BeginSpriteRendering(&g_pGraphicsCommandWriteCursor);
     EnableBatchedSpriteQuadDrawing(&g_pGraphicsCommandWriteCursor, 0);
     gDPSetCombineMode(g_pGraphicsCommandWriteCursor++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
@@ -78,9 +77,9 @@ void RenderModeCategoryPanel(MenuEntry *panel, s32 category) {
             gDPSetPrimColor(g_pGraphicsCommandWriteCursor++,
                             0,
                             0,
-                            brightness,
-                            brightness,
-                            brightness,
+                            level,
+                            level,
+                            level,
                             panel->display.opacity * decoration->opacity / MODE_PANEL_FULL_OPACITY);
             if (panel->display.opacity > MODE_PANEL_SPRITE_CLIP_THRESHOLD ||
                 g_nExpandedModeCategory != panel->value.index) {
@@ -121,7 +120,7 @@ void RenderModeCategoryPanel(MenuEntry *panel, s32 category) {
     opacity = opacity * (MIN((panel->display.opacity - MODE_PANEL_TEXT_FADE_START) * 2,
                              MODE_PANEL_FULL_OPACITY) > 0);
     if ((panel->fade.panelTextId > 0) & (opacity >= MODE_PANEL_MIN_TEXT_OPACITY)) {
-        brightness = panel->transition.highlightOpacity / 4 + MODE_PANEL_TEXT_BASE_BRIGHTNESS;
+        level = panel->transition.highlightOpacity / 4 + MODE_PANEL_TEXT_BASE_BRIGHTNESS;
         red = MODE_PANEL_TEXT_BASE_RED - panel->transition.highlightOpacity * 3 / 4;
         text = ResolveLocalizedMenuText(panel->fade.panelTextId);
         textY = MODE_PANEL_TEXT_SINGLE_LINE_Y;
@@ -143,13 +142,13 @@ void RenderModeCategoryPanel(MenuEntry *panel, s32 category) {
                                   MODE_PANEL_TEXT_HEIGHT,
                                   FONT_DEFAULT_CHARACTER_SPACING,
                                   MODE_PANEL_TEXT_LINE_SPACING,
-                                  (brightness | (brightness << 8)) | (red << 16) | 0xff000000U,
+                                  (level | (level << 8)) | (red << 16) | 0xff000000U,
                                   opacity,
                                   text);
         EndFontRendering(&g_pGraphicsCommandWriteCursor);
     }
     if (!(panel->flags & MENU_ENTRY_DISABLED)) {
-        brightness = panel->transition.highlightOpacity;
+        level = panel->transition.highlightOpacity;
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
         gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
         gDPSetCombineMode(g_pGraphicsCommandWriteCursor++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
@@ -188,10 +187,9 @@ void RenderModeCategoryPanel(MenuEntry *panel, s32 category) {
         gDPSetPrimColor(g_pGraphicsCommandWriteCursor++,
                         0,
                         0,
-                        brightness,
-                        brightness,
-                        brightness * MODE_PANEL_BORDER_BLUE_NUMERATOR /
-                            MODE_PANEL_BORDER_BLUE_DIVISOR,
+                        level,
+                        level,
+                        level * MODE_PANEL_BORDER_BLUE_NUMERATOR / MODE_PANEL_BORDER_BLUE_DIVISOR,
                         panel->display.opacity);
         gSPTextureRectangle(g_pGraphicsCommandWriteCursor++,
                             x,

@@ -9,24 +9,23 @@ void RenderTournamentResultsScreen(void) {
     s32 rightMatch;
     s32 rightCount;
     s32 round;
-    s32 row;
     s32 match;
     s32 entrant;
     s32 opponent;
     s32 i;
-    s32 rows;
+    s32 row;
     s32 rowHeight;
     u8 *source;
     u16 *text;
 
     DrawAnimatedMenuBackground(0, 0, 0, 255);
     RenderTournamentBracketBackgroundModel();
-    rows = g_nTournamentHistoryRoundCount + 1;
+    row = g_nTournamentHistoryRoundCount + 1;
     g_nPostRaceResultsX = 20;
-    g_nPostRaceResultsY = 68 + (8 - rows) * (8 - rows) / 3;
+    g_nPostRaceResultsY = 68 + (8 - row) * (8 - row) / 3;
     g_nPostRaceResultsWidth = 280;
-    rowHeight = 27 - rows;
-    g_nPostRaceResultsHeight = rowHeight * rows;
+    rowHeight = 27 - row;
+    g_nPostRaceResultsHeight = rowHeight * row;
     g_nPostRaceResultsRowHeight = rowHeight;
     gSPClearGeometryMode(g_pGraphicsCommandWriteCursor++, G_CULL_FRONT | G_CULL_BACK);
     if (BeginAnimatedResultsRow(0, -1, -1, 0, 0xffffff)) {

@@ -135,7 +135,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RequestMenuScreenTransition](src/n64/drafts/menuscreenrequest.c)                     | `0x8005f854` | 92.79%              | 208            | 200            | No          |
 | [UpdateMenuScreenStack](src/n64/drafts/menustack.c)                                   | `0x8005ec5c` | 98.81%              | 740            | 740            | No          |
 | [BeginFrontendScreenTransition](src/n64/drafts/menutransitionbegin.c)                 | `0x8005f6bc` | 63.82%              | 408            | 368            | No          |
-| [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                              | `0x800de0c0` | 93.89%              | 2928           | 2912           | No          |
+| [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                              | `0x800de0c0` | 94.04%              | 2928           | 2916           | No          |
 | [UpdateModeCategoryDecorativeSprites](src/n64/drafts/modecategoryupdate.c)            | `0x800dde58` | 97.92%              | 616            | 620            | No          |
 | [UpdateRaceModeSelectionMenu](src/n64/drafts/modeselection.c)                         | `0x800dd368` | 96.65%              | 1784           | 1756           | No          |
 | [InstallCartridgeMonitorExceptionVectors](src/n64/drafts/monitorvectors.c)            | `0x800761f8` | 35.93%              | 172            | 184            | No          |
@@ -277,7 +277,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawTextRaceHudAndOverlays](src/n64/drafts/textracehud.c)                            | `0x800c1c14` | 90.45%              | 2416           | 2416           | No          |
 | [RenderTopBottomScreenWipe](src/n64/drafts/topbottomwipe.c)                           | `0x80051aa4` | 88.87%              | 388            | 388            | No          |
 | [DrawTopLeftDiagonalScreenWipe](src/n64/drafts/topleftwipe.c)                         | `0x800d8040` | 86.65%              | 776            | 776            | No          |
-| [RenderTournamentResultsScreen](src/n64/drafts/tournamentresults.c)                   | `0x800eeebc` | 93.89%              | 1840           | 1820           | No          |
+| [RenderTournamentResultsScreen](src/n64/drafts/tournamentresults.c)                   | `0x800eeebc` | 94.11%              | 1840           | 1820           | No          |
 | [UpdateTournamentRosterScreen](src/n64/drafts/tournamentroster.c)                     | `0x800f273c` | 94.85%              | 1680           | 1664           | No          |
 | [RenderTournamentRosterScreen](src/n64/drafts/tournamentrosterrender.c)               | `0x800f2dcc` | 92.66%              | 1472           | 1484           | No          |
 | [HandleTrackCategoryMenuItem](src/n64/drafts/trackcategory.c)                         | `0x800e1654` | 92.47%              | 1448           | 1452           | No          |
