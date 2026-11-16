@@ -104,6 +104,9 @@
   "src/common/numberedwidestring.c": {
     "SubstituteNumberedWideStrings": "0x8005d890"
   },
+  "src/common/pointoscillator.c": {
+    "AdvanceProceduralPointOscillator": "0x800f0874"
+  },
   "src/common/pointoscillatorinit.c": {
     "InitializeProceduralPointOscillator": "0x800f0700"
   },

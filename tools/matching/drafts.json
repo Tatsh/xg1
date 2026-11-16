@@ -34,11 +34,6 @@
     "function": "BuildDirectionUpOrientationMatrixF",
     "rodata_address": "0x8004b400"
   },
-  "src/common/drafts/pointoscillator.c": {
-    "address": "0x800f0874",
-    "function": "AdvanceProceduralPointOscillator",
-    "rodata_address": "0x8009e958"
-  },
   "src/common/drafts/trianglenormal.c": {
     "address": "0x80055a18",
     "function": "ComputeShortTriangleUnitNormal",

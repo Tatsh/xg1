@@ -17,6 +17,12 @@
       "size": 68
     }
   },
+  "src/common/pointoscillator.c": {
+    ".rdata": {
+      "address": "0x8009e958",
+      "size": 32
+    }
+  },
   "src/common/pointoscillatorinit.c": {
     ".rdata": {
       "address": "0x8009e938",

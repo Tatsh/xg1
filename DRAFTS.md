@@ -24,7 +24,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [FormatWideTextFromByteFormatString](src/common/drafts/bytewideformat.c)              | `0x80063518` | 90.93%              | 776            | 772            | No          |
 | [InitializeLzhufTree](src/common/drafts/lzhuftreeinit.c)                              | `0x80057324` | 98.92%              | 260            | 260            | No          |
 | [BuildDirectionUpOrientationMatrixF](src/common/drafts/orientationmatrix.c)           | `0x800560bc` | 93.55%              | 992            | 1048           | No          |
-| [AdvanceProceduralPointOscillator](src/common/drafts/pointoscillator.c)               | `0x800f0874` | 94.90%              | 392            | 400            | No          |
 | [ComputeShortTriangleUnitNormal](src/common/drafts/trianglenormal.c)                  | `0x80055a18` | 99.09%              | 464            | 460            | No          |
 | [RasterizeAnimatedTriangleToTexture](src/common/drafts/triangleraster.c)              | `0x800f0ad8` | 98.44%              | 668            | 668            | No          |
 | [BuildViewRotationFromDirectionAndUp](src/common/drafts/viewrotation.c)               | `0x8005649c` | 91.79%              | 616            | 580            | No          |
