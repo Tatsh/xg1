@@ -1916,6 +1916,9 @@
   "src/n64/tournamententrantremove.c": {
     "RemoveEliminatedTournamentEntrants": "0x800f253c"
   },
+  "src/n64/tournamentresultsinit.c": {
+    "InitializeTournamentResultsScreen": "0x800eec44"
+  },
   "src/n64/tournamentrosterinit.c": {
     "InitializeTournamentRosterScreen": "0x800f25f4"
   },

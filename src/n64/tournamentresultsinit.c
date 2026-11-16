@@ -6,7 +6,6 @@
 void InitializeTournamentResultsScreen(void) {
     s32 selected = 0;
     s32 index;
-    s32 remaining;
 
     SaveHeapCheckpoint();
     InitializeProceduralMenuBackground(1,
@@ -29,10 +28,10 @@ void InitializeTournamentResultsScreen(void) {
         g_anPostRaceRowFlipAngles[index] = 0;
     }
     g_nTournamentHistoryRoundCount = TOURNAMENT_HISTORY_MAX_ROUNDS;
-    remaining = RESULTS_CASCADE_ROW_CAPACITY;
-    while (remaining >= g_sLiveGameSave.tournamentEntrantCount) {
+    index = RESULTS_CASCADE_ROW_CAPACITY;
+    while (index >= g_sLiveGameSave.tournamentEntrantCount) {
         g_nTournamentHistoryRoundCount--;
-        remaining /= 2;
+        index /= 2;
     }
     g_nPostRaceMaxRowStyle = g_sLiveGameSave.tournamentEntrantCount - 1;
     QueueSoundEffectWithControls(
