@@ -15,7 +15,7 @@ void UpdatePortalTransitState(PortalTransitState *state,
     f32 speed;
     f64 planeDistance;
     s32 oldProgress;
-    s32 racerIndex, pointIndex, trailSide;
+    s32 index, trailSide;
 
     owner = state->racer;
     switch (state->kind) {
@@ -99,8 +99,8 @@ void UpdatePortalTransitState(PortalTransitState *state,
                 halfWidth = state->widthScale * PORTAL_HALF_WIDTH_SCALE;
                 halfHeight = PORTAL_OTHER_HALF_HEIGHT;
             }
-            for (racerIndex = 0; racerIndex < g_nCollisionRacerLimit; ++racerIndex) {
-                racer = &g_adRacerPhysicsStates[racerIndex];
+            for (index = 0; index < g_nCollisionRacerLimit; ++index) {
+                racer = &g_adRacerPhysicsStates[index];
                 if (state->kind == PORTAL_RECOVERY_SOURCE) {
                     if (state->racer != racer) {
                         continue;
@@ -295,20 +295,16 @@ void UpdatePortalTransitState(PortalTransitState *state,
                                         forward[1] * PORTAL_PROJECTILE_EXIT_SPEED;
                                     projectile->velocity.values[2] =
                                         forward[2] * PORTAL_PROJECTILE_EXIT_SPEED;
-                                    for (pointIndex = 0;
-                                         pointIndex < PROJECTILE_TRAIL_POINT_CAPACITY;
-                                         ++pointIndex) {
-                                        projectile->trailPositions[pointIndex].values[0] =
-                                            center[0];
-                                        projectile->trailPositions[pointIndex].values[1] =
-                                            center[1];
-                                        projectile->trailPositions[pointIndex].values[2] =
-                                            center[2];
+                                    for (index = 0; index < PROJECTILE_TRAIL_POINT_CAPACITY;
+                                         ++index) {
+                                        projectile->trailPositions[index].values[0] = center[0];
+                                        projectile->trailPositions[index].values[1] = center[1];
+                                        projectile->trailPositions[index].values[2] = center[2];
                                         for (trailSide = 0; trailSide < PROJECTILE_TRAIL_SIDES;
                                              ++trailSide) {
-                                            projectile->trailNormals[trailSide][pointIndex][0] = 0;
-                                            projectile->trailNormals[trailSide][pointIndex][1] = 0;
-                                            projectile->trailNormals[trailSide][pointIndex][2] = 0;
+                                            projectile->trailNormals[trailSide][index][0] = 0;
+                                            projectile->trailNormals[trailSide][index][1] = 0;
+                                            projectile->trailNormals[trailSide][index][2] = 0;
                                         }
                                     }
                                     if (state->phase == PORTAL_READY) {

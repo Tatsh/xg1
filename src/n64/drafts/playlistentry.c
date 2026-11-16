@@ -5,7 +5,7 @@ void RenderScenePlaylistEntry(SceneAnimationState *animation,
                               s32 transitionPattern,
                               s32 overlayEnabled) {
     s32 initialized = 0;
-    s32 time, x, i, opacity;
+    s32 time, x, i, value;
     u16 character[2];
     u16 secondCharacter[2];
 
@@ -34,15 +34,15 @@ void RenderScenePlaylistEntry(SceneAnimationState *animation,
             gSPMatrix(g_pGraphicsCommandWriteCursor++,
                       &g_sMenuIdentityMatrix,
                       G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
-            opacity = time * PLAYLIST_ENTRY_TITLE_FADE_RATE;
-            if (opacity > PLAYLIST_ENTRY_WHITE) {
-                opacity = PLAYLIST_ENTRY_WHITE;
+            value = time * PLAYLIST_ENTRY_TITLE_FADE_RATE;
+            if (value > PLAYLIST_ENTRY_WHITE) {
+                value = PLAYLIST_ENTRY_WHITE;
             }
             RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                       g_szPlaylistTrademarkFormat,
                                       PLAYLIST_ENTRY_TM_FONT_HEIGHT,
                                       PLAYLIST_ENTRY_FOREGROUND_RGB,
-                                      opacity,
+                                      value,
                                       PLAYLIST_ENTRY_TM_X,
                                       PLAYLIST_ENTRY_TM_Y,
                                       1,
@@ -59,14 +59,14 @@ void RenderScenePlaylistEntry(SceneAnimationState *animation,
             for (i = 0; g_awPlaylistFirstTitle[i]; i++) {
                 character[0] = g_awPlaylistFirstTitle[i];
                 character[1] = 0;
-                opacity = (time - i) << PLAYLIST_ENTRY_GLYPH_FADE_SHIFT;
-                if (opacity > 0) {
-                    if (opacity > PLAYLIST_ENTRY_WHITE) {
-                        opacity = PLAYLIST_ENTRY_WHITE;
+                value = (time - i) << PLAYLIST_ENTRY_GLYPH_FADE_SHIFT;
+                if (value > 0) {
+                    if (value > PLAYLIST_ENTRY_WHITE) {
+                        value = PLAYLIST_ENTRY_WHITE;
                     }
                     RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                               g_szPlaylistTitleGlyphFormat,
-                                              opacity,
+                                              value,
                                               x,
                                               PLAYLIST_ENTRY_FIRST_TITLE_Y,
                                               1,
@@ -87,9 +87,9 @@ void RenderScenePlaylistEntry(SceneAnimationState *animation,
                              G_RM_NOOP2);
             gDPSetCombineMode(
                 g_pGraphicsCommandWriteCursor++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
-            opacity = time * PLAYLIST_ENTRY_SPRITE_FADE_RATE;
-            if (opacity > PLAYLIST_ENTRY_WHITE) {
-                opacity = PLAYLIST_ENTRY_WHITE;
+            value = time * PLAYLIST_ENTRY_SPRITE_FADE_RATE;
+            if (value > PLAYLIST_ENTRY_WHITE) {
+                value = PLAYLIST_ENTRY_WHITE;
             }
             gDPSetPrimColor(g_pGraphicsCommandWriteCursor++,
                             0,
@@ -97,7 +97,7 @@ void RenderScenePlaylistEntry(SceneAnimationState *animation,
                             PLAYLIST_ENTRY_WHITE,
                             PLAYLIST_ENTRY_WHITE,
                             PLAYLIST_ENTRY_WHITE,
-                            opacity);
+                            value);
             gDPSetDepthSource(g_pGraphicsCommandWriteCursor++, G_ZS_PRIM);
             gDPSetPrimDepth(g_pGraphicsCommandWriteCursor++, PLAYLIST_ENTRY_TITLE_DEPTH, 0);
             RenderSpriteWithUniformScale(
@@ -131,16 +131,16 @@ void RenderScenePlaylistEntry(SceneAnimationState *animation,
             for (i = 0; g_awPlaylistSecondTitle[i]; i++) {
                 secondCharacter[0] = g_awPlaylistSecondTitle[i];
                 secondCharacter[1] = 0;
-                opacity = (time - i * PLAYLIST_ENTRY_SECOND_GLYPH_DELAY_NUMERATOR /
-                                      PLAYLIST_ENTRY_SECOND_GLYPH_DELAY_DENOMINATOR)
-                          << PLAYLIST_ENTRY_GLYPH_FADE_SHIFT;
-                if (opacity > 0) {
-                    if (opacity > PLAYLIST_ENTRY_WHITE) {
-                        opacity = PLAYLIST_ENTRY_WHITE;
+                value = (time - i * PLAYLIST_ENTRY_SECOND_GLYPH_DELAY_NUMERATOR /
+                                    PLAYLIST_ENTRY_SECOND_GLYPH_DELAY_DENOMINATOR)
+                        << PLAYLIST_ENTRY_GLYPH_FADE_SHIFT;
+                if (value > 0) {
+                    if (value > PLAYLIST_ENTRY_WHITE) {
+                        value = PLAYLIST_ENTRY_WHITE;
                     }
                     RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                               g_szPlaylistTitleGlyphFormat,
-                                              opacity,
+                                              value,
                                               x,
                                               PLAYLIST_ENTRY_SECOND_TITLE_Y,
                                               1,
@@ -156,10 +156,10 @@ void RenderScenePlaylistEntry(SceneAnimationState *animation,
     if (g_nScreenTransitionProgressFixed16 <= PLAYLIST_ENTRY_FLARE_PROGRESS_LIMIT) {
         ScenePlaylistAnimationPrefixCandidate *playlist =
             (ScenePlaylistAnimationPrefixCandidate *)animation;
-        for (i = 0; i < SCENE_PLAYLIST_SLOT_COUNT; i++) {
-            if (playlist->slots[i].active && playlist->slots[i].orientationEnabled &&
-                playlist->slots[i].kind == PLAYLIST_ENTRY_LENS_FLARE_KIND) {
-                RenderLensFlareSourceForView(playlist->slots[i].boundObject, 0, &initialized);
+        for (value = 0; value < SCENE_PLAYLIST_SLOT_COUNT; value++) {
+            if (playlist->slots[value].active && playlist->slots[value].orientationEnabled &&
+                playlist->slots[value].kind == PLAYLIST_ENTRY_LENS_FLARE_KIND) {
+                RenderLensFlareSourceForView(playlist->slots[value].boundObject, 0, &initialized);
             }
         }
         if (initialized) {

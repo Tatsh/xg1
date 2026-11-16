@@ -14,8 +14,8 @@ void QuerySweptTrackCollision(LevelDataRootPrefixCandidate *dataRoot,
     LevelSpatialCellCandidate *cell;
     s32 minimumX, minimumY, minimumZ, maximumX, maximumY, maximumZ;
     s32 firstX, firstY, firstZ, lastX, lastY;
-    s32 size, countX, countZ, originX, originY, originZ;
-    s32 x, z, temporary;
+    s32 size, countX, z, originX, originY, originZ;
+    s32 x, temporary;
 
     g_aflTrackCollisionDisplacement[0] = position[0] - previous[0];
     g_aflTrackCollisionDisplacement[1] = position[1] - previous[1];
@@ -46,7 +46,7 @@ void QuerySweptTrackCollision(LevelDataRootPrefixCandidate *dataRoot,
     cells = root->spatialCells;
     size = root->spatialCellSize;
     countX = root->spatialCellsX;
-    countZ = root->spatialCellsZ;
+    z = root->spatialCellsZ;
     if (maximumX < minimumX) {
         temporary = minimumX;
         minimumX = maximumX;
@@ -93,8 +93,8 @@ void QuerySweptTrackCollision(LevelDataRootPrefixCandidate *dataRoot,
     if (lastX >= countX) {
         lastX = countX - 1;
     }
-    if (temporary >= countZ) {
-        temporary = countZ - 1;
+    if (temporary >= z) {
+        temporary = z - 1;
     }
     for (x = firstX; x <= lastX; x++) {
         for (z = firstZ; z <= temporary; z++) {

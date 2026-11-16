@@ -156,7 +156,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ResolveTrackPathProbeBranches](src/n64/drafts/pathresolve.c)                         | `0x800a63cc` | 91.14%              | 1424           | 1368           | No          |
 | [CompareTrackPathAttributeWeights](src/n64/drafts/pathweightcompare.c)                | `0x800acb98` | 92.61%              | 268            | 268            | No          |
 | [DrawRacerPickupQueue](src/n64/drafts/pickupqueue.c)                                  | `0x800ba4f8` | 87.20%              | 1256           | 1280           | No          |
-| [RenderScenePlaylistEntry](src/n64/drafts/playlistentry.c)                            | `0x800d982c` | 90.30%              | 1796           | 1788           | No          |
+| [RenderScenePlaylistEntry](src/n64/drafts/playlistentry.c)                            | `0x800d982c` | 92.03%              | 1796           | 1796           | No          |
 | [RenderScenePlaylistPresentation](src/n64/drafts/playlistrender.c)                    | `0x800d9f30` | 95.62%              | 1932           | 1936           | No          |
 | [UpdateScenePlaylistSpatialSoundParameters](src/n64/drafts/playlistsound.c)           | `0x800da73c` | 92.21%              | 1980           | 1972           | No          |
 | [HandleScenePlaylistSoundChannel](src/n64/drafts/playlistsoundchannel.c)              | `0x800daef8` | 87.31%              | 260            | 260            | No          |
@@ -166,7 +166,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [InitializePortalMembraneGrids](src/n64/drafts/portalgrid.c)                          | `0x800d4968` | 97.96%              | 716            | 716            | No          |
 | [RenderPortalMembrane](src/n64/drafts/portalmembrane.c)                               | `0x800d6918` | 90.26%              | 1612           | 1640           | No          |
 | [UpdatePortalMembraneVertexNormals](src/n64/drafts/portalnormals.c)                   | `0x800d7494` | 91.54%              | 820            | 804            | No          |
-| [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                            | `0x800d5b00` | 90.70%              | 3440           | 3476           | No          |
+| [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                            | `0x800d5b00` | 91.86%              | 3440           | 3484           | No          |
 | [UpdatePortalMembraneWaves](src/n64/drafts/portalwaves.c)                             | `0x800d704c` | 93.30%              | 1096           | 1100           | No          |
 | [BuildFixedFrameFromPositionTargetAndUp](src/n64/drafts/positiontargetframe.c)        | `0x80056704` | 98.09%              | 920            | 920            | No          |
 | [RenderPostRaceResultsScreen](src/n64/drafts/postraceresults.c)                       | `0x800ec31c` | 93.20%              | 7888           | 7800           | No          |
@@ -264,7 +264,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderAnimatedSpriteParticles](src/n64/drafts/spriteparticles.c)                     | `0x80102500` | 99.33%              | 1400           | 1400           | No          |
 | [RenderFormattedStyledText](src/n64/drafts/styledtext.c)                              | `0x80064404` | 92.24%              | 1764           | 1740           | No          |
 | [RenderSwayingTrackProp](src/n64/drafts/swayproprender.c)                             | `0x80103a6c` | 91.54%              | 1036           | 1020           | No          |
-| [QuerySweptTrackCollision](src/n64/drafts/sweptcollision.c)                           | `0x800af5a4` | 76.36%              | 1392           | 1388           | No          |
+| [QuerySweptTrackCollision](src/n64/drafts/sweptcollision.c)                           | `0x800af5a4` | 78.46%              | 1392           | 1380           | No          |
 | [RenderTallSplitRaceHud](src/n64/drafts/tallracehud.c)                                | `0x800c0e14` | 93.89%              | 1832           | 1828           | No          |
 | [HandleMenuTextButtonEvent](src/n64/drafts/textbutton.c)                              | `0x8006fcf8` | 92.07%              | 376            | 372            | No          |
 | [HandleTextEntryCharacterKey](src/n64/drafts/textentrycharacter.c)                    | `0x800dc1d8` | 97.43%              | 1356           | 1352           | No          |
