@@ -122,7 +122,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [TransitionUsingFrontendScreenFactory](src/n64/drafts/menufactoryrequest.c)           | `0x8005f924` | 92.79%              | 208            | 200            | No          |
 | [UpdateMenuScreenFadeTransition](src/n64/drafts/menufade.c)                           | `0x8005f154` | 87.06%              | 980            | 964            | No          |
 | [InsertMenuScreen](src/n64/drafts/menuinsert.c)                                       | `0x8005e538` | 99.71%              | 344            | 344            | No          |
-| [LoadMenuLocalization](src/n64/drafts/menulocalizationload.c)                         | `0x8005d7a8` | 59.56%              | 136            | 128            | No          |
+| [LoadMenuLocalization](src/n64/drafts/menulocalizationload.c)                         | `0x8005d7a8` | 68.09%              | 136            | 124            | No          |
 | [MoveMenuSelectionByDirection](src/n64/drafts/menunavigation.c)                       | `0x8006f5e4` | 95.19%              | 732            | 732            | No          |
 | [AnimateMenuPanelTransformAndFade](src/n64/drafts/menupanel.c)                        | `0x800e0734` | 77.21%              | 1032           | 916            | No          |
 | [SetMenuQuadTexture](src/n64/drafts/menuquadtexture.c)                                | `0x8005c7b0` | 89.29%              | 168            | 164            | No          |
