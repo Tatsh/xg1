@@ -1491,6 +1491,9 @@
   "src/n64/pakstatuspollbegin.c": {
     "BeginControllerPakStatusPoll": "0x80071010"
   },
+  "src/n64/pakverify.c": {
+    "VerifyControllerPakFileReadWrite": "0x80071928"
+  },
   "src/n64/pakworkerstart.c": {
     "StartControllerPakWorkerThread": "0x80070ed4"
   },

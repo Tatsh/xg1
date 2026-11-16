@@ -1292,3 +1292,4 @@ PROVIDE(g_nPakDialogOpacityStep = 0x8009769C);
 PROVIDE(g_nPakDialogElapsedFrames = 0x800976A0);
 PROVIDE(g_nBootImageCopyBytes = 0x2DFE0);
 PROVIDE(g_abBootPackedImageStage = 0x8024B8A0);
+PROVIDE(g_abPakVerificationExtension = 0x8004c6e4);

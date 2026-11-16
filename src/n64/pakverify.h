@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_PAKVERIFY_H
-#define XG1_N64_DRAFTS_PAKVERIFY_H
+#ifndef XG1_N64_PAKVERIFY_H
+#define XG1_N64_PAKVERIFY_H
 
 #include "ultratypes.h"
 

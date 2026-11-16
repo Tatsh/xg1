@@ -1,4 +1,4 @@
-#include "n64/drafts/pakverify.h"
+#include "n64/pakverify.h"
 
 #include "common/libultra/include/memory.h"
 #include "common/memory.h"
@@ -26,18 +26,18 @@ s32 VerifyControllerPakFileReadWrite(s32 port) {
     switch (result) {
     case 0:
     case PFS_ERR_EXIST:
-        result = osPfsFindFile(&g_adControllerPakDirectoryRuntime.ports[port],
-                               g_wPakSaveCompanyCode,
-                               g_dwPakSaveGameCode,
-                               g_adPakSaveGameName,
-                               extension,
-                               &file);
+        succeeded = osPfsFindFile(&g_adControllerPakDirectoryRuntime.ports[port],
+                                  g_wPakSaveCompanyCode,
+                                  g_dwPakSaveGameCode,
+                                  g_adPakSaveGameName,
+                                  extension,
+                                  &file);
         osPfsDeleteFile(&g_adControllerPakDirectoryRuntime.ports[port],
                         g_wPakSaveCompanyCode,
                         g_dwPakSaveGameCode,
                         g_adPakSaveGameName,
                         extension);
-        return !result;
+        return !succeeded;
     case PFS_DATA_FULL:
     case PFS_DIR_FULL:
         if (osPfsFindFile(&g_adControllerPakDirectoryRuntime.ports[port],
@@ -48,16 +48,16 @@ s32 VerifyControllerPakFileReadWrite(s32 port) {
                           &file)) {
             return 1;
         }
-        result = osPfsReadWriteFile(&g_adControllerPakDirectoryRuntime.ports[port],
-                                    file,
-                                    PFS_READ,
-                                    0,
-                                    sizeof(original),
-                                    original);
-        if (result == PFS_ERR_BAD_DATA) {
+        succeeded = osPfsReadWriteFile(&g_adControllerPakDirectoryRuntime.ports[port],
+                                       file,
+                                       PFS_READ,
+                                       0,
+                                       sizeof(original),
+                                       original);
+        if (succeeded == PFS_ERR_BAD_DATA) {
             return 1;
         }
-        if (result) {
+        if (succeeded) {
             return 0;
         }
         succeeded = 1;

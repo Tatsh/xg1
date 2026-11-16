@@ -979,7 +979,6 @@ PROVIDE(g_nTrackFlashCreationSequence = 0x8010e1d0);
 PROVIDE(osPfsInitPak = 0x8008eac0);
 PROVIDE(osPfsRepairId = 0x8008f790);
 PROVIDE(VerifyControllerPakFileReadWrite = 0x80071928);
-PROVIDE(g_abPakVerificationExtension = 0x8004c6e4);
 PROVIDE(g_adControllerRumbleEffects = 0x8016eef8);
 PROVIDE(g_pProceduralMenuWaveTable = 0x80095f60);
 PROVIDE(g_flProceduralMenuFirstTriangleScale = 0x8009e984);
