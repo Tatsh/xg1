@@ -22,8 +22,8 @@ s32 CreateSpinningAreaBlast(f32 position[3], f32 direction[4], s32 unusedOpacity
     object->debrisAcceleration[1] = direction[2];
     object->debrisAcceleration[2] = direction[3];
     object->shellOpacity = AREA_EXPLOSION_ALPHA_MAX;
-    object->shellModel = g_adAreaExplosionProjectileMaterial;
     object->radius = g_flSpinningBlastInitialRadius;
+    object->shellModel = g_adAreaExplosionProjectileMaterial;
     object->expansionWeight = 0;
     object->shellPhase = AREA_UPDATE_INITIAL_SHELL;
     object->maximumRadius = g_flSpinningBlastMaximumRadius;
