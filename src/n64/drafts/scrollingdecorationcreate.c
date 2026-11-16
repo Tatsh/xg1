@@ -26,6 +26,7 @@ s32 CreateTwoLayerScrollingDecoration(const void *recordData) {
         object->color[2] = SCROLLING_DECORATION_BLUE;
         object->firstPhase = 0;
         object->secondPhase = 0;
+        return SCROLLING_DECORATION_RECORD_BYTES;
     }
     return SCROLLING_DECORATION_RECORD_BYTES;
 }

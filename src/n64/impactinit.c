@@ -58,6 +58,7 @@ s32 CreateRacerImpactEffect(RacerPhysicsStateCandidate *racer) {
         effect->unrecovered14c = 0;
         effect->soundEffectHandle = RACER_IMPACT_NO_SOUND;
         effect->lastRenderFrame = g_dwRaceHudRenderFrameCounter - 1;
+        return RACER_IMPACT_CREATE_RESULT;
     }
     return RACER_IMPACT_CREATE_RESULT;
 }

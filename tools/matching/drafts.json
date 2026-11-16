@@ -399,11 +399,6 @@
     "function": "DrawAlternatingHingedStripWipe",
     "rodata_address": "0x8004bfe8"
   },
-  "src/n64/drafts/impactinit.c": {
-    "address": "0x800b34a8",
-    "function": "CreateRacerImpactEffect",
-    "rodata_address": "0x8009c238"
-  },
   "src/n64/drafts/lensflareghost.c": {
     "address": "0x800ff45c",
     "function": "RenderLensFlareGhostSprite",

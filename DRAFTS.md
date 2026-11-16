@@ -97,7 +97,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [AcquireProceduralTextureStyle](src/n64/drafts/heatstyle.c)                           | `0x800b2324` | 99.34%              | 484            | 484            | No          |
 | [ConvertHeatIntensityToRenderTextures](src/n64/drafts/heattextureconvert.c)           | `0x800b1eac` | 61.18%              | 288            | 288            | No          |
 | [DrawAlternatingHingedStripWipe](src/n64/drafts/hingedstripwipe.c)                    | `0x80060218` | 98.42%              | 1292           | 1288           | No          |
-| [CreateRacerImpactEffect](src/n64/drafts/impactinit.c)                                | `0x800b34a8` | 96.22%              | 492            | 492            | No          |
 | [RenderLensFlareGhostSprite](src/n64/drafts/lensflareghost.c)                         | `0x800ff45c` | 98.46%              | 1328           | 1324           | No          |
 | [LoadSceneLensFlareSource](src/n64/drafts/lensflareload.c)                            | `0x800fefb8` | 92.50%              | 368            | 368            | No          |
 | [UpdateLensFlareOcclusionFromDepthBuffer](src/n64/drafts/lensflareocclusion.c)        | `0x80100560` | 97.58%              | 512            | 512            | No          |
@@ -237,7 +236,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                          | `0x80104b48` | 97.48%              | 1892           | 1892           | No          |
 | [ExportMaskedBlurScreenshotTga](src/n64/drafts/screenshot.c)                          | `0x8006a3d8` | 91.83%              | 712            | 712            | No          |
 | [RenderTwoLayerScrollingDecoration](src/n64/drafts/scrollingdecoration.c)             | `0x801043d8` | 91.56%              | 512            | 512            | No          |
-| [CreateTwoLayerScrollingDecoration](src/n64/drafts/scrollingdecorationcreate.c)       | `0x80104320` | 73.97%              | 156            | 160            | No          |
+| [CreateTwoLayerScrollingDecoration](src/n64/drafts/scrollingdecorationcreate.c)       | `0x80104320` | 90.00%              | 156            | 156            | No          |
 | [CreateScrollingTrackEffect](src/n64/drafts/scrollingtrackcreate.c)                   | `0x80105838` | 91.67%              | 348            | 348            | No          |
 | [RenderScrollingTrackEffect](src/n64/drafts/scrollingtrackeffect.c)                   | `0x801059b0` | 97.74%              | 496            | 496            | No          |
 | [ResolveSegmentAgainstTrackTriangleList](src/n64/drafts/segmentcollision.c)           | `0x800afb14` | 96.06%              | 2616           | 2640           | No          |

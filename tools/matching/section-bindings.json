@@ -113,6 +113,12 @@
       "size": 64
     }
   },
+  "src/n64/impactinit.c": {
+    ".rdata": {
+      "address": "0x8009c238",
+      "size": 8
+    }
+  },
   "src/n64/libultra/libc/xprintf.c": {
     ".rodata": {
       "address": "0x8004cfc8",

@@ -155,7 +155,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   audiodmacache.c
   audiosubmit.c
   randomdrift.c
-  impactinit.c
   uncompressedasset.c
   relocatedlzssasset.c
   assetpointerrelocate.c
