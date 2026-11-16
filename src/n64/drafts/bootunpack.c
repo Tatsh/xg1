@@ -33,7 +33,6 @@ void UnpackBootPayloadAndExecute(void) {
     u32 pifValue;
     u8 *packed;
     u8 *output;
-    u8 *clearCursor;
     s32 remaining;
     s32 historyPosition;
     s32 flags;
@@ -61,10 +60,9 @@ void UnpackBootPayloadAndExecute(void) {
     output = (u8 *)StartGameRuntime;
     header = (u32 *)(g_abBootPackedImageStage + BOOT_HEADER_OFFSET);
     packed = (u8 *)header + (header[BOOT_HEADER_PACKED_OFFSET_WORD] - BOOT_HEADER_OFFSET);
-    clearCursor = &history[BOOT_HISTORY_SIZE - BOOT_HISTORY_LOOKAHEAD - 1];
     for (clearCount = BOOT_HISTORY_SIZE - BOOT_HISTORY_LOOKAHEAD - 1; clearCount >= 0;
          clearCount--) {
-        *clearCursor-- = 0;
+        history[clearCount] = 0;
     }
     remaining = header[BOOT_HEADER_UNPACKED_SIZE_WORD];
     flags = 0;
