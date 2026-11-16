@@ -154,13 +154,13 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleControllerPakOperationError](src/n64/drafts/pakerror.c)                        | `0x80072884` | 91.46%              | 412            | 412            | No          |
 | [UpdateControllerPakFileManagerScreen](src/n64/drafts/pakfilemanager.c)               | `0x80074298` | 96.50%              | 880            | 868            | No          |
 | [RenderControllerPakFileManagerScreen](src/n64/drafts/pakfilemanagerrender.c)         | `0x80074608` | 92.40%              | 732            | 740            | No          |
-| [HandleControllerPakFileRowEvent](src/n64/drafts/pakfilerow.c)                        | `0x800748e4` | 94.72%              | 864            | 860            | No          |
+| [HandleControllerPakFileRowEvent](src/n64/drafts/pakfilerow.c)                        | `0x800748e4` | 96.83%              | 864            | 860            | No          |
 | [QueueControllerPakFileListing](src/n64/drafts/paklistqueue.c)                        | `0x80071770` | 87.39%              | 176            | 164            | No          |
 | [PollControllerPakPortStatus](src/n64/drafts/pakpoll.c)                               | `0x800721c0` | 98.49%              | 304            | 308            | No          |
 | [InitializeControllerPakPortWithRecovery](src/n64/drafts/pakport.c)                   | `0x80071c18` | 95.07%              | 848            | 844            | No          |
-| [LoadChecksummedControllerPakSave](src/n64/drafts/pakread.c)                          | `0x80072cac` | 91.40%              | 856            | 852            | No          |
+| [LoadChecksummedControllerPakSave](src/n64/drafts/pakread.c)                          | `0x80072cac` | 92.45%              | 856            | 852            | No          |
 | [VerifyControllerPakFileReadWrite](src/n64/drafts/pakverify.c)                        | `0x80071928` | 94.97%              | 752            | 760            | No          |
-| [WriteChecksummedControllerPakSave](src/n64/drafts/pakwrite.c)                        | `0x80073004` | 91.66%              | 880            | 876            | No          |
+| [WriteChecksummedControllerPakSave](src/n64/drafts/pakwrite.c)                        | `0x80073004` | 92.68%              | 880            | 876            | No          |
 | [InitializePathProbeAheadOfRacer](src/n64/drafts/pathprobeahead.c)                    | `0x800aafb4` | 89.92%              | 788            | 792            | No          |
 | [ResolveTrackPathProbeBranches](src/n64/drafts/pathresolve.c)                         | `0x800a63cc` | 91.14%              | 1424           | 1368           | No          |
 | [CompareTrackPathAttributeWeights](src/n64/drafts/pathweightcompare.c)                | `0x800acb98` | 92.46%              | 268            | 268            | No          |

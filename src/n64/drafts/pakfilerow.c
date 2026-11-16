@@ -3,10 +3,11 @@
 #include "n64/controllerpak.h"
 #include "n64/font.h"
 #include "n64/graphicsmemory.h"
+#include "n64/paklist.h"
 
 s32 HandleControllerPakFileRowEvent(
     MenuEntry *entries, s32 index, s32 event, u32 buttons, void *context) {
-    ControllerPakFileRow *file = &g_adControllerPakFileRows[index];
+    ControllerPakFileRow *file = &g_adControllerPakDirectoryRuntime.rows[index];
     u16 nameStorage[PAK_FILE_ROW_NAME_CHARACTERS + 1];
     Gfx **displayList;
     s32 character, baseline;

@@ -2,6 +2,7 @@
 
 #include "common/checksum.h"
 #include "common/memfill.h"
+#include "n64/paklist.h"
 #include "n64/resource.h"
 
 void WriteChecksummedControllerPakSave(MenuControllerInput *inputs,
@@ -120,5 +121,5 @@ finished:
         RunNestedControllerPakDialog(PAK_SAVE_WARNING_TEXT, port, 0, 0, 0, 0, 0);
     }
     FreeMovableResourceHandle(handle);
-    g_nPakOperationRequestStackIndex--;
+    g_adControllerPakDirectoryRuntime.operations.stackIndex--;
 }
