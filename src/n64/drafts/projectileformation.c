@@ -10,65 +10,60 @@ void UpdateTrackGuidedProjectileFormation(TrackGuidedProjectileFormationCandidat
     f32 offset;
     RacerWeaponProjectileCandidate *projectile;
     s32 i, count;
+    ProjectileFormationPrefixCandidate *formation = &object->formation;
 
-    object->position[0] += object->formation.velocity[0];
-    object->position[1] += object->formation.velocity[1];
-    object->position[2] += object->formation.velocity[2];
-    ResolveTrackPathProbeBranches(&object->formation.path, object->position, lateral);
-    up[0] = -object->formation.path.sampleUpVectors[object->formation.path.activeSample][0];
-    up[1] = -object->formation.path.sampleUpVectors[object->formation.path.activeSample][1];
-    up[2] = -object->formation.path.sampleUpVectors[object->formation.path.activeSample][2];
+    object->position[0] += formation->velocity[0];
+    object->position[1] += formation->velocity[1];
+    object->position[2] += formation->velocity[2];
+    ResolveTrackPathProbeBranches(&formation->path, object->position, lateral);
+    up[0] = -formation->path.sampleUpVectors[formation->path.activeSample][0];
+    up[1] = -formation->path.sampleUpVectors[formation->path.activeSample][1];
+    up[2] = -formation->path.sampleUpVectors[formation->path.activeSample][2];
     NormalizeVectorComponentsUnchecked(&up[0], &up[1], &up[2]);
     up[0] *= PROJECTILE_FORMATION_UP_OFFSET;
     up[1] *= PROJECTILE_FORMATION_UP_OFFSET;
     up[2] *= PROJECTILE_FORMATION_UP_OFFSET;
-    object->position[0] =
-        object->formation.path.samplePositions[object->formation.path.activeSample][0];
-    object->position[1] =
-        object->formation.path.samplePositions[object->formation.path.activeSample][1];
-    object->position[2] =
-        object->formation.path.samplePositions[object->formation.path.activeSample][2];
-    object->formation.velocity[0] =
-        object->formation.path.sampleDirections[object->formation.path.activeSample][0] *
-        PROJECTILE_FORMATION_FORWARD_SPEED;
-    object->formation.velocity[1] =
-        object->formation.path.sampleDirections[object->formation.path.activeSample][1] *
-        PROJECTILE_FORMATION_FORWARD_SPEED;
-    object->formation.velocity[2] =
-        object->formation.path.sampleDirections[object->formation.path.activeSample][2] *
-        PROJECTILE_FORMATION_FORWARD_SPEED;
+    object->position[0] = formation->path.samplePositions[formation->path.activeSample][0];
+    object->position[1] = formation->path.samplePositions[formation->path.activeSample][1];
+    object->position[2] = formation->path.samplePositions[formation->path.activeSample][2];
+    formation->velocity[0] = formation->path.sampleDirections[formation->path.activeSample][0] *
+                             PROJECTILE_FORMATION_FORWARD_SPEED;
+    formation->velocity[1] = formation->path.sampleDirections[formation->path.activeSample][1] *
+                             PROJECTILE_FORMATION_FORWARD_SPEED;
+    formation->velocity[2] = formation->path.sampleDirections[formation->path.activeSample][2] *
+                             PROJECTILE_FORMATION_FORWARD_SPEED;
     count = 0;
     for (i = 0; i < PROJECTILE_FORMATION_COUNT; i++) {
-        projectile = object->formation.projectiles[i];
+        projectile = formation->projectiles[i];
         if (projectile) {
             count++;
             offset = factors[i] * object->spread;
             if (factors[i] < 0.0) {
-                lateral[0] = object->formation.path
-                                 .sampleLateralDirections[object->formation.path.activeSample][0] *
-                             object->formation.path.sideWidths[1];
-                lateral[1] = object->formation.path
-                                 .sampleLateralDirections[object->formation.path.activeSample][1] *
-                             object->formation.path.sideWidths[1];
-                lateral[2] = object->formation.path
-                                 .sampleLateralDirections[object->formation.path.activeSample][2] *
-                             object->formation.path.sideWidths[1];
+                lateral[0] =
+                    formation->path.sampleLateralDirections[formation->path.activeSample][0] *
+                    formation->path.sideWidths[1];
+                lateral[1] =
+                    formation->path.sampleLateralDirections[formation->path.activeSample][1] *
+                    formation->path.sideWidths[1];
+                lateral[2] =
+                    formation->path.sampleLateralDirections[formation->path.activeSample][2] *
+                    formation->path.sideWidths[1];
             } else {
-                lateral[0] = object->formation.path
-                                 .sampleLateralDirections[object->formation.path.activeSample][0] *
-                             object->formation.path.sideWidths[0];
-                lateral[1] = object->formation.path
-                                 .sampleLateralDirections[object->formation.path.activeSample][1] *
-                             object->formation.path.sideWidths[0];
-                lateral[2] = object->formation.path
-                                 .sampleLateralDirections[object->formation.path.activeSample][2] *
-                             object->formation.path.sideWidths[0];
+                lateral[0] =
+                    formation->path.sampleLateralDirections[formation->path.activeSample][0] *
+                    formation->path.sideWidths[0];
+                lateral[1] =
+                    formation->path.sampleLateralDirections[formation->path.activeSample][1] *
+                    formation->path.sideWidths[0];
+                lateral[2] =
+                    formation->path.sampleLateralDirections[formation->path.activeSample][2] *
+                    formation->path.sideWidths[0];
             }
             projectile->position.values[0] = object->position[0] + lateral[0] * offset + up[0];
             projectile->position.values[1] = object->position[1] + lateral[1] * offset + up[1];
             projectile->position.values[2] = object->position[2] + lateral[2] * offset + up[2];
             memcpy(projectile->velocity.values,
-                   object->formation.velocity,
+                   formation->velocity,
                    sizeof(projectile->velocity.values));
         }
     }
