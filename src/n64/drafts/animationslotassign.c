@@ -1,5 +1,3 @@
-#include <stddef.h>
-
 #include "common/animationinit.h"
 #include "n64/drafts/animationbound.h"
 #include "n64/drafts/playlistsound.h"
@@ -11,64 +9,41 @@ void AssignSceneAnimationSlot(SceneAnimationState *state,
                               SceneAnimationSlotDescriptor *descriptor,
                               u8 *resourceBase) {
     SceneAnimationSlot *slot;
-    ScenePlaylistAnimationPrefixCandidate *scan;
-    u8 *cursor;
     s32 index;
-    u32 offset;
     s32 kind;
 
-    index = 0;
-    offset = offsetof(ScenePlaylistAnimationPrefixCandidate, slots);
-    cursor = (u8 *)state;
-    do {
-        scan = (ScenePlaylistAnimationPrefixCandidate *)cursor;
-        if (!scan->slots[0].active) {
-            kind = scan->slots[0].kind;
+    for (index = 0; index < SCENE_PLAYLIST_SLOT_COUNT; index++) {
+        if (!((ScenePlaylistAnimationPrefixCandidate *)state)->slots[index].active) {
+            kind = ((ScenePlaylistAnimationPrefixCandidate *)state)->slots[index].kind;
             if (kind == descriptor->kind) {
-                slot = (SceneAnimationSlot *)((u8 *)state + offset);
+                slot = &((ScenePlaylistAnimationPrefixCandidate *)state)->slots[index];
                 SkipSceneAnimationSlotReuseCleanup(kind, slot, 0);
                 InitializeSceneAnimationSlot(slot, descriptor, resourceBase, state->frameCount);
                 CreateSceneAnimationBoundObject(descriptor->kind, slot, 0);
                 return;
             }
         }
-        offset += sizeof(SceneAnimationSlot);
-        index++;
-        cursor += sizeof(SceneAnimationSlot);
-    } while (index < SCENE_PLAYLIST_SLOT_COUNT);
-
-    index = 0;
-    offset = offsetof(ScenePlaylistAnimationPrefixCandidate, slots);
-    cursor = (u8 *)state;
-    do {
-        scan = (ScenePlaylistAnimationPrefixCandidate *)cursor;
-        if (!scan->slots[0].active && scan->slots[0].kind >= 0 &&
-            scan->slots[0].inactiveFrames >= SCENE_ANIMATION_SLOT_REUSE_DELAY) {
+    }
+    for (index = 0; index < SCENE_PLAYLIST_SLOT_COUNT; index++) {
+        if (!((ScenePlaylistAnimationPrefixCandidate *)state)->slots[index].active &&
+            ((ScenePlaylistAnimationPrefixCandidate *)state)->slots[index].kind >= 0 &&
+            ((ScenePlaylistAnimationPrefixCandidate *)state)->slots[index].inactiveFrames >=
+                SCENE_ANIMATION_SLOT_REUSE_DELAY) {
             kind = descriptor->kind;
-            slot = (SceneAnimationSlot *)((u8 *)state + offset);
+            slot = &((ScenePlaylistAnimationPrefixCandidate *)state)->slots[index];
             SkipSceneAnimationSlotReuseCleanup(kind, slot, 1);
             InitializeSceneAnimationSlot(slot, descriptor, resourceBase, state->frameCount);
             CreateSceneAnimationBoundObject(descriptor->kind, slot, 1);
             return;
         }
-        offset += sizeof(SceneAnimationSlot);
-        index++;
-        cursor += sizeof(SceneAnimationSlot);
-    } while (index < SCENE_PLAYLIST_SLOT_COUNT);
-
-    index = 0;
-    offset = offsetof(ScenePlaylistAnimationPrefixCandidate, slots);
-    cursor = (u8 *)state;
-    do {
-        scan = (ScenePlaylistAnimationPrefixCandidate *)cursor;
-        if (!scan->slots[0].active && scan->slots[0].kind < 0) {
-            slot = (SceneAnimationSlot *)((u8 *)state + offset);
+    }
+    for (index = 0; index < SCENE_PLAYLIST_SLOT_COUNT; index++) {
+        if (!((ScenePlaylistAnimationPrefixCandidate *)state)->slots[index].active &&
+            ((ScenePlaylistAnimationPrefixCandidate *)state)->slots[index].kind < 0) {
+            slot = &((ScenePlaylistAnimationPrefixCandidate *)state)->slots[index];
             InitializeSceneAnimationSlot(slot, descriptor, resourceBase, state->frameCount);
             CreateSceneAnimationBoundObject(descriptor->kind, slot, 1);
             return;
         }
-        offset += sizeof(SceneAnimationSlot);
-        index++;
-        cursor += sizeof(SceneAnimationSlot);
-    } while (index < SCENE_PLAYLIST_SLOT_COUNT);
+    }
 }
