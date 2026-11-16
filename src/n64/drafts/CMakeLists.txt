@@ -317,7 +317,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   racerphysics.c
   racerspatialsound.c
   racerspatialparameters.c
-  racershadowupdate.c
   racerreset.c
   racertrianglecreate.c
   racerreposition.c

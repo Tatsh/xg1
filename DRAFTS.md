@@ -206,7 +206,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RepositionRacerAtNextFlaggedPathNode](src/n64/drafts/racerreposition.c)              | `0x800a695c` | 95.88%              | 1020           | 996            | No          |
 | [InitializeRacerRaceState](src/n64/drafts/racerreset.c)                               | `0x8004ee58` | 90.21%              | 1600           | 1576           | No          |
 | [RenderRacerProjectedShadow](src/n64/drafts/racershadow.c)                            | `0x800d4174` | 95.92%              | 2036           | 2016           | No          |
-| [UpdateRacerShadowTracking](src/n64/drafts/racershadowupdate.c)                       | `0x800d40f8` | 93.06%              | 124            | 124            | No          |
 | [CalculateRacerSpatialSoundParameters](src/n64/drafts/racerspatialparameters.c)       | `0x8005a5c0` | 51.77%              | 124            | 104            | No          |
 | [PlayRacerSpatialSoundWithParameters](src/n64/drafts/racerspatialsound.c)             | `0x8005a6a0` | 98.16%              | 196            | 196            | No          |
 | [CreateRacerTriangleParticlePool](src/n64/drafts/racertrianglecreate.c)               | `0x80100fa8` | 98.59%              | 396            | 396            | No          |

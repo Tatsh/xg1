@@ -92,7 +92,7 @@ s32 CreateRacerProjectedShadow(RacerPhysicsStateCandidate *racer);
  * @param previous Unused previous scene object in the update chain.
  * @ghidraAddress USA: 0x800d40f8
  */
-void UpdateRacerShadowTracking(RacerProjectedShadow *object, SceneObject *previous);
+void UpdateRacerShadowTracking(SceneObject *object, SceneObject *previous);
 
 /**
  * @stub

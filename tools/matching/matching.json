@@ -1654,6 +1654,9 @@
   "src/n64/racershadowcreate.c": {
     "CreateRacerProjectedShadow": "0x800d3ff0"
   },
+  "src/n64/racershadowupdate.c": {
+    "UpdateRacerShadowTracking": "0x800d40f8"
+  },
   "src/n64/racerspatialsound.c": {
     "PlayRacerSpatialSound": "0x8005a63c"
   },
