@@ -1476,6 +1476,9 @@
   "src/n64/pakcapacitybegin.c": {
     "BeginControllerPakCapacityCheck": "0x800710a4"
   },
+  "src/n64/pakdeletequeue.c": {
+    "QueueControllerPakFileDeletion": "0x80071820"
+  },
   "src/n64/pakdialogframe.c": {
     "DrawControllerPakDialogFrame": "0x80073374"
   },
@@ -1496,6 +1499,9 @@
   },
   "src/n64/paklist.c": {
     "ListControllerPakFiles": "0x800722f0"
+  },
+  "src/n64/paklistqueue.c": {
+    "QueueControllerPakFileListing": "0x80071770"
   },
   "src/n64/pakoperationui.c": {
     "UpdateControllerPakOperationUi": "0x80070954"

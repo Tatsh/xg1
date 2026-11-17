@@ -409,6 +409,8 @@ xg1_add_sn64_sources(xg1_n64
   scrollingdecorationcreate.c
   racestage.c
   menuquadtexture.c
+  paklistqueue.c
+  pakdeletequeue.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

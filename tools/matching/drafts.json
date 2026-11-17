@@ -604,11 +604,6 @@
     "function": "DeleteControllerPakFileWithPrompt",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/pakdeletequeue.c": {
-    "address": "0x80071820",
-    "function": "QueueControllerPakFileDeletion",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/pakdialoginit.c": {
     "address": "0x80073a0c",
     "function": "InitializeControllerPakDialogScreen",
@@ -638,11 +633,6 @@
     "address": "0x800748e4",
     "function": "HandleControllerPakFileRowEvent",
     "rodata_address": "0x8004c788"
-  },
-  "src/n64/drafts/paklistqueue.c": {
-    "address": "0x80071770",
-    "function": "QueueControllerPakFileListing",
-    "rodata_address": "0x8004b400"
   },
   "src/n64/drafts/pakpoll.c": {
     "address": "0x800721c0",
