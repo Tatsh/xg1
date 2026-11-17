@@ -33,6 +33,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(vectornormalize.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(trianglenormal.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(vectorlengthdouble.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(
     vectordouble.c
@@ -42,7 +43,7 @@ endif()
 
 add_subdirectory(drafts)
 
-xg1_add_sn64_sources(xg1_common affinepoint.c animationinit.c animationposition.c lzhufrebuild.c
+xg1_add_sn64_sources(xg1_common trianglenormal.c affinepoint.c animationinit.c animationposition.c lzhufrebuild.c
   floatapproach.c
   vectorcrossfallback.c
   vectorcross3.c

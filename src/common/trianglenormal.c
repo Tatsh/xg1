@@ -14,9 +14,13 @@ s32 ComputeShortTriangleUnitNormal(const s16 first[3],
     secondX = (f32)(third[0] - first[0]);
     secondY = (f32)(third[1] - first[1]);
     secondZ = (f32)(third[2] - first[2]);
-    if ((firstX == 0.0f && firstY == 0.0f && firstZ == 0.0f) ||
-        (secondX == 0.0f && secondY == 0.0f && secondZ == 0.0f) ||
-        (firstX == secondX && firstY == secondY && firstZ == secondZ)) {
+    if (firstX == 0.0f && firstY == 0.0f && firstZ == 0.0f) {
+        return 0;
+    }
+    if (secondX == 0.0f && secondY == 0.0f && secondZ == 0.0f) {
+        return 0;
+    }
+    if (firstX == secondX && firstY == secondY && firstZ == secondZ) {
         return 0;
     }
     normal[0] = firstY * secondZ - firstZ * secondY;
