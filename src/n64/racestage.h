@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_RACESTAGE_H
-#define XG1_N64_DRAFTS_RACESTAGE_H
+#ifndef XG1_N64_RACESTAGE_H
+#define XG1_N64_RACESTAGE_H
 
 #include "n64/drafts/raceconfiguration.h"
 #include "n64/drafts/resultsinit.h"

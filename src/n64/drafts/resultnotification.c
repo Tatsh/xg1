@@ -8,7 +8,7 @@ void RenderResultNotificationPresentation(void) {
     s32 characterIndex;
     s32 x;
     s32 y;
-    const u16 *text;
+    u16 *text;
     u16 *cursor;
     u16 *lineStart;
     SceneAnimationState *state = GetResourceHandlePointer(g_wResultPresentationStateHandle);

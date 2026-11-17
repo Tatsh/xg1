@@ -197,6 +197,12 @@
       "size": 8
     }
   },
+  "src/n64/racestage.c": {
+    ".rdata": {
+      "address": "0x8004c2d8",
+      "size": 40
+    }
+  },
   "src/n64/resultscascade.c": {
     ".rdata": {
       "address": "0x8009e6d8",

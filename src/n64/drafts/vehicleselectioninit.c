@@ -2,8 +2,8 @@
 
 #include "common/memory.h"
 #include "n64/drafts/raceinit.h"
-#include "n64/drafts/racestage.h"
 #include "n64/drafts/vehicleselectionupdate.h"
+#include "n64/racestage.h"
 #include "n64/selectionpanelrender.h"
 
 void InitializeVehicleSelectionScreen(void) {

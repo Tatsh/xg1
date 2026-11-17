@@ -202,7 +202,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [PlayRacerSpatialSoundWithParameters](src/n64/drafts/racerspatialsound.c)             | `0x8005a6a0` | 98.16%              | 196            | 196            | No          |
 | [CreateRacerTriangleParticlePool](src/n64/drafts/racertrianglecreate.c)               | `0x80100fa8` | 98.59%              | 396            | 396            | No          |
 | [EmitRacerTriangleParticle](src/n64/drafts/racertriangleemit.c)                       | `0x80101704` | 90.56%              | 432            | 444            | No          |
-| [AdvanceRaceModeStage](src/n64/drafts/racestage.c)                                    | `0x80068c7c` | 97.10%              | 1028           | 1028           | No          |
 | [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                              | `0x8006b1ac` | 92.20%              | 9848           | 9912           | No          |
 | [RunRaceSimulationWorkerThread](src/n64/drafts/raceworker.c)                          | `0x800524e8` | 92.68%              | 5108           | 5060           | No          |
 | [ApplyRadialRacerScreenFlash](src/n64/drafts/radialflash.c)                           | `0x800f485c` | 89.38%              | 352            | 352            | No          |
@@ -212,7 +211,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CompactMovableResourceHeap](src/n64/drafts/resourcecompact.c)                        | `0x80061470` | 92.21%              | 272            | 264            | No          |
 | [AllocateMovableResourceHandle](src/n64/drafts/resourcehandleallocate.c)              | `0x80061220` | 95.00%              | 248            | 240            | No          |
 | [LoadResourceWithMovableHandle](src/n64/drafts/resourcehandleload.c)                  | `0x8006171c` | 96.91%              | 324            | 328            | No          |
-| [RenderResultNotificationPresentation](src/n64/drafts/resultnotification.c)           | `0x800ee7fc` | 94.01%              | 1096           | 1112           | No          |
+| [RenderResultNotificationPresentation](src/n64/drafts/resultnotification.c)           | `0x800ee7fc` | 95.58%              | 1096           | 1104           | No          |
 | [DrawAnimatedResultsCell](src/n64/drafts/resultscell.c)                               | `0x800eb0e0` | 93.18%              | 2112           | 2072           | No          |
 | [InitializePostRaceResultsScreen](src/n64/drafts/resultsinit.c)                       | `0x800e87bc` | 95.76%              | 6188           | 6200           | No          |
 | [RenderRotatingResultsModelPreview](src/n64/drafts/resultsmodel.c)                    | `0x800eb970` | 99.74%              | 2476           | 2476           | No          |
@@ -257,7 +256,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderSpinningAreaBlast](src/n64/drafts/spinningblast.c)                             | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
 | [CreateSpinningAreaBlast](src/n64/drafts/spinningblastcreate.c)                       | `0x800b8d30` | 96.56%              | 308            | 308            | No          |
 | [UpdateSpinningAreaBlast](src/n64/drafts/spinningblastupdate.c)                       | `0x800b8e64` | 93.77%              | 992            | 980            | No          |
-| [CreateOrientedSpinningTrackEffect](src/n64/drafts/spinningeffectload.c)              | `0x80103e78` | 91.52%              | 420            | 412            | No          |
+| [CreateOrientedSpinningTrackEffect](src/n64/drafts/spinningeffectload.c)              | `0x80103e78` | 97.81%              | 420            | 412            | No          |
 | [FireRacerSpreadVolley](src/n64/drafts/spreadvolley.c)                                | `0x800c44b8` | 99.17%              | 504            | 500            | No          |
 | [RenderFormattedStyledText](src/n64/drafts/styledtext.c)                              | `0x80064404` | 92.24%              | 1764           | 1740           | No          |
 | [RenderSwayingTrackProp](src/n64/drafts/swayproprender.c)                             | `0x80103a6c` | 91.54%              | 1036           | 1020           | No          |

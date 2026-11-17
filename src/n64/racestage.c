@@ -1,4 +1,4 @@
-#include "n64/drafts/racestage.h"
+#include "n64/racestage.h"
 
 void AdvanceRaceModeStage(void) {
     s32 leftEntrants[RACE_STAGE_BRANCH_CAPACITY];
@@ -7,7 +7,7 @@ void AdvanceRaceModeStage(void) {
     s32 rightCount;
     s32 round;
     s32 controller;
-    const RaceProgressionStageCandidate *stages;
+    RaceProgressionStageCandidate *stages;
 
     switch ((u32)g_sLiveGameSave.selectedRaceMode) {
     case RACE_CONFIGURATION_SINGLE_RACE:

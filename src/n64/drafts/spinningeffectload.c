@@ -11,7 +11,7 @@ enum { SPINNING_EFFECT_RECORD_BYTES = 32, SPINNING_EFFECT_INITIAL_FLAGS = 3 };
 #define SPINNING_EFFECT_ANGLE_STEP_BIAS 5.0
 
 s32 CreateOrientedSpinningTrackEffect(const void *source) {
-    const RaceMarkerSceneRecordCandidate *record = source;
+    RaceMarkerSceneRecordCandidate *record = (RaceMarkerSceneRecordCandidate *)source;
     SpinningTrackEffect *object;
     f32 direction[3];
     f32 scale;

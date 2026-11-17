@@ -407,6 +407,7 @@ xg1_add_sn64_sources(xg1_n64
   spriteparticles.c
   animationslotrelease.c
   scrollingdecorationcreate.c
+  racestage.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

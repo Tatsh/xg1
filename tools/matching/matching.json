@@ -1694,6 +1694,9 @@
     "SelectRacerWeaponCode61": "0x800c6878",
     "SetRacerPendingWeapon": "0x800c6870"
   },
+  "src/n64/racestage.c": {
+    "AdvanceRaceModeStage": "0x80068c7c"
+  },
   "src/n64/rammain.s": {
     "ramMain": "0x8004b400"
   },
