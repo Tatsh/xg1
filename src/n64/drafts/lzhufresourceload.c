@@ -21,12 +21,12 @@ void *LoadLzhufResourceIntoHeap(u32 romAddress) {
     s32 decodedSize;
 
     current = g_pWorkHeapCursor;
-    next = current + LZHUF_RESOURCE_HEADER_DMA_BYTES;
-    if ((s32)(unsigned long)g_awRaceDepthBuffer < (s32)(unsigned long)next) {
+    if ((s32)(unsigned long)g_awRaceDepthBuffer <
+        (s32)(unsigned long)&current[LZHUF_RESOURCE_HEADER_DMA_BYTES]) {
         N64_DEBUG_BREAK();
         destination = 0;
     } else {
-        g_pWorkHeapCursor = next;
+        g_pWorkHeapCursor = &current[LZHUF_RESOURCE_HEADER_DMA_BYTES];
         destination = current;
     }
     osInvalDCache(destination, LZHUF_RESOURCE_HEADER_DMA_BYTES);

@@ -107,9 +107,9 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DecodeNextLzhufByte](src/n64/drafts/lzhufbyte.c)                                     | `0x80057f48` | 88.09%              | 1580           | 1592           | No          |
 | [DecodeLzhufStream](src/n64/drafts/lzhufdecode.c)                                     | `0x80057698` | 90.30%              | 1864           | 1864           | No          |
 | [InitializeLzhufByteStream](src/n64/drafts/lzhufinit.c)                               | `0x80057de0` | 79.94%              | 360            | 352            | No          |
-| [LoadLzhufResourceIntoHeap](src/n64/drafts/lzhufresourceload.c)                       | `0x8004d5cc` | 85.43%              | 328            | 308            | No          |
+| [LoadLzhufResourceIntoHeap](src/n64/drafts/lzhufresourceload.c)                       | `0x8004d5cc` | 88.17%              | 328            | 308            | No          |
 | [DecodeLzssStream](src/n64/drafts/lzssdecode.c)                                       | `0x80056fac` | 92.97%              | 888            | 892            | No          |
-| [LoadLzssResourceIntoHeap](src/n64/drafts/lzssresourceload.c)                         | `0x8004d484` | 85.43%              | 328            | 308            | No          |
+| [LoadLzssResourceIntoHeap](src/n64/drafts/lzssresourceload.c)                         | `0x8004d484` | 88.17%              | 328            | 308            | No          |
 | [ReadLzssStreamByte](src/n64/drafts/lzssstreambyte.c)                                 | `0x80056ba0` | 96.53%              | 380            | 380            | No          |
 | [InitializeProceduralMenuBackground](src/n64/drafts/menubackgroundinit.c)             | `0x800f0d74` | 96.05%              | 512            | 516            | No          |
 | [InitializeMenuSelectionCallbacks](src/n64/drafts/menuentryinit.c)                    | `0x8006f28c` | 86.54%              | 260            | 268            | No          |
@@ -242,7 +242,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateSoundEffectSlots](src/n64/drafts/soundeffectupdate.c)                          | `0x80059898` | 91.68%              | 1952           | 1956           | No          |
 | [SampleTrackSpatialVectorField](src/n64/drafts/spatialfield.c)                        | `0x800a28b4` | 96.30%              | 1396           | 1404           | No          |
 | [HandleSpatialSoundLifecycle](src/n64/drafts/spatialsoundlifecycle.c)                 | `0x8005a764` | 90.21%              | 388            | 376            | No          |
-| [UpdateRacerSpeedSiphonBeam](src/n64/drafts/speedsiphon.c)                            | `0x800fd950` | 92.26%              | 1640           | 1648           | No          |
+| [UpdateRacerSpeedSiphonBeam](src/n64/drafts/speedsiphon.c)                            | `0x800fd950` | 93.50%              | 1640           | 1636           | No          |
 | [RenderRacerSpeedSiphonBeam](src/n64/drafts/speedsiphonrender.c)                      | `0x800fdfb8` | 99.78%              | 1116           | 1116           | No          |
 | [RenderSpinningAreaBlast](src/n64/drafts/spinningblast.c)                             | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
 | [CreateSpinningAreaBlast](src/n64/drafts/spinningblastcreate.c)                       | `0x800b8d30` | 96.56%              | 308            | 308            | No          |

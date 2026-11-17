@@ -40,13 +40,13 @@ void UpdateRacerSpeedSiphonBeam(RacerSpeedSiphonBeamPrefix *beam, void *previous
     gravity[2] = racer->gravity.acceleration[2];
     nearestIndex = SPEED_SIPHON_NO_TARGET;
     for (index = 0; index < g_nCollisionRacerLimit; index++) {
-        target = &g_adRacerPhysicsStates[index];
-        if (target == beam->racer || target->transparency) {
+        if (&g_adRacerPhysicsStates[index] == beam->racer ||
+            g_adRacerPhysicsStates[index].transparency) {
             continue;
         }
-        direction[0] = target->position[0] - racer->position[0];
-        direction[1] = target->position[1] - racer->position[1];
-        direction[2] = target->position[2] - racer->position[2];
+        direction[0] = g_adRacerPhysicsStates[index].position[0] - racer->position[0];
+        direction[1] = g_adRacerPhysicsStates[index].position[1] - racer->position[1];
+        direction[2] = g_adRacerPhysicsStates[index].position[2] - racer->position[2];
         distance = __builtin_sqrtf(direction[0] * direction[0] + direction[1] * direction[1] +
                                    direction[2] * direction[2]);
         if (distance < nearestDistance && (f64)distance > 0.0) {
