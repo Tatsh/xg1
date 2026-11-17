@@ -105,7 +105,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RelocateLevelPointers](src/n64/drafts/levelrelocate.c)                               | `0x8004f498` | 91.54%              | 920            | 932            | No          |
 | [LoadLevelResources](src/n64/drafts/levelresources.c)                                 | `0x8004f954` | 91.91%              | 8272           | 8208           | No          |
 | [DrawAnimatedLocalizedTextBanner](src/n64/drafts/localizedbanner.c)                   | `0x80060be4` | 99.70%              | 672            | 672            | No          |
-| [UpdateAnimatedLocalizedTextBanner](src/n64/drafts/localizedbannerupdate.c)           | `0x80060b24` | 95.00%              | 192            | 184            | No          |
 | [DecodeNextLzhufByte](src/n64/drafts/lzhufbyte.c)                                     | `0x80057f48` | 88.09%              | 1580           | 1592           | No          |
 | [DecodeLzhufStream](src/n64/drafts/lzhufdecode.c)                                     | `0x80057698` | 90.30%              | 1864           | 1864           | No          |
 | [InitializeLzhufByteStream](src/n64/drafts/lzhufinit.c)                               | `0x80057de0` | 79.94%              | 360            | 352            | No          |

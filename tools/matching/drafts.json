@@ -439,11 +439,6 @@
     "function": "DrawAnimatedLocalizedTextBanner",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/localizedbannerupdate.c": {
-    "address": "0x80060b24",
-    "function": "UpdateAnimatedLocalizedTextBanner",
-    "rodata_address": "0x8004c018"
-  },
   "src/n64/drafts/lzhufbyte.c": {
     "address": "0x80057f48",
     "function": "DecodeNextLzhufByte",

@@ -32,17 +32,6 @@ s32 IsFrontendScreenClosing(void *descriptor) {
     return 0;
 }
 
-void RequestMenuScreenClose(void *descriptor) {
-    u32 index;
-
-    for (index = 0; index < (u32)g_nMenuScreenCount; index++) {
-        if (g_adFrontendScreenLayers[index].descriptor == descriptor) {
-            g_adFrontendScreenLayers[index].flags |= MENU_SCREEN_CLOSE_REQUESTED;
-            g_adFrontendScreenLayers[index].updateFrameCount = MENU_SCREEN_CLOSE_DELAY_FRAMES;
-        }
-    }
-}
-
 void FocusMenuScreen(void *descriptor) {
     u32 index;
 
@@ -62,13 +51,6 @@ void InitializeMenuFadeTransition(void) {
     g_nFrontendTransitionPhase = 0;
     g_nFrontendTransitionOpacity = 0;
     g_qwFrontendWipeRandomSeed = randomState;
-}
-
-void *GetCurrentMenuScreen(void) {
-    if (g_nExecutingFrontendScreenLayerIndex >= 0) {
-        return g_adFrontendScreenLayers[g_nExecutingFrontendScreenLayerIndex].descriptor;
-    }
-    return 0;
 }
 
 void *GetFocusedMenuScreen(void) {

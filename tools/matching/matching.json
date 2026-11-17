@@ -1274,6 +1274,9 @@
   "src/n64/localizedbannerstart.c": {
     "StartAnimatedLocalizedTextBanner": "0x80060a48"
   },
+  "src/n64/localizedbannerupdate.c": {
+    "UpdateAnimatedLocalizedTextBanner": "0x80060b24"
+  },
   "src/n64/locked_mode_password.c": {
     "HandleLockedRaceModePasswordResult": "0x800df650"
   },
@@ -1313,13 +1316,11 @@
   "src/n64/menu.c": {
     "AdvanceMenuScreenCloseCountdowns": "0x8005f0a4",
     "FocusMenuScreen": "0x8005e6f4",
-    "GetCurrentMenuScreen": "0x8005e8dc",
     "GetFocusedMenuScreen": "0x8005e910",
     "GetMenuLocalizationIdentifier": "0x8005d830",
     "GetMenuScreenCount": "0x8005e80c",
     "InitializeMenuFadeTransition": "0x8005f114",
     "IsFrontendScreenClosing": "0x8005e7a4",
-    "RequestMenuScreenClose": "0x8005e690",
     "SetMenuTransitionParameters": "0x8005f9f4"
   },
   "src/n64/menubackground.c": {
@@ -1375,6 +1376,12 @@
   },
   "src/n64/menusceneinit.c": {
     "InitializeMenuSceneState": "0x8005ba30"
+  },
+  "src/n64/menuscreenclose.c": {
+    "RequestMenuScreenClose": "0x8005e690"
+  },
+  "src/n64/menuscreencurrent.c": {
+    "GetCurrentMenuScreen": "0x8005e8dc"
   },
   "src/n64/menuscreenpresent.c": {
     "IsMenuScreenPresent": "0x8005e754"
