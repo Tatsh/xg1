@@ -204,6 +204,12 @@ MIPS linker, and compares all original function bytes. A byte difference, an unk
 an unresolved symbol, or a function crossing the original boundary fails the check.
 Reports go under `.wiswa-ci/matching/`.
 
+The checker also measures every routine in a draft source. Original compilation-unit boundaries
+are unknown, so such a routine counts when its own bytes equal the original at its original
+address. Its compiled extent must equal the original size. Calls to other procedures of the same
+draft resolve to their original addresses, and the unit's constants are placed at its recorded
+read-only address. Totals report these routines separately from routines in exact sources.
+
 Private IDO procedures use compiler ECOFF records from the original CMake object. Their manifest
 must describe every procedure and preserve the compilation unit's original layout. Verification
 checks complete instruction coverage, linked symbol addresses, and every original function byte.
