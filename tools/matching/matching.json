@@ -1362,6 +1362,9 @@
   "src/n64/menuquadbatch.c": {
     "FlushMenuQuadBatch": "0x8005d12c"
   },
+  "src/n64/menuquadtexture.c": {
+    "SetMenuQuadTexture": "0x8005c7b0"
+  },
   "src/n64/menuresources.c": {
     "InitializeMenuResources": "0x8005bbd0"
   },
