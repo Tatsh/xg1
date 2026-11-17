@@ -264,7 +264,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderTournamentRosterScreen](src/n64/drafts/tournamentrosterrender.c)               | `0x800f2dcc` | 92.66%              | 1472           | 1484           | No          |
 | [HandleTrackCategoryMenuItem](src/n64/drafts/trackcategory.c)                         | `0x800e1654` | 92.71%              | 1448           | 1452           | No          |
 | [TraverseTrackCollisionGeometry](src/n64/drafts/trackcollisiongeometry.c)             | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
-| [CreateIntermittentTrackFlash](src/n64/drafts/trackflashcreate.c)                     | `0x80100920` | 87.71%              | 332            | 332            | No          |
 | [InterpolateTrackFogAtCamera](src/n64/drafts/trackfog.c)                              | `0x800a2244` | 99.93%              | 1092           | 1092           | No          |
 | [IntegrateRacerTrackConstrainedMotion](src/n64/drafts/trackmotion.c)                  | `0x800ac38c` | 99.83%              | 2060           | 2060           | No          |
 | [LoadTrackTwelveParticleEmitter](src/n64/drafts/trackparticleload.c)                  | `0x80101d70` | 94.21%              | 560            | 560            | No          |

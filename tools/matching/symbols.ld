@@ -1309,3 +1309,4 @@ PROVIDE(g_apfnTransientInterfaceMessageCallbacks = 0x800961e8);
 PROVIDE(g_apfnFrontendTransitionCallbacks = 0x800961ac);
 PROVIDE(g_pFrontendTransitionTargetScreen = 0x8015c88c);
 PROVIDE(g_pFrontendTransitionScreenFactory = 0x8015c890);
+PROVIDE(g_nTrackFlashCreationSequence = 0x8010e1d0);

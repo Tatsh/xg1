@@ -959,7 +959,6 @@ PROVIDE(RenderTrackPortalEndpoint = 0x800d6870);
 PROVIDE(g_dTrackPortalWidthScale = 0x8009ddd0);
 PROVIDE(g_dTrackPortalDestinationWidthScale = 0x8009ddd8);
 PROVIDE(g_flTrackPortalInitialOpeningWeight = 0x8009dde0);
-PROVIDE(g_nTrackFlashCreationSequence = 0x8010e1d0);
 PROVIDE(osPfsInitPak = 0x8008eac0);
 PROVIDE(osPfsRepairId = 0x8008f790);
 PROVIDE(VerifyControllerPakFileReadWrite = 0x80071928);

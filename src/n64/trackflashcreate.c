@@ -15,6 +15,7 @@ s32 CreateIntermittentTrackFlash(const RaceMarkerSceneRecordCandidate *record) {
     TrackPathProbeCandidate probe;
     f32 up[3];
     u32 flags;
+    RaceMarkerSceneRecordCandidate *source = (RaceMarkerSceneRecordCandidate *)record;
 
     if (g_nRaceLocalPlayerCount >= TRACK_FLASH_CREATE_PLAYER_LIMIT) {
         return TRACK_FLASH_RECORD_BYTES;
@@ -29,9 +30,9 @@ s32 CreateIntermittentTrackFlash(const RaceMarkerSceneRecordCandidate *record) {
     object->scene.update = (SceneObjectUpdate *)UpdateIntermittentTrackFlash;
     object->scene.render = (SceneObjectRender *)RenderIntermittentTrackFlash;
     object->flags = flags | VISIBLE_SCENE_DEFERRED | VISIBLE_SCENE_IGNORE_CULLING;
-    object->position[0] = (f32)record->position.values[0];
-    object->position[1] = (f32)record->position.values[1];
-    object->position[2] = (f32)record->position.values[2];
+    object->position[0] = (f32)source->position.values[0];
+    object->position[1] = (f32)source->position.values[1];
+    object->position[2] = (f32)source->position.values[2];
     probe.nodeIndices[0] =
         FindClosestTrackPathNode(object->position[0], object->position[1], object->position[2]);
     probe.nodeIndices[1] = PATH_PROBE_MISSING_NODE;

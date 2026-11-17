@@ -2033,6 +2033,9 @@
   "src/n64/tournamentrosterrelease.c": {
     "ReleaseTournamentRosterScreen": "0x800f26e8"
   },
+  "src/n64/trackflashcreate.c": {
+    "CreateIntermittentTrackFlash": "0x80100920"
+  },
   "src/n64/trackflashrender.c": {
     "RenderIntermittentTrackFlash": "0x80100c4c"
   },
