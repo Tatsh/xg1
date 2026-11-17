@@ -90,14 +90,14 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
     }
     if (g_nRacerMovementMode == 0) {
         if (input->buttons & mapping->speedControlMask) {
-            speedChange = g_flInputSpeedTarget - racer->forwardSpeed;
+            speedChange = INPUT_SPEED_TARGET - racer->forwardSpeed;
             if (speedChange < 0) {
                 speedChange = 0;
             }
-            if (speedChange > g_flInputSpeedRiseLimit) {
-                speedChange = g_flInputSpeedRiseLimit;
+            if (speedChange > INPUT_SPEED_RISE_LIMIT) {
+                speedChange = INPUT_SPEED_RISE_LIMIT;
             } else {
-                speedChange = (f32)((f64)speedChange * g_dInputSpeedRiseFactor);
+                speedChange = (f32)((f64)speedChange * INPUT_SPEED_RISE_FACTOR);
             }
             racer->forwardSpeed += speedChange;
         } else {
@@ -105,10 +105,10 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             if (speedChange < 0) {
                 speedChange = 0;
             }
-            if (speedChange > g_flInputSpeedFallLimit) {
-                speedChange = g_flInputSpeedFallLimit;
+            if (speedChange > INPUT_SPEED_FALL_LIMIT) {
+                speedChange = INPUT_SPEED_FALL_LIMIT;
             } else {
-                speedChange = (f32)((f64)speedChange * g_dInputSpeedFallFactor);
+                speedChange = (f32)((f64)speedChange * INPUT_SPEED_FALL_FACTOR);
             }
             racer->forwardSpeed -= speedChange;
         }
@@ -118,19 +118,19 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             if (racer->controlMode == 1) {
                 racer->forwardSpeed = (s16)GenerateBoundedGameRandom(70) + 50;
             }
-            if (racer->forwardSpeed < g_flInitialVelocitySpeedLimit) {
+            if (racer->forwardSpeed < INITIAL_VELOCITY_SPEED_LIMIT) {
                 racer->velocity[0] =
-                    racer->forwardDirection[0] * racer->forwardSpeed * g_flInitialVelocityScale;
+                    racer->forwardDirection[0] * racer->forwardSpeed * INITIAL_VELOCITY_SCALE;
                 racer->velocity[1] =
-                    racer->forwardDirection[1] * racer->forwardSpeed * g_flInitialVelocityScale;
+                    racer->forwardDirection[1] * racer->forwardSpeed * INITIAL_VELOCITY_SCALE;
                 racer->velocity[2] =
-                    racer->forwardDirection[2] * racer->forwardSpeed * g_flInitialVelocityScale;
+                    racer->forwardDirection[2] * racer->forwardSpeed * INITIAL_VELOCITY_SCALE;
                 racer->previousVelocity[0] =
-                    racer->forwardDirection[0] * racer->forwardSpeed * g_flInitialVelocityScale;
+                    racer->forwardDirection[0] * racer->forwardSpeed * INITIAL_VELOCITY_SCALE;
                 racer->previousVelocity[1] =
-                    racer->forwardDirection[1] * racer->forwardSpeed * g_flInitialVelocityScale;
+                    racer->forwardDirection[1] * racer->forwardSpeed * INITIAL_VELOCITY_SCALE;
                 racer->previousVelocity[2] =
-                    racer->forwardDirection[2] * racer->forwardSpeed * g_flInitialVelocityScale;
+                    racer->forwardDirection[2] * racer->forwardSpeed * INITIAL_VELOCITY_SCALE;
             }
         }
         racer->velocityInitialized = 1;
@@ -166,19 +166,19 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             racer->position[2] += racer->finishDriftDirection[2] * racer->finishDriftSpeed;
             racer->finishDriftDirection[0] =
                 (f32)((f64)racer->finishDriftDirection[0] -
-                      (f64)racer->finishTurnAxis[0] * g_dFinishDirectionTurnFactor);
+                      (f64)racer->finishTurnAxis[0] * FINISH_DIRECTION_TURN_FACTOR);
             racer->finishDriftDirection[1] =
                 (f32)((f64)racer->finishDriftDirection[1] -
-                      (f64)racer->finishTurnAxis[1] * g_dFinishDirectionTurnFactor);
+                      (f64)racer->finishTurnAxis[1] * FINISH_DIRECTION_TURN_FACTOR);
             racer->finishDriftDirection[2] =
                 (f32)((f64)racer->finishDriftDirection[2] -
-                      (f64)racer->finishTurnAxis[2] * g_dFinishDirectionTurnFactor);
+                      (f64)racer->finishTurnAxis[2] * FINISH_DIRECTION_TURN_FACTOR);
             NormalizeVectorComponentsUnchecked(&racer->finishDriftDirection[0],
                                                &racer->finishDriftDirection[1],
                                                &racer->finishDriftDirection[2]);
-            racer->finishDriftSpeed = (f32)((f64)racer->finishDriftSpeed +
-                                            (f64)(g_flFinishDriftTarget - racer->finishDriftSpeed) *
-                                                g_dFinishDriftResponse);
+            racer->finishDriftSpeed =
+                (f32)((f64)racer->finishDriftSpeed +
+                      (f64)(FINISH_DRIFT_TARGET - racer->finishDriftSpeed) * FINISH_DRIFT_RESPONSE);
             --racer->finishDriftFrames;
         }
         racer->finishMovementFlag = 1;
@@ -277,7 +277,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             }
             racer->lapCrossingBalance = 0;
             racer->lastLapStartTick = g_nSimulationTick;
-            racer->weaponEnergy = g_flLapWeaponEnergyReset;
+            racer->weaponEnergy = LAP_WEAPON_ENERGY_RESET;
         }
     }
     memcpy(racer->gravity.acceleration, currentUp, sizeof(f32) * 3);
@@ -294,20 +294,20 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
     pressedButtons = (input->buttons ^ previousButtons) & input->buttons;
     if (racer->steeringDisruption != 0) {
         steering *=
-            g_flSteeringDisruptionBase -
-            (racer->steeringDisruption + racer->steeringDisruption) * g_flSteeringDisruptionScale;
+            STEERING_DISRUPTION_BASE -
+            (racer->steeringDisruption + racer->steeringDisruption) * STEERING_DISRUPTION_SCALE;
         steering += (s16)GenerateBoundedGameRandom(100) - 50;
     }
-    if (steering < g_flSteeringMinimum) {
-        steering = g_flSteeringMinimum;
+    if (steering < STEERING_MINIMUM) {
+        steering = STEERING_MINIMUM;
     }
-    if (steering > g_flSteeringMaximum) {
-        steering = g_flSteeringMaximum;
+    if (steering > STEERING_MAXIMUM) {
+        steering = STEERING_MAXIMUM;
     }
-    steering *= g_flSteeringNormalizationScale;
+    steering *= STEERING_NORMALIZATION_SCALE;
     if (racer->controlMode == 0) {
-        steering = (f32)((f64)(steering * steering * steering) * g_dSteeringCurveWeight +
-                         (f64)steering * g_dSteeringCurveWeight);
+        steering = (f32)((f64)(steering * steering * steering) * STEERING_CURVE_WEIGHT +
+                         (f64)steering * STEERING_CURVE_WEIGHT);
     }
     if (racer->inputEffectFrames) {
         --racer->inputEffectFrames;
@@ -338,7 +338,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
     racer->chassisEndpoints[0][0] += racer->velocity[0];
     racer->chassisEndpoints[0][1] += racer->velocity[1];
     racer->chassisEndpoints[0][2] += racer->velocity[2];
-    proximityFactor = g_flRacerProximityBase;
+    proximityFactor = RACER_PROXIMITY_BASE;
     for (i = racerIndex + 1; i < g_nCollisionRacerLimit; ++i) {
         other = &g_adRacerPhysicsStates[i];
         if (other == racer) {
@@ -350,8 +350,8 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         separationLength =
             __builtin_sqrtf(direction[0] * direction[0] + direction[1] * direction[1] +
                             direction[2] * direction[2]);
-        contactDistance = (f32)((f64)racer->collisionExtent * g_dRacerCollisionExtentScale +
-                                (f64)other->collisionExtent * g_dRacerCollisionExtentScale);
+        contactDistance = (f32)((f64)racer->collisionExtent * RACER_COLLISION_EXTENT_SCALE +
+                                (f64)other->collisionExtent * RACER_COLLISION_EXTENT_SCALE);
         if (separationLength < contactDistance) {
             if (!other->finishMovementFlag && !racer->finishMovementFlag && separationLength > 0) {
                 direction[0] /= separationLength;
@@ -385,30 +385,30 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                 other->velocity[0] =
                     (f32)((f64)other->velocity[0] -
                           (f64)(racer->chassisEndpoints[0][0] - auxiliary[0]) *
-                              (g_dCollisionWeightComplement - (f64)collisionWeight));
+                              (COLLISION_WEIGHT_COMPLEMENT_DOUBLE - (f64)collisionWeight));
                 other->velocity[1] =
                     (f32)((f64)other->velocity[1] -
                           (f64)(racer->chassisEndpoints[0][1] - auxiliary[1]) *
-                              (g_dCollisionWeightComplement - (f64)collisionWeight));
+                              (COLLISION_WEIGHT_COMPLEMENT_DOUBLE - (f64)collisionWeight));
                 other->velocity[2] =
                     (f32)((f64)other->velocity[2] -
                           (f64)(racer->chassisEndpoints[0][2] - auxiliary[2]) *
-                              (g_dCollisionWeightComplement - (f64)collisionWeight));
+                              (COLLISION_WEIGHT_COMPLEMENT_DOUBLE - (f64)collisionWeight));
                 other->previousVelocity[0] =
                     (f32)((f64)other->previousVelocity[0] -
                           (f64)(racer->chassisEndpoints[0][0] - auxiliary[0]) *
-                              (g_dCollisionWeightComplement - (f64)collisionWeight));
+                              (COLLISION_WEIGHT_COMPLEMENT_DOUBLE - (f64)collisionWeight));
                 other->previousVelocity[1] =
                     (f32)((f64)other->previousVelocity[1] -
                           (f64)(racer->chassisEndpoints[0][1] - auxiliary[1]) *
-                              (g_dCollisionWeightComplement - (f64)collisionWeight));
+                              (COLLISION_WEIGHT_COMPLEMENT_DOUBLE - (f64)collisionWeight));
                 other->previousVelocity[2] =
                     (f32)((f64)other->previousVelocity[2] -
                           (f64)(racer->chassisEndpoints[0][2] - auxiliary[2]) *
-                              (g_dCollisionWeightComplement - (f64)collisionWeight));
+                              (COLLISION_WEIGHT_COMPLEMENT_DOUBLE - (f64)collisionWeight));
                 other->inputEffectFrames =
                     (s32)(collisionWeight * RACER_COLLISION_INPUT_EFFECT_FRAMES);
-                racer->inputEffectFrames = (s32)((g_flCollisionWeightComplement - collisionWeight) *
+                racer->inputEffectFrames = (s32)((COLLISION_WEIGHT_COMPLEMENT - collisionWeight) *
                                                  RACER_COLLISION_INPUT_EFFECT_FRAMES);
                 response[0] = -direction[0];
                 response[1] = -direction[1];
@@ -418,14 +418,14 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                 if (racer->lastRateLimitedSoundTick <
                     g_nSimulationTick - RACER_COLLISION_SOUND_INTERVAL) {
                     volume = (contactDistance - separationLength) * RACER_COLLISION_SOUND_SCALE;
-                    if (!(volume <= g_flCollisionSoundLimitTest)) {
-                        volume = g_flCollisionSoundLimitValue;
+                    if (!(volume <= COLLISION_SOUND_LIMIT_TEST)) {
+                        volume = COLLISION_SOUND_LIMIT_VALUE;
                     }
                     soundVolume = 0;
                     if (!(volume <= 0)) {
                         volume = (contactDistance - separationLength) * RACER_COLLISION_SOUND_SCALE;
-                        if (!(volume <= g_flCollisionSoundClampTest)) {
-                            volume = g_flCollisionSoundClampValue;
+                        if (!(volume <= COLLISION_SOUND_CLAMP_TEST)) {
+                            volume = COLLISION_SOUND_CLAMP_VALUE;
                         }
                         soundVolume = (s32)volume;
                     }
@@ -446,7 +446,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             if (proximity > 0) {
                 proximity = 0;
             }
-            proximity = (proximity / separationLength) * g_flRacerProximityScale;
+            proximity = (proximity / separationLength) * RACER_PROXIMITY_SCALE;
             proximityFactor -= proximity;
         }
     }
@@ -462,7 +462,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             proximityFactor =
                 (f32)((f64)proximityFactor + (f64)(f32)(progressGap - RACER_GAP_RESPONSE_START) *
                                                  ((f64)g_pRacerNeighborResponse->distanceResponse *
-                                                  g_dRacerGapResponseScale));
+                                                  RACER_GAP_RESPONSE_SCALE));
         }
         if (other->controlMode == 0 && progressGap < RACER_NEIGHBOR_RESPONSE_RANGE) {
             otherSpeed = __builtin_sqrtf(other->velocity[0] * other->velocity[0] +
@@ -471,7 +471,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             currentSpeed = __builtin_sqrtf(racer->velocity[0] * racer->velocity[0] +
                                            racer->velocity[1] * racer->velocity[1] +
                                            racer->velocity[2] * racer->velocity[2]);
-            if (currentSpeed < otherSpeed + g_flFasterNeighborSpeedMargin) {
+            if (currentSpeed < otherSpeed + FASTER_NEIGHBOR_SPEED_MARGIN) {
                 proximityFactor += g_pRacerNeighborResponse->fasterNeighborResponse;
             }
         }
@@ -490,8 +490,8 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             otherSpeed = __builtin_sqrtf(other->velocity[0] * other->velocity[0] +
                                          other->velocity[1] * other->velocity[1] +
                                          other->velocity[2] * other->velocity[2]);
-            if (otherSpeed - g_flSlowerNeighborSpeedMargin <
-                currentSpeed - g_flSlowerNeighborSpeedMargin) {
+            if (otherSpeed - SLOWER_NEIGHBOR_SPEED_MARGIN <
+                currentSpeed - SLOWER_NEIGHBOR_SPEED_MARGIN) {
                 proximityFactor -= g_pRacerNeighborResponse->slowerNeighborResponse;
             }
         }
@@ -510,13 +510,13 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         NormalizeVectorComponentsUnchecked(&auxiliary[0], &auxiliary[1], &auxiliary[2]);
         chassisProjection = DotProduct3(direction, auxiliary);
         alignmentCorrection = 0;
-        if ((f64)chassisProjection < (f64)chassisLength * g_dChassisAlignmentMinimum) {
+        if ((f64)chassisProjection < (f64)chassisLength * CHASSIS_ALIGNMENT_MINIMUM) {
             alignmentCorrection = (f32)((f64)chassisProjection +
-                                        (f64)chassisLength * g_dChassisAlignmentLowerCorrection);
+                                        (f64)chassisLength * CHASSIS_ALIGNMENT_LOWER_CORRECTION);
         }
-        if ((f64)chassisLength * g_dChassisAlignmentMaximum < (f64)chassisProjection) {
+        if ((f64)chassisLength * CHASSIS_ALIGNMENT_MAXIMUM < (f64)chassisProjection) {
             alignmentCorrection =
-                (f32)((f64)chassisProjection - (f64)chassisLength * g_dChassisAlignmentMaximum);
+                (f32)((f64)chassisProjection - (f64)chassisLength * CHASSIS_ALIGNMENT_MAXIMUM);
         }
         racer->chassisEndpoints[0][0] -= auxiliary[0] * alignmentCorrection;
         racer->chassisEndpoints[0][1] -= auxiliary[1] * alignmentCorrection;
@@ -574,50 +574,50 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                 racer->previousVelocity[0] =
                     (f32)((f64)racer->previousVelocity[0] +
                           ((f64)(racer->chassisEndpoints[1][0] - rearPreviousPosition[0]) *
-                               g_dRearMovementHeldResponse -
+                               REAR_MOVEMENT_HELD_RESPONSE -
                            (f64)racer->previousVelocity[0]));
                 racer->previousVelocity[1] =
                     (f32)((f64)racer->previousVelocity[1] +
                           ((f64)(racer->chassisEndpoints[1][1] - rearPreviousPosition[1]) *
-                               g_dRearMovementHeldResponse -
+                               REAR_MOVEMENT_HELD_RESPONSE -
                            (f64)racer->previousVelocity[1]));
                 racer->previousVelocity[2] =
                     (f32)((f64)racer->previousVelocity[2] +
                           ((f64)(racer->chassisEndpoints[1][2] - rearPreviousPosition[2]) *
-                               g_dRearMovementHeldResponse -
+                               REAR_MOVEMENT_HELD_RESPONSE -
                            (f64)racer->previousVelocity[2]));
             } else {
                 racer->previousVelocity[0] =
                     (f32)((f64)racer->previousVelocity[0] +
                           ((f64)(racer->chassisEndpoints[1][0] - rearPreviousPosition[0]) *
-                               g_dRearMovementAlternateResponse -
+                               REAR_MOVEMENT_ALTERNATE_RESPONSE -
                            (f64)racer->previousVelocity[0]));
                 racer->previousVelocity[1] =
                     (f32)((f64)racer->previousVelocity[1] +
                           ((f64)(racer->chassisEndpoints[1][1] - rearPreviousPosition[1]) *
-                               g_dRearMovementAlternateResponse -
+                               REAR_MOVEMENT_ALTERNATE_RESPONSE -
                            (f64)racer->previousVelocity[1]));
                 racer->previousVelocity[2] =
                     (f32)((f64)racer->previousVelocity[2] +
                           ((f64)(racer->chassisEndpoints[1][2] - rearPreviousPosition[2]) *
-                               g_dRearMovementAlternateResponse -
+                               REAR_MOVEMENT_ALTERNATE_RESPONSE -
                            (f64)racer->previousVelocity[2]));
             }
         } else {
             racer->previousVelocity[0] =
                 (f32)((f64)racer->previousVelocity[0] +
                       ((f64)(racer->chassisEndpoints[1][0] - rearPreviousPosition[0]) *
-                           g_dRearMovementDefaultResponse -
+                           REAR_MOVEMENT_DEFAULT_RESPONSE -
                        (f64)racer->previousVelocity[0]));
             racer->previousVelocity[1] =
                 (f32)((f64)racer->previousVelocity[1] +
                       ((f64)(racer->chassisEndpoints[1][1] - rearPreviousPosition[1]) *
-                           g_dRearMovementDefaultResponse -
+                           REAR_MOVEMENT_DEFAULT_RESPONSE -
                        (f64)racer->previousVelocity[1]));
             racer->previousVelocity[2] =
                 (f32)((f64)racer->previousVelocity[2] +
                       ((f64)(racer->chassisEndpoints[1][2] - rearPreviousPosition[2]) *
-                           g_dRearMovementDefaultResponse -
+                           REAR_MOVEMENT_DEFAULT_RESPONSE -
                        (f64)racer->previousVelocity[2]));
         }
     } else {
@@ -639,7 +639,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         response[2] = response[2] - racer->chassisEndpoints[1][2];
         correctionLength = __builtin_sqrtf(response[0] * response[0] + response[1] * response[1] +
                                            response[2] * response[2]);
-        if (racer->collisionExtent * g_flRearProbeCorrectionLimitScale < correctionLength) {
+        if (racer->collisionExtent * REAR_PROBE_CORRECTION_LIMIT_SCALE < correctionLength) {
             racer->chassisEndpoints[1][0] =
                 racer->chassisEndpoints[0][0] -
                 racer->trackProbe.path.sampleDirections[racer->trackProbe.path.activeSample][0] *
@@ -677,20 +677,20 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         memcpy(response, racer->chassisEndpoints[0], sizeof(f32) * 3);
         memcpy(auxiliary, racer->chassisEndpoints[1], sizeof(f32) * 3);
         QueryCurrentTrackTwoSidedCrossings(response, auxiliary, direction);
-        racer->velocity[0] += direction[0] * g_flTrackCrossingVelocityScale;
-        racer->velocity[1] += direction[1] * g_flTrackCrossingVelocityScale;
-        racer->velocity[2] += direction[2] * g_flTrackCrossingVelocityScale;
-        racer->previousVelocity[0] += direction[0] * g_flTrackCrossingVelocityScale;
-        racer->previousVelocity[1] += direction[1] * g_flTrackCrossingVelocityScale;
-        racer->previousVelocity[2] += direction[2] * g_flTrackCrossingVelocityScale;
+        racer->velocity[0] += direction[0] * TRACK_CROSSING_VELOCITY_SCALE;
+        racer->velocity[1] += direction[1] * TRACK_CROSSING_VELOCITY_SCALE;
+        racer->velocity[2] += direction[2] * TRACK_CROSSING_VELOCITY_SCALE;
+        racer->previousVelocity[0] += direction[0] * TRACK_CROSSING_VELOCITY_SCALE;
+        racer->previousVelocity[1] += direction[1] * TRACK_CROSSING_VELOCITY_SCALE;
+        racer->previousVelocity[2] += direction[2] * TRACK_CROSSING_VELOCITY_SCALE;
     }
     directionResponse = (velocityLength + racer->vehicleParameters->directionResponseSpeedOffset) /
                         racer->vehicleParameters->directionResponseSpeedDivisor;
-    if ((f64)directionResponse > g_dDirectionResponseMaximumTest) {
-        directionResponse = g_flDirectionResponseMaximum;
+    if ((f64)directionResponse > DIRECTION_RESPONSE_MAXIMUM_TEST) {
+        directionResponse = DIRECTION_RESPONSE_MAXIMUM;
     }
-    if ((f64)directionResponse < g_dDirectionResponseMinimumTest) {
-        directionResponse = g_flDirectionResponseMinimum;
+    if ((f64)directionResponse < DIRECTION_RESPONSE_MINIMUM_TEST) {
+        directionResponse = DIRECTION_RESPONSE_MINIMUM;
     }
     direction[0] = racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0];
     direction[1] = racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1];
@@ -702,9 +702,9 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
     NormalizeVectorComponentsUnchecked(
         &racer->forwardDirection[0], &racer->forwardDirection[1], &racer->forwardDirection[2]);
     if ((pressedButtons & mapping->boostButtonMask) && racer->availableBoostCharges &&
-        (f64)racer->boostStrength < g_dBoostActivationStrengthLimit) {
+        (f64)racer->boostStrength < BOOST_ACTIVATION_STRENGTH_LIMIT) {
         racer->boostStrength =
-            (f32)((f64)racer->boostStrength + g_dBoostActivationStrengthIncrease);
+            (f32)((f64)racer->boostStrength + BOOST_ACTIVATION_STRENGTH_INCREASE);
         if (!(g_dwRacerInputOptions & RACER_OPTION_UNLIMITED_BOOST)) {
             --racer->availableBoostCharges;
             racer->boostTimers[racer->availableBoostCharges] = RACER_BOOST_CHARGE_TIMER;
@@ -744,7 +744,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         }
     }
     if (racer->boostStrength > 0) {
-        racer->boostStrength = (f32)((f64)racer->boostStrength - g_dBoostDecayPerFrame);
+        racer->boostStrength = (f32)((f64)racer->boostStrength - BOOST_DECAY_PER_FRAME);
         movementEffectMode = RACER_MOVEMENT_EFFECT_BOOST;
         if (racer->soundRacerIndex < g_nRaceLocalPlayerCount && g_nSimulationTick % 3 == 0) {
             RequestRacerControllerRumble(racer, 1, 2);
@@ -770,58 +770,58 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                                            racer->frontTrackContact.velocityCorrection[1] +
                                        racer->frontTrackContact.velocityCorrection[2] *
                                            racer->frontTrackContact.velocityCorrection[2]);
-        if (impactLength > g_flContactRumbleThreshold ||
+        if (impactLength > CONTACT_RUMBLE_THRESHOLD ||
             (racer->frontTrackContact.kind == 0 &&
-             impactLength > g_flDefaultContactRumbleThreshold)) {
-            rumbleStrength = impactLength * g_flContactRumbleScale;
-            if (!(rumbleStrength <= g_flContactRumbleMaximum)) {
-                rumbleStrength = g_flContactRumbleMaximum;
+             impactLength > DEFAULT_CONTACT_RUMBLE_THRESHOLD)) {
+            rumbleStrength = impactLength * CONTACT_RUMBLE_SCALE;
+            if (!(rumbleStrength <= CONTACT_RUMBLE_MAXIMUM)) {
+                rumbleStrength = CONTACT_RUMBLE_MAXIMUM;
             }
             rumbleRequest = 1;
-            if (!(rumbleStrength <= g_flContactRumbleMinimum)) {
-                rumbleStrength = impactLength * g_flContactRumbleScale;
-                if (!(rumbleStrength <= g_flContactRumbleMaximum)) {
-                    rumbleStrength = g_flContactRumbleMaximum;
+            if (!(rumbleStrength <= CONTACT_RUMBLE_MINIMUM)) {
+                rumbleStrength = impactLength * CONTACT_RUMBLE_SCALE;
+                if (!(rumbleStrength <= CONTACT_RUMBLE_MAXIMUM)) {
+                    rumbleStrength = CONTACT_RUMBLE_MAXIMUM;
                 }
                 rumbleRequest = (s32)rumbleStrength;
             }
             RequestRacerControllerRumble(racer, rumbleRequest, 0);
         }
         if (racer->lastRateLimitedSoundTick < g_nSimulationTick - 5) {
-            if (impactLength > g_flContactSoundImpactMaximum) {
-                impactLength = g_flContactSoundImpactMaximum;
+            if (impactLength > CONTACT_SOUND_IMPACT_MAXIMUM) {
+                impactLength = CONTACT_SOUND_IMPACT_MAXIMUM;
             }
-            if (impactLength > g_flAlternateContactSoundThreshold &&
+            if (impactLength > ALTERNATE_CONTACT_SOUND_THRESHOLD &&
                 racer->frontTrackContact.kind == 3) {
-                contactSoundVolume = (f64)(impactLength - g_flAlternateContactSoundThreshold) *
-                                     g_dAlternateContactSoundScale;
-                if (!(contactSoundVolume <= g_dAlternateContactSoundMaximum)) {
-                    contactSoundVolume = g_dAlternateContactSoundMaximum;
+                contactSoundVolume = (f64)(impactLength - ALTERNATE_CONTACT_SOUND_THRESHOLD) *
+                                     ALTERNATE_CONTACT_SOUND_SCALE;
+                if (!(contactSoundVolume <= ALTERNATE_CONTACT_SOUND_MAXIMUM)) {
+                    contactSoundVolume = ALTERNATE_CONTACT_SOUND_MAXIMUM;
                 }
                 soundVolume = 0;
                 if (!(contactSoundVolume <= 0)) {
-                    contactSoundVolume = (f64)(impactLength - g_flAlternateContactSoundThreshold) *
-                                         g_dAlternateContactSoundScale;
-                    if (!(contactSoundVolume <= g_dAlternateContactSoundMaximum)) {
-                        contactSoundVolume = g_dAlternateContactSoundMaximum;
+                    contactSoundVolume = (f64)(impactLength - ALTERNATE_CONTACT_SOUND_THRESHOLD) *
+                                         ALTERNATE_CONTACT_SOUND_SCALE;
+                    if (!(contactSoundVolume <= ALTERNATE_CONTACT_SOUND_MAXIMUM)) {
+                        contactSoundVolume = ALTERNATE_CONTACT_SOUND_MAXIMUM;
                     }
                     soundVolume = (s32)contactSoundVolume;
                 }
                 PlayRacerSpatialSoundWithParameters(racer, 8, soundVolume);
                 racer->lastRateLimitedSoundTick = g_nSimulationTick;
-            } else if (impactLength > g_flDefaultContactSoundThreshold &&
+            } else if (impactLength > DEFAULT_CONTACT_SOUND_THRESHOLD &&
                        racer->frontTrackContact.kind == 0) {
-                contactSoundVolume = (f64)(impactLength - g_flDefaultContactSoundThreshold) *
-                                     g_dDefaultContactSoundScale;
-                if (!(contactSoundVolume <= g_dDefaultContactSoundMaximum)) {
-                    contactSoundVolume = g_dDefaultContactSoundMaximum;
+                contactSoundVolume = (f64)(impactLength - DEFAULT_CONTACT_SOUND_THRESHOLD) *
+                                     DEFAULT_CONTACT_SOUND_SCALE;
+                if (!(contactSoundVolume <= DEFAULT_CONTACT_SOUND_MAXIMUM)) {
+                    contactSoundVolume = DEFAULT_CONTACT_SOUND_MAXIMUM;
                 }
                 soundVolume = 0;
                 if (!(contactSoundVolume <= 0)) {
-                    contactSoundVolume = (f64)(impactLength - g_flDefaultContactSoundThreshold) *
-                                         g_dDefaultContactSoundScale;
-                    if (!(contactSoundVolume <= g_dDefaultContactSoundMaximum)) {
-                        contactSoundVolume = g_dDefaultContactSoundMaximum;
+                    contactSoundVolume = (f64)(impactLength - DEFAULT_CONTACT_SOUND_THRESHOLD) *
+                                         DEFAULT_CONTACT_SOUND_SCALE;
+                    if (!(contactSoundVolume <= DEFAULT_CONTACT_SOUND_MAXIMUM)) {
+                        contactSoundVolume = DEFAULT_CONTACT_SOUND_MAXIMUM;
                     }
                     soundVolume = (s32)contactSoundVolume;
                 }
@@ -842,14 +842,14 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         NormalizeVectorComponentsUnchecked(&response[0], &response[1], &response[2]);
         CrossProductWithXAxisFallback(surfaceLateral, racer->forwardDirection, surfaceUp);
         NormalizeVectorComponentsUnchecked(&surfaceUp[0], &surfaceUp[1], &surfaceUp[2]);
-        steeringScale = (g_flSteeringSpeedReference - velocityLength) * g_flSteeringLowSpeedScale;
+        steeringScale = (STEERING_SPEED_REFERENCE - velocityLength) * STEERING_LOW_SPEED_SCALE;
         if (steeringScale < 0) {
             steeringScale = 0;
         }
-        steeringScale += g_flSteeringBaseScale;
+        steeringScale += STEERING_BASE_SCALE;
         NormalizeVectorComponentsUnchecked(
             &racer->forwardDirection[0], &racer->forwardDirection[1], &racer->forwardDirection[2]);
-        steeringAngle = (f32)((f64)(steeringScale * steering) * g_dSteeringAngleScale);
+        steeringAngle = (f32)((f64)(steeringScale * steering) * STEERING_ANGLE_SCALE);
         steeringCosine = cosf(steeringAngle);
         steeringSine = sinf(steeringAngle);
         racer->forwardDirection[0] =
@@ -869,7 +869,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                 (f32)((f64)DotProduct3(response,
                                        racer->trackProbe.path
                                            .sampleDirections[racer->trackProbe.path.activeSample]) -
-                      g_dTrackDirectionProjectionMinimum);
+                      TRACK_DIRECTION_PROJECTION_MINIMUM);
             if (headingDeficit < 0) {
                 racer->forwardDirection[0] -=
                     racer->trackProbe.path
@@ -894,19 +894,19 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                     racer->velocity[0] +=
                         racer->trackProbe.path
                             .sampleDirections[racer->trackProbe.path.activeSample][0] *
-                        g_flTrackDirectionNudge;
+                        TRACK_DIRECTION_NUDGE;
                     racer->velocity[1] +=
                         racer->trackProbe.path
                             .sampleDirections[racer->trackProbe.path.activeSample][1] *
-                        g_flTrackDirectionNudge;
+                        TRACK_DIRECTION_NUDGE;
                     racer->velocity[2] +=
                         racer->trackProbe.path
                             .sampleDirections[racer->trackProbe.path.activeSample][2] *
-                        g_flTrackDirectionNudge;
-                    sideNudge = g_flNegativeTrackSideNudge;
+                        TRACK_DIRECTION_NUDGE;
+                    sideNudge = NEGATIVE_TRACK_SIDE_NUDGE;
                     if (racer->trackProbe.path
                             .sampleSideOffsets[racer->trackProbe.path.activeSample] >= 0) {
-                        sideNudge = g_flPositiveTrackSideNudge;
+                        sideNudge = POSITIVE_TRACK_SIDE_NUDGE;
                     }
                     racer->velocity[0] +=
                         racer->trackProbe.path
@@ -927,32 +927,32 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                            racer->vehicleParameters->longitudinalDrag;
         if (input->buttons & mapping->forcedMovementButtonMask) {
             if (g_nRacerMovementMode != 0 && g_nFinishDetectionDisabled != 0 &&
-                velocityLength < g_flLowSpeedBrakeThreshold && racer->rearTrackContact.kind == 0) {
+                velocityLength < LOW_SPEED_BRAKE_THRESHOLD && racer->rearTrackContact.kind == 0) {
                 racer->velocity[0] =
                     (f32)((f64)racer->velocity[0] -
-                          (f64)racer->forwardDirection[0] * g_dLowSpeedBrakeImpulse);
+                          (f64)racer->forwardDirection[0] * LOW_SPEED_BRAKE_IMPULSE);
                 racer->velocity[1] =
                     (f32)((f64)racer->velocity[1] -
-                          (f64)racer->forwardDirection[1] * g_dLowSpeedBrakeImpulse);
+                          (f64)racer->forwardDirection[1] * LOW_SPEED_BRAKE_IMPULSE);
                 racer->velocity[2] =
                     (f32)((f64)racer->velocity[2] -
-                          (f64)racer->forwardDirection[2] * g_dLowSpeedBrakeImpulse);
-            } else if (velocityLength > g_flBrakeSpeedReference) {
-                longitudinalDrag *= g_flHighSpeedBrakeDragScale;
+                          (f64)racer->forwardDirection[2] * LOW_SPEED_BRAKE_IMPULSE);
+            } else if (velocityLength > BRAKE_SPEED_REFERENCE) {
+                longitudinalDrag *= HIGH_SPEED_BRAKE_DRAG_SCALE;
             } else {
                 longitudinalDrag *=
-                    (g_flBrakeSpeedReference - velocityLength) + g_flLowSpeedBrakeDragBase;
+                    (BRAKE_SPEED_REFERENCE - velocityLength) + LOW_SPEED_BRAKE_DRAG_BASE;
             }
         }
         lateralSpeed = DotProduct3(surfaceLateral, racer->velocity);
         if (!movementEffectMode) {
             if (input->buttons & mapping->secondaryActionMask) {
-                if (lateralSpeed > g_flHeldSlidePositiveThreshold ||
-                    lateralSpeed < g_flHeldSlideNegativeThreshold) {
+                if (lateralSpeed > HELD_SLIDE_POSITIVE_THRESHOLD ||
+                    lateralSpeed < HELD_SLIDE_NEGATIVE_THRESHOLD) {
                     movementEffectMode = RACER_MOVEMENT_EFFECT_HELD_SLIDE;
                 }
-            } else if ((f64)lateralSpeed > g_dSlidePositiveThreshold ||
-                       (f64)lateralSpeed < g_dSlideNegativeThreshold) {
+            } else if ((f64)lateralSpeed > SLIDE_POSITIVE_THRESHOLD ||
+                       (f64)lateralSpeed < SLIDE_NEGATIVE_THRESHOLD) {
                 movementEffectMode = RACER_MOVEMENT_EFFECT_SLIDE;
             }
         }
@@ -962,7 +962,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         if ((!g_nFinishDetectionDisabled ||
              g_nLoadedRaceTrackIndex == RACER_ALTERNATE_MOVEMENT_SCENE) &&
             (input->buttons & mapping->secondaryActionMask)) {
-            lateralSpeed = (f32)((f64)lateralSpeed * g_dHeldLateralFrictionScale);
+            lateralSpeed = (f32)((f64)lateralSpeed * HELD_LATERAL_FRICTION_SCALE);
         }
         if (racer->inputEffectFrames) {
             lateralSpeed = 0;
@@ -983,49 +983,46 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             if ((!g_nFinishDetectionDisabled ||
                  g_nLoadedRaceTrackIndex == RACER_ALTERNATE_MOVEMENT_SCENE) &&
                 (g_dwRacerInputOptions & RACER_OPTION_INCREASED_ACCELERATION)) {
-                proximityFactor = (f32)((f64)proximityFactor * g_dAccelerationOptionScale);
+                proximityFactor = (f32)((f64)proximityFactor * ACCELERATION_OPTION_SCALE);
             }
-            if (racer->forwardSpeed - velocityLength < g_flAccelerationSpeedGapThreshold) {
+            if (racer->forwardSpeed - velocityLength < ACCELERATION_SPEED_GAP_THRESHOLD) {
                 racer->velocity[0] =
                     (f32)((f64)racer->velocity[0] +
                           (f64)(proximityFactor * racer->forwardDirection[0]) *
                               ((f64)(racer->vehicleParameters->acceleration *
-                                     (racer->boostStrength + g_flNearTargetBoostUnit)) *
-                               g_dNearTargetAccelerationScale));
+                                     (racer->boostStrength + NEAR_TARGET_BOOST_UNIT)) *
+                               NEAR_TARGET_ACCELERATION_SCALE));
                 racer->velocity[1] =
                     (f32)((f64)racer->velocity[1] +
                           (f64)(proximityFactor * racer->forwardDirection[1]) *
                               ((f64)(racer->vehicleParameters->acceleration *
-                                     (racer->boostStrength + g_flNearTargetBoostUnit)) *
-                               g_dNearTargetAccelerationScale));
+                                     (racer->boostStrength + NEAR_TARGET_BOOST_UNIT)) *
+                               NEAR_TARGET_ACCELERATION_SCALE));
                 racer->velocity[2] =
                     (f32)((f64)racer->velocity[2] +
                           (f64)(proximityFactor * racer->forwardDirection[2]) *
                               ((f64)(racer->vehicleParameters->acceleration *
-                                     (racer->boostStrength + g_flNearTargetBoostUnit)) *
-                               g_dNearTargetAccelerationScale));
+                                     (racer->boostStrength + NEAR_TARGET_BOOST_UNIT)) *
+                               NEAR_TARGET_ACCELERATION_SCALE));
             } else {
-                racer->velocity[0] =
-                    (f32)((f64)racer->velocity[0] +
-                          ((f64)(proximityFactor * racer->forwardDirection[0]) *
-                           ((f64)(racer->vehicleParameters->acceleration *
-                                  (racer->boostStrength + g_flFarTargetBoostUnit)) *
-                            g_dFarTargetAccelerationScale)) *
-                              g_dFarTargetAccelerationReduction);
-                racer->velocity[1] =
-                    (f32)((f64)racer->velocity[1] +
-                          ((f64)(proximityFactor * racer->forwardDirection[1]) *
-                           ((f64)(racer->vehicleParameters->acceleration *
-                                  (racer->boostStrength + g_flFarTargetBoostUnit)) *
-                            g_dFarTargetAccelerationScale)) *
-                              g_dFarTargetAccelerationReduction);
-                racer->velocity[2] =
-                    (f32)((f64)racer->velocity[2] +
-                          ((f64)(proximityFactor * racer->forwardDirection[2]) *
-                           ((f64)(racer->vehicleParameters->acceleration *
-                                  (racer->boostStrength + g_flFarTargetBoostUnit)) *
-                            g_dFarTargetAccelerationScale)) *
-                              g_dFarTargetAccelerationReduction);
+                racer->velocity[0] = (f32)((f64)racer->velocity[0] +
+                                           ((f64)(proximityFactor * racer->forwardDirection[0]) *
+                                            ((f64)(racer->vehicleParameters->acceleration *
+                                                   (racer->boostStrength + FAR_TARGET_BOOST_UNIT)) *
+                                             FAR_TARGET_ACCELERATION_SCALE)) *
+                                               FAR_TARGET_ACCELERATION_REDUCTION);
+                racer->velocity[1] = (f32)((f64)racer->velocity[1] +
+                                           ((f64)(proximityFactor * racer->forwardDirection[1]) *
+                                            ((f64)(racer->vehicleParameters->acceleration *
+                                                   (racer->boostStrength + FAR_TARGET_BOOST_UNIT)) *
+                                             FAR_TARGET_ACCELERATION_SCALE)) *
+                                               FAR_TARGET_ACCELERATION_REDUCTION);
+                racer->velocity[2] = (f32)((f64)racer->velocity[2] +
+                                           ((f64)(proximityFactor * racer->forwardDirection[2]) *
+                                            ((f64)(racer->vehicleParameters->acceleration *
+                                                   (racer->boostStrength + FAR_TARGET_BOOST_UNIT)) *
+                                             FAR_TARGET_ACCELERATION_SCALE)) *
+                                               FAR_TARGET_ACCELERATION_REDUCTION);
             }
         }
         steeringScale = steering;
@@ -1041,13 +1038,13 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         bankingTarget[2] -= currentUp[2];
         racer->upVectorOffset[0] =
             (f32)((f64)racer->upVectorOffset[0] +
-                  (f64)(bankingTarget[0] - racer->upVectorOffset[0]) * g_dBankResponse);
+                  (f64)(bankingTarget[0] - racer->upVectorOffset[0]) * BANK_RESPONSE);
         racer->upVectorOffset[1] =
             (f32)((f64)racer->upVectorOffset[1] +
-                  (f64)(bankingTarget[1] - racer->upVectorOffset[1]) * g_dBankResponse);
+                  (f64)(bankingTarget[1] - racer->upVectorOffset[1]) * BANK_RESPONSE);
         racer->upVectorOffset[2] =
             (f32)((f64)racer->upVectorOffset[2] +
-                  (f64)(bankingTarget[2] - racer->upVectorOffset[2]) * g_dBankResponse);
+                  (f64)(bankingTarget[2] - racer->upVectorOffset[2]) * BANK_RESPONSE);
         NormalizeVectorComponentsUnchecked(
             &racer->upVector[0], &racer->upVector[1], &racer->upVector[2]);
         if (racer->frontTrackContact.kind == 3) {
@@ -1084,7 +1081,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         CrossProductWithXAxisFallback(
             direction, racer->rearTrackContact.surfaceCorrection, surfaceLateral);
         if (surfaceLateral[0] == 0 && surfaceLateral[1] == 0 && surfaceLateral[2] == 0) {
-            direction[0] = (f32)((f64)direction[0] + g_dRearContactParallelPerturbation);
+            direction[0] = (f32)((f64)direction[0] + REAR_CONTACT_PARALLEL_PERTURBATION);
             CrossProductWithXAxisFallback(
                 direction, racer->rearTrackContact.surfaceCorrection, surfaceLateral);
         }
@@ -1124,26 +1121,26 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
     }
     if (racer->rearContactFrames != RACER_CONTACT_PERSISTENCE_FRAMES) {
         if (input->buttons & mapping->speedControlMask) {
-            speedChange = g_flAirborneSpeedTarget - racer->forwardSpeed;
+            speedChange = AIRBORNE_SPEED_TARGET - racer->forwardSpeed;
             if (speedChange < 0) {
                 speedChange = 0;
             }
             racer->forwardSpeed =
-                (f32)((f64)racer->forwardSpeed + (f64)speedChange * g_dAirborneSpeedRiseFactor);
+                (f32)((f64)racer->forwardSpeed + (f64)speedChange * AIRBORNE_SPEED_RISE_FACTOR);
         } else {
-            racer->forwardSpeed = (f32)((f64)racer->forwardSpeed * g_dAirborneSpeedDecay);
+            racer->forwardSpeed = (f32)((f64)racer->forwardSpeed * AIRBORNE_SPEED_DECAY);
         }
         racer->travelPhaseStep = racer->forwardSpeed;
     } else {
         if (g_nRacerMovementMode != 0) {
             speedChange = racer->forwardSpeed - velocityLength;
-            if (speedChange < g_flGroundSpeedSnapPositive &&
-                speedChange > g_flGroundSpeedSnapNegative) {
+            if (speedChange < GROUND_SPEED_SNAP_POSITIVE &&
+                speedChange > GROUND_SPEED_SNAP_NEGATIVE) {
                 racer->forwardSpeed = velocityLength;
             } else {
-                speedResponse = g_dGroundSpeedFastResponse;
-                if (speedChange > g_flGroundSpeedSlowResponseThreshold) {
-                    speedResponse = g_dGroundSpeedSlowResponse;
+                speedResponse = GROUND_SPEED_FAST_RESPONSE;
+                if (speedChange > GROUND_SPEED_SLOW_RESPONSE_THRESHOLD) {
+                    speedResponse = GROUND_SPEED_SLOW_RESPONSE;
                 }
                 racer->forwardSpeed =
                     (f32)((f64)racer->forwardSpeed +
@@ -1153,28 +1150,28 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         racer->travelPhaseStep = DotProduct3(racer->forwardDirection, racer->frameDisplacement);
     }
     racer->travelPhase += racer->travelPhaseStep;
-    if (racer->travelPhase > g_flTravelPhasePeriod) {
-        racer->travelPhase -= g_flTravelPhasePeriod;
+    if (racer->travelPhase > TRAVEL_PHASE_PERIOD) {
+        racer->travelPhase -= TRAVEL_PHASE_PERIOD;
     }
     pitch = input->stickY;
-    if (pitch < g_flPitchInputMinimum) {
-        pitch = g_flPitchInputMinimum;
+    if (pitch < PITCH_INPUT_MINIMUM) {
+        pitch = PITCH_INPUT_MINIMUM;
     }
-    if (pitch > g_flPitchInputMaximum) {
-        pitch = g_flPitchInputMaximum;
+    if (pitch > PITCH_INPUT_MAXIMUM) {
+        pitch = PITCH_INPUT_MAXIMUM;
     }
-    pitch *= g_flPitchInputScale;
+    pitch *= PITCH_INPUT_SCALE;
     racer->position[0] = racer->chassisEndpoints[1][0] +
                          (racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0]) *
-                             g_flChassisPositionInterpolation;
+                             CHASSIS_POSITION_INTERPOLATION;
     racer->position[1] = racer->chassisEndpoints[1][1] +
                          (racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1]) *
-                             g_flChassisPositionInterpolation;
+                             CHASSIS_POSITION_INTERPOLATION;
     racer->position[2] = racer->chassisEndpoints[1][2] +
                          (racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2]) *
-                             g_flChassisPositionInterpolation;
-    frontGravityScale = (f64)pitch * g_dFrontPitchGravityScale + g_dGravityUnit;
-    rearGravityScale = (f64)pitch * g_dRearPitchGravityScale + g_dGravityUnit;
+                             CHASSIS_POSITION_INTERPOLATION;
+    frontGravityScale = (f64)pitch * FRONT_PITCH_GRAVITY_SCALE + GRAVITY_UNIT;
+    rearGravityScale = (f64)pitch * REAR_PITCH_GRAVITY_SCALE + GRAVITY_UNIT;
     racer->velocity[0] =
         (f32)((f64)racer->velocity[0] + (f64)racer->gravity.acceleration[0] * frontGravityScale);
     racer->velocity[1] =
@@ -1213,7 +1210,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
     NormalizeVectorComponentsUnchecked(
         &racer->lateralDirection[0], &racer->lateralDirection[1], &racer->lateralDirection[2]);
     if (racer->steeringDisruption != 0) {
-        racer->steeringDisruption -= g_flSteeringDisruptionDecay;
+        racer->steeringDisruption -= STEERING_DISRUPTION_DECAY;
     }
     response[0] = racer->upVector[0];
     response[1] = racer->upVector[1];
@@ -1227,20 +1224,20 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
     direction[2] = (racer->secondaryChassisPoints[1][2] - racer->chassisEndpoints[1][2]) +
                    racer->secondaryPointVelocities[1][2];
     racer->secondaryChassisPoints[1][0] = (f32)((f64)racer->secondaryChassisPoints[1][0] -
-                                                (f64)direction[0] * g_dFrontPitchGravityScale);
+                                                (f64)direction[0] * FRONT_PITCH_GRAVITY_SCALE);
     racer->secondaryChassisPoints[1][1] = (f32)((f64)racer->secondaryChassisPoints[1][1] -
-                                                (f64)direction[1] * g_dFrontPitchGravityScale);
+                                                (f64)direction[1] * FRONT_PITCH_GRAVITY_SCALE);
     racer->secondaryChassisPoints[1][2] = (f32)((f64)racer->secondaryChassisPoints[1][2] -
-                                                (f64)direction[2] * g_dFrontPitchGravityScale);
+                                                (f64)direction[2] * FRONT_PITCH_GRAVITY_SCALE);
     direction[0] = racer->secondaryChassisPoints[1][0] - racer->chassisEndpoints[1][0];
     direction[1] = racer->secondaryChassisPoints[1][1] - racer->chassisEndpoints[1][1];
     direction[2] = racer->secondaryChassisPoints[1][2] - racer->chassisEndpoints[1][2];
     secondaryHeight = DotProduct3(response, direction);
-    if ((f64)secondaryHeight < g_dSecondaryPointMinimumTest) {
-        secondaryHeight = g_flRearSecondaryPointMinimum;
+    if ((f64)secondaryHeight < SECONDARY_POINT_MINIMUM_TEST) {
+        secondaryHeight = REAR_SECONDARY_POINT_MINIMUM;
     }
-    if (secondaryHeight > g_flSecondaryPointMaximum) {
-        secondaryHeight = g_flSecondaryPointMaximum;
+    if (secondaryHeight > SECONDARY_POINT_MAXIMUM) {
+        secondaryHeight = SECONDARY_POINT_MAXIMUM;
     }
     racer->secondaryChassisPoints[1][0] =
         racer->chassisEndpoints[1][0] + response[0] * secondaryHeight;
@@ -1266,20 +1263,20 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
     direction[2] = (racer->secondaryChassisPoints[0][2] - racer->chassisEndpoints[0][2]) +
                    racer->secondaryPointVelocities[0][2];
     racer->secondaryChassisPoints[0][0] = (f32)((f64)racer->secondaryChassisPoints[0][0] -
-                                                (f64)direction[0] * g_dFrontPitchGravityScale);
+                                                (f64)direction[0] * FRONT_PITCH_GRAVITY_SCALE);
     racer->secondaryChassisPoints[0][1] = (f32)((f64)racer->secondaryChassisPoints[0][1] -
-                                                (f64)direction[1] * g_dFrontPitchGravityScale);
+                                                (f64)direction[1] * FRONT_PITCH_GRAVITY_SCALE);
     racer->secondaryChassisPoints[0][2] = (f32)((f64)racer->secondaryChassisPoints[0][2] -
-                                                (f64)direction[2] * g_dFrontPitchGravityScale);
+                                                (f64)direction[2] * FRONT_PITCH_GRAVITY_SCALE);
     direction[0] = racer->secondaryChassisPoints[0][0] - racer->chassisEndpoints[0][0];
     direction[1] = racer->secondaryChassisPoints[0][1] - racer->chassisEndpoints[0][1];
     direction[2] = racer->secondaryChassisPoints[0][2] - racer->chassisEndpoints[0][2];
     secondaryHeight = DotProduct3(response, direction);
-    if ((f64)secondaryHeight < g_dSecondaryPointMinimumTest) {
-        secondaryHeight = g_flFrontSecondaryPointMinimum;
+    if ((f64)secondaryHeight < SECONDARY_POINT_MINIMUM_TEST) {
+        secondaryHeight = FRONT_SECONDARY_POINT_MINIMUM;
     }
-    if (secondaryHeight > g_flSecondaryPointMaximum) {
-        secondaryHeight = g_flSecondaryPointMaximum;
+    if (secondaryHeight > SECONDARY_POINT_MAXIMUM) {
+        secondaryHeight = SECONDARY_POINT_MAXIMUM;
     }
     racer->secondaryChassisPoints[0][0] =
         racer->chassisEndpoints[0][0] + response[0] * secondaryHeight;
@@ -1305,7 +1302,7 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
             racer->trackProbe.path.samplePositions[racer->trackProbe.path.activeSample][2];
         trackDistance = __builtin_sqrtf(direction[0] * direction[0] + direction[1] * direction[1] +
                                         direction[2] * direction[2]);
-        if (trackDistance > g_flRecoveryTrackDistance && !racer->recoveryState) {
+        if (trackDistance > RECOVERY_TRACK_DISTANCE && !racer->recoveryState) {
             racer->recoveryPortalFlag = 1;
             racer->recoveryState = RACER_RECOVERY_ACTIVE;
             CreateRacerRecoveryPortalPair(racer);
@@ -1343,9 +1340,9 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
         response[2] = -racer->gravity.acceleration[2];
         CrossProductWithXAxisFallback(direction, response, auxiliary);
         if ((f64)auxiliary[0] == 0 && (f64)auxiliary[1] == 0 && (f64)auxiliary[2] == 0) {
-            direction[0] = (f32)((f64)direction[0] + g_dParticleDirectionPerturbation);
-            direction[1] = (f32)((f64)direction[1] + g_dParticleDirectionPerturbation);
-            direction[2] = (f32)((f64)direction[2] + g_dParticleDirectionPerturbation);
+            direction[0] = (f32)((f64)direction[0] + PARTICLE_DIRECTION_PERTURBATION);
+            direction[1] = (f32)((f64)direction[1] + PARTICLE_DIRECTION_PERTURBATION);
+            direction[2] = (f32)((f64)direction[2] + PARTICLE_DIRECTION_PERTURBATION);
         }
         BuildDirectionUpOrientationMatrixF(effectOrientation,
                                            direction[0],
@@ -1360,25 +1357,25 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                            RACER_PARTICLE_RANDOM_CENTER;
         direction[0] = (f32)(((f64)(racer->chassisEndpoints[1][0] -
                                     racer->upVector[0] * racer->pModelRoot->rearRenderHeight) -
-                              (f64)racer->weaponAimDirection[0] * g_dParticleRearOffset) +
+                              (f64)racer->weaponAimDirection[0] * PARTICLE_REAR_OFFSET) +
                              (f64)(racer->lateralDirection[0] * effectSideOffset));
         direction[1] = (f32)(((f64)(racer->chassisEndpoints[1][1] -
                                     racer->upVector[1] * racer->pModelRoot->rearRenderHeight) -
-                              (f64)racer->weaponAimDirection[1] * g_dParticleRearOffset) +
+                              (f64)racer->weaponAimDirection[1] * PARTICLE_REAR_OFFSET) +
                              (f64)(racer->lateralDirection[1] * effectSideOffset));
         direction[2] = (f32)(((f64)(racer->chassisEndpoints[1][2] -
                                     racer->upVector[2] * racer->pModelRoot->rearRenderHeight) -
-                              (f64)racer->weaponAimDirection[2] * g_dParticleRearOffset) +
+                              (f64)racer->weaponAimDirection[2] * PARTICLE_REAR_OFFSET) +
                              (f64)(racer->lateralDirection[2] * effectSideOffset));
         response[0] =
-            (f32)((f64)racer->previousVelocity[0] + (f64)response[0] * g_dParticleUpVelocity);
+            (f32)((f64)racer->previousVelocity[0] + (f64)response[0] * PARTICLE_UP_VELOCITY);
         response[1] =
-            (f32)((f64)racer->previousVelocity[1] + (f64)response[1] * g_dParticleUpVelocity);
+            (f32)((f64)racer->previousVelocity[1] + (f64)response[1] * PARTICLE_UP_VELOCITY);
         response[2] =
-            (f32)((f64)racer->previousVelocity[2] + (f64)response[2] * g_dParticleUpVelocity);
-        auxiliary[0] = racer->gravity.acceleration[0] * g_flParticleGravityScale;
-        auxiliary[1] = racer->gravity.acceleration[1] * g_flParticleGravityScale;
-        auxiliary[2] = racer->gravity.acceleration[2] * g_flParticleGravityScale;
+            (f32)((f64)racer->previousVelocity[2] + (f64)response[2] * PARTICLE_UP_VELOCITY);
+        auxiliary[0] = racer->gravity.acceleration[0] * PARTICLE_GRAVITY_SCALE;
+        auxiliary[1] = racer->gravity.acceleration[1] * PARTICLE_GRAVITY_SCALE;
+        auxiliary[2] = racer->gravity.acceleration[2] * PARTICLE_GRAVITY_SCALE;
         EmitRacerTriangleParticle(
             racer->particleEmitter, direction, response, auxiliary, movementEffectMode);
     }

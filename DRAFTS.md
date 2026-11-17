@@ -38,7 +38,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [AdvanceSceneAnimationState](src/n64/drafts/animationstateadvance.c)                  | `0x800f669c` | 93.32%              | 380            | 372            | No          |
 | [AppendWideTextToLayout](src/n64/drafts/appendwidetext.c)                             | `0x800642a4` | 87.33%              | 352            | 344            | No          |
 | [RenderAreaExplosionWithDebris](src/n64/drafts/areaexplosion.c)                       | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
-| [CreateAreaExplosionWithDebris](src/n64/drafts/areaexplosioncreate.c)                 | `0x800b6a90` | 95.02%              | 856            | 848            | No          |
+| [CreateAreaExplosionWithDebris](src/n64/drafts/areaexplosioncreate.c)                 | `0x800b6a90` | 95.12%              | 856            | 848            | No          |
 | [UpdateAreaExplosionWithDebris](src/n64/drafts/areaexplosionupdate.c)                 | `0x800b6de8` | 87.65%              | 1304           | 1292           | No          |
 | [RenderAnimatedMenuArtworkPanel](src/n64/drafts/artworkpanel.c)                       | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
 | [RelocatePackedAssetPointers](src/n64/drafts/assetpointerrelocate.c)                  | `0x8004d7a4` | 99.76%              | 336            | 336            | No          |
@@ -150,7 +150,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderPortalMembrane](src/n64/drafts/portalmembrane.c)                               | `0x800d6918` | 95.98%              | 1612           | 1636           | No          |
 | [UpdatePortalMembraneVertexNormals](src/n64/drafts/portalnormals.c)                   | `0x800d7494` | 91.54%              | 820            | 804            | No          |
 | [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                            | `0x800d5b00` | 91.86%              | 3440           | 3484           | No          |
-| [UpdatePortalMembraneWaves](src/n64/drafts/portalwaves.c)                             | `0x800d704c` | 93.30%              | 1096           | 1100           | No          |
+| [UpdatePortalMembraneWaves](src/n64/drafts/portalwaves.c)                             | `0x800d704c` | 94.87%              | 1096           | 1096           | No          |
 | [BuildFixedFrameFromPositionTargetAndUp](src/n64/drafts/positiontargetframe.c)        | `0x80056704` | 98.09%              | 920            | 920            | No          |
 | [RenderPostRaceResultsScreen](src/n64/drafts/postraceresults.c)                       | `0x800ec31c` | 93.20%              | 7888           | 7800           | No          |
 | [QueuePostRaceSaveSnapshot](src/n64/drafts/postracesave.c)                            | `0x800e7ba8` | 97.78%              | 1408           | 1404           | No          |
@@ -177,7 +177,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderRacerImpactAndAreaField](src/n64/drafts/racerimpactrender.c)                   | `0x800b43d8` | 97.00%              | 1704           | 1688           | No          |
 | [RenderProjectedRacerLabels](src/n64/drafts/racerlabels.c)                            | `0x8006ab30` | 96.43%              | 1620           | 1636           | No          |
 | [InitializeRacerAheadAlongTrackPath](src/n64/drafts/racerpathplacement.c)             | `0x800a6dc0` | 90.54%              | 996            | 1012           | No          |
-| [UpdateRacerPhysicsAndControl](src/n64/drafts/racerphysics.c)                         | `0x800a71a4` | 90.23%              | 15888          | 15956          | No          |
+| [UpdateRacerPhysicsAndControl](src/n64/drafts/racerphysics.c)                         | `0x800a71a4` | 91.05%              | 15888          | 16016          | No          |
 | [UpdateRacerPortalEndpoint](src/n64/drafts/racerportalupdate.c)                       | `0x800d5904` | 97.76%              | 508            | 504            | No          |
 | [UpdateRacerProgressRankings](src/n64/drafts/racerrankings.c)                         | `0x800a521c` | 96.46%              | 548            | 536            | No          |
 | [RepositionRacerAtNextFlaggedPathNode](src/n64/drafts/racerreposition.c)              | `0x800a695c` | 95.88%              | 1020           | 996            | No          |
@@ -230,7 +230,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [QueueSoundEffectWithControls](src/n64/drafts/soundeffectqueue.c)                     | `0x80059584` | 90.11%              | 184            | 176            | No          |
 | [UpdateSoundEffectSlots](src/n64/drafts/soundeffectupdate.c)                          | `0x80059898` | 91.68%              | 1952           | 1956           | No          |
 | [SampleTrackSpatialVectorField](src/n64/drafts/spatialfield.c)                        | `0x800a28b4` | 96.98%              | 1396           | 1404           | No          |
-| [UpdateRacerSpeedSiphonBeam](src/n64/drafts/speedsiphon.c)                            | `0x800fd950` | 93.50%              | 1640           | 1636           | No          |
+| [UpdateRacerSpeedSiphonBeam](src/n64/drafts/speedsiphon.c)                            | `0x800fd950` | 95.88%              | 1640           | 1656           | No          |
 | [RenderRacerSpeedSiphonBeam](src/n64/drafts/speedsiphonrender.c)                      | `0x800fdfb8` | 99.78%              | 1116           | 1116           | No          |
 | [RenderSpinningAreaBlast](src/n64/drafts/spinningblast.c)                             | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
 | [UpdateSpinningAreaBlast](src/n64/drafts/spinningblastupdate.c)                       | `0x800b8e64` | 93.77%              | 992            | 980            | No          |
@@ -260,7 +260,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadTrackPickup](src/n64/drafts/trackpickupload.c)                                   | `0x8009fc50` | 93.15%              | 1416           | 1424           | No          |
 | [RenderTrackPickup](src/n64/drafts/trackpickuprender.c)                               | `0x800a0a9c` | 99.69%              | 1304           | 1304           | No          |
 | [SpawnReusableTrackPickupOnSegment](src/n64/drafts/trackpickupspawn.c)                | `0x800a114c` | 91.84%              | 608            | 608            | No          |
-| [LoadLinkedTrackPortalPair](src/n64/drafts/trackportalload.c)                         | `0x800d4c34` | 91.57%              | 856            | 860            | No          |
+| [LoadLinkedTrackPortalPair](src/n64/drafts/trackportalload.c)                         | `0x800d4c34` | 92.83%              | 856            | 856            | No          |
 | [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                      | `0x800dfe94` | 87.61%              | 1332           | 1288           | No          |
 | [InitializeTrackSelectionMenu](src/n64/drafts/trackselectioninit.c)                   | `0x800df730` | 97.27%              | 520            | 516            | No          |
 | [RenderScreenTransitionPattern](src/n64/drafts/transitionpattern.c)                   | `0x800d8660` | 99.90%              | 3936           | 3936           | No          |
@@ -279,7 +279,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ProcessRacerWeaponControls](src/n64/drafts/weaponcontrols.c)                         | `0x800b6320` | 95.88%              | 1904           | 1904           | No          |
 | [UpdateRacerWeaponProjectile](src/n64/drafts/weaponprojectile.c)                      | `0x800c5180` | 90.75%              | 3612           | 3572           | No          |
 | [RenderRacerWeaponController](src/n64/drafts/weaponrender.c)                          | `0x800c93a4` | 90.14%              | 32436          | 32616          | No          |
-| [UpdateRacerWeaponController](src/n64/drafts/weaponupdate.c)                          | `0x800c6978` | 90.16%              | 10796          | 10816          | No          |
+| [UpdateRacerWeaponController](src/n64/drafts/weaponupdate.c)                          | `0x800c6978` | 91.42%              | 10796          | 10828          | No          |
 | [RenderWideSplitRaceHud](src/n64/drafts/wideracehud.c)                                | `0x800c06e4` | 94.38%              | 1840           | 1836           | No          |
 | [HandleRacerWindSound](src/n64/drafts/windcallback.c)                                 | `0x8005aff8` | 97.72%              | 788            | 788            | No          |
 | [ResetWorkHeap](src/n64/drafts/workheapreset.c)                                       | `0x8004d344` | 39.50%              | 40             | 40             | No          |

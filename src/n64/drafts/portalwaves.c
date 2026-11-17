@@ -16,11 +16,11 @@ void UpdatePortalMembraneWaves(PortalMembraneSimulation *simulation, SceneObject
         column = GenerateBoundedGameRandom(PORTAL_WAVE_RANDOM_RANGE) + PORTAL_WAVE_IMPULSE_COLUMN;
         row = GenerateBoundedGameRandom(PORTAL_WAVE_RANDOM_RANGE) + PORTAL_WAVE_IMPULSE_ROW;
         index = row * PORTAL_WAVE_SIDE + column;
-        amplitude = g_flPortalWavePositiveImpulse;
+        amplitude = PORTAL_WAVE_POSITIVE_IMPULSE;
         if (simulation->velocity[index] < 0.0f) {
-            amplitude = g_flPortalWaveNegativeImpulse;
+            amplitude = PORTAL_WAVE_NEGATIVE_IMPULSE;
         }
-        neighborImpulse = amplitude * g_flPortalWaveNeighborImpulseScale;
+        neighborImpulse = amplitude * PORTAL_WAVE_NEIGHBOR_IMPULSE_SCALE;
         simulation->velocity[index] += amplitude;
         simulation->velocity[row * (PORTAL_WAVE_SIDE - 1) + column] += neighborImpulse;
         simulation->velocity[row * (PORTAL_WAVE_SIDE + 1) + column] += neighborImpulse;
@@ -38,7 +38,7 @@ void UpdatePortalMembraneWaves(PortalMembraneSimulation *simulation, SceneObject
              column++, index++) {
             integratedHeight = simulation->height[index] + simulation->velocity[index];
             simulation->height[index] = integratedHeight;
-            simulation->velocity[index] -= integratedHeight * g_dPortalWaveRestoringScale;
+            simulation->velocity[index] -= integratedHeight * PORTAL_WAVE_RESTORING_SCALE;
         }
     }
     for (row = 1; row < PORTAL_WAVE_SIDE - 1; row++) {
@@ -46,32 +46,32 @@ void UpdatePortalMembraneWaves(PortalMembraneSimulation *simulation, SceneObject
              column++, index++) {
             amplitude = simulation->velocity[index];
             amplitude +=
-                simulation->velocity[index - PORTAL_WAVE_SIDE - 1] * g_dPortalWaveDiagonalWeight;
-            amplitude += simulation->velocity[index - PORTAL_WAVE_SIDE] * g_dPortalWaveAxialWeight;
+                simulation->velocity[index - PORTAL_WAVE_SIDE - 1] * PORTAL_WAVE_DIAGONAL_WEIGHT;
+            amplitude += simulation->velocity[index - PORTAL_WAVE_SIDE] * PORTAL_WAVE_AXIAL_WEIGHT;
             amplitude +=
-                simulation->velocity[index - PORTAL_WAVE_SIDE + 1] * g_dPortalWaveDiagonalWeight;
-            amplitude += simulation->velocity[index - 1] * g_dPortalWaveAxialWeight;
-            amplitude += simulation->velocity[index + 1] * g_dPortalWaveAxialWeight;
+                simulation->velocity[index - PORTAL_WAVE_SIDE + 1] * PORTAL_WAVE_DIAGONAL_WEIGHT;
+            amplitude += simulation->velocity[index - 1] * PORTAL_WAVE_AXIAL_WEIGHT;
+            amplitude += simulation->velocity[index + 1] * PORTAL_WAVE_AXIAL_WEIGHT;
             amplitude +=
-                simulation->velocity[index + PORTAL_WAVE_SIDE - 1] * g_dPortalWaveDiagonalWeight;
-            amplitude += simulation->velocity[index + PORTAL_WAVE_SIDE] * g_dPortalWaveAxialWeight;
+                simulation->velocity[index + PORTAL_WAVE_SIDE - 1] * PORTAL_WAVE_DIAGONAL_WEIGHT;
+            amplitude += simulation->velocity[index + PORTAL_WAVE_SIDE] * PORTAL_WAVE_AXIAL_WEIGHT;
             amplitude +=
-                simulation->velocity[index + PORTAL_WAVE_SIDE + 1] * g_dPortalWaveDiagonalWeight;
-            nextVelocity[row][column] = amplitude - amplitude * g_dPortalWaveFilterDamping;
+                simulation->velocity[index + PORTAL_WAVE_SIDE + 1] * PORTAL_WAVE_DIAGONAL_WEIGHT;
+            nextVelocity[row][column] = amplitude - amplitude * PORTAL_WAVE_FILTER_DAMPING;
             amplitude = simulation->height[index];
             amplitude +=
-                simulation->height[index - PORTAL_WAVE_SIDE - 1] * g_dPortalWaveDiagonalWeight;
-            amplitude += simulation->height[index - PORTAL_WAVE_SIDE] * g_dPortalWaveAxialWeight;
+                simulation->height[index - PORTAL_WAVE_SIDE - 1] * PORTAL_WAVE_DIAGONAL_WEIGHT;
+            amplitude += simulation->height[index - PORTAL_WAVE_SIDE] * PORTAL_WAVE_AXIAL_WEIGHT;
             amplitude +=
-                simulation->height[index - PORTAL_WAVE_SIDE + 1] * g_dPortalWaveDiagonalWeight;
-            amplitude += simulation->height[index - 1] * g_dPortalWaveAxialWeight;
-            amplitude += simulation->height[index + 1] * g_dPortalWaveAxialWeight;
+                simulation->height[index - PORTAL_WAVE_SIDE + 1] * PORTAL_WAVE_DIAGONAL_WEIGHT;
+            amplitude += simulation->height[index - 1] * PORTAL_WAVE_AXIAL_WEIGHT;
+            amplitude += simulation->height[index + 1] * PORTAL_WAVE_AXIAL_WEIGHT;
             amplitude +=
-                simulation->height[index + PORTAL_WAVE_SIDE - 1] * g_dPortalWaveDiagonalWeight;
-            amplitude += simulation->height[index + PORTAL_WAVE_SIDE] * g_dPortalWaveAxialWeight;
+                simulation->height[index + PORTAL_WAVE_SIDE - 1] * PORTAL_WAVE_DIAGONAL_WEIGHT;
+            amplitude += simulation->height[index + PORTAL_WAVE_SIDE] * PORTAL_WAVE_AXIAL_WEIGHT;
             amplitude +=
-                simulation->height[index + PORTAL_WAVE_SIDE + 1] * g_dPortalWaveDiagonalWeight;
-            nextHeight[row][column] = amplitude - amplitude * g_dPortalWaveFilterDamping;
+                simulation->height[index + PORTAL_WAVE_SIDE + 1] * PORTAL_WAVE_DIAGONAL_WEIGHT;
+            nextHeight[row][column] = amplitude - amplitude * PORTAL_WAVE_FILTER_DAMPING;
         }
     }
     for (row = 0; row < PORTAL_WAVE_SIDE; row++) {

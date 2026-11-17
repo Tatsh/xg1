@@ -32,34 +32,20 @@ typedef struct {
     u32 lastNormalFrame; /*!< Render frame last used for the shared vertex normals. */
 } PortalMembraneSimulation;
 
-/** Positive velocity impulse at a selected sample with nonnegative velocity.
- * @ghidraAddress USA: 0x8009deec
- */
-extern const f32 g_flPortalWavePositiveImpulse;
-/** Negative velocity impulse at a selected sample with negative velocity.
- * @ghidraAddress USA: 0x8009def0
- */
-extern const f32 g_flPortalWaveNegativeImpulse;
-/** Selected impulse multiplier applied at four additional flat indices.
- * @ghidraAddress USA: 0x8009def4
- */
-extern const f32 g_flPortalWaveNeighborImpulseScale;
-/** Height-proportional restoring acceleration after displacement integration.
- * @ghidraAddress USA: 0x8009def8
- */
-extern const f64 g_dPortalWaveRestoringScale;
-/** Weight of each diagonal sample in the eight-neighbour filter.
- * @ghidraAddress USA: 0x8009df00
- */
-extern const f64 g_dPortalWaveDiagonalWeight;
-/** Weight of each axial sample in the eight-neighbour filter.
- * @ghidraAddress USA: 0x8009df08
- */
-extern const f64 g_dPortalWaveAxialWeight;
-/** Fraction subtracted from each accumulated filtered height or velocity.
- * @ghidraAddress USA: 0x8009df10
- */
-extern const f64 g_dPortalWaveFilterDamping;
+/** Positive velocity impulse at a selected sample with nonnegative velocity. */
+#define PORTAL_WAVE_POSITIVE_IMPULSE 8.0f
+/** Negative velocity impulse at a selected sample with negative velocity. */
+#define PORTAL_WAVE_NEGATIVE_IMPULSE (-8.0f)
+/** Selected impulse multiplier applied at four additional flat indices. */
+#define PORTAL_WAVE_NEIGHBOR_IMPULSE_SCALE 0.5f
+/** Height-proportional restoring acceleration after displacement integration. */
+#define PORTAL_WAVE_RESTORING_SCALE 0.005
+/** Weight of each diagonal sample in the eight-neighbour filter. */
+#define PORTAL_WAVE_DIAGONAL_WEIGHT 0.020999999999999994
+/** Weight of each axial sample in the eight-neighbour filter. */
+#define PORTAL_WAVE_AXIAL_WEIGHT 0.03
+/** Fraction subtracted from each accumulated filtered height or velocity. */
+#define PORTAL_WAVE_FILTER_DAMPING 0.204
 
 /** Integrate and filter the shared ten-by-ten portal membrane.
  * Every fourth update draws column 4..6, then row 5..7, and injects signed velocity. The half

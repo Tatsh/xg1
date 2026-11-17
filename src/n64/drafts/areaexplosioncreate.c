@@ -26,7 +26,7 @@ s32 CreateAreaExplosionWithDebris(f32 position[3], f32 direction[4], s32 exclude
     object->debrisAcceleration[2] = direction[3];
     object->shellPhase = AREA_UPDATE_INITIAL_SHELL;
     object->shellOpacity = AREA_EXPLOSION_ALPHA_MAX;
-    object->radius = g_flAreaExplosionInitialRadius;
+    object->radius = AREA_EXPLOSION_INITIAL_RADIUS;
     switch (kind) {
     case AREA_CREATE_BEAM_KIND:
     case PROJECTILE_HOMING_FIRST:
@@ -35,7 +35,7 @@ s32 CreateAreaExplosionWithDebris(f32 position[3], f32 direction[4], s32 exclude
     case PROJECTILE_HOMING_FIRST + 3:
     case PROJECTILE_HOMING_LAST:
         object->shellModel = g_adAreaExplosionBeamMaterial;
-        object->maximumRadius = g_flAreaExplosionBeamRadius;
+        object->maximumRadius = AREA_EXPLOSION_BEAM_RADIUS;
         break;
     case PROJECTILE_TRACK_IMPACT_FIRST:
     case PROJECTILE_TRACK_IMPACT_FIRST + 1:
@@ -48,12 +48,12 @@ s32 CreateAreaExplosionWithDebris(f32 position[3], f32 direction[4], s32 exclude
     case PROJECTILE_FORMATION_FIRST + 3:
     case PROJECTILE_FORMATION_LAST:
         object->shellModel = g_adAreaExplosionProjectileMaterial;
-        object->maximumRadius = g_flAreaExplosionTrackImpactRadius;
+        object->maximumRadius = AREA_EXPLOSION_TRACK_IMPACT_RADIUS;
         break;
     case PROJECTILE_STRAIGHT_FIRST:
     case PROJECTILE_STRAIGHT_LAST:
         object->shellModel = g_adAreaExplosionProjectileMaterial;
-        object->maximumRadius = g_flAreaExplosionStraightRadius;
+        object->maximumRadius = AREA_EXPLOSION_STRAIGHT_RADIUS;
         break;
     case AREA_EXPLOSION_TRIPLE_SHELL_FIRST:
     case AREA_EXPLOSION_TRIPLE_SHELL_FIRST + 1:
@@ -61,13 +61,13 @@ s32 CreateAreaExplosionWithDebris(f32 position[3], f32 direction[4], s32 exclude
     case AREA_EXPLOSION_TRIPLE_SHELL_LAST:
     case AREA_CREATE_TRACK_DEFEAT_KIND:
         object->shellModel = g_adAreaExplosionProjectileMaterial;
-        object->maximumRadius = g_flAreaExplosionSequentialRadius;
+        object->maximumRadius = AREA_EXPLOSION_SEQUENTIAL_RADIUS;
         break;
     }
     switch (kind) {
     case AREA_CREATE_BEAM_KIND:
-        object->minimumDamage = g_flAreaExplosionBeamMinimumDamage;
-        object->maximumDamage = g_flAreaExplosionBeamMaximumDamage;
+        object->minimumDamage = AREA_EXPLOSION_BEAM_MINIMUM_DAMAGE;
+        object->maximumDamage = AREA_EXPLOSION_BEAM_MAXIMUM_DAMAGE;
         break;
     case PROJECTILE_HOMING_FIRST:
     case PROJECTILE_HOMING_FIRST + 1:
@@ -75,7 +75,7 @@ s32 CreateAreaExplosionWithDebris(f32 position[3], f32 direction[4], s32 exclude
     case PROJECTILE_HOMING_FIRST + 3:
     case PROJECTILE_HOMING_LAST:
         object->minimumDamage = 0;
-        object->maximumDamage = g_flAreaExplosionHomingMaximumDamage;
+        object->maximumDamage = AREA_EXPLOSION_HOMING_MAXIMUM_DAMAGE;
         break;
     case PROJECTILE_TRACK_IMPACT_FIRST:
     case PROJECTILE_TRACK_IMPACT_FIRST + 1:
@@ -83,36 +83,36 @@ s32 CreateAreaExplosionWithDebris(f32 position[3], f32 direction[4], s32 exclude
     case PROJECTILE_TRACK_IMPACT_FIRST + 3:
     case PROJECTILE_TRACK_IMPACT_LAST:
         object->minimumDamage = 0;
-        object->maximumDamage = g_flAreaExplosionTrackImpactMaximumDamage;
+        object->maximumDamage = AREA_EXPLOSION_TRACK_IMPACT_MAXIMUM_DAMAGE;
         break;
     case PROJECTILE_FORMATION_FIRST:
     case PROJECTILE_FORMATION_FIRST + 1:
     case PROJECTILE_FORMATION_FIRST + 2:
     case PROJECTILE_FORMATION_FIRST + 3:
     case PROJECTILE_FORMATION_LAST:
-        object->minimumDamage = g_flAreaExplosionFormationMinimumDamage;
-        object->maximumDamage = g_flAreaExplosionFormationMaximumDamage;
+        object->minimumDamage = AREA_EXPLOSION_FORMATION_MINIMUM_DAMAGE;
+        object->maximumDamage = AREA_EXPLOSION_FORMATION_MAXIMUM_DAMAGE;
         break;
     case PROJECTILE_STRAIGHT_FIRST:
     case PROJECTILE_STRAIGHT_LAST:
         object->minimumDamage = 0;
-        object->maximumDamage = g_flAreaExplosionStraightMaximumDamage;
+        object->maximumDamage = AREA_EXPLOSION_STRAIGHT_MAXIMUM_DAMAGE;
         break;
     case AREA_EXPLOSION_TRIPLE_SHELL_FIRST:
     case AREA_EXPLOSION_TRIPLE_SHELL_FIRST + 1:
     case AREA_EXPLOSION_TRIPLE_SHELL_FIRST + 2:
     case AREA_EXPLOSION_TRIPLE_SHELL_LAST:
         object->minimumDamage = 0;
-        object->maximumDamage = g_flAreaExplosionSequentialMaximumDamage;
+        object->maximumDamage = AREA_EXPLOSION_SEQUENTIAL_MAXIMUM_DAMAGE;
         break;
     case AREA_CREATE_TRACK_DEFEAT_KIND:
         object->minimumDamage = 0;
         object->maximumDamage = 0;
         break;
     }
-    scale = (f64)object->maximumRadius * g_dAreaExplosionRadiusToDebrisScale;
+    scale = (f64)object->maximumRadius * AREA_EXPLOSION_RADIUS_TO_DEBRIS_SCALE;
     object->expansionWeight = 0;
-    speed = scale * g_flAreaExplosionDebrisSpeedScale;
+    speed = scale * AREA_EXPLOSION_DEBRIS_SPEED_SCALE;
     for (i = 0; i < AREA_EXPLOSION_DEBRIS_COUNT; i++) {
         object->debrisVelocities[i][0] = g_adAreaExplosionDebrisLaunchDirections[i][0] * speed;
         object->debrisVelocities[i][1] = g_adAreaExplosionDebrisLaunchDirections[i][1] * speed;

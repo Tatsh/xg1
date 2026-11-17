@@ -15,40 +15,36 @@ enum {
     AREA_CREATE_SOUND_VOLUME = 65536      /*!< Unit sound volume in unsigned 16.16 units. */
 };
 
-/** Initial shell radius. @ghidraAddress USA: 0x8009c520 */
-extern const f32 g_flAreaExplosionInitialRadius;
-/** Beam/homing maximum shell radius. @ghidraAddress USA: 0x8009c61c */
-extern const f32 g_flAreaExplosionBeamRadius;
-/** Track-impact/formation maximum shell radius. @ghidraAddress USA: 0x8009c620 */
-extern const f32 g_flAreaExplosionTrackImpactRadius;
-/** Straight-projectile maximum shell radius. @ghidraAddress USA: 0x8009c624 */
-extern const f32 g_flAreaExplosionStraightRadius;
-/** Sequential/track-defeat maximum shell radius. @ghidraAddress USA: 0x8009c628 */
-extern const f32 g_flAreaExplosionSequentialRadius;
-/** Beam impact minimum damage. @ghidraAddress USA: 0x8009c724 */
-extern const f32 g_flAreaExplosionBeamMinimumDamage;
-/** Beam impact maximum damage. @ghidraAddress USA: 0x8009c728 */
-extern const f32 g_flAreaExplosionBeamMaximumDamage;
-/** Homing impact maximum damage; minimum is zero. @ghidraAddress USA: 0x8009c72c */
-extern const f32 g_flAreaExplosionHomingMaximumDamage;
-/** Track-impact maximum damage; minimum is zero. @ghidraAddress USA: 0x8009c730 */
-extern const f32 g_flAreaExplosionTrackImpactMaximumDamage;
-/** Formation minimum damage. @ghidraAddress USA: 0x8009c734 */
-extern const f32 g_flAreaExplosionFormationMinimumDamage;
-/** Formation maximum damage. @ghidraAddress USA: 0x8009c738 */
-extern const f32 g_flAreaExplosionFormationMaximumDamage;
-/** Straight-projectile maximum damage; minimum is zero. @ghidraAddress USA: 0x8009c73c */
-extern const f32 g_flAreaExplosionStraightMaximumDamage;
-/** Sequential maximum damage; minimum is zero. @ghidraAddress USA: 0x8009c740 */
-extern const f32 g_flAreaExplosionSequentialMaximumDamage;
-/** Convert maximum radius to debris base scale in double precision.
- * @ghidraAddress USA: 0x8009c748
- */
-extern const f64 g_dAreaExplosionRadiusToDebrisScale;
-/** Debris launch-speed multiplier after narrowing the base scale to float.
- * @ghidraAddress USA: 0x8009c750
- */
-extern const f32 g_flAreaExplosionDebrisSpeedScale;
+/** Initial shell radius. */
+#define AREA_EXPLOSION_INITIAL_RADIUS 0.1f
+/** Beam/homing maximum shell radius. */
+#define AREA_EXPLOSION_BEAM_RADIUS 14.0f
+/** Track-impact/formation maximum shell radius. */
+#define AREA_EXPLOSION_TRACK_IMPACT_RADIUS 10.5f
+/** Straight-projectile maximum shell radius. */
+#define AREA_EXPLOSION_STRAIGHT_RADIUS 7.0f
+/** Sequential/track-defeat maximum shell radius. */
+#define AREA_EXPLOSION_SEQUENTIAL_RADIUS 5.0f
+/** Beam impact minimum damage. */
+#define AREA_EXPLOSION_BEAM_MINIMUM_DAMAGE 20.0f
+/** Beam impact maximum damage. */
+#define AREA_EXPLOSION_BEAM_MAXIMUM_DAMAGE 30.0f
+/** Homing impact maximum damage; minimum is zero. */
+#define AREA_EXPLOSION_HOMING_MAXIMUM_DAMAGE 30.0f
+/** Track-impact maximum damage; minimum is zero. */
+#define AREA_EXPLOSION_TRACK_IMPACT_MAXIMUM_DAMAGE 50.0f
+/** Formation minimum damage. */
+#define AREA_EXPLOSION_FORMATION_MINIMUM_DAMAGE 20.0f
+/** Formation maximum damage. */
+#define AREA_EXPLOSION_FORMATION_MAXIMUM_DAMAGE 40.0f
+/** Straight-projectile maximum damage; minimum is zero. */
+#define AREA_EXPLOSION_STRAIGHT_MAXIMUM_DAMAGE 25.0f
+/** Sequential maximum damage; minimum is zero. */
+#define AREA_EXPLOSION_SEQUENTIAL_MAXIMUM_DAMAGE 10.0f
+/** Convert maximum radius to debris base scale in double precision. */
+#define AREA_EXPLOSION_RADIUS_TO_DEBRIS_SCALE 0.07142857142857142
+/** Debris launch-speed multiplier after narrowing the base scale to float. */
+#define AREA_EXPLOSION_DEBRIS_SPEED_SCALE 16.0f
 /** Fifteen-command common projectile shell texture material.
  * @ghidraAddress USA: 0x80108d70
  */

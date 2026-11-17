@@ -107,7 +107,7 @@
   "src/n64/drafts/areaexplosioncreate.c": {
     "address": "0x800b6a90",
     "function": "CreateAreaExplosionWithDebris",
-    "rodata_address": "0x8004b400"
+    "rodata_address": "0x8009c520"
   },
   "src/n64/drafts/areaexplosionupdate.c": {
     "address": "0x800b6de8",
@@ -667,7 +667,7 @@
   "src/n64/drafts/portalwaves.c": {
     "address": "0x800d704c",
     "function": "UpdatePortalMembraneWaves",
-    "rodata_address": "0x8004b400"
+    "rodata_address": "0x8009deec"
   },
   "src/n64/drafts/positiontargetframe.c": {
     "address": "0x80056704",
@@ -1300,7 +1300,7 @@
   "src/n64/drafts/weaponupdate.c": {
     "address": "0x800c6978",
     "function": "UpdateRacerWeaponController",
-    "rodata_address": "0x8009ce5c"
+    "rodata_address": "0x8009cecc"
   },
   "src/n64/drafts/wideracehud.c": {
     "address": "0x800c06e4",

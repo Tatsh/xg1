@@ -263,434 +263,434 @@ enum { WEAPON_PICKUP_CONFIGURATION_COUNT = 56 };
 extern WeaponActivationConfigurationCandidate
     g_adWeaponActivationConfigurations[WEAPON_PICKUP_CONFIGURATION_COUNT];
 
-/** @ghidraAddress USA: 0x8009cecc */
-extern const f32 g_flWeaponDeployUpOffset;
-/** @ghidraAddress USA: 0x8009ced0 */
-extern const f32 g_flWeaponDeployForwardOffset;
-/** @ghidraAddress USA: 0x8009ced4 */
-extern const f32 g_flWeaponDeployInitialUpWeight;
-/** @ghidraAddress USA: 0x8009cf60 */
-extern const f32 g_flLauncherInitialYaw;
-/** @ghidraAddress USA: 0x8009cf64 */
-extern const f32 g_flLauncherInitialTip;
-/** @ghidraAddress USA: 0x8009cf68 */
-extern const f32 g_flLauncherInitialHeight;
-/** @ghidraAddress USA: 0x8009cf6c */
-extern const f32 g_flLauncherInitialRetractionOffset;
-/** @ghidraAddress USA: 0x8009cf70 */
-extern const f32 g_flArticulatedInitialYaw;
-/** @ghidraAddress USA: 0x8009cf74 */
-extern const f32 g_flArticulatedInitialTip;
-/** @ghidraAddress USA: 0x8009cf78 */
-extern const f32 g_flSingleHingeInitialYaw;
-/** @ghidraAddress USA: 0x8009cf7c */
-extern const f32 g_flOpposingInitialYaw;
-/** @ghidraAddress USA: 0x8009cf80 */
-extern const f32 g_flOpposingInitialTip;
-/** @ghidraAddress USA: 0x8009cf84 */
-extern const f32 g_flFixedHingeInitialAngle;
-/** @ghidraAddress USA: 0x8009cf88 */
-extern const f32 g_flRisingMountInitialHeight;
-/** @ghidraAddress USA: 0x8009cf8c */
-extern const f32 g_flRisingMountInitialTip;
-/** @ghidraAddress USA: 0x8009cf90 */
-extern const f32 g_flAimedInitialTip;
-/** @ghidraAddress USA: 0x8009cf94 */
-extern const f32 g_flAimedInitialSecondaryTip;
-/** @ghidraAddress USA: 0x8009cf98 */
-extern const f32 g_flAimedInitialHeight;
+/** Weapon deploy up offset. */
+#define WEAPON_DEPLOY_UP_OFFSET 128.0f
+/** Weapon deploy forward offset. */
+#define WEAPON_DEPLOY_FORWARD_OFFSET 512.0f
+/** Weapon deploy initial up weight. */
+#define WEAPON_DEPLOY_INITIAL_UP_WEIGHT 0.01f
+/** Launcher initial yaw. */
+#define LAUNCHER_INITIAL_YAW 20.0f
+/** Launcher initial tip. */
+#define LAUNCHER_INITIAL_TIP (-20.0f)
+/** Launcher initial height. */
+#define LAUNCHER_INITIAL_HEIGHT 40.0f
+/** Launcher initial retraction offset. */
+#define LAUNCHER_INITIAL_RETRACTION_OFFSET 20.0f
+/** Articulated initial yaw. */
+#define ARTICULATED_INITIAL_YAW (-62.0f)
+/** Articulated initial tip. */
+#define ARTICULATED_INITIAL_TIP (-52.0f)
+/** Single hinge initial yaw. */
+#define SINGLE_HINGE_INITIAL_YAW (-90.0f)
+/** Opposing initial yaw. */
+#define OPPOSING_INITIAL_YAW (-40.0f)
+/** Opposing initial tip. */
+#define OPPOSING_INITIAL_TIP 10.0f
+/** Fixed hinge initial angle. */
+#define FIXED_HINGE_INITIAL_ANGLE (-72.0f)
+/** Rising mount initial height. */
+#define RISING_MOUNT_INITIAL_HEIGHT 40.0f
+/** Rising mount initial tip. */
+#define RISING_MOUNT_INITIAL_TIP (-90.0f)
+/** Aimed initial tip. */
+#define AIMED_INITIAL_TIP (-30.0f)
+/** Aimed initial secondary tip. */
+#define AIMED_INITIAL_SECONDARY_TIP (-60.0f)
+/** Aimed initial height. */
+#define AIMED_INITIAL_HEIGHT 16.0f
 /** @ghidraAddress USA: 0x8009cf9c */
 extern const f32 g_flCoupledHingeInitialTip;
-/** @ghidraAddress USA: 0x8009cfa0 */
-extern const f32 g_flRetractingInitialYaw;
-/** @ghidraAddress USA: 0x8009cfa4 */
-extern const f32 g_flRetractingInitialHeight;
-/** @ghidraAddress USA: 0x8009cfa8 */
-extern const f64 g_dWeaponDeployUpWeightStep;
-/** @ghidraAddress USA: 0x8009cfb0 */
-extern const f64 g_dWeaponDeployUpWeightMaximumTest;
-/** @ghidraAddress USA: 0x8009cfb8 */
-extern const f32 g_flWeaponDeployUpWeightMaximum;
-/** @ghidraAddress USA: 0x8009d0d0 */
-extern const f64 g_dAimedDeployYawStep;
-/** @ghidraAddress USA: 0x8009d0d8 */
-extern const f64 g_dRotatingDeployYawStep;
-/** @ghidraAddress USA: 0x8009d0e0 */
-extern const f64 g_dRotatingDeployTipStep;
-/** @ghidraAddress USA: 0x8009d0e8 */
-extern const f64 g_dRotatingDeploySecondaryStep;
-/** @ghidraAddress USA: 0x8009d0f0 */
-extern const f64 g_dOpposingDeployTipStep;
-/** @ghidraAddress USA: 0x8009d0f8 */
-extern const f64 g_dOpposingDeployTipLimit;
-/** @ghidraAddress USA: 0x8009d100 */
-extern const f64 g_dRetractingDeploySecondaryStep;
-/** @ghidraAddress USA: 0x8009d108 */
-extern const f32 g_flRisingDeployAngleStart;
-/** @ghidraAddress USA: 0x8009d10c */
-extern const f32 g_flRisingDeployYawTarget;
-/** @ghidraAddress USA: 0x8009d110 */
-extern const f32 g_flRisingDeployTipTarget;
-/** @ghidraAddress USA: 0x8009d118 */
-extern const f64 g_dWeaponRetractUpWeightStep;
-/** @ghidraAddress USA: 0x8009d120 */
-extern const f64 g_dWeaponRetractUpWeightMinimumTest;
-/** @ghidraAddress USA: 0x8009d128 */
-extern const f32 g_flWeaponRetractUpWeightMinimum;
-/** @ghidraAddress USA: 0x8009d148 */
-extern const f64 g_dSerialHingeRetractionStep;
-/** @ghidraAddress USA: 0x8009d150 */
-extern const f64 g_dSerialHingeRetractionLimit;
-/** @ghidraAddress USA: 0x8009d158 */
-extern const f64 g_dSerialTipRetractionStep;
-/** @ghidraAddress USA: 0x8009d160 */
-extern const f32 g_flSerialHingeRetractionLimit;
-/** @ghidraAddress USA: 0x8009d168 */
-extern const f64 g_dRisingRetractionYawStep;
-/** @ghidraAddress USA: 0x8009d170 */
-extern const f32 g_flRisingRetractionWeight;
-/** @ghidraAddress USA: 0x8009d174 */
-extern const f32 g_flRisingRetractionTipTarget;
-/** @ghidraAddress USA: 0x8009d178 */
-extern const f32 g_flRisingRetractionHeightTarget;
-/** @ghidraAddress USA: 0x8009d17c */
-extern const f32 g_flOpposingRetractionWeight;
-/** @ghidraAddress USA: 0x8009d180 */
-extern const f32 g_flOpposingRetractionYawTarget;
-/** @ghidraAddress USA: 0x8009d184 */
-extern const f32 g_flOpposingRetractionHeightTarget;
-/** @ghidraAddress USA: 0x8009d188 */
-extern const f64 g_dOpposingRetractionYawLimitTest;
-/** @ghidraAddress USA: 0x8009d190 */
-extern const f32 g_flOpposingRetractionYawLimit;
-/** @ghidraAddress USA: 0x8009d194 */
-extern const f32 g_flSingleHingeRetractionYawTarget;
-/** @ghidraAddress USA: 0x8009d198 */
-extern const f64 g_dSingleHingeRetractionYawLimitTest;
-/** @ghidraAddress USA: 0x8009d1a0 */
-extern const f32 g_flSingleHingeRetractionYawLimit;
-/** @ghidraAddress USA: 0x8009d1a8 */
-extern const f64 g_dSingleHingeRetractionTipStep;
-/** @ghidraAddress USA: 0x8009d1b0 */
-extern const f64 g_dSingleHingeRetractionTipReset;
-/** @ghidraAddress USA: 0x8009d1b8 */
-extern const f64 g_dSingleHingeRetractionSecondaryLimit;
-/** @ghidraAddress USA: 0x8009d1c0 */
-extern const f32 g_flAimedRetractionWeight;
-/** @ghidraAddress USA: 0x8009d1c4 */
-extern const f32 g_flAimedRetractionTipTarget;
-/** @ghidraAddress USA: 0x8009d1c8 */
-extern const f64 g_dAimedRetractionTipLimitTest;
-/** @ghidraAddress USA: 0x8009d1d0 */
-extern const f32 g_flAimedRetractionTipLimit;
-/** @ghidraAddress USA: 0x8009d1d4 */
-extern const f32 g_flAimedRetractionSecondaryTarget;
-/** @ghidraAddress USA: 0x8009d1d8 */
-extern const f64 g_dAimedRetractionSecondaryLimitTest;
-/** @ghidraAddress USA: 0x8009d1e0 */
-extern const f32 g_flAimedRetractionFinalTip;
-/** @ghidraAddress USA: 0x8009d1e4 */
-extern const f32 g_flAimedRetractionFinalSecondary;
-/** @ghidraAddress USA: 0x8009d348 */
-extern const f64 g_dSpinningMountDeployYawStep;
-/** @ghidraAddress USA: 0x8009d350 */
-extern const f32 g_flSpinningMountYawPeriod;
-/** @ghidraAddress USA: 0x8009d398 */
-extern const f64 g_dSimpleMountYawStep;
-/** @ghidraAddress USA: 0x8009d7e0 */
-extern const f64 g_dWeaponUpDirectionBlend;
-/** @ghidraAddress USA: 0x8009d7e8 */
-extern const f32 g_flWeaponUpInterpolationWeight;
-/** @ghidraAddress USA: 0x8009d7ec */
-extern const f32 g_flWeaponOffsetInterpolationWeight;
-/** @ghidraAddress USA: 0x8009d878 */
-extern const f32 g_flLargeMountAddedUp;
-/** @ghidraAddress USA: 0x8009d87c */
-extern const f32 g_flLargeMountAddedForward;
-/** @ghidraAddress USA: 0x8009d880 */
-extern const f32 g_flCompactMountAddedUp;
-/** @ghidraAddress USA: 0x8009d884 */
-extern const f32 g_flCompactMountAddedForward;
-/** @ghidraAddress USA: 0x8009d888 */
-extern const f32 g_flStandardMountAddedUp;
-/** @ghidraAddress USA: 0x8009d88c */
-extern const f32 g_flOpposingMountAddedUp;
-/** @ghidraAddress USA: 0x8009d890 */
-extern const f64 g_dRisingMountAddedUp;
-/** @ghidraAddress USA: 0x8009d898 */
-extern const f64 g_dLauncherAddedUp;
-/** @ghidraAddress USA: 0x8009d8a0 */
-extern const f32 g_flLauncherAddedForward;
-/** @ghidraAddress USA: 0x8009d8a4 */
-extern const f32 g_flAnimatedMountAddedUp;
-/** @ghidraAddress USA: 0x8009d8a8 */
-extern const f32 g_flAnimatedMountAddedForward;
+/** Retracting initial yaw. */
+#define RETRACTING_INITIAL_YAW 40.0f
+/** Retracting initial height. */
+#define RETRACTING_INITIAL_HEIGHT (-17.0f)
+/** Weapon deploy up weight step. */
+#define WEAPON_DEPLOY_UP_WEIGHT_STEP 0.05
+/** Weapon deploy up weight maximum test. */
+#define WEAPON_DEPLOY_UP_WEIGHT_MAXIMUM_TEST 2.0
+/** Weapon deploy up weight maximum. */
+#define WEAPON_DEPLOY_UP_WEIGHT_MAXIMUM 2.0f
+/** Aimed deploy yaw step. */
+#define AIMED_DEPLOY_YAW_STEP 16.0
+/** Rotating deploy yaw step. */
+#define ROTATING_DEPLOY_YAW_STEP 1.0
+/** Rotating deploy tip step. */
+#define ROTATING_DEPLOY_TIP_STEP 4.0
+/** Rotating deploy secondary step. */
+#define ROTATING_DEPLOY_SECONDARY_STEP 2.0
+/** Opposing deploy tip step. */
+#define OPPOSING_DEPLOY_TIP_STEP 1.0
+/** Opposing deploy tip limit. */
+#define OPPOSING_DEPLOY_TIP_LIMIT 15.0
+/** Retracting deploy secondary step. */
+#define RETRACTING_DEPLOY_SECONDARY_STEP 2.0
+/** Rising deploy angle start. */
+#define RISING_DEPLOY_ANGLE_START (-120.0f)
+/** Rising deploy yaw target. */
+#define RISING_DEPLOY_YAW_TARGET (-50.0f)
+/** Rising deploy tip target. */
+#define RISING_DEPLOY_TIP_TARGET (-40.0f)
+/** Weapon retract up weight step. */
+#define WEAPON_RETRACT_UP_WEIGHT_STEP 0.05
+/** Weapon retract up weight minimum test. */
+#define WEAPON_RETRACT_UP_WEIGHT_MINIMUM_TEST 1.0
+/** Weapon retract up weight minimum. */
+#define WEAPON_RETRACT_UP_WEIGHT_MINIMUM 1.0f
+/** Serial hinge retraction step. */
+#define SERIAL_HINGE_RETRACTION_STEP 6.0
+/** Serial hinge retraction limit double. */
+#define SERIAL_HINGE_RETRACTION_LIMIT_DOUBLE 30.0
+/** Serial tip retraction step. */
+#define SERIAL_TIP_RETRACTION_STEP 12.0
+/** Serial hinge retraction limit. */
+#define SERIAL_HINGE_RETRACTION_LIMIT 30.0f
+/** Rising retraction yaw step. */
+#define RISING_RETRACTION_YAW_STEP 2.0
+/** Rising retraction weight. */
+#define RISING_RETRACTION_WEIGHT 256.0f
+/** Rising retraction tip target. */
+#define RISING_RETRACTION_TIP_TARGET 9.0f
+/** Rising retraction height target. */
+#define RISING_RETRACTION_HEIGHT_TARGET (-4.0f)
+/** Opposing retraction weight. */
+#define OPPOSING_RETRACTION_WEIGHT 256.0f
+/** Opposing retraction yaw target. */
+#define OPPOSING_RETRACTION_YAW_TARGET (-51.0f)
+/** Opposing retraction height target. */
+#define OPPOSING_RETRACTION_HEIGHT_TARGET (-4.0f)
+/** Opposing retraction yaw limit test. */
+#define OPPOSING_RETRACTION_YAW_LIMIT_TEST (-45.0)
+/** Opposing retraction yaw limit. */
+#define OPPOSING_RETRACTION_YAW_LIMIT (-45.0f)
+/** Single hinge retraction yaw target. */
+#define SINGLE_HINGE_RETRACTION_YAW_TARGET 55.0f
+/** Single hinge retraction yaw limit test. */
+#define SINGLE_HINGE_RETRACTION_YAW_LIMIT_TEST 50.0
+/** Single hinge retraction yaw limit. */
+#define SINGLE_HINGE_RETRACTION_YAW_LIMIT 50.0f
+/** Single hinge retraction tip step. */
+#define SINGLE_HINGE_RETRACTION_TIP_STEP 1.0
+/** Single hinge retraction tip reset. */
+#define SINGLE_HINGE_RETRACTION_TIP_RESET 15.0
+/** Single hinge retraction secondary limit. */
+#define SINGLE_HINGE_RETRACTION_SECONDARY_LIMIT 4.0
+/** Aimed retraction weight. */
+#define AIMED_RETRACTION_WEIGHT 256.0f
+/** Aimed retraction tip target. */
+#define AIMED_RETRACTION_TIP_TARGET 33.0f
+/** Aimed retraction tip limit test. */
+#define AIMED_RETRACTION_TIP_LIMIT_TEST 30.0
+/** Aimed retraction tip limit. */
+#define AIMED_RETRACTION_TIP_LIMIT 30.0f
+/** Aimed retraction secondary target. */
+#define AIMED_RETRACTION_SECONDARY_TARGET (-132.0f)
+/** Aimed retraction secondary limit test. */
+#define AIMED_RETRACTION_SECONDARY_LIMIT_TEST (-120.0)
+/** Aimed retraction final tip. */
+#define AIMED_RETRACTION_FINAL_TIP 30.0f
+/** Aimed retraction final secondary. */
+#define AIMED_RETRACTION_FINAL_SECONDARY (-120.0f)
+/** Spinning mount deploy yaw step. */
+#define SPINNING_MOUNT_DEPLOY_YAW_STEP 2.0
+/** Spinning mount yaw period. */
+#define SPINNING_MOUNT_YAW_PERIOD 360.0f
+/** Simple mount yaw step. */
+#define SIMPLE_MOUNT_YAW_STEP 2.0
+/** Weapon up direction blend. */
+#define WEAPON_UP_DIRECTION_BLEND 0.5
+/** Weapon up interpolation weight. */
+#define WEAPON_UP_INTERPOLATION_WEIGHT 256.0f
+/** Weapon offset interpolation weight. */
+#define WEAPON_OFFSET_INTERPOLATION_WEIGHT 512.0f
+/** Large mount added up. */
+#define LARGE_MOUNT_ADDED_UP 40.0f
+/** Large mount added forward. */
+#define LARGE_MOUNT_ADDED_FORWARD 55.0f
+/** Compact mount added up. */
+#define COMPACT_MOUNT_ADDED_UP 20.0f
+/** Compact mount added forward. */
+#define COMPACT_MOUNT_ADDED_FORWARD 60.0f
+/** Standard mount added up. */
+#define STANDARD_MOUNT_ADDED_UP 40.0f
+/** Opposing mount added up. */
+#define OPPOSING_MOUNT_ADDED_UP 20.0f
+/** Rising mount added up. */
+#define RISING_MOUNT_ADDED_UP 10.0
+/** Launcher added up. */
+#define LAUNCHER_ADDED_UP 10.0
+/** Launcher added forward. */
+#define LAUNCHER_ADDED_FORWARD 60.0f
+/** Animated mount added up. */
+#define ANIMATED_MOUNT_ADDED_UP 50.0f
+/** Animated mount added forward. */
+#define ANIMATED_MOUNT_ADDED_FORWARD 30.0f
 
-/** @ghidraAddress USA: 0x8009d510 */
-extern const f32 g_flOpposingDeploySecondaryStep;
-/** @ghidraAddress USA: 0x8009d514 */
-extern const f32 g_flOpposingDeploySecondaryLimit;
+/** Opposing deploy secondary step. */
+#define OPPOSING_DEPLOY_SECONDARY_STEP 1.0f
+/** Opposing deploy secondary limit. */
+#define OPPOSING_DEPLOY_SECONDARY_LIMIT 4.0f
 
-/** @ghidraAddress USA: 0x8009d1e8 */
-extern const f64 g_dWeaponReadyUpWeightStep;
-/** @ghidraAddress USA: 0x8009d1f0 */
-extern const f64 g_dWeaponReadyUpWeightMinimumTest;
-/** @ghidraAddress USA: 0x8009d1f8 */
-extern const f32 g_flWeaponReadyUpWeightMinimum;
-/** @ghidraAddress USA: 0x8009d2ac */
-extern const f32 g_flWeaponOscillationSpeedLimit;
-/** @ghidraAddress USA: 0x8009d2b0 */
-extern const f64 g_dWeaponOscillationSpeedScale;
-/** @ghidraAddress USA: 0x8009d2b8 */
-extern const f64 g_dWeaponOscillationSineScale;
-/** @ghidraAddress USA: 0x8009d358 */
-extern const f64 g_dRisingReadyHeightStep;
-/** @ghidraAddress USA: 0x8009d360 */
-extern const f64 g_dRisingReadyHeightLimitTest;
-/** @ghidraAddress USA: 0x8009d368 */
-extern const f32 g_flRisingReadyHeightReset;
-/** @ghidraAddress USA: 0x8009d370 */
-extern const f64 g_dRotatingReadyYawStep;
-/** @ghidraAddress USA: 0x8009d378 */
-extern const f64 g_dRotatingReadyTipStep;
-/** @ghidraAddress USA: 0x8009d380 */
-extern const f64 g_dRotatingReadySecondaryStep;
-/** @ghidraAddress USA: 0x8009d388 */
-extern const f64 g_dOpposingReadyTipStep;
-/** @ghidraAddress USA: 0x8009d390 */
-extern const f64 g_dOpposingReadyTipLimit;
-/** @ghidraAddress USA: 0x8009d3a0 */
-extern const f64 g_dRetractingReadySecondaryStep;
-/** @ghidraAddress USA: 0x8009d500 */
-extern const f64 g_dOpposingActiveTipStep;
-/** @ghidraAddress USA: 0x8009d508 */
-extern const f64 g_dOpposingActiveTipLimit;
-/** @ghidraAddress USA: 0x8009d518 */
-extern const f64 g_dSpinningActiveYawStep;
-/** @ghidraAddress USA: 0x8009d520 */
-extern const f64 g_dCloakFadeOutTipStep;
-/** @ghidraAddress USA: 0x8009d528 */
-extern const f32 g_flCloakFadeOutTipReset;
-/** @ghidraAddress USA: 0x8009d530 */
-extern const f64 g_dCloakFadeInTipStep;
-/** @ghidraAddress USA: 0x8009d538 */
-extern const f64 g_dCloakActiveSecondaryStep;
-/** @ghidraAddress USA: 0x8009d540 */
-extern const f32 g_flSpeedSiphonDirectionInterpolationWeight;
+/** Weapon ready up weight step. */
+#define WEAPON_READY_UP_WEIGHT_STEP 0.05
+/** Weapon ready up weight minimum test. */
+#define WEAPON_READY_UP_WEIGHT_MINIMUM_TEST 1.0
+/** Weapon ready up weight minimum. */
+#define WEAPON_READY_UP_WEIGHT_MINIMUM 1.0f
+/** Weapon oscillation speed limit. */
+#define WEAPON_OSCILLATION_SPEED_LIMIT 50.0f
+/** Weapon oscillation speed scale. */
+#define WEAPON_OSCILLATION_SPEED_SCALE 0.1
+/** Weapon oscillation sine scale. */
+#define WEAPON_OSCILLATION_SINE_SCALE 3.0517578125e-05
+/** Rising ready height step. */
+#define RISING_READY_HEIGHT_STEP 0.1
+/** Rising ready height limit test. */
+#define RISING_READY_HEIGHT_LIMIT_TEST 6.0
+/** Rising ready height reset. */
+#define RISING_READY_HEIGHT_RESET 6.0f
+/** Rotating ready yaw step. */
+#define ROTATING_READY_YAW_STEP 1.0
+/** Rotating ready tip step. */
+#define ROTATING_READY_TIP_STEP 4.0
+/** Rotating ready secondary step. */
+#define ROTATING_READY_SECONDARY_STEP 2.0
+/** Opposing ready tip step. */
+#define OPPOSING_READY_TIP_STEP 1.0
+/** Opposing ready tip limit. */
+#define OPPOSING_READY_TIP_LIMIT 15.0
+/** Retracting ready secondary step. */
+#define RETRACTING_READY_SECONDARY_STEP 2.0
+/** Opposing active tip step. */
+#define OPPOSING_ACTIVE_TIP_STEP 1.0
+/** Opposing active tip limit. */
+#define OPPOSING_ACTIVE_TIP_LIMIT 5.0
+/** Spinning active yaw step. */
+#define SPINNING_ACTIVE_YAW_STEP 10.0
+/** Cloak fade out tip step. */
+#define CLOAK_FADE_OUT_TIP_STEP 0.5
+/** Cloak fade out tip reset. */
+#define CLOAK_FADE_OUT_TIP_RESET 2.0f
+/** Cloak fade in tip step. */
+#define CLOAK_FADE_IN_TIP_STEP 0.5
+/** Cloak active secondary step. */
+#define CLOAK_ACTIVE_SECONDARY_STEP 3.0
+/** Speed siphon direction interpolation weight. */
+#define SPEED_SIPHON_DIRECTION_INTERPOLATION_WEIGHT 256.0f
 
-/** @ghidraAddress USA: 0x8009d5d0 */
-extern const f64 g_dLargeMountReleaseYawStep;
-/** @ghidraAddress USA: 0x8009d5d8 */
-extern const f64 g_dLargeMountReleaseTipLimit;
-/** @ghidraAddress USA: 0x8009d5e0 */
-extern const f64 g_dLargeMountReleaseTipStep;
-/** @ghidraAddress USA: 0x8009d5e8 */
-extern const f64 g_dLargeMountReleaseHeightLimit;
-/** @ghidraAddress USA: 0x8009d5f0 */
-extern const f32 g_flLargeMountReleaseFinalTip;
-/** @ghidraAddress USA: 0x8009d5f8 */
-extern const f64 g_dLargeMountReleaseHeightStep;
-/** @ghidraAddress USA: 0x8009d600 */
-extern const f32 g_flLargeMountReleaseFinalHeight;
-/** @ghidraAddress USA: 0x8009d608 */
-extern const f64 g_dFixedMountReleaseAngleLimit;
-/** @ghidraAddress USA: 0x8009d610 */
-extern const f64 g_dFixedMountReleaseAngleStep;
-/** @ghidraAddress USA: 0x8009d618 */
-extern const f32 g_flFixedMountReleaseFinalAngle;
-/** @ghidraAddress USA: 0x8009d620 */
-extern const f64 g_dRisingMountReleaseYawStep;
-/** @ghidraAddress USA: 0x8009d628 */
-extern const f32 g_flRisingMountReleaseWeight;
-/** @ghidraAddress USA: 0x8009d62c */
-extern const f32 g_flRisingMountReleaseTipTarget;
-/** @ghidraAddress USA: 0x8009d630 */
-extern const f32 g_flRisingMountReleaseHeightTarget;
-/** @ghidraAddress USA: 0x8009d638 */
-extern const f64 g_dRisingMountReleaseTipLimitTest;
-/** @ghidraAddress USA: 0x8009d640 */
-extern const f32 g_flRisingMountReleaseFinalTip;
-/** @ghidraAddress USA: 0x8009d644 */
-extern const f32 g_flRisingMountReleaseFinalHeight;
-/** @ghidraAddress USA: 0x8009d648 */
-extern const f32 g_flLauncherReleaseWeight;
-/** @ghidraAddress USA: 0x8009d64c */
-extern const f32 g_flLauncherReleaseYawTarget;
-/** @ghidraAddress USA: 0x8009d650 */
-extern const f32 g_flLauncherReleaseHeightTarget;
-/** @ghidraAddress USA: 0x8009d658 */
-extern const f64 g_dLauncherReleaseYawLimitTest;
-/** @ghidraAddress USA: 0x8009d660 */
-extern const f32 g_flLauncherReleaseFinalYaw;
-/** @ghidraAddress USA: 0x8009d664 */
-extern const f32 g_flLauncherReleaseFinalHeight;
-/** @ghidraAddress USA: 0x8009d668 */
-extern const f32 g_flRisingReadyReleaseTipTarget;
-/** @ghidraAddress USA: 0x8009d66c */
-extern const f32 g_flRisingReadyReleaseHeightStart;
-/** @ghidraAddress USA: 0x8009d670 */
-extern const f32 g_flRisingReadyReleaseHeightEnd;
-/** @ghidraAddress USA: 0x8009d678 */
-extern const f64 g_dRotatingReleaseYawStep;
-/** @ghidraAddress USA: 0x8009d680 */
-extern const f64 g_dRotatingReleaseTipStep;
-/** @ghidraAddress USA: 0x8009d688 */
-extern const f64 g_dRotatingReleaseSecondaryStep;
-/** @ghidraAddress USA: 0x8009d690 */
-extern const f64 g_dOpposingReleaseTipStep;
-/** @ghidraAddress USA: 0x8009d698 */
-extern const f64 g_dOpposingReleaseTipLimit;
-/** @ghidraAddress USA: 0x8009d6a0 */
-extern const f32 g_flOpposingReleaseSecondaryStep;
-/** @ghidraAddress USA: 0x8009d6a4 */
-extern const f32 g_flOpposingReleaseSecondaryLimit;
-/** @ghidraAddress USA: 0x8009d6a8 */
-extern const f32 g_flRotatingBeamReleaseYawEnd;
-/** @ghidraAddress USA: 0x8009d6ac */
-extern const f32 g_flRotatingBeamReleaseYawStart;
-/** @ghidraAddress USA: 0x8009d6b0 */
-extern const f64 g_dRotatingBeamReleaseSecondaryStep;
-/** @ghidraAddress USA: 0x8009d6b8 */
-extern const f32 g_flRotatingBeamReleaseTipEnd;
-/** @ghidraAddress USA: 0x8009d6bc */
-extern const f32 g_flRotatingBeamReleaseHeightStart;
-/** @ghidraAddress USA: 0x8009d6c0 */
-extern const f32 g_flRotatingBeamReleaseHeightEnd;
-/** @ghidraAddress USA: 0x8009d6c8 */
-extern const f64 g_dRotatingBeamElapsedStep;
-/** @ghidraAddress USA: 0x8009d6d0 */
-extern const f64 g_dAimedReleaseTipLimitTest;
-/** @ghidraAddress USA: 0x8009d6d8 */
-extern const f32 g_flAimedReleaseFinalTip;
-/** @ghidraAddress USA: 0x8009d6e0 */
-extern const f64 g_dAimedReleaseSecondaryLimitTest;
-/** @ghidraAddress USA: 0x8009d6e8 */
-extern const f32 g_flAimedReleaseFinalSecondary;
-/** @ghidraAddress USA: 0x8009d6ec */
-extern const f32 g_flAimedReleaseDirectionWeight;
-/** @ghidraAddress USA: 0x8009d6f0 */
-extern const f32 g_flWeaponDetachmentInitialSpeed;
-/** @ghidraAddress USA: 0x8009d780 */
-extern const f64 g_dRotatingDetachedYawStep;
-/** @ghidraAddress USA: 0x8009d788 */
-extern const f64 g_dRotatingDetachedTipStep;
-/** @ghidraAddress USA: 0x8009d790 */
-extern const f64 g_dRotatingDetachedSecondaryStep;
-/** @ghidraAddress USA: 0x8009d798 */
-extern const f64 g_dOpposingDetachedTipStep;
-/** @ghidraAddress USA: 0x8009d7a0 */
-extern const f64 g_dOpposingDetachedTipLimit;
-/** @ghidraAddress USA: 0x8009d7a8 */
-extern const f32 g_flOpposingDetachedSecondaryStep;
-/** @ghidraAddress USA: 0x8009d7ac */
-extern const f32 g_flOpposingDetachedSecondaryLimit;
-/** @ghidraAddress USA: 0x8009d7b0 */
-extern const f64 g_dSpinningDetachedYawStep;
-/** @ghidraAddress USA: 0x8009d7b8 */
-extern const f64 g_dRotatingBeamDetachedSecondaryStep;
-/** @ghidraAddress USA: 0x8009d7c0 */
-extern const f32 g_flAnimatedDetachedAngleStart;
-/** @ghidraAddress USA: 0x8009d7c4 */
-extern const f32 g_flAnimatedDetachedYawEnd;
-/** @ghidraAddress USA: 0x8009d7c8 */
-extern const f32 g_flAnimatedDetachedTipEnd;
-/** @ghidraAddress USA: 0x8009d7cc */
-extern const f32 g_flAimedDetachedDirectionWeight;
-/** @ghidraAddress USA: 0x8009d7d0 */
-extern const f64 g_dWeaponDetachedUpWeightStep;
-/** @ghidraAddress USA: 0x8009d7d8 */
-extern const f32 g_flWeaponDetachedGravityScale;
+/** Large mount release yaw step. */
+#define LARGE_MOUNT_RELEASE_YAW_STEP 2.0
+/** Large mount release tip limit. */
+#define LARGE_MOUNT_RELEASE_TIP_LIMIT 90.0
+/** Large mount release tip step. */
+#define LARGE_MOUNT_RELEASE_TIP_STEP 5.0
+/** Large mount release height limit. */
+#define LARGE_MOUNT_RELEASE_HEIGHT_LIMIT (-20.0)
+/** Large mount release final tip. */
+#define LARGE_MOUNT_RELEASE_FINAL_TIP 90.0f
+/** Large mount release height step. */
+#define LARGE_MOUNT_RELEASE_HEIGHT_STEP 1.0
+/** Large mount release final height. */
+#define LARGE_MOUNT_RELEASE_FINAL_HEIGHT (-20.0f)
+/** Fixed mount release angle limit. */
+#define FIXED_MOUNT_RELEASE_ANGLE_LIMIT (-72.0)
+/** Fixed mount release angle step. */
+#define FIXED_MOUNT_RELEASE_ANGLE_STEP 6.0
+/** Fixed mount release final angle. */
+#define FIXED_MOUNT_RELEASE_FINAL_ANGLE (-72.0f)
+/** Rising mount release yaw step. */
+#define RISING_MOUNT_RELEASE_YAW_STEP 2.0
+/** Rising mount release weight. */
+#define RISING_MOUNT_RELEASE_WEIGHT 256.0f
+/** Rising mount release tip target. */
+#define RISING_MOUNT_RELEASE_TIP_TARGET (-99.0f)
+/** Rising mount release height target. */
+#define RISING_MOUNT_RELEASE_HEIGHT_TARGET 44.0f
+/** Rising mount release tip limit test. */
+#define RISING_MOUNT_RELEASE_TIP_LIMIT_TEST (-90.0)
+/** Rising mount release final tip. */
+#define RISING_MOUNT_RELEASE_FINAL_TIP (-90.0f)
+/** Rising mount release final height. */
+#define RISING_MOUNT_RELEASE_FINAL_HEIGHT 40.0f
+/** Launcher release weight. */
+#define LAUNCHER_RELEASE_WEIGHT 256.0f
+/** Launcher release yaw target. */
+#define LAUNCHER_RELEASE_YAW_TARGET 25.0f
+/** Launcher release height target. */
+#define LAUNCHER_RELEASE_HEIGHT_TARGET 44.0f
+/** Launcher release yaw limit test. */
+#define LAUNCHER_RELEASE_YAW_LIMIT_TEST 20.0
+/** Launcher release final yaw. */
+#define LAUNCHER_RELEASE_FINAL_YAW 20.0f
+/** Launcher release final height. */
+#define LAUNCHER_RELEASE_FINAL_HEIGHT 40.0f
+/** Rising ready release tip target. */
+#define RISING_READY_RELEASE_TIP_TARGET 10.0f
+/** Rising ready release height start. */
+#define RISING_READY_RELEASE_HEIGHT_START 6.0f
+/** Rising ready release height end. */
+#define RISING_READY_RELEASE_HEIGHT_END 16.0f
+/** Rotating release yaw step. */
+#define ROTATING_RELEASE_YAW_STEP 1.0
+/** Rotating release tip step. */
+#define ROTATING_RELEASE_TIP_STEP 4.0
+/** Rotating release secondary step. */
+#define ROTATING_RELEASE_SECONDARY_STEP 2.0
+/** Opposing release tip step. */
+#define OPPOSING_RELEASE_TIP_STEP 1.0
+/** Opposing release tip limit. */
+#define OPPOSING_RELEASE_TIP_LIMIT 15.0
+/** Opposing release secondary step. */
+#define OPPOSING_RELEASE_SECONDARY_STEP 1.0f
+/** Opposing release secondary limit. */
+#define OPPOSING_RELEASE_SECONDARY_LIMIT 4.0f
+/** Rotating beam release yaw end. */
+#define ROTATING_BEAM_RELEASE_YAW_END 30.0f
+/** Rotating beam release yaw start. */
+#define ROTATING_BEAM_RELEASE_YAW_START 40.0f
+/** Rotating beam release secondary step. */
+#define ROTATING_BEAM_RELEASE_SECONDARY_STEP 2.0
+/** Rotating beam release tip end. */
+#define ROTATING_BEAM_RELEASE_TIP_END 70.0f
+/** Rotating beam release height start. */
+#define ROTATING_BEAM_RELEASE_HEIGHT_START (-17.0f)
+/** Rotating beam release height end. */
+#define ROTATING_BEAM_RELEASE_HEIGHT_END (-34.0f)
+/** Rotating beam elapsed step. */
+#define ROTATING_BEAM_ELAPSED_STEP 1.0
+/** Aimed release tip limit test. */
+#define AIMED_RELEASE_TIP_LIMIT_TEST 60.0
+/** Aimed release final tip. */
+#define AIMED_RELEASE_FINAL_TIP 60.0f
+/** Aimed release secondary limit test. */
+#define AIMED_RELEASE_SECONDARY_LIMIT_TEST 120.0
+/** Aimed release final secondary. */
+#define AIMED_RELEASE_FINAL_SECONDARY 120.0f
+/** Aimed release direction weight. */
+#define AIMED_RELEASE_DIRECTION_WEIGHT 256.0f
+/** Weapon detachment initial speed. */
+#define WEAPON_DETACHMENT_INITIAL_SPEED 20.0f
+/** Rotating detached yaw step. */
+#define ROTATING_DETACHED_YAW_STEP 1.0
+/** Rotating detached tip step. */
+#define ROTATING_DETACHED_TIP_STEP 4.0
+/** Rotating detached secondary step. */
+#define ROTATING_DETACHED_SECONDARY_STEP 2.0
+/** Opposing detached tip step. */
+#define OPPOSING_DETACHED_TIP_STEP 1.0
+/** Opposing detached tip limit. */
+#define OPPOSING_DETACHED_TIP_LIMIT 15.0
+/** Opposing detached secondary step. */
+#define OPPOSING_DETACHED_SECONDARY_STEP 1.0f
+/** Opposing detached secondary limit. */
+#define OPPOSING_DETACHED_SECONDARY_LIMIT 4.0f
+/** Spinning detached yaw step. */
+#define SPINNING_DETACHED_YAW_STEP 2.0
+/** Rotating beam detached secondary step. */
+#define ROTATING_BEAM_DETACHED_SECONDARY_STEP 2.0
+/** Animated detached angle start. */
+#define ANIMATED_DETACHED_ANGLE_START (-120.0f)
+/** Animated detached yaw end. */
+#define ANIMATED_DETACHED_YAW_END (-50.0f)
+/** Animated detached tip end. */
+#define ANIMATED_DETACHED_TIP_END (-40.0f)
+/** Aimed detached direction weight. */
+#define AIMED_DETACHED_DIRECTION_WEIGHT 256.0f
+/** Weapon detached up weight step. */
+#define WEAPON_DETACHED_UP_WEIGHT_STEP 0.01
+/** Weapon detached gravity scale. */
+#define WEAPON_DETACHED_GRAVITY_SCALE 0.5f
 
-/** @ghidraAddress USA: 0x8009d3a8 */
-extern const f32 g_flFirstSweepImpactDamage;
-/** @ghidraAddress USA: 0x8009d3b0 */
-extern const f64 g_dFirstSweepEnergyVelocityScale;
-/** @ghidraAddress USA: 0x8009d3b8 */
-extern const f64 g_dFirstSweepImpactLengthInset;
-/** @ghidraAddress USA: 0x8009d3c0 */
-extern const f64 g_dFirstSweepImpactLengthScale;
-/** @ghidraAddress USA: 0x8009d3c8 */
-extern const f64 g_dFirstSweepImpactWorldScale;
-/** @ghidraAddress USA: 0x8009d3d0 */
-extern const f32 g_flSecondSweepImpactDamage;
-/** @ghidraAddress USA: 0x8009d3d8 */
-extern const f64 g_dSecondSweepEnergyVelocityScale;
-/** @ghidraAddress USA: 0x8009d3e0 */
-extern const f64 g_dSecondSweepImpactLengthInset;
-/** @ghidraAddress USA: 0x8009d3e8 */
-extern const f64 g_dSecondSweepImpactLengthScale;
-/** @ghidraAddress USA: 0x8009d3f0 */
-extern const f64 g_dSecondSweepImpactWorldScale;
-/** @ghidraAddress USA: 0x8009d3f8 */
-extern const f32 g_flSweepLengthGrowthLimit;
-/** @ghidraAddress USA: 0x8009d400 */
-extern const f64 g_dFirstSweepLengthStep;
-/** @ghidraAddress USA: 0x8009d408 */
-extern const f64 g_dSecondSweepLengthStep;
-/** @ghidraAddress USA: 0x8009d410 */
-extern const f64 g_dFirstSweepOriginOffset;
-/** @ghidraAddress USA: 0x8009d418 */
-extern const f64 g_dFirstSweepWorldLengthScale;
-/** @ghidraAddress USA: 0x8009d420 */
-extern const f64 g_dFirstSweepRacerHitRangeScale;
-/** @ghidraAddress USA: 0x8009d428 */
-extern const f64 g_dFirstSweepRacerHitRadius;
-/** @ghidraAddress USA: 0x8009d430 */
-extern const f32 g_flFirstSweepTrackImpactFlash;
-/** @ghidraAddress USA: 0x8009d438 */
-extern const f64 g_dFirstSweepTrackLengthScale;
-/** @ghidraAddress USA: 0x8009d440 */
-extern const f64 g_dSecondSweepOriginOffset;
-/** @ghidraAddress USA: 0x8009d448 */
-extern const f64 g_dSecondSweepWorldLengthScale;
-/** @ghidraAddress USA: 0x8009d450 */
-extern const f64 g_dSecondSweepRacerHitRangeScale;
-/** @ghidraAddress USA: 0x8009d458 */
-extern const f64 g_dSecondSweepRacerHitRadius;
-/** @ghidraAddress USA: 0x8009d460 */
-extern const f32 g_flSecondSweepTrackImpactFlash;
-/** @ghidraAddress USA: 0x8009d468 */
-extern const f64 g_dSecondSweepTrackLengthScale;
-/** @ghidraAddress USA: 0x8009d470 */
-extern const f64 g_dSweepingBeamYawStep;
-/** @ghidraAddress USA: 0x8009d478 */
-extern const f32 g_flSweepingBeamYawPeriod;
-/** @ghidraAddress USA: 0x8009d480 */
-extern const f64 g_dLauncherRetractionStep;
-/** @ghidraAddress USA: 0x8009d488 */
-extern const f64 g_dLauncherHingeAndCoverStep;
-/** @ghidraAddress USA: 0x8009d4a8 */
-extern const f32 g_flOddLauncherEmissionFrames;
-/** @ghidraAddress USA: 0x8009d4ac */
-extern const f32 g_flOddLauncherProjectileOffsetX;
-/** @ghidraAddress USA: 0x8009d4b0 */
-extern const f32 g_flOddLauncherProjectileOffsetY;
-/** @ghidraAddress USA: 0x8009d4b4 */
-extern const f32 g_flOddLauncherProjectileOffsetZ;
-/** @ghidraAddress USA: 0x8009d4b8 */
-extern const f32 g_flEvenLauncherEmissionFrames;
-/** @ghidraAddress USA: 0x8009d4bc */
-extern const f32 g_flEvenLauncherProjectileOffsetX;
-/** @ghidraAddress USA: 0x8009d4c0 */
-extern const f32 g_flEvenLauncherProjectileOffsetY;
-/** @ghidraAddress USA: 0x8009d4c4 */
-extern const f32 g_flEvenLauncherProjectileOffsetZ;
-/** @ghidraAddress USA: 0x8009d4c8 */
-extern const f64 g_dOddLauncherCoverOpenStep;
-/** @ghidraAddress USA: 0x8009d4d0 */
-extern const f64 g_dOddLauncherCoverOpenLimitTest;
-/** @ghidraAddress USA: 0x8009d4d8 */
-extern const f32 g_flOddLauncherCoverOpenLimit;
-/** @ghidraAddress USA: 0x8009d4e0 */
-extern const f64 g_dEvenLauncherCoverOpenStep;
-/** @ghidraAddress USA: 0x8009d4e8 */
-extern const f64 g_dEvenLauncherCoverOpenLimitTest;
-/** @ghidraAddress USA: 0x8009d4f0 */
-extern const f32 g_flEvenLauncherCoverOpenLimit;
-/** @ghidraAddress USA: 0x8009d4f4 */
-extern const f32 g_flOddLauncherRetractionReset;
-/** @ghidraAddress USA: 0x8009d4f8 */
-extern const f32 g_flEvenLauncherRetractionReset;
+/** First sweep impact damage. */
+#define FIRST_SWEEP_IMPACT_DAMAGE 1.0f
+/** First sweep energy velocity scale. */
+#define FIRST_SWEEP_ENERGY_VELOCITY_SCALE 0.0099
+/** First sweep impact length inset. */
+#define FIRST_SWEEP_IMPACT_LENGTH_INSET 50.0
+/** First sweep impact length scale. */
+#define FIRST_SWEEP_IMPACT_LENGTH_SCALE 0.005
+/** First sweep impact world scale. */
+#define FIRST_SWEEP_IMPACT_WORLD_SCALE 200.0
+/** Second sweep impact damage. */
+#define SECOND_SWEEP_IMPACT_DAMAGE 1.0f
+/** Second sweep energy velocity scale. */
+#define SECOND_SWEEP_ENERGY_VELOCITY_SCALE 0.0099
+/** Second sweep impact length inset. */
+#define SECOND_SWEEP_IMPACT_LENGTH_INSET 50.0
+/** Second sweep impact length scale. */
+#define SECOND_SWEEP_IMPACT_LENGTH_SCALE 0.005
+/** Second sweep impact world scale. */
+#define SECOND_SWEEP_IMPACT_WORLD_SCALE 200.0
+/** Sweep length growth limit. */
+#define SWEEP_LENGTH_GROWTH_LIMIT 1.0f
+/** First sweep length step. */
+#define FIRST_SWEEP_LENGTH_STEP 0.05
+/** Second sweep length step. */
+#define SECOND_SWEEP_LENGTH_STEP 0.05
+/** First sweep origin offset. */
+#define FIRST_SWEEP_ORIGIN_OFFSET 30.0
+/** First sweep world length scale. */
+#define FIRST_SWEEP_WORLD_LENGTH_SCALE 200.0
+/** First sweep racer hit range scale. */
+#define FIRST_SWEEP_RACER_HIT_RANGE_SCALE 250.0
+/** First sweep racer hit radius. */
+#define FIRST_SWEEP_RACER_HIT_RADIUS 100.0
+/** First sweep track impact flash. */
+#define FIRST_SWEEP_TRACK_IMPACT_FLASH 1.0f
+/** First sweep track length scale. */
+#define FIRST_SWEEP_TRACK_LENGTH_SCALE 0.005
+/** Second sweep origin offset. */
+#define SECOND_SWEEP_ORIGIN_OFFSET 60.0
+/** Second sweep world length scale. */
+#define SECOND_SWEEP_WORLD_LENGTH_SCALE 200.0
+/** Second sweep racer hit range scale. */
+#define SECOND_SWEEP_RACER_HIT_RANGE_SCALE 250.0
+/** Second sweep racer hit radius. */
+#define SECOND_SWEEP_RACER_HIT_RADIUS 100.0
+/** Second sweep track impact flash. */
+#define SECOND_SWEEP_TRACK_IMPACT_FLASH 1.0f
+/** Second sweep track length scale. */
+#define SECOND_SWEEP_TRACK_LENGTH_SCALE 0.005
+/** Sweeping beam yaw step. */
+#define SWEEPING_BEAM_YAW_STEP 10.0
+/** Sweeping beam yaw period. */
+#define SWEEPING_BEAM_YAW_PERIOD 360.0f
+/** Launcher retraction step. */
+#define LAUNCHER_RETRACTION_STEP 1.5
+/** Launcher hinge and cover step. */
+#define LAUNCHER_HINGE_AND_COVER_STEP 2.0
+/** Odd launcher emission frames. */
+#define ODD_LAUNCHER_EMISSION_FRAMES 10.0f
+/** Odd launcher projectile offset x. */
+#define ODD_LAUNCHER_PROJECTILE_OFFSET_X 29.521347f
+/** Odd launcher projectile offset y. */
+#define ODD_LAUNCHER_PROJECTILE_OFFSET_Y (-2.498344f)
+/** Odd launcher projectile offset z. */
+#define ODD_LAUNCHER_PROJECTILE_OFFSET_Z (-0.247881f)
+/** Even launcher emission frames. */
+#define EVEN_LAUNCHER_EMISSION_FRAMES 10.0f
+/** Even launcher projectile offset x. */
+#define EVEN_LAUNCHER_PROJECTILE_OFFSET_X (-29.906414f)
+/** Even launcher projectile offset y. */
+#define EVEN_LAUNCHER_PROJECTILE_OFFSET_Y (-2.423225f)
+/** Even launcher projectile offset z. */
+#define EVEN_LAUNCHER_PROJECTILE_OFFSET_Z (-0.251734f)
+/** Odd launcher cover open step. */
+#define ODD_LAUNCHER_COVER_OPEN_STEP 10.0
+/** Odd launcher cover open limit test. */
+#define ODD_LAUNCHER_COVER_OPEN_LIMIT_TEST (-20.0)
+/** Odd launcher cover open limit. */
+#define ODD_LAUNCHER_COVER_OPEN_LIMIT (-20.0f)
+/** Even launcher cover open step. */
+#define EVEN_LAUNCHER_COVER_OPEN_STEP 10.0
+/** Even launcher cover open limit test. */
+#define EVEN_LAUNCHER_COVER_OPEN_LIMIT_TEST (-20.0)
+/** Even launcher cover open limit. */
+#define EVEN_LAUNCHER_COVER_OPEN_LIMIT (-20.0f)
+/** Odd launcher retraction reset. */
+#define ODD_LAUNCHER_RETRACTION_RESET 20.0f
+/** Even launcher retraction reset. */
+#define EVEN_LAUNCHER_RETRACTION_RESET 20.0f
 
 enum {
     WEAPON_UPDATE_IDLE,

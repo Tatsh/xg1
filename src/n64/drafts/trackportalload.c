@@ -34,8 +34,8 @@ s32 LoadLinkedTrackPortalPair(TrackPortalSceneRecord *record) {
                                            0);
     destination->transit.widthScale =
         (destination->transit.path.sideWidths[0] + destination->transit.path.sideWidths[1]) *
-        g_dTrackPortalWidthScale;
-    destination->transit.widthScale *= g_dTrackPortalDestinationWidthScale;
+        TRACK_PORTAL_WIDTH_SCALE;
+    destination->transit.widthScale *= TRACK_PORTAL_DESTINATION_WIDTH_SCALE;
     destination->transit.membraneVertices[0] = g_apRecoveryPortalMembraneVertices[0];
     destination->transit.membraneVertices[1] = g_apRecoveryPortalMembraneVertices[1];
 
@@ -68,21 +68,21 @@ s32 LoadLinkedTrackPortalPair(TrackPortalSceneRecord *record) {
                                            0);
     source->transit.widthScale =
         (source->transit.path.sideWidths[0] + source->transit.path.sideWidths[1]) *
-        g_dTrackPortalWidthScale;
+        TRACK_PORTAL_WIDTH_SCALE;
     source->transit.membraneVertices[0] = destination->transit.membraneVertices[0];
     source->transit.membraneVertices[1] = destination->transit.membraneVertices[1];
     destination->transit.kind = PORTAL_TRACK_DESTINATION;
     destination->transit.paired = &source->transit;
     destination->transit.phase = PORTAL_ACTIVE;
     destination->transit.racer = 0;
-    destination->transit.openingWeight = g_flTrackPortalInitialOpeningWeight;
+    destination->transit.openingWeight = TRACK_PORTAL_INITIAL_OPENING_WEIGHT;
     destination->transit.soundHandle = PORTAL_SOUND_NONE;
     destination->transit.unrecoveredTail[0] = g_dwRaceHudRenderFrameCounter - 1;
     source->transit.paired = &destination->transit;
     source->transit.phase = PORTAL_ACTIVE;
     source->transit.kind = PORTAL_TRACK_SOURCE;
     source->transit.racer = 0;
-    source->transit.openingWeight = g_flTrackPortalInitialOpeningWeight;
+    source->transit.openingWeight = TRACK_PORTAL_INITIAL_OPENING_WEIGHT;
     source->transit.soundHandle = PORTAL_SOUND_NONE;
     source->transit.unrecoveredTail[0] = g_dwRaceHudRenderFrameCounter - 1;
     return TRACK_PORTAL_RECORD_BYTES;

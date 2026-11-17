@@ -34,7 +34,7 @@ void UpdateRacerSpeedSiphonBeam(RacerSpeedSiphonBeamPrefix *beam, void *previous
     beam->origin[0] = controller->addedOffset[0] + racer->position[0];
     beam->origin[1] = controller->addedOffset[1] + racer->position[1];
     beam->origin[2] = controller->addedOffset[2] + racer->position[2];
-    nearestDistance = g_flSpeedSiphonMaximumRange;
+    nearestDistance = SPEED_SIPHON_MAXIMUM_RANGE;
     gravity[0] = racer->gravity.acceleration[0];
     gravity[1] = racer->gravity.acceleration[1];
     gravity[2] = racer->gravity.acceleration[2];
@@ -55,8 +55,8 @@ void UpdateRacerSpeedSiphonBeam(RacerSpeedSiphonBeamPrefix *beam, void *previous
                 continue;
             }
             gravityDot = DotProduct3(direction, gravity);
-            if (gravityDot > g_dSpeedSiphonMaximumGravityDot ||
-                gravityDot < g_dSpeedSiphonMinimumGravityDot) {
+            if (gravityDot > SPEED_SIPHON_MAXIMUM_GRAVITY_DOT ||
+                gravityDot < SPEED_SIPHON_MINIMUM_GRAVITY_DOT) {
                 continue;
             }
             nearestIndex = index;
@@ -66,9 +66,9 @@ void UpdateRacerSpeedSiphonBeam(RacerSpeedSiphonBeamPrefix *beam, void *previous
     if (nearestIndex == SPEED_SIPHON_NO_TARGET || beam->phase == SPEED_SIPHON_FADING) {
         if (beam->phase == SPEED_SIPHON_FADING) {
             beam->length =
-                InterpolateFloatWith4096Weight(beam->length, 0.0f, g_flSpeedSiphonFadeWeight);
+                InterpolateFloatWith4096Weight(beam->length, 0.0f, SPEED_SIPHON_FADE_WEIGHT);
             beam->width = InterpolateFloatWith4096Weight(
-                beam->width, g_flSpeedSiphonFadeWidth, g_flSpeedSiphonFadeWeight);
+                beam->width, SPEED_SIPHON_FADE_WIDTH, SPEED_SIPHON_FADE_WEIGHT);
         } else {
             if (beam->phase == SPEED_SIPHON_SEARCHING) {
                 if (beam->acquisitionGraceFrames == 0 ||
@@ -80,19 +80,19 @@ void UpdateRacerSpeedSiphonBeam(RacerSpeedSiphonBeamPrefix *beam, void *previous
                 }
             }
             beam->length = InterpolateFloatWith4096Weight(
-                beam->length, g_flSpeedSiphonSearchLength, g_flSpeedSiphonSearchWeight);
+                beam->length, SPEED_SIPHON_SEARCH_LENGTH, SPEED_SIPHON_SEARCH_WEIGHT);
             beam->width = InterpolateFloatWith4096Weight(
-                beam->width, g_flSpeedSiphonSearchWidth, g_flSpeedSiphonSearchWeight);
+                beam->width, SPEED_SIPHON_SEARCH_WIDTH, SPEED_SIPHON_SEARCH_WEIGHT);
         }
         memcpy(controller->effect.aimed.direction, racer->weaponAimDirection, sizeof(direction));
         memcpy(direction, racer->weaponAimDirection, sizeof(direction));
     } else {
         beam->length =
             InterpolateFloatWith4096Weight(beam->length,
-                                           (f32)((f64)nearestDistance * g_dSpeedSiphonLengthScale),
+                                           (f32)((f64)nearestDistance * SPEED_SIPHON_LENGTH_SCALE),
                                            SPEED_SIPHON_TRACKING_LENGTH_WEIGHT);
         beam->width = InterpolateFloatWith4096Weight(
-            beam->width, g_flSpeedSiphonTrackingWidth, nearestDistance);
+            beam->width, SPEED_SIPHON_TRACKING_WIDTH, nearestDistance);
         target = &g_adRacerPhysicsStates[nearestIndex];
         direction[0] = target->position[0] - racer->position[0];
         direction[1] = target->position[1] - racer->position[1];
@@ -104,9 +104,9 @@ void UpdateRacerSpeedSiphonBeam(RacerSpeedSiphonBeamPrefix *beam, void *previous
         memcpy(velocity, target->frameDisplacement, sizeof(velocity));
         if ((f64)__builtin_sqrtf(velocity[0] * velocity[0] + velocity[1] * velocity[1] +
                                  velocity[2] * velocity[2]) > 0.0) {
-            velocity[0] = (f32)((f64)velocity[0] * g_dSpeedSiphonVelocityFraction);
-            velocity[1] = (f32)((f64)velocity[1] * g_dSpeedSiphonVelocityFraction);
-            velocity[2] = (f32)((f64)velocity[2] * g_dSpeedSiphonVelocityFraction);
+            velocity[0] = (f32)((f64)velocity[0] * SPEED_SIPHON_VELOCITY_FRACTION);
+            velocity[1] = (f32)((f64)velocity[1] * SPEED_SIPHON_VELOCITY_FRACTION);
+            velocity[2] = (f32)((f64)velocity[2] * SPEED_SIPHON_VELOCITY_FRACTION);
             target->velocity[0] -= velocity[0];
             target->velocity[1] -= velocity[1];
             target->velocity[2] -= velocity[2];
@@ -114,9 +114,9 @@ void UpdateRacerSpeedSiphonBeam(RacerSpeedSiphonBeamPrefix *beam, void *previous
             target->previousVelocity[1] -= velocity[1];
             target->previousVelocity[2] -= velocity[2];
             memcpy(velocity, racer->frameDisplacement, sizeof(velocity));
-            velocity[0] = (f32)((f64)velocity[0] * g_dSpeedSiphonVelocityFraction);
-            velocity[1] = (f32)((f64)velocity[1] * g_dSpeedSiphonVelocityFraction);
-            velocity[2] = (f32)((f64)velocity[2] * g_dSpeedSiphonVelocityFraction);
+            velocity[0] = (f32)((f64)velocity[0] * SPEED_SIPHON_VELOCITY_FRACTION);
+            velocity[1] = (f32)((f64)velocity[1] * SPEED_SIPHON_VELOCITY_FRACTION);
+            velocity[2] = (f32)((f64)velocity[2] * SPEED_SIPHON_VELOCITY_FRACTION);
             racer->velocity[0] += velocity[0];
             racer->velocity[1] += velocity[1];
             racer->velocity[2] += velocity[2];
@@ -133,11 +133,11 @@ void UpdateRacerSpeedSiphonBeam(RacerSpeedSiphonBeamPrefix *beam, void *previous
         }
     }
     beam->direction[0] = InterpolateFloatWith4096Weight(
-        beam->direction[0], direction[0], g_flSpeedSiphonDirectionWeight);
+        beam->direction[0], direction[0], SPEED_SIPHON_DIRECTION_WEIGHT);
     beam->direction[1] = InterpolateFloatWith4096Weight(
-        beam->direction[1], direction[1], g_flSpeedSiphonDirectionWeight);
+        beam->direction[1], direction[1], SPEED_SIPHON_DIRECTION_WEIGHT);
     beam->direction[2] = InterpolateFloatWith4096Weight(
-        beam->direction[2], direction[2], g_flSpeedSiphonDirectionWeight);
+        beam->direction[2], direction[2], SPEED_SIPHON_DIRECTION_WEIGHT);
     beam->secondTextureOffset += SPEED_SIPHON_SECOND_TEXTURE_STEP;
     beam->firstTextureOffset += SPEED_SIPHON_FIRST_TEXTURE_STEP;
 }

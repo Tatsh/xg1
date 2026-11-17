@@ -202,26 +202,26 @@ extern RacerPhysicsStateCandidate g_adRacerPhysicsStates[];
 extern s32 g_nRacerMovementMode;
 /** @ghidraAddress USA: 0x80095f68 */
 extern u32 g_dwRacerInputOptions;
-/** @ghidraAddress USA: 0x8009bb9c */
-extern const f32 g_flInputSpeedTarget;
-/** @ghidraAddress USA: 0x8009bba0 */
-extern const f32 g_flInputSpeedRiseLimit;
-/** @ghidraAddress USA: 0x8009bba8 */
-extern const f64 g_dInputSpeedRiseFactor;
-/** @ghidraAddress USA: 0x8009bbb0 */
-extern const f32 g_flInputSpeedFallLimit;
-/** @ghidraAddress USA: 0x8009bbb8 */
-extern const f64 g_dInputSpeedFallFactor;
-/** @ghidraAddress USA: 0x8009bbc0 */
-extern const f32 g_flInitialVelocitySpeedLimit;
-/** @ghidraAddress USA: 0x8009bbc4 */
-extern const f32 g_flInitialVelocityScale;
-/** @ghidraAddress USA: 0x8009bbc8 */
-extern const f64 g_dFinishDirectionTurnFactor;
-/** @ghidraAddress USA: 0x8009bbd0 */
-extern const f32 g_flFinishDriftTarget;
-/** @ghidraAddress USA: 0x8009bbd8 */
-extern const f64 g_dFinishDriftResponse;
+/** Input speed target. */
+#define INPUT_SPEED_TARGET 110.0f
+/** Input speed rise limit. */
+#define INPUT_SPEED_RISE_LIMIT 2.0f
+/** Input speed rise factor. */
+#define INPUT_SPEED_RISE_FACTOR 0.1
+/** Input speed fall limit. */
+#define INPUT_SPEED_FALL_LIMIT 1.0f
+/** Input speed fall factor. */
+#define INPUT_SPEED_FALL_FACTOR 0.1
+/** Initial velocity speed limit. */
+#define INITIAL_VELOCITY_SPEED_LIMIT 100.0f
+/** Initial velocity scale. */
+#define INITIAL_VELOCITY_SCALE 0.33333334f
+/** Finish direction turn factor. */
+#define FINISH_DIRECTION_TURN_FACTOR 0.002
+/** Finish drift target. */
+#define FINISH_DRIFT_TARGET 150.0f
+/** Finish drift response. */
+#define FINISH_DRIFT_RESPONSE 0.1
 
 typedef struct {
     s32 mode;
@@ -240,40 +240,40 @@ extern s32 g_nRaceLocalPlayerCount;
 extern RacerRaceConfigurationCandidate g_sPhysicsRaceConfiguration;
 /** @ghidraAddress USA: 0x801676e0 */
 extern RacerTrackRecordCandidate g_adPhysicsTrackRecords[];
-/** @ghidraAddress USA: 0x8009bbe0 */
-extern const f32 g_flLapWeaponEnergyReset;
+/** Lap weapon energy reset. */
+#define LAP_WEAPON_ENERGY_RESET 100.0f
 /** @ghidraAddress USA: 0x80106eb8 */
 extern u32 g_dwLastRacerInputButtons;
-/** @ghidraAddress USA: 0x8009bbe4 */
-extern const f32 g_flSteeringDisruptionScale;
-/** @ghidraAddress USA: 0x8009bbe8 */
-extern const f32 g_flSteeringDisruptionBase;
-/** @ghidraAddress USA: 0x8009bbec */
-extern const f32 g_flSteeringMinimum;
-/** @ghidraAddress USA: 0x8009bbf0 */
-extern const f32 g_flSteeringMaximum;
-/** @ghidraAddress USA: 0x8009bbf4 */
-extern const f32 g_flSteeringNormalizationScale;
-/** @ghidraAddress USA: 0x8009bbf8 */
-extern const f64 g_dSteeringCurveWeight;
-/** @ghidraAddress USA: 0x8009bc00 */
-extern const f32 g_flRacerProximityBase;
-/** @ghidraAddress USA: 0x8009bc08 */
-extern const f64 g_dRacerCollisionExtentScale;
-/** @ghidraAddress USA: 0x8009bc10 */
-extern const f64 g_dCollisionWeightComplement;
-/** @ghidraAddress USA: 0x8009bc18 */
-extern const f32 g_flCollisionWeightComplement;
-/** @ghidraAddress USA: 0x8009bc1c */
-extern const f32 g_flCollisionSoundLimitTest;
-/** @ghidraAddress USA: 0x8009bc20 */
-extern const f32 g_flCollisionSoundLimitValue;
-/** @ghidraAddress USA: 0x8009bc24 */
-extern const f32 g_flCollisionSoundClampTest;
-/** @ghidraAddress USA: 0x8009bc28 */
-extern const f32 g_flCollisionSoundClampValue;
-/** @ghidraAddress USA: 0x8009bc2c */
-extern const f32 g_flRacerProximityScale;
+/** Steering disruption scale. */
+#define STEERING_DISRUPTION_SCALE 0.004166667f
+/** Steering disruption base. */
+#define STEERING_DISRUPTION_BASE 1.0f
+/** Steering minimum. */
+#define STEERING_MINIMUM (-70.0f)
+/** Steering maximum. */
+#define STEERING_MAXIMUM 70.0f
+/** Steering normalization scale. */
+#define STEERING_NORMALIZATION_SCALE 0.014285714f
+/** Steering curve weight. */
+#define STEERING_CURVE_WEIGHT 0.5
+/** Racer proximity base. */
+#define RACER_PROXIMITY_BASE 1.0f
+/** Racer collision extent scale. */
+#define RACER_COLLISION_EXTENT_SCALE 0.4
+/** Collision weight complement double. */
+#define COLLISION_WEIGHT_COMPLEMENT_DOUBLE 1.0
+/** Collision weight complement. */
+#define COLLISION_WEIGHT_COMPLEMENT 1.0f
+/** Collision sound limit test. */
+#define COLLISION_SOUND_LIMIT_TEST 65536.0f
+/** Collision sound limit value. */
+#define COLLISION_SOUND_LIMIT_VALUE 65536.0f
+/** Collision sound clamp test. */
+#define COLLISION_SOUND_CLAMP_TEST 65536.0f
+/** Collision sound clamp value. */
+#define COLLISION_SOUND_CLAMP_VALUE 65536.0f
+/** Racer proximity scale. */
+#define RACER_PROXIMITY_SCALE 30.0f
 
 /* Incomplete race setup prefix; extend before allocating or traversing setup records. */
 typedef struct {
@@ -286,180 +286,180 @@ typedef struct {
 
 /** @ghidraAddress USA: 0x80169ad8 */
 extern RacerNeighborResponseCandidate *g_pRacerNeighborResponse;
-/** @ghidraAddress USA: 0x8009bc30 */
-extern const f64 g_dRacerGapResponseScale;
-/** @ghidraAddress USA: 0x8009bc38 */
-extern const f32 g_flFasterNeighborSpeedMargin;
-/** @ghidraAddress USA: 0x8009bc3c */
-extern const f32 g_flSlowerNeighborSpeedMargin;
-/** @ghidraAddress USA: 0x8009bc40 */
-extern const f64 g_dChassisAlignmentMinimum;
-/** @ghidraAddress USA: 0x8009bc48 */
-extern const f64 g_dChassisAlignmentLowerCorrection;
-/** @ghidraAddress USA: 0x8009bc50 */
-extern const f64 g_dChassisAlignmentMaximum;
+/** Racer gap response scale. */
+#define RACER_GAP_RESPONSE_SCALE 0.000125
+/** Faster neighbor speed margin. */
+#define FASTER_NEIGHBOR_SPEED_MARGIN 20.0f
+/** Slower neighbor speed margin. */
+#define SLOWER_NEIGHBOR_SPEED_MARGIN 20.0f
+/** Chassis alignment minimum. */
+#define CHASSIS_ALIGNMENT_MINIMUM (-0.3)
+/** Chassis alignment lower correction. */
+#define CHASSIS_ALIGNMENT_LOWER_CORRECTION 0.3
+/** Chassis alignment maximum. */
+#define CHASSIS_ALIGNMENT_MAXIMUM 0.3
 /** @ghidraAddress USA: 0x80095688 */
 extern s32 g_nLoadedRaceTrackIndex;
-/** @ghidraAddress USA: 0x8009bc58 */
-extern const f64 g_dRearMovementHeldResponse;
-/** @ghidraAddress USA: 0x8009bc60 */
-extern const f64 g_dRearMovementAlternateResponse;
-/** @ghidraAddress USA: 0x8009bc68 */
-extern const f64 g_dRearMovementDefaultResponse;
-/** @ghidraAddress USA: 0x8009bc70 */
-extern const f32 g_flRearProbeCorrectionLimitScale;
-/** @ghidraAddress USA: 0x8009bc74 */
-extern const f32 g_flTrackCrossingVelocityScale;
-/** @ghidraAddress USA: 0x8009bc78 */
-extern const f64 g_dDirectionResponseMaximumTest;
-/** @ghidraAddress USA: 0x8009bc80 */
-extern const f32 g_flDirectionResponseMaximum;
-/** @ghidraAddress USA: 0x8009bc88 */
-extern const f64 g_dDirectionResponseMinimumTest;
-/** @ghidraAddress USA: 0x8009bc90 */
-extern const f32 g_flDirectionResponseMinimum;
-/** @ghidraAddress USA: 0x8009bc98 */
-extern const f64 g_dBoostActivationStrengthLimit;
-/** @ghidraAddress USA: 0x8009bca0 */
-extern const f64 g_dBoostActivationStrengthIncrease;
-/** @ghidraAddress USA: 0x8009bca8 */
-extern const f64 g_dBoostDecayPerFrame;
-/** @ghidraAddress USA: 0x8009bcb0 */
-extern const f32 g_flContactRumbleThreshold;
-/** @ghidraAddress USA: 0x8009bcb4 */
-extern const f32 g_flDefaultContactRumbleThreshold;
-/** @ghidraAddress USA: 0x8009bcb8 */
-extern const f32 g_flContactRumbleScale;
-/** @ghidraAddress USA: 0x8009bcbc */
-extern const f32 g_flContactRumbleMaximum;
-/** @ghidraAddress USA: 0x8009bcc0 */
-extern const f32 g_flContactRumbleMinimum;
-/** @ghidraAddress USA: 0x8009bcc4 */
-extern const f32 g_flContactSoundImpactMaximum;
-/** @ghidraAddress USA: 0x8009bcc8 */
-extern const f32 g_flAlternateContactSoundThreshold;
-/** @ghidraAddress USA: 0x8009bcd0 */
-extern const f64 g_dAlternateContactSoundScale;
-/** @ghidraAddress USA: 0x8009bcd8 */
-extern const f64 g_dAlternateContactSoundMaximum;
-/** @ghidraAddress USA: 0x8009bce0 */
-extern const f32 g_flDefaultContactSoundThreshold;
-/** @ghidraAddress USA: 0x8009bce8 */
-extern const f64 g_dDefaultContactSoundScale;
-/** @ghidraAddress USA: 0x8009bcf0 */
-extern const f64 g_dDefaultContactSoundMaximum;
-/** @ghidraAddress USA: 0x8009bcf8 */
-extern const f32 g_flSteeringSpeedReference;
-/** @ghidraAddress USA: 0x8009bcfc */
-extern const f32 g_flSteeringLowSpeedScale;
-/** @ghidraAddress USA: 0x8009bd00 */
-extern const f32 g_flSteeringBaseScale;
-/** @ghidraAddress USA: 0x8009bd08 */
-extern const f64 g_dSteeringAngleScale;
-/** @ghidraAddress USA: 0x8009bd10 */
-extern const f64 g_dTrackDirectionProjectionMinimum;
-/** @ghidraAddress USA: 0x8009bd18 */
-extern const f32 g_flTrackDirectionNudge;
-/** @ghidraAddress USA: 0x8009bd1c */
-extern const f32 g_flNegativeTrackSideNudge;
-/** @ghidraAddress USA: 0x8009bd20 */
-extern const f32 g_flPositiveTrackSideNudge;
+/** Rear movement held response. */
+#define REAR_MOVEMENT_HELD_RESPONSE 0.8
+/** Rear movement alternate response. */
+#define REAR_MOVEMENT_ALTERNATE_RESPONSE 0.86
+/** Rear movement default response. */
+#define REAR_MOVEMENT_DEFAULT_RESPONSE 0.7
+/** Rear probe correction limit scale. */
+#define REAR_PROBE_CORRECTION_LIMIT_SCALE 3.0f
+/** Track crossing velocity scale. */
+#define TRACK_CROSSING_VELOCITY_SCALE 4.0f
+/** Direction response maximum test. */
+#define DIRECTION_RESPONSE_MAXIMUM_TEST 0.83
+/** Direction response maximum. */
+#define DIRECTION_RESPONSE_MAXIMUM 0.83f
+/** Direction response minimum test. */
+#define DIRECTION_RESPONSE_MINIMUM_TEST 0.3
+/** Direction response minimum. */
+#define DIRECTION_RESPONSE_MINIMUM 0.3f
+/** Boost activation strength limit. */
+#define BOOST_ACTIVATION_STRENGTH_LIMIT 0.1
+/** Boost activation strength increase. */
+#define BOOST_ACTIVATION_STRENGTH_INCREASE 1.2
+/** Boost decay per frame. */
+#define BOOST_DECAY_PER_FRAME 0.0033333333333333335
+/** Contact rumble threshold. */
+#define CONTACT_RUMBLE_THRESHOLD 20.0f
+/** Default contact rumble threshold. */
+#define DEFAULT_CONTACT_RUMBLE_THRESHOLD 12.0f
+/** Contact rumble scale. */
+#define CONTACT_RUMBLE_SCALE 0.5f
+/** Contact rumble maximum. */
+#define CONTACT_RUMBLE_MAXIMUM 32.0f
+/** Contact rumble minimum. */
+#define CONTACT_RUMBLE_MINIMUM 1.0f
+/** Contact sound impact maximum. */
+#define CONTACT_SOUND_IMPACT_MAXIMUM 64.0f
+/** Alternate contact sound threshold. */
+#define ALTERNATE_CONTACT_SOUND_THRESHOLD 8.0f
+/** Alternate contact sound scale. */
+#define ALTERNATE_CONTACT_SOUND_SCALE 32768.0
+/** Alternate contact sound maximum. */
+#define ALTERNATE_CONTACT_SOUND_MAXIMUM 65536.0
+/** Default contact sound threshold. */
+#define DEFAULT_CONTACT_SOUND_THRESHOLD 12.0f
+/** Default contact sound scale. */
+#define DEFAULT_CONTACT_SOUND_SCALE 32768.0
+/** Default contact sound maximum. */
+#define DEFAULT_CONTACT_SOUND_MAXIMUM 65536.0
+/** Steering speed reference. */
+#define STEERING_SPEED_REFERENCE 30.0f
+/** Steering low speed scale. */
+#define STEERING_LOW_SPEED_SCALE 0.05f
+/** Steering base scale. */
+#define STEERING_BASE_SCALE 1.0f
+/** Steering angle scale. */
+#define STEERING_ANGLE_SCALE 0.11
+/** Track direction projection minimum. */
+#define TRACK_DIRECTION_PROJECTION_MINIMUM 0.3
+/** Track direction nudge. */
+#define TRACK_DIRECTION_NUDGE 5.0f
+/** Negative track side nudge. */
+#define NEGATIVE_TRACK_SIDE_NUDGE 1.0f
+/** Positive track side nudge. */
+#define POSITIVE_TRACK_SIDE_NUDGE (-1.0f)
 /** @ghidraAddress USA: 0x80106e38 */
 extern const f32 g_afContactLongitudinalDrag[];
 /** @ghidraAddress USA: 0x80106df8 */
 extern const f32 g_afContactTraction[];
-/** @ghidraAddress USA: 0x8009bd24 */
-extern const f32 g_flLowSpeedBrakeThreshold;
-/** @ghidraAddress USA: 0x8009bd28 */
-extern const f64 g_dLowSpeedBrakeImpulse;
-/** @ghidraAddress USA: 0x8009bd30 */
-extern const f32 g_flBrakeSpeedReference;
-/** @ghidraAddress USA: 0x8009bd34 */
-extern const f32 g_flHighSpeedBrakeDragScale;
-/** @ghidraAddress USA: 0x8009bd38 */
-extern const f32 g_flLowSpeedBrakeDragBase;
-/** @ghidraAddress USA: 0x8009bd3c */
-extern const f32 g_flHeldSlidePositiveThreshold;
-/** @ghidraAddress USA: 0x8009bd40 */
-extern const f32 g_flHeldSlideNegativeThreshold;
-/** @ghidraAddress USA: 0x8009bd48 */
-extern const f64 g_dSlidePositiveThreshold;
-/** @ghidraAddress USA: 0x8009bd50 */
-extern const f64 g_dSlideNegativeThreshold;
-/** @ghidraAddress USA: 0x8009bd58 */
-extern const f64 g_dHeldLateralFrictionScale;
+/** Low speed brake threshold. */
+#define LOW_SPEED_BRAKE_THRESHOLD 10.0f
+/** Low speed brake impulse. */
+#define LOW_SPEED_BRAKE_IMPULSE 0.2
+/** Brake speed reference. */
+#define BRAKE_SPEED_REFERENCE 50.0f
+/** High speed brake drag scale. */
+#define HIGH_SPEED_BRAKE_DRAG_SCALE 3.0f
+/** Low speed brake drag base. */
+#define LOW_SPEED_BRAKE_DRAG_BASE 3.0f
+/** Held slide positive threshold. */
+#define HELD_SLIDE_POSITIVE_THRESHOLD 2.0f
+/** Held slide negative threshold. */
+#define HELD_SLIDE_NEGATIVE_THRESHOLD (-2.0f)
+/** Slide positive threshold. */
+#define SLIDE_POSITIVE_THRESHOLD 1.5
+/** Slide negative threshold. */
+#define SLIDE_NEGATIVE_THRESHOLD (-1.5)
+/** Held lateral friction scale. */
+#define HELD_LATERAL_FRICTION_SCALE 0.7
 /** @ghidraAddress USA: 0x80167c20 */
 extern f32 g_flAccelerationRaceScale;
-/** @ghidraAddress USA: 0x8009bd60 */
-extern const f64 g_dAccelerationOptionScale;
-/** @ghidraAddress USA: 0x8009bd68 */
-extern const f32 g_flAccelerationSpeedGapThreshold;
-/** @ghidraAddress USA: 0x8009bd6c */
-extern const f32 g_flNearTargetBoostUnit;
-/** @ghidraAddress USA: 0x8009bd70 */
-extern const f64 g_dNearTargetAccelerationScale;
-/** @ghidraAddress USA: 0x8009bd78 */
-extern const f32 g_flFarTargetBoostUnit;
-/** @ghidraAddress USA: 0x8009bd80 */
-extern const f64 g_dFarTargetAccelerationScale;
-/** @ghidraAddress USA: 0x8009bd88 */
-extern const f64 g_dFarTargetAccelerationReduction;
-/** @ghidraAddress USA: 0x8009bd90 */
-extern const f64 g_dBankResponse;
-/** @ghidraAddress USA: 0x8009bd98 */
-extern const f64 g_dRearContactParallelPerturbation;
-/** @ghidraAddress USA: 0x8009bda0 */
-extern const f32 g_flAirborneSpeedTarget;
-/** @ghidraAddress USA: 0x8009bda8 */
-extern const f64 g_dAirborneSpeedRiseFactor;
-/** @ghidraAddress USA: 0x8009bdb0 */
-extern const f64 g_dAirborneSpeedDecay;
-/** @ghidraAddress USA: 0x8009bdb8 */
-extern const f32 g_flGroundSpeedSnapPositive;
-/** @ghidraAddress USA: 0x8009bdbc */
-extern const f32 g_flGroundSpeedSnapNegative;
-/** @ghidraAddress USA: 0x8009bdc0 */
-extern const f32 g_flGroundSpeedSlowResponseThreshold;
-/** @ghidraAddress USA: 0x8009bdc8 */
-extern const f64 g_dGroundSpeedSlowResponse;
-/** @ghidraAddress USA: 0x8009bdd0 */
-extern const f64 g_dGroundSpeedFastResponse;
-/** @ghidraAddress USA: 0x8009bdd8 */
-extern const f32 g_flTravelPhasePeriod;
-/** @ghidraAddress USA: 0x8009bddc */
-extern const f32 g_flPitchInputMinimum;
-/** @ghidraAddress USA: 0x8009bde0 */
-extern const f32 g_flPitchInputMaximum;
-/** @ghidraAddress USA: 0x8009bde4 */
-extern const f32 g_flPitchInputScale;
-/** @ghidraAddress USA: 0x8009bde8 */
-extern const f32 g_flChassisPositionInterpolation;
-/** @ghidraAddress USA: 0x8009bdf0 */
-extern const f64 g_dFrontPitchGravityScale;
-/** @ghidraAddress USA: 0x8009bdf8 */
-extern const f64 g_dRearPitchGravityScale;
-/** @ghidraAddress USA: 0x8009be00 */
-extern const f64 g_dGravityUnit;
-/** @ghidraAddress USA: 0x8009be08 */
-extern const f32 g_flSteeringDisruptionDecay;
-/** @ghidraAddress USA: 0x8009be10 */
-extern const f64 g_dSecondaryPointMinimumTest;
-/** @ghidraAddress USA: 0x8009be18 */
-extern const f32 g_flRearSecondaryPointMinimum;
-/** @ghidraAddress USA: 0x8009be1c */
-extern const f32 g_flSecondaryPointMaximum;
-/** @ghidraAddress USA: 0x8009be20 */
-extern const f32 g_flFrontSecondaryPointMinimum;
-/** @ghidraAddress USA: 0x8009be24 */
-extern const f32 g_flRecoveryTrackDistance;
-/** @ghidraAddress USA: 0x8009be28 */
-extern const f64 g_dParticleDirectionPerturbation;
-/** @ghidraAddress USA: 0x8009be30 */
-extern const f64 g_dParticleRearOffset;
-/** @ghidraAddress USA: 0x8009be38 */
-extern const f64 g_dParticleUpVelocity;
-/** @ghidraAddress USA: 0x8009be40 */
-extern const f32 g_flParticleGravityScale;
+/** Acceleration option scale. */
+#define ACCELERATION_OPTION_SCALE 1.5
+/** Acceleration speed gap threshold. */
+#define ACCELERATION_SPEED_GAP_THRESHOLD 30.0f
+/** Near target boost unit. */
+#define NEAR_TARGET_BOOST_UNIT 1.0f
+/** Near target acceleration scale. */
+#define NEAR_TARGET_ACCELERATION_SCALE 0.7
+/** Far target boost unit. */
+#define FAR_TARGET_BOOST_UNIT 1.0f
+/** Far target acceleration scale. */
+#define FAR_TARGET_ACCELERATION_SCALE 0.7
+/** Far target acceleration reduction. */
+#define FAR_TARGET_ACCELERATION_REDUCTION 0.5
+/** Bank response. */
+#define BANK_RESPONSE 0.1
+/** Rear contact parallel perturbation. */
+#define REAR_CONTACT_PARALLEL_PERTURBATION 0.1
+/** Airborne speed target. */
+#define AIRBORNE_SPEED_TARGET 110.0f
+/** Airborne speed rise factor. */
+#define AIRBORNE_SPEED_RISE_FACTOR 0.01
+/** Airborne speed decay. */
+#define AIRBORNE_SPEED_DECAY 0.99
+/** Ground speed snap positive. */
+#define GROUND_SPEED_SNAP_POSITIVE 1.0f
+/** Ground speed snap negative. */
+#define GROUND_SPEED_SNAP_NEGATIVE (-1.0f)
+/** Ground speed slow response threshold. */
+#define GROUND_SPEED_SLOW_RESPONSE_THRESHOLD 20.0f
+/** Ground speed slow response. */
+#define GROUND_SPEED_SLOW_RESPONSE 0.02
+/** Ground speed fast response. */
+#define GROUND_SPEED_FAST_RESPONSE 0.1
+/** Travel phase period. */
+#define TRAVEL_PHASE_PERIOD 65536.0f
+/** Pitch input minimum. */
+#define PITCH_INPUT_MINIMUM (-70.0f)
+/** Pitch input maximum. */
+#define PITCH_INPUT_MAXIMUM 70.0f
+/** Pitch input scale. */
+#define PITCH_INPUT_SCALE 0.014285714f
+/** Chassis position interpolation. */
+#define CHASSIS_POSITION_INTERPOLATION 0.5f
+/** Front pitch gravity scale. */
+#define FRONT_PITCH_GRAVITY_SCALE 0.4
+/** Rear pitch gravity scale. */
+#define REAR_PITCH_GRAVITY_SCALE 0.3
+/** Gravity unit. */
+#define GRAVITY_UNIT 1.0
+/** Steering disruption decay. */
+#define STEERING_DISRUPTION_DECAY 1.0f
+/** Secondary point minimum test. */
+#define SECONDARY_POINT_MINIMUM_TEST (-1.8)
+/** Rear secondary point minimum. */
+#define REAR_SECONDARY_POINT_MINIMUM (-1.8f)
+/** Secondary point maximum. */
+#define SECONDARY_POINT_MAXIMUM 10.0f
+/** Front secondary point minimum. */
+#define FRONT_SECONDARY_POINT_MINIMUM (-1.8f)
+/** Recovery track distance. */
+#define RECOVERY_TRACK_DISTANCE 4000.0f
+/** Particle direction perturbation. */
+#define PARTICLE_DIRECTION_PERTURBATION 0.1
+/** Particle rear offset. */
+#define PARTICLE_REAR_OFFSET 20.0
+/** Particle up velocity. */
+#define PARTICLE_UP_VELOCITY 5.0
+/** Particle gravity scale. */
+#define PARTICLE_GRAVITY_SCALE 0.5f
 
 enum {
     RACER_COLLISION_INPUT_EFFECT_FRAMES = 20,

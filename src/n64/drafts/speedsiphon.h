@@ -63,35 +63,33 @@ extern const f32 g_flSpeedSiphonInitialScale;
  */
 void UpdateRacerSpeedSiphonBeam(RacerSpeedSiphonBeamPrefix *beam, void *previous);
 
-/** Maximum target distance in world units. @ghidraAddress USA: 0x8009ef64 */
-extern const f32 g_flSpeedSiphonMaximumRange;
-/** Upper gravity-relative dot-product limit. @ghidraAddress USA: 0x8009ef68 */
-extern const f64 g_dSpeedSiphonMaximumGravityDot;
-/** Lower gravity-relative dot-product limit. @ghidraAddress USA: 0x8009ef70 */
-extern const f64 g_dSpeedSiphonMinimumGravityDot;
-/** Width/length interpolation weight while fading, in 4096ths. @ghidraAddress USA: 0x8009ef78 */
-extern const f32 g_flSpeedSiphonFadeWeight;
-/** Width approached during fading. @ghidraAddress USA: 0x8009ef7c */
-extern const f32 g_flSpeedSiphonFadeWidth;
+/** Maximum target distance in world units. */
+#define SPEED_SIPHON_MAXIMUM_RANGE 4096.0f
+/** Upper gravity-relative dot-product limit. */
+#define SPEED_SIPHON_MAXIMUM_GRAVITY_DOT 0.174
+/** Lower gravity-relative dot-product limit. */
+#define SPEED_SIPHON_MINIMUM_GRAVITY_DOT (-0.174)
+/** Width/length interpolation weight while fading, in 4096ths. */
+#define SPEED_SIPHON_FADE_WEIGHT 68.0f
+/** Width approached during fading. */
+#define SPEED_SIPHON_FADE_WIDTH 0.025f
 /**
  * Width/length interpolation weight without a target, in 4096ths.
- * @ghidraAddress USA: 0x8009ef80
  */
-extern const f32 g_flSpeedSiphonSearchWeight;
-/** Length approached without a target. @ghidraAddress USA: 0x8009ef84 */
-extern const f32 g_flSpeedSiphonSearchLength;
-/** Width approached without a target. @ghidraAddress USA: 0x8009ef88 */
-extern const f32 g_flSpeedSiphonSearchWidth;
-/** Convert target world distance to beam Z scale. @ghidraAddress USA: 0x8009ef90 */
-extern const f64 g_dSpeedSiphonLengthScale;
-/** Width approached while tracking a target. @ghidraAddress USA: 0x8009ef98 */
-extern const f32 g_flSpeedSiphonTrackingWidth;
+#define SPEED_SIPHON_SEARCH_WEIGHT 68.0f
+/** Length approached without a target. */
+#define SPEED_SIPHON_SEARCH_LENGTH 10.0f
+/** Width approached without a target. */
+#define SPEED_SIPHON_SEARCH_WIDTH 1.0f
+/** Convert target world distance to beam Z scale. */
+#define SPEED_SIPHON_LENGTH_SCALE 0.01
+/** Width approached while tracking a target. */
+#define SPEED_SIPHON_TRACKING_WIDTH 1.0f
 /**
  * Displacement fraction subtracted from the target and added for the owner.
- * @ghidraAddress USA: 0x8009efa0
  */
-extern const f64 g_dSpeedSiphonVelocityFraction;
-/** Direction interpolation weight, in 4096ths. @ghidraAddress USA: 0x8009efa8 */
-extern const f32 g_flSpeedSiphonDirectionWeight;
+#define SPEED_SIPHON_VELOCITY_FRACTION 0.005
+/** Direction interpolation weight, in 4096ths. */
+#define SPEED_SIPHON_DIRECTION_WEIGHT 1024.0f
 
 #endif

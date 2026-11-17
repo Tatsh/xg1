@@ -21,18 +21,12 @@ enum {
     TRACK_PORTAL_FIND_CLOSEST = 1   /*!< Recompute the initial closest path node. */
 };
 
-/** Convert the sum of the path side widths into the track portal width scale.
- * @ghidraAddress USA: 0x8009ddd0
- */
-extern const f64 g_dTrackPortalWidthScale;
-/** Destination enlargement after rounding the base width to single precision.
- * @ghidraAddress USA: 0x8009ddd8
- */
-extern const f64 g_dTrackPortalDestinationWidthScale;
-/** Fully open interpolation weight for both endpoints.
- * @ghidraAddress USA: 0x8009dde0
- */
-extern const f32 g_flTrackPortalInitialOpeningWeight;
+/** Convert the sum of the path side widths into the track portal width scale. */
+#define TRACK_PORTAL_WIDTH_SCALE 0.005
+/** Destination enlargement after rounding the base width to single precision. */
+#define TRACK_PORTAL_DESTINATION_WIDTH_SCALE 3.5
+/** Fully open interpolation weight for both endpoints. */
+#define TRACK_PORTAL_INITIAL_OPENING_WEIGHT 4096.0f
 
 /** Record the alternate display-list cursor and render a nondormant track portal membrane.
  * @param camera Readable racer camera for membrane rendering.
