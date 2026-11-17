@@ -431,6 +431,7 @@ xg1_add_sn64_sources(xg1_n64
   graphicstasksubmit.c
   trackflashcreate.c
   scorepickupcreate.c
+  scrollingtrackeffect.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

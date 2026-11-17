@@ -6,14 +6,15 @@
 void RenderScrollingTrackEffect(const RacerCameraState *camera,
                                 TrackEffectScroll *object,
                                 s32 matrixBank) {
+    RacerCameraState *cameraData = (RacerCameraState *)camera;
     f32 translation[4][4];
     Gfx **displayList = &g_pAlternateDisplayListCursor;
 
     object->renderable.displayListStart = *displayList;
     BuildTranslationMatrixF(translation,
-                            object->renderable.position[0] - camera->eyePosition[0],
-                            object->renderable.position[1] - camera->eyePosition[1],
-                            object->renderable.position[2] - camera->eyePosition[2]);
+                            object->renderable.position[0] - cameraData->eyePosition[0],
+                            object->renderable.position[1] - cameraData->eyePosition[1],
+                            object->renderable.position[2] - cameraData->eyePosition[2]);
     PackFloatMatrixToRspFixed(translation, &g_pSceneMatrixBuffer[g_nSceneMatrixCount][matrixBank]);
     gSPMatrix((*displayList)++,
               &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][matrixBank],

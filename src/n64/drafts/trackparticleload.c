@@ -19,6 +19,7 @@ typedef struct {
 
 s32 LoadTrackTwelveParticleEmitter(const RaceMarkerSceneRecordCandidate *record,
                                    s32 alternateAtlas) {
+    RaceMarkerSceneRecordCandidate *recordData = (RaceMarkerSceneRecordCandidate *)record;
     AnimatedSpriteParticleEmitter *object;
     TrackPathProbeCandidate probe;
     f32 up[3];
@@ -37,9 +38,9 @@ s32 LoadTrackTwelveParticleEmitter(const RaceMarkerSceneRecordCandidate *record,
     object->scene.render = (SceneObjectRender *)RenderAnimatedSpriteParticles;
     object->directional = alternateAtlas;
     object->renderFlags = renderFlags | VISIBLE_SCENE_IGNORE_CULLING;
-    object->position[0] = record->position.values[0];
-    object->position[1] = record->position.values[1];
-    object->position[2] = record->position.values[2];
+    object->position[0] = recordData->position.values[0];
+    object->position[1] = recordData->position.values[1];
+    object->position[2] = recordData->position.values[2];
     probe.nodeIndices[0] =
         FindClosestTrackPathNode(object->position[0], object->position[1], object->position[2]);
     probe.nodeIndices[1] = PATH_PROBE_MISSING_NODE;
@@ -51,9 +52,9 @@ s32 LoadTrackTwelveParticleEmitter(const RaceMarkerSceneRecordCandidate *record,
     object->up[1] = -up[1];
     object->up[2] = -up[2];
     if (alternateAtlas || g_nLoadedRaceTrackIndex >= TRACK_PARTICLE_RECORD_DIRECTION_FIRST_TRACK) {
-        object->direction[0] = record->extent.values[0];
-        object->direction[1] = record->extent.values[1];
-        object->direction[2] = record->extent.values[2];
+        object->direction[0] = recordData->extent.values[0];
+        object->direction[1] = recordData->extent.values[1];
+        object->direction[2] = recordData->extent.values[2];
         NormalizeVectorComponentsOrZero(
             &object->direction[0], &object->direction[1], &object->direction[2]);
     } else {

@@ -152,7 +152,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [SelectStrongestLocalPointLights](src/n64/drafts/pointlights.c)                       | `0x800a13e8` | 93.74%              | 2252           | 2240           | No          |
 | [UpdatePooledRacerShots](src/n64/drafts/pooledshotupdate.c)                           | `0x800c2618` | 91.76%              | 2504           | 2512           | No          |
 | [InitializePortalMembraneGrids](src/n64/drafts/portalgrid.c)                          | `0x800d4968` | 97.96%              | 716            | 716            | No          |
-| [RenderPortalMembrane](src/n64/drafts/portalmembrane.c)                               | `0x800d6918` | 90.26%              | 1612           | 1640           | No          |
+| [RenderPortalMembrane](src/n64/drafts/portalmembrane.c)                               | `0x800d6918` | 95.98%              | 1612           | 1636           | No          |
 | [UpdatePortalMembraneVertexNormals](src/n64/drafts/portalnormals.c)                   | `0x800d7494` | 91.54%              | 820            | 804            | No          |
 | [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                            | `0x800d5b00` | 91.86%              | 3440           | 3484           | No          |
 | [UpdatePortalMembraneWaves](src/n64/drafts/portalwaves.c)                             | `0x800d704c` | 93.30%              | 1096           | 1100           | No          |
@@ -219,9 +219,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [InitializeScorePickupPlacement](src/n64/drafts/scorepickupinit.c)                    | `0x801045e8` | 94.19%              | 516            | 508            | No          |
 | [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                          | `0x80104b48` | 97.48%              | 1892           | 1892           | No          |
 | [ExportMaskedBlurScreenshotTga](src/n64/drafts/screenshot.c)                          | `0x8006a3d8` | 91.83%              | 712            | 712            | No          |
-| [RenderTwoLayerScrollingDecoration](src/n64/drafts/scrollingdecoration.c)             | `0x801043d8` | 91.56%              | 512            | 512            | No          |
+| [RenderTwoLayerScrollingDecoration](src/n64/drafts/scrollingdecoration.c)             | `0x801043d8` | 99.34%              | 512            | 512            | No          |
 | [CreateScrollingTrackEffect](src/n64/drafts/scrollingtrackcreate.c)                   | `0x80105838` | 95.11%              | 348            | 348            | No          |
-| [RenderScrollingTrackEffect](src/n64/drafts/scrollingtrackeffect.c)                   | `0x801059b0` | 97.74%              | 496            | 496            | No          |
 | [ResolveSegmentAgainstTrackTriangleList](src/n64/drafts/segmentcollision.c)           | `0x800afb14` | 96.06%              | 2616           | 2640           | No          |
 | [ResolveSegmentThroughTrackCollisionGrid](src/n64/drafts/segmentgrid.c)               | `0x800b054c` | 95.27%              | 960            | 952            | No          |
 | [HandleVehicleSelectionPreviewSound](src/n64/drafts/selectionpanel.c)                 | `0x800e2608` | 92.06%              | 660            | 660            | No          |
@@ -237,7 +236,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [QueueSoundEffectWithControls](src/n64/drafts/soundeffectqueue.c)                     | `0x80059584` | 90.11%              | 184            | 176            | No          |
 | [UpdateSoundEffectSlots](src/n64/drafts/soundeffectupdate.c)                          | `0x80059898` | 91.68%              | 1952           | 1956           | No          |
 | [SampleTrackSpatialVectorField](src/n64/drafts/spatialfield.c)                        | `0x800a28b4` | 96.30%              | 1396           | 1404           | No          |
-| [HandleSpatialSoundLifecycle](src/n64/drafts/spatialsoundlifecycle.c)                 | `0x8005a764` | 90.21%              | 388            | 376            | No          |
+| [HandleSpatialSoundLifecycle](src/n64/drafts/spatialsoundlifecycle.c)                 | `0x8005a764` | 97.78%              | 388            | 388            | No          |
 | [UpdateRacerSpeedSiphonBeam](src/n64/drafts/speedsiphon.c)                            | `0x800fd950` | 93.50%              | 1640           | 1636           | No          |
 | [RenderRacerSpeedSiphonBeam](src/n64/drafts/speedsiphonrender.c)                      | `0x800fdfb8` | 99.78%              | 1116           | 1116           | No          |
 | [RenderSpinningAreaBlast](src/n64/drafts/spinningblast.c)                             | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
@@ -265,10 +264,10 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [TraverseTrackCollisionGeometry](src/n64/drafts/trackcollisiongeometry.c)             | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
 | [InterpolateTrackFogAtCamera](src/n64/drafts/trackfog.c)                              | `0x800a2244` | 99.93%              | 1092           | 1092           | No          |
 | [IntegrateRacerTrackConstrainedMotion](src/n64/drafts/trackmotion.c)                  | `0x800ac38c` | 99.83%              | 2060           | 2060           | No          |
-| [LoadTrackTwelveParticleEmitter](src/n64/drafts/trackparticleload.c)                  | `0x80101d70` | 94.21%              | 560            | 560            | No          |
+| [LoadTrackTwelveParticleEmitter](src/n64/drafts/trackparticleload.c)                  | `0x80101d70` | 98.43%              | 560            | 560            | No          |
 | [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                     | `0x800a01d8` | 91.29%              | 2244           | 2260           | No          |
 | [LoadTrackPickup](src/n64/drafts/trackpickupload.c)                                   | `0x8009fc50` | 93.15%              | 1416           | 1424           | No          |
-| [RenderTrackPickup](src/n64/drafts/trackpickuprender.c)                               | `0x800a0a9c` | 94.83%              | 1304           | 1308           | No          |
+| [RenderTrackPickup](src/n64/drafts/trackpickuprender.c)                               | `0x800a0a9c` | 99.69%              | 1304           | 1304           | No          |
 | [SpawnReusableTrackPickupOnSegment](src/n64/drafts/trackpickupspawn.c)                | `0x800a114c` | 88.32%              | 608            | 608            | No          |
 | [LoadLinkedTrackPortalPair](src/n64/drafts/trackportalload.c)                         | `0x800d4c34` | 91.57%              | 856            | 860            | No          |
 | [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                      | `0x800dfe94` | 87.61%              | 1332           | 1288           | No          |

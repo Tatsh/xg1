@@ -23,6 +23,7 @@ enum {
 void RenderPortalMembrane(const RacerCameraState *camera,
                           PortalTransitState *state,
                           s32 bufferIndex) {
+    RacerCameraState *cameraData = (RacerCameraState *)camera;
     Mtx reflectionMatrix;
     f32 orientation[4][4];
     f32 transform[4][4];
@@ -65,9 +66,9 @@ void RenderPortalMembrane(const RacerCameraState *camera,
     direction[0] = state->path.sampleDirections[state->path.activeSample][0];
     direction[1] = state->path.sampleDirections[state->path.activeSample][1];
     direction[2] = state->path.sampleDirections[state->path.activeSample][2];
-    cameraUp[0] = camera->upVector[0];
-    cameraUp[1] = camera->upVector[1];
-    cameraUp[2] = camera->upVector[2];
+    cameraUp[0] = cameraData->upVector[0];
+    cameraUp[1] = cameraData->upVector[1];
+    cameraUp[2] = cameraData->upVector[2];
     CrossProductWithXAxisFallback(direction, cameraUp, reflectionUp);
     guLookAtReflect(&reflectionMatrix,
                     &state->reflections[bufferIndex],
@@ -77,9 +78,9 @@ void RenderPortalMembrane(const RacerCameraState *camera,
                     reflectionUp[0],
                     reflectionUp[1],
                     reflectionUp[2],
-                    camera->upVector[0],
-                    camera->upVector[1],
-                    camera->upVector[2]);
+                    cameraData->upVector[0],
+                    cameraData->upVector[1],
+                    cameraData->upVector[2]);
     gSPLookAt(g_pGraphicsCommandWriteCursor++, &state->reflections[bufferIndex]);
     gSPTexture(g_pGraphicsCommandWriteCursor++,
                PORTAL_MEMBRANE_TEXTURE_SCALE,
@@ -107,9 +108,9 @@ void RenderPortalMembrane(const RacerCameraState *camera,
     CopyMatrixWithAddedTranslation(
         orientation,
         transform,
-        state->path.samplePositions[state->path.activeSample][0] - camera->eyePosition[0],
-        state->path.samplePositions[state->path.activeSample][1] - camera->eyePosition[1],
-        state->path.samplePositions[state->path.activeSample][2] - camera->eyePosition[2]);
+        state->path.samplePositions[state->path.activeSample][0] - cameraData->eyePosition[0],
+        state->path.samplePositions[state->path.activeSample][1] - cameraData->eyePosition[1],
+        state->path.samplePositions[state->path.activeSample][2] - cameraData->eyePosition[2]);
     PackFloatMatrixToRspFixed(transform, &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
     gSPMatrix(g_pGraphicsCommandWriteCursor++,
               &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],

@@ -1,6 +1,7 @@
 #include "n64/drafts/trackpickuprender.h"
 
 void RenderTrackPickup(const RacerCameraState *camera, SceneObject *sceneObject, s32 bufferIndex) {
+    RacerCameraState *cameraData = (RacerCameraState *)camera;
     TrackPickupCandidate *object = (TrackPickupCandidate *)sceneObject;
     f32 transform[4][4], temporary[4][4];
 
@@ -23,19 +24,20 @@ void RenderTrackPickup(const RacerCameraState *camera, SceneObject *sceneObject,
             CopyMatrixWithAddedTranslation(
                 transform, object->cachedModelTransform, 0, PICKUP_RENDER_MODEL_HEIGHT, 0);
         }
-        BuildDirectionUpOrientationMatrixF(transform,
-                                           object->orientationTarget[0] - camera->eyePosition[0],
-                                           object->orientationTarget[1] - camera->eyePosition[1],
-                                           object->orientationTarget[2] - camera->eyePosition[2],
-                                           object->upVector[0],
-                                           object->upVector[1],
-                                           object->upVector[2]);
+        BuildDirectionUpOrientationMatrixF(
+            transform,
+            object->orientationTarget[0] - cameraData->eyePosition[0],
+            object->orientationTarget[1] - cameraData->eyePosition[1],
+            object->orientationTarget[2] - cameraData->eyePosition[2],
+            object->upVector[0],
+            object->upVector[1],
+            object->upVector[2]);
         MultiplyMatrices4x4AliasSafe(object->cachedModelTransform, transform, temporary);
         CopyMatrixWithAddedTranslation(temporary,
                                        transform,
-                                       object->position[0] - camera->eyePosition[0],
-                                       object->position[1] - camera->eyePosition[1],
-                                       object->position[2] - camera->eyePosition[2]);
+                                       object->position[0] - cameraData->eyePosition[0],
+                                       object->position[1] - cameraData->eyePosition[1],
+                                       object->position[2] - cameraData->eyePosition[2]);
         PackFloatMatrixToRspFixed(transform,
                                   &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
@@ -55,9 +57,9 @@ void RenderTrackPickup(const RacerCameraState *camera, SceneObject *sceneObject,
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
     }
     BuildDirectionUpOrientationMatrixF(transform,
-                                       object->position[0] - camera->eyePosition[0],
+                                       object->position[0] - cameraData->eyePosition[0],
                                        0,
-                                       object->position[2] - camera->eyePosition[2],
+                                       object->position[2] - cameraData->eyePosition[2],
                                        object->upVector[0],
                                        object->upVector[1],
                                        object->upVector[2]);
@@ -66,9 +68,9 @@ void RenderTrackPickup(const RacerCameraState *camera, SceneObject *sceneObject,
     MultiplyMatrices4x4AliasSafe(temporary, transform, transform);
     CopyMatrixWithAddedTranslation(transform,
                                    temporary,
-                                   object->position[0] - camera->eyePosition[0],
-                                   object->position[1] - camera->eyePosition[1],
-                                   object->position[2] - camera->eyePosition[2]);
+                                   object->position[0] - cameraData->eyePosition[0],
+                                   object->position[1] - cameraData->eyePosition[1],
+                                   object->position[2] - cameraData->eyePosition[2]);
     PackFloatMatrixToRspFixed(temporary, &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
     gSPMatrix(g_pAlternateDisplayListCursor++,
               &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],

@@ -16,6 +16,7 @@ s32 HandleSpatialSoundLifecycle(u32 event,
                                 s32 listenerIndex,
                                 s32 stopWhenSilent,
                                 s32 *requestHandle) {
+    f32 *positionData = (f32 *)position;
     switch (event) {
     case SOUND_EFFECT_CALLBACK_START:
         slot->volumeFixed16 = 0;
@@ -34,7 +35,7 @@ s32 HandleSpatialSoundLifecycle(u32 event,
         return 0;
     }
 
-    if (position) {
+    if (positionData) {
         f32 *pitchMultiplier;
         s32 *volumeFixed16;
         s32 *pan;
@@ -49,9 +50,9 @@ s32 HandleSpatialSoundLifecycle(u32 event,
         effectsMix = &slot->effectsMix;
         slot->effectsMix = 0;
         if (velocity) {
-            CalculateSpatialSoundParameters(position[0],
-                                            position[1],
-                                            position[2],
+            CalculateSpatialSoundParameters(positionData[0],
+                                            positionData[1],
+                                            positionData[2],
                                             velocity[0],
                                             velocity[1],
                                             velocity[2],
@@ -61,9 +62,9 @@ s32 HandleSpatialSoundLifecycle(u32 event,
                                             effectsMix,
                                             listenerIndex);
         } else {
-            CalculateSpatialSoundParameters(position[0],
-                                            position[1],
-                                            position[2],
+            CalculateSpatialSoundParameters(positionData[0],
+                                            positionData[1],
+                                            positionData[2],
                                             0.0f,
                                             0.0f,
                                             0.0f,
