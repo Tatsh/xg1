@@ -43,14 +43,14 @@ enum {
     SPINNING_BLAST_SOUND_VOLUME = 0xc000     /*!< Sound volume in unsigned 16.16 units. */
 };
 
-/** Initial blast radius. @ghidraAddress USA: 0x8009c860 */
-extern const f32 g_flSpinningBlastInitialRadius;
-/** Maximum blast radius. @ghidraAddress USA: 0x8009c854 */
-extern const f32 g_flSpinningBlastMaximumRadius;
-/** Minimum impact damage. @ghidraAddress USA: 0x8009c858 */
-extern const f32 g_flSpinningBlastMinimumDamage;
-/** Maximum impact damage. @ghidraAddress USA: 0x8009c85c */
-extern const f32 g_flSpinningBlastMaximumDamage;
+/** Initial blast radius. */
+#define SPINNING_BLAST_INITIAL_RADIUS 0.1f
+/** Maximum blast radius. */
+#define SPINNING_BLAST_MAXIMUM_RADIUS 7.0f
+/** Minimum impact damage. */
+#define SPINNING_BLAST_MINIMUM_DAMAGE 20.0f
+/** Maximum impact damage. */
+#define SPINNING_BLAST_MAXIMUM_DAMAGE 30.0f
 
 /**
  * Allocate a spinning area-blast effect and queue its spatial sound.

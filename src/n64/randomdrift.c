@@ -41,9 +41,9 @@ void UpdateRandomHorizontalDrift(RandomDriftSceneObject *object, SceneObject *pr
     }
 
     g_adSceneParticleDrift[0] = ApproachDriftComponent(
-        g_adSceneParticleDrift[0], object->target[0], g_flSceneParticleDriftStepX);
+        g_adSceneParticleDrift[0], object->target[0], SCENE_PARTICLE_DRIFT_STEP_X);
     g_adSceneParticleDrift[1] = ApproachDriftComponent(
-        g_adSceneParticleDrift[1], object->target[1], g_flSceneParticleDriftStepY);
+        g_adSceneParticleDrift[1], object->target[1], SCENE_PARTICLE_DRIFT_STEP_Y);
     g_adSceneParticleDrift[2] = ApproachDriftComponent(
-        g_adSceneParticleDrift[2], object->target[2], g_flSceneParticleDriftStepZ);
+        g_adSceneParticleDrift[2], object->target[2], SCENE_PARTICLE_DRIFT_STEP_Z);
 }

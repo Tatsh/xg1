@@ -189,7 +189,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                              | `0x8006b1ac` | 92.20%              | 9848           | 9912           | No          |
 | [RunRaceSimulationWorkerThread](src/n64/drafts/raceworker.c)                          | `0x800524e8` | 92.68%              | 5108           | 5060           | No          |
 | [ApplyRadialRacerScreenFlash](src/n64/drafts/radialflash.c)                           | `0x800f485c` | 89.38%              | 352            | 352            | No          |
-| [UpdateRandomHorizontalDrift](src/n64/drafts/randomdrift.c)                           | `0x800b3288` | 98.44%              | 540            | 540            | No          |
 | [DrawRearRacerRadar](src/n64/drafts/rearradar.c)                                      | `0x800bde7c` | 90.12%              | 1696           | 1692           | No          |
 | [LoadRelocatedLzssAsset](src/n64/drafts/relocatedlzssasset.c)                         | `0x8004d8f4` | 96.00%              | 380            | 384            | No          |
 | [CompactMovableResourceHeap](src/n64/drafts/resourcecompact.c)                        | `0x80061470` | 92.21%              | 272            | 264            | No          |
@@ -235,7 +234,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRacerSpeedSiphonBeam](src/n64/drafts/speedsiphon.c)                            | `0x800fd950` | 93.50%              | 1640           | 1636           | No          |
 | [RenderRacerSpeedSiphonBeam](src/n64/drafts/speedsiphonrender.c)                      | `0x800fdfb8` | 99.78%              | 1116           | 1116           | No          |
 | [RenderSpinningAreaBlast](src/n64/drafts/spinningblast.c)                             | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
-| [CreateSpinningAreaBlast](src/n64/drafts/spinningblastcreate.c)                       | `0x800b8d30` | 96.56%              | 308            | 308            | No          |
 | [UpdateSpinningAreaBlast](src/n64/drafts/spinningblastupdate.c)                       | `0x800b8e64` | 93.77%              | 992            | 980            | No          |
 | [CreateOrientedSpinningTrackEffect](src/n64/drafts/spinningeffectload.c)              | `0x80103e78` | 97.81%              | 420            | 412            | No          |
 | [FireRacerSpreadVolley](src/n64/drafts/spreadvolley.c)                                | `0x800c44b8` | 99.17%              | 504            | 500            | No          |

@@ -150,7 +150,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   audioframetask.c
   audiodmacache.c
   audiosubmit.c
-  randomdrift.c
   uncompressedasset.c
   relocatedlzssasset.c
   assetpointerrelocate.c
@@ -318,7 +317,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   soundeffectqueue.c
   soundeffectcallbackqueue.c
   spinningblast.c
-  spinningblastcreate.c
   spinningeffectload.c
   spinningblastupdate.c
   menufade.c

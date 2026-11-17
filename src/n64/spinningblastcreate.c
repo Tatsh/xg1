@@ -22,13 +22,13 @@ s32 CreateSpinningAreaBlast(f32 position[3], f32 direction[4], s32 unusedOpacity
     object->debrisAcceleration[1] = direction[2];
     object->debrisAcceleration[2] = direction[3];
     object->shellOpacity = AREA_EXPLOSION_ALPHA_MAX;
-    object->radius = g_flSpinningBlastInitialRadius;
+    object->radius = SPINNING_BLAST_INITIAL_RADIUS;
     object->shellModel = g_adAreaExplosionProjectileMaterial;
     object->expansionWeight = 0;
     object->shellPhase = AREA_UPDATE_INITIAL_SHELL;
-    object->maximumRadius = g_flSpinningBlastMaximumRadius;
-    object->minimumDamage = g_flSpinningBlastMinimumDamage;
-    object->maximumDamage = g_flSpinningBlastMaximumDamage;
+    object->maximumRadius = SPINNING_BLAST_MAXIMUM_RADIUS;
+    object->minimumDamage = SPINNING_BLAST_MINIMUM_DAMAGE;
+    object->maximumDamage = SPINNING_BLAST_MAXIMUM_DAMAGE;
     object->kind = kind;
     object->expansionProgress = 0;
     PlaySpatialSoundWithParameters(position[0],

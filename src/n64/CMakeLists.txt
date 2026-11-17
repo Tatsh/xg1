@@ -438,6 +438,8 @@ xg1_add_sn64_sources(xg1_n64
   spatialsoundlifecycle.c
   textentrycheat.c
   enginecallback.c
+  randomdrift.c
+  spinningblastcreate.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

@@ -27,20 +27,12 @@ extern const f32 g_flRandomDriftInitialTargetX;
  */
 void InitializeRandomHorizontalDrift(void);
 
-/** X displacement step per update, equal to 0.2 in single precision.
- * @ghidraAddress USA: 0x8009c22c
- */
-extern const f32 g_flSceneParticleDriftStepX;
-
-/** Y displacement step per update, equal to 0.1 in single precision.
- * @ghidraAddress USA: 0x8009c230
- */
-extern const f32 g_flSceneParticleDriftStepY;
-
-/** Z displacement step per update, equal to 0.2 in single precision.
- * @ghidraAddress USA: 0x8009c234
- */
-extern const f32 g_flSceneParticleDriftStepZ;
+/** X displacement step per update. */
+#define SCENE_PARTICLE_DRIFT_STEP_X 0.2f
+/** Y displacement step per update. */
+#define SCENE_PARTICLE_DRIFT_STEP_Y 0.1f
+/** Z displacement step per update. */
+#define SCENE_PARTICLE_DRIFT_STEP_Z 0.2f
 
 /**
  * Select horizontal targets periodically and approach all three stored targets.

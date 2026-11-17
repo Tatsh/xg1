@@ -215,6 +215,12 @@
       "size": 40
     }
   },
+  "src/n64/randomdrift.c": {
+    ".rdata": {
+      "address": "0x8009c22c",
+      "size": 12
+    }
+  },
   "src/n64/resultscascade.c": {
     ".rdata": {
       "address": "0x8009e6d8",
@@ -267,6 +273,12 @@
     ".rdata": {
       "address": "0x8004bdc4",
       "size": 4
+    }
+  },
+  "src/n64/spinningblastcreate.c": {
+    ".rdata": {
+      "address": "0x8009c854",
+      "size": 16
     }
   },
   "src/n64/spinningeffectrender.c": {

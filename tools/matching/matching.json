@@ -1757,6 +1757,9 @@
   "src/n64/rammain.s": {
     "ramMain": "0x8004b400"
   },
+  "src/n64/randomdrift.c": {
+    "UpdateRandomHorizontalDrift": "0x800b3288"
+  },
   "src/n64/randomdriftinit.c": {
     "InitializeRandomHorizontalDrift": "0x800b31f8"
   },
@@ -1948,6 +1951,9 @@
   },
   "src/n64/speedsiphoncreate.c": {
     "CreateRacerSpeedSiphonBeam": "0x800fd888"
+  },
+  "src/n64/spinningblastcreate.c": {
+    "CreateSpinningAreaBlast": "0x800b8d30"
   },
   "src/n64/spinningeffect.c": {
     "AdvanceSpinningTrackEffect": "0x8010401c"
