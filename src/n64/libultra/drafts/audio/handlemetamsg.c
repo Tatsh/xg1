@@ -9,7 +9,6 @@ enum {
 
 void __handleMetaMsg(ALAudioEvent *event, ALSeqPlayer *player) {
     ALSequenceTempoPayload *meta;
-    ALSeq *sequence;
     s32 tempo;
 
     if (event->payload.tempoEvent.status != MIDI_META_STATUS) {
@@ -22,9 +21,8 @@ void __handleMetaMsg(ALAudioEvent *event, ALSeqPlayer *player) {
 
     tempo = (meta->tempoHigh << MIDI_TEMPO_HIGH_SHIFT) |
             (meta->tempoMiddle << MIDI_TEMPO_MIDDLE_SHIFT) | meta->tempoLow;
-    sequence = player->sequence;
-    if (sequence) {
-        player->microsecondsPerTick = (s32)((f32)tempo * sequence->quarterNotesPerTick);
+    if (player->sequence) {
+        player->microsecondsPerTick = (s32)((f32)tempo * player->sequence->quarterNotesPerTick);
     } else {
         player->microsecondsPerTick = SEQP_DEFAULT_MICROSECONDS_PER_TICK;
     }

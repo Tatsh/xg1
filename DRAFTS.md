@@ -334,7 +334,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [_loadBuffer](src/n64/libultra/drafts/audio/fxloadbuffer.c)                           | `0x80087e98` | 96.67%              | 396            | 392            | No          |
 | [alFxPull](src/n64/libultra/drafts/audio/fxpull.c)                                    | `0x800884bc` | 90.36%              | 832            | 828            | No          |
 | [_saveBuffer](src/n64/libultra/drafts/audio/fxsavebuffer.c)                           | `0x80087d10` | 96.73%              | 392            | 388            | No          |
-| [__handleMetaMsg](src/n64/libultra/drafts/audio/handlemetamsg.c)                      | `0x80082b4c` | 66.33%              | 120            | 124            | No          |
+| [__handleMetaMsg](src/n64/libultra/drafts/audio/handlemetamsg.c)                      | `0x80082b4c` | 70.17%              | 120            | 120            | No          |
 | [init_lpfilter](src/n64/libultra/drafts/audio/lowpassinit.c)                          | `0x800859a0` | 99.50%              | 160            | 160            | No          |
 | [alMainBusPull](src/n64/libultra/drafts/audio/mainbuspull.c)                          | `0x80087790` | 99.44%              | 288            | 288            | No          |
 | [alRaw16Pull](src/n64/libultra/drafts/audio/raw16.c)                                  | `0x80086054` | 84.30%              | 940            | 952            | No          |
