@@ -4,9 +4,17 @@
 #include "n64/resource.h"
 #include "n64/trackselectionupdate.h"
 
+#define XG1_MENU_SCREEN_CURRENT_DEFINITION extern __inline__
+#include "n64/menuscreencurrent.c"
+#undef XG1_MENU_SCREEN_CURRENT_DEFINITION
+
+#define XG1_MENU_SCREEN_CLOSE_DEFINITION extern __inline__
+#include "n64/menuscreenclose.c"
+#undef XG1_MENU_SCREEN_CLOSE_DEFINITION
+
 void UpdateMenuScreenFadeTransition(void *context) {
     s32 index, selected, executing, currentOrFirst;
-    u32 layer, count, screenCount;
+    u32 screenCount;
     MenuScreenDescriptor *screen;
 
     switch ((u32)g_nFrontendTransitionPhase) {
@@ -40,13 +48,7 @@ void UpdateMenuScreenFadeTransition(void *context) {
                     screen != (void *)g_apfnPakOperationCallbacks) {
                     g_pFrontendScreenBeforeTransition = screen;
                 }
-                for (layer = 0; layer < screenCount; layer++) {
-                    if (g_adFrontendScreenLayers[layer].descriptor == screen) {
-                        g_adFrontendScreenLayers[layer].flags |= MENU_SCREEN_CLOSE_REQUESTED;
-                        g_adFrontendScreenLayers[layer].updateFrameCount =
-                            MENU_SCREEN_CLOSE_DELAY_FRAMES;
-                    }
-                }
+                RequestMenuScreenClose(screen);
             }
             g_nFrontendTransitionOpacity = MENU_FADE_OPAQUE;
             g_nFrontendTransitionPhase = MENU_FADE_LOAD;
@@ -75,18 +77,7 @@ void UpdateMenuScreenFadeTransition(void *context) {
                                  MENU_FADE_CURRENT,
                                  MENU_FADE_FOCUS);
             } else {
-                screen =
-                    g_nExecutingFrontendScreenLayerIndex >= 0 ?
-                        g_adFrontendScreenLayers[g_nExecutingFrontendScreenLayerIndex].descriptor :
-                        0;
-                count = g_nMenuScreenCount;
-                for (layer = 0; layer < count; layer++) {
-                    if (g_adFrontendScreenLayers[layer].descriptor == screen) {
-                        g_adFrontendScreenLayers[layer].flags |= MENU_SCREEN_CLOSE_REQUESTED;
-                        g_adFrontendScreenLayers[layer].updateFrameCount =
-                            MENU_SCREEN_CLOSE_DELAY_FRAMES;
-                    }
-                }
+                RequestMenuScreenClose(GetCurrentMenuScreen());
             }
             g_nFrontendTransitionOpacity = MENU_FADE_OPAQUE;
             g_nFrontendTransitionPhase = MENU_FADE_IN;
@@ -95,17 +86,7 @@ void UpdateMenuScreenFadeTransition(void *context) {
     case MENU_FADE_IN:
         g_nFrontendTransitionOpacity -= g_nFrontendTransitionClosingStep;
         if (g_nFrontendTransitionOpacity <= 0 || !g_nFrontendTransitionClosingStep) {
-            screen = g_nExecutingFrontendScreenLayerIndex >= 0 ?
-                         g_adFrontendScreenLayers[g_nExecutingFrontendScreenLayerIndex].descriptor :
-                         0;
-            count = g_nMenuScreenCount;
-            for (layer = 0; layer < count; layer++) {
-                if (g_adFrontendScreenLayers[layer].descriptor == screen) {
-                    g_adFrontendScreenLayers[layer].flags |= MENU_SCREEN_CLOSE_REQUESTED;
-                    g_adFrontendScreenLayers[layer].updateFrameCount =
-                        MENU_SCREEN_CLOSE_DELAY_FRAMES;
-                }
-            }
+            RequestMenuScreenClose(GetCurrentMenuScreen());
         }
         break;
     }
