@@ -3,11 +3,10 @@
 
 s32 UpdateMenuEntryInput(MenuEntry *entries, MenuControllerInput *input, s32 active) {
     MenuControllerInput *controller = &input[g_nFrontendActiveControllerPort];
-    MenuEntry *entry = entries;
     s32 index = 0;
 
-    while (entry->callback != 0) {
-        if (active && (entry->flags & MENU_ENTRY_SELECTED)) {
+    while (entries[index].callback != 0) {
+        if (active && (entries[index].flags & MENU_ENTRY_SELECTED)) {
             if (DispatchMenuEntryButtonBits(entries,
                                             index,
                                             &controller->pressedButtons,
@@ -33,10 +32,10 @@ s32 UpdateMenuEntryInput(MenuEntry *entries, MenuControllerInput *input, s32 act
                 return index;
             }
         }
-        if (entry->callback(entries, index, MENU_ENTRY_EVENT_UPDATE, 0, 0) == MENU_INPUT_STOP) {
+        if (entries[index].callback(entries, index, MENU_ENTRY_EVENT_UPDATE, 0, 0) ==
+            MENU_INPUT_STOP) {
             return index;
         }
-        entry++;
         index++;
     }
     if (active) {
