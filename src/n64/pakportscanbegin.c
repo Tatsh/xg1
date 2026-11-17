@@ -1,7 +1,7 @@
 #include "n64/controllerpak.h"
 #include "n64/drafts/menufade.h"
 #include "n64/drafts/pakfilemanager.h"
-#include "n64/drafts/raceinterface.h"
+#include "n64/raceinterface.h"
 
 enum { PAK_PORT_SCAN_INITIAL_RESULT = 1 };
 

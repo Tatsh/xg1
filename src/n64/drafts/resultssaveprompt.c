@@ -1,6 +1,6 @@
 #include "n64/drafts/menufade.h"
 #include "n64/drafts/postracesave.h"
-#include "n64/drafts/raceinterface.h"
+#include "n64/raceinterface.h"
 #include "n64/resultsupdate.h"
 
 enum {

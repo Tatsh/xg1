@@ -3,7 +3,7 @@
 
 #include "gamesaveread.h"
 #include "menu.h"
-#include "n64/drafts/raceinterface.h"
+#include "n64/raceinterface.h"
 #include "tournamentbracket.h"
 #include "trackselection.h"
 

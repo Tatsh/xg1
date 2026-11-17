@@ -1,4 +1,4 @@
-#include "n64/drafts/raceinterface.h"
+#include "n64/raceinterface.h"
 
 #include "common/widestring.h"
 #include "n64/drafts/gamesaveread.h"
@@ -13,7 +13,7 @@
 #include "n64/namecheatartwork.h"
 
 void PrepareRaceInterfaceTextAndCheats(s32 demo) {
-    RaceProgressionStageCandidate *stages;
+    RaceProgressionStageCandidate *stage;
     s32 deficit;
     s32 place;
     u16 *format;
@@ -42,10 +42,10 @@ void PrepareRaceInterfaceTextAndCheats(s32 demo) {
     if (g_nRaceSetupLocalPlayerCount == 1 &&
         ((u32)g_sPhysicsRaceConfiguration.mode - GAME_SAVE_FIRST_PROGRESSION_MODE < 2 ||
          g_sPhysicsRaceConfiguration.mode == GAME_SAVE_THIRD_PROGRESSION_MODE)) {
-        stages = GetRaceModeConfigurationTable(g_sPhysicsRaceConfiguration.mode);
-        if (stages[g_nRaceProgressionStageIndex + 1].trackIndex >= 0) {
-            deficit = stages[g_nRaceProgressionStageIndex].targetPoints -
-                      g_adActiveRaceEntrantProfiles[0]->points;
+        stage = GetRaceModeConfigurationTable(g_sPhysicsRaceConfiguration.mode) +
+                g_nRaceProgressionStageIndex;
+        if (stage[1].trackIndex >= 0) {
+            deficit = stage->targetPoints - g_adActiveRaceEntrantProfiles[0]->points;
             if (deficit >= 7) {
                 place = 1;
             } else if (deficit >= 6) {

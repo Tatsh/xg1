@@ -69,7 +69,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawVehicleSelectionControllerSettings](src/n64/drafts/controllersettings.c)         | `0x800e607c` | 96.96%              | 2444           | 2428           | No          |
 | [InitializeDefaultGameSettings](src/n64/drafts/defaultsettings.c)                     | `0x800662e0` | 88.76%              | 980            | 992            | No          |
 | [DrawDiagonalRotatingBarWipe](src/n64/drafts/diagonalbarwipe.c)                       | `0x8005fba8` | 90.69%              | 1648           | 1636           | No          |
-| [DeserializeDriverSaveRecord](src/n64/drafts/driversaveread.c)                        | `0x80067318` | 98.94%              | 1016           | 1012           | No          |
+| [DeserializeDriverSaveRecord](src/n64/drafts/driversaveread.c)                        | `0x80067318` | 99.33%              | 1016           | 1012           | No          |
 | [SerializeDriverSaveRecord](src/n64/drafts/driversavewrite.c)                         | `0x800666b4` | 91.53%              | 1056           | 1056           | No          |
 | [RenderMenuScreenFadeOverlay](src/n64/drafts/fadeoverlay.c)                           | `0x8005f528` | 90.00%              | 404            | 400            | No          |
 | [BuildFixedOrientationFromDirectionAndUp](src/n64/drafts/fixedorientation.c)          | `0x80055be8` | 86.94%              | 1236           | 1300           | No          |
@@ -166,7 +166,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawRaceStartCountdown](src/n64/drafts/racecountdown.c)                              | `0x800bcd5c` | 93.88%              | 732            | 716            | No          |
 | [RenderRaceHudForViewportLayout](src/n64/drafts/racehud.c)                            | `0x8006dc64` | 94.47%              | 5388           | 5308           | No          |
 | [InitializeRaceSession](src/n64/drafts/raceinit.c)                                    | `0x80051c28` | 92.71%              | 2240           | 2240           | No          |
-| [PrepareRaceInterfaceTextAndCheats](src/n64/drafts/raceinterface.c)                   | `0x8005bdd0` | 98.63%              | 728            | 728            | No          |
 | [HandleRaceModeMenuItem](src/n64/drafts/racemodeitem.c)                               | `0x800df004` | 93.74%              | 1044           | 1024           | No          |
 | [DrawRaceProgressStrip](src/n64/drafts/raceprogressstrip.c)                           | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
 | [LoadRacerStartPosition](src/n64/drafts/racer_start_load.c)                           | `0x800a5138` | 84.21%              | 228            | 220            | No          |
@@ -255,7 +254,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [TraverseTrackCollisionGeometry](src/n64/drafts/trackcollisiongeometry.c)             | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
 | [InterpolateTrackFogAtCamera](src/n64/drafts/trackfog.c)                              | `0x800a2244` | 99.93%              | 1092           | 1092           | No          |
 | [IntegrateRacerTrackConstrainedMotion](src/n64/drafts/trackmotion.c)                  | `0x800ac38c` | 99.83%              | 2060           | 2060           | No          |
-| [LoadTrackTwelveParticleEmitter](src/n64/drafts/trackparticleload.c)                  | `0x80101d70` | 98.57%              | 560            | 560            | No          |
 | [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                     | `0x800a01d8` | 91.29%              | 2244           | 2260           | No          |
 | [LoadTrackPickup](src/n64/drafts/trackpickupload.c)                                   | `0x8009fc50` | 93.15%              | 1416           | 1424           | No          |
 | [RenderTrackPickup](src/n64/drafts/trackpickuprender.c)                               | `0x800a0a9c` | 99.69%              | 1304           | 1304           | No          |

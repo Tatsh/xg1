@@ -1672,6 +1672,9 @@
   "src/n64/racegraphicsbegin.c": {
     "BeginRaceGraphicsFrame": "0x8006da40"
   },
+  "src/n64/raceinterface.c": {
+    "PrepareRaceInterfaceTextAndCheats": "0x8005bdd0"
+  },
   "src/n64/racemodeconfigtable.c": {
     "GetRaceModeConfigurationTable": "0x800660b8"
   },
@@ -2085,6 +2088,9 @@
     "QueryCurrentTrackTwoSidedCrossings": "0x800b172c",
     "ResolveCurrentTrackSegmentCollision": "0x800b16f0",
     "RunActiveTrackMovementProbe": "0x800b16ac"
+  },
+  "src/n64/trackparticleload.c": {
+    "LoadTrackTwelveParticleEmitter": "0x80101d70"
   },
   "src/n64/trackpathprobeinit.c": {
     "InitializeTrackPathProbe": "0x8004ebf4"

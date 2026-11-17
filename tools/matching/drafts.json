@@ -744,11 +744,6 @@
     "function": "InitializeRaceSession",
     "rodata_address": "0x8004baf0"
   },
-  "src/n64/drafts/raceinterface.c": {
-    "address": "0x8005bdd0",
-    "function": "PrepareRaceInterfaceTextAndCheats",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/racemodeitem.c": {
     "address": "0x800df004",
     "function": "HandleRaceModeMenuItem",
@@ -1176,11 +1171,6 @@
     "address": "0x800ac38c",
     "function": "IntegrateRacerTrackConstrainedMotion",
     "rodata_address": "0x8009bf20"
-  },
-  "src/n64/drafts/trackparticleload.c": {
-    "address": "0x80101d70",
-    "function": "LoadTrackTwelveParticleEmitter",
-    "rodata_address": "0x8004b400"
   },
   "src/n64/drafts/trackpickup.c": {
     "address": "0x800a01d8",

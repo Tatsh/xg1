@@ -1302,3 +1302,5 @@ PROVIDE(g_nTrackFlashCreationSequence = 0x8010e1d0);
 PROVIDE(g_adAudioRacerSnapshots = 0x8015bb18);
 PROVIDE(g_adAreaExplosionProjectileMaterial = 0x80108d70);
 PROVIDE(g_flGuRotateRPYRadiansPerDegree = 0x8015F3A8);
+PROVIDE(g_nLoadedRaceTrackIndex = 0x80095688);
+PROVIDE(g_nRaceSetupLocalPlayerCount = 0x801687b0);

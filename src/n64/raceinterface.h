@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_RACEINTERFACE_H
-#define XG1_N64_DRAFTS_RACEINTERFACE_H
+#ifndef XG1_N64_RACEINTERFACE_H
+#define XG1_N64_RACEINTERFACE_H
 
 #include "common/libultra/include/ultratypes.h"
 
