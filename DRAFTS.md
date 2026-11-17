@@ -21,7 +21,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [EvaluateCubicBezierPosition](src/common/drafts/bezierevaluate.c)                     | `0x800f75ac` | 95.21%              | 472            | 468            | No          |
 | [BuildAndSampleCubicBezierSegment](src/common/drafts/beziersample.c)                  | `0x800f7b64` | 90.80%              | 324            | 316            | No          |
 | [CalculateBezierControlPointFromBlendedTangents](src/common/drafts/beziertangent.c)   | `0x800f7784` | 98.52%              | 772            | 772            | No          |
-| [FormatWideTextFromByteFormatString](src/common/drafts/bytewideformat.c)              | `0x80063518` | 90.93%              | 776            | 772            | No          |
+| [FormatWideTextFromByteFormatString](src/common/drafts/bytewideformat.c)              | `0x80063518` | 96.91%              | 776            | 776            | No          |
 | [InitializeLzhufTree](src/common/drafts/lzhuftreeinit.c)                              | `0x80057324` | 98.92%              | 260            | 260            | No          |
 | [BuildDirectionUpOrientationMatrixF](src/common/drafts/orientationmatrix.c)           | `0x800560bc` | 93.55%              | 992            | 1048           | No          |
 | [ComputeShortTriangleUnitNormal](src/common/drafts/trianglenormal.c)                  | `0x80055a18` | 99.09%              | 464            | 460            | No          |
@@ -243,7 +243,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateSpinningAreaBlast](src/n64/drafts/spinningblastupdate.c)                       | `0x800b8e64` | 93.77%              | 992            | 980            | No          |
 | [CreateOrientedSpinningTrackEffect](src/n64/drafts/spinningeffectload.c)              | `0x80103e78` | 97.81%              | 420            | 412            | No          |
 | [FireRacerSpreadVolley](src/n64/drafts/spreadvolley.c)                                | `0x800c44b8` | 99.17%              | 504            | 500            | No          |
-| [RenderFormattedStyledText](src/n64/drafts/styledtext.c)                              | `0x80064404` | 92.24%              | 1764           | 1740           | No          |
+| [RenderFormattedStyledText](src/n64/drafts/styledtext.c)                              | `0x80064404` | 93.38%              | 1764           | 1744           | No          |
 | [RenderSwayingTrackProp](src/n64/drafts/swayproprender.c)                             | `0x80103a6c` | 91.54%              | 1036           | 1020           | No          |
 | [QuerySweptTrackCollision](src/n64/drafts/sweptcollision.c)                           | `0x800af5a4` | 78.46%              | 1392           | 1380           | No          |
 | [RenderTallSplitRaceHud](src/n64/drafts/tallracehud.c)                                | `0x800c0e14` | 93.89%              | 1832           | 1828           | No          |
@@ -267,7 +267,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                     | `0x800a01d8` | 91.29%              | 2244           | 2260           | No          |
 | [LoadTrackPickup](src/n64/drafts/trackpickupload.c)                                   | `0x8009fc50` | 93.15%              | 1416           | 1424           | No          |
 | [RenderTrackPickup](src/n64/drafts/trackpickuprender.c)                               | `0x800a0a9c` | 99.69%              | 1304           | 1304           | No          |
-| [SpawnReusableTrackPickupOnSegment](src/n64/drafts/trackpickupspawn.c)                | `0x800a114c` | 88.32%              | 608            | 608            | No          |
+| [SpawnReusableTrackPickupOnSegment](src/n64/drafts/trackpickupspawn.c)                | `0x800a114c` | 91.84%              | 608            | 608            | No          |
 | [LoadLinkedTrackPortalPair](src/n64/drafts/trackportalload.c)                         | `0x800d4c34` | 91.57%              | 856            | 860            | No          |
 | [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                      | `0x800dfe94` | 87.61%              | 1332           | 1288           | No          |
 | [InitializeTrackSelectionMenu](src/n64/drafts/trackselectioninit.c)                   | `0x800df730` | 97.27%              | 520            | 516            | No          |

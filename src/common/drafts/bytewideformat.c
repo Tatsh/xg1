@@ -13,6 +13,7 @@
 #endif
 
 void FormatWideTextFromByteFormatString(u16 *destination, const char *format, ...) {
+    char *formatData = (char *)format;
     va_list arguments;
     const u16 *wide;
     const u8 *bytes;
@@ -23,14 +24,14 @@ void FormatWideTextFromByteFormatString(u16 *destination, const char *format, ..
     u32 index;
     u16 digit;
 
-    va_start(arguments, format);
+    va_start(arguments, formatData);
 #if defined(__mips__) && defined(__GNUC__) && __GNUC__ == 2
-    arguments = (char *)(&format + 1);
+    arguments = (char *)(&formatData + 1);
 #endif
-    for (; *format; format++) {
-        if ((u8)*format == '%') {
-            format++;
-            switch ((u8)*format) {
+    for (; *formatData; formatData++) {
+        if ((u8)*formatData == '%') {
+            formatData++;
+            switch ((u8)*formatData) {
             case 's':
                 wide = WIDE_TEXT_ARG(arguments, const u16 *);
                 cursor = destination;
@@ -95,11 +96,11 @@ void FormatWideTextFromByteFormatString(u16 *destination, const char *format, ..
                 *destination++ = '%';
                 break;
             case 0:
-                format--;
+                formatData--;
                 break;
             }
         } else {
-            *destination++ = (u8)*format;
+            *destination++ = (u8)*formatData;
         }
     }
     *destination = 0;

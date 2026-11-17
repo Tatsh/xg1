@@ -4,13 +4,14 @@ s32 SpawnReusableTrackPickupOnSegment(TrackPathProbeCandidate *path,
                                       f32 sideOffset,
                                       const u16 *variants,
                                       s32 index) {
+    u16 *variantsData = (u16 *)variants;
     ReusableTrackPickupPoolPrefix *pool = g_pReusableTrackPickupPool;
     TrackPickupCandidate *object;
     f32 normal[3];
     f32 *lateral;
     s32 slot;
 
-    variants += index;
+    variantsData += index;
     for (slot = 0; slot < PICKUP_LOAD_REUSABLE_SLOTS; slot++) {
         object = pool->slots[slot];
         if (object->phase == TRACK_PICKUP_DORMANT) {
@@ -50,7 +51,7 @@ s32 SpawnReusableTrackPickupOnSegment(TrackPathProbeCandidate *path,
             object->variantIndex = PICKUP_LOAD_BEFORE_FIRST_VARIANT;
             object->phase = TRACK_PICKUP_WAITING;
             object->remainingFrames = PICKUP_LOAD_DEFAULT_DELAY;
-            object->localVariants[0] = *variants;
+            object->localVariants[0] = *variantsData;
             return 1;
         }
     }

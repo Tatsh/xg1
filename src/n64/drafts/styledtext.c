@@ -16,6 +16,7 @@
 #endif
 
 s32 RenderFormattedStyledText(Gfx **displayList, const char *format, ...) {
+    char *formatData = (char *)format;
     va_list arguments;
     u16 text[STYLED_TEXT_BUFFER_LENGTH];
     s32 initialX;
@@ -27,14 +28,14 @@ s32 RenderFormattedStyledText(Gfx **displayList, const char *format, ...) {
     u32 color;
     const u8 *bytes;
 
-    va_start(arguments, format);
+    va_start(arguments, formatData);
 #if defined(__mips__) && defined(__GNUC__) && __GNUC__ == 2
-    arguments = (char *)(&format + 1);
+    arguments = (char *)(&formatData + 1);
 #endif
     g_wPreparedFontGlyphCount = 0;
     initialX = g_nFontCursorX;
-    for (; *format; format++) {
-        switch (*format) {
+    for (; *formatData; formatData++) {
+        switch (*formatData) {
         case 'r':
             RenderPreparedTextLine(displayList, g_adPreparedFontGlyphs, 0);
             g_nFontCursorX = g_nFontRegionX = (u16)STYLED_TEXT_ARG(arguments, int);
