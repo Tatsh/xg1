@@ -994,11 +994,6 @@
     "function": "UpdateScheduledSceneAnimationSequences",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/scorepickupcreate.c": {
-    "address": "0x801047ec",
-    "function": "CreateTrackScorePickup",
-    "rodata_address": "0x8009f27c"
-  },
   "src/n64/drafts/scorepickupinit.c": {
     "address": "0x801045e8",
     "function": "InitializeScorePickupPlacement",

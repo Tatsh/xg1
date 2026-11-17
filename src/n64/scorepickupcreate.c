@@ -4,6 +4,7 @@
 #include "n64/scorepickupinit.h"
 
 s32 CreateTrackScorePickup(const TrackPickupSceneRecord *record) {
+    TrackPickupSceneRecord *source = (TrackPickupSceneRecord *)record;
     StaticScoreCollectible *object;
     ScorePickupState *state;
     f32 *position;
@@ -14,9 +15,9 @@ s32 CreateTrackScorePickup(const TrackPickupSceneRecord *record) {
         object->renderFlags = STATIC_SCORE_RENDER_FLAGS;
         object->update = UpdateStaticScoreCollectible;
         object->render = RenderStaticScoreCollectible;
-        object->position[0] = record->position[0];
-        object->position[1] = record->position[1];
-        object->position[2] = record->position[2];
+        object->position[0] = source->position[0];
+        object->position[1] = source->position[1];
+        object->position[2] = source->position[2];
 
         position = object->position;
         if (!g_pSharedScorePickupArtwork) {
@@ -32,9 +33,9 @@ s32 CreateTrackScorePickup(const TrackPickupSceneRecord *record) {
         }
         InitializeScorePickupPlacement(state,
                                        position,
-                                       record->offset[0],
-                                       record->offset[1],
-                                       record->offset[2],
+                                       source->offset[0],
+                                       source->offset[1],
+                                       source->offset[2],
                                        g_pSharedScorePickupArtwork);
     }
     return PICKUP_LOAD_RECORD_BYTES;

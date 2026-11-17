@@ -227,6 +227,12 @@
       "size": 4
     }
   },
+  "src/n64/scorepickupcreate.c": {
+    ".rdata": {
+      "address": "0x8009f27c",
+      "size": 8
+    }
+  },
   "src/n64/screenflash.c": {
     ".rdata": {
       "address": "0x8009ea68",
