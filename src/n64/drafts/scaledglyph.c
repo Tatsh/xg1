@@ -9,8 +9,8 @@ u16 DrawScaledFontGlyph(
     s32 palette;
 
     width = (glyph->width * scaleFixed16) >> FONT_GLYPH_FIXED_SHIFT;
-    height = (glyph->height * scaleFixed16) >> FONT_GLYPH_FIXED_SHIFT;
     baseline = (glyph->baselineOffset * scaleFixed16) >> FONT_GLYPH_FIXED_SHIFT;
+    height = (glyph->height * scaleFixed16) >> FONT_GLYPH_FIXED_SHIFT;
     step = FONT_GLYPH_TEXTURE_RECIPROCAL / scaleFixed16;
     palette = color >> FONT_GLYPH_PALETTE_SHIFT;
 

@@ -66,8 +66,8 @@ s32 RenderFormattedStyledText(Gfx **displayList, const char *format, ...) {
                 RenderPreparedTextLine(displayList, g_adPreparedFontGlyphs, 0);
                 FlushFontGlyphBatch(displayList);
             }
-            g_nFontCharacterSpacing = FONT_DEFAULT_CHARACTER_SPACING;
             g_nFontPixelHeight = (u8)value;
+            g_nFontCharacterSpacing = FONT_DEFAULT_CHARACTER_SPACING;
             g_nFontLineSpacing = (u8)value + ((u8)value >> 1);
             g_nFontShadowOffset = STYLED_TEXT_MAX(
                 STYLED_TEXT_MIN((u8)value / FONT_SHADOW_HEIGHT_DIVISOR, FONT_MAX_SHADOW_OFFSET),

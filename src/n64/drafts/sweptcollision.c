@@ -34,10 +34,10 @@ void QuerySweptTrackCollision(LevelDataRootPrefixCandidate *dataRoot,
     minimumX = (s32)position[0];
     minimumY = (s32)position[1];
     minimumZ = (s32)position[2];
-    maximumX = (s32)previous[0];
     maximumY = (s32)previous[1];
-    maximumZ = (s32)previous[2];
+    maximumX = (s32)previous[0];
     originX = root->spatialOrigin[0];
+    maximumZ = (s32)previous[2];
     originY = root->spatialOrigin[1];
     originZ = root->spatialOrigin[2];
     g_pTrackCollisionVertexBatches = vertexBatches;
@@ -112,8 +112,8 @@ void QuerySweptTrackCollision(LevelDataRootPrefixCandidate *dataRoot,
                     node.bounds.origin.values[1] = cell->minimumY * size + originY;
                     node.bounds.extent.values[1] = size;
                     if (!(cell->countAndFlags & LEVEL_CELL_POINT_LIGHTS)) {
-                        node.stream = cell->payload.data;
                         node.wordCount = cell->countAndFlags;
+                        node.stream = cell->payload.data;
                         TraverseTrackCollisionGeometry(&g_sTrackCollisionContext, &node);
                     }
                 }

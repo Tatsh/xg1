@@ -64,8 +64,8 @@ s32 HandleTextEntryFieldWidget(
         opacity = g_nTextEntryOpacity;
         lowerOpacity = opacity;
         if (g_nTextEntryFullScreenLayout) {
-            opacity /= 2;
             lowerOpacity /= 3;
+            opacity /= 2;
         }
         QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                                 (s16)entries[index].x,

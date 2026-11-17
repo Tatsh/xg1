@@ -71,8 +71,8 @@ void DrawRaceStartCountdown(s32 x, s32 y) {
             }
         }
         twoOffset = tick - RACE_COUNTDOWN_TWO_TICK;
-        oneOffset = tick - RACE_COUNTDOWN_ONE_TICK;
         goOffset = tick - RACE_COUNTDOWN_GO_TICK;
+        oneOffset = tick - RACE_COUNTDOWN_ONE_TICK;
         if (twoOffset < 0) {
             DrawAnimatedCountdownSprite(
                 RACE_COUNTDOWN_THREE_TEXTURE, tick - RACE_COUNTDOWN_THREE_TICK, x, y);

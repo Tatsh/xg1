@@ -72,8 +72,8 @@ void RenderTournamentRosterScreen(void *context) {
                                         TOURNAMENT_ROSTER_VISIBILITY_FULL;
         blue =
             ROSTER_LIST_BLUE - visibility * ROSTER_CHANNEL_MAX / TOURNAMENT_ROSTER_VISIBILITY_FULL;
-        g_dwMenuWidgetDefaultTextColorRgb = ROSTER_LIST_COLOR;
         g_dwMenuWidgetSecondaryTextColorRgb = red | (green << 8) | (blue << 16) | FONT_OPAQUE_ALPHA;
+        g_dwMenuWidgetDefaultTextColorRgb = ROSTER_LIST_COLOR;
     }
     g_nMenuWidgetFontPixelHeight = ROSTER_FONT_HEIGHT;
     g_nMenuWidgetTextOpacity = ROSTER_TEXT_BASE_OPACITY + visibility * 2 / 3;

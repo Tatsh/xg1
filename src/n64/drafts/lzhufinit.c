@@ -27,8 +27,8 @@ void InitializeLzhufByteStream(u32 romAddress) {
     InitializeLzhufTree();
     g_wLzhufInputBitBuffer = 0;
     g_bLzhufInputBitCount = 0;
-    dictionaryByte = &g_abLzhufByteWindow[LZHUF_WINDOW_SIZE - LZHUF_MAX_MATCH - 1];
     remaining = LZHUF_WINDOW_SIZE - LZHUF_MAX_MATCH - 1;
+    dictionaryByte = &g_abLzhufByteWindow[LZHUF_WINDOW_SIZE - LZHUF_MAX_MATCH - 1];
     while (remaining >= 0) {
         *dictionaryByte-- = 0;
         remaining--;

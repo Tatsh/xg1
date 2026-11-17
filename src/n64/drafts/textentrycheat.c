@@ -23,8 +23,8 @@ s32 ToggleCheatFromEnteredText(void) {
 
     for (index = 0; g_adCheatCodeNames[index]; index++) {
         entered = g_szTextEntryBuffer;
-        name = (const u8 *)g_adCheatCodeNames[index];
         match = 0;
+        name = (const u8 *)g_adCheatCodeNames[index];
         while (*entered || *name) {
             left = *entered;
             right = *name;

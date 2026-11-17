@@ -127,8 +127,8 @@ void DrawOffscreenOpponentMarkers(RacerPhysicsStateCandidate *racer,
         horizontalParameter = OPPONENT_MARKER_MIN(leftIntersection, rightIntersection);
         verticalParameter = OPPONENT_MARKER_MIN(topIntersection, bottomIntersection);
         parameter = OPPONENT_MARKER_MIN(verticalParameter, horizontalParameter);
-        x = (f64)(horizontal * parameter) * OPPONENT_MARKER_INSET_SCALE + (f64)centerX;
         y = (f64)(vertical * parameter) * OPPONENT_MARKER_INSET_SCALE + (f64)centerY;
+        x = (f64)(horizontal * parameter) * OPPONENT_MARKER_INSET_SCALE + (f64)centerX;
         gDPSetPrimColor(g_pGraphicsCommandWriteCursor++, 0, 0, 255, 255, 0, alpha);
         texture =
             &g_pRaceHudTextures[mode ? OPPONENT_MARKER_ALTERNATE_TEXTURE : OPPONENT_MARKER_TEXTURE];

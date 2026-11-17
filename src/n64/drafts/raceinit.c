@@ -128,8 +128,8 @@ void InitializeRaceSession(void) {
         g_adAiControlInputs[index].stickY = 0;
     }
     g_nRacerMovementMode = 0;
-    g_nRacerMovementMode = 0;
     g_nRaceCountdownStartTick = g_nSchedulerRetraceCounter;
+    g_nRacerMovementMode = 0;
     g_nRaceCountdownStartTick = 0;
     if (g_sPhysicsRaceConfiguration.mode == RACE_CONFIGURATION_ATTRACT) {
         g_nSimulationTick = RACE_WORKER_MOVEMENT_START_TICK + 1;

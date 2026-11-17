@@ -154,8 +154,8 @@ void InitializeRacerRaceState(RacerPhysicsStateCandidate *racer,
         } else {
             boosts = RACER_RESET_HUMAN_BOOSTS;
         }
-        racer->availableBoostCharges = boosts;
         racer->boostTimerCount = boosts;
+        racer->availableBoostCharges = boosts;
         for (i = 0; i < racer->boostTimerCount; i++) {
             racer->boostTimers[i] = RACER_RESET_MISSING;
         }

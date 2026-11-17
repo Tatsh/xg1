@@ -6,8 +6,8 @@ void ProcessControllerPakOperations(void *screen) {
     s32 *stackIndex = &g_nPakOperationRequestStackIndex;
     s32 finished;
 
-    g_nControllerPakRestartOperationScan = 0;
     finished = 0;
+    g_nControllerPakRestartOperationScan = 0;
     do {
         osSetEventMesg(OS_EVENT_SI, g_pPakPreviousSerialEventQueue, &g_dwSerialInterruptMessage);
         g_bControllerPakOperationNeedsControllerBus = 1;

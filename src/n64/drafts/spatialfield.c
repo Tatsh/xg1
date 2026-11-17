@@ -60,8 +60,8 @@ void SampleTrackSpatialVectorField(TrackVectorFieldSample *sample, f32 x, f32 y,
         index = sample->index;
         secondDistance = firstDistance;
         while (firstDistance < 0.0f) {
-            second = first;
             secondDistance = firstDistance;
+            second = first;
             do {
                 index--;
                 if (!index) {

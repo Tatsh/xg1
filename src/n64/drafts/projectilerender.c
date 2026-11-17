@@ -115,8 +115,8 @@ void RenderRacerWeaponProjectile(RacerCameraState *camera,
     }
     trailIndex = oldestPoint;
     if (object->cachedTrailBufferIndex != bufferIndex) {
-        object->cachedTrailVertices = vertices;
         object->cachedTrailBufferIndex = bufferIndex;
+        object->cachedTrailVertices = vertices;
         center = vertices;
         for (point = 0; point < object->trailPointCount; point++) {
             if (point == 0) {
