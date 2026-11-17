@@ -245,6 +245,9 @@
   "src/n64/cheatlabel.c": {
     "RenderAnimatedCheatCodeLabel": "0x800f99f8"
   },
+  "src/n64/closestpathnode.c": {
+    "FindClosestTrackPathNode": "0x8004eaec"
+  },
   "src/n64/collisioncontact.c": {
     "ResetCollisionContact": "0x8004ee30"
   },

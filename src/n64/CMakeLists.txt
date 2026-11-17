@@ -158,6 +158,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(sceneemitterload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(swaypropupdate.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(closestpathnode.c PROPERTIES
+    COMPILE_OPTIONS "-ffast-math")
 endif()
 
 xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c)
@@ -422,6 +424,7 @@ xg1_add_sn64_sources(xg1_n64
   localizedbannerupdate.c
   menuscreenrequest.c
   menufactoryrequest.c
+  closestpathnode.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS
