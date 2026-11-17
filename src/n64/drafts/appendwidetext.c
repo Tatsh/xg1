@@ -2,6 +2,7 @@
 #include "n64/drafts/styledtext.h"
 
 void AppendWideTextToLayout(Gfx **displayList, PreparedFontGlyph *glyphs, const u16 *text) {
+    u16 *cursor = (u16 *)text;
     FontGlyphCandidate *glyph;
     FontGlyphCandidate *companion;
     s32 scaleFixed16;
@@ -9,10 +10,10 @@ void AppendWideTextToLayout(Gfx **displayList, PreparedFontGlyph *glyphs, const 
     u16 character;
     u16 count;
 
-    while ((character = *text) != 0) {
+    while ((character = *cursor) != 0) {
         if (character == '\n' || character == '\r') {
             WrapPreparedTextLine(displayList, glyphs);
-            RenderPreparedTextLine(displayList, glyphs, *text != '\n');
+            RenderPreparedTextLine(displayList, glyphs, *cursor != '\n');
             g_nFontCursorX = (u16)g_nFontRegionX;
             nextY = g_nFontCursorY + g_nFontLineSpacing;
             if (nextY < STYLED_TEXT_CURSOR_Y_LIMIT + 1) {
@@ -32,7 +33,7 @@ void AppendWideTextToLayout(Gfx **displayList, PreparedFontGlyph *glyphs, const 
             glyphs[count].color = g_dwFontPrimaryColor;
             g_wPreparedFontGlyphCount = count + 1;
         }
-        text++;
+        cursor++;
     }
     WrapPreparedTextLine(displayList, glyphs);
 }

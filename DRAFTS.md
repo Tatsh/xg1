@@ -38,7 +38,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)                  | `0x800fa634` | 96.72%              | 2296           | 2296           | No          |
 | [AssignSceneAnimationSlot](src/n64/drafts/animationslotassign.c)                      | `0x800f6148` | 96.58%              | 380            | 380            | No          |
 | [AdvanceSceneAnimationState](src/n64/drafts/animationstateadvance.c)                  | `0x800f669c` | 93.32%              | 380            | 372            | No          |
-| [AppendWideTextToLayout](src/n64/drafts/appendwidetext.c)                             | `0x800642a4` | 82.78%              | 352            | 344            | No          |
+| [AppendWideTextToLayout](src/n64/drafts/appendwidetext.c)                             | `0x800642a4` | 87.33%              | 352            | 344            | No          |
 | [RenderAreaExplosionWithDebris](src/n64/drafts/areaexplosion.c)                       | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
 | [CreateAreaExplosionWithDebris](src/n64/drafts/areaexplosioncreate.c)                 | `0x800b6a90` | 95.02%              | 856            | 848            | No          |
 | [UpdateAreaExplosionWithDebris](src/n64/drafts/areaexplosionupdate.c)                 | `0x800b6de8` | 87.65%              | 1304           | 1292           | No          |
