@@ -272,7 +272,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadTrackTwelveParticleEmitter](src/n64/drafts/trackparticleload.c)                  | `0x80101d70` | 94.21%              | 560            | 560            | No          |
 | [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                     | `0x800a01d8` | 91.29%              | 2244           | 2260           | No          |
 | [LoadTrackPickup](src/n64/drafts/trackpickupload.c)                                   | `0x8009fc50` | 93.15%              | 1416           | 1424           | No          |
-| [RecyclePassedPickupPoolSlots](src/n64/drafts/trackpickuprecycle.c)                   | `0x800a1048` | 88.54%              | 260            | 260            | No          |
 | [RenderTrackPickup](src/n64/drafts/trackpickuprender.c)                               | `0x800a0a9c` | 94.83%              | 1304           | 1308           | No          |
 | [SpawnReusableTrackPickupOnSegment](src/n64/drafts/trackpickupspawn.c)                | `0x800a114c` | 88.32%              | 608            | 608            | No          |
 | [LoadLinkedTrackPortalPair](src/n64/drafts/trackportalload.c)                         | `0x800d4c34` | 91.57%              | 856            | 860            | No          |

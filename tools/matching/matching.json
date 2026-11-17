@@ -2047,6 +2047,9 @@
   "src/n64/trackpickuppoolinit.c": {
     "InitializeReusableTrackPickupPool": "0x800a0fb4"
   },
+  "src/n64/trackpickuprecycle.c": {
+    "RecyclePassedPickupPoolSlots": "0x800a1048"
+  },
   "src/n64/trackplane.c": {
     "IsPointOnNonnegativeSideOfTrackPlane": "0x800a1cb4"
   },

@@ -1262,11 +1262,6 @@
     "function": "LoadTrackPickup",
     "rodata_address": "0x8009b898"
   },
-  "src/n64/drafts/trackpickuprecycle.c": {
-    "address": "0x800a1048",
-    "function": "RecyclePassedPickupPoolSlots",
-    "rodata_address": "0x8009b9c8"
-  },
   "src/n64/drafts/trackpickuprender.c": {
     "address": "0x800a0a9c",
     "function": "RenderTrackPickup",
