@@ -504,7 +504,6 @@ menufactoryrequest
 menufade
 menuhooks
 menuinput
-menuinsert
 menulocalizationload
 menunavigation
 menuoverlay
@@ -520,7 +519,7 @@ menusceneanimationload
 menusceneinit
 menuscreenclose
 menuscreencurrent
-menuscreenlookup
+menuscreenindex
 menuscreenpresent
 menuscreenrequest
 menuselected

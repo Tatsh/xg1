@@ -1403,6 +1403,10 @@
   "src/n64/menuscreencurrent.c": {
     "GetCurrentMenuScreen": "0x8005e8dc"
   },
+  "src/n64/menuscreenindex.c": {
+    "GetMenuScreenAtIndex": "0x8005e81c",
+    "InsertMenuScreen": "0x8005e538"
+  },
   "src/n64/menuscreenpresent.c": {
     "IsMenuScreenPresent": "0x8005e754"
   },

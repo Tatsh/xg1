@@ -113,14 +113,12 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DispatchMenuEntryButtonBits](src/n64/drafts/menuentryinput.c)                        | `0x8006f400` | 99.92%              | 484            | 484            | No          |
 | [UpdateMenuEntryInput](src/n64/drafts/menuentryupdate.c)                              | `0x8006f8c0` | 92.39%              | 360            | 368            | No          |
 | [UpdateMenuScreenFadeTransition](src/n64/drafts/menufade.c)                           | `0x8005f154` | 88.35%              | 980            | 1012           | No          |
-| [InsertMenuScreen](src/n64/drafts/menuinsert.c)                                       | `0x8005e538` | 99.71%              | 344            | 344            | No          |
 | [LoadMenuLocalization](src/n64/drafts/menulocalizationload.c)                         | `0x8005d7a8` | 68.09%              | 136            | 124            | No          |
 | [MoveMenuSelectionByDirection](src/n64/drafts/menunavigation.c)                       | `0x8006f5e4` | 95.19%              | 732            | 732            | No          |
 | [AnimateMenuPanelTransformAndFade](src/n64/drafts/menupanel.c)                        | `0x800e0734` | 77.21%              | 1032           | 916            | No          |
 | [QueueMenuTexturedQuadWithUv](src/n64/drafts/menuquaduv.c)                            | `0x8005cd68` | 91.68%              | 964            | 956            | No          |
 | [QueueMenuTexturedQuadXY](src/n64/drafts/menuquadxy.c)                                | `0x8005c858` | 90.19%              | 648            | 628            | No          |
 | [QueueMenuTexturedQuadXZ](src/n64/drafts/menuquadxz.c)                                | `0x8005cae0` | 90.19%              | 648            | 628            | No          |
-| [GetMenuScreenAtIndex](src/n64/drafts/menuscreenlookup.c)                             | `0x8005e81c` | 99.48%              | 192            | 192            | No          |
 | [BeginFrontendScreenTransition](src/n64/drafts/menutransitionbegin.c)                 | `0x8005f6bc` | 63.82%              | 408            | 368            | No          |
 | [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                              | `0x800de0c0` | 94.04%              | 2928           | 2916           | No          |
 | [UpdateModeCategoryDecorativeSprites](src/n64/drafts/modecategoryupdate.c)            | `0x800dde58` | 97.92%              | 616            | 620            | No          |

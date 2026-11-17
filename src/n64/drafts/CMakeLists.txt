@@ -266,7 +266,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   lzssstreambyte.c
   modecategory.c
   menupanel.c
-  menuscreenlookup.c
   menuquaduv.c
   modeselection.c
   racemodeitem.c
@@ -344,7 +343,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   trackselectioninit.c
   scorepickupinit.c
   menubackgroundinit.c
-  menuinsert.c
   lensflareocclusion.c
   scrollingdecoration.c
   scrollingtrackcreate.c

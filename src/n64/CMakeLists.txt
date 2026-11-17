@@ -438,6 +438,8 @@ xg1_add_sn64_sources(xg1_n64
   textentrycheat.c
   savedpathframe.c)
 
+xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS
+  InsertMenuScreen GetMenuScreenAtIndex)
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS
   EncodeProgressUnlockPassword DecodeProgressUnlockPassword)
 xg1_add_sn64_sources(xg1_n64 compoundmount.c FUNCTIONS
