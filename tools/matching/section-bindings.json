@@ -11,6 +11,12 @@
       "size": 16
     }
   },
+  "src/common/libultra/gu/rotaterpyf.c": {
+    ".rodata": {
+      "address": "0x8004c878",
+      "size": 16
+    }
+  },
   "src/common/matrixrotate.c": {
     ".rdata": {
       "address": "0x8004bc18",

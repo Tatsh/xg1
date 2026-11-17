@@ -27,7 +27,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RasterizeAnimatedTriangleToTexture](src/common/drafts/triangleraster.c)              | `0x800f0ad8` | 98.44%              | 668            | 668            | No          |
 | [BuildViewRotationFromDirectionAndUp](src/common/drafts/viewrotation.c)               | `0x8005649c` | 91.79%              | 616            | 580            | No          |
 | [guAlignF](src/common/libultra/drafts/gu/alignf.c)                                    | `0x8007c3f0` | 93.48%              | 448            | 448            | No          |
-| [guRotateRPYF](src/common/libultra/drafts/gu/rotaterpyf.c)                            | `0x8007dbb0` | 98.92%              | 332            | 332            | No          |
 | [bcopy](src/common/libultra/drafts/libc/bcopy.c)                                      | `0x80091a10` | 33.65%              | 772            | 808            | No          |
 | [bzero](src/common/libultra/drafts/libc/bzero.c)                                      | `0x80091d20` | -25.90%             | 156            | 180            | No          |
 | [CreateSceneAnimationBoundObject](src/n64/drafts/animationbound.c)                    | `0x800f8770` | 99.34%              | 728            | 728            | No          |

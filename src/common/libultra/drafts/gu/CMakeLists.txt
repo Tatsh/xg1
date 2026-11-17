@@ -6,9 +6,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(alignf.c PROPERTIES
     XG1_IDO_OPTIMIZATION "-O3"
     XG1_IDO_OPTIONS "-Wab,-r4300_mul")
-  set_source_files_properties(rotaterpyf.c PROPERTIES
-    XG1_IDO_OPTIMIZATION "-O3"
-    XG1_IDO_OPTIONS "-Wab,-r4300_mul")
 endif()
 
-xg1_add_ido_sources(xg1_common_libultra_drafts_gu alignf.c rotaterpyf.c)
+xg1_add_ido_sources(xg1_common_libultra_drafts_gu alignf.c)

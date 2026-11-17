@@ -2,13 +2,12 @@
 #include "common/libultra/include/math.h"
 
 void guRotateRPYF(f32 matrix[4][4], f32 roll, f32 pitch, f32 yaw) {
-    f32 sinRoll, cosRoll;
-    f32 sinPitch, cosPitch;
-    f32 sinYaw, cosYaw;
+    f32 sinRoll, sinPitch, sinYaw;
+    f32 cosRoll, cosPitch, cosYaw;
     f32 rollPitch, yawPitch;
     f32 radiansPerDegree;
 
-    radiansPerDegree = g_flGuRotateRPYRadiansPerDegreeConstant;
+    radiansPerDegree = GU_ROTATE_RPY_RADIANS_PER_DEGREE;
     roll *= radiansPerDegree;
     pitch *= radiansPerDegree;
     yaw *= radiansPerDegree;

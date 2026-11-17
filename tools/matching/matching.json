@@ -50,6 +50,9 @@
   "src/common/libultra/gu/positionf.c": {
     "guPositionF": "0x8007e0c0"
   },
+  "src/common/libultra/gu/rotaterpyf.c": {
+    "guRotateRPYF": "0x8007dbb0"
+  },
   "src/common/libultra/gu/scalef.c": {
     "guScaleF": "0x8007dd50"
   },

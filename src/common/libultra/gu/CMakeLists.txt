@@ -20,6 +20,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     positionf.c
     mtxcatf.c
     orthof.c
+    rotaterpyf.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O3"
       XG1_IDO_OPTIONS "-Wab,-r4300_mul")
@@ -33,4 +34,5 @@ xg1_add_ido_sources(xg1_common_libultra_gu
   orthof.c
   perspective.c
   positionf.c
+  rotaterpyf.c
   scalef.c)

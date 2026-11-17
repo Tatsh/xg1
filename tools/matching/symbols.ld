@@ -1301,3 +1301,4 @@ PROVIDE(g_pFrontendTransitionScreenFactory = 0x8015c890);
 PROVIDE(g_nTrackFlashCreationSequence = 0x8010e1d0);
 PROVIDE(g_adAudioRacerSnapshots = 0x8015bb18);
 PROVIDE(g_adAreaExplosionProjectileMaterial = 0x80108d70);
+PROVIDE(g_flGuRotateRPYRadiansPerDegree = 0x8015F3A8);

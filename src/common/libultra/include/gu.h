@@ -3,10 +3,8 @@
 
 #include "ultratypes.h"
 
-/** ROM single-precision multiplier from degrees to radians for guRotateRPYF.
- * @ghidraAddress USA: 0x8004c878
- */
-extern const f32 g_flGuRotateRPYRadiansPerDegreeConstant;
+/** Single-precision multiplier from degrees to radians for guRotateRPYF. */
+#define GU_ROTATE_RPY_RADIANS_PER_DEGREE 0.017453292f
 
 /** Writable SDK multiplier refreshed by guRotateRPYF.
  * @ghidraAddress USA: 0x8015f3a8
