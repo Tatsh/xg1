@@ -249,7 +249,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderTallSplitRaceHud](src/n64/drafts/tallracehud.c)                                | `0x800c0e14` | 93.89%              | 1832           | 1828           | No          |
 | [HandleMenuTextButtonEvent](src/n64/drafts/textbutton.c)                              | `0x8006fcf8` | 92.07%              | 376            | 372            | No          |
 | [HandleTextEntryCharacterKey](src/n64/drafts/textentrycharacter.c)                    | `0x800dc1d8` | 97.43%              | 1356           | 1352           | No          |
-| [ToggleCheatFromEnteredText](src/n64/drafts/textentrycheat.c)                         | `0x800db328` | 96.86%              | 344            | 344            | No          |
 | [RenderTextEntryDialog](src/n64/drafts/textentryrender.c)                             | `0x800dbb88` | 98.76%              | 1616           | 1616           | No          |
 | [UpdateTextEntryDialog](src/n64/drafts/textentryupdate.c)                             | `0x800db480` | 91.57%              | 1800           | 1824           | No          |
 | [HandleTextEntryFieldWidget](src/n64/drafts/textentrywidget.c)                        | `0x800dc724` | 96.32%              | 2244           | 2248           | No          |

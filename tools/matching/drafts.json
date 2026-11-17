@@ -1147,11 +1147,6 @@
     "function": "HandleTextEntryCharacterKey",
     "rodata_address": "0x8009e130"
   },
-  "src/n64/drafts/textentrycheat.c": {
-    "address": "0x800db328",
-    "function": "ToggleCheatFromEnteredText",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/textentryrender.c": {
     "address": "0x800dbb88",
     "function": "RenderTextEntryDialog",

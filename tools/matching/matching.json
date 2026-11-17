@@ -119,8 +119,10 @@
   "src/common/scaledeuler.c": {
     "BuildScaledEulerTransformMatrix": "0x8005dcbc"
   },
+  "src/common/stringcompare.c": {
+    "CompareAsciiStringsIgnoringCase": "0x800db2c4"
+  },
   "src/common/stringutil.c": {
-    "CompareAsciiStringsIgnoringCase": "0x800db2c4",
     "GetStringSizeIncludingTerminator": "0x80075d94"
   },
   "src/common/vector.c": {
@@ -1991,6 +1993,9 @@
   "src/n64/textentry.c": {
     "InitializeTextEntryKeyboard": "0x800db1b8",
     "ReleaseTextEntryKeyboard": "0x800db24c"
+  },
+  "src/n64/textentrycheat.c": {
+    "ToggleCheatFromEnteredText": "0x800db328"
   },
   "src/n64/textentryinsert.c": {
     "InsertTextEntryCharacterAtCursor": "0x800db110"

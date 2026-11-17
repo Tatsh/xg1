@@ -2,10 +2,11 @@
 #include "n64/drafts/resultsmodel.h"
 #include "n64/drafts/textentryupdate.h"
 
+#define XG1_STRING_COMPARE_DEFINITION extern __inline__
+#include "common/stringcompare.c"
+#undef XG1_STRING_COMPARE_DEFINITION
+
 enum {
-    CHEAT_TEXT_UPPERCASE_FIRST = 'A',
-    CHEAT_TEXT_UPPERCASE_COUNT = 26,
-    CHEAT_TEXT_CASE_DELTA = 'a' - 'A',
     CHEAT_TEXT_DISABLE_SOUND = 41,
     CHEAT_TEXT_ENABLE_SOUND = 34,
     CHEAT_TEXT_SOUND_VOLUME = 0x10000,
@@ -14,33 +15,12 @@ enum {
 };
 
 s32 ToggleCheatFromEnteredText(void) {
-    const u8 *entered;
-    const u8 *name;
     s32 index;
     s32 match;
-    s32 left;
-    s32 right;
 
     for (index = 0; g_adCheatCodeNames[index]; index++) {
-        entered = g_szTextEntryBuffer;
-        match = 0;
-        name = (const u8 *)g_adCheatCodeNames[index];
-        while (*entered || *name) {
-            left = *entered;
-            right = *name;
-            if ((u32)(left - CHEAT_TEXT_UPPERCASE_FIRST) < CHEAT_TEXT_UPPERCASE_COUNT) {
-                left += CHEAT_TEXT_CASE_DELTA;
-            }
-            if ((u32)(right - CHEAT_TEXT_UPPERCASE_FIRST) < CHEAT_TEXT_UPPERCASE_COUNT) {
-                right += CHEAT_TEXT_CASE_DELTA;
-            }
-            if (left != right) {
-                match = -1;
-                break;
-            }
-            entered++;
-            name++;
-        }
+        match = CompareAsciiStringsIgnoringCase(g_szTextEntryBuffer,
+                                                (const u8 *)g_adCheatCodeNames[index]);
         if (match == 0) {
             if (((s32)g_dwSavedRuntimeFeatureFlags >> index) & CHEAT_TEXT_FIRST_FLAG) {
                 QueueSoundEffectWithControls(CHEAT_TEXT_DISABLE_SOUND,

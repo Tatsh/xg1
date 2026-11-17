@@ -1069,6 +1069,7 @@ stddef
 stdint
 stdlib
 strchr
+stringcompare
 stringutil
 styledtext
 subu

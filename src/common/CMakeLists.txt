@@ -7,6 +7,7 @@ add_library(xg1_common STATIC
   numberedwidestring.c
   random.c
   randomnext.c
+  stringcompare.c
   stringutil.c
   vector.c
   vectordouble.c

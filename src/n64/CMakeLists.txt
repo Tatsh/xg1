@@ -435,6 +435,7 @@ xg1_add_sn64_sources(xg1_n64
   scorepickupcreate.c
   scrollingtrackeffect.c
   spatialsoundlifecycle.c
+  textentrycheat.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

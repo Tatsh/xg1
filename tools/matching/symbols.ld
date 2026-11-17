@@ -219,7 +219,6 @@ g_pTextEntryDestination = 0x8010C454;
 g_nTextEntryCharacterPage = 0x8010C458;
 g_abTextEntryCharacterPages = 0x8010C33C;
 g_awTextEntryCharacterVariants = 0x8010C3A0;
-ToggleCheatFromEnteredText = 0x800DB328;
 g_adBootstrapThread = 0x80162EF8;
 g_abBootstrapThreadStackEnd = 0x801569C0;
 g_dwTvSystem = 0x80000300;
