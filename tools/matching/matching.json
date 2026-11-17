@@ -1350,6 +1350,9 @@
     "ScoreMenuCandidateUpRight": "0x8007033c",
     "SelectMenuEntryByIndex": "0x8006f230"
   },
+  "src/n64/menuentryinit.c": {
+    "InitializeMenuSelectionCallbacks": "0x8006f28c"
+  },
   "src/n64/menuentryrender.c": {
     "RenderMenuEntryLayers": "0x8006fa28"
   },

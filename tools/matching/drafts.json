@@ -469,11 +469,6 @@
     "function": "InitializeProceduralMenuBackground",
     "rodata_address": "0x8009e97c"
   },
-  "src/n64/drafts/menuentryinit.c": {
-    "address": "0x8006f28c",
-    "function": "InitializeMenuSelectionCallbacks",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/menuentryinput.c": {
     "address": "0x8006f400",
     "function": "DispatchMenuEntryButtonBits",
