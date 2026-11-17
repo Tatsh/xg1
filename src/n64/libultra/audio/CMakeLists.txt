@@ -14,6 +14,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     XG1_IDO_OPTIMIZATION "-O3"
     XG1_IDO_OPTIONS "-Wab,-r4300_mul")
   set_source_files_properties(fxparamhdl.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
+  set_source_files_properties(evtqpost.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
   set_source_files_properties(
     sequence.c
     PROPERTIES
@@ -119,6 +120,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
 endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_audio
+  evtqpost.c
   cents2ratio.c
   fxoutput.c
   fxparamhdl.c

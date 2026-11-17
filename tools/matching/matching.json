@@ -586,6 +586,9 @@
   "src/n64/libultra/audio/evtqnext.c": {
     "alEvtqNextEvent": "0x800810a0"
   },
+  "src/n64/libultra/audio/evtqpost.c": {
+    "alEvtqPostEvent": "0x80080f7c"
+  },
   "src/n64/libultra/audio/filternew.c": {
     "alFilterNew": "0x80087740"
   },

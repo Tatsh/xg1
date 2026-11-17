@@ -315,7 +315,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CalculateEnvelopeRateFixed16](src/n64/libultra/drafts/audio/envmixer.c)              | `0x80086cd4` | 80.86%              | 464            | 432            | No          |
 | [ScaleEnvelopeGainForSamples](src/n64/libultra/drafts/audio/envmixer.c)               | `0x8008713c` | 100.00%             | 176            | 176            | Yes         |
 | [alEnvmixerPull](src/n64/libultra/drafts/audio/envmixer.c)                            | `0x800871ec` | 91.45%              | 1352           | 1356           | No          |
-| [alEvtqPostEvent](src/n64/libultra/drafts/audio/evtqpost.c)                           | `0x80080f7c` | 91.30%              | 292            | 288            | No          |
 | [_loadBuffer](src/n64/libultra/drafts/audio/fxloadbuffer.c)                           | `0x80087e98` | 96.67%              | 396            | 392            | No          |
 | [alFxPull](src/n64/libultra/drafts/audio/fxpull.c)                                    | `0x800884bc` | 90.36%              | 832            | 828            | No          |
 | [_saveBuffer](src/n64/libultra/drafts/audio/fxsavebuffer.c)                           | `0x80087d10` | 96.73%              | 392            | 388            | No          |
