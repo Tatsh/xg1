@@ -420,6 +420,8 @@ xg1_add_sn64_sources(xg1_n64
   pakdeletequeue.c
   localizedbannerstart.c
   localizedbannerupdate.c
+  menuscreenrequest.c
+  menufactoryrequest.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

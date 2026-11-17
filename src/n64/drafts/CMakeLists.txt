@@ -232,8 +232,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   vehicleselectioninit.c
   localizedbanner.c
   musicplayback.c
-  menuscreenrequest.c
-  menufactoryrequest.c
   portalwaves.c
   resultnotification.c
   trackfog.c

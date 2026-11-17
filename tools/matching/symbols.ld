@@ -1305,3 +1305,6 @@ PROVIDE(g_bLocalizedTextBannerToRed = 0x8015c8ab);
 PROVIDE(g_bLocalizedTextBannerToGreen = 0x8015c8ac);
 PROVIDE(g_bLocalizedTextBannerToBlue = 0x8015c8ad);
 PROVIDE(g_apfnTransientInterfaceMessageCallbacks = 0x800961e8);
+PROVIDE(g_apfnFrontendTransitionCallbacks = 0x800961ac);
+PROVIDE(g_pFrontendTransitionTargetScreen = 0x8015c88c);
+PROVIDE(g_pFrontendTransitionScreenFactory = 0x8015c890);

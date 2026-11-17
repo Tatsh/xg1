@@ -494,11 +494,6 @@
     "function": "UpdateMenuEntryInput",
     "rodata_address": "0x8004c4a8"
   },
-  "src/n64/drafts/menufactoryrequest.c": {
-    "address": "0x8005f924",
-    "function": "TransitionUsingFrontendScreenFactory",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/menufade.c": {
     "address": "0x8005f154",
     "function": "UpdateMenuScreenFadeTransition",
@@ -542,11 +537,6 @@
   "src/n64/drafts/menuscreenlookup.c": {
     "address": "0x8005e81c",
     "function": "GetMenuScreenAtIndex",
-    "rodata_address": "0x8004b400"
-  },
-  "src/n64/drafts/menuscreenrequest.c": {
-    "address": "0x8005f854",
-    "function": "RequestMenuScreenTransition",
     "rodata_address": "0x8004b400"
   },
   "src/n64/drafts/menutransitionbegin.c": {
