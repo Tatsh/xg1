@@ -22,7 +22,6 @@ s32 QueryTwoSidedCrossingsInTrackGrid(LevelDataRootPrefixCandidate *dataRoot,
     s32 x, z, temporary;
     s32 hit;
     LevelSpatialCellCandidate *cell;
-    LevelSpatialCellCandidate **column;
 
     normalSum[0] = 0;
     normalSum[1] = 0;
