@@ -519,6 +519,7 @@ menuresources
 menusceneanimationload
 menusceneinit
 menuscreenlookup
+menuscreenpresent
 menuscreenrequest
 menuselected
 menustack
@@ -950,7 +951,6 @@ seqmidimsg
 seqnew
 seqnewmarker
 seqnext
-seqnextdelta
 seqp
 seqpnew
 seqpostnext
@@ -986,7 +986,6 @@ shellformat
 shiftt
 shockwave
 shockwaveburst
-shockwavecreate
 shockwaveupdate
 shotdispatch
 sicreateaccessqueue
@@ -1069,7 +1068,6 @@ stdlib
 strchr
 stringutil
 styledtext
-subalign
 subu
 sumcalc
 sustrel
@@ -1192,7 +1190,6 @@ vectorlengthdouble
 vectornormalize
 vehiclepreview
 vehiclepreviewdata
-vehiclepreviewsound
 vehicleselection
 vehicleselectioninit
 vehicleselectionpanelinit

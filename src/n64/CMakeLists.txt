@@ -31,6 +31,7 @@ add_library(xg1_n64 STATIC
   pathnode.c
   memory.c
   menu.c
+  menuscreenpresent.c
   resourceinit.c
   menubackground.c
   menuentry.c
@@ -122,6 +123,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     frontendexit.c
     frontendstartup.c
     menu.c
+    menuscreenpresent.c
     menubackground.c
     racermodel.c
     raceresults.c
@@ -411,6 +413,7 @@ xg1_add_sn64_sources(xg1_n64
   menuquadtexture.c
   paklistqueue.c
   pakdeletequeue.c
+  localizedbannerstart.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

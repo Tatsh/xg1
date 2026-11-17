@@ -3,32 +3,13 @@
 #include "n64/drafts/vehicleselectionupdate.h"
 #include "n64/menu.h"
 
+#define XG1_MENU_SCREEN_PRESENT_DEFINITION extern __inline__
+#include "n64/menuscreenpresent.c"
+#undef XG1_MENU_SCREEN_PRESENT_DEFINITION
+
 void StartAnimatedLocalizedTextBanner(
     s32 text, s32 focus, u8 fromRed, u8 fromGreen, u8 fromBlue, u8 toRed, u8 toGreen, u8 toBlue) {
-    u32 count;
-    u32 index;
-    s32 present;
-    MenuScreenLayer *layer;
-    void *screen;
-
-    count = g_nMenuScreenCount;
-    index = 0;
-    screen = g_apfnTransientInterfaceMessageCallbacks;
-    if (count != 0) {
-        present = 1;
-        layer = g_adFrontendScreenLayers;
-        do {
-            if (layer->descriptor == screen) {
-                goto found;
-            }
-            index++;
-            layer++;
-        } while (index < count);
-    }
-    present = 0;
-
-found:
-    if (present) {
+    if (IsMenuScreenPresent(g_apfnTransientInterfaceMessageCallbacks)) {
         return;
     }
     g_nLocalizedTextBannerTextId = text;

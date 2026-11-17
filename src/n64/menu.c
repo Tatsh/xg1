@@ -55,17 +55,6 @@ void FocusMenuScreen(void *descriptor) {
     g_nFocusedFrontendScreenLayerIndex = MENU_SCREEN_INDEX_NONE;
 }
 
-s32 IsMenuScreenPresent(void *descriptor) {
-    u32 index;
-
-    for (index = 0; index < (u32)g_nMenuScreenCount; index++) {
-        if (g_adFrontendScreenLayers[index].descriptor == descriptor) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
 void InitializeMenuFadeTransition(void) {
     u64 randomState;
 
