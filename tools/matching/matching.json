@@ -193,6 +193,9 @@
   "src/n64/animationreset.c": {
     "ResetSceneAnimationState": "0x800f5e60"
   },
+  "src/n64/animationslotrelease.c": {
+    "ReleaseSceneAnimationSlotKinds": "0x800f7408"
+  },
   "src/n64/animationstateinit.c": {
     "InitializeSceneAnimationState": "0x800f62c4"
   },
