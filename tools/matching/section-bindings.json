@@ -251,6 +251,12 @@
       "size": 20
     }
   },
+  "src/n64/spatialsoundlifecycle.c": {
+    ".rdata": {
+      "address": "0x8004bdcc",
+      "size": 8
+    }
+  },
   "src/n64/spatialsoundplay.c": {
     ".rdata": {
       "address": "0x8004bdc4",

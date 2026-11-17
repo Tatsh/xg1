@@ -1082,11 +1082,6 @@
     "function": "SampleTrackSpatialVectorField",
     "rodata_address": "0x8009bb38"
   },
-  "src/n64/drafts/spatialsoundlifecycle.c": {
-    "address": "0x8005a764",
-    "function": "HandleSpatialSoundLifecycle",
-    "rodata_address": "0x8004bdcc"
-  },
   "src/n64/drafts/speedsiphon.c": {
     "address": "0x800fd950",
     "function": "UpdateRacerSpeedSiphonBeam",

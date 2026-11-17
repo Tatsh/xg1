@@ -35,8 +35,8 @@ s32 LoadTrackTwelveParticleEmitter(const RaceMarkerSceneRecordCandidate *record,
     }
     renderFlags = object->renderFlags;
     object->scene.update = (SceneObjectUpdate *)UpdateAnimatedSpriteParticles;
-    object->scene.render = (SceneObjectRender *)RenderAnimatedSpriteParticles;
     object->directional = alternateAtlas;
+    object->scene.render = (SceneObjectRender *)RenderAnimatedSpriteParticles;
     object->renderFlags = renderFlags | VISIBLE_SCENE_IGNORE_CULLING;
     object->position[0] = recordData->position.values[0];
     object->position[1] = recordData->position.values[1];

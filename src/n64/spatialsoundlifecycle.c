@@ -1,4 +1,4 @@
-#include "n64/drafts/spatialsoundlifecycle.h"
+#include "n64/spatialsoundlifecycle.h"
 
 #include "n64/spatialsound.h"
 
@@ -17,6 +17,7 @@ s32 HandleSpatialSoundLifecycle(u32 event,
                                 s32 stopWhenSilent,
                                 s32 *requestHandle) {
     f32 *positionData = (f32 *)position;
+    f32 *velocityData = (f32 *)velocity;
     switch (event) {
     case SOUND_EFFECT_CALLBACK_START:
         slot->volumeFixed16 = 0;
@@ -49,13 +50,13 @@ s32 HandleSpatialSoundLifecycle(u32 event,
         pan = &slot->pan;
         effectsMix = &slot->effectsMix;
         slot->effectsMix = 0;
-        if (velocity) {
+        if (velocityData) {
             CalculateSpatialSoundParameters(positionData[0],
                                             positionData[1],
                                             positionData[2],
-                                            velocity[0],
-                                            velocity[1],
-                                            velocity[2],
+                                            velocityData[0],
+                                            velocityData[1],
+                                            velocityData[2],
                                             pitchMultiplier,
                                             volumeFixed16,
                                             pan,

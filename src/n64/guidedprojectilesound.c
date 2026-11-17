@@ -1,7 +1,7 @@
-#include "n64/drafts/spatialsoundlifecycle.h"
 #include "n64/guidedprojectilerender.h"
 #include "n64/sound.h"
 #include "n64/spatialsound.h"
+#include "n64/spatialsoundlifecycle.h"
 
 enum { GUIDED_PROJECTILE_SOUND_KEEP_WHEN_SILENT = 0 };
 

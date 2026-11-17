@@ -1,6 +1,6 @@
 #include "n64/drafts/continuoussound.h"
-#include "n64/drafts/spatialsoundlifecycle.h"
 #include "n64/drafts/weaponupdate.h"
+#include "n64/spatialsoundlifecycle.h"
 
 enum { TRACKED_SOUND_KEEP_WHEN_SILENT = 0 };
 

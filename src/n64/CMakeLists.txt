@@ -160,6 +160,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(closestpathnode.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(spatialsoundlifecycle.c PROPERTIES
+    COMPILE_OPTIONS "-fno-force-addr;-fno-schedule-insns")
 endif()
 
 xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c)
@@ -432,6 +434,7 @@ xg1_add_sn64_sources(xg1_n64
   trackflashcreate.c
   scorepickupcreate.c
   scrollingtrackeffect.c
+  spatialsoundlifecycle.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS

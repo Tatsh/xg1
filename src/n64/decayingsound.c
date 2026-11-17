@@ -1,5 +1,5 @@
-#include "n64/drafts/spatialsoundlifecycle.h"
 #include "n64/sound.h"
+#include "n64/spatialsoundlifecycle.h"
 
 enum { DECAYING_POSITIONAL_SOUND_LISTENER_AUTO = -1, DECAYING_POSITIONAL_SOUND_STOP = -1 };
 
