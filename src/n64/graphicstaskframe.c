@@ -1,6 +1,6 @@
 #include "n64/audioframetask.h"
-#include "n64/drafts/graphicstasksubmit.h"
 #include "n64/drafts/racerphysics.h"
+#include "n64/graphicstasksubmit.h"
 #include "n64/libultra/include/sptask.h"
 
 OSTask *SubmitGraphicsTaskFromFrame(RaceWorkerGraphicsFrameCandidate *frame, s32 byteCount) {

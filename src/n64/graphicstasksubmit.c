@@ -1,4 +1,4 @@
-#include "n64/drafts/graphicstasksubmit.h"
+#include "n64/graphicstasksubmit.h"
 
 #include "n64/audioframetask.h"
 #include "n64/drafts/racerphysics.h"
@@ -11,9 +11,8 @@ OSTask *SubmitGraphicsTaskFromDisplayList(RaceWorkerGraphicsFrameCandidate *fram
 
     frame->task.t.type = M_GFXTASK;
     frame->task.t.flags = 0;
-    frame->task.t.ucode_boot_size =
-        (u8 *)g_adRspDefaultGraphicsTextMicrocode - (u8 *)g_adRspBootMicrocode;
     frame->task.t.ucode_boot = g_adRspBootMicrocode;
+    frame->task.t.ucode_boot_size = (u8 *)g_adRspBootMicrocodeEnd - (u8 *)g_adRspBootMicrocode;
     if (g_dwRacerInputOptions & RACE_OPTION_ALTERNATE_RSP_GRAPHICS_MICROCODE) {
         frame->task.t.ucode = g_RspAlternateGraphicsTextMicrocode;
         frame->task.t.ucode_data = g_RspAlternateGraphicsDataMicrocode;
