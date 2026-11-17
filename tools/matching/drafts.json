@@ -274,11 +274,6 @@
     "function": "SerializeDriverSaveRecord",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/enginecallback.c": {
-    "address": "0x8005acf8",
-    "function": "HandleRacerEngineSound",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/fadeoverlay.c": {
     "address": "0x8005f528",
     "function": "RenderMenuScreenFadeOverlay",

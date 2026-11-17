@@ -5,7 +5,6 @@ PROVIDE(g_wNextQueuedTextGlyphIndex = 0x8015c8f4);
 PROVIDE(g_wQueuedTextGlyphGroupCount = 0x8015c8fc);
 PROVIDE(g_adQueuedTextGlyphColors = 0x8015c900);
 PROVIDE(g_wQueuedTextGlyphColorCount = 0x8015c940);
-PROVIDE(g_adAudioRacerSnapshots = 0x8015bb18);
 PROVIDE(g_anVehicleEngineSoundSamples = 0x80095f18);
 PROVIDE(g_flContinuousSoundRankingDistance = 0x8004be78);
 PROVIDE(g_flContinuousSoundListenerDistance = 0x8004be7c);

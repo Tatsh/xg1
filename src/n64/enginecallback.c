@@ -1,4 +1,4 @@
-#include "n64/drafts/enginecallback.h"
+#include "n64/enginecallback.h"
 
 #include "n64/drafts/followcamera.h"
 
@@ -12,7 +12,7 @@ s32 HandleRacerEngineSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 
         slot->volumeFixed16 = 0;
         slot->effectsMix = 0;
         slot->priority = ENGINE_SOUND_PRIORITY;
-        slot->pitchMultiplier = g_flEngineSoundInitialPitch;
+        slot->pitchMultiplier = ENGINE_SOUND_INITIAL_PITCH;
         break;
     case SOUND_EFFECT_CALLBACK_RELEASE:
         g_anRacerEngineSoundRequested[userData2] = 0;
@@ -23,17 +23,17 @@ s32 HandleRacerEngineSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 
                                       0 :
                                       slot->volumeFixed16 - ENGINE_SOUND_VOLUME_STEP;
         } else {
-            volume = SPATIAL_SOUND_MAX(
-                SPATIAL_SOUND_MIN(racer->forwardSpeed * g_flEngineSoundVolumeScale,
-                                  g_flEngineSoundVolumeMaximum),
-                0.0f);
+            volume =
+                SPATIAL_SOUND_MAX(SPATIAL_SOUND_MIN(racer->forwardSpeed * ENGINE_SOUND_VOLUME_SCALE,
+                                                    ENGINE_SOUND_VOLUME_MAXIMUM),
+                                  0.0f);
             slot->pitchMultiplier =
-                SPATIAL_SOUND_MIN(racer->forwardSpeed * g_dEngineSoundPitchScale,
-                                  g_dEngineSoundPitchMaximum) <= g_dEngineSoundPitchOffset ?
-                    g_flEngineSoundPitchMinimum :
-                    SPATIAL_SOUND_MIN(racer->forwardSpeed * g_dEngineSoundPitchScale,
-                                      g_dEngineSoundPitchMaximum) +
-                        g_dEngineSoundPitchOffset;
+                SPATIAL_SOUND_MIN(racer->forwardSpeed * ENGINE_SOUND_PITCH_SCALE,
+                                  ENGINE_SOUND_PITCH_MAXIMUM) <= ENGINE_SOUND_PITCH_OFFSET ?
+                    ENGINE_SOUND_PITCH_MINIMUM :
+                    SPATIAL_SOUND_MIN(racer->forwardSpeed * ENGINE_SOUND_PITCH_SCALE,
+                                      ENGINE_SOUND_PITCH_MAXIMUM) +
+                        ENGINE_SOUND_PITCH_OFFSET;
             slot->pan = ENGINE_SOUND_CENTER_PAN;
             slot->effectsMix = 0;
             if (userData2 < (u32)g_nActiveRaceViewportCount &&
