@@ -42,8 +42,8 @@ void UpdateSixRacerChaseFormation(SixRacerChaseFormationState *state) {
             targetProgress += CHASE_PROGRESS_PERIOD;
         }
         wrap = 0;
-        currentNode = leaderPath->nodeIndices[activeSample];
         branch = (s16)state->path.branchAttributes[state->path.activeSample];
+        currentNode = leaderPath->nodeIndices[activeSample];
         targetProgress += CHASE_LOOKAHEAD_PROGRESS;
         nextNode = NextChasePathNode(nodes, currentNode);
         followingNode = NextChasePathNode(nodes, nextNode);
@@ -100,8 +100,8 @@ void UpdateSixRacerChaseFormation(SixRacerChaseFormationState *state) {
                 activeSample = i;
             }
         }
-        currentNode = state->path.nodeIndices[activeSample];
         gap = state->path.progress - racer->trackProbe.path.progress;
+        currentNode = state->path.nodeIndices[activeSample];
         nextNode = NextChasePathNode(nodes, currentNode);
         nextProgress = nodes[nextNode].progress;
         if (!nextProgress) {

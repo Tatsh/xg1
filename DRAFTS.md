@@ -38,7 +38,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)                  | `0x800fa634` | 96.72%              | 2296           | 2296           | No          |
 | [AssignSceneAnimationSlot](src/n64/drafts/animationslotassign.c)                      | `0x800f6148` | 96.58%              | 380            | 380            | No          |
 | [ReleaseSceneAnimationSlotKinds](src/n64/drafts/animationslotrelease.c)               | `0x800f7408` | 92.81%              | 128            | 128            | No          |
-| [AdvanceSceneAnimationState](src/n64/drafts/animationstateadvance.c)                  | `0x800f669c` | 93.21%              | 380            | 372            | No          |
+| [AdvanceSceneAnimationState](src/n64/drafts/animationstateadvance.c)                  | `0x800f669c` | 93.32%              | 380            | 372            | No          |
 | [AppendWideTextToLayout](src/n64/drafts/appendwidetext.c)                             | `0x800642a4` | 82.78%              | 352            | 344            | No          |
 | [RenderAreaExplosionWithDebris](src/n64/drafts/areaexplosion.c)                       | `0x800b7300` | 96.00%              | 2668           | 2620           | No          |
 | [CreateAreaExplosionWithDebris](src/n64/drafts/areaexplosioncreate.c)                 | `0x800b6a90` | 95.02%              | 856            | 848            | No          |
@@ -46,7 +46,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderAnimatedMenuArtworkPanel](src/n64/drafts/artworkpanel.c)                       | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
 | [RelocatePackedAssetPointers](src/n64/drafts/assetpointerrelocate.c)                  | `0x8004d7a4` | 99.76%              | 336            | 336            | No          |
 | [GetCachedAudioSampleDmaAddress](src/n64/drafts/audiodmacache.c)                      | `0x800585b8` | 91.82%              | 384            | 380            | No          |
-| [BuildNextAudioFrameTask](src/n64/drafts/audioframetask.c)                            | `0x80058f58` | 90.19%              | 536            | 528            | No          |
+| [BuildNextAudioFrameTask](src/n64/drafts/audioframetask.c)                            | `0x80058f58` | 92.24%              | 536            | 528            | No          |
 | [SnapshotRacerAudioMotion](src/n64/drafts/audiosnapshot.c)                            | `0x8005b7d8` | 92.95%              | 596            | 612            | No          |
 | [SubmitAudioFrameAndRecycleDma](src/n64/drafts/audiosubmit.c)                         | `0x80058d7c` | 92.35%              | 476            | 476            | No          |
 | [CreateBallisticRacerProjectile](src/n64/drafts/ballisticcreate.c)                    | `0x800d1c48` | 88.50%              | 1080           | 1068           | No          |
@@ -57,13 +57,13 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderDeployableBeamEmitter](src/n64/drafts/beamemitterrender.c)                     | `0x800b5650` | 98.84%              | 2044           | 2036           | No          |
 | [DrawBottomRightDiagonalScreenWipe](src/n64/drafts/bottomrightwipe.c)                 | `0x800d8348` | 88.79%              | 792            | 792            | No          |
 | [RenderTournamentBracketBackgroundModel](src/n64/drafts/bracketbackground.c)          | `0x800f42e4` | 99.93%              | 1148           | 1148           | No          |
-| [DrawTournamentBracketMatchBox](src/n64/drafts/bracketmatch.c)                        | `0x800f37a0` | 96.36%              | 1248           | 1244           | No          |
+| [DrawTournamentBracketMatchBox](src/n64/drafts/bracketmatch.c)                        | `0x800f37a0` | 97.61%              | 1248           | 1244           | No          |
 | [DrawTournamentBracketSubtree](src/n64/drafts/bracketsubtree.c)                       | `0x800f3c80` | 85.16%              | 1092           | 1064           | No          |
 | [SkipCameraSetupHook](src/n64/drafts/camerasetuphook.c)                               | `0x800a2e28` | 50.00%              | 16             | 8              | No          |
-| [InitializeCartridgeTransferHandshake](src/n64/drafts/cartridgetransferinit.c)        | `0x800758b4` | 96.15%              | 364            | 364            | No          |
-| [RenderCenteredViewportMessage](src/n64/drafts/centeredviewportmessage.c)             | `0x800bfd7c` | 93.01%              | 292            | 292            | No          |
-| [UpdateSixRacerChaseFormation](src/n64/drafts/chaseformation.c)                       | `0x800ab8fc` | 92.55%              | 2704           | 2700           | No          |
-| [HandleMenuCyclingChoiceEvent](src/n64/drafts/choicewidget.c)                         | `0x8006fe70` | 90.34%              | 1228           | 1220           | No          |
+| [InitializeCartridgeTransferHandshake](src/n64/drafts/cartridgetransferinit.c)        | `0x800758b4` | 97.80%              | 364            | 364            | No          |
+| [RenderCenteredViewportMessage](src/n64/drafts/centeredviewportmessage.c)             | `0x800bfd7c` | 93.15%              | 292            | 292            | No          |
+| [UpdateSixRacerChaseFormation](src/n64/drafts/chaseformation.c)                       | `0x800ab8fc` | 94.09%              | 2704           | 2700           | No          |
+| [HandleMenuCyclingChoiceEvent](src/n64/drafts/choicewidget.c)                         | `0x8006fe70` | 91.63%              | 1228           | 1220           | No          |
 | [FindClosestTrackPathNode](src/n64/drafts/closestpathnode.c)                          | `0x8004eaec` | 95.23%              | 264            | 268            | No          |
 | [RenderRacerCollisionTrail](src/n64/drafts/collisiontrail.c)                          | `0x800f568c` | 96.54%              | 1992           | 1996           | No          |
 | [CreateRacerCollisionTrail](src/n64/drafts/collisiontrailcreate.c)                    | `0x800f4f30` | 98.35%              | 352            | 348            | No          |

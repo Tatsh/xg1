@@ -39,8 +39,8 @@ void RenderCenteredViewportMessage(RaceViewportRectangleCandidate *viewport) {
         bottom = VIEWPORT_MESSAGE_BOTTOM_LIMIT;
     }
     command = (*displayList)++;
-    left += right;
     top += bottom;
+    left += right;
     gSPDisplayList(command, g_adTextRaceHudRenderState);
     left /= 2;
     top /= 2;

@@ -49,8 +49,8 @@ void BuildNextAudioFrameTask(void) {
     task->ucode_boot = g_adRspBootMicrocode;
     task->ucode_boot_size = (u8 *)g_adRspDefaultGraphicsTextMicrocode - (u8 *)g_adRspBootMicrocode;
     task->ucode = g_adRspAudioTextMicrocode;
-    task->ucode_size = SP_UCODE_SIZE;
     task->ucode_data = g_adRspAudioDataMicrocode;
+    task->ucode_size = SP_UCODE_SIZE;
     task->ucode_data_size =
         (g_adRspDefaultGraphicsDataMicrocode - g_adRspAudioDataMicrocode) * sizeof(u64);
     task->flags = 0;

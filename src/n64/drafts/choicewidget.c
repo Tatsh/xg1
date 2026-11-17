@@ -35,8 +35,8 @@ s32 HandleMenuCyclingChoiceEvent(
         x = entries[index].x;
         y = entries[index].y;
         width = entries[index].width;
-        height = entries[index].height;
         flags = entries[index].flags;
+        height = entries[index].height;
         if (flags & MENU_ENTRY_DISABLED) {
             opacity /= CHOICE_WIDGET_DISABLED_DIVISOR;
         }

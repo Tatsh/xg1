@@ -24,8 +24,8 @@ void AdvanceSceneAnimationState(SceneAnimationState *state, f32 frames) {
         state->frameFraction = 0;
         state->frame++;
     }
-    currentFrame = &state->frame;
     index = 0;
+    currentFrame = &state->frame;
     offset = offsetof(ScenePlaylistAnimationPrefixCandidate, slots);
     do {
         slot = (SceneAnimationSlot *)((u8 *)state + offset);

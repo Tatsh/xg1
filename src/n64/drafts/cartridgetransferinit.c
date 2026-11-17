@@ -44,8 +44,8 @@ void InitializeCartridgeTransferHandshake(void) {
         index++;
         reg++;
     }
-    index = 0;
     reg = (volatile u32 *)CARTRIDGE_TRANSFER_SAVED_WORDS_REGISTER;
+    index = 0;
     while (index < CARTRIDGE_TRANSFER_REFRESH_WORD_COUNT) {
         WriteMfsCmdReg(reg, ReadMfsCmdReg(reg));
         index++;

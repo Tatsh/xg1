@@ -22,8 +22,8 @@ void DrawTournamentBracketMatchBox(s32 x,
     u32 darkBorder;
 
     height = depth * BRACKET_MATCH_DEPTH_HEIGHT + BRACKET_MATCH_HEIGHT;
-    borderHeight = height;
     borderWidth = BRACKET_MATCH_WIDTH;
+    borderHeight = height;
     top = y - depth * BRACKET_MATCH_DEPTH_Y;
     if (match < g_sLiveGameSave.tournamentStageIndex) {
         leftColor = BRACKET_MATCH_ELIMINATED_COLOR |
@@ -41,15 +41,15 @@ void DrawTournamentBracketMatchBox(s32 x,
             g_dBracketMatchPulseBias;
         leftColor = BRACKET_MATCH_CURRENT_TEXT_COLOR;
         rightColor = BRACKET_MATCH_CURRENT_TEXT_COLOR;
-        borderHeight = height + BRACKET_MATCH_BORDER_WIDTH;
         borderWidth = BRACKET_MATCH_WIDTH + BRACKET_MATCH_BORDER_WIDTH;
+        borderHeight = height + BRACKET_MATCH_BORDER_WIDTH;
         fillAlpha = BRACKET_MATCH_CURRENT_FILL_ALPHA;
         lightBorder =
             ((BRACKET_MATCH_TEXT_ALPHA - textAlpha) << 16) | BRACKET_MATCH_PULSE_BORDER_BASE;
         darkBorder = lightBorder;
     } else {
-        leftColor = BRACKET_MATCH_FUTURE_TEXT_COLOR;
         rightColor = BRACKET_MATCH_FUTURE_TEXT_COLOR;
+        leftColor = BRACKET_MATCH_FUTURE_TEXT_COLOR;
         textAlpha = BRACKET_MATCH_TEXT_ALPHA;
         fillAlpha = BRACKET_MATCH_NORMAL_FILL_ALPHA;
         lightBorder = BRACKET_MATCH_LIGHT_BORDER;
