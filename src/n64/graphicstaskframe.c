@@ -5,12 +5,12 @@
 
 OSTask *SubmitGraphicsTaskFromFrame(RaceWorkerGraphicsFrameCandidate *frame, s32 byteCount) {
     OSTask *task;
+    Gfx *commands = frame->commands;
 
     frame->task.t.type = M_GFXTASK;
     frame->task.t.flags = 0;
     frame->task.t.ucode_boot = g_adRspBootMicrocode;
-    frame->task.t.ucode_boot_size =
-        (u8 *)g_adRspDefaultGraphicsTextMicrocode - (u8 *)g_adRspBootMicrocode;
+    frame->task.t.ucode_boot_size = (u8 *)g_adRspBootMicrocodeEnd - (u8 *)g_adRspBootMicrocode;
     if (g_dwRacerInputOptions & RACE_OPTION_ALTERNATE_RSP_GRAPHICS_MICROCODE) {
         frame->task.t.ucode = g_RspAlternateGraphicsTextMicrocode;
         frame->task.t.ucode_data = g_RspAlternateGraphicsDataMicrocode;
@@ -25,8 +25,8 @@ OSTask *SubmitGraphicsTaskFromFrame(RaceWorkerGraphicsFrameCandidate *frame, s32
     frame->task.t.output_buff = g_RspGraphicsOutputBuffer;
     frame->task.t.output_buff_size = g_RspGraphicsOutputBufferEnd;
     frame->task.t.yield_data_ptr = g_RspGraphicsYieldBuffer;
-    frame->task.t.data_ptr = (u64 *)frame->commands;
-    frame->task.t.data_size = 0;
+    frame->task.t.data_ptr = (u64 *)commands;
+    frame->task.t.data_size = byteCount;
     frame->task.t.yield_data_size = OS_YIELD_DATA_SIZE;
     task = &frame->task;
     osSpTaskLoad(task);

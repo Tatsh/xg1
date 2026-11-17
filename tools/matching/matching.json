@@ -426,6 +426,9 @@
     "AllocateGraphicsFrameContexts": "0x800519a8",
     "AllocateSceneMatrixBuffer": "0x8004eabc"
   },
+  "src/n64/graphicstaskframe.c": {
+    "SubmitGraphicsTaskFromFrame": "0x8006d93c"
+  },
   "src/n64/guidedprojectilecreate.c": {
     "CreateTrackGuidedAreaProjectile": "0x800fe418"
   },

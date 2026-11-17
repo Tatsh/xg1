@@ -59,6 +59,7 @@ PROVIDE(g_pAudioCommandWriteCursor = 0x8015b494);
 PROVIDE(g_pCurrentAudioTask = 0x8015b498);
 PROVIDE(g_pAudioPhysicalOutputSampleBuffer = 0x8015b508);
 PROVIDE(g_adRspBootMicrocode = 0x80077830);
+PROVIDE(g_adRspBootMicrocodeEnd = 0x80077900);
 PROVIDE(g_adRspDefaultGraphicsTextMicrocode = 0x80077900);
 PROVIDE(g_adRspAudioTextMicrocode = 0x80076a10);
 PROVIDE(g_adRspAudioDataMicrocode = 0x80097af8);

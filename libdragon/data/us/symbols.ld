@@ -72,6 +72,7 @@ D_B0000004 = 0xB0000004;
 g_adControllerPakOperationState = g_adControllerPakDirectoryRuntime;
 g_adControllerPakOperations = g_adControllerPakDirectoryRuntime;
 g_adOsEventStates = __osEventStateTab;
+g_adRspBootMicrocodeEnd = g_adRspDefaultGraphicsTextMicrocode;
 g_adWeaponSpinningFlashQuad = g_adRacerShotSmallMesh;
 g_anRumbleMotorRunning = g_adControllerRumbleEffects;
 g_bAudioDmaCacheInitialized = g_abMenuTaskThreadStackEnd;

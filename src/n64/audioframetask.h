@@ -43,10 +43,15 @@ extern OSTask *g_pCurrentAudioTask;
  */
 extern s16 *g_pAudioPhysicalOutputSampleBuffer;
 
-/** RSP boot microcode; the next graphics-text symbol also marks its byte extent.
+/** RSP boot microcode.
  * @ghidraAddress USA: 0x80077830
  */
 extern u64 g_adRspBootMicrocode[];
+
+/** End of the RSP boot microcode, the address where the default graphics text begins.
+ * @ghidraAddress USA: 0x80077900
+ */
+extern u64 g_adRspBootMicrocodeEnd[];
 
 /** Default graphics microcode text, immediately after the boot microcode.
  * @ghidraAddress USA: 0x80077900
