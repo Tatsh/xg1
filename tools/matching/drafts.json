@@ -889,11 +889,6 @@
     "function": "RenderRacerProjectedShadow",
     "rodata_address": "0x8009dd18"
   },
-  "src/n64/drafts/racerspatialsound.c": {
-    "address": "0x8005a6a0",
-    "function": "PlayRacerSpatialSoundWithParameters",
-    "rodata_address": "0x8004bdc8"
-  },
   "src/n64/drafts/racertrianglecreate.c": {
     "address": "0x80100fa8",
     "function": "CreateRacerTriangleParticlePool",

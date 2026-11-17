@@ -182,6 +182,7 @@ xg1_add_sn64_sources(xg1_n64
   lensflareacquire.c
   lensflareposition.c
   racerspatialsound.c
+  racerspatialsoundplay.c
   freeheapcounter.c
   indexedobjectcache.c
   collisioncontact.c

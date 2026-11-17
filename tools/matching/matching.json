@@ -1698,6 +1698,9 @@
   "src/n64/racerspatialsound.c": {
     "PlayRacerSpatialSound": "0x8005a63c"
   },
+  "src/n64/racerspatialsoundplay.c": {
+    "PlayRacerSpatialSoundWithParameters": "0x8005a6a0"
+  },
   "src/n64/racerspeedtext.c": {
     "DrawRacerSpeedText": "0x800c17e4"
   },

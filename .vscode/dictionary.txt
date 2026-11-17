@@ -802,6 +802,7 @@ racershadowcreate
 racershadowupdate
 racerspatialparameters
 racerspatialsound
+racerspatialsoundplay
 racerspeedtext
 racertrianglecreate
 racertriangleemit
