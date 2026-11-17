@@ -6224,9 +6224,6 @@ dlabel D_8009E740
 
 .align 2
 
-dlabel g_szResultsColorFormat
-    .incbin "xg1-us-image.bin", 0x53348, 0x2
-    /* 43000000 */
 .align 2
 
 dlabel D_8009E74C
