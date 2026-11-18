@@ -8,10 +8,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(areaexplosion.c PROPERTIES COMPILE_OPTIONS "-fno-cse-follow-jumps")
   set_source_files_properties(playlistrender.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(postracesave.c PROPERTIES COMPILE_OPTIONS "-fno-expensive-optimizations")
-  set_source_files_properties(lensflareload.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(scenebillboardload.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-O1")
-  set_source_files_properties(animationstateadvance.c PROPERTIES COMPILE_OPTIONS "-fno-strength-reduce")
   set_source_files_properties(spinningeffectload.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-fno-schedule-insns")
   set_source_files_properties(racer_start_load.c PROPERTIES COMPILE_OPTIONS "-O1")
@@ -19,7 +17,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(audiosubmit.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(pakpoll.c PROPERTIES
     COMPILE_OPTIONS "-fno-force-addr;-fno-strength-reduce")
-  set_source_files_properties(beamemittercreate.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(lzssresourceload.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(lzhufresourceload.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(driversaveread.c PROPERTIES COMPILE_OPTIONS "-fno-cse-follow-jumps")
@@ -94,7 +91,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     raceviewport.c
     scorepickupupdate.c
     collisiontrailupdate.c
-    weaponupdate.c
     weaponprojectile.c
     beamemitter.c
     pointlights.c
@@ -114,16 +110,25 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     textentrycharacter.c
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(
-    rearradar.c
-    PROPERTIES
-      COMPILE_OPTIONS "-ffast-math;-fno-force-addr;-fno-rerun-cse-after-loop")
-  set_source_files_properties(
-    textracehud.c
-    PROPERTIES
-      COMPILE_OPTIONS "-ffast-math;-fno-expensive-optimizations")
   set_source_files_properties(centeredviewportmessage.c PROPERTIES
     COMPILE_OPTIONS "-fno-schedule-insns")
+  set_source_files_properties(animationstateadvance.c PROPERTIES COMPILE_OPTIONS "-fno-strength-reduce;-fno-force-addr")
+  set_source_files_properties(audiosnapshot.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
+  set_source_files_properties(beamemittercreate.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
+  set_source_files_properties(fadeoverlay.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns2")
+  set_source_files_properties(lensflareload.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns;-fno-cse-follow-jumps")
+  set_source_files_properties(playlistsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
+  set_source_files_properties(postraceresults.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(preparedtext.c PROPERTIES COMPILE_OPTIONS "-fno-rerun-cse-after-loop")
+  set_source_files_properties(racertriangleemit.c PROPERTIES COMPILE_OPTIONS "-fno-strength-reduce")
+  set_source_files_properties(raceviewport.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-rerun-cse-after-loop")
+  set_source_files_properties(rearradar.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
+  set_source_files_properties(scorepickupinit.c PROPERTIES COMPILE_OPTIONS "-fno-expensive-optimizations")
+  set_source_files_properties(tallracehud.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
+  set_source_files_properties(textentryupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(textracehud.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-expensive-optimizations;-fno-cse-follow-jumps")
+  set_source_files_properties(trackpickupload.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
+  set_source_files_properties(wideracehud.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
 endif()
 
 xg1_add_sn64_sources(xg1_n64_drafts shockwaveburst.c FUNCTIONS
