@@ -5,7 +5,9 @@ set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_drafts)
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(radialflash.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(scrollingtrackcreate.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
+  set_source_files_properties(areaexplosion.c PROPERTIES COMPILE_OPTIONS "-fno-cse-follow-jumps")
+  set_source_files_properties(playlistrender.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(postracesave.c PROPERTIES COMPILE_OPTIONS "-fno-expensive-optimizations")
   set_source_files_properties(lensflareload.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(scenebillboardload.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-O1")
@@ -21,8 +23,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(lzssresourceload.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(lzhufresourceload.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(driversaveread.c PROPERTIES COMPILE_OPTIONS "-fno-cse-follow-jumps")
-  set_source_files_properties(fontbatchqueue.c PROPERTIES
-    COMPILE_OPTIONS "-fno-expensive-optimizations")
   set_source_files_properties(romdmabuffered.c PROPERTIES
     COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
   set_source_files_properties(selectionpanel.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
