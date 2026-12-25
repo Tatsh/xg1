@@ -1,5 +1,19 @@
 #include "racerai.h"
 
+/* A terminal successor is still reachable. Only a terminal current node ends the search. */
+static __inline__ s32 NextAiNode(const TrackPathNodeCandidate *nodes, s32 index) {
+    u16 link;
+
+    if (nodes[index].branchLink == PATH_LINK_END) {
+        return PATH_NODE_MISSING;
+    }
+    link = nodes[index + 1].branchLink;
+    if (link == PATH_LINK_END) {
+        return index + 1;
+    }
+    return (link & PATH_LINK_END) ? link & PATH_LINK_INDEX_MASK : index + 1;
+}
+
 void GenerateRacerAiInput(RacerPhysicsInput *input,
                           RacerPhysicsStateCandidate *racer,
                           const RacerPhysicsInputMapping *mapping) {
@@ -63,16 +77,16 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
     memcpy(initialPosition, path->samplePositions[activeSample], sizeof(initialPosition));
     currentNode = path->nodeIndices[activeSample];
     lookAhead = speed * (alignment * g_flAiLookAheadSpeedScale);
-    nextNode = PATH_NEXT(nodes, currentNode);
-    followingNode = PATH_NEXT(nodes, nextNode);
-    travelled = g_flAiLookAheadInitialDistance;
-    lookAhead += travelled;
+    nextNode = NextAiNode(nodes, currentNode);
+    followingNode = NextAiNode(nodes, nextNode);
+    lookAhead += g_flAiLookAheadInitialDistance;
     memcpy(targetDirection, path->sampleLateralDirections[activeSample], sizeof(targetDirection));
+    travelled = g_flAiLookAheadInitialDistance;
     do {
         if (nodes[nextNode].branchLink == PATH_LINK_END) {
             currentNode = nodes[currentNode].branchLink;
-            nextNode = PATH_NEXT(nodes, currentNode);
-            followingNode = PATH_NEXT(nodes, nextNode);
+            nextNode = NextAiNode(nodes, currentNode);
+            followingNode = NextAiNode(nodes, nextNode);
         }
         if (nodes[followingNode].branchLink != followingNode &&
             !(nodes[followingNode].branchLink & PATH_LINK_END)) {
@@ -96,7 +110,7 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
         currentNode = nextNode;
         nextNode = followingNode;
         travelled += distance;
-        followingNode = PATH_NEXT(nodes, followingNode);
+        followingNode = NextAiNode(nodes, followingNode);
     } while (travelled < lookAhead);
     upperSide = probe.sideWidths[0] * 0.6;
     lowerSide = -probe.sideWidths[1] * 0.6;
@@ -120,10 +134,11 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
         rearIndex = g_anLapProgressRacerOrder[(racer->trackProbe.lapProgressOrderIndex + index) %
                                               g_nCollisionRacerLimit];
         candidate = &g_adRacerPhysicsStates[rearIndex];
-        if (!(candidate->transparency && index > 0 && candidate->finishMotionFlag)) {
+        if (candidate->transparency && index > 0 && candidate->finishMotionFlag) {
+            index--;
+        } else {
             break;
         }
-        index--;
     } while (1);
     rear = index ? candidate : 0;
     index = 1;
@@ -131,11 +146,12 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
         frontIndex = g_anLapProgressRacerOrder[(racer->trackProbe.lapProgressOrderIndex + index) %
                                                g_nCollisionRacerLimit];
         /* Forward skipping tests the rear candidate's finish flag in the original. */
-        if (!(g_adRacerPhysicsStates[frontIndex].transparency && index < g_nCollisionRacerLimit &&
-              candidate->finishMotionFlag)) {
+        if (g_adRacerPhysicsStates[frontIndex].transparency && index < g_nCollisionRacerLimit &&
+            candidate->finishMotionFlag) {
+            index++;
+        } else {
             break;
         }
-        index++;
     } while (1);
     rearHuman = rearIndex < g_nRaceLocalPlayerCount;
     frontHuman = frontIndex < g_nRaceLocalPlayerCount;

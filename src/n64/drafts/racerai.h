@@ -57,20 +57,4 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
                           RacerPhysicsStateCandidate *racer,
                           const RacerPhysicsInputMapping *mapping);
 
-/**
- * Select the following path node, including encoded links and terminal records.
- * @param nodes Readable node array; the argument expression must not modify state.
- * @param index Valid current node index; the argument expression must not modify state.
- * @return Negative one for an exact terminal current link, the following index when its link is
- * terminal, an encoded following-node index when its high bit is set, or the following index.
- * @pre A nonterminal current node has a readable following record. Arguments may be evaluated
- * repeatedly.
- */
-#define PATH_NEXT(nodes, index)                                                                    \
-    ((nodes)[index].branchLink == PATH_LINK_END        ? -1 :                                      \
-     (nodes)[(index) + 1].branchLink == PATH_LINK_END  ? (index) + 1 :                             \
-     ((nodes)[(index) + 1].branchLink & PATH_LINK_END) ? (nodes)[(index) + 1].branchLink &         \
-                                                             PATH_LINK_INDEX_MASK :                \
-                                                         (index) + 1)
-
 #endif
