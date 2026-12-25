@@ -100,6 +100,7 @@ s32 HandleVehicleSelectionPreviewSound(s32 event,
 s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
                                 MenuControllerInput *input,
                                 s32 active) {
+    MenuControllerInput *current;
     s32 button;
     s32 row;
     s32 i;
@@ -108,6 +109,7 @@ s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
     u32 *selectedBinding;
     f32 angle;
     f32 amount;
+    f32 speed;
 
     if (active && panel->state == SELECT_PANEL_READY) {
         if (panel->readyOpacity < SELECTION_OPACITY_MAX) {
@@ -119,10 +121,11 @@ s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
     if (active) {
         if (panel->state == SELECT_PANEL_BROWSING) {
             if (panel->controlsOpen) {
-                if (input[g_nFrontendActiveControllerPort].pressedButtons & CONT_START) {
+                current = &input[g_nFrontendActiveControllerPort];
+                if (current->pressedButtons & CONT_START) {
                     goto closeControls;
                 }
-                if (input[g_nFrontendActiveControllerPort].repeatedButtons & MENU_STICK_UP) {
+                if (current->repeatedButtons & MENU_STICK_UP) {
                     if (panel->controlsRow > SELECT_CONTROL_NAME) {
                         QueueSoundEffectWithControls(SELECTION_ROW_SOUND,
                                                      1.0f,
@@ -131,8 +134,7 @@ s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
                                                      0);
                         panel->controlsRow--;
                     }
-                } else if (input[g_nFrontendActiveControllerPort].repeatedButtons &
-                           MENU_STICK_DOWN) {
+                } else if (current->repeatedButtons & MENU_STICK_DOWN) {
                     if (panel->controlsRow < SELECT_CONTROL_CLOSE) {
                         QueueSoundEffectWithControls(SELECTION_ROW_SOUND,
                                                      1.0f,
@@ -144,7 +146,8 @@ s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
                 } else {
                     switch (panel->controlsRow) {
                     case SELECT_CONTROL_NAME:
-                        if (input[g_nFrontendActiveControllerPort].pressedButtons & CONT_A) {
+                        current = &input[g_nFrontendActiveControllerPort];
+                        if (current->pressedButtons & CONT_A) {
                             QueueSoundEffectWithControls(SELECTION_ACTION_SOUND,
                                                          1.0f,
                                                          SELECTION_MENU_SOUND_VOLUME,
@@ -152,8 +155,7 @@ s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
                                                          0);
                             active = 0;
                             OpenResultRecordNameEntry(panel->profile, 0, 0, 0);
-                        } else if (input[g_nFrontendActiveControllerPort].pressedButtons &
-                                   (CONT_B | CONT_G | CONT_R)) {
+                        } else if (current->pressedButtons & (CONT_B | CONT_G | CONT_R)) {
                             QueueSoundEffectWithControls(SELECTION_ACTION_SOUND,
                                                          1.0f,
                                                          SELECTION_MENU_SOUND_VOLUME,
@@ -169,17 +171,22 @@ s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
                     case SELECT_CONTROL_PRIMARY_FIRE:
                     case SELECT_CONTROL_WEAPON_FIRE:
                     case SELECT_CONTROL_CAMERA:
-                    case SELECT_CONTROL_LABELS:
+                    case SELECT_CONTROL_LABELS: {
+                        MenuControllerInput *pad;
+
                         row = panel->controlsRow;
                         button = 1;
                         bindings = panel->profile->bindings.buttons;
-                        pressedButtons = input[g_nFrontendActiveControllerPort].pressedButtons;
+                        pad = &input[g_nFrontendActiveControllerPort];
+                        pressedButtons = pad->pressedButtons;
                         for (; button <= SELECTION_PHYSICAL_BUTTON_MASK; button <<= 1) {
                             if (pressedButtons & button) {
                                 break;
                             }
                         }
                         if (button <= SELECTION_PHYSICAL_BUTTON_MASK) {
+                            s32 binding;
+
                             QueueSoundEffectWithControls(SELECTION_ACTION_SOUND,
                                                          1.0f,
                                                          SELECTION_MENU_SOUND_VOLUME,
@@ -213,25 +220,27 @@ s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
                             default:
                                 goto updateAnimations;
                             }
-                            for (i = 0; i < SELECTION_ASSIGNABLE_CONTROLS; i++) {
-                                if (bindings[i] == (u32)button) {
-                                    bindings[i] = *selectedBinding;
+
+                            for (binding = 0; binding < SELECTION_ASSIGNABLE_CONTROLS; binding++) {
+                                if (bindings[binding] == (u32)button) {
+                                    bindings[binding] = *selectedBinding;
                                     break;
                                 }
                             }
                             *selectedBinding = button;
                         }
                         break;
+                    }
                     case SELECT_CONTROL_RESET:
-                        if (input[g_nFrontendActiveControllerPort].pressedButtons & CONT_A) {
+                        current = &input[g_nFrontendActiveControllerPort];
+                        if (current->pressedButtons & CONT_A) {
                             QueueSoundEffectWithControls(SELECTION_ACTION_SOUND,
                                                          1.0f,
                                                          SELECTION_MENU_SOUND_VOLUME,
                                                          SELECT_SOUND_PAN(panel),
                                                          0);
                             panel->profile->bindings.actions = g_sPlayerControlResetMapping;
-                        } else if (input[g_nFrontendActiveControllerPort].pressedButtons &
-                                   (CONT_B | CONT_G | CONT_R)) {
+                        } else if (current->pressedButtons & (CONT_B | CONT_G | CONT_R)) {
                             QueueSoundEffectWithControls(SELECTION_ACTION_SOUND,
                                                          1.0f,
                                                          SELECTION_MENU_SOUND_VOLUME,
@@ -241,8 +250,8 @@ s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
                         }
                         break;
                     case SELECT_CONTROL_CLOSE:
-                        if (input[g_nFrontendActiveControllerPort].pressedButtons &
-                            (CONT_A | CONT_B | CONT_G | CONT_R)) {
+                        current = &input[g_nFrontendActiveControllerPort];
+                        if (current->pressedButtons & (CONT_A | CONT_B | CONT_G | CONT_R)) {
                         closeControls:
                             QueueSoundEffectWithControls(SELECTION_ACTION_SOUND,
                                                          1.0f,
@@ -254,97 +263,105 @@ s32 UpdateVehicleSelectionPanel(VehicleSelectionPanel *panel,
                         break;
                     }
                 }
-            } else if (input[g_nFrontendActiveControllerPort].pressedButtons & (CONT_B | CONT_G)) {
-                if (g_nVehicleSelectionPlayerCount > g_nVehicleSelectionMinimumPlayers ||
-                    g_nVehicleSelectionExitAllowed) {
+            } else {
+                MenuControllerInput *port = &input[g_nFrontendActiveControllerPort];
+
+                if (port->pressedButtons & (CONT_B | CONT_G)) {
+                    if (g_nVehicleSelectionPlayerCount > g_nVehicleSelectionMinimumPlayers ||
+                        g_nVehicleSelectionExitAllowed) {
+                        QueueSoundEffectWithControls(SELECTION_ACTION_SOUND,
+                                                     1.0f,
+                                                     SELECTION_MENU_SOUND_VOLUME,
+                                                     SELECT_SOUND_PAN(panel),
+                                                     0);
+                        if (g_nVehicleSelectionPlayerCount >
+                                SELECT_MAX(g_nVehicleSelectionMinimumPlayers, 1) &&
+                            ((g_sPhysicsRaceConfiguration.mode !=
+                                  SELECTION_FIRST_PROGRESSION_SERIES &&
+                              g_sPhysicsRaceConfiguration.mode !=
+                                  SELECTION_SECOND_PROGRESSION_SERIES &&
+                              g_sPhysicsRaceConfiguration.mode !=
+                                  SELECTION_THIRD_PROGRESSION_SERIES) ||
+                             panel->controllerIndex > 0)) {
+                            panel->state = SELECT_PANEL_HIDDEN;
+                            g_nVehicleSelectionPlayerCount--;
+                            ArrangeVehicleSelectionPanels(-1, 0);
+                        } else {
+                            g_nVehicleSelectionExitRequested = 1;
+                        }
+                    }
+                } else if (port->pressedButtons & (CONT_A | CONT_START)) {
                     QueueSoundEffectWithControls(SELECTION_ACTION_SOUND,
                                                  1.0f,
                                                  SELECTION_MENU_SOUND_VOLUME,
                                                  SELECT_SOUND_PAN(panel),
                                                  0);
-                    if (g_nVehicleSelectionPlayerCount >
-                            SELECT_MAX(g_nVehicleSelectionMinimumPlayers, 1) &&
-                        ((g_sPhysicsRaceConfiguration.mode != SELECTION_FIRST_PROGRESSION_SERIES &&
-                          g_sPhysicsRaceConfiguration.mode != SELECTION_SECOND_PROGRESSION_SERIES &&
-                          g_sPhysicsRaceConfiguration.mode != SELECTION_THIRD_PROGRESSION_SERIES) ||
-                         panel->controllerIndex > 0)) {
-                        panel->state = SELECT_PANEL_HIDDEN;
-                        g_nVehicleSelectionPlayerCount--;
-                        ArrangeVehicleSelectionPanels(-1, 0);
-                    } else {
-                        g_nVehicleSelectionExitRequested = 1;
+                    panel->state = SELECT_PANEL_READY;
+                } else if (port->repeatedButtons &
+                           (MENU_STICK_RIGHT | MENU_STICK_UP | CONT_UP | CONT_RIGHT)) {
+                    QueueSoundEffectWithControls(
+                        SELECTION_VEHICLE_SOUND,
+                        1.0f,
+                        SELECTION_BROWSE_SOUND_BASE +
+                            (panel->previewOpacity << SELECTION_BROWSE_SOUND_SHIFT),
+                        SELECT_SOUND_PAN(panel),
+                        0);
+                    panel->profile->identity.vehicleIndex++;
+                    if (panel->profile->identity.vehicleIndex >=
+                        g_nVehicleSelectionAvailableVehicles) {
+                        panel->profile->identity.vehicleIndex = 0;
                     }
-                }
-            } else if (input[g_nFrontendActiveControllerPort].pressedButtons &
-                       (CONT_A | CONT_START)) {
-                QueueSoundEffectWithControls(SELECTION_ACTION_SOUND,
-                                             1.0f,
-                                             SELECTION_MENU_SOUND_VOLUME,
-                                             SELECT_SOUND_PAN(panel),
-                                             0);
-                panel->state = SELECT_PANEL_READY;
-            } else if (input[g_nFrontendActiveControllerPort].repeatedButtons &
-                       (MENU_STICK_RIGHT | MENU_STICK_UP | CONT_UP | CONT_RIGHT)) {
-                QueueSoundEffectWithControls(
-                    SELECTION_VEHICLE_SOUND,
-                    1.0f,
-                    SELECTION_BROWSE_SOUND_BASE +
-                        (panel->previewOpacity << SELECTION_BROWSE_SOUND_SHIFT),
-                    SELECT_SOUND_PAN(panel),
-                    0);
-                panel->profile->identity.vehicleIndex++;
-                if (panel->profile->identity.vehicleIndex >= g_nVehicleSelectionAvailableVehicles) {
-                    panel->profile->identity.vehicleIndex = 0;
-                }
-            } else if (input[g_nFrontendActiveControllerPort].repeatedButtons &
-                       (MENU_STICK_LEFT | MENU_STICK_DOWN | CONT_DOWN | CONT_LEFT)) {
-                QueueSoundEffectWithControls(
-                    SELECTION_VEHICLE_SOUND,
-                    1.0f,
-                    SELECTION_BROWSE_SOUND_BASE +
-                        (panel->previewOpacity << SELECTION_BROWSE_SOUND_SHIFT),
-                    SELECT_SOUND_PAN(panel),
-                    0);
-                panel->profile->identity.vehicleIndex--;
-                if (panel->profile->identity.vehicleIndex < 0) {
-                    panel->profile->identity.vehicleIndex =
-                        g_nVehicleSelectionAvailableVehicles - 1;
-                }
-            } else if (input[g_nFrontendActiveControllerPort].pressedButtons & CONT_L) {
-                if (g_nVehicleSelectionPlayerCount == 2) {
-                    QueueSoundEffectWithControls(SELECTION_LAYOUT_SOUND,
+                } else if (port->repeatedButtons &
+                           (MENU_STICK_LEFT | MENU_STICK_DOWN | CONT_DOWN | CONT_LEFT)) {
+                    QueueSoundEffectWithControls(
+                        SELECTION_VEHICLE_SOUND,
+                        1.0f,
+                        SELECTION_BROWSE_SOUND_BASE +
+                            (panel->previewOpacity << SELECTION_BROWSE_SOUND_SHIFT),
+                        SELECT_SOUND_PAN(panel),
+                        0);
+                    panel->profile->identity.vehicleIndex--;
+                    if (panel->profile->identity.vehicleIndex < 0) {
+                        panel->profile->identity.vehicleIndex =
+                            g_nVehicleSelectionAvailableVehicles - 1;
+                    }
+                } else if (port->pressedButtons & CONT_L) {
+                    if (g_nVehicleSelectionPlayerCount == 2) {
+                        QueueSoundEffectWithControls(SELECTION_LAYOUT_SOUND,
+                                                     1.0f,
+                                                     SELECTION_OPTION_SOUND_VOLUME,
+                                                     SELECT_SOUND_PAN(panel),
+                                                     0);
+                        g_sLiveGameSave.multiplayerVerticalSplit =
+                            !g_sLiveGameSave.multiplayerVerticalSplit;
+                    } else if (g_nVehicleSelectionPlayerCount == 3) {
+                        QueueSoundEffectWithControls(SELECTION_LAYOUT_SOUND,
+                                                     1.0f,
+                                                     SELECTION_OPTION_SOUND_VOLUME,
+                                                     SELECT_SOUND_PAN(panel),
+                                                     0);
+                        if (!g_sLiveGameSave.threePlayerWidePanel) {
+                            g_sLiveGameSave.threePlayerWidePanel = 1;
+                            g_sLiveGameSave.multiplayerVerticalSplit = 1;
+                        } else if (g_sLiveGameSave.multiplayerVerticalSplit) {
+                            g_sLiveGameSave.multiplayerVerticalSplit = 0;
+                        } else {
+                            g_sLiveGameSave.threePlayerWidePanel = 0;
+                        }
+                    }
+                    ArrangeVehicleSelectionPanels(-1, 0);
+                } else if (port->pressedButtons & CONT_R) {
+                    QueueSoundEffectWithControls(SELECTION_ACTION_SOUND,
                                                  1.0f,
                                                  SELECTION_OPTION_SOUND_VOLUME,
                                                  SELECT_SOUND_PAN(panel),
                                                  0);
-                    g_sLiveGameSave.multiplayerVerticalSplit =
-                        !g_sLiveGameSave.multiplayerVerticalSplit;
-                } else if (g_nVehicleSelectionPlayerCount == 3) {
-                    QueueSoundEffectWithControls(SELECTION_LAYOUT_SOUND,
-                                                 1.0f,
-                                                 SELECTION_OPTION_SOUND_VOLUME,
-                                                 SELECT_SOUND_PAN(panel),
-                                                 0);
-                    if (!g_sLiveGameSave.threePlayerWidePanel) {
-                        g_sLiveGameSave.threePlayerWidePanel = 1;
-                        g_sLiveGameSave.multiplayerVerticalSplit = 1;
-                    } else if (g_sLiveGameSave.multiplayerVerticalSplit) {
-                        g_sLiveGameSave.multiplayerVerticalSplit = 0;
-                    } else {
-                        g_sLiveGameSave.threePlayerWidePanel = 0;
-                    }
+                    panel->controlsOpen = 1;
                 }
-                ArrangeVehicleSelectionPanels(-1, 0);
-            } else if (input[g_nFrontendActiveControllerPort].pressedButtons & CONT_R) {
-                QueueSoundEffectWithControls(SELECTION_ACTION_SOUND,
-                                             1.0f,
-                                             SELECTION_OPTION_SOUND_VOLUME,
-                                             SELECT_SOUND_PAN(panel),
-                                             0);
-                panel->controlsOpen = 1;
             }
         } else if (panel->state == SELECT_PANEL_READY) {
-            if (input[g_nFrontendActiveControllerPort].pressedButtons & (CONT_B | CONT_G)) {
+            current = &input[g_nFrontendActiveControllerPort];
+            if (current->pressedButtons & (CONT_B | CONT_G)) {
                 QueueSoundEffectWithControls(SELECTION_ACTION_SOUND,
                                              1.0f,
                                              SELECTION_MENU_SOUND_VOLUME,
@@ -442,20 +459,24 @@ updateAnimations:
         panel->yaw -= SELECTION_FULL_TURN;
     }
     if (active) {
-        if (input[g_nFrontendActiveControllerPort].heldButtons & CONT_C) {
+        current = &input[g_nFrontendActiveControllerPort];
+        if (current->heldButtons & CONT_C) {
             panel->pitchVelocity -= SELECTION_ROTATION_INPUT_STEP;
         }
-        if (input[g_nFrontendActiveControllerPort].heldButtons & CONT_F) {
+        current = &input[g_nFrontendActiveControllerPort];
+        if (current->heldButtons & CONT_F) {
             panel->pitchVelocity += SELECTION_ROTATION_INPUT_STEP;
         }
     }
     panel->pitchVelocity =
         (panel->pitchVelocity * SELECTION_PITCH_INERTIA + 1.0f) * (SELECTION_PITCH_DAMPING);
     if (active) {
-        if (input[g_nFrontendActiveControllerPort].heldButtons & CONT_E) {
+        current = &input[g_nFrontendActiveControllerPort];
+        if (current->heldButtons & CONT_E) {
             panel->yawVelocity -= SELECTION_ROTATION_INPUT_STEP;
         }
-        if (input[g_nFrontendActiveControllerPort].heldButtons & CONT_D) {
+        current = &input[g_nFrontendActiveControllerPort];
+        if (current->heldButtons & CONT_D) {
             panel->yawVelocity += SELECTION_ROTATION_INPUT_STEP;
         }
     }
@@ -469,12 +490,16 @@ updateAnimations:
     }
     amount = SELECT_ABS(angle);
     if (angle > 0.0f) {
+        speed = panel->yawVelocity;
         amount *= SELECTION_YAW_CENTERING;
-        panel->yawVelocity -= amount;
+        speed -= amount;
+        panel->yawVelocity = speed;
         panel->yaw -= amount;
     } else {
+        speed = panel->yawVelocity;
         amount *= SELECTION_YAW_CENTERING;
-        panel->yawVelocity += amount;
+        speed += amount;
+        panel->yawVelocity = speed;
         panel->yaw += amount;
     }
     if (SELECT_ABS(angle) < SELECTION_ROTATION_INPUT_STEP &&

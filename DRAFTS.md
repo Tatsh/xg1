@@ -216,7 +216,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ResolveSegmentThroughTrackCollisionGrid](src/n64/drafts/segmentgrid.c)               | `0x800b054c` | 95.27%              | 960            | 952            | No          |
 | [HandleVehicleSelectionPreviewSound](src/n64/drafts/selectionpanel.c)                 | `0x800e2608` | 92.06%              | 660            | 660            | No          |
 | [RenderVehicleSelectionModelPreview](src/n64/drafts/selectionpanel.c)                 | `0x800e3b48` | 65.42%              | 8736           | 8720           | No          |
-| [UpdateVehicleSelectionPanel](src/n64/drafts/selectionpanel.c)                        | `0x800e289c` | 99.47%              | 4780           | 4780           | No          |
+| [UpdateVehicleSelectionPanel](src/n64/drafts/selectionpanel.c)                        | `0x800e289c` | 100.00%             | 4780           | 4780           | Yes         |
 | [ArrangeVehicleSelectionPanels](src/n64/drafts/selectionpanellayout.c)                | `0x800e21f0` | 98.90%              | 724            | 724            | No          |
 | [DrawVehicleSelectionStatistics](src/n64/drafts/selectionstats.c)                     | `0x800e5d68` | 94.24%              | 788            | 788            | No          |
 | [CreateStaggeredShockwaveBurst](src/n64/drafts/shockwaveburst.c)                      | `0x800b7d6c` | 96.68%              | 428            | 428            | No          |
