@@ -84,6 +84,11 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
         culled = 1;
     }
     if (!culled && controller->phase != 0) {
+        s32 weaponType;
+        f32 aimX;
+        f32 aimY;
+        f32 aimZ;
+
         InterpolateTrackAmbientColorAtPosition(&controller->lighting,
                                                controller->renderable.position[0],
                                                controller->renderable.position[1],
@@ -94,12 +99,16 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                                         controller->renderable.position[1],
                                         controller->renderable.position[2]);
         cursor = CalculateWeaponAttachmentDisplacement(&controller->renderable.scene);
+        aimX = racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0];
+        aimY = racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1];
+        aimZ = racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2];
         gSPSetLights7(cursor++, controller->lighting.lightSets[bufferIndex]);
+        weaponType = controller->weaponType;
+        direction[0] = aimX;
+        direction[1] = aimY;
+        direction[2] = aimZ;
         configuration = controller->mountConfiguration;
-        direction[0] = racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0];
-        direction[1] = racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1];
-        direction[2] = racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2];
-        switch (controller->weaponType) {
+        switch (weaponType) {
         case 5:
         case 6:
         case 7:
