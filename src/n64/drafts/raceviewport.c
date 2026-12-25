@@ -5,7 +5,7 @@
 #include "n64/screenflash.h"
 
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))
-#define MAX(a, b) ((a) <= (b) ? (b) : (a))
+#define MAX(a, b) ((b) <= (a) ? (a) : (b))
 
 /*
  * @ghidraAddress USA: 0x8006b1ac
@@ -41,19 +41,21 @@ void RenderRaceSceneViewport(
     RaceViewportRectangleCandidate *viewport;
     RaceViewportTrackObjectCandidate *object;
     RacerPhysicsStateCandidate *racer;
+    RaceViewportCameraCandidate *camera;
+    Gfx *textureTile;
     Gfx *detailDisplayList;
     RacerWeaponControllerCandidate *controller;
     Ambient *ambient;
     Light *light;
+    s32 blendWeight;
     s32 red;
     s32 green;
     s32 blue;
-    s32 drawDistance;
     s32 i;
+    s32 drawDistance;
     s32 j;
     s32 lightCount;
     s32 objectCount;
-    s32 blendWeight;
     s32 textureFrame;
     s32 textureShift;
     f32 textureDivisor;
@@ -87,8 +89,8 @@ void RenderRaceSceneViewport(
     gDPFillRectangle(g_pGraphicsCommandWriteCursor++,
                      viewport->left,
                      viewport->top,
-                     viewport->left + viewport->width - 1,
-                     viewport->top + viewport->height - 1);
+                     viewport->width - 1 + viewport->left,
+                     viewport->height - 1 + viewport->top);
     gDPPipeSync(g_pGraphicsCommandWriteCursor++);
     gDPSetCycleType(g_pGraphicsCommandWriteCursor++, G_CYC_1CYCLE);
     gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adViewportInitialRenderState);
@@ -183,19 +185,17 @@ void RenderRaceSceneViewport(
     gSPMatrix(g_pGraphicsCommandWriteCursor++,
               &g_adRaceViewportCameras[cameraIndex].projectedView[g_nViewportMatrixBank],
               G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
-    gDPSetTileSize(g_pViewportFirstTextureTileCommand, 0, 0, (u32)(f32)g_nSimulationTick, 0, 0);
-    gDPSetTileSize(g_pViewportFirstTextureTileCommand + 1,
-                   1,
-                   (u32)((f64)(f32)g_nSimulationTick * g_dViewportTextureTickScale),
-                   0,
-                   0,
-                   0);
+    textureTile = g_pViewportFirstTextureTileCommand;
+    gDPSetTileSize(textureTile++, 0, 0, (u32)(f32)g_nSimulationTick, 0, 0);
+    gDPSetTileSize(
+        textureTile, 1, (u32)((f64)(f32)g_nSimulationTick * g_dViewportTextureTickScale), 0, 0, 0);
     gDPSetTileSize(g_pViewportSecondTextureTileCommand,
                    0,
                    (u32)((f32)g_nSimulationTick + (f32)g_nSimulationTick),
                    0,
                    0,
                    0);
+    drawDistance = (s32)((f32)g_adRaceViewportCameras[cameraIndex].farClipDistance * farClipScale);
     gSPMatrix(g_pGraphicsCommandWriteCursor++,
               &g_adRaceViewportCameras[cameraIndex].projectedView[g_nViewportMatrixBank],
               G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
@@ -203,7 +203,6 @@ void RenderRaceSceneViewport(
               &g_adViewportIdentityMatrix,
               G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
     gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adViewportTrackRenderState);
-    drawDistance = (s32)((f32)g_adRaceViewportCameras[cameraIndex].farClipDistance * farClipScale);
     if (g_dwRacerInputOptions & VIEWPORT_OPTION_FOG_OVERRIDE) {
         gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, VIEWPORT_FOG_OVERRIDE_RENDER_MODE, 0);
         gDPSetFogColor(
@@ -215,38 +214,24 @@ void RenderRaceSceneViewport(
     }
     object = g_pLevelRuntime->objects;
     objectCount = g_pLevelRuntime->objectCount;
-    lookDirection[0] = g_adRaceViewportCameras[cameraIndex].view.targetPosition[0] -
-                       g_adRaceViewportCameras[cameraIndex].view.eyePosition[0];
-    lookDirection[1] = g_adRaceViewportCameras[cameraIndex].view.targetPosition[1] -
-                       g_adRaceViewportCameras[cameraIndex].view.eyePosition[1];
-    lookDirection[2] = g_adRaceViewportCameras[cameraIndex].view.targetPosition[2] -
-                       g_adRaceViewportCameras[cameraIndex].view.eyePosition[2];
+    camera = &g_adRaceViewportCameras[cameraIndex];
+    lookDirection[0] = camera->view.targetPosition[0] - camera->view.eyePosition[0];
+    lookDirection[1] = camera->view.targetPosition[1] - camera->view.eyePosition[1];
+    lookDirection[2] = camera->view.targetPosition[2] - camera->view.eyePosition[2];
     viewCosine = cosf(fieldOfView * g_flViewportHalfFieldOfView);
     for (i = 0; i < objectCount; ++i, ++object) {
-        if ((f32)object->minimum[0] - g_adRaceViewportCameras[cameraIndex].view.eyePosition[0] <
-                (f32)drawDistance &&
-            (f32)object->minimum[1] - g_adRaceViewportCameras[cameraIndex].view.eyePosition[1] <
-                (f32)drawDistance &&
-            (f32)object->minimum[2] - g_adRaceViewportCameras[cameraIndex].view.eyePosition[2] <
-                (f32)drawDistance &&
-            (f32)object->maximum[0] - g_adRaceViewportCameras[cameraIndex].view.eyePosition[0] >
-                (f32)-drawDistance &&
-            (f32)object->maximum[1] - g_adRaceViewportCameras[cameraIndex].view.eyePosition[1] >
-                (f32)-drawDistance &&
-            (f32)object->maximum[2] - g_adRaceViewportCameras[cameraIndex].view.eyePosition[2] >
-                (f32)-drawDistance) {
-            bounds[0][0] =
-                (f32)object->minimum[0] - g_adRaceViewportCameras[cameraIndex].view.eyePosition[0];
-            bounds[0][1] =
-                (f32)object->maximum[0] - g_adRaceViewportCameras[cameraIndex].view.eyePosition[0];
-            bounds[1][0] =
-                (f32)object->minimum[1] - g_adRaceViewportCameras[cameraIndex].view.eyePosition[1];
-            bounds[1][1] =
-                (f32)object->maximum[1] - g_adRaceViewportCameras[cameraIndex].view.eyePosition[1];
-            bounds[2][0] =
-                (f32)object->minimum[2] - g_adRaceViewportCameras[cameraIndex].view.eyePosition[2];
-            bounds[2][1] =
-                (f32)object->maximum[2] - g_adRaceViewportCameras[cameraIndex].view.eyePosition[2];
+        if ((f32)object->minimum[0] - camera->view.eyePosition[0] < (f32)drawDistance &&
+            (f32)object->minimum[1] - camera->view.eyePosition[1] < (f32)drawDistance &&
+            (f32)object->minimum[2] - camera->view.eyePosition[2] < (f32)drawDistance &&
+            (f32)object->maximum[0] - camera->view.eyePosition[0] > (f32)-drawDistance &&
+            (f32)object->maximum[1] - camera->view.eyePosition[1] > (f32)-drawDistance &&
+            (f32)object->maximum[2] - camera->view.eyePosition[2] > (f32)-drawDistance) {
+            bounds[0][0] = (f32)object->minimum[0] - camera->view.eyePosition[0];
+            bounds[0][1] = (f32)object->maximum[0] - camera->view.eyePosition[0];
+            bounds[1][0] = (f32)object->minimum[1] - camera->view.eyePosition[1];
+            bounds[1][1] = (f32)object->maximum[1] - camera->view.eyePosition[1];
+            bounds[2][0] = (f32)object->minimum[2] - camera->view.eyePosition[2];
+            bounds[2][1] = (f32)object->maximum[2] - camera->view.eyePosition[2];
             for (j = 0; j < VIEWPORT_TRACK_BOUND_CORNERS; ++j) {
                 corner[0] = bounds[0][j & 1];
                 corner[1] = bounds[1][(j >> 1) & 1];
@@ -257,14 +242,10 @@ void RenderRaceSceneViewport(
                 }
             }
             if (cornerDot >= viewCosine) {
-                BuildTranslationMatrixF(
-                    translation,
-                    (f32)object->origin[0] -
-                        g_adRaceViewportCameras[cameraIndex].view.eyePosition[0],
-                    (f32)object->origin[1] -
-                        g_adRaceViewportCameras[cameraIndex].view.eyePosition[1],
-                    (f32)object->origin[2] -
-                        g_adRaceViewportCameras[cameraIndex].view.eyePosition[2]);
+                BuildTranslationMatrixF(translation,
+                                        (f32)object->origin[0] - camera->view.eyePosition[0],
+                                        (f32)object->origin[1] - camera->view.eyePosition[1],
+                                        (f32)object->origin[2] - camera->view.eyePosition[2]);
                 PackFloatMatrixToRspFixed(
                     translation, &g_pSceneMatrixBuffer[g_nSceneMatrixCount][g_nViewportMatrixBank]);
                 gSPMatrix(g_pGraphicsCommandWriteCursor++,
@@ -277,7 +258,8 @@ void RenderRaceSceneViewport(
     }
     gDPPipeSync(g_pGraphicsCommandWriteCursor++);
     if (!(g_dwRacerInputOptions & VIEWPORT_OPTION_HIDE_RACERS)) {
-        for (i = 0, racer = g_adRacerPhysicsStates; i < g_nCollisionRacerLimit; ++i, ++racer) {
+        for (i = 0; i < g_nCollisionRacerLimit; ++i) {
+            racer = &g_adRacerPhysicsStates[i];
             if (racer == g_adRaceViewportCameras[cameraIndex].racer) {
                 switch (modelDetailMode) {
                 case 0:
@@ -809,6 +791,9 @@ void RenderRaceSceneViewport(
                         ++g_nSceneMatrixCount;
                     }
                 }
+                break;
+            case 3: /* This mode also skips racer geometry. */
+            case RACER_CONTROL_ELIMINATED:
                 break;
             }
         }
