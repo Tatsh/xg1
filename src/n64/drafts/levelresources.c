@@ -110,8 +110,7 @@ void *LoadLevelResources(s32 levelIndex) {
     g_pViewportSecondTextureTileCommand = cursor;
     gDPSetTileSize(cursor++, G_TX_RENDERTILE, 0, 0, 0, 0);
     gSPEndDisplayList(cursor++);
-    AllocateMainResourceArena((cursor - renderState) * sizeof(Gfx) *
-                              LEVEL_RENDER_STATE_BUFFER_COUNT);
+    AllocateMainResourceArena(((u8 *)cursor - (u8 *)renderState) * LEVEL_RENDER_STATE_BUFFER_COUNT);
 
     ReadUnalignedRomDmaBlocking(romAddress, &header, sizeof(header));
     textures = AllocateMainResourceArena(header.textureCount * sizeof(LevelTextureCandidate));
@@ -299,13 +298,13 @@ void *LoadLevelResources(s32 levelIndex) {
                 break;
             case LEVEL_COMMAND_SHADE_TEXTURE:
                 gDPPipeSync(cursor++);
-                primitiveCombiner = 0;
                 gDPSetCombineMode(cursor++, LEVEL_CC_TEXTURE_SHADE, LEVEL_CC_PASS_COMBINED);
+                primitiveCombiner = 0;
                 break;
             case LEVEL_COMMAND_PRIMITIVE_TEXTURE:
                 gDPPipeSync(cursor++);
-                primitiveCombiner = 1;
                 gDPSetCombineMode(cursor++, LEVEL_CC_PRIMITIVE_SHADE, LEVEL_CC_PASS_COMBINED);
+                primitiveCombiner = 1;
                 break;
             case LEVEL_COMMAND_POSITION_VERTICES:
                 count = (u8)DecodeNextLzhufByte();
