@@ -52,11 +52,6 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
     f32 negativeOffset;
     f32 rowAngle;
     f32 slotAngle;
-    f32 basePivotX;
-    f32 basePivotY;
-    f32 basePivotZ;
-    f32 tipPivotY;
-    f32 tipPivotZ;
     s32 culled;
     s32 alpha;
     s32 i;
@@ -125,7 +120,13 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
         case 18:
         case 19:
         case 20:
-        case 21:
+        case 21: {
+            f32 basePivotX;
+            f32 basePivotY;
+            f32 basePivotZ;
+            f32 tipPivotY;
+            f32 tipPivotZ;
+
             controller->renderable.position[0] += racer->position[0];
             controller->renderable.position[1] += racer->position[1];
             controller->renderable.position[2] += racer->position[2];
@@ -357,13 +358,16 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 cursor = effectCursor;
             }
             break;
+        }
         case 0:
-        case 30:
+        case 30: {
+            f32 scale;
+
             controller->renderable.position[0] += racer->chassisEndpoints[1][0];
             controller->renderable.position[1] += racer->chassisEndpoints[1][1];
             controller->renderable.position[2] += racer->chassisEndpoints[1][2];
-            BuildScaleMatrix4x4(
-                rotation, g_flWeaponRadialScale, g_flWeaponRadialScale, g_flWeaponRadialScale);
+            scale = g_flWeaponRadialScale;
+            BuildScaleMatrix4x4(rotation, scale, scale, scale);
             CopyMatrixWithAddedTranslation(
                 rotation,
                 localMatrix,
@@ -599,7 +603,8 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 direction[0] *= g_flWeaponFlareViewOffset;
                 direction[1] *= g_flWeaponFlareViewOffset;
                 direction[2] *= g_flWeaponFlareViewOffset;
-                BuildScaleMatrix4x4(orientation, g_flWeaponFlareScale, g_flWeaponFlareScale, 1);
+                scale = g_flWeaponFlareScale;
+                BuildScaleMatrix4x4(orientation, scale, scale, 1);
                 BuildZRotationMatrixDegrees(localMatrix, (s16)GenerateBoundedGameRandom(45));
                 MultiplyMatrices4x4AliasSafe(orientation, localMatrix, orientation);
                 MultiplyMatrices4x4AliasSafe(orientation, rotation, orientation);
@@ -623,7 +628,10 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 cursor = effectCursor;
             }
             break;
-        case 4:
+        }
+        case 4: {
+            f32 scale;
+
             controller->renderable.position[0] += racer->position[0];
             controller->renderable.position[1] += racer->position[1];
             controller->renderable.position[2] += racer->position[2];
@@ -633,8 +641,8 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             NormalizeVectorComponentsUnchecked(&delta[0], &delta[1], &delta[2]);
             lateralOffset = (f32)((f64)DotProduct3(delta, racer->lateralDirection) *
                                   g_dWeaponTwinLateralResponse);
-            BuildScaleMatrix4x4(
-                rotation, g_flWeaponTwinScale, g_flWeaponTwinScale, g_flWeaponTwinScale);
+            scale = g_flWeaponTwinScale;
+            BuildScaleMatrix4x4(rotation, scale, scale, scale);
             BuildClockwiseEulerZYXRotationMatrix(
                 orientation, controller->baseHingeAngle, 0, controller->tipHingeAngle);
             BuildZRotationMatrixDegrees(worldMatrix, controller->tipHingeAngle);
@@ -870,7 +878,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                     cursor = effectCursor;
                 }
                 break;
-            case 6:
+            case 6: {
+                f32 burstScale;
+
                 gDPSetCombineLERP(g_pAlternateDisplayListCursor++,
                                   ENVIRONMENT,
                                   PRIMITIVE,
@@ -898,14 +908,11 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                                      GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA));
                 gDPSetTextureLUT(g_pAlternateDisplayListCursor++, G_TT_NONE);
                 gSPClearGeometryMode(g_pAlternateDisplayListCursor++, G_LIGHTING | G_CULL_BACK);
-                BuildScaleMatrix4x4(rotation,
-                                    controller->effect.beam.lengthScale[0],
-                                    g_flWeaponBurstRadialScale,
-                                    g_flWeaponBurstRadialScale);
-                BuildScaleMatrix4x4(orientation,
-                                    controller->effect.beam.lengthScale[1],
-                                    g_flWeaponBurstRadialScale,
-                                    g_flWeaponBurstRadialScale);
+                burstScale = g_flWeaponBurstRadialScale;
+                BuildScaleMatrix4x4(
+                    rotation, controller->effect.beam.lengthScale[0], burstScale, burstScale);
+                BuildScaleMatrix4x4(
+                    orientation, controller->effect.beam.lengthScale[1], burstScale, burstScale);
                 for (i = 0; i < 5; ++i) {
                     colorIndex = (s16)GenerateBoundedGameRandom(4);
                     gDPSetPrimColor(g_pAlternateDisplayListCursor++,
@@ -1067,11 +1074,15 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 }
                 break;
             }
+            }
             break;
+        }
         case 22:
         case 23:
         case 24:
-        case 25:
+        case 25: {
+            f32 scale;
+
             controller->renderable.position[0] += racer->chassisEndpoints[1][0];
             controller->renderable.position[1] += racer->chassisEndpoints[1][1];
             controller->renderable.position[2] += racer->chassisEndpoints[1][2];
@@ -1211,8 +1222,8 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                            racer->gravity.acceleration[1] * g_flWeaponLauncherGlowGravityOffset;
             direction[2] = racer->weaponAimDirection[2] * g_flWeaponLauncherGlowAimOffset -
                            racer->gravity.acceleration[2] * g_flWeaponLauncherGlowGravityOffset;
-            BuildScaleMatrix4x4(
-                rotation, g_flWeaponLauncherGlowScale, g_flWeaponLauncherGlowScale, 1);
+            scale = g_flWeaponLauncherGlowScale;
+            BuildScaleMatrix4x4(rotation, scale, scale, 1);
             BuildDirectionUpOrientationMatrixF(
                 orientation,
                 camera->view.eyePosition[0] - camera->view.targetPosition[0],
@@ -1262,11 +1273,12 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                                 255,
                                 (u32)(controller->effect.launcher.coverOffsets[0] *
                                       g_flWeaponLauncherLeftCoverAlphaScale));
+                scale = g_flWeaponLauncherLeftCoverWidthScale;
                 BuildScaleMatrix4x4(worldMatrix,
-                                    g_flWeaponLauncherLeftCoverWidthScale,
+                                    scale,
                                     (f32)((f64)controller->effect.launcher.coverOffsets[0] *
                                           g_dWeaponLauncherLeftCoverHeightScale),
-                                    g_flWeaponLauncherLeftCoverWidthScale);
+                                    scale);
                 MultiplyMatrices4x4AliasSafe(worldMatrix, orientation, worldMatrix);
                 CopyMatrixWithAddedTranslation(
                     worldMatrix,
@@ -1294,11 +1306,12 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                                 255,
                                 (u32)(controller->effect.launcher.coverOffsets[1] *
                                       g_flWeaponLauncherRightCoverAlphaScale));
+                scale = g_flWeaponLauncherRightCoverWidthScale;
                 BuildScaleMatrix4x4(worldMatrix,
-                                    g_flWeaponLauncherRightCoverWidthScale,
+                                    scale,
                                     (f32)((f64)controller->effect.launcher.coverOffsets[1] *
                                           g_dWeaponLauncherRightCoverHeightScale),
-                                    g_flWeaponLauncherRightCoverWidthScale);
+                                    scale);
                 MultiplyMatrices4x4AliasSafe(worldMatrix, orientation, worldMatrix);
                 CopyMatrixWithAddedTranslation(
                     worldMatrix,
@@ -1323,8 +1336,11 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 cursor = effectCursor;
             }
             break;
+        }
         case 31:
-        case 32:
+        case 32: {
+            f32 scale;
+
             controller->renderable.position[0] += racer->chassisEndpoints[1][0];
             controller->renderable.position[1] += racer->chassisEndpoints[1][1];
             controller->renderable.position[2] += racer->chassisEndpoints[1][2];
@@ -1420,10 +1436,8 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 camera->view.upVector[0],
                 camera->view.upVector[1],
                 camera->view.upVector[2]);
-            BuildScaleMatrix4x4(orientation,
-                                g_flWeaponRotatingGlowScale,
-                                g_flWeaponRotatingGlowScale,
-                                g_flWeaponRotatingGlowScale);
+            scale = g_flWeaponRotatingGlowScale;
+            BuildScaleMatrix4x4(orientation, scale, scale, scale);
             MultiplyMatrices4x4AliasSafe(orientation, rotation, rotation);
             delta[2] = g_flWeaponRotatingGlowZ;
             referenceOrigin[2] = g_flWeaponRotatingGlowZ;
@@ -1498,14 +1512,15 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 cursor = effectCursor;
             }
             break;
-        case 1:
+        }
+        case 1: {
+            f32 scale;
+
             controller->renderable.position[0] += racer->chassisEndpoints[1][0];
             controller->renderable.position[1] += racer->chassisEndpoints[1][1];
             controller->renderable.position[2] += racer->chassisEndpoints[1][2];
-            BuildScaleMatrix4x4(rotation,
-                                g_flWeaponHingedRootScale,
-                                g_flWeaponHingedRootScale,
-                                g_flWeaponHingedRootScale);
+            scale = g_flWeaponHingedRootScale;
+            BuildScaleMatrix4x4(rotation, scale, scale, scale);
             BuildDirectionUpOrientationMatrixF(orientation,
                                                direction[0],
                                                direction[1],
@@ -1607,10 +1622,8 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                       G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
             gSPDisplayList(cursor++, g_adWeaponHingedTip);
             if (controller->phase != 4 && controller->phase != 5) {
-                BuildScaleMatrix4x4(localMatrix,
-                                    g_flWeaponHingedAttachmentScale,
-                                    g_flWeaponHingedAttachmentScale,
-                                    g_flWeaponHingedAttachmentScale);
+                scale = g_flWeaponHingedAttachmentScale;
+                BuildScaleMatrix4x4(localMatrix, scale, scale, scale);
                 CopyMatrixWithAddedTranslation(localMatrix,
                                                rotation,
                                                -0.10035400092601776f,
@@ -1637,10 +1650,8 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 camera->view.upVector[0],
                 camera->view.upVector[1],
                 camera->view.upVector[2]);
-            BuildScaleMatrix4x4(orientation,
-                                g_flWeaponHingedGlowScale,
-                                g_flWeaponHingedGlowScale,
-                                g_flWeaponHingedGlowScale);
+            scale = g_flWeaponHingedGlowScale;
+            BuildScaleMatrix4x4(orientation, scale, scale, scale);
             MultiplyMatrices4x4AliasSafe(orientation, rotation, rotation);
             MultiplyMatrices4x4AliasSafe(
                 controller->matrices[3], controller->matrices[4], controller->matrices[3]);
@@ -1672,7 +1683,10 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 cursor = effectCursor;
             }
             break;
-        case 26:
+        }
+        case 26: {
+            f32 scale;
+
             controller->renderable.position[0] += racer->position[0];
             controller->renderable.position[1] += racer->position[1];
             controller->renderable.position[2] += racer->position[2];
@@ -1717,10 +1731,8 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 camera->view.upVector[0],
                 camera->view.upVector[1],
                 camera->view.upVector[2]);
-            BuildScaleMatrix4x4(orientation,
-                                g_flWeaponMovingGlowScale,
-                                g_flWeaponMovingGlowScale,
-                                g_flWeaponMovingGlowScale);
+            scale = g_flWeaponMovingGlowScale;
+            BuildScaleMatrix4x4(orientation, scale, scale, scale);
             MultiplyMatrices4x4AliasSafe(orientation, rotation, rotation);
             glowPointIndex = 0;
             for (i = 0; i < 3; ++i) {
@@ -1766,7 +1778,10 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 cursor = effectCursor;
             }
             break;
-        case 27:
+        }
+        case 27: {
+            f32 scale;
+
             controller->renderable.position[0] += racer->position[0];
             controller->renderable.position[1] += racer->position[1];
             controller->renderable.position[2] += racer->position[2];
@@ -1827,10 +1842,8 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 camera->view.upVector[0],
                 camera->view.upVector[1],
                 camera->view.upVector[2]);
-            BuildScaleMatrix4x4(orientation,
-                                g_flWeaponCounterRotatingGlowScale,
-                                g_flWeaponCounterRotatingGlowScale,
-                                g_flWeaponCounterRotatingGlowScale);
+            scale = g_flWeaponCounterRotatingGlowScale;
+            BuildScaleMatrix4x4(orientation, scale, scale, scale);
             MultiplyMatrices4x4AliasSafe(orientation, rotation, rotation);
             glowPointIndex = 0;
             for (i = 0; i < 4; ++i) {
@@ -1878,6 +1891,7 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 cursor = effectCursor;
             }
             break;
+        }
         case 2:
             controller->renderable.position[0] += racer->chassisEndpoints[1][0];
             controller->renderable.position[1] += racer->chassisEndpoints[1][1];
@@ -2063,7 +2077,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 gSPDisplayList(cursor++, g_adWeaponSpinningFlashQuad);
             }
             break;
-        case 33:
+        case 33: {
+            f32 scale;
+
             controller->renderable.position[0] += racer->position[0];
             controller->renderable.position[1] += racer->position[1];
             controller->renderable.position[2] += racer->position[2];
@@ -2125,10 +2141,8 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 camera->view.upVector[0],
                 camera->view.upVector[1],
                 camera->view.upVector[2]);
-            BuildScaleMatrix4x4(orientation,
-                                g_flWeaponFadingGlowScale,
-                                g_flWeaponFadingGlowScale,
-                                g_flWeaponFadingGlowScale);
+            scale = g_flWeaponFadingGlowScale;
+            BuildScaleMatrix4x4(orientation, scale, scale, scale);
             MultiplyMatrices4x4AliasSafe(orientation, rotation, rotation);
             delta[0] = g_flWeaponFadingGlowX;
             delta[1] = g_flWeaponFadingGlowY;
@@ -2160,7 +2174,13 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 cursor = effectCursor;
             }
             break;
-        case 3:
+        }
+        case 3: {
+            f32 scale;
+            f32 basePivotX;
+            f32 basePivotY;
+            f32 basePivotZ;
+
             controller->renderable.position[0] += racer->chassisEndpoints[1][0];
             controller->renderable.position[1] += racer->chassisEndpoints[1][1];
             controller->renderable.position[2] += racer->chassisEndpoints[1][2];
@@ -2306,10 +2326,8 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 camera->view.upVector[0],
                 camera->view.upVector[1],
                 camera->view.upVector[2]);
-            BuildScaleMatrix4x4(orientation,
-                                g_flWeaponRotatingBeamGlowScale,
-                                g_flWeaponRotatingBeamGlowScale,
-                                g_flWeaponRotatingBeamGlowScale);
+            scale = g_flWeaponRotatingBeamGlowScale;
+            BuildScaleMatrix4x4(orientation, scale, scale, scale);
             MultiplyMatrices4x4AliasSafe(orientation, rotation, orientation);
             for (i = 0; i < WEAPON_ROTATING_BEAM_GLOW_POINT_COUNT; ++i) {
                 TransformPointByAffineMatrix(
@@ -2362,7 +2380,15 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 cursor = effectCursor;
             }
             break;
-        case 28:
+        }
+        case 28: {
+            f32 scale;
+            f32 basePivotX;
+            f32 basePivotY;
+            f32 basePivotZ;
+            f32 tipPivotY;
+            f32 tipPivotZ;
+
             controller->renderable.position[0] += racer->position[0];
             controller->renderable.position[1] += racer->position[1];
             controller->renderable.position[2] += racer->position[2];
@@ -2514,10 +2540,8 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 camera->view.upVector[0],
                 camera->view.upVector[1],
                 camera->view.upVector[2]);
-            BuildScaleMatrix4x4(orientation,
-                                g_flWeaponAimedGlowScale,
-                                g_flWeaponAimedGlowScale,
-                                g_flWeaponAimedGlowScale);
+            scale = g_flWeaponAimedGlowScale;
+            BuildScaleMatrix4x4(orientation, scale, scale, scale);
             MultiplyMatrices4x4AliasSafe(orientation, rotation, rotation);
             for (i = 0; i < WEAPON_AIMED_GLOW_POINT_COUNT; ++i) {
                 TransformPointByAffineMatrix(
@@ -2552,14 +2576,18 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 cursor = effectCursor;
             }
             break;
-        case 29:
+        }
+        case 29: {
+            f32 scale;
+            f32 basePivotX;
+            f32 basePivotY;
+            f32 basePivotZ;
+
             controller->renderable.position[0] += racer->position[0];
             controller->renderable.position[1] += racer->position[1];
             controller->renderable.position[2] += racer->position[2];
-            BuildScaleMatrix4x4(rotation,
-                                g_flWeaponScaledArticulatedScale,
-                                g_flWeaponScaledArticulatedScale,
-                                g_flWeaponScaledArticulatedScale);
+            scale = g_flWeaponScaledArticulatedScale;
+            BuildScaleMatrix4x4(rotation, scale, scale, scale);
             BuildDirectionUpOrientationMatrixF(controller->matrices[0],
                                                direction[0],
                                                direction[1],
@@ -2721,6 +2749,7 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 cursor = effectCursor;
             }
             break;
+        }
         default:
             break;
         }
