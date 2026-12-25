@@ -335,6 +335,12 @@
       "size": 4
     }
   },
+  "src/n64/trackfog.c": {
+    ".rdata": {
+      "address": "0x8009b9ec",
+      "size": 12
+    }
+  },
   "src/n64/trackpickuprecycle.c": {
     ".rdata": {
       "address": "0x8009b9c8",

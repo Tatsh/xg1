@@ -2084,6 +2084,9 @@
   "src/n64/trackflashupdate.c": {
     "UpdateIntermittentTrackFlash": "0x80100a6c"
   },
+  "src/n64/trackfog.c": {
+    "InterpolateTrackFogAtCamera": "0x800a2244"
+  },
   "src/n64/trackinfluencelink.c": {
     "InitializeTrackInfluenceLinkPool": "0x800a13b0"
   },

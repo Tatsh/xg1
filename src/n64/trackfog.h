@@ -1,7 +1,7 @@
-#ifndef XG1_N64_DRAFTS_TRACKFOG_H
-#define XG1_N64_DRAFTS_TRACKFOG_H
+#ifndef XG1_N64_TRACKFOG_H
+#define XG1_N64_TRACKFOG_H
 
-#include "n64/drafts/levelresources.h"
+#include "n64/drafts/raceviewport.h"
 
 /** Fallback camera parameters and cyclic plane range. */
 enum {

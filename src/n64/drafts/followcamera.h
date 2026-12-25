@@ -10,9 +10,6 @@ extern const u8 g_abCameraViewportKinds[7][4];
 /** @ghidraAddress USA: 0x80177248 */
 extern OSContPad g_adRacerControlInputs[4];
 
-/** @ghidraAddress USA: 0x800a2244 */
-void InterpolateTrackFogAtCamera(RaceViewportCameraCandidate *camera);
-
 enum {
     CAMERA_LABEL_MAXIMUM_OPACITY = 192,
     CAMERA_LABEL_OPACITY_STEP = 16,

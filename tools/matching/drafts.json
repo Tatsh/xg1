@@ -1152,11 +1152,6 @@
     "function": "TraverseTrackCollisionGeometry",
     "rodata_address": "0x8009c1d8"
   },
-  "src/n64/drafts/trackfog.c": {
-    "address": "0x800a2244",
-    "function": "InterpolateTrackFogAtCamera",
-    "rodata_address": "0x8009b9ec"
-  },
   "src/n64/drafts/trackmotion.c": {
     "address": "0x800ac38c",
     "function": "IntegrateRacerTrackConstrainedMotion",

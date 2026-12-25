@@ -1,6 +1,7 @@
 #include "followcamera.h"
 
 #include "memory.h"
+#include "n64/trackfog.h"
 
 #define TRANSFORM_CHASE_OFFSET(height, distance)                                                   \
     guMtxXFML((u32 *)&racer->cameraOrientation,                                                    \

@@ -1,13 +1,16 @@
-#include "n64/drafts/trackfog.h"
+#include "n64/trackfog.h"
 
 #include "common/vector.h"
+#include "n64/drafts/levelresources.h"
 
 void InterpolateTrackFogAtCamera(RaceViewportCameraCandidate *camera) {
     f32 relative[3], normal[3];
     f32 firstDistance, secondDistance, difference, fraction;
     f32 x, y, z;
     TrackFogPlane *first, *second;
-    s32 index, candidate;
+    s32 index;
+    s32 nextIndex;
+    s32 previousIndex;
 
     if (!g_pLevelRuntime->dataRoot->fogPlanes) {
         camera->farClipDistance = TRACK_FOG_DEFAULT_FAR_CLIP;
@@ -36,11 +39,11 @@ void InterpolateTrackFogAtCamera(RaceViewportCameraCandidate *camera) {
             camera->fogPlaneIndex = index;
             firstDistance = secondDistance;
             first = second;
-            candidate = index + 1;
-            if (candidate == g_pLevelRuntime->dataRoot->fogLastIndex + 1) {
-                candidate = TRACK_FOG_FIRST_PLANE;
+            nextIndex = index + 1;
+            if (nextIndex == g_pLevelRuntime->dataRoot->fogLastIndex + 1) {
+                nextIndex = TRACK_FOG_FIRST_PLANE;
             }
-            index = candidate;
+            index = nextIndex;
             second = &g_pLevelRuntime->dataRoot->fogPlanes[index];
             relative[0] = x - second->origin[0];
             relative[1] = y - second->origin[1];
@@ -55,11 +58,11 @@ void InterpolateTrackFogAtCamera(RaceViewportCameraCandidate *camera) {
         while (firstDistance < 0.0f) {
             secondDistance = firstDistance;
             second = first;
-            candidate = index - 1;
-            if (!candidate) {
-                candidate = g_pLevelRuntime->dataRoot->fogLastIndex;
+            previousIndex = index - 1;
+            if (!previousIndex) {
+                previousIndex = g_pLevelRuntime->dataRoot->fogLastIndex;
             }
-            index = candidate;
+            index = previousIndex;
             camera->fogPlaneIndex = index;
             first = &g_pLevelRuntime->dataRoot->fogPlanes[index];
             relative[0] = x - first->origin[0];
