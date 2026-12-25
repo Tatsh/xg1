@@ -1,5 +1,6 @@
 #include "racerphysics.h"
 
+#include "gamesavestate.h"
 #include "memory.h"
 
 /*
@@ -247,15 +248,15 @@ void UpdateRacerPhysicsAndControl(RacerPhysicsInput *input,
                            racer->trackProbe.racePosition >= 6) {
                     racer->raceEventFlags |= 0x40;
                 }
-                if (g_sPhysicsRaceConfiguration.mode == 6 ||
-                    g_sPhysicsRaceConfiguration.mode == 7 ||
-                    g_sPhysicsRaceConfiguration.mode == 8 ||
-                    g_sPhysicsRaceConfiguration.mode == 1) {
+                if (g_sLiveGameSave.selectedRaceMode == 6 ||
+                    g_sLiveGameSave.selectedRaceMode == 7 ||
+                    g_sLiveGameSave.selectedRaceMode == 8 ||
+                    g_sLiveGameSave.selectedRaceMode == 1) {
                     lapIndex = (racer->trackProbe.path.progress >> 16) - 2;
                     beatsRecord = 0;
                     for (j = 0; j < 3; ++j) {
                         if (racer->lapTicks[lapIndex] <
-                            g_adPhysicsTrackRecords[g_sPhysicsRaceConfiguration.recordTrackIndex]
+                            g_sLiveGameSave.tracks[g_sLiveGameSave.selectedTrackIndex]
                                 .lapRecords[j]
                                 .ticks) {
                             beatsRecord = 1;
