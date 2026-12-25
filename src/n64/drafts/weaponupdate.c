@@ -77,9 +77,11 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
             controller->secondaryTipHingeAngle = LAUNCHER_INITIAL_YAW;
             controller->attachmentVerticalOffset = LAUNCHER_INITIAL_HEIGHT;
             for (i = 0; i < WEAPON_UPDATE_MOUNT_SLOT_COUNT; ++i) {
-                controller->effect.launcher.slotStates[i] =
-                    ((controller->activeMountMask >> i) & 1) ? 0 :
-                                                               WEAPON_UPDATE_MOUNT_SLOT_INACTIVE;
+                if ((controller->activeMountMask >> i) & 1) {
+                    controller->effect.launcher.slotStates[i] = WEAPON_LAUNCHER_SLOT_QUEUED;
+                } else {
+                    controller->effect.launcher.slotStates[i] = WEAPON_UPDATE_MOUNT_SLOT_INACTIVE;
+                }
             }
             controller->effect.launcher.slotStates[0] = 2;
             controller->effect.launcher.slotStates[1] = 1;
@@ -153,6 +155,11 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
             controller->effect.aimed.direction[2] = racer->weaponAimDirection[2];
             break;
         case 33:
+            controller->baseHingeAngle = 0;
+            controller->tipHingeAngle = 2.0f;
+            controller->secondaryTipHingeAngle = 0;
+            break;
+        case 3:
             controller->effect.rotatingBeam.elapsedFrames = 0;
             controller->tipHingeAngle = 0;
             controller->secondaryTipHingeAngle = 0;

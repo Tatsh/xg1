@@ -277,7 +277,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ProcessRacerWeaponControls](src/n64/drafts/weaponcontrols.c)                         | `0x800b6320` | 95.88%              | 1904           | 1904           | No          |
 | [UpdateRacerWeaponProjectile](src/n64/drafts/weaponprojectile.c)                      | `0x800c5180` | 90.75%              | 3612           | 3572           | No          |
 | [RenderRacerWeaponController](src/n64/drafts/weaponrender.c)                          | `0x800c93a4` | 95.71%              | 32436          | 32352          | No          |
-| [UpdateRacerWeaponController](src/n64/drafts/weaponupdate.c)                          | `0x800c6978` | 92.45%              | 10796          | 10928          | No          |
+| [UpdateRacerWeaponController](src/n64/drafts/weaponupdate.c)                          | `0x800c6978` | 92.91%              | 10796          | 10952          | No          |
 | [RenderWideSplitRaceHud](src/n64/drafts/wideracehud.c)                                | `0x800c06e4` | 96.49%              | 1840           | 1844           | No          |
 | [HandleRacerWindSound](src/n64/drafts/windcallback.c)                                 | `0x8005aff8` | 97.72%              | 788            | 788            | No          |
 | [ResetWorkHeap](src/n64/drafts/workheapreset.c)                                       | `0x8004d344` | 39.50%              | 40             | 40             | No          |
