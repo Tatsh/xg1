@@ -113,8 +113,8 @@ void EndAnimatedResultsRow(void);
     (0xff000000U | RESULTS_CLAMP(r) | (RESULTS_CLAMP(g) << 8) | (RESULTS_CLAMP(b) << 16))
 #define RESULTS_HEADER_OPACITY                                                                     \
     (RESULTS_MIN(g_nPostRaceResultsTick * 4, 255) *                                                \
-     (g_anPostRaceRowFlipAngles[0] <= 180 ? 90 - g_anPostRaceRowFlipAngles[0] :                    \
-                                            g_anPostRaceRowFlipAngles[0] - 270) /                  \
+     (180 - g_anPostRaceRowFlipAngles[0] >= 0 ? 90 - g_anPostRaceRowFlipAngles[0] :                \
+                                                g_anPostRaceRowFlipAngles[0] - 270) /              \
      90)
 
 enum { POST_RACE_ROW_FINISH_TIMES, POST_RACE_ROW_LAP_TIMES, POST_RACE_ROW_POINTS };

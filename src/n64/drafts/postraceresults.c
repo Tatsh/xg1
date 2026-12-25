@@ -67,7 +67,6 @@ void RenderPostRaceResultsScreen(void *context) {
         g_nPostRaceResultsRowHeight = 27 - g_nPostRaceResultCount;
         gSPClearGeometryMode(g_pGraphicsCommandWriteCursor++, G_CULL_FRONT | G_CULL_BACK);
         for (row = 0; row < g_nPostRaceResultCount; row++) {
-            color = 0x00ffffff;
             if (g_nPostRaceResultCount >= 5) {
                 if (g_adPostRaceResultRowStyles[row] == POST_RACE_ROW_POINTS) {
                     color =
@@ -75,6 +74,8 @@ void RenderPostRaceResultsScreen(void *context) {
                 } else {
                     color = g_pPostRaceResults[row].profile->humanControlled ? 0xff40ffff : -1;
                 }
+            } else {
+                color = 0x00ffffff;
             }
             if (g_sPhysicsRaceConfiguration.mode == 4 || g_sPhysicsRaceConfiguration.mode == 2) {
                 if (!BeginAnimatedResultsRow(row, 0, 1, 0, color)) {
