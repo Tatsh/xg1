@@ -176,7 +176,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderRacerImpactAndAreaField](src/n64/drafts/racerimpactrender.c)                   | `0x800b43d8` | 97.00%              | 1704           | 1688           | No          |
 | [RenderProjectedRacerLabels](src/n64/drafts/racerlabels.c)                            | `0x8006ab30` | 96.43%              | 1620           | 1636           | No          |
 | [InitializeRacerAheadAlongTrackPath](src/n64/drafts/racerpathplacement.c)             | `0x800a6dc0` | 90.54%              | 996            | 1012           | No          |
-| [UpdateRacerPhysicsAndControl](src/n64/drafts/racerphysics.c)                         | `0x800a71a4` | 91.05%              | 15888          | 16016          | No          |
+| [UpdateRacerPhysicsAndControl](src/n64/drafts/racerphysics.c)                         | `0x800a71a4` | 96.38%              | 15888          | 15844          | No          |
 | [UpdateRacerPortalEndpoint](src/n64/drafts/racerportalupdate.c)                       | `0x800d5904` | 97.76%              | 508            | 504            | No          |
 | [UpdateRacerProgressRankings](src/n64/drafts/racerrankings.c)                         | `0x800a521c` | 96.46%              | 548            | 536            | No          |
 | [RepositionRacerAtNextFlaggedPathNode](src/n64/drafts/racerreposition.c)              | `0x800a695c` | 95.88%              | 1020           | 996            | No          |
