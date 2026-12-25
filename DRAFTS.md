@@ -286,10 +286,10 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [alAudioFrame](src/n64/libultra/drafts/audio/audioframe.c)                            | `0x80085148` | 99.49%              | 664            | 664            | No          |
 | [alBnkfNew](src/n64/libultra/drafts/audio/bnkfnew.c)                                  | `0x80080114` | 79.23%              | 260            | 288            | No          |
 | [_bnkfPatchInst](src/n64/libultra/drafts/audio/bnkfpatchinst.c)                       | `0x80080020` | 74.32%              | 236            | 244            | No          |
-| [ReadCompressedSequenceTrackByte](src/n64/libultra/drafts/audio/cseqnext.c)           | `0x800804a0` | 99.59%              | 196            | 196            | No          |
+| [ReadCompressedSequenceTrackByte](src/n64/libultra/drafts/audio/cseqnext.c)           | `0x800804a0` | 100.00%             | 196            | 196            | Yes         |
 | [ReadCompressedSequenceVariableLengthValue](src/n64/libultra/drafts/audio/cseqnext.c) | `0x80080564` | 100.00%             | 88             | 88             | Yes         |
 | [alCSeqNew](src/n64/libultra/drafts/audio/cseqnext.c)                                 | `0x800808bc` | 100.00%             | 276            | 276            | Yes         |
-| [alCSeqNextEvent](src/n64/libultra/drafts/audio/cseqnext.c)                           | `0x800805c4` | 93.55%              | 760            | 752            | No          |
+| [alCSeqNextEvent](src/n64/libultra/drafts/audio/cseqnext.c)                           | `0x800805c4` | 97.34%              | 760            | 752            | No          |
 | [HandleCompressedSequenceMidiMessage](src/n64/libultra/drafts/audio/cspmidimsg.c)     | `0x800815dc` | 94.39%              | 2088           | 2072           | No          |
 | [HandleCompressedSequencePlayerEvents](src/n64/libultra/drafts/audio/cspmidimsg.c)    | `0x80081e0c` | 98.66%              | 1556           | 1556           | No          |
 | [HandleCompressedSequenceTempoEvent](src/n64/libultra/drafts/audio/cspmidimsg.c)      | `0x8008140c` | 100.00%             | 464            | 464            | Yes         |

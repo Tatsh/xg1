@@ -6,15 +6,16 @@ static u32 ReadCompressedSequenceTrackByte(ALCSeq *sequence, s32 track) {
     u32 distanceLow;
     s32 distance;
     u32 count;
+    const u32 marker = AL_CSEQ_BACK_REFERENCE;
 
     if (sequence->backReferenceBytesRemaining[track]) {
         value = *sequence->backReferenceCursors[track]++;
         sequence->backReferenceBytesRemaining[track]--;
     } else {
         value = *sequence->trackCursors[track]++;
-        if (value == AL_CSEQ_BACK_REFERENCE) {
+        if (marker == value) {
             distanceHigh = *sequence->trackCursors[track]++;
-            if (distanceHigh != AL_CSEQ_BACK_REFERENCE) {
+            if (marker != distanceHigh) {
                 distanceLow = *sequence->trackCursors[track]++;
                 count = *sequence->trackCursors[track]++;
                 distance = (distanceHigh << 8) + distanceLow;
@@ -50,13 +51,11 @@ void alCSeqNextEvent(ALCSeq *sequence, ALAudioEvent *event) {
     u32 delta;
     s32 nextTrack;
     u32 previousDelta;
-    u32 byte;
+    u32 value;
     u8 status;
     u8 type;
     u8 *cursor;
     s32 currentCount;
-    s32 initialCount;
-    s32 distance;
 
     delta = (u32)-1;
     previousDelta = sequence->lastDeltaTicks;
@@ -71,12 +70,12 @@ void alCSeqNextEvent(ALCSeq *sequence, ALAudioEvent *event) {
             }
         }
     }
-    byte = ReadCompressedSequenceTrackByte(sequence, nextTrack);
-    status = byte;
-    if (byte == AL_CSEQ_META) {
-        byte = ReadCompressedSequenceTrackByte(sequence, nextTrack);
-        type = byte;
-        if (byte == AL_CSEQ_TEMPO) {
+    value = ReadCompressedSequenceTrackByte(sequence, nextTrack);
+    status = value;
+    if (value == AL_CSEQ_META) {
+        value = ReadCompressedSequenceTrackByte(sequence, nextTrack);
+        type = value;
+        if (value == AL_CSEQ_TEMPO) {
             event->type = AL_TEMPO_EVT;
             event->payload.tempoEvent.status = status;
             event->payload.tempoEvent.type = type;
@@ -87,48 +86,51 @@ void alCSeqNextEvent(ALCSeq *sequence, ALAudioEvent *event) {
             event->payload.tempoEvent.tempoLow =
                 ReadCompressedSequenceTrackByte(sequence, nextTrack);
             sequence->runningStatus[nextTrack] = 0;
-        } else if (byte == AL_CSEQ_TRACK_END) {
+        } else if (value == AL_CSEQ_TRACK_END) {
             sequence->activeTrackMask ^= 1 << nextTrack;
             if (sequence->activeTrackMask) {
                 event->type = AL_TRACK_END;
             } else {
                 event->type = AL_SEQ_END_EVT;
             }
-        } else if (byte == AL_CSEQ_LOOP_START) {
+        } else if (value == AL_CSEQ_LOOP_START) {
             ReadCompressedSequenceTrackByte(sequence, nextTrack);
             ReadCompressedSequenceTrackByte(sequence, nextTrack);
             sequence->runningStatus[nextTrack] = 0;
             event->type = AL_CSP_LOOPSTART;
-        } else if (byte == AL_CSEQ_LOOP_END) {
+        } else if (value == AL_CSEQ_LOOP_END) {
             cursor = sequence->trackCursors[nextTrack];
             currentCount = cursor[1];
-            initialCount = *cursor++;
+            value = *cursor++;
             if (currentCount == 0) {
-                *cursor = initialCount;
+                *cursor = value;
                 sequence->trackCursors[nextTrack] = cursor + AL_CSEQ_LOOP_TAIL_BYTES;
             } else {
                 if (currentCount != AL_CSEQ_LOOP_FOREVER) {
                     *cursor = currentCount - 1;
                 }
-                distance = (cursor[1] << 24) + (cursor[2] << 16) + (cursor[3] << 8) + cursor[4];
+                value = cursor[1] << 24;
+                value += cursor[2] << 16;
+                value += cursor[3] << 8;
+                value += cursor[4];
                 cursor += AL_CSEQ_LOOP_TAIL_BYTES;
-                sequence->trackCursors[nextTrack] = cursor - distance;
+                sequence->trackCursors[nextTrack] = cursor - value;
             }
             sequence->runningStatus[nextTrack] = 0;
             event->type = AL_CSP_LOOPEND;
         }
     } else {
         event->type = AL_SEQ_MIDI_EVT;
-        if (byte & AL_CSEQ_CONTINUATION) {
+        if (value & AL_CSEQ_CONTINUATION) {
             event->payload.midiEvent.status = status;
             event->payload.midiEvent.data1 = ReadCompressedSequenceTrackByte(sequence, nextTrack);
             sequence->runningStatus[nextTrack] = status;
         } else {
             event->payload.midiEvent.status = sequence->runningStatus[nextTrack];
-            event->payload.midiEvent.data1 = byte;
+            event->payload.midiEvent.data1 = value;
         }
-        byte = event->payload.midiEvent.status & AL_MIDI_StatusMask;
-        if (byte != AL_MIDI_ProgramChange && byte != AL_MIDI_ChannelPressure) {
+        value = event->payload.midiEvent.status & AL_MIDI_StatusMask;
+        if (value != AL_MIDI_ProgramChange && value != AL_MIDI_ChannelPressure) {
             event->payload.midiEvent.data2 = ReadCompressedSequenceTrackByte(sequence, nextTrack);
             if ((event->payload.midiEvent.status & AL_MIDI_StatusMask) == AL_MIDI_NoteOn) {
                 event->payload.midiEvent.durationTicks =
