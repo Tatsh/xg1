@@ -56,9 +56,6 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
     s32 i;
     s32 green;
     s32 blue;
-    s32 drawFlare;
-    s32 drawReflection;
-    s32 colorIndex;
     s32 textureFrame;
     s32 glowPointIndex;
 
@@ -357,6 +354,7 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
         }
         case 0:
         case 30: {
+            s32 drawReflection;
             f32 scale;
 
             controller->renderable.position[0] += racer->chassisEndpoints[1][0];
@@ -626,6 +624,8 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             break;
         }
         case 4: {
+            s32 twinAlpha;
+            s32 drawFlare;
             f32 scale;
 
             controller->renderable.position[0] += racer->position[0];
@@ -716,15 +716,15 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                               0,
                               0,
                               COMBINED);
-            alpha = InterpolateIntegersFixed12(0, 255, controller->transitionWeight >> 3);
+            twinAlpha = InterpolateIntegersFixed12(0, 255, controller->transitionWeight >> 3);
             if (controller->phase != 1 && controller->phase != 5) {
-                alpha = 255;
+                twinAlpha = 255;
                 gDPSetRenderMode(cursor++,
                                  GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA),
                                  AA_EN | Z_CMP | Z_UPD | IM_RD | ALPHA_CVG_SEL |
                                      GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM));
             }
-            gDPSetPrimColor(cursor++, 0, 0, 255, 255, 255, alpha);
+            gDPSetPrimColor(cursor++, 0, 0, 255, 255, 255, twinAlpha);
             gSPDisplayList(cursor++, g_adWeaponTwinBody);
             drawFlare = 1;
             PackFloatMatrixToRspFixed(controller->matrices[1],
@@ -875,6 +875,8 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 }
                 break;
             case 6: {
+                s32 burstIndex;
+                s32 colorIndex;
                 f32 burstScale;
 
                 gDPSetCombineLERP(g_pAlternateDisplayListCursor++,
@@ -909,7 +911,7 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                     rotation, controller->effect.beam.lengthScale[0], burstScale, burstScale);
                 BuildScaleMatrix4x4(
                     orientation, controller->effect.beam.lengthScale[1], burstScale, burstScale);
-                for (i = 0; i < 5; ++i) {
+                for (burstIndex = 0; burstIndex < 5; ++burstIndex) {
                     colorIndex = (s16)GenerateBoundedGameRandom(4);
                     gDPSetPrimColor(g_pAlternateDisplayListCursor++,
                                     0,
@@ -927,14 +929,14 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                     gSPMatrix(g_pAlternateDisplayListCursor++,
                               &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
                               G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
-                    gSPDisplayList(g_pAlternateDisplayListCursor++, burstModels[i]);
+                    gSPDisplayList(g_pAlternateDisplayListCursor++, burstModels[burstIndex]);
                     MultiplyMatrices4x4AliasSafe(localMatrix, controller->matrices[4], worldMatrix);
                     PackFloatMatrixToRspFixed(
                         worldMatrix, &(g_pSceneMatrixBuffer)[g_nSceneMatrixCount][bufferIndex]);
                     gSPMatrix(g_pAlternateDisplayListCursor++,
                               &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
                               G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
-                    gSPDisplayList(g_pAlternateDisplayListCursor++, burstModels[i]);
+                    gSPDisplayList(g_pAlternateDisplayListCursor++, burstModels[burstIndex]);
                 }
                 if ((f64)controller->effect.beam.impactFlashState[0] ==
                         g_dWeaponImpactFlashActive ||
@@ -1078,6 +1080,7 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
         case 24:
         case 25: {
             f32 scale;
+            f32 gravityOffset;
 
             controller->renderable.position[0] += racer->chassisEndpoints[1][0];
             controller->renderable.position[1] += racer->chassisEndpoints[1][1];
@@ -1212,12 +1215,13 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                                g_pAlternateDisplayListCursor :
                                cursor;
             gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
+            gravityOffset = g_flWeaponLauncherGlowGravityOffset;
             aimX = racer->weaponAimDirection[0] * g_flWeaponLauncherGlowAimOffset -
-                   racer->gravity.acceleration[0] * g_flWeaponLauncherGlowGravityOffset;
+                   racer->gravity.acceleration[0] * gravityOffset;
             aimY = racer->weaponAimDirection[1] * g_flWeaponLauncherGlowAimOffset -
-                   racer->gravity.acceleration[1] * g_flWeaponLauncherGlowGravityOffset;
+                   racer->gravity.acceleration[1] * gravityOffset;
             aimZ = racer->weaponAimDirection[2] * g_flWeaponLauncherGlowAimOffset -
-                   racer->gravity.acceleration[2] * g_flWeaponLauncherGlowGravityOffset;
+                   racer->gravity.acceleration[2] * gravityOffset;
             scale = g_flWeaponLauncherGlowScale;
             BuildScaleMatrix4x4(rotation, scale, scale, 1);
             BuildDirectionUpOrientationMatrixF(
