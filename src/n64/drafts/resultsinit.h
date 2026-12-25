@@ -108,7 +108,9 @@ RaceProgressionStageCandidate *GetRaceModeConfigurationTable(u32 mode);
 s32 HasRemainingRaceProgression(void);
 
 /**
- * @stub
+ * Rank the finishers, apply progression rewards and initialise the results menu.
+ * @param context Menu context passed to the selection callbacks.
+ * @pre The race records and entrant profiles describe the completed race.
  * @ghidraAddress USA: 0x800e87bc
  */
 void InitializePostRaceResultsScreen(void *context);

@@ -1809,6 +1809,9 @@
   "src/n64/resultscascade.c": {
     "UpdateResultsRowFlipCascade": "0x800ea054"
   },
+  "src/n64/resultsinit.c": {
+    "InitializePostRaceResultsScreen": "0x800e87bc"
+  },
   "src/n64/resultsupdate.c": {
     "UpdatePostRaceResultsScreen": "0x800ea33c"
   },

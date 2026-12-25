@@ -884,11 +884,6 @@
     "function": "DrawAnimatedResultsCell",
     "rodata_address": "0x8009e6f0"
   },
-  "src/n64/drafts/resultsinit.c": {
-    "address": "0x800e87bc",
-    "function": "InitializePostRaceResultsScreen",
-    "rodata_address": "0x8009e6a8"
-  },
   "src/n64/drafts/resultsmodel.c": {
     "address": "0x800eb970",
     "function": "RenderRotatingResultsModelPreview",

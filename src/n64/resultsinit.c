@@ -11,8 +11,10 @@ void InitializePostRaceResultsScreen(void *context) {
     s32 index;
     s32 place;
     s32 comparison;
+    s32 lap;
     s32 sorted;
     s32 cheatCount;
+
     s32 spacing;
     s32 music;
 
@@ -53,16 +55,16 @@ void InitializePostRaceResultsScreen(void *context) {
         if (g_pPostRaceResults[index].finishTicks > 35999) {
             g_pPostRaceResults[index].finishTicks = 35999;
         }
-        for (comparison = 0; comparison < 3; comparison++) {
-            if (g_pPostRaceResults[index].racer->lapTicks[comparison] > 35999) {
-                g_pPostRaceResults[index].racer->lapTicks[comparison] = 35999;
+        for (lap = 0; lap < 3; lap++) {
+            if (g_pPostRaceResults[index].racer->lapTicks[lap] > 35999) {
+                g_pPostRaceResults[index].racer->lapTicks[lap] = 35999;
             }
         }
         g_pPostRaceResults[index].gapTicks =
             g_pPostRaceResults[index].finishTicks - g_pPostRaceResults[0].finishTicks;
         g_adRankedPostRaceResults[index] = &g_pPostRaceResults[index];
     }
-    switch (g_sPhysicsRaceConfiguration.mode) {
+    switch (g_sLiveGameSave.selectedRaceMode) {
     case 6:
     case 7:
     case 8:
@@ -105,23 +107,21 @@ void InitializePostRaceResultsScreen(void *context) {
                 } else if (second->profile->points < first->profile->points) {
                     comparison = -1;
                 } else {
-                    comparison = 0;
                     for (place = 0; place < 8; place++) {
                         if (first->profile->finishPlaceCounts[place] <
                             second->profile->finishPlaceCounts[place]) {
                             comparison = 1;
-                            break;
+                            goto compared;
                         }
                         if (second->profile->finishPlaceCounts[place] <
                             first->profile->finishPlaceCounts[place]) {
                             comparison = -1;
-                            break;
+                            goto compared;
                         }
                     }
-                    if (!comparison) {
-                        comparison = second->initialPlace < first->initialPlace ? 1 : -1;
-                    }
+                    comparison = first->initialPlace <= second->initialPlace ? -1 : 1;
                 }
+            compared:
                 if (comparison > 0) {
                     pointer = g_adRankedPostRaceResults[index];
                     g_adRankedPostRaceResults[index] = g_adRankedPostRaceResults[index + 1];
@@ -130,9 +130,10 @@ void InitializePostRaceResultsScreen(void *context) {
                 }
             }
         } while (!sorted);
-        stages = GetRaceModeConfigurationTable(g_sPhysicsRaceConfiguration.mode);
-        if (stages[g_nRaceProgressionStageIndex + 1].trackIndex >= 0) {
-            g_nPostRaceTargetPoints = stages[g_nRaceProgressionStageIndex].targetPoints;
+        stages = GetRaceModeConfigurationTable(g_sLiveGameSave.selectedRaceMode);
+        stages += g_nRaceProgressionStageIndex;
+        if (stages[1].trackIndex >= 0) {
+            g_nPostRaceTargetPoints = stages[0].targetPoints;
             g_nPostRaceCanContinue = 0;
             for (index = 0; index < g_nPostRaceResultCount; index++) {
                 if (g_pPostRaceResults[index].profile->humanControlled) {
@@ -156,60 +157,64 @@ void InitializePostRaceResultsScreen(void *context) {
                     if (g_adRankedPostRaceResults[index]->profile->vehicleIndex >= 8) {
                         g_nPostRaceUnlockTextId = 204;
                         g_nPostRaceUnlockKind = 4;
-                        for (cheatCount = 0; g_adCheatCodeNames[cheatCount]; cheatCount++) {
+                        cheatCount = 0;
+                        while (g_adCheatCodeNames[cheatCount]) {
+                            cheatCount++;
                         }
                         g_nPostRaceUnlockItem =
                             g_nMenuWorkerFrameCounter %
-                                (g_adRaceProgressionUnlocks.secretRacerLevel >= 3 ?
-                                     cheatCount - 6 :
-                                     cheatCount - 8) +
+                                (g_sLiveGameSave.unlocks.secretRacerLevel >= 3 ? cheatCount - 6 :
+                                                                                 cheatCount - 8) +
                             2;
                     } else {
-                        if (g_sPhysicsRaceConfiguration.mode == 6) {
-                            g_adRaceProgressionUnlocks.secondSeriesUnlocked = 1;
+                        if (g_sLiveGameSave.selectedRaceMode == 6) {
+                            g_sLiveGameSave.unlocks.secondSeriesUnlocked = 1;
                             g_nPostRaceUnlockTextId = 198;
                             g_nPostRaceUnlockKind = 4;
                             g_nPostRaceUnlockItem = 0;
-                        } else if (g_sPhysicsRaceConfiguration.mode == 7) {
-                            g_adRaceProgressionUnlocks.thirdSeriesUnlocked = 1;
+                        } else if (g_sLiveGameSave.selectedRaceMode == 7) {
+                            g_sLiveGameSave.unlocks.thirdSeriesUnlocked = 1;
                             g_nPostRaceUnlockTextId = 201;
                             g_nPostRaceUnlockKind = 4;
                             g_nPostRaceUnlockItem = 1;
-                        } else if (g_sPhysicsRaceConfiguration.mode == 8) {
-                            if (!g_adRaceProgressionUnlocks.secretRacerUnlocked) {
-                                g_adRaceProgressionUnlocks.secretRacerUnlocked = 1;
+                        } else if (g_sLiveGameSave.selectedRaceMode == 8) {
+                            if (!g_sLiveGameSave.unlocks.secretRacerUnlocked) {
+                                g_sLiveGameSave.unlocks.secretRacerUnlocked = 1;
                                 g_nPostRaceUnlockKind = 1;
                             }
-                            if (g_nRaceDifficulty >= 2) {
+                            if (g_sLiveGameSave.difficulty >= 2) {
                                 if (index == 0) {
                                     if (g_adRankedPostRaceResults[0]
                                             ->profile->finishPlaceCounts[0] >= 12) {
-                                        if (g_adRaceProgressionUnlocks.secretRacerLevel < 3) {
-                                            g_adRaceProgressionUnlocks.secretRacerLevel = 3;
+                                        if (g_sLiveGameSave.unlocks.secretRacerLevel < 3) {
+                                            g_sLiveGameSave.unlocks.secretRacerLevel = 3;
                                             g_nPostRaceUnlockKind = 3;
                                         }
-                                    } else if (g_adRaceProgressionUnlocks.secretRacerLevel < 3) {
-                                        if (g_adRaceProgressionUnlocks.secretRacerLevel < 2) {
-                                            g_adRaceProgressionUnlocks.secretRacerLevel = 2;
+                                    } else if (g_sLiveGameSave.unlocks.secretRacerLevel < 3) {
+                                        if (g_sLiveGameSave.unlocks.secretRacerLevel < 2) {
+                                            g_sLiveGameSave.unlocks.secretRacerLevel = 2;
                                             g_nPostRaceUnlockKind = 2;
                                         }
                                         g_nPostRaceUnlockTextId = 200;
                                     }
                                 }
                             } else {
-                                if (g_adRaceProgressionUnlocks.secretRacerLevel <
-                                    g_nRaceDifficulty) {
-                                    g_adRaceProgressionUnlocks.secretRacerLevel = g_nRaceDifficulty;
-                                }
+                                g_sLiveGameSave.unlocks.secretRacerLevel =
+                                    g_sLiveGameSave.unlocks.secretRacerLevel >=
+                                            g_sLiveGameSave.difficulty ?
+                                        g_sLiveGameSave.unlocks.secretRacerLevel :
+                                        g_sLiveGameSave.difficulty;
                                 g_nPostRaceUnlockTextId = 199;
                             }
                             if (!g_nPostRaceUnlockKind) {
                                 g_nPostRaceUnlockKind = 4;
-                                for (cheatCount = 0; g_adCheatCodeNames[cheatCount]; cheatCount++) {
+                                cheatCount = 0;
+                                while (g_adCheatCodeNames[cheatCount]) {
+                                    cheatCount++;
                                 }
                                 g_nPostRaceUnlockItem =
                                     g_nMenuWorkerFrameCounter %
-                                        (g_adRaceProgressionUnlocks.secretRacerLevel >= 3 ?
+                                        (g_sLiveGameSave.unlocks.secretRacerLevel >= 3 ?
                                              cheatCount - 6 :
                                              cheatCount - 8) +
                                     2;
@@ -325,6 +330,7 @@ void InitializePostRaceResultsScreen(void *context) {
         break;
     case 2:
         g_pPostRaceResults[0].racerIndex = 0;
+        g_pPostRaceResults[0].profile = g_adActiveRaceEntrantProfiles[0];
         g_nPostRaceResultCount = 1;
         g_pPostRaceResults[0].racer = &g_adRacerPhysicsStates[0];
         g_pPostRaceResults[0].finishTicks = 0;
@@ -332,10 +338,9 @@ void InitializePostRaceResultsScreen(void *context) {
         g_pPostRaceResults[0].initialPlace = 0;
         g_pPostRaceResults[0].highlightedLapIndex = -1;
         g_pPostRaceResults[0].awardedPoints = 0;
-        g_pPostRaceResults[0].profile = g_adActiveRaceEntrantProfiles[0];
         InsertRaceHighScoreAndPromptName();
-        g_nPostRaceMaxRowStyle = 0;
         g_nPostRacePasswordVisible = 0;
+        g_nPostRaceMaxRowStyle = 0;
         break;
     case 1:
         UpdatePostRaceLapRecords(1);
@@ -353,10 +358,10 @@ void InitializePostRaceResultsScreen(void *context) {
                            g_pPostRaceResults[index].racer->score) {
                     comparison = -1;
                 } else {
-                    comparison = g_pPostRaceResults[index + 1].initialPlace <
-                                         g_pPostRaceResults[index].initialPlace ?
-                                     1 :
-                                     -1;
+                    comparison = g_pPostRaceResults[index].initialPlace <=
+                                         g_pPostRaceResults[index + 1].initialPlace ?
+                                     -1 :
+                                     1;
                 }
                 if (comparison > 0) {
                     temporary = g_pPostRaceResults[index];
@@ -453,9 +458,9 @@ void InitializePostRaceResultsScreen(void *context) {
     if (g_nPostRaceCanContinue) {
         g_adPostRaceResultsMenuEntries[0].flags &= ~(MENU_ENTRY_DISABLED | MENU_ENTRY_HIDDEN);
         g_adPostRaceResultsMenuEntries[1].flags &= ~MENU_ENTRY_HIDDEN;
-        if ((u32)g_sPhysicsRaceConfiguration.mode < 2 ||
-            (u32)(g_sPhysicsRaceConfiguration.mode - 2) < 2 ||
-            (u32)(g_sPhysicsRaceConfiguration.mode - 4) < 2) {
+        if ((u32)g_sLiveGameSave.selectedRaceMode < 2 ||
+            (u32)(g_sLiveGameSave.selectedRaceMode - 2) < 2 ||
+            (u32)(g_sLiveGameSave.selectedRaceMode - 4) < 2) {
             g_adPostRaceResultsMenuEntries[2].flags &= ~(MENU_ENTRY_DISABLED | MENU_ENTRY_HIDDEN);
         } else {
             g_adPostRaceResultsMenuEntries[2].flags |= MENU_ENTRY_DISABLED | MENU_ENTRY_HIDDEN;
@@ -469,19 +474,19 @@ void InitializePostRaceResultsScreen(void *context) {
     }
     LoadMenuSceneAnimation(POST_RACE_SCENE_RESOURCE);
     if (g_nPostRaceCanContinue) {
-        switch (g_sPhysicsRaceConfiguration.mode) {
+        switch ((u32)g_sLiveGameSave.selectedRaceMode) {
         case 6:
             g_nPostRaceTournamentSavePending = 0;
-            g_nPostRacePendingSaveRequest = g_nPostRaceSessionSavePending =
+            g_nPostRaceSessionSavePending = g_nPostRacePendingSaveRequest =
                 g_nRaceProgressionStageIndex == 1;
             break;
         case 7:
             g_nPostRaceTournamentSavePending = 0;
-            g_nPostRacePendingSaveRequest = g_nPostRaceSessionSavePending =
+            g_nPostRaceSessionSavePending = g_nPostRacePendingSaveRequest =
                 g_nRaceProgressionStageIndex == 3;
             break;
         case 8:
-            g_nPostRacePendingSaveRequest = g_nPostRaceSessionSavePending =
+            g_nPostRaceSessionSavePending = g_nPostRacePendingSaveRequest =
                 g_nRaceProgressionStageIndex == 2 || g_nRaceProgressionStageIndex == 5 ||
                 g_nRaceProgressionStageIndex == 8;
             g_nPostRaceTournamentSavePending = 0;
@@ -503,7 +508,7 @@ void InitializePostRaceResultsScreen(void *context) {
         g_nPostRacePendingSaveRequest = 0;
     }
     g_nPostRaceProgressSavePending =
-        g_nPostRaceProgressionResult > 0 && g_sPhysicsRaceConfiguration.mode != 9;
+        g_nPostRaceProgressionResult > 0 && g_sLiveGameSave.selectedRaceMode != 9;
     for (index = 0; index < CONTROLLER_PORT_COUNT; index++) {
         g_anPostRaceRumblePakPresent[index] =
             g_anControllerAccessoryTypes[index] == CONTROLLER_RUMBLE_PAK_READY;
@@ -543,9 +548,12 @@ void InitializePostRaceResultsScreen(void *context) {
     }
     if (g_nPostRaceProgressionPortrait >= 0 && g_nPostRaceProgressionResult > 0) {
         music = 14;
-    } else if (g_sPhysicsRaceConfiguration.mode == 9 &&
-               g_nTournamentStageIndex >= g_nTournamentEntrantCount - 2) {
-        music = 14;
+    } else if (g_sLiveGameSave.selectedRaceMode == 9) {
+        if (g_nTournamentStageIndex >= g_nTournamentEntrantCount - 2) {
+            music = 14;
+        } else {
+            music = 13;
+        }
     } else {
         music = 13;
     }

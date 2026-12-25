@@ -275,6 +275,7 @@ xg1_add_sn64_sources(xg1_n64
   pakscan.c
   layeredimage.c
   resultsborder.c
+  resultsinit.c
   cheatlabel.c
   elapsedlaptime.c
   scoredigits.c
