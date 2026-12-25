@@ -296,7 +296,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   racerreset.c
   racertrianglecreate.c
   racerreposition.c
-  racehud.c
   radialflash.c
   racecountdown.c
   raceviewport.c

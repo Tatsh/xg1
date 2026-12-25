@@ -185,6 +185,12 @@
       "size": 36
     }
   },
+  "src/n64/racehud.c": {
+    ".rdata": {
+      "address": "0x8004c480",
+      "size": 28
+    }
+  },
   "src/n64/racemodeselectioninit.c": {
     ".rdata": {
       "address": "0x8009e1a8",

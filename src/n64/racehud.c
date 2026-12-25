@@ -1,21 +1,32 @@
-#include "racehud.h"
+#include "n64/drafts/racehud.h"
+
+enum { HUD_WIDTH = 320, HUD_HEIGHT = 240 };
+
+static __inline__ void DrawHudDivider(s32 left, s32 top, s32 right, s32 bottom) {
+    gDPPipeSync(g_pGraphicsCommandWriteCursor++);
+    gDPSetCycleType(g_pGraphicsCommandWriteCursor++, G_CYC_FILL);
+    gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
+    gDPPipeSync(g_pGraphicsCommandWriteCursor++);
+    gDPSetFillColor(g_pGraphicsCommandWriteCursor++, HUD_DIVIDER_BLACK_RGBA16);
+    gDPFillRectangle(g_pGraphicsCommandWriteCursor++, left, top, right, bottom);
+}
+
+static __inline__ void FinishGridHud(void) {
+    g_pSceneMatrixBuffer = g_pSceneMatrixBufferBase;
+    g_nSceneMatrixCount = g_nSavedSceneMatrixCount;
+    DrawRaceStartCountdown(HUD_WIDTH / 2, HUD_HEIGHT / 2);
+}
 
 void RenderRaceHudForViewportLayout(void) {
     s32 racerIndex;
-    f32 scale;
 
     g_dwRaceHudRenderFrameCounter++;
     for (racerIndex = 0; racerIndex < g_nCollisionRacerLimit; racerIndex++) {
+        RacerPhysicsStateCandidate *racer = &g_adRacerPhysicsStates[racerIndex];
+        f32 *position = racer->chassisEndpoints[1];
         InterpolateTrackAmbientColorAtPosition(
-            &g_adRacerPhysicsStates[racerIndex].lighting,
-            g_adRacerPhysicsStates[racerIndex].chassisEndpoints[1][0],
-            g_adRacerPhysicsStates[racerIndex].chassisEndpoints[1][1],
-            g_adRacerPhysicsStates[racerIndex].chassisEndpoints[1][2],
-            &g_adRacerPhysicsStates[racerIndex]);
-        SelectStrongestLocalPointLights(&g_adRacerPhysicsStates[racerIndex].lighting,
-                                        g_adRacerPhysicsStates[racerIndex].chassisEndpoints[1][0],
-                                        g_adRacerPhysicsStates[racerIndex].chassisEndpoints[1][1],
-                                        g_adRacerPhysicsStates[racerIndex].chassisEndpoints[1][2]);
+            &racer->lighting, position[0], position[1], position[2], racer);
+        SelectStrongestLocalPointLights(&racer->lighting, position[0], position[1], position[2]);
     }
     switch (g_nSplitScreenLayout) {
     case RACE_VIEWPORT_SINGLE:
@@ -32,8 +43,10 @@ void RenderRaceHudForViewportLayout(void) {
                                   &g_adRaceViewportRectangles[0],
                                   &g_adRaceViewportCameras[0],
                                   1.0f);
-        goto countdown;
-    case RACE_VIEWPORT_TWO_HORIZONTAL:
+        DrawRaceStartCountdown(HUD_WIDTH / 2, HUD_HEIGHT / 2);
+        break;
+    case RACE_VIEWPORT_TWO_HORIZONTAL: {
+        f32 wideScale;
         g_nHudViewportIndex = 0;
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adHudWideUpperSetup);
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
@@ -42,20 +55,20 @@ void RenderRaceHudForViewportLayout(void) {
         } else {
             RenderRaceSceneViewport(0, 1.0f, 0, 40.0f, 1);
         }
-        scale = g_flHudWideSplitScale;
         gSPViewport(g_pGraphicsCommandWriteCursor++, &g_sRaceHudFullViewport);
+        wideScale = g_flHudWideSplitScale;
         RenderWideSplitRaceHud(&g_adRacerPhysicsStates[0],
                                &g_adRaceViewportRectangles[0],
                                &g_adRaceViewportCameras[0],
-                               scale,
+                               wideScale,
                                -2);
         g_nHudViewportIndex++;
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adHudWideLowerSetup);
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
         if (!g_nFinishDetectionDisabled) {
-            RenderRaceSceneViewport(1, scale, 1, 60.0f, 1);
+            RenderRaceSceneViewport(1, wideScale, 1, 60.0f, 1);
         } else {
-            RenderRaceSceneViewport(1, scale, 1, 40.0f, 1);
+            RenderRaceSceneViewport(1, wideScale, 1, 40.0f, 1);
         }
         gSPViewport(g_pGraphicsCommandWriteCursor++, &g_sRaceHudFullViewport);
         RenderWideSplitRaceHud(&g_adRacerPhysicsStates[1],
@@ -65,14 +78,12 @@ void RenderRaceHudForViewportLayout(void) {
                                -12);
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adHudFullViewportSetup);
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-        gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-        gDPSetCycleType(g_pGraphicsCommandWriteCursor++, G_CYC_FILL);
-        gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-        gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-        gDPSetFillColor(g_pGraphicsCommandWriteCursor++, HUD_DIVIDER_BLACK_RGBA16);
-        gDPFillRectangle(g_pGraphicsCommandWriteCursor++, 0, 119, 320, 120);
-        goto countdown;
-    case RACE_VIEWPORT_TWO_VERTICAL:
+        DrawHudDivider(0, HUD_HEIGHT / 2 - 1, HUD_WIDTH, HUD_HEIGHT / 2);
+        DrawRaceStartCountdown(HUD_WIDTH / 2, HUD_HEIGHT / 2);
+        break;
+    }
+    case RACE_VIEWPORT_TWO_VERTICAL: {
+        f32 tallScale;
         g_nHudViewportIndex = 0;
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adHudTallLeftSetup);
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
@@ -81,20 +92,20 @@ void RenderRaceHudForViewportLayout(void) {
         } else {
             RenderRaceSceneViewport(0, 1.0f, 0, 40.0f, 2);
         }
-        scale = g_flHudTallSplitScale;
         gSPViewport(g_pGraphicsCommandWriteCursor++, &g_sRaceHudFullViewport);
+        tallScale = g_flHudTallSplitScale;
         RenderTallSplitRaceHud(&g_adRacerPhysicsStates[0],
                                &g_adRaceViewportRectangles[0],
                                &g_adRaceViewportCameras[0],
-                               scale,
+                               tallScale,
                                -10);
         g_nHudViewportIndex++;
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adHudTallRightSetup);
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
         if (!g_nFinishDetectionDisabled) {
-            RenderRaceSceneViewport(1, scale, 1, 60.0f, 2);
+            RenderRaceSceneViewport(1, tallScale, 1, 60.0f, 2);
         } else {
-            RenderRaceSceneViewport(1, scale, 1, 40.0f, 2);
+            RenderRaceSceneViewport(1, tallScale, 1, 40.0f, 2);
         }
         gSPViewport(g_pGraphicsCommandWriteCursor++, &g_sRaceHudFullViewport);
         if (g_sPhysicsRaceConfiguration.mode != 12) {
@@ -106,13 +117,10 @@ void RenderRaceHudForViewportLayout(void) {
         }
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adHudFullViewportSetup);
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-        gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-        gDPSetCycleType(g_pGraphicsCommandWriteCursor++, G_CYC_FILL);
-        gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-        gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-        gDPSetFillColor(g_pGraphicsCommandWriteCursor++, HUD_DIVIDER_BLACK_RGBA16);
-        gDPFillRectangle(g_pGraphicsCommandWriteCursor++, 159, 0, 160, 240);
-        goto countdown;
+        DrawHudDivider(HUD_WIDTH / 2 - 1, 0, HUD_WIDTH / 2, HUD_HEIGHT);
+        DrawRaceStartCountdown(HUD_WIDTH / 2, HUD_HEIGHT / 2);
+        break;
+    }
     case RACE_VIEWPORT_FOUR:
         g_nHudViewportIndex = 0;
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adHudUpperLeftSetup);
@@ -188,7 +196,8 @@ void RenderRaceHudForViewportLayout(void) {
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adHudFullViewportSetup);
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
         DrawFourViewportDividers();
-        goto restoreMatrices;
+        FinishGridHud();
+        break;
     case RACE_VIEWPORT_THREE_QUADRANTS:
         g_nHudViewportIndex = 0;
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adHudUpperLeftSetup);
@@ -247,7 +256,8 @@ void RenderRaceHudForViewportLayout(void) {
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adHudFullViewportSetup);
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
         MaskUnusedLowerRightViewport();
-        goto restoreMatrices;
+        FinishGridHud();
+        break;
     case RACE_VIEWPORT_THREE_TOP_WIDE:
         g_nHudViewportIndex = 0;
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adHudWideUpperSetup);
@@ -305,7 +315,8 @@ void RenderRaceHudForViewportLayout(void) {
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adHudFullViewportSetup);
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
         DrawHorizontalSplitAndLowerDivider();
-        goto restoreMatrices;
+        FinishGridHud();
+        break;
     case RACE_VIEWPORT_THREE_LEFT_TALL:
         g_nHudViewportIndex = 0;
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adHudTallLeftSetup);
@@ -361,16 +372,9 @@ void RenderRaceHudForViewportLayout(void) {
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adHudFullViewportSetup);
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
         DrawVerticalSplitAndRightDivider();
-        goto restoreMatrices;
-    default:
-        goto overlays;
+        FinishGridHud();
+        break;
     }
-restoreMatrices:
-    g_pSceneMatrixBuffer = g_pSceneMatrixBufferBase;
-    g_nSceneMatrixCount = g_nSavedSceneMatrixCount;
-countdown:
-    DrawRaceStartCountdown(160, 120);
-overlays:
     if (g_nPauseTransitionOpacity > 0) {
         DrawFadingRaceStatusPanel(160, 120, 1, g_sPhysicsRaceConfiguration.mode == 1);
     }

@@ -1672,6 +1672,9 @@
   "src/n64/racegraphicsbegin.c": {
     "BeginRaceGraphicsFrame": "0x8006da40"
   },
+  "src/n64/racehud.c": {
+    "RenderRaceHudForViewportLayout": "0x8006dc64"
+  },
   "src/n64/raceinterface.c": {
     "PrepareRaceInterfaceTextAndCheats": "0x8005bdd0"
   },

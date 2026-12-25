@@ -79,7 +79,7 @@ void DrawVerticalSplitAndRightDivider(void);
 enum { HUD_DIVIDER_BLACK_RGBA16 = 0x00010001 };
 
 /**
- * @stub
+ * Update racer lighting, render the active viewports and draw the HUD overlays.
  * @ghidraAddress USA: 0x8006dc64
  */
 void RenderRaceHudForViewportLayout(void);
