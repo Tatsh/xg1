@@ -44,7 +44,6 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                            g_adWeaponBurstFourthModel,
                            g_adWeaponBurstFifthModel};
     u8 burstColors[4][4] = {{255, 0, 155, 0}, {232, 0, 255, 0}, {0, 120, 255, 0}, {107, 0, 255, 0}};
-    f32 direction[3];
     f32 glowScale;
     f32 cullDistance;
     f32 lateralOffset;
@@ -99,9 +98,6 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
         aimZ = racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2];
         gSPSetLights7(cursor++, controller->lighting.lightSets[bufferIndex]);
         weaponType = controller->weaponType;
-        direction[0] = aimX;
-        direction[1] = aimY;
-        direction[2] = aimZ;
         configuration = controller->mountConfiguration;
         switch (weaponType) {
         case 5:
@@ -131,9 +127,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             controller->renderable.position[1] += racer->position[1];
             controller->renderable.position[2] += racer->position[2];
             BuildDirectionUpOrientationMatrixF(orientation,
-                                               direction[0],
-                                               direction[1],
-                                               direction[2],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
                                                controller->upVector[0],
                                                controller->upVector[1],
                                                controller->upVector[2]);
@@ -375,9 +371,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 controller->renderable.position[1] - camera->view.eyePosition[1],
                 controller->renderable.position[2] - camera->view.eyePosition[2]);
             BuildDirectionUpOrientationMatrixF(rotation,
-                                               direction[0],
-                                               direction[1],
-                                               direction[2],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
                                                controller->upVector[0],
                                                controller->upVector[1],
                                                controller->upVector[2]);
@@ -596,13 +592,13 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 glowPositions[1][0] -= racer->upVector[0] * g_flWeaponFlareUpOffset;
                 glowPositions[1][1] -= racer->upVector[1] * g_flWeaponFlareUpOffset;
                 glowPositions[1][2] -= racer->upVector[2] * g_flWeaponFlareUpOffset;
-                direction[0] = glowPositions[1][0] - camera->view.eyePosition[0];
-                direction[1] = glowPositions[1][1] - camera->view.eyePosition[1];
-                direction[2] = glowPositions[1][2] - camera->view.eyePosition[2];
-                NormalizeVectorComponentsOrZero(&direction[0], &direction[1], &direction[2]);
-                direction[0] *= g_flWeaponFlareViewOffset;
-                direction[1] *= g_flWeaponFlareViewOffset;
-                direction[2] *= g_flWeaponFlareViewOffset;
+                aimX = glowPositions[1][0] - camera->view.eyePosition[0];
+                aimY = glowPositions[1][1] - camera->view.eyePosition[1];
+                aimZ = glowPositions[1][2] - camera->view.eyePosition[2];
+                NormalizeVectorComponentsOrZero(&aimX, &aimY, &aimZ);
+                aimX *= g_flWeaponFlareViewOffset;
+                aimY *= g_flWeaponFlareViewOffset;
+                aimZ *= g_flWeaponFlareViewOffset;
                 scale = g_flWeaponFlareScale;
                 BuildScaleMatrix4x4(orientation, scale, scale, 1);
                 BuildZRotationMatrixDegrees(localMatrix, (s16)GenerateBoundedGameRandom(45));
@@ -611,9 +607,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 CopyMatrixWithAddedTranslation(
                     orientation,
                     worldMatrix,
-                    glowPositions[1][0] - camera->view.eyePosition[0] + direction[0],
-                    glowPositions[1][1] - camera->view.eyePosition[1] + direction[1],
-                    glowPositions[1][2] - camera->view.eyePosition[2] + direction[2]);
+                    glowPositions[1][0] - camera->view.eyePosition[0] + aimX,
+                    glowPositions[1][1] - camera->view.eyePosition[1] + aimY,
+                    glowPositions[1][2] - camera->view.eyePosition[2] + aimZ);
                 PackFloatMatrixToRspFixed(worldMatrix,
                                           &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
                 gSPMatrix(effectCursor++,
@@ -661,9 +657,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             MultiplyMatrices4x4AliasSafe(
                 controller->matrices[4], worldMatrix, controller->matrices[4]);
             BuildDirectionUpOrientationMatrixF(controller->matrices[2],
-                                               direction[0],
-                                               direction[1],
-                                               direction[2],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
                                                -racer->gravity.acceleration[0],
                                                -racer->gravity.acceleration[1],
                                                -racer->gravity.acceleration[2]);
@@ -1087,9 +1083,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             controller->renderable.position[1] += racer->chassisEndpoints[1][1];
             controller->renderable.position[2] += racer->chassisEndpoints[1][2];
             BuildDirectionUpOrientationMatrixF(rotation,
-                                               direction[0],
-                                               direction[1],
-                                               direction[2],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
                                                -racer->gravity.acceleration[0],
                                                -racer->gravity.acceleration[1],
                                                -racer->gravity.acceleration[2]);
@@ -1216,12 +1212,12 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                                g_pAlternateDisplayListCursor :
                                cursor;
             gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
-            direction[0] = racer->weaponAimDirection[0] * g_flWeaponLauncherGlowAimOffset -
-                           racer->gravity.acceleration[0] * g_flWeaponLauncherGlowGravityOffset;
-            direction[1] = racer->weaponAimDirection[1] * g_flWeaponLauncherGlowAimOffset -
-                           racer->gravity.acceleration[1] * g_flWeaponLauncherGlowGravityOffset;
-            direction[2] = racer->weaponAimDirection[2] * g_flWeaponLauncherGlowAimOffset -
-                           racer->gravity.acceleration[2] * g_flWeaponLauncherGlowGravityOffset;
+            aimX = racer->weaponAimDirection[0] * g_flWeaponLauncherGlowAimOffset -
+                   racer->gravity.acceleration[0] * g_flWeaponLauncherGlowGravityOffset;
+            aimY = racer->weaponAimDirection[1] * g_flWeaponLauncherGlowAimOffset -
+                   racer->gravity.acceleration[1] * g_flWeaponLauncherGlowGravityOffset;
+            aimZ = racer->weaponAimDirection[2] * g_flWeaponLauncherGlowAimOffset -
+                   racer->gravity.acceleration[2] * g_flWeaponLauncherGlowGravityOffset;
             scale = g_flWeaponLauncherGlowScale;
             BuildScaleMatrix4x4(rotation, scale, scale, 1);
             BuildDirectionUpOrientationMatrixF(
@@ -1236,9 +1232,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             CopyMatrixWithAddedTranslation(
                 orientation,
                 worldMatrix,
-                controller->renderable.position[0] - camera->view.eyePosition[0] + direction[0],
-                controller->renderable.position[1] - camera->view.eyePosition[1] + direction[1],
-                controller->renderable.position[2] - camera->view.eyePosition[2] + direction[2]);
+                controller->renderable.position[0] - camera->view.eyePosition[0] + aimX,
+                controller->renderable.position[1] - camera->view.eyePosition[1] + aimY,
+                controller->renderable.position[2] - camera->view.eyePosition[2] + aimZ);
             PackFloatMatrixToRspFixed(worldMatrix,
                                       &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
             gSPMatrix(effectCursor++,
@@ -1345,9 +1341,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             controller->renderable.position[1] += racer->chassisEndpoints[1][1];
             controller->renderable.position[2] += racer->chassisEndpoints[1][2];
             BuildDirectionUpOrientationMatrixF(controller->matrices[0],
-                                               direction[0],
-                                               direction[1],
-                                               direction[2],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
                                                controller->upVector[0],
                                                controller->upVector[1],
                                                controller->upVector[2]);
@@ -1522,9 +1518,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             scale = g_flWeaponHingedRootScale;
             BuildScaleMatrix4x4(rotation, scale, scale, scale);
             BuildDirectionUpOrientationMatrixF(orientation,
-                                               direction[0],
-                                               direction[1],
-                                               direction[2],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
                                                controller->upVector[0],
                                                controller->upVector[1],
                                                controller->upVector[2]);
@@ -1691,9 +1687,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             controller->renderable.position[1] += racer->position[1];
             controller->renderable.position[2] += racer->position[2];
             BuildDirectionUpOrientationMatrixF(controller->matrices[0],
-                                               direction[0],
-                                               direction[1],
-                                               direction[2],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
                                                controller->upVector[0],
                                                controller->upVector[1],
                                                controller->upVector[2]);
@@ -1787,9 +1783,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             controller->renderable.position[2] += racer->position[2];
             BuildZRotationMatrixDegrees(rotation, controller->baseHingeAngle);
             BuildDirectionUpOrientationMatrixF(orientation,
-                                               direction[0],
-                                               direction[1],
-                                               direction[2],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
                                                controller->upVector[0],
                                                controller->upVector[1],
                                                controller->upVector[2]);
@@ -1897,9 +1893,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             controller->renderable.position[1] += racer->chassisEndpoints[1][1];
             controller->renderable.position[2] += racer->chassisEndpoints[1][2];
             BuildDirectionUpOrientationMatrixF(rotation,
-                                               direction[0],
-                                               direction[1],
-                                               direction[2],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
                                                controller->upVector[0],
                                                controller->upVector[1],
                                                controller->upVector[2]);
@@ -2084,9 +2080,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             controller->renderable.position[1] += racer->position[1];
             controller->renderable.position[2] += racer->position[2];
             BuildDirectionUpOrientationMatrixF(controller->matrices[1],
-                                               direction[0],
-                                               direction[1],
-                                               direction[2],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
                                                controller->upVector[0],
                                                controller->upVector[1],
                                                controller->upVector[2]);
@@ -2186,9 +2182,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             controller->renderable.position[2] += racer->chassisEndpoints[1][2];
             BuildYRotationMatrixDegrees(rotation, controller->secondaryTipHingeAngle);
             BuildDirectionUpOrientationMatrixF(orientation,
-                                               direction[0],
-                                               direction[1],
-                                               direction[2],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
                                                controller->upVector[0],
                                                controller->upVector[1],
                                                controller->upVector[2]);
@@ -2393,9 +2389,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             controller->renderable.position[1] += racer->position[1];
             controller->renderable.position[2] += racer->position[2];
             BuildDirectionUpOrientationMatrixF(controller->matrices[0],
-                                               direction[0],
-                                               direction[1],
-                                               direction[2],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
                                                controller->upVector[0],
                                                controller->upVector[1],
                                                controller->upVector[2]);
@@ -2589,9 +2585,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             scale = g_flWeaponScaledArticulatedScale;
             BuildScaleMatrix4x4(rotation, scale, scale, scale);
             BuildDirectionUpOrientationMatrixF(controller->matrices[0],
-                                               direction[0],
-                                               direction[1],
-                                               direction[2],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
                                                controller->upVector[0],
                                                controller->upVector[1],
                                                controller->upVector[2]);
