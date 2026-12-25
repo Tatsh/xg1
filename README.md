@@ -266,18 +266,25 @@ on port 8089. A missing or inconsistent scan fails generation. Unmeasured routin
 zero verified bytes. The scripts under `.wiswa-ci/progress/` are versioned; generated logs and
 other scratch files remain ignored.
 
-## Legacy n64split
+## Cartridge split
 
-The pinned [n64split sources](https://github.com/queueRAM/sm64tools) build locally with Capstone
-4.0.2, libyaml 0.2.5, and pinned stb headers. A host C compiler, CMake, Make, and zlib
-development headers are required. Downloads, dependencies, and executables remain under
-`.wiswa-ci/`; source archives are checked against `.wiswa-ci/n64split.sha256` before extraction.
+Pass the original big-endian USA ROM to [n64split](https://github.com/queueRAM/sm64tools).
+The first run builds the pinned tool from SHA-256-verified archives. Install a C compiler, CMake,
+Make, curl, GNU tar, GNU coreutils, and zlib development headers before running the script.
 
 ```shell
-./.wiswa-ci/setup-n64split.sh
-.wiswa-ci/toolchains/bin/n64split -c .wiswa-ci/n64split/us.yaml -o .wiswa-ci/n64split-output '../Extreme-G (U) [!].z64'
+sh tools/n64split/split.sh '../Extreme-G (U) [!].z64'
 ```
 
-The configuration separates the original ROM header, IPL3, bootstrap assembly, and remaining
-payloads. Use the splat workflow above for the complete loaded-code image and function inventory.
-Generated legacy build files are research artifacts, not proof of a matching ROM.
+The script checks the ROM SHA-1 before splitting. Read the bootstrap in
+`.wiswa-ci/usa-split/xg1-us.s`. The data after the return delay slot at
+`0x1240` remains binary. Use the unpacked code image for compressed segments.
+
+To reassemble and compare all bytes, pass a GNU MIPS binutils prefix as the second argument:
+
+```shell
+sh tools/n64split/split.sh '../Extreme-G (U) [!].z64' mips64-elf-
+```
+
+The comparison checks the split and the bootstrap disassembly. The compressed payloads come from
+the input ROM. Only the separate matching build measures the recovered C.

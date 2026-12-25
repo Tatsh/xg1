@@ -115,6 +115,7 @@ ccmux
 centered
 centeredviewportmessage
 centiseconds
+cflags
 chaseformation
 chaseformationdetach
 chaseformationinit
@@ -181,6 +182,7 @@ cspsetchlpriority
 cspsetseq
 cspsetvol
 cspstop
+cstool
 ctype
 culldl
 cycletype
@@ -189,7 +191,10 @@ dashcam
 datacrc
 datasyms
 dbibi
+dbuild
 dcache
+dcapstone
+dcmake
 decalrgba
 decayingsound
 declear
@@ -218,6 +223,7 @@ driversaveread
 driversavewrite
 dsdx
 dtdy
+ebmip
 ecoff
 edmaread
 edmawrite
@@ -380,6 +386,7 @@ lcart
 lcounter
 ldblk
 ldcache
+ldflags
 ldiv
 ldtob
 lenqueue
@@ -1244,6 +1251,7 @@ weaponsoundcallback
 weapontrackedsound
 weaponupdate
 werror
+wextra
 wibo
 widedecimal
 wideformat

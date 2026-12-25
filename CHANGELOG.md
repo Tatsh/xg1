@@ -4,6 +4,7 @@
 
 ### Added
 
+- Verified USA ROM layout and pinned n64split installer with an optional byte comparison.
 - `rom` target for the `n64-us` preset that assembles a cartridge at retail addresses from the
   compiled routines and reports how many code bytes match retail.
 - `n64-us-libdragon` preset that builds a runnable 16 MiB USA cartridge from the reconstructed C
