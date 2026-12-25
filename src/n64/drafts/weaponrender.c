@@ -63,15 +63,16 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
     s32 green;
     s32 blue;
     s32 drawFlare;
+    s32 drawReflection;
     s32 colorIndex;
     s32 textureFrame;
     s32 glowPointIndex;
 
     object->displayListStart = g_pAlternateDisplayListCursor;
+    cullDistance = camera->farClipDistance + 500;
     delta[0] = camera->view.eyePosition[0] - racer->chassisEndpoints[1][0];
     delta[1] = camera->view.eyePosition[1] - racer->chassisEndpoints[1][1];
     delta[2] = camera->view.eyePosition[2] - racer->chassisEndpoints[1][2];
-    cullDistance = camera->farClipDistance + 500;
     culled = 0;
     if (delta[0] > cullDistance || delta[0] < -cullDistance) {
         culled = 1;
@@ -94,10 +95,10 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                                         controller->renderable.position[2]);
         cursor = CalculateWeaponAttachmentDisplacement(&controller->renderable.scene);
         gSPSetLights7(cursor++, controller->lighting.lightSets[bufferIndex]);
+        configuration = controller->mountConfiguration;
         direction[0] = racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0];
         direction[1] = racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1];
         direction[2] = racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2];
-        configuration = controller->mountConfiguration;
         switch (controller->weaponType) {
         case 5:
         case 6:
@@ -276,9 +277,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                         transformed[2] - referenceOrigin[2] + controller->renderable.position[2];
                 }
             }
-            effectCursor = controller->phase == 1 || controller->phase == 5 ?
-                               cursor :
-                               (Gfx *)g_pAlternateDisplayListCursor;
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
             glowScale = (f32)((f64)(f32)(s16)GenerateBoundedGameRandom(3) * g_dWeaponGlowScaleStep);
             glowScale = (f32)((f64)glowScale + g_dWeaponGlowBaseScale);
             BuildScaleMatrix4x4(orientation, glowScale, glowScale, 0);
@@ -455,7 +456,7 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             origin[1] = 0;
             origin[2] = 0;
             TransformPointByAffineMatrix(controller->matrices[0], origin, referenceOrigin);
-            drawFlare = 0;
+            drawReflection = 0;
             if (controller->phase != 4 && controller->phase != 5) {
                 BuildTranslationMatrixF(orientation,
                                         configuration->position[0],
@@ -468,10 +469,12 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 gSPMatrix(cursor++,
                           &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
                           G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
-                if (controller->weaponType == 0) {
+                switch (controller->weaponType) {
+                case 0:
                     gSPDisplayList(cursor++, g_adWeaponDefaultAttachment);
                     gSPDisplayList(cursor++, g_adWeaponDefaultAttachmentDetail);
-                } else if (controller->weaponType == 30) {
+                    break;
+                case 30:
                     delta[0] = 0;
                     delta[1] = g_flWeaponReflectionGlowY;
                     delta[2] = 0;
@@ -483,7 +486,7 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                     glowPositions[1][2] =
                         transformed[2] - referenceOrigin[2] + controller->renderable.position[2];
                     gSPDisplayList(cursor++, g_adWeaponReflectionSetup);
-                    drawFlare = 1;
+                    drawReflection = 1;
                     gDPSetTileSize(
                         cursor++, G_TX_RENDERTILE, 0, (u32)controller->baseHingeAngle, 0, 0);
                     guLookAtReflect(&reflectionMatrix,
@@ -500,6 +503,7 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                     gSPLookAt(cursor++, &controller->reflections[bufferIndex]);
                     gSPDisplayList(cursor++, g_adWeaponReflectiveAttachment);
                     gSPClearGeometryMode(cursor++, G_TEXTURE_GEN);
+                    break;
                 }
             }
             delta[0] = 0;
@@ -512,10 +516,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 transformed[1] - referenceOrigin[1] + controller->renderable.position[1];
             glowPositions[0][2] =
                 transformed[2] - referenceOrigin[2] + controller->renderable.position[2];
-            effectCursor = cursor;
-            if (controller->phase != 1 && controller->phase != 5) {
-                effectCursor = g_pAlternateDisplayListCursor;
-            }
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
             glowScale = (s16)GenerateBoundedGameRandom(3);
             glowScale = (f32)((f64)glowScale * g_dWeaponRadialGlowScaleStep);
             glowScale = (f32)((f64)glowScale + g_dWeaponRadialGlowBaseScale);
@@ -543,7 +546,7 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             gDPSetPrimColor(
                 effectCursor++, 0, 0, 0, (s16)GenerateBoundedGameRandom(128) + 128, 0, 255);
             gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
-            if (controller->weaponType == 30 && drawFlare) {
+            if (controller->weaponType == 30 && drawReflection) {
                 gDPSetCombineLERP(effectCursor++,
                                   0,
                                   0,
@@ -728,10 +731,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 if (!drawFlare) {
                     break;
                 }
-                effectCursor = cursor;
-                if (controller->phase != 1 && controller->phase != 5) {
-                    effectCursor = g_pAlternateDisplayListCursor;
-                }
+                effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                                   g_pAlternateDisplayListCursor :
+                                   cursor;
                 gSPDisplayList(effectCursor++, g_adWeaponTwinBeamSetup);
                 gDPSetPrimColor(effectCursor++, 0, 0, 255, 255, 255, 255);
                 gDPSetTileSize(
@@ -1190,10 +1192,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                       &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
                       G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
             gSPDisplayList(cursor++, g_adWeaponLauncherHousing);
-            effectCursor = cursor;
-            if (controller->phase != 1 && controller->phase != 5) {
-                effectCursor = g_pAlternateDisplayListCursor;
-            }
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
             gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
             direction[0] = racer->weaponAimDirection[0] * g_flWeaponLauncherGlowAimOffset -
                            racer->gravity.acceleration[0] * g_flWeaponLauncherGlowGravityOffset;
@@ -1398,10 +1399,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 }
                 gSPClearGeometryMode(cursor++, G_TEXTURE_GEN);
             }
-            effectCursor = cursor;
-            if (controller->phase != 1 && controller->phase != 5) {
-                effectCursor = g_pAlternateDisplayListCursor;
-            }
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
             gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
             BuildDirectionUpOrientationMatrixF(
                 rotation,
@@ -1616,10 +1616,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 gSPDisplayList(cursor++, g_adWeaponHingedAttachment);
                 gSPDisplayList(cursor++, g_adWeaponHingedAttachmentDetail);
             }
-            effectCursor = cursor;
-            if (controller->phase != 1 && controller->phase != 5) {
-                effectCursor = g_pAlternateDisplayListCursor;
-            }
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
             gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
             BuildDirectionUpOrientationMatrixF(
                 rotation,
@@ -1697,10 +1696,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
             }
             gDPSetPrimColor(cursor++, 0, 0, 255, 255, 255, alpha);
             gSPDisplayList(cursor++, g_adWeaponMovingGlowBody);
-            effectCursor = cursor;
-            if (controller->phase != 1 && controller->phase != 5) {
-                effectCursor = g_pAlternateDisplayListCursor;
-            }
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
             gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
             BuildDirectionUpOrientationMatrixF(
                 rotation,
@@ -1808,10 +1806,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                       &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
                       G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
             gSPDisplayList(cursor++, g_adWeaponCounterRotatingSecondBody);
-            effectCursor = cursor;
-            if (controller->phase != 1 && controller->phase != 5) {
-                effectCursor = g_pAlternateDisplayListCursor;
-            }
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
             gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
             BuildDirectionUpOrientationMatrixF(
                 rotation,
@@ -2107,10 +2104,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                       G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
             gSPDisplayList(cursor++, g_adWeaponFadingRotor);
             gSPDisplayList(cursor++, g_adWeaponFadingRotorDetail);
-            effectCursor = cursor;
-            if (controller->phase != 1 && controller->phase != 5) {
-                effectCursor = g_pAlternateDisplayListCursor;
-            }
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
             gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
             BuildDirectionUpOrientationMatrixF(
                 rotation,
@@ -2289,10 +2285,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                       &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
                       G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
             gSPDisplayList(cursor++, g_adWeaponRotatingBeamTip);
-            effectCursor = cursor;
-            if (controller->phase != 1 && controller->phase != 5) {
-                effectCursor = g_pAlternateDisplayListCursor;
-            }
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
             gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
             BuildDirectionUpOrientationMatrixF(
                 rotation,
@@ -2498,10 +2493,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                       &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
                       G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
             gSPDisplayList(cursor++, g_adWeaponAimedNegativeTip);
-            effectCursor = cursor;
-            if (controller->phase != 1 && controller->phase != 5) {
-                effectCursor = g_pAlternateDisplayListCursor;
-            }
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
             gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
             BuildDirectionUpOrientationMatrixF(
                 rotation,
@@ -2534,12 +2528,12 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                 gSPMatrix(effectCursor++,
                           &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
                           G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
-                if (i < WEAPON_AIMED_GLOW_POINT_COUNT) {
-                    gDPSetPrimColor(
-                        effectCursor++, 0, 0, 0, GenerateBoundedGameRandom(128) + 128, 0, 255);
-                } else {
+                if (i >= WEAPON_AIMED_GLOW_POINT_COUNT) {
                     gDPSetPrimColor(
                         effectCursor++, 0, 0, 0, 0, GenerateBoundedGameRandom(128) + 128, 255);
+                } else {
+                    gDPSetPrimColor(
+                        effectCursor++, 0, 0, 0, GenerateBoundedGameRandom(128) + 128, 0, 255);
                 }
                 gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
             }
@@ -2678,10 +2672,9 @@ void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                       &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
                       G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
             gSPDisplayList(cursor++, g_adWeaponScaledArticulatedNegativeTip);
-            effectCursor = cursor;
-            if (controller->phase != 1 && controller->phase != 5) {
-                effectCursor = g_pAlternateDisplayListCursor;
-            }
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
             gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
             BuildDirectionUpOrientationMatrixF(
                 rotation,
