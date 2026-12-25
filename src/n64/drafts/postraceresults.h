@@ -77,14 +77,6 @@ extern s32 g_nPauseTransitionOpacity;
 extern char g_szProgressPasswordEntryBuffer[];
 /** @ghidraAddress USA: 0x8009e694 */
 extern const char g_szResultsFinishTimeFormat[];
-/** @ghidraAddress USA: 0x8009e748 */
-extern const char g_szResultsColorFormat[];
-
-/**
- * @stub
- * @ghidraAddress USA: 0x800eb970
- */
-void RenderRotatingResultsModelPreview(void);
 /**
  * @stub
  * @ghidraAddress USA: 0x800eb0e0

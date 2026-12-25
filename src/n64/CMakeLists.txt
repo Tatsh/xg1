@@ -277,6 +277,7 @@ xg1_add_sn64_sources(xg1_n64
   layeredimage.c
   resultsborder.c
   resultsinit.c
+  resultsmodel.c
   cheatlabel.c
   elapsedlaptime.c
   scoredigits.c

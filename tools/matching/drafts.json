@@ -879,11 +879,6 @@
     "function": "DrawAnimatedResultsCell",
     "rodata_address": "0x8009e6f0"
   },
-  "src/n64/drafts/resultsmodel.c": {
-    "address": "0x800eb970",
-    "function": "RenderRotatingResultsModelPreview",
-    "rodata_address": "0x8009e748"
-  },
   "src/n64/drafts/resultsrow.c": {
     "address": "0x800eace0",
     "function": "BeginAnimatedResultsRow",

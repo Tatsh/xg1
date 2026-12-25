@@ -1,5 +1,7 @@
 #include "postraceresults.h"
 
+#include "n64/resultsmodel.h"
+
 void RenderPostRaceResultsScreen(void *context) {
     u16 number[8];
     u16 timeText[16];

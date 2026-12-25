@@ -6,11 +6,11 @@
 #include "n64/drafts/pakdispatcher.h"
 #include "n64/drafts/racecountdown.h"
 #include "n64/drafts/resultsinit.h"
-#include "n64/drafts/resultsmodel.h"
 #include "n64/drafts/textracehud.h"
 #include "n64/frontendexit.h"
 #include "n64/menuworker.h"
 #include "n64/namecheatartwork.h"
+#include "n64/resultsmodel.h"
 
 void PrepareRaceInterfaceTextAndCheats(s32 demo) {
     RaceProgressionStageCandidate *stage;

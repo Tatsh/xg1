@@ -309,7 +309,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   racerimpactrender.c
   raceworker.c
   resultscell.c
-  resultsmodel.c
   scaledglyph.c
   shotdispatch.c
   speedsiphon.c

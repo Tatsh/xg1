@@ -2,9 +2,9 @@
 
 #include "common/widestring.h"
 #include "n64/drafts/postraceresults.h"
-#include "n64/drafts/resultsmodel.h"
 #include "n64/drafts/selectionpanel.h"
 #include "n64/gamesavestate.h"
+#include "n64/resultsmodel.h"
 #include "n64/sound.h"
 
 void UpdatePostRaceLapRecords(s32 updateProgress) {

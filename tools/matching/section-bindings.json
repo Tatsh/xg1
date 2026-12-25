@@ -245,6 +245,12 @@
       "size": 48
     }
   },
+  "src/n64/resultsmodel.c": {
+    ".rdata": {
+      "address": "0x8009e748",
+      "size": 96
+    }
+  },
   "src/n64/sceneemitter.c": {
     ".rdata": {
       "address": "0x8009c218",
