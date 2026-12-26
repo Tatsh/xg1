@@ -2033,6 +2033,9 @@
   "src/n64/speedsiphoncreate.c": {
     "CreateRacerSpeedSiphonBeam": "0x800fd888"
   },
+  "src/n64/speedsiphonrender.c": {
+    "RenderRacerSpeedSiphonBeam": "0x800fdfb8"
+  },
   "src/n64/spinningblastcreate.c": {
     "CreateSpinningAreaBlast": "0x800b8d30"
   },

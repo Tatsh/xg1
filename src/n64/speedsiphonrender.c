@@ -1,4 +1,4 @@
-#include "n64/drafts/speedsiphonrender.h"
+#include "n64/speedsiphonrender.h"
 
 #include "common/random.h"
 
@@ -6,13 +6,14 @@
 
 void RenderRacerSpeedSiphonBeam(RacerCameraState *camera,
                                 RacerSpeedSiphonBeamPrefix *beam,
-                                s32 bank) {
+                                s32 bufferIndex) {
     f32 transform[4][4];
     f32 world[4][4];
     f32 muzzle[3];
     f32 offset[3];
     WeaponUpdateControllerCandidate *controller =
         (WeaponUpdateControllerCandidate *)beam->racer->weaponController;
+    s32 bank = bufferIndex;
     f32 textureScale;
 
     beam->displayListStart = g_pAlternateDisplayListCursor;

@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_SPEEDSIPHONRENDER_H
-#define XG1_N64_DRAFTS_SPEEDSIPHONRENDER_H
+#ifndef XG1_N64_SPEEDSIPHONRENDER_H
+#define XG1_N64_SPEEDSIPHONRENDER_H
 
 #include "n64/drafts/speedsiphon.h"
 #include "n64/graphicsmemory.h"
@@ -59,7 +59,7 @@ extern Gfx g_adSpeedSiphonMesh[SPEED_SIPHON_MESH_COMMANDS];
  * The final matrix, material, tile, texture scale, and primitive colour remain configured.
  * @param camera Readable eye position in world coordinates.
  * @param beam Writable effect prefix with valid owner and weapon controller.
- * @param bank Scene matrix bank, zero or one.
+ * @param bufferIndex Scene matrix bank, zero or one.
  * @pre Direction/up vectors are nondegenerate. Matrix elements fit signed 16.16 packing.
  * The alternate arena has room for thirteen commands, and two scene matrix slots are free.
  * Interpolated texture scale is finite and convertible to unsigned 32 bits.
@@ -67,6 +67,6 @@ extern Gfx g_adSpeedSiphonMesh[SPEED_SIPHON_MESH_COMMANDS];
  */
 void RenderRacerSpeedSiphonBeam(RacerCameraState *camera,
                                 RacerSpeedSiphonBeamPrefix *beam,
-                                s32 bank);
+                                s32 bufferIndex);
 
 #endif

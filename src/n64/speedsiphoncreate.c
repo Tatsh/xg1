@@ -1,6 +1,6 @@
 #include "n64/drafts/speedsiphon.h"
-#include "n64/drafts/speedsiphonrender.h"
 #include "n64/recoveryportal.h"
+#include "n64/speedsiphonrender.h"
 
 enum {
     SPEED_SIPHON_INITIAL_RENDER_FLAGS = 3,
