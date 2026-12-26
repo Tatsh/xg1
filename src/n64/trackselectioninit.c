@@ -16,11 +16,10 @@ enum {
     TRACK_SELECTION_EXTRA_UNLOCK_LEVEL = 3
 };
 
-/* shortcut: Category-restoration registers and scheduling differ; revisit expressions to match. */
 void InitializeTrackSelectionMenu(void *context) {
     s32 selected;
     s32 i;
-    MenuEntry *tracks;
+    s32 *category;
     MenuEntry *entry;
 
     if (g_sLiveGameSave.selectedRaceMode == RACE_CONFIGURATION_MULTIPLAYER_LABELS) {
@@ -59,9 +58,10 @@ void InitializeTrackSelectionMenu(void *context) {
         if (selected < TRACK_CATEGORY_COUNT) {
             g_nExpandedTrackCategory = g_adTrackSelectionMenuEntries[selected].value.index;
             g_adTrackSelectionMenuEntries[selected].flags &= ~MENU_ENTRY_SELECTED;
-            tracks = &g_adTrackSelectionMenuEntries[TRACK_SELECTION_FIRST_TRACK_ENTRY];
+            category = &g_nExpandedTrackCategory;
             for (; i < TRACK_CATEGORY_TRACKS; i++) {
-                entry = &tracks[i + g_nExpandedTrackCategory * TRACK_CATEGORY_TRACKS];
+                entry = &g_adTrackSelectionMenuEntries[i + *category * TRACK_CATEGORY_TRACKS +
+                                                       TRACK_SELECTION_FIRST_TRACK_ENTRY];
                 entry->flags &= ~(MENU_ENTRY_DISABLED | MENU_ENTRY_HIDDEN);
                 if (g_sLiveGameSave.selectedTrackIndex == entry->value.index) {
                     entry->flags |= MENU_ENTRY_SELECTED;

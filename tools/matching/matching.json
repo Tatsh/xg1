@@ -2308,6 +2308,9 @@
   "src/n64/trackselection.c": {
     "ReleaseTrackSelectionMenu": "0x800df938"
   },
+  "src/n64/trackselectioninit.c": {
+    "InitializeTrackSelectionMenu": "0x800df730"
+  },
   "src/n64/trackselectionrender.c": {
     "RenderTrackSelectionMenu": "0x800e03c8"
   },
