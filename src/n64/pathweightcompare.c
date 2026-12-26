@@ -28,7 +28,7 @@ f32 CompareTrackPathAttributeWeights(const TrackPathNodeCandidate *first,
     f32 firstSecondary;
     f32 secondSecondary;
     f32 healthFactor;
-    f32 thirdTotal;
+    f32 total;
     f32 firstThird;
     f32 secondThird;
 
@@ -37,22 +37,23 @@ f32 CompareTrackPathAttributeWeights(const TrackPathNodeCandidate *first,
     root = (const LevelRelocationRootPrefix *)g_pLevelRuntime->dataRoot;
     weights = root->pathAttributeWeights;
 
-    firstValue = weights[firstIndex].preferenceWeights[PATH_WEIGHT_PRIMARY];
-    secondValue = weights[secondIndex].preferenceWeights[PATH_WEIGHT_PRIMARY];
-    firstScore = (f32)firstValue / (f32)(firstValue + secondValue);
-    secondScore = (f32)secondValue / (f32)(firstValue + secondValue);
+    total = (f32)(weights[firstIndex].preferenceWeights[PATH_WEIGHT_PRIMARY] +
+                  weights[secondIndex].preferenceWeights[PATH_WEIGHT_PRIMARY]);
+    firstScore = (f32)weights[firstIndex].preferenceWeights[PATH_WEIGHT_PRIMARY] / total;
+    secondScore = (f32)weights[secondIndex].preferenceWeights[PATH_WEIGHT_PRIMARY] / total;
 
     firstValue = weights[firstIndex].preferenceWeights[PATH_WEIGHT_SECONDARY];
     secondValue = weights[secondIndex].preferenceWeights[PATH_WEIGHT_SECONDARY];
-    firstSecondary = (f32)firstValue / (f32)(firstValue + secondValue);
-    secondSecondary = (f32)secondValue / (f32)(firstValue + secondValue);
+    total = (f32)(firstValue + secondValue);
+    firstSecondary = (f32)firstValue / total;
+    secondSecondary = (f32)secondValue / total;
 
     healthFactor = PATH_WEIGHT_HEALTH_SCALE / (racer->health + PATH_WEIGHT_HEALTH_BIAS);
     firstThirdValue = weights[firstIndex].preferenceWeights[PATH_WEIGHT_HEALTH_SCALED];
     secondThirdValue = weights[secondIndex].preferenceWeights[PATH_WEIGHT_HEALTH_SCALED];
-    thirdTotal = (f32)(firstThirdValue + secondThirdValue) / healthFactor;
-    firstThird = (f32)(PATH_WEIGHT_MAXIMUM - firstThirdValue) / thirdTotal;
-    secondThird = (f32)(PATH_WEIGHT_MAXIMUM - secondThirdValue) / thirdTotal;
+    total = (f32)(firstThirdValue + secondThirdValue) / healthFactor;
+    firstThird = (f32)(PATH_WEIGHT_MAXIMUM - firstThirdValue) / total;
+    secondThird = (f32)(PATH_WEIGHT_MAXIMUM - secondThirdValue) / total;
 
     firstScore += firstSecondary;
     secondScore += secondSecondary;

@@ -191,6 +191,12 @@
       "size": 4
     }
   },
+  "src/n64/pathweightcompare.c": {
+    ".rdata": {
+      "address": "0x8009bf44",
+      "size": 8
+    }
+  },
   "src/n64/playlistsoundchannel.c": {
     ".rdata": {
       "address": "0x8009e058",
