@@ -1391,6 +1391,9 @@
   "src/n64/menuentryrender.c": {
     "RenderMenuEntryLayers": "0x8006fa28"
   },
+  "src/n64/menuentryupdate.c": {
+    "UpdateMenuEntryInput": "0x8006f8c0"
+  },
   "src/n64/menufactoryrequest.c": {
     "TransitionUsingFrontendScreenFactory": "0x8005f924"
   },

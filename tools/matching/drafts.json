@@ -434,11 +434,6 @@
     "function": "InitializeProceduralMenuBackground",
     "rodata_address": "0x8009e97c"
   },
-  "src/n64/drafts/menuentryupdate.c": {
-    "address": "0x8006f8c0",
-    "function": "UpdateMenuEntryInput",
-    "rodata_address": "0x8004c4a8"
-  },
   "src/n64/drafts/menufade.c": {
     "address": "0x8005f154",
     "function": "UpdateMenuScreenFadeTransition",

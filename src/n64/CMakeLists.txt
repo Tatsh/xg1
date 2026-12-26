@@ -457,6 +457,7 @@ xg1_add_sn64_sources(xg1_n64
   trackparticleload.c
   raceinterface.c
   menuentryinput.c
+  menuentryupdate.c
   project_point_guarded.c
   resultsrow.c
   contacteffectupdate.c

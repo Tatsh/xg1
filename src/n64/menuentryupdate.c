@@ -2,32 +2,34 @@
 #include "n64/menuentryinput.h"
 
 s32 UpdateMenuEntryInput(MenuEntry *entries, MenuControllerInput *input, s32 active) {
-    MenuControllerInput *controller = &input[g_nFrontendActiveControllerPort];
+    u32 *pressedButtons = &input[g_nFrontendActiveControllerPort].pressedButtons;
+    u32 *repeatedButtons = &input[g_nFrontendActiveControllerPort].repeatedButtons;
+    u32 *heldButtons = &input[g_nFrontendActiveControllerPort].heldButtons;
     s32 index = 0;
 
     while (entries[index].callback != 0) {
         if (active && (entries[index].flags & MENU_ENTRY_SELECTED)) {
             if (DispatchMenuEntryButtonBits(entries,
                                             index,
-                                            &controller->pressedButtons,
-                                            &controller->repeatedButtons,
-                                            &controller->heldButtons,
+                                            pressedButtons,
+                                            repeatedButtons,
+                                            heldButtons,
                                             MENU_ENTRY_EVENT_INPUT) == MENU_INPUT_STOP) {
                 return index;
             }
             if (DispatchMenuEntryButtonBits(entries,
                                             index,
-                                            &controller->repeatedButtons,
-                                            &controller->pressedButtons,
-                                            &controller->heldButtons,
+                                            repeatedButtons,
+                                            pressedButtons,
+                                            heldButtons,
                                             MENU_ENTRY_EVENT_REPEAT_INPUT) == MENU_INPUT_STOP) {
                 return index;
             }
             if (DispatchMenuEntryButtonBits(entries,
                                             index,
-                                            &controller->heldButtons,
-                                            &controller->pressedButtons,
-                                            &controller->repeatedButtons,
+                                            heldButtons,
+                                            pressedButtons,
+                                            repeatedButtons,
                                             MENU_ENTRY_EVENT_HELD_INPUT) == MENU_INPUT_STOP) {
                 return index;
             }
@@ -39,7 +41,7 @@ s32 UpdateMenuEntryInput(MenuEntry *entries, MenuControllerInput *input, s32 act
         index++;
     }
     if (active) {
-        MoveMenuSelectionByDirection(entries, controller->repeatedButtons);
+        MoveMenuSelectionByDirection(entries, *repeatedButtons);
     }
     return MENU_ENTRY_NOT_FOUND;
 }
