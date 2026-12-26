@@ -185,6 +185,12 @@
       "size": 20
     }
   },
+  "src/n64/project_point_guarded.c": {
+    ".rdata": {
+      "address": "0x8004bc68",
+      "size": 12
+    }
+  },
   "src/n64/raceentrantroster.c": {
     ".rdata": {
       "address": "0x8004c328",

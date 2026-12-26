@@ -19,10 +19,7 @@ void ProjectPointWithGuardedHomogeneousDivide(f32 matrix[4][4], f32 point[3], f3
 
     w = transformed[3];
     threshold = PROJECT_POINT_W_THRESHOLD;
-    truncatedW = (s32)w;
-    if (truncatedW < 0) {
-        truncatedW = -truncatedW;
-    }
+    truncatedW = __builtin_abs((s32)w);
     if ((f64)truncatedW < threshold) {
         output[0] = output[1] = 0.0f;
         output[2] = PROJECT_POINT_REJECTED_DEPTH;
