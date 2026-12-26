@@ -23,7 +23,8 @@ void InitializeCartridgeTransferHandshake(void) {
     u32 savedWords[CARTRIDGE_TRANSFER_WORD_COUNT];
     u32 index;
     u32 marker;
-    volatile u32 *reg;
+    volatile u32 *transfer;
+    volatile u32 *restore;
 
     while ((marker = ReadMfsCmdReg((volatile u32 *)CARTRIDGE_TRANSFER_MARKER_REGISTER)) == 0) {
         WriteMfsCmdReg((volatile u32 *)CARTRIDGE_TRANSFER_RETRY_REGISTER, (u32)-1);
@@ -37,28 +38,18 @@ void InitializeCartridgeTransferHandshake(void) {
     WriteMfsCmdReg((volatile u32 *)CARTRIDGE_TRANSFER_SECOND_SIGNATURE_REGISTER,
                    CARTRIDGE_TRANSFER_FIRST_SIGNATURE);
 
-    index = 0;
-    reg = (volatile u32 *)CARTRIDGE_TRANSFER_SAVED_WORDS_REGISTER;
-    while (index < CARTRIDGE_TRANSFER_WORD_COUNT) {
-        savedWords[index] = ReadMfsCmdReg(reg);
-        index++;
-        reg++;
+    transfer = (volatile u32 *)CARTRIDGE_TRANSFER_SAVED_WORDS_REGISTER;
+    for (index = 0; index < CARTRIDGE_TRANSFER_WORD_COUNT; index++) {
+        savedWords[index] = ReadMfsCmdReg(transfer + index);
     }
-    reg = (volatile u32 *)CARTRIDGE_TRANSFER_SAVED_WORDS_REGISTER;
-    index = 0;
-    while (index < CARTRIDGE_TRANSFER_REFRESH_WORD_COUNT) {
-        WriteMfsCmdReg(reg, ReadMfsCmdReg(reg));
-        index++;
-        reg++;
+    for (index = 0; index < CARTRIDGE_TRANSFER_REFRESH_WORD_COUNT; index++) {
+        WriteMfsCmdReg(transfer + index, ReadMfsCmdReg(transfer + index));
     }
     BusyWaitIterations(CARTRIDGE_TRANSFER_SETTLE_DELAY);
 
-    index = 0;
-    reg = (volatile u32 *)CARTRIDGE_TRANSFER_RESTORE_WORDS_REGISTER;
-    while (index < CARTRIDGE_TRANSFER_WORD_COUNT) {
-        WriteMfsCmdReg(reg, savedWords[index]);
-        reg++;
-        index++;
+    restore = (volatile u32 *)CARTRIDGE_TRANSFER_RESTORE_WORDS_REGISTER;
+    for (index = 0; index < CARTRIDGE_TRANSFER_WORD_COUNT; index++) {
+        WriteMfsCmdReg(restore + index, savedWords[index]);
     }
     WriteMfsCmdReg((volatile u32 *)(CARTRIDGE_TRANSFER_FIRST_SIGNATURE_REGISTER +
                                     CARTRIDGE_TRANSFER_FINAL_SIGNATURE_OFFSET),

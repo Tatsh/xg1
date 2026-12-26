@@ -184,11 +184,6 @@
     "function": "DrawTournamentBracketSubtree",
     "rodata_address": "0x8009e9f8"
   },
-  "src/n64/drafts/cartridgetransferinit.c": {
-    "address": "0x800758b4",
-    "function": "InitializeCartridgeTransferHandshake",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/centeredviewportmessage.c": {
     "address": "0x800bfd7c",
     "function": "RenderCenteredViewportMessage",

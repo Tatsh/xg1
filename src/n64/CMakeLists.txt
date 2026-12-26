@@ -277,6 +277,7 @@ xg1_add_sn64_sources(xg1_n64
   racemodeconfigtable.c
   scheduledanimationrender.c
   trackflashupdate.c
+  cartridgetransferinit.c
   trackpathprobeinit.c
   bracketscreen.c
   tournamentbranch.c

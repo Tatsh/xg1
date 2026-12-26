@@ -253,6 +253,9 @@
   "src/n64/camerasetuphook.c": {
     "SkipCameraSetupHook": "0x800a2e28"
   },
+  "src/n64/cartridgetransferinit.c": {
+    "InitializeCartridgeTransferHandshake": "0x800758b4"
+  },
   "src/n64/chaseformationdetach.c": {
     "DetachChaseFormationFromTrackSurface": "0x800ab898"
   },
