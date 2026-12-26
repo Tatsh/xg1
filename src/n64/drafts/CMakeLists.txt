@@ -12,7 +12,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     COMPILE_OPTIONS "-ffast-math;-O1")
   set_source_files_properties(racer_start_load.c PROPERTIES COMPILE_OPTIONS "-O1")
   set_source_files_properties(audiosubmit.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
-  set_source_files_properties(lzhufresourceload.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(driversaveread.c PROPERTIES COMPILE_OPTIONS "-fno-cse-follow-jumps")
   set_source_files_properties(romdmabuffered.c PROPERTIES
     COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
@@ -217,7 +216,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   lzhufbyte.c
   lzhufinit.c
   lzssdecode.c
-  lzhufresourceload.c
   modecategory.c
   menupanel.c
   menuquaduv.c

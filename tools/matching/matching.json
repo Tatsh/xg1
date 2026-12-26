@@ -1402,6 +1402,9 @@
   "src/n64/lzhuf.c": {
     "DecompressLzhufRomStream": "0x80058574"
   },
+  "src/n64/lzhufresourceload.c": {
+    "LoadLzhufResourceIntoHeap": "0x8004d5cc"
+  },
   "src/n64/lzss.c": {
     "DecompressLzssRomStream": "0x80058594"
   },
