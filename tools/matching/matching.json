@@ -2038,6 +2038,9 @@
   "src/n64/scrollingquadpair.c": {
     "RenderSceneAnimationScrollingQuadPair": "0x800fa384"
   },
+  "src/n64/scrollingtrackcreate.c": {
+    "CreateScrollingTrackEffect": "0x80105838"
+  },
   "src/n64/scrollingtrackeffect.c": {
     "RenderScrollingTrackEffect": "0x801059b0"
   },
