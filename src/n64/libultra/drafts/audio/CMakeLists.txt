@@ -6,7 +6,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(
     audioframe.c
     adpcm.c
-    cseqnext.c
     cspmidimsg.c
     envmixer.c
     handlemetamsg.c
@@ -22,7 +21,6 @@ endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_drafts_audio
   audioframe.c
-  cseqnext.c
   fxpull.c
   adpcm.c
   cspmidimsg.c

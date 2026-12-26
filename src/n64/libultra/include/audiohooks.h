@@ -1,11 +1,6 @@
 #ifndef XG1_N64_LIBULTRA_AUDIOHOOKS_H
 #define XG1_N64_LIBULTRA_AUDIOHOOKS_H
 
-/** Return without side effects before compressed sequence decoding; source name is provisional.
- * @ghidraAddress USA: 0x800805bc
- */
-void SkipCompressedSequenceDecodeHook(void);
-
 /** Return without side effects before compressed sequence event logic; name is provisional.
  * @ghidraAddress USA: 0x80081404
  */

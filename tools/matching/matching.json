@@ -618,6 +618,13 @@
   "src/n64/libultra/audio/cseqnewmarker.c": {
     "alCSeqNewMarker": "0x800809d0"
   },
+  "src/n64/libultra/audio/cseqnext.c": {
+    "ReadCompressedSequenceTrackByte": "0x800804a0",
+    "ReadCompressedSequenceVariableLengthValue": "0x80080564",
+    "SkipCompressedSequenceDecodeHook": "0x800805bc",
+    "alCSeqNew": "0x800808bc",
+    "alCSeqNextEvent": "0x800805c4"
+  },
   "src/n64/libultra/audio/cseqnextdelta.c": {
     "__alCSeqNextDelta": "0x80080cac"
   },
@@ -750,7 +757,6 @@
     "__mapVoice": "0x80082c80"
   },
   "src/n64/libultra/audio/noophooks.c": {
-    "SkipCompressedSequenceDecodeHook": "0x800805bc",
     "SkipCompressedSequenceMetaHook": "0x80081404",
     "SkipCompressedVoiceEventHook": "0x80081e04",
     "SkipMidiByteReaderHook": "0x80083f70",

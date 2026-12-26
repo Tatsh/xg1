@@ -929,16 +929,6 @@
     "rodata_address": "0x8004cea0",
     "text_address": "0x80085140"
   },
-  "src/n64/libultra/drafts/audio/cseqnext.c": {
-    "functions": {
-      "ReadCompressedSequenceTrackByte": "0x800804a0",
-      "ReadCompressedSequenceVariableLengthValue": "0x80080564",
-      "alCSeqNew": "0x800808bc",
-      "alCSeqNextEvent": "0x800805c4"
-    },
-    "rodata_address": "0x8004b400",
-    "text_address": "0x800804a0"
-  },
   "src/n64/libultra/drafts/audio/cspmidimsg.c": {
     "functions": {
       "HandleCompressedSequenceMidiMessage": "0x800815dc",
