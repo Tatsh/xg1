@@ -9,7 +9,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
 endif()
 
 xg1_add_sn64_sources(xg1_common_drafts
-  bezierevaluate.c
   beziersample.c
   viewrotation.c
   animationorientation.c

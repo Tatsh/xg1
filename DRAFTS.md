@@ -18,7 +18,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | Function                                                                              | Address      | Assembly similarity | Original bytes | Compiled bytes | Exact bytes |
 | ------------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)       | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
-| [EvaluateCubicBezierPosition](src/common/drafts/bezierevaluate.c)                     | `0x800f75ac` | 95.21%              | 472            | 468            | No          |
 | [BuildAndSampleCubicBezierSegment](src/common/drafts/beziersample.c)                  | `0x800f7b64` | 90.80%              | 324            | 316            | No          |
 | [CalculateBezierControlPointFromBlendedTangents](src/common/drafts/beziertangent.c)   | `0x800f7784` | 98.52%              | 772            | 772            | No          |
 | [FormatWideTextFromByteFormatString](src/common/drafts/bytewideformat.c)              | `0x80063518` | 96.91%              | 776            | 776            | No          |

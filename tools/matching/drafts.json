@@ -4,11 +4,6 @@
     "function": "UpdateSceneAnimationSlotOrientation",
     "rodata_address": "0x8009eb58"
   },
-  "src/common/drafts/bezierevaluate.c": {
-    "address": "0x800f75ac",
-    "function": "EvaluateCubicBezierPosition",
-    "rodata_address": "0x8009ec30"
-  },
   "src/common/drafts/beziersample.c": {
     "address": "0x800f7b64",
     "function": "BuildAndSampleCubicBezierSegment",

@@ -5,6 +5,12 @@
       "size": 32
     }
   },
+  "src/common/bezierevaluate.c": {
+    ".rdata": {
+      "address": "0x8009ec30",
+      "size": 24
+    }
+  },
   "src/common/libultra/gu/positionf.c": {
     ".rodata": {
       "address": "0x8004c8d8",

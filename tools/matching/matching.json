@@ -11,6 +11,9 @@
   "src/common/bezierbuild.c": {
     "BuildCubicBezierControlPointsFromNeighbors": "0x800f7a88"
   },
+  "src/common/bezierevaluate.c": {
+    "EvaluateCubicBezierPosition": "0x800f75ac"
+  },
   "src/common/boundedrandom.c": {
     "GenerateBoundedGameRandom": "0x80056a9c"
   },
