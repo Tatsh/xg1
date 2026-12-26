@@ -654,6 +654,9 @@
   "src/n64/libultra/audio/freeparam.c": {
     "__freeParam": "0x800850f8"
   },
+  "src/n64/libultra/audio/fxloadbuffer.c": {
+    "_loadBuffer": "0x80087e98"
+  },
   "src/n64/libultra/audio/fxlowpass.c": {
     "_filterBuffer": "0x80087c58"
   },
