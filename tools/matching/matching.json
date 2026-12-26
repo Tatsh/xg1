@@ -1206,6 +1206,9 @@
   "src/n64/libultra/io/sumcalc.c": {
     "__osSumcalc": "0x8008b9e0"
   },
+  "src/n64/libultra/libc/bcopy.s": {
+    "bcopy": "0x80091a10"
+  },
   "src/n64/libultra/libc/bzero.s": {
     "bzero": "0x80091d20"
   },

@@ -29,11 +29,6 @@
     "function": "guAlignF",
     "rodata_address": "0x8004c7d8"
   },
-  "src/common/libultra/drafts/libc/bcopy.c": {
-    "address": "0x80091a10",
-    "function": "bcopy",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/animationbound.c": {
     "address": "0x800f8770",
     "function": "CreateSceneAnimationBoundObject",

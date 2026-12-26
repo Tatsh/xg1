@@ -11,7 +11,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
 endif()
 
 if(CMAKE_CROSSCOMPILING)
-  target_sources(xg1_n64_libultra_libc PRIVATE bzero.s)
+  target_sources(xg1_n64_libultra_libc PRIVATE bcopy.s bzero.s)
 endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_libc

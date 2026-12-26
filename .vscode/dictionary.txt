@@ -80,6 +80,7 @@ bdbibi
 beamemitter
 beamemittercreate
 beamemitterrender
+beql
 beqz
 bezierbuild
 bezierevaluate
@@ -88,6 +89,7 @@ beziertangent
 bgez
 binutils
 blez
+bnel
 bnez
 bnkf
 bnkfnew
