@@ -15,6 +15,7 @@ s32 QueueCallbackSoundEffect(s32 sample,
     SoundEffectSlot *slot;
     s32 index;
     s32 token;
+    s32 *nextToken;
     f32 pitch;
     s32 volume;
     s32 pan;
@@ -32,7 +33,8 @@ s32 QueueCallbackSoundEffect(s32 sample,
         }
         token = g_nNextSoundEffectRequestToken;
         if (++g_nNextSoundEffectRequestToken <= 0) {
-            g_nNextSoundEffectRequestToken = 1;
+            nextToken = &g_nNextSoundEffectRequestToken;
+            *nextToken = 1;
         }
         if (sample > SOUND_EFFECT_SAMPLE_MAX_INDEX) {
             sample = SOUND_EFFECT_SAMPLE_MAX_INDEX;

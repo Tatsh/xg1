@@ -2022,6 +2022,9 @@
     "SetGeneralSoundEffectVolumeScale": "0x80059868",
     "SetMusicMasterVolume": "0x800591fc"
   },
+  "src/n64/soundeffectcallbackqueue.c": {
+    "QueueCallbackSoundEffect": "0x8005963c"
+  },
   "src/n64/soundeffectqueue.c": {
     "QueueSoundEffectWithControls": "0x80059584"
   },

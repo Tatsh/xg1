@@ -291,7 +291,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   shotdispatch.c
   speedsiphon.c
   soundeffectupdate.c
-  soundeffectcallbackqueue.c
   spinningblast.c
   spinningblastupdate.c
   menufade.c

@@ -323,6 +323,12 @@
       "size": 20
     }
   },
+  "src/n64/soundeffectcallbackqueue.c": {
+    ".rdata": {
+      "address": "0x8004bd20",
+      "size": 4
+    }
+  },
   "src/n64/spatialsoundlifecycle.c": {
     ".rdata": {
       "address": "0x8004bdcc",

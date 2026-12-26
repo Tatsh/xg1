@@ -101,7 +101,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(trackplane.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns;-Wa,-O00")
   set_source_files_properties(fontwidth.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(pakworkerstart.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
-  set_source_files_properties(soundeffectqueue.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
+  set_source_files_properties(soundeffectcallbackqueue.c soundeffectqueue.c
+                              PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(musicplayback.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racerimpact.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(pathselect.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -180,6 +181,7 @@ xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c)
 xg1_add_sn64_sources(xg1_n64 ASSEMBLER_RELEASE 2.56 screenflashdecay.c)
 
 xg1_add_sn64_sources(xg1_n64
+  soundeffectcallbackqueue.c
   soundeffectqueue.c
   assetpointerrelocate.c
   uncompressedasset.c
