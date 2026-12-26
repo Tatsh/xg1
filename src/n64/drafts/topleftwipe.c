@@ -1,6 +1,6 @@
 #include "n64/drafts/topleftwipe.h"
 
-#include "n64/drafts/transitionpattern.h"
+#include "n64/transitionpattern.h"
 
 #define TOP_LEFT_VERTEX(vertex, x, y)                                                              \
     do {                                                                                           \

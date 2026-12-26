@@ -1,6 +1,6 @@
 #include "n64/drafts/framebuffertiles.h"
-#include "n64/drafts/transitionpattern.h"
 #include "n64/menutransition.h"
+#include "n64/transitionpattern.h"
 
 void PrepareFramebufferScatterFade(s32 progress) {
     s32 opacity = TRANSITION_MAX(

@@ -1,5 +1,5 @@
-#ifndef XG1_TRANSITIONPATTERN_DRAFT_H
-#define XG1_TRANSITIONPATTERN_DRAFT_H
+#ifndef XG1_TRANSITIONPATTERN_H
+#define XG1_TRANSITIONPATTERN_H
 #include "framebuffer.h"
 #include "framebuffertransition.h"
 #include "graphicsmemory.h"

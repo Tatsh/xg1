@@ -73,7 +73,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleFixedPointSliderMenuItem](src/n64/drafts/fixedslider.c)                        | `0x80069f60` | 98.78%              | 788            | 788            | No          |
 | [UpdateRacerFollowCamera](src/n64/drafts/followcamera.c)                              | `0x800a2e38` | 96.82%              | 8956           | 8960           | No          |
 | [QueueDeferredFontGlyph](src/n64/drafts/fontbatchqueue.c)                             | `0x80062940` | 98.80%              | 568            | 568            | No          |
-| [LoadAndRelocateFontDatabase](src/n64/drafts/fontload.c)                              | `0x800619e8` | 99.26%              | 484            | 484            | No          |
 | [LookupFontGlyph](src/n64/drafts/fontlookup.c)                                        | `0x80061d04` | 92.10%              | 808            | 804            | No          |
 | [PrepareFramebufferTileTransition](src/n64/drafts/framebufferprepare.c)               | `0x800ef69c` | 83.63%              | 364            | 356            | No          |
 | [RenderFramebufferTileTransition](src/n64/drafts/framebuffertiles.c)                  | `0x800ef808` | 90.34%              | 1648           | 1632           | No          |
@@ -237,7 +236,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadLinkedTrackPortalPair](src/n64/drafts/trackportalload.c)                         | `0x800d4c34` | 92.83%              | 856            | 856            | No          |
 | [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                      | `0x800dfe94` | 87.61%              | 1332           | 1288           | No          |
 | [InitializeTrackSelectionMenu](src/n64/drafts/trackselectioninit.c)                   | `0x800df730` | 97.27%              | 520            | 516            | No          |
-| [RenderScreenTransitionPattern](src/n64/drafts/transitionpattern.c)                   | `0x800d8660` | 99.90%              | 3936           | 3936           | No          |
 | [UpdateTrackTripwireTrap](src/n64/drafts/tripwire.c)                                  | `0x800d2d5c` | 96.75%              | 2644           | 2636           | No          |
 | [CreateTrackTripwireTrap](src/n64/drafts/tripwirecreate.c)                            | `0x800d2b88` | 95.60%              | 468            | 464            | No          |
 | [RenderTrackTripwireTrap](src/n64/drafts/tripwirerender.c)                            | `0x800d37b0` | 99.52%              | 2112           | 2112           | No          |

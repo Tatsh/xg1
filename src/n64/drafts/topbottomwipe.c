@@ -1,6 +1,6 @@
 #include "n64/drafts/gamescheduler.h"
 #include "n64/drafts/racehud.h"
-#include "n64/drafts/transitionpattern.h"
+#include "n64/transitionpattern.h"
 
 void RenderTopBottomScreenWipe(f32 amount) {
     f32 extent = amount * (TRANSITION_HEIGHT / 2.0f);

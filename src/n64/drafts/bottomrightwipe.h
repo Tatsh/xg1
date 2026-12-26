@@ -1,7 +1,7 @@
 #ifndef XG1_N64_DRAFTS_BOTTOMRIGHTWIPE_H
 #define XG1_N64_DRAFTS_BOTTOMRIGHTWIPE_H
 
-#include "n64/drafts/transitionpattern.h"
+#include "n64/transitionpattern.h"
 
 /** Vertex roles in the two complementary diagonal regions. */
 enum {

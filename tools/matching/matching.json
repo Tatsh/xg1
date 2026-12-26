@@ -2206,6 +2206,9 @@
   "src/n64/trackselectionupdate.c": {
     "UpdateTrackSelectionMenu": "0x800df9bc"
   },
+  "src/n64/transitionpattern.c": {
+    "RenderScreenTransitionPattern": "0x800d8660"
+  },
   "src/n64/triangleparticles.c": {
     "RenderRacerTriangleParticles": "0x80101298"
   },

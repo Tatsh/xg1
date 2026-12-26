@@ -2,8 +2,8 @@
 #include "n64/drafts/hingedstripwipe.h"
 #include "n64/drafts/menufade.h"
 #include "n64/drafts/scatterwipe.h"
-#include "n64/drafts/transitionpattern.h"
 #include "n64/menutransition.h"
+#include "n64/transitionpattern.h"
 
 void RenderMenuScreenFadeOverlay(void) {
     u32 color = g_dwFrontendTransitionColor;

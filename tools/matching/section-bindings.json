@@ -407,6 +407,12 @@
       "size": 8
     }
   },
+  "src/n64/transitionpattern.c": {
+    ".rdata": {
+      "address": "0x8009df38",
+      "size": 36
+    }
+  },
   "src/n64/vehicleselectionpanelinit.c": {
     ".rdata": {
       "address": "0x8009e318",

@@ -1,11 +1,9 @@
-#include "transitionpattern.h"
+#include "n64/transitionpattern.h"
 
 void RenderScreenTransitionPattern(s32 red, s32 green, s32 blue) {
     s32 i;
+    s32 widthOrRow;
     s32 x;
-    s32 y;
-    s32 width;
-    s32 left;
     if (g_nScreenTransitionPattern < 0) {
         ClearFramebufferToRgb(red, green, blue);
         return;
@@ -174,13 +172,13 @@ void RenderScreenTransitionPattern(s32 red, s32 green, s32 blue) {
         break;
     case TRANSITION_VERTICAL_STRIPS:
         for (i = 0; i < TRANSITION_STRIP_COUNT; i++) {
-            width = (TRANSITION_STRIP_WIDTH * g_nScreenTransitionProgressFixed16) /
-                    TRANSITION_FIXED_ONE;
-            left = i * TRANSITION_STRIP_WIDTH + (TRANSITION_STRIP_WIDTH - width) / 2;
+            widthOrRow = (TRANSITION_STRIP_WIDTH * g_nScreenTransitionProgressFixed16) /
+                         TRANSITION_FIXED_ONE;
+            x = i * TRANSITION_STRIP_WIDTH + (TRANSITION_STRIP_WIDTH - widthOrRow) / 2;
             gSPTextureRectangle(g_pGraphicsCommandWriteCursor++,
-                                ((left) << G_TEXTURE_IMAGE_FRAC),
+                                ((x) << G_TEXTURE_IMAGE_FRAC),
                                 0,
-                                ((left + width - 1) << G_TEXTURE_IMAGE_FRAC),
+                                ((x + widthOrRow - 1) << G_TEXTURE_IMAGE_FRAC),
                                 ((TRANSITION_HEIGHT) << G_TEXTURE_IMAGE_FRAC),
                                 G_TX_RENDERTILE,
                                 0,
@@ -200,13 +198,13 @@ void RenderScreenTransitionPattern(s32 red, s32 green, s32 blue) {
                 g_pGraphicsCommandWriteCursor++, TRANSITION_COLOR_RENDER_MODE, G_RM_NOOP2);
         }
         for (i = 0; i < TRANSITION_STRIP_COUNT; i++) {
-            width = (TRANSITION_STRIP_WIDTH * g_nScreenTransitionProgressFixed16) /
-                    TRANSITION_FIXED_ONE;
-            left = i * TRANSITION_STRIP_WIDTH + (TRANSITION_STRIP_WIDTH - width) / 2;
+            widthOrRow = (TRANSITION_STRIP_WIDTH * g_nScreenTransitionProgressFixed16) /
+                         TRANSITION_FIXED_ONE;
+            x = i * TRANSITION_STRIP_WIDTH + (TRANSITION_STRIP_WIDTH - widthOrRow) / 2;
             gSPTextureRectangle(g_pGraphicsCommandWriteCursor++,
-                                ((left + width) << G_TEXTURE_IMAGE_FRAC),
+                                ((x + widthOrRow) << G_TEXTURE_IMAGE_FRAC),
                                 0,
-                                ((left + TRANSITION_STRIP_WIDTH) << G_TEXTURE_IMAGE_FRAC),
+                                ((x + TRANSITION_STRIP_WIDTH) << G_TEXTURE_IMAGE_FRAC),
                                 ((TRANSITION_HEIGHT) << G_TEXTURE_IMAGE_FRAC),
                                 G_TX_RENDERTILE,
                                 0,
@@ -218,16 +216,16 @@ void RenderScreenTransitionPattern(s32 red, s32 green, s32 blue) {
     case TRANSITION_DISSOLVE:
         /* The original transposes the lookup and reads into the following text. */
         for (x = 0; x < TRANSITION_TILE_COLUMNS; x++) {
-            for (y = 0; y < TRANSITION_TILE_ROWS; y++) {
-                if (g_aabScreenTransitionTileOrder[x][y] <
+            for (widthOrRow = 0; widthOrRow < TRANSITION_TILE_ROWS; widthOrRow++) {
+                if (g_aabScreenTransitionTileOrder[x][widthOrRow] <
                     (TRANSITION_TILE_COUNT * g_nScreenTransitionProgressFixed16) /
                         TRANSITION_FIXED_ONE) {
                     gSPTextureRectangle(
                         g_pGraphicsCommandWriteCursor++,
                         ((x * TRANSITION_TILE_WIDTH) << G_TEXTURE_IMAGE_FRAC),
-                        ((y * TRANSITION_TILE_HEIGHT) << G_TEXTURE_IMAGE_FRAC),
+                        ((widthOrRow * TRANSITION_TILE_HEIGHT) << G_TEXTURE_IMAGE_FRAC),
                         (((x + 1) * TRANSITION_TILE_WIDTH) << G_TEXTURE_IMAGE_FRAC),
-                        (((y + 1) * TRANSITION_TILE_HEIGHT) << G_TEXTURE_IMAGE_FRAC),
+                        (((widthOrRow + 1) * TRANSITION_TILE_HEIGHT) << G_TEXTURE_IMAGE_FRAC),
                         G_TX_RENDERTILE,
                         0,
                         0,
@@ -247,17 +245,17 @@ void RenderScreenTransitionPattern(s32 red, s32 green, s32 blue) {
             gDPSetRenderMode(
                 g_pGraphicsCommandWriteCursor++, TRANSITION_COLOR_RENDER_MODE, G_RM_NOOP2);
         }
-        for (i = 0; i < TRANSITION_TILE_COLUMNS; i++) {
-            for (y = 0; y < TRANSITION_TILE_ROWS; y++) {
-                if (g_aabScreenTransitionTileOrder[i][y] >
+        for (x = 0; x < TRANSITION_TILE_COLUMNS; x++) {
+            for (widthOrRow = 0; widthOrRow < TRANSITION_TILE_ROWS; widthOrRow++) {
+                if (g_aabScreenTransitionTileOrder[x][widthOrRow] >
                     (TRANSITION_TILE_COUNT * g_nScreenTransitionProgressFixed16) /
                         TRANSITION_FIXED_ONE) {
                     gSPTextureRectangle(
                         g_pGraphicsCommandWriteCursor++,
-                        ((i * TRANSITION_TILE_WIDTH) << G_TEXTURE_IMAGE_FRAC),
-                        ((y * TRANSITION_TILE_HEIGHT) << G_TEXTURE_IMAGE_FRAC),
-                        (((i + 1) * TRANSITION_TILE_WIDTH) << G_TEXTURE_IMAGE_FRAC),
-                        (((y + 1) * TRANSITION_TILE_HEIGHT) << G_TEXTURE_IMAGE_FRAC),
+                        ((x * TRANSITION_TILE_WIDTH) << G_TEXTURE_IMAGE_FRAC),
+                        ((widthOrRow * TRANSITION_TILE_HEIGHT) << G_TEXTURE_IMAGE_FRAC),
+                        (((x + 1) * TRANSITION_TILE_WIDTH) << G_TEXTURE_IMAGE_FRAC),
+                        (((widthOrRow + 1) * TRANSITION_TILE_HEIGHT) << G_TEXTURE_IMAGE_FRAC),
                         G_TX_RENDERTILE,
                         0,
                         0,

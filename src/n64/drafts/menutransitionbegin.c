@@ -1,5 +1,5 @@
 #include "n64/drafts/menufade.h"
-#include "n64/drafts/transitionpattern.h"
+#include "n64/transitionpattern.h"
 
 void BeginFrontendScreenTransition(MenuScreenDescriptor *descriptor) {
     s32 index, selected, executing, currentOrFirst;
