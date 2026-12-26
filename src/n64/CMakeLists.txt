@@ -291,6 +291,7 @@ xg1_add_sn64_sources(xg1_n64
   racemodeselectioninit.c
   racemodeconfigtable.c
   scheduledanimationrender.c
+  scheduledanimationupdate.c
   trackflashupdate.c
   cartridgetransferinit.c
   trackpathprobeinit.c

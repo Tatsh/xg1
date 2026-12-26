@@ -169,7 +169,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [PrepareFramebufferScatterFade](src/n64/drafts/scatterprepare.c)                      | `0x800f00d8` | 93.06%              | 392            | 384            | No          |
 | [DrawScatteredTileScreenWipe](src/n64/drafts/scatterwipe.c)                           | `0x80060724` | 88.01%              | 804            | 804            | No          |
 | [LoadCameraFacingSceneBillboard](src/n64/drafts/scenebillboardload.c)                 | `0x801018b8` | 92.66%              | 316            | 316            | No          |
-| [UpdateScheduledSceneAnimationSequences](src/n64/drafts/scheduledanimationupdate.c)   | `0x800fb9f0` | 93.54%              | 480            | 476            | No          |
 | [InitializeScorePickupPlacement](src/n64/drafts/scorepickupinit.c)                    | `0x801045e8` | 94.30%              | 516            | 508            | No          |
 | [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                          | `0x80104b48` | 97.48%              | 1892           | 1892           | No          |
 | [ExportMaskedBlurScreenshotTga](src/n64/drafts/screenshot.c)                          | `0x8006a3d8` | 91.83%              | 712            | 712            | No          |

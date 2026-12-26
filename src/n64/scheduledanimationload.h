@@ -12,7 +12,9 @@ enum {
     SCHEDULED_ANIMATION_LIMIT = 6, /*!< Maximum loaded sequences, including inactive sequences. */
     SCHEDULED_ANIMATION_EMITTER_COUNT = 2, /*!< First two loaded sequences can create emitters. */
     SCHEDULED_ANIMATION_EMITTER_TRACK = 3, /*!< Track whose scheduled models create emitters. */
+    SCHEDULED_ANIMATION_STOP = 0,          /*!< Disable playback and rewind at the end. */
     SCHEDULED_ANIMATION_LOOP = 1,          /*!< Looping mode starts playback immediately. */
+    SCHEDULED_ANIMATION_HOLD_FRAME = 2,    /*!< Skip the end-of-sequence rewind. */
     SCHEDULED_ANIMATION_UNOBSERVED_TICK = -65536 /*!< Initial visibility and update ticks. */
 };
 

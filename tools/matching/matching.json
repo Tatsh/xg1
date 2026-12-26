@@ -2013,6 +2013,9 @@
   "src/n64/scheduledanimationrender.c": {
     "RenderAndActivateScheduledSceneAnimations": "0x800fbbd0"
   },
+  "src/n64/scheduledanimationupdate.c": {
+    "UpdateScheduledSceneAnimationSequences": "0x800fb9f0"
+  },
   "src/n64/scoredigits.c": {
     "DrawRacerScoreDigits": "0x800bb310"
   },

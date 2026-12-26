@@ -4,7 +4,6 @@
 #include "n64/scheduledanimationload.h"
 
 enum {
-    SCHEDULED_ANIMATION_STOP = 0,
     SCHEDULED_ANIMATION_EMISSION_FRAME = 5,
     SCHEDULED_ANIMATION_EMISSION_DURATION = 120,
     SCHEDULED_ANIMATION_VISIBILITY_GRACE = 3,
@@ -32,6 +31,8 @@ void UpdateScheduledSceneAnimationSequences(void) {
                 state = &g_apScheduledSceneAnimationStates[i]->animation.state;
                 if (state->frame >= state->frameCount - 1) {
                     switch (g_apScheduledSceneAnimationDescriptors[i]->playbackMode) {
+                    case SCHEDULED_ANIMATION_HOLD_FRAME:
+                        break;
                     case SCHEDULED_ANIMATION_LOOP:
                         SeekSceneAnimationFrame(state, 0, SCENE_ANIMATION_REBUILD_SLOTS);
                         break;
