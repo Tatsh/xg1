@@ -330,7 +330,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   scorepickupinit.c
   menubackgroundinit.c
   lensflareocclusion.c
-  scrollingdecoration.c
   scrollingtrackcreate.c
   spreadvolley.c
   racerportalupdate.c

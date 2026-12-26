@@ -8,12 +8,14 @@
      GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA) |                                   \
      GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA))
 
-/* shortcut: Stack layout and scheduling differ; recover original scratch use before matching. */
 void RenderTwoLayerScrollingDecoration(const RacerCameraState *camera,
                                        DecorationScroll *object,
                                        s32 matrixBank) {
     RacerCameraState *cameraData = (RacerCameraState *)camera;
+    /* The original frame leaves 64 bytes below the matrix and 112 above it unused. */
+    u32 unusedBelow[16];
     f32 translation[4][4];
+    u32 unusedAbove[28];
     f32(*translationMatrix)[4] = translation;
 
     object->renderable.displayListStart = g_pAlternateDisplayListCursor;

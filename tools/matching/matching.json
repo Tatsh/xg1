@@ -1948,6 +1948,9 @@
   "src/n64/screenwaving.c": {
     "DrawScreenWavingArtwork": "0x801055ac"
   },
+  "src/n64/scrollingdecoration.c": {
+    "RenderTwoLayerScrollingDecoration": "0x801043d8"
+  },
   "src/n64/scrollingdecorationcreate.c": {
     "CreateTwoLayerScrollingDecoration": "0x80104320"
   },
