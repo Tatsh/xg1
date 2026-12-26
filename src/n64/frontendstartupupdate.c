@@ -34,20 +34,20 @@ void UpdateFrontendStartupStages(void *context, s32 active) {
         break;
     case FRONTEND_STARTUP_CHECK_CAPACITY:
         port = FindUsableControllerPakPort();
-        if (port < 0) {
-            g_nFrontendStartupStage++;
-        } else {
+        if (port >= 0) {
             BeginControllerPakCapacityCheck(
                 context, AdvanceStartupMenuStage, port, GetSerializedGameSaveSize());
+            break;
         }
+        g_nFrontendStartupStage++;
         break;
     case FRONTEND_STARTUP_LOAD_SAVE:
         port = FindUsableControllerPakPort();
-        if (port < 0) {
-            g_nFrontendStartupStage++;
-        } else {
+        if (port >= 0) {
             BeginControllerPakSaveLoad(context, AdvanceStartupMenuStage, port, DeserializeGameSave);
+            break;
         }
+        g_nFrontendStartupStage++;
         break;
     case FRONTEND_STARTUP_LOAD_OVERLAY:
         if (IsMenuScreenPresent(g_apfnFrontendTransitionCallbacks)) {
@@ -57,9 +57,12 @@ void UpdateFrontendStartupStages(void *context, s32 active) {
         osWritebackDCacheAll();
         osInvalICache(g_adSecondaryRuntimeImage, (s32)g_abSecondaryRuntimeImageSize);
         /* Fall through after installing the runtime overlay. */
-    case FRONTEND_STARTUP_ADVANCE_OVERLAY:
-        g_nFrontendStartupStage++;
+    case FRONTEND_STARTUP_ADVANCE_OVERLAY: {
+        s32 *stage = &g_nFrontendStartupStage;
+
+        (*stage)++;
         break;
+    }
     case FRONTEND_STARTUP_BEGIN_PRESENTATION:
         SetMusicFadeDurations(0, 0);
         SetMusicMasterVolume(g_nConfiguredMusicVolume);

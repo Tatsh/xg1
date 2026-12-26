@@ -438,6 +438,9 @@
   "src/n64/frontendstartupmessage.c": {
     "RenderFrontendStartupMessage": "0x80061060"
   },
+  "src/n64/frontendstartupupdate.c": {
+    "UpdateFrontendStartupStages": "0x80060ea0"
+  },
   "src/n64/fullscreenoverlay.c": {
     "DrawFullScreenColorOverlay": "0x8005fa28"
   },

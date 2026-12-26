@@ -102,7 +102,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(expandingflashcreate.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(trackplane.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns;-Wa,-O00")
   set_source_files_properties(fontwidth.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
-  set_source_files_properties(pakworkerstart.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
+  set_source_files_properties(frontendstartupupdate.c pakworkerstart.c
+                              PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(animationstateadvance.c PROPERTIES
     COMPILE_OPTIONS "-fno-strength-reduce;-fno-force-addr")
   set_source_files_properties(pakpoll.c PROPERTIES
@@ -213,6 +214,7 @@ xg1_add_sn64_sources(xg1_n64
   audiodmarecycle.c
   pakworkerstart.c
   frontendstartupmessage.c
+  frontendstartupupdate.c
   lensflarepoolinit.c
   lensflareacquire.c
   lensflareposition.c

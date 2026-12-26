@@ -269,11 +269,6 @@
     "function": "RenderFramebufferTileTransition",
     "rodata_address": "0x8009e8e0"
   },
-  "src/n64/drafts/frontendstartupupdate.c": {
-    "address": "0x80060ea0",
-    "function": "UpdateFrontendStartupStages",
-    "rodata_address": "0x8004c060"
-  },
   "src/n64/drafts/fullracehud.c": {
     "address": "0x800bfea0",
     "function": "RenderFullViewportRaceHud",
