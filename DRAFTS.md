@@ -236,7 +236,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ScaleEnvelopeGainForSamples](src/n64/libultra/drafts/audio/envmixer.c)               | `0x8008713c` | 100.00%             | 176            | 176            | Yes         |
 | [alEnvmixerPull](src/n64/libultra/drafts/audio/envmixer.c)                            | `0x800871ec` | 91.45%              | 1352           | 1356           | No          |
 | [alFxPull](src/n64/libultra/drafts/audio/fxpull.c)                                    | `0x800884bc` | 90.36%              | 832            | 828            | No          |
-| [_saveBuffer](src/n64/libultra/drafts/audio/fxsavebuffer.c)                           | `0x80087d10` | 96.73%              | 392            | 388            | No          |
 | [__handleMetaMsg](src/n64/libultra/drafts/audio/handlemetamsg.c)                      | `0x80082b4c` | 70.17%              | 120            | 120            | No          |
 | [alRaw16Pull](src/n64/libultra/drafts/audio/raw16.c)                                  | `0x80086054` | 84.30%              | 940            | 952            | No          |
 | [HandleStandardSequenceMidiMessage](src/n64/libultra/drafts/audio/seqmidimsg.c)       | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |

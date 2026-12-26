@@ -19,7 +19,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     sndplayer.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O3")
-  set_source_files_properties(fxsavebuffer.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
   set_source_files_properties(envmixer.c PROPERTIES XG1_IDO_OPTIONS "-Wab,-r4300_mul")
 endif()
 
@@ -29,7 +28,6 @@ xg1_add_ido_sources(xg1_n64_libultra_drafts_audio
   bnkfpatchinst.c
   cseqnext.c
   fxpull.c
-  fxsavebuffer.c
   adpcm.c
   cspmidimsg.c
   envmixer.c
