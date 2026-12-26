@@ -10,6 +10,10 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(xlitob.c xprintf.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
 endif()
 
+if(CMAKE_CROSSCOMPILING)
+  target_sources(xg1_n64_libultra_libc PRIVATE bzero.s)
+endif()
+
 xg1_add_ido_sources(xg1_n64_libultra_libc
   sprintf.c
   xlitob.c

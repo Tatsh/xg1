@@ -24,7 +24,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [BuildViewRotationFromDirectionAndUp](src/common/drafts/viewrotation.c)               | `0x8005649c` | 91.79%              | 616            | 580            | No          |
 | [guAlignF](src/common/libultra/drafts/gu/alignf.c)                                    | `0x8007c3f0` | 93.48%              | 448            | 448            | No          |
 | [bcopy](src/common/libultra/drafts/libc/bcopy.c)                                      | `0x80091a10` | 33.65%              | 772            | 808            | No          |
-| [bzero](src/common/libultra/drafts/libc/bzero.c)                                      | `0x80091d20` | -25.90%             | 156            | 180            | No          |
 | [CreateSceneAnimationBoundObject](src/n64/drafts/animationbound.c)                    | `0x800f8770` | 99.34%              | 728            | 728            | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                         | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [UpdateAndDrawSceneAnimationSlots](src/n64/drafts/animationframe.c)                   | `0x800f7254` | 85.14%              | 436            | 436            | No          |

@@ -1206,6 +1206,9 @@
   "src/n64/libultra/io/sumcalc.c": {
     "__osSumcalc": "0x8008b9e0"
   },
+  "src/n64/libultra/libc/bzero.s": {
+    "bzero": "0x80091d20"
+  },
   "src/n64/libultra/libc/sprintf.c": {
     "sprintf": "0x800920a4"
   },
