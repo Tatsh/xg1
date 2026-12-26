@@ -35,7 +35,7 @@ extern ProceduralHeatPool *g_pProceduralHeatPool;
  * four bytes of the following intensity-to-nibble table as a pointer, as in the ROM.
  * @ghidraAddress USA: 0x80107140
  */
-extern const u16 *const g_apProceduralHeatPalettes[];
+extern const u16 *g_apProceduralHeatPalettes[];
 
 /** Map heat intensities zero through 47 to a four-bit texture value.
  * The ROM table has 48 bytes. The converter performs no upper-bound check.

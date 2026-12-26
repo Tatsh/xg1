@@ -30,8 +30,8 @@ ProceduralHeatStyleView *AcquireProceduralTextureStyle(s32 selector) {
             AllocateMainResourceArena(HEAT_STYLE_WIDTH * (HEAT_STYLE_HEIGHT + 1));
         style->view.detailTexture =
             AllocateMainResourceArena(HEAT_STYLE_WIDTH * HEAT_STYLE_HEIGHT / 2);
-        style->unrecoveredResetState[0] = 0;
         style->view.palette = g_apProceduralHeatPalettes[selector];
+        style->unrecoveredResetState[0] = 0;
         style->unrecoveredResetState[1] =
             GenerateBoundedGameRandom(HEAT_STYLE_RESET_RANDOM_RANGE) + HEAT_STYLE_RESET_RANDOM_BIAS;
         style->style = selector;
