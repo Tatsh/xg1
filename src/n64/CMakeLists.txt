@@ -458,6 +458,7 @@ xg1_add_sn64_sources(xg1_n64
   menuentryinput.c
   project_point_guarded.c
   resultsrow.c
+  contacteffectupdate.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

@@ -16,6 +16,8 @@ enum {
 };
 
 void UpdateRacerContactEffect(RacerContactEffectCandidate *object) {
+    /* The original routine reserves 32 bytes of unused stack space. */
+    u32 unused[8];
     RacerPhysicsStateCandidate *racer = (RacerPhysicsStateCandidate *)object->racer;
 
     switch (object->phase) {

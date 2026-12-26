@@ -291,6 +291,9 @@
   "src/n64/contacteffect_create.c": {
     "CreateRacerContactEffect": "0x80105ba0"
   },
+  "src/n64/contacteffectupdate.c": {
+    "UpdateRacerContactEffect": "0x80105f44"
+  },
   "src/n64/contactorientation.c": {
     "OrientEffectFromRacerContact": "0x80105c8c"
   },
