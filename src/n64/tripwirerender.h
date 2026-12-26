@@ -1,9 +1,9 @@
-#ifndef XG1_TRIPWIRERENDER_DRAFT_H
-#define XG1_TRIPWIRERENDER_DRAFT_H
+#ifndef XG1_N64_TRIPWIRERENDER_H
+#define XG1_N64_TRIPWIRERENDER_H
 
-#include "graphicsmemory.h"
-#include "tripwire.h"
-#include "weaponrender.h"
+#include "n64/drafts/tripwire.h"
+#include "n64/drafts/weaponrender.h"
+#include "n64/graphicsmemory.h"
 
 enum {
     TRIPWIRE_BEAM_VERTICES = 4,

@@ -1,6 +1,6 @@
-#include "tripwirerender.h"
+#include "n64/tripwirerender.h"
 
-void RenderTrackTripwireTrap(RacerCameraState *camera, TrackTripwireTrap *object, s32 bufferIndex) {
+void RenderTrackTripwireTrap(RacerCameraState *camera, TrackTripwireTrap *trap, s32 bufferIndex) {
     f32 scale[4][4];
     f32 transform[4][4];
     f32 orientation[4][4];
@@ -15,6 +15,7 @@ void RenderTrackTripwireTrap(RacerCameraState *camera, TrackTripwireTrap *object
     f32 firstWobble;
     f32 secondWobble;
     s32 i;
+    TrackTripwireTrap *object = trap;
 
     vertices = 0;
     if (object->cachedBeamBufferIndex != bufferIndex) {

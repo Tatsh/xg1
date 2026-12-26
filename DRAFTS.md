@@ -227,7 +227,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [InitializeTrackSelectionMenu](src/n64/drafts/trackselectioninit.c)                   | `0x800df730` | 97.27%              | 520            | 516            | No          |
 | [UpdateTrackTripwireTrap](src/n64/drafts/tripwire.c)                                  | `0x800d2d5c` | 96.75%              | 2644           | 2636           | No          |
 | [CreateTrackTripwireTrap](src/n64/drafts/tripwirecreate.c)                            | `0x800d2b88` | 95.60%              | 468            | 464            | No          |
-| [RenderTrackTripwireTrap](src/n64/drafts/tripwirerender.c)                            | `0x800d37b0` | 99.52%              | 2112           | 2112           | No          |
 | [DrawTrackTurnDirectionIndicator](src/n64/drafts/turnindicator.c)                     | `0x800bad60` | 97.35%              | 1456           | 1456           | No          |
 | [TestTwoSidedTrackTriangleCrossings](src/n64/drafts/twosidedcollision.c)              | `0x800b090c` | 93.35%              | 2528           | 2556           | No          |
 | [QueryTwoSidedCrossingsInTrackGrid](src/n64/drafts/twosidedgrid.c)                    | `0x800b12ec` | 95.27%              | 960            | 952            | No          |

@@ -437,6 +437,12 @@
       "size": 36
     }
   },
+  "src/n64/tripwirerender.c": {
+    ".rdata": {
+      "address": "0x8009dcf0",
+      "size": 28
+    }
+  },
   "src/n64/vehicleselectionpanelinit.c": {
     ".rdata": {
       "address": "0x8009e318",

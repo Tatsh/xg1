@@ -1372,3 +1372,7 @@ PROVIDE(g_flLocalizedTextBannerScale = 0x8004c050);
 PROVIDE(g_flLocalizedTextBannerCenterX = 0x8004c054);
 PROVIDE(g_flLocalizedTextBannerCenterY = 0x8004c058);
 PROVIDE(g_pRacerNeighborResponse = 0x80169ad8);
+PROVIDE(g_adWeaponHingedAttachment = 0x8011d0b8);
+PROVIDE(g_adWeaponHingedAttachmentDetail = 0x8011d2d0);
+PROVIDE(g_adTripwireEndpointSetup = 0x8010ab80);
+PROVIDE(g_adTripwireBeamSetup = 0x8010abe0);
