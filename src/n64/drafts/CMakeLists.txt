@@ -21,8 +21,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(selectionstats.c PROPERTIES COMPILE_OPTIONS "-fno-strength-reduce")
   set_source_files_properties(pathprobeahead.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(windcallback.c PROPERTIES
-    COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(
     wideracehud.c
     tallracehud.c
@@ -145,7 +143,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   topleftwipe.c
   selectionstats.c
   pathprobeahead.c
-  windcallback.c
   bottomrightwipe.c
   scatterwipe.c
   scatterprepare.c

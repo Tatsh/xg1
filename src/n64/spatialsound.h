@@ -40,7 +40,7 @@ extern AudioListenerSnapshotBanks g_adAudioListenerSnapshots[SPATIAL_SOUND_LISTE
 /** Signed stereo offsets indexed by screen arrangement and listener, in pan units.
  * @ghidraAddress USA: 0x80095efc
  */
-extern const s8 g_abAudioListenerPanOffsets[SPATIAL_SOUND_LAYOUTS][SPATIAL_SOUND_LISTENERS];
+extern s8 g_abAudioListenerPanOffsets[SPATIAL_SOUND_LAYOUTS][SPATIAL_SOUND_LISTENERS];
 
 /** Initial nearest-listener search distance, 28672 world units.
  * @ghidraAddress USA: 0x8004bd6c

@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_WINDCALLBACK_H
-#define XG1_N64_DRAFTS_WINDCALLBACK_H
+#ifndef XG1_N64_WINDCALLBACK_H
+#define XG1_N64_WINDCALLBACK_H
 
 #include "n64/drafts/continuoussound.h"
 #include "n64/drafts/followcamera.h"

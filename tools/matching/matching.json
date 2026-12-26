@@ -2447,6 +2447,9 @@
   "src/n64/weapontrackedsound.c": {
     "HandleTrackedSourceSpatialSound": "0x8005a8e8"
   },
+  "src/n64/windcallback.c": {
+    "HandleRacerWindSound": "0x8005aff8"
+  },
   "src/n64/workheapreset.c": {
     "ResetWorkHeap": "0x8004d344"
   }

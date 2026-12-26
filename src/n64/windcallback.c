@@ -1,4 +1,4 @@
-#include "n64/drafts/windcallback.h"
+#include "n64/windcallback.h"
 
 s32 HandleRacerWindSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2) {
     AudioRacerSnapshot *racer = &g_adAudioRacerSnapshots[userData2][g_nAudioSnapshotBank];
@@ -62,9 +62,9 @@ s32 HandleRacerWindSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 us
                                 g_flWindSoundPitchResponseScale;
         slot->volumeFixed16 = (slot->volumeFixed16 * WIND_SOUND_HISTORY_WEIGHT + volume) /
                               WIND_SOUND_RESPONSE_DIVISOR;
-        slot->effectsMix = 0;
         slot->pan =
             g_abAudioListenerPanOffsets[g_nSplitScreenLayout][userData2] + WIND_SOUND_CENTER_PAN;
+        slot->effectsMix = 0;
         break;
     }
     return 0;
