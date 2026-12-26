@@ -1,5 +1,6 @@
 add_library(xg1_n64 STATIC
   bootstrap.c
+  camerasetuphook.c
   controllerpak.c
   controller.c
   controllerpakfont.c
