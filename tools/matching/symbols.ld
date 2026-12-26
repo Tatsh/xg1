@@ -372,6 +372,7 @@ g_abResourceStreamDmaBuffers = 0x80166CB0;
 g_adResourceStreamIoMessage = 0x80168A28;
 g_abLzhufPositionCodes = 0x80095AF8;
 g_abLzhufPositionLengths = 0x80095BF8;
+g_abRomDmaAlignmentBuffer = 0x801579C0;
 g_adPiDmaCompletionQueue = 0x801676C8;
 g_pMovableResourceHandleEntries = 0x8015C8B8;
 g_wMovableResourceFreeHandleHead = 0x8015C8BC;

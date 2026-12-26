@@ -5,6 +5,11 @@
 enum { ROM_DMA_UNALIGNED_OFFSET_MASK = ROM_DMA_UNALIGNED_BLOCK_BYTES - 1 };
 
 void ReadUnalignedRomDmaBlocking(u32 romAddress, void *destination, s32 size) {
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+    register s32 remaining __asm__("$18") = size;
+#else
+    s32 remaining = size;
+#endif
     OSIoMesg transfer;
     OSMesg message;
     s32 offset = romAddress & ROM_DMA_UNALIGNED_OFFSET_MASK;
@@ -22,7 +27,7 @@ void ReadUnalignedRomDmaBlocking(u32 romAddress, void *destination, s32 size) {
                      ROM_DMA_UNALIGNED_BLOCK_BYTES,
                      &g_adPiDmaCompletionQueue);
         osRecvMesg(&g_adPiDmaCompletionQueue, &message, OS_MESG_BLOCK);
-        end = size + offset;
+        end = remaining + offset;
         if (end <= ROM_DMA_UNALIGNED_BLOCK_BYTES) {
             for (index = offset; index < end; index++) {
                 *output++ = g_abRomDmaAlignmentBuffer[index];
@@ -31,18 +36,18 @@ void ReadUnalignedRomDmaBlocking(u32 romAddress, void *destination, s32 size) {
         }
         for (index = offset; index < ROM_DMA_UNALIGNED_BLOCK_BYTES; index++) {
             *output++ = g_abRomDmaAlignmentBuffer[index];
+            remaining--;
             romAddress++;
-            size--;
         }
         osWritebackDCacheAll();
     }
-    osInvalDCache(output, size);
+    osInvalDCache(output, remaining);
     osPiStartDma(&transfer,
                  OS_MESG_PRI_NORMAL,
                  OS_READ,
                  romAddress,
                  output,
-                 size,
+                 remaining,
                  &g_adPiDmaCompletionQueue);
     osRecvMesg(&g_adPiDmaCompletionQueue, &message, OS_MESG_BLOCK);
 }

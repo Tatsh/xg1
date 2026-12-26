@@ -1858,6 +1858,9 @@
     "LoadLzhufResourceToBuffer": "0x8004d714",
     "ReadRomDmaBlocking": "0x8004d128"
   },
+  "src/n64/romdmaunaligned.c": {
+    "ReadUnalignedRomDmaBlocking": "0x8004d1a8"
+  },
   "src/n64/rosterentry.c": {
     "HandleTournamentRosterEntryEvent": "0x800f338c"
   },

@@ -581,5 +581,4 @@ PROVIDE(g_flRacerTriangleParticleModeOneScale = 0x8009F128);
 PROVIDE(g_flRacerTriangleParticleModeTwoScale = 0x8009F12C);
 PROVIDE(g_flRacerTriangleParticleModeThreeFourScale = 0x8009F130);
 PROVIDE(g_adShockwavePulseMaterial = 0x80108E60);
-PROVIDE(g_abRomDmaAlignmentBuffer = 0x801579C0);
 PROVIDE(g_adTrackInfluenceLinks = 0x80177768);
