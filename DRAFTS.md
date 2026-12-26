@@ -155,7 +155,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RunRaceSimulationWorkerThread](src/n64/drafts/raceworker.c)                          | `0x800524e8` | 92.68%              | 5108           | 5060           | No          |
 | [ApplyRadialRacerScreenFlash](src/n64/drafts/radialflash.c)                           | `0x800f485c` | 89.38%              | 352            | 352            | No          |
 | [DrawRearRacerRadar](src/n64/drafts/rearradar.c)                                      | `0x800bde7c` | 90.35%              | 1696           | 1688           | No          |
-| [CompactMovableResourceHeap](src/n64/drafts/resourcecompact.c)                        | `0x80061470` | 92.21%              | 272            | 264            | No          |
 | [RenderResultNotificationPresentation](src/n64/drafts/resultnotification.c)           | `0x800ee7fc` | 95.58%              | 1096           | 1104           | No          |
 | [DrawAnimatedResultsCell](src/n64/drafts/resultscell.c)                               | `0x800eb0e0` | 93.18%              | 2112           | 2072           | No          |
 | [EndAnimatedResultsRow](src/n64/drafts/resultsrowend.c)                               | `0x800eaf44` | 95.78%              | 412            | 416            | No          |

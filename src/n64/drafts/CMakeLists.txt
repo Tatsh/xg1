@@ -1,5 +1,5 @@
 add_library(xg1_n64_drafts STATIC)
-target_sources(xg1_n64_drafts PRIVATE monitorvectors.c pakdialoginit.c resourcecompact.c)
+target_sources(xg1_n64_drafts PRIVATE monitorvectors.c pakdialoginit.c)
 target_link_libraries(xg1_n64_drafts PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_drafts)
 

@@ -1911,6 +1911,9 @@
     "GetResourceHeapFreeSpaceStatistics": "0x80061580",
     "LoadResourceIntoPermanentStorage": "0x80061860"
   },
+  "src/n64/resourcecompact.c": {
+    "CompactMovableResourceHeap": "0x80061470"
+  },
   "src/n64/resourcehandleallocate.c": {
     "AllocateMovableResourceHandle": "0x80061220"
   },

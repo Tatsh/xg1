@@ -689,11 +689,6 @@
     "function": "DrawRearRacerRadar",
     "rodata_address": "0x8009c9d0"
   },
-  "src/n64/drafts/resourcecompact.c": {
-    "address": "0x80061470",
-    "function": "CompactMovableResourceHeap",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/resultnotification.c": {
     "address": "0x800ee7fc",
     "function": "RenderResultNotificationPresentation",
