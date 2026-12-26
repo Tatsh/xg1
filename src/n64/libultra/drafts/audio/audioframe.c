@@ -34,7 +34,6 @@ Acmd *alAudioFrame(Acmd *commands, s32 *commandCount, s16 *output, s32 sampleCou
     ALSynth *synthesizer = g_pAudioDriver;
     s16 outputDmem = 0;
     Acmd *cursor = commands;
-    Acmd *blockCommands;
     s32 count;
     s16 *destination = output;
 
@@ -50,13 +49,18 @@ Acmd *alAudioFrame(Acmd *commands, s32 *commandCount, s16 *output, s32 sampleCou
     }
     synthesizer->parameterSamples &= ~(AUDIO_FRAME_SAMPLE_ALIGNMENT - 1);
     while (sampleCount > 0) {
+        Acmd *segment;
+        Acmd *blockCommands;
+        ALSaveFilter *outputFilter;
+
         count = synthesizer->maxOutputSamples < sampleCount ? synthesizer->maxOutputSamples :
                                                               sampleCount;
-        blockCommands = cursor;
-        blockCommands->words.w0 = (u32)A_SEGMENT << 24;
-        blockCommands->words.w1 = 0;
-        blockCommands++;
-        filter = &synthesizer->outputFilter->filter;
+        segment = cursor;
+        segment->words.w0 = (u32)A_SEGMENT << 24;
+        segment->words.w1 = 0;
+        blockCommands = segment + 1;
+        outputFilter = synthesizer->outputFilter;
+        filter = &outputFilter->filter;
         filter->parameterHandler(filter, AL_FILTER_SET_DRAM, destination);
         cursor = filter->pullHandler(
             filter, &outputDmem, count, synthesizer->currentSamples, blockCommands);
