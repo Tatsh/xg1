@@ -71,6 +71,12 @@
       "size": 8
     }
   },
+  "src/n64/animationlight.c": {
+    ".rdata": {
+      "address": "0x8009ed50",
+      "size": 72
+    }
+  },
   "src/n64/animationtransform.c": {
     ".rdata": {
       "address": "0x8009ed30",

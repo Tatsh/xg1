@@ -25,7 +25,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CreateSceneAnimationBoundObject](src/n64/drafts/animationbound.c)                    | `0x800f8770` | 99.34%              | 728            | 728            | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                         | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [UpdateAndDrawSceneAnimationSlots](src/n64/drafts/animationframe.c)                   | `0x800f7254` | 85.14%              | 436            | 436            | No          |
-| [UpdateSceneAnimationLight](src/n64/drafts/animationlight.c)                          | `0x800f963c` | 92.07%              | 348            | 340            | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)                  | `0x800fa634` | 96.72%              | 2296           | 2296           | No          |
 | [AppendWideTextToLayout](src/n64/drafts/appendwidetext.c)                             | `0x800642a4` | 87.33%              | 352            | 344            | No          |
 | [RenderAreaExplosionWithDebris](src/n64/drafts/areaexplosion.c)                       | `0x800b7300` | 96.33%              | 2668           | 2628           | No          |

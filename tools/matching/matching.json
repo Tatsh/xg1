@@ -210,6 +210,9 @@
   "src/n64/animationframeseek.c": {
     "SeekSceneAnimationFrame": "0x800f6558"
   },
+  "src/n64/animationlight.c": {
+    "UpdateSceneAnimationLight": "0x800f963c"
+  },
   "src/n64/animationlighting.c": {
     "ApplySceneAnimationLighting": "0x800f8a84"
   },

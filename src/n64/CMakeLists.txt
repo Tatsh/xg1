@@ -349,6 +349,7 @@ xg1_add_sn64_sources(xg1_n64
   menuedgegradient.c
   playlistoverlay.c
   animationtransform.c
+  animationlight.c
   animationlighting.c
   animatedbillboard.c
   animatedemitter.c
