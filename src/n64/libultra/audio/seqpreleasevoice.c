@@ -8,7 +8,9 @@ void __seqpReleaseVoice(ALSeqPlayer *player, ALVoice *voice, s32 microseconds) {
 
     sequenceVoice = voice->clientData;
     if (sequenceVoice->envelopePhase == 0) {
-        item = (ALEventListItem *)player->eventQueue.allocList.next;
+        ALEventQueue *queue = &player->eventQueue;
+
+        item = (ALEventListItem *)queue->allocList.next;
         while (item) {
             next = (ALEventListItem *)item->node.next;
             if (item->event.type == AL_SEQP_ENV_EVT &&
@@ -17,7 +19,7 @@ void __seqpReleaseVoice(ALSeqPlayer *player, ALVoice *voice, s32 microseconds) {
                     next->delta += item->delta;
                 }
                 alUnlink(&item->node);
-                alLink(&item->node, &player->eventQueue.freeList);
+                alLink(&item->node, &queue->freeList);
             }
             item = next;
         }

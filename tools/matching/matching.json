@@ -731,6 +731,9 @@
   "src/n64/libultra/audio/seqpostnext.c": {
     "__postNextSeqEvent": "0x80082a70"
   },
+  "src/n64/libultra/audio/seqpreleasevoice.c": {
+    "__seqpReleaseVoice": "0x8008282c"
+  },
   "src/n64/libultra/audio/seqpstoposc.c": {
     "__seqpStopOsc": "0x80083c30"
   },
