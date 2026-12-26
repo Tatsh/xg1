@@ -664,11 +664,6 @@
     "function": "DrawAnimatedResultsCell",
     "rodata_address": "0x8009e6f0"
   },
-  "src/n64/drafts/resultsrowend.c": {
-    "address": "0x800eaf44",
-    "function": "EndAnimatedResultsRow",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/romdmabuffered.c": {
     "address": "0x80056d74",
     "function": "ReadRomWithDoubleBufferedDma",

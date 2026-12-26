@@ -1986,6 +1986,9 @@
   "src/n64/resultsrow.c": {
     "BeginAnimatedResultsRow": "0x800eace0"
   },
+  "src/n64/resultsrowend.c": {
+    "EndAnimatedResultsRow": "0x800eaf44"
+  },
   "src/n64/resultssaveprompt.c": {
     "UpdateRaceResultsSavePromptSequence": "0x800e8128"
   },

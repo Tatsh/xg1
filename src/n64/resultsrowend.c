@@ -18,8 +18,8 @@ void EndAnimatedResultsRow(void) {
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
         gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_XLU_SURF, G_RM_NOOP2);
         gDPSetCombineMode(g_pGraphicsCommandWriteCursor++, G_CC_SHADE, G_CC_SHADE);
-        opacity = (slide < 0 ? -slide : slide) * RESULTS_ROW_EDGE_ALPHA_SCALE;
-        opacity = RESULTS_CLAMP(opacity);
+
+        opacity = RESULTS_CLAMP((slide < 0 ? -slide : slide) * RESULTS_ROW_EDGE_ALPHA_SCALE);
         if (slide < 0) {
             leftColor = RESULTS_BORDER_WHITE_RGB;
             rightColor = ((u32)opacity << RESULTS_BORDER_OPACITY_SHIFT) | RESULTS_BORDER_WHITE_RGB;

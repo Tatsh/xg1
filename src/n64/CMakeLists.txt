@@ -511,6 +511,7 @@ xg1_add_sn64_sources(xg1_n64
   menuentryupdate.c
   project_point_guarded.c
   resultsrow.c
+  resultsrowend.c
   contacteffectupdate.c
   romdmaunaligned.c
   lensflareupdate.c
