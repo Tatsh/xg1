@@ -273,7 +273,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleCompressedSequencePlayerEvents](src/n64/libultra/drafts/audio/cspmidimsg.c)    | `0x80081e0c` | 98.66%              | 1556           | 1556           | No          |
 | [HandleCompressedSequenceTempoEvent](src/n64/libultra/drafts/audio/cspmidimsg.c)      | `0x8008140c` | 100.00%             | 464            | 464            | Yes         |
 | [SetSequencePlayerTempo](src/n64/libultra/drafts/audio/cspmidimsg.c)                  | `0x800813d0` | 100.00%             | 52             | 52             | Yes         |
-| [alCSPNew](src/n64/libultra/drafts/audio/cspnew.c)                                    | `0x80082420` | 99.89%              | 364            | 364            | No          |
 | [AppendEnvelopeMixCommands](src/n64/libultra/drafts/audio/envmixer.c)                 | `0x80086ea4` | 96.45%              | 664            | 664            | No          |
 | [CalculateEnvelopeRateFixed16](src/n64/libultra/drafts/audio/envmixer.c)              | `0x80086cd4` | 80.86%              | 464            | 432            | No          |
 | [ScaleEnvelopeGainForSamples](src/n64/libultra/drafts/audio/envmixer.c)               | `0x8008713c` | 100.00%             | 176            | 176            | Yes         |

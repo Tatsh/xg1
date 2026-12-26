@@ -578,6 +578,9 @@
   "src/n64/libultra/audio/cseqtickstosec.c": {
     "alCSeqTicksToSec": "0x80080c40"
   },
+  "src/n64/libultra/audio/cspnew.c": {
+    "alCSPNew": "0x80082420"
+  },
   "src/n64/libultra/audio/cspplay.c": {
     "alCSPPlay": "0x80080e30"
   },
