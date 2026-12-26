@@ -347,6 +347,12 @@
       "size": 16
     }
   },
+  "src/n64/spinningeffectload.c": {
+    ".rdata": {
+      "address": "0x8009f250",
+      "size": 24
+    }
+  },
   "src/n64/spinningeffectrender.c": {
     ".rdata": {
       "address": "0x8009f268",

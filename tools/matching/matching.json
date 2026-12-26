@@ -2054,6 +2054,9 @@
   "src/n64/spinningeffect.c": {
     "AdvanceSpinningTrackEffect": "0x8010401c"
   },
+  "src/n64/spinningeffectload.c": {
+    "CreateOrientedSpinningTrackEffect": "0x80103e78"
+  },
   "src/n64/spinningeffectrender.c": {
     "RenderOrientedSpinningTrackEffect": "0x8010403c"
   },
