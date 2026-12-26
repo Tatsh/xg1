@@ -119,6 +119,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     fxnew.c
     synallocfx.c
     auxbuspull.c
+    bnkfnew.c
     loadparam.c
     cseqnewmarker.c
     cseqnextdelta.c
@@ -141,6 +142,7 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   allocparam.c
   auxbusnew.c
   auxbuspull.c
+  bnkfnew.c
   busparam.c
   close.c
   copy.c

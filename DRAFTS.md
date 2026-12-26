@@ -214,8 +214,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [__nextSampleTime](src/n64/libultra/drafts/audio/audioframe.c)                        | `0x80085000` | 100.00%             | 8              | 8              | Yes         |
 | [_timeToSamplesNoRound](src/n64/libultra/drafts/audio/audioframe.c)                   | `0x80085140` | 100.00%             | 8              | 8              | Yes         |
 | [alAudioFrame](src/n64/libultra/drafts/audio/audioframe.c)                            | `0x80085148` | 100.00%             | 664            | 664            | Yes         |
-| [alBnkfNew](src/n64/libultra/drafts/audio/bnkfnew.c)                                  | `0x80080114` | 79.23%              | 260            | 288            | No          |
-| [_bnkfPatchInst](src/n64/libultra/drafts/audio/bnkfpatchinst.c)                       | `0x80080020` | 74.32%              | 236            | 244            | No          |
 | [ReadCompressedSequenceTrackByte](src/n64/libultra/drafts/audio/cseqnext.c)           | `0x800804a0` | 100.00%             | 196            | 196            | Yes         |
 | [ReadCompressedSequenceVariableLengthValue](src/n64/libultra/drafts/audio/cseqnext.c) | `0x80080564` | 100.00%             | 88             | 88             | Yes         |
 | [alCSeqNew](src/n64/libultra/drafts/audio/cseqnext.c)                                 | `0x800808bc` | 100.00%             | 276            | 276            | Yes         |

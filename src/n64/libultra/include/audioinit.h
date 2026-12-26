@@ -60,16 +60,6 @@ enum {
 };
 
 /**
- * Relocate an instrument's sound and sample pointers within a bank file.
- * @param instrument Instrument whose pointers are stored as file offsets.
- * @param bankBase Start of the loaded control file.
- * @param unused Unused argument slot in the ROM calling convention.
- * @param sampleRomAddress ROM byte offset of the associated sample table.
- * @ghidraAddress USA: 0x80080020
- */
-void _bnkfPatchInst(ALInstrument *instrument, u8 *bankBase, s32 unused, u32 sampleRomAddress);
-
-/**
  * Allocate a compressed MIDI player's channels, voices, and event queue, then register its handler.
  * @param player Writable player storage, valid for the lifetime of synthesiser registration.
  * @param config Resource limits and initialised heap; allocation failure is not handled.

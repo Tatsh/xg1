@@ -1,14 +1,5 @@
 #include "n64/libultra/include/audiohooks.h"
 
-void SkipFirstAudioBankPatchHook(void) {
-}
-
-void SkipSecondAudioBankPatchHook(void) {
-}
-
-void SkipAudioBankConstructionHook(void) {
-}
-
 void SkipCompressedSequenceDecodeHook(void) {
 }
 

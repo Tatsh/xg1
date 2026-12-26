@@ -3,8 +3,6 @@ target_link_libraries(xg1_n64_libultra_drafts_audio PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_drafts_audio)
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set_source_files_properties(bnkfnew.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
-  set_source_files_properties(bnkfpatchinst.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
   set_source_files_properties(
     audioframe.c
     adpcm.c
@@ -24,8 +22,6 @@ endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_drafts_audio
   audioframe.c
-  bnkfnew.c
-  bnkfpatchinst.c
   cseqnext.c
   fxpull.c
   adpcm.c
