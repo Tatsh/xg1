@@ -4,7 +4,7 @@
 
 void CreateRacerCollisionTrail(RacerPhysicsStateCandidate *racer) {
     RacerCollisionTrailPrefixCandidate *object;
-    void *slot;
+    RacerCollisionTrailPrefixCandidate *slot;
     volatile f32 *radius;
     s32 point;
     s32 side;
@@ -13,11 +13,11 @@ void CreateRacerCollisionTrail(RacerPhysicsStateCandidate *racer) {
     if (slot == 0) {
         return;
     }
+    slot->update = UpdateRacerCollisionTrail;
+    slot->render = RenderRacerCollisionTrail;
+    slot->flags |= COLLISION_TRAIL_POOL_FLAGS;
+    __builtin_memcpy(slot->position, racer->chassisEndpoints[1], sizeof(slot->position));
     object = slot;
-    object->update = UpdateRacerCollisionTrail;
-    object->render = RenderRacerCollisionTrail;
-    object->flags |= COLLISION_TRAIL_POOL_FLAGS;
-    __builtin_memcpy(object->position, racer->chassisEndpoints[1], sizeof(object->position));
     object->owner = racer;
     object->weaponType = racer->nWeaponCode;
     object->trailWriteIndex = 0;
