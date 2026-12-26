@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_RESULTSROW_H
-#define XG1_N64_DRAFTS_RESULTSROW_H
+#ifndef XG1_N64_RESULTSROW_H
+#define XG1_N64_RESULTSROW_H
 
 #include "n64/graphicsmemory.h"
 #include "n64/resultsborder.h"

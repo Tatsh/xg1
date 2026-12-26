@@ -188,7 +188,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadResourceWithMovableHandle](src/n64/drafts/resourcehandleload.c)                  | `0x8006171c` | 96.91%              | 324            | 328            | No          |
 | [RenderResultNotificationPresentation](src/n64/drafts/resultnotification.c)           | `0x800ee7fc` | 95.58%              | 1096           | 1104           | No          |
 | [DrawAnimatedResultsCell](src/n64/drafts/resultscell.c)                               | `0x800eb0e0` | 93.18%              | 2112           | 2072           | No          |
-| [BeginAnimatedResultsRow](src/n64/drafts/resultsrow.c)                                | `0x800eace0` | 99.67%              | 612            | 612            | No          |
 | [EndAnimatedResultsRow](src/n64/drafts/resultsrowend.c)                               | `0x800eaf44` | 95.78%              | 412            | 416            | No          |
 | [UpdateRaceResultsSavePromptSequence](src/n64/drafts/resultssaveprompt.c)             | `0x800e8128` | 99.73%              | 376            | 376            | No          |
 | [ReadRomWithDoubleBufferedDma](src/n64/drafts/romdmabuffered.c)                       | `0x80056d74` | 90.00%              | 568            | 568            | No          |

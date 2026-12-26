@@ -1836,6 +1836,9 @@
   "src/n64/resultsmodel.c": {
     "RenderRotatingResultsModelPreview": "0x800eb970"
   },
+  "src/n64/resultsrow.c": {
+    "BeginAnimatedResultsRow": "0x800eace0"
+  },
   "src/n64/resultsupdate.c": {
     "UpdatePostRaceResultsScreen": "0x800ea33c"
   },

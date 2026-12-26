@@ -1,4 +1,4 @@
-#include "n64/drafts/resultsrow.h"
+#include "n64/resultsrow.h"
 
 #include "n64/libultra/include/gu.h"
 #include "n64/resultscascade.h"
@@ -22,10 +22,10 @@ s32 BeginAnimatedResultsRow(
     s32 slide;
 
     g_nResultsRowRevealTick = reveal;
-    opacity = (s32)((u32)reveal * RESULTS_ROW_OPACITY_STEP);
     if (reveal <= 0) {
         return 0;
     }
+    opacity = (s32)((u32)reveal * RESULTS_ROW_OPACITY_STEP);
     g_nResultsRowIndex = row;
     g_nResultsFirstRevealColumn = firstColumn;
     g_nResultsLastRevealColumn = lastColumn;
