@@ -1516,6 +1516,9 @@
   "src/n64/musicfadedurations.c": {
     "SetMusicFadeDurations": "0x80059218"
   },
+  "src/n64/musicplayback.c": {
+    "UpdateMusicPlaybackAndFade": "0x800592e8"
+  },
   "src/n64/namecheatartwork.c": {
     "LoadNameCheatBillboardArtwork": "0x8005e21c"
   },

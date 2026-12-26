@@ -1,9 +1,9 @@
 #include "n64/audioframetask.h"
 
 #include "n64/breakpoint.h"
-#include "n64/drafts/musicplayback.h"
 #include "n64/libultra/include/audioframe.h"
 #include "n64/libultra/include/sptask.h"
+#include "n64/musicplayback.h"
 #include "n64/sound.h"
 
 enum {

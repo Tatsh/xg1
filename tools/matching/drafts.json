@@ -489,11 +489,6 @@
     "function": "InstallCartridgeMonitorExceptionVectors",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/musicplayback.c": {
-    "address": "0x800592e8",
-    "function": "UpdateMusicPlaybackAndFade",
-    "rodata_address": "0x8004bcf0"
-  },
   "src/n64/drafts/opponentmarkers.c": {
     "address": "0x800be51c",
     "function": "DrawOffscreenOpponentMarkers",

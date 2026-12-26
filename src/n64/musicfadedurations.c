@@ -1,4 +1,4 @@
-#include "n64/drafts/musicplayback.h"
+#include "n64/musicplayback.h"
 #include "n64/sound.h"
 
 enum { MUSIC_FADE_FULL_SCALE = 65536, MUSIC_FADE_MINIMUM_DIVISOR = 2 };

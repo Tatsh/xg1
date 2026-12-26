@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_MUSICPLAYBACK_H
-#define XG1_N64_DRAFTS_MUSICPLAYBACK_H
+#ifndef XG1_N64_MUSICPLAYBACK_H
+#define XG1_N64_MUSICPLAYBACK_H
 
 #include "n64/libultra/include/audio.h"
 #include "n64/libultra/include/os.h"
@@ -28,19 +28,6 @@ extern s32 g_nMusicFadeInStepFixed16;
  * @ghidraAddress USA: 0x80159f58
  */
 extern OSIoMesg g_sMusicSequenceDmaMessage;
-/** Music headroom multiplier, 0.75 in double precision.
- * @ghidraAddress USA: 0x8004bd08
- */
-extern const f64 g_dMusicVolumeAttenuation;
-/** Native double coefficient converting two fixed-point volume factors into SDK amplitude.
- * Its value is 7.629161700606345e-06, one ULP below 32767 divided by 2^32.
- * @ghidraAddress USA: 0x8004bd10
- */
-extern const f64 g_dMusicVolumeNormalization;
-/** Maximum signed SDK sequence volume, 32767 in double precision.
- * @ghidraAddress USA: 0x8004bd18
- */
-extern const f64 g_dMusicMaximumVolume;
 
 /** Load requested compressed music, advance fades, wait for stops, and apply volume changes.
  * Idle playback with a nonnegative request captures its sequence address and rounded length.

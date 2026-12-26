@@ -1,8 +1,11 @@
-#include "n64/drafts/musicplayback.h"
+#include "n64/musicplayback.h"
 
 #include "n64/audioinit.h"
 #include "n64/sound.h"
 
+/* The USA coefficient is one ULP below 32767 divided by 2^32. */
+#define MUSIC_VOLUME_NORMALIZATION 7.629161700606345e-06
+#define MUSIC_MAXIMUM_VOLUME 32767.0
 #define MUSIC_VOLUME_MIN(first, second) ((first) <= (second) ? (first) : (second))
 
 enum {
@@ -17,6 +20,7 @@ void UpdateMusicPlaybackAndFade(void) {
     u32 length;
     u32 address;
     f64 volume;
+    f64 attenuation;
 
     switch (g_nMusicPlaybackControllerState) {
     case MUSIC_PLAYBACK_IDLE:
@@ -70,12 +74,13 @@ void UpdateMusicPlaybackAndFade(void) {
         break;
     }
     if (g_nMusicVolumeRefreshRequested) {
-        volume = g_nMusicVolumeScale * (g_nMusicFadeLevelFixed16 * g_dMusicVolumeAttenuation);
+        attenuation = 0.75;
+        volume = g_nMusicVolumeScale * (g_nMusicFadeLevelFixed16 * attenuation);
         alCSPSetVol(
             g_pMusicSequencePlayer,
-            MUSIC_VOLUME_MIN(g_dMusicVolumeNormalization * volume, g_dMusicMaximumVolume) <= 0 ?
+            MUSIC_VOLUME_MIN(MUSIC_VOLUME_NORMALIZATION * volume, MUSIC_MAXIMUM_VOLUME) <= 0 ?
                 0 :
-                (s16)MUSIC_VOLUME_MIN(g_dMusicVolumeNormalization * volume, g_dMusicMaximumVolume));
+                (s16)MUSIC_VOLUME_MIN(MUSIC_VOLUME_NORMALIZATION * volume, MUSIC_MAXIMUM_VOLUME));
         g_nMusicVolumeRefreshRequested = 0;
     }
 }

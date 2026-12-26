@@ -173,6 +173,12 @@
       "size": 40
     }
   },
+  "src/n64/musicplayback.c": {
+    ".rdata": {
+      "address": "0x8004bcf0",
+      "size": 48
+    }
+  },
   "src/n64/pathclassify.c": {
     ".rdata": {
       "address": "0x8009bb60",
