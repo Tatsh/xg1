@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_BRACKETBACKGROUND_H
-#define XG1_N64_DRAFTS_BRACKETBACKGROUND_H
+#ifndef XG1_N64_BRACKETBACKGROUND_H
+#define XG1_N64_BRACKETBACKGROUND_H
 
 #include "n64/graphicsmemory.h"
 
@@ -19,10 +19,6 @@ extern const f32 g_flTournamentBracketProjectionScale;
  * @ghidraAddress USA: 0x8009ea20
  */
 extern const f32 g_flTournamentBracketCenterY;
-/** Eye Z for both display and reflection cameras, minus 406 scene units.
- * @ghidraAddress USA: 0x8009ea24
- */
-extern const f32 g_flTournamentBracketEyeZ;
 /** Negative unit Y component of both camera up vectors.
  * @ghidraAddress USA: 0x8009ea28
  */

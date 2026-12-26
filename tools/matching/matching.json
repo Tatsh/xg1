@@ -250,6 +250,9 @@
   "src/n64/bootunpack.c": {
     "UnpackBootPayloadAndExecute": "0x8004b498"
   },
+  "src/n64/bracketbackground.c": {
+    "RenderTournamentBracketBackgroundModel": "0x800f42e4"
+  },
   "src/n64/bracketscreen.c": {
     "RenderTournamentBracketScreen": "0x800f40c4"
   },

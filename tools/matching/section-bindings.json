@@ -77,6 +77,12 @@
       "size": 28
     }
   },
+  "src/n64/bracketbackground.c": {
+    ".rdata": {
+      "address": "0x8009ea24",
+      "size": 4
+    }
+  },
   "src/n64/cheatlabel.c": {
     ".rdata": {
       "address": "0x8009eda0",

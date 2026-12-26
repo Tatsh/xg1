@@ -3,7 +3,7 @@
 
 #include "gamesavestate.h"
 #include "menubackground.h"
-#include "n64/drafts/bracketbackground.h"
+#include "n64/bracketbackground.h"
 #include "postraceresults.h"
 #include "tournamentbracket.h"
 

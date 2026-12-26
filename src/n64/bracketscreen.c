@@ -1,6 +1,6 @@
 #include "n64/bracketscreen.h"
 
-#include "n64/drafts/bracketbackground.h"
+#include "n64/bracketbackground.h"
 #include "n64/drafts/bracketsubtree.h"
 #include "n64/font.h"
 #include "n64/graphicsmemory.h"

@@ -1,4 +1,4 @@
-#include "n64/drafts/bracketbackground.h"
+#include "n64/bracketbackground.h"
 
 #include "common/libultra/include/math.h"
 #include "n64/drafts/postraceresults.h"
@@ -8,6 +8,7 @@
 
 #define BRACKET_FIELD_OF_VIEW 33.0f
 #define BRACKET_ASPECT (4.0f / 3.0f)
+#define BRACKET_EYE_Z (-406.0f)
 #define BRACKET_MODEL_ROLL 180.0f
 #define BRACKET_REFLECTION_EYE_Y 60.0f
 #define BRACKET_BLACK_OPAQUE 0, 0, 0, 0, 0, 0, 0, 1
@@ -42,7 +43,7 @@ void RenderTournamentBracketBackgroundModel(void) {
                   g_flTournamentBracketFarPlane,
                   g_flTournamentBracketProjectionScale);
     centerY = g_flTournamentBracketCenterY;
-    eyeZ = g_flTournamentBracketEyeZ;
+    eyeZ = BRACKET_EYE_Z;
     upY = g_flTournamentBracketUpY;
     guLookAt((u32 *)&view,
              g_flTournamentBracketCenterX,
