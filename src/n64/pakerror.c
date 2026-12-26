@@ -5,7 +5,6 @@
 
 s32 HandleControllerPakOperationError(s32 error, s32 port, s32 requiredBytes) {
     s32 response;
-    s32 newState;
     u32 textId;
 
     switch (error) {
@@ -29,7 +28,7 @@ s32 HandleControllerPakOperationError(s32 error, s32 port, s32 requiredBytes) {
             osPfsRepairId(&g_adControllerPakIoState.ports[port]);
             return 1;
         }
-        newState = PAK_PORT_ACCESS_ERROR;
+        g_anControllerAccessoryTypes[port] = PAK_PORT_ACCESS_ERROR;
         break;
     case PFS_DATA_FULL:
     case PFS_DIR_FULL:
@@ -49,7 +48,7 @@ s32 HandleControllerPakOperationError(s32 error, s32 port, s32 requiredBytes) {
             RunNestedControllerPakFileManager(port, requiredBytes);
             return 1;
         case PAK_CAPACITY_IGNORE_RESPONSE:
-            newState = CONTROLLER_PAK_SAVE_CAPACITY_REJECTED;
+            g_anControllerAccessoryTypes[port] = CONTROLLER_PAK_SAVE_CAPACITY_REJECTED;
             break;
         default:
             return 0;
@@ -61,10 +60,9 @@ s32 HandleControllerPakOperationError(s32 error, s32 port, s32 requiredBytes) {
         if (response == PAK_PORT_RETRY_RESPONSE) {
             return 1;
         }
-        newState = PAK_PORT_ACCESS_ERROR;
+        g_anControllerAccessoryTypes[port] = PAK_PORT_ACCESS_ERROR;
         break;
     }
-    g_anControllerAccessoryTypes[port] = newState;
     g_adControllerPakIoState.operationSucceeded = 0;
     return 0;
 }

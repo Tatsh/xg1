@@ -341,6 +341,7 @@ xg1_add_sn64_sources(xg1_n64
   scenebillboard.c
   articulatedmounts.c
   pakdialogframe.c
+  pakerror.c
   pakfilebackdrop.c
   nestedpakdialog.c
   nestedpakfilemanager.c

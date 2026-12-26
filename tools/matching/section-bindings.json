@@ -209,6 +209,12 @@
       "size": 48
     }
   },
+  "src/n64/pakerror.c": {
+    ".rdata": {
+      "address": "0x8004c718",
+      "size": 36
+    }
+  },
   "src/n64/pathclassify.c": {
     ".rdata": {
       "address": "0x8009bb60",
