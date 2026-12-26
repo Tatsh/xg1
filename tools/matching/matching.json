@@ -1617,6 +1617,9 @@
   "src/n64/pakoperationui.c": {
     "UpdateControllerPakOperationUi": "0x80070954"
   },
+  "src/n64/pakpoll.c": {
+    "PollControllerPakPortStatus": "0x800721c0"
+  },
   "src/n64/pakportscanbegin.c": {
     "BeginControllerPakPortScan": "0x80070f80"
   },

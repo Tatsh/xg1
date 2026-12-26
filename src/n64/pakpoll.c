@@ -22,8 +22,10 @@ void PollControllerPakPortStatus(MenuControllerInput *inputs) {
         input = inputs;
         for (; port < CONTROLLER_PORT_COUNT; status++, port++, input++) {
             if (((plugged >> port) & PAK_POLL_PORT_PRESENT_BIT) && input->connected) {
+                u32 byteOffset = port * sizeof(*accessoryTypes);
+
                 if ((status->status & PAK_POLL_STATUS_CHANGED) ||
-                    (u32)accessoryTypes[port] < CONTROLLER_PAK_READY) {
+                    (u32) * (s32 *)(byteOffset + (u32)accessoryTypes) < CONTROLLER_PAK_READY) {
                     InitializeControllerPakPortWithRecovery(inputs, port, PAK_POLL_WARN_ON_FAILURE);
                 }
             }

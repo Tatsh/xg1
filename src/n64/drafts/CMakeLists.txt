@@ -12,8 +12,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     COMPILE_OPTIONS "-ffast-math;-O1")
   set_source_files_properties(racer_start_load.c PROPERTIES COMPILE_OPTIONS "-O1")
   set_source_files_properties(audiosubmit.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
-  set_source_files_properties(pakpoll.c PROPERTIES
-    COMPILE_OPTIONS "-fno-force-addr;-fno-strength-reduce")
   set_source_files_properties(lzssresourceload.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(lzhufresourceload.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(driversaveread.c PROPERTIES COMPILE_OPTIONS "-fno-cse-follow-jumps")
@@ -250,7 +248,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   pickupqueue.c
   pathresolve.c
   pakdispatcher.c
-  pakpoll.c
   postracesave.c
   playlistentry.c
   playlistrender.c

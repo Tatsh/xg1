@@ -116,7 +116,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateControllerPakFileManagerScreen](src/n64/drafts/pakfilemanager.c)               | `0x80074298` | 96.50%              | 880            | 868            | No          |
 | [RenderControllerPakFileManagerScreen](src/n64/drafts/pakfilemanagerrender.c)         | `0x80074608` | 92.40%              | 732            | 740            | No          |
 | [HandleControllerPakFileRowEvent](src/n64/drafts/pakfilerow.c)                        | `0x800748e4` | 96.83%              | 864            | 860            | No          |
-| [PollControllerPakPortStatus](src/n64/drafts/pakpoll.c)                               | `0x800721c0` | 98.49%              | 304            | 308            | No          |
 | [InitializeControllerPakPortWithRecovery](src/n64/drafts/pakport.c)                   | `0x80071c18` | 98.61%              | 848            | 848            | No          |
 | [LoadChecksummedControllerPakSave](src/n64/drafts/pakread.c)                          | `0x80072cac` | 92.45%              | 856            | 852            | No          |
 | [WriteChecksummedControllerPakSave](src/n64/drafts/pakwrite.c)                        | `0x80073004` | 92.68%              | 880            | 876            | No          |

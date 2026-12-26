@@ -71,7 +71,6 @@ PROVIDE(g_anRumbleRandomActivationPeriod = 0x8016ef28);
 PROVIDE(g_anRumbleDecayFrameThreshold = 0x8016ef38);
 PROVIDE(g_nRumbleControllerStatusPollCounter = 0x80097aa0);
 PROVIDE(g_nRumblePreviousSuppression = 0x80097aa8);
-PROVIDE(g_adRumbleControllerQueryStatus = 0x80186028);
 PROVIDE(osMotorStop = 0x8008fb00);
 PROVIDE(osMotorStart = 0x8008fc68);
 PROVIDE(osMotorInit = 0x8008ff50);
