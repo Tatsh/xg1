@@ -10,6 +10,7 @@ RelocatedAssetHeader *LoadRelocatedLzssAsset(RomAssetDescriptor *descriptor) {
     u32 *location;
     u32 mask;
     u32 value;
+    u32 offset;
     Gfx *command;
 
     header = LoadLzssResourceIntoHeap(descriptor->romAddress);
@@ -28,17 +29,18 @@ RelocatedAssetHeader *LoadRelocatedLzssAsset(RomAssetDescriptor *descriptor) {
             mask = relocations->mask;
             value = *location;
             relocations++;
-            *location =
-                (((value & mask & ASSET_RELOCATION_OFFSET_MASK) + (u32)(unsigned long)header) &
-                 mask) |
-                (value & ~mask);
+            offset = value & mask & ASSET_RELOCATION_OFFSET_MASK;
+            offset += (u32)(unsigned long)header;
+            offset &= mask;
+            value &= ~mask;
+            *location = value | offset;
         }
     }
     if (segments && *segments) {
         do {
             command = (Gfx *)((u8 *)header + (*segments & ASSET_RELOCATION_OFFSET_MASK));
-            segments++;
             gSPSegment(command, descriptor->segmentSelector, osVirtualToPhysical(header));
+            segments++;
         } while (*segments);
     }
     header->root = (u8 *)header + ((u32)(unsigned long)header->root & ASSET_RELOCATION_OFFSET_MASK);

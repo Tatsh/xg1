@@ -197,6 +197,7 @@ xg1_add_sn64_sources(xg1_n64
   soundeffectcallbackqueue.c
   soundeffectqueue.c
   assetpointerrelocate.c
+  relocatedlzssasset.c
   uncompressedasset.c
   menusceneanimationload.c
   sceneobjectallocate.c

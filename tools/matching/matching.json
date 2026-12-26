@@ -1889,6 +1889,9 @@
   "src/n64/recoveryportal.c": {
     "CreateRacerRecoveryPortalPair": "0x800d5298"
   },
+  "src/n64/relocatedlzssasset.c": {
+    "LoadRelocatedLzssAsset": "0x8004d8f4"
+  },
   "src/n64/resource.c": {
     "AllocatePermanentResourceBytes": "0x80061318",
     "DecodeResourceIntoBuffer": "0x80061644",
