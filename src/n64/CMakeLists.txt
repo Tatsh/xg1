@@ -52,6 +52,7 @@ add_library(xg1_n64 STATIC
   raceprogressionremaining.c
   resource.c
   resourcehandleallocate.c
+  resourcehandleload.c
   resourcestream.c
   resultoutcomeupdate.c
   resultoutcomeinit.c

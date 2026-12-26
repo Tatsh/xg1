@@ -1878,6 +1878,9 @@
   "src/n64/resourcehandleallocate.c": {
     "AllocateMovableResourceHandle": "0x80061220"
   },
+  "src/n64/resourcehandleload.c": {
+    "LoadResourceWithMovableHandle": "0x8006171c"
+  },
   "src/n64/resourceinit.c": {
     "InitializeMovableResourceHeap": "0x80061128"
   },

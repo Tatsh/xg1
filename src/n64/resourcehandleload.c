@@ -7,6 +7,7 @@ u16 LoadResourceWithMovableHandle(u32 index) {
     void *destination;
     u16 handle;
     s32 decoded;
+    ResourceArchiveEntry *entry;
 
     if (index >= g_dwResourceArchiveEntryCount) {
         return 0;
@@ -16,31 +17,29 @@ u16 LoadResourceWithMovableHandle(u32 index) {
         return 0;
     }
     destination = g_pMovableResourceHandleEntries[handle].data;
-    switch (g_pResourceArchiveIndex[index].compressionType) {
+    entry = g_pResourceArchiveIndex + index;
+    switch (entry->compressionType) {
+    default:
+        decoded = 0;
+        break;
     case RESOURCE_COMPRESSION_COPY:
-        ReadRomWithDoubleBufferedDma(g_dwPermanentResourceArchiveRomOffset +
-                                         g_pResourceArchiveIndex[index].romOffset,
-                                     g_pResourceArchiveIndex[index].decodedSize,
+        ReadRomWithDoubleBufferedDma(g_dwPermanentResourceArchiveRomOffset + entry->romOffset,
+                                     entry->decodedSize,
                                      destination);
         decoded = 1;
         break;
     case RESOURCE_COMPRESSION_LZSS:
-        DecodeLzssStream(g_dwPermanentResourceArchiveRomOffset +
-                             g_pResourceArchiveIndex[index].romOffset,
+        DecodeLzssStream(g_dwPermanentResourceArchiveRomOffset + entry->romOffset,
                          destination,
-                         (s32)g_pResourceArchiveIndex[index].decodedSize,
-                         g_pResourceArchiveIndex[index].compressedSize);
+                         (s32)entry->decodedSize,
+                         entry->compressedSize);
         decoded = 1;
         break;
     case RESOURCE_COMPRESSION_LHUF:
-        DecodeLzhufStream(g_dwPermanentResourceArchiveRomOffset +
-                              g_pResourceArchiveIndex[index].romOffset,
+        DecodeLzhufStream(g_dwPermanentResourceArchiveRomOffset + entry->romOffset,
                           destination,
-                          g_pResourceArchiveIndex[index].decodedSize);
+                          entry->decodedSize);
         decoded = 1;
-        break;
-    default:
-        decoded = 0;
         break;
     }
     if (!decoded) {

@@ -739,11 +739,6 @@
     "function": "CompactMovableResourceHeap",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/resourcehandleload.c": {
-    "address": "0x8006171c",
-    "function": "LoadResourceWithMovableHandle",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/resultnotification.c": {
     "address": "0x800ee7fc",
     "function": "RenderResultNotificationPresentation",
