@@ -634,11 +634,6 @@
     "function": "GenerateRacerAiInput",
     "rodata_address": "0x8009bf58"
   },
-  "src/n64/drafts/racercamerainit.c": {
-    "address": "0x8004eca0",
-    "function": "InitializeRacerCamera",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/racerimpactrender.c": {
     "address": "0x800b43d8",
     "function": "RenderRacerImpactAndAreaField",

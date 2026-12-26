@@ -1,3 +1,4 @@
+#include "common/libultra/include/memory.h"
 #include "n64/drafts/pathresolve.h"
 #include "n64/drafts/raceinit.h"
 #include "n64/drafts/racerreset.h"
@@ -6,7 +7,6 @@ void InitializeRacerCamera(RaceViewportCameraCandidate *camera, RacerPhysicsStat
     s32 index;
     f32 position[3];
     f32 up[3];
-    u32 initialX, initialY, initialZ;
 
     camera->view.upVector[0] = 0.0f;
     camera->fogStart = RACER_CAMERA_INITIAL_FOG_START;
@@ -46,19 +46,13 @@ void InitializeRacerCamera(RaceViewportCameraCandidate *camera, RacerPhysicsStat
     camera->pathTracking.nodeIndices[0] =
         FindClosestTrackPathNode(position[0], position[1], position[2]);
     camera->pathTracking.nodeIndices[1] = PATH_PROBE_MISSING_NODE;
-    /* Preserve the original float bit patterns when copying the initial position. */
-    initialX = ((u32 *)position)[0];
-    initialY = ((u32 *)position)[1];
-    initialZ = ((u32 *)position)[2];
-    ((u32 *)camera->pathTracking.initialPosition)[0] = initialX;
-    ((u32 *)camera->pathTracking.initialPosition)[1] = initialY;
-    ((u32 *)camera->pathTracking.initialPosition)[2] = initialZ;
-    camera->pathTracking.sampleDirections[0][0] = 0.0f;
-    camera->pathTracking.sampleDirections[0][1] = 0.0f;
-    camera->pathTracking.sampleLateralDirections[0][1] = 0.0f;
+    memcpy(camera->pathTracking.initialPosition, position, sizeof(position));
     camera->pathTracking.activeSample = 0;
     camera->pathTracking.progress = 0;
     camera->pathTracking.transitionNodeIndex = PATH_PROBE_MISSING_NODE;
+    camera->pathTracking.sampleDirections[0][0] = 0.0f;
+    camera->pathTracking.sampleDirections[0][1] = 0.0f;
+    camera->pathTracking.sampleLateralDirections[0][1] = 0.0f;
     camera->pathTracking.sampleLateralDirections[0][2] = 0.0f;
     camera->pathTracking.sampleDirections[0][2] = g_flInitialRacerCameraPathForwardZ;
     camera->pathTracking.sampleLateralDirections[0][0] = g_flInitialRacerCameraPathLateralX;

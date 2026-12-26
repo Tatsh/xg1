@@ -248,6 +248,7 @@ xg1_add_sn64_sources(xg1_n64
   racerscoretext.c
   pickupcounttext.c
   racerboostreserve.c
+  racercamerainit.c
   speedsiphoncreate.c
   speedsiphonrender.c
   spreadvolley.c

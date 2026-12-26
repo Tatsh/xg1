@@ -1789,6 +1789,9 @@
   "src/n64/racerboostreserve.c": {
     "ReserveRacerPickupSlot": "0x800a6d58"
   },
+  "src/n64/racercamerainit.c": {
+    "InitializeRacerCamera": "0x8004eca0"
+  },
   "src/n64/racercheatbillboard.c": {
     "RenderRacerCheatBillboard": "0x8005e054"
   },
