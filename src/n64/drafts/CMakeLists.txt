@@ -209,7 +209,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   bracketbackground.c
   vehicleselectionupdate.c
   vehicleselectioninit.c
-  localizedbanner.c
   portalwaves.c
   resultnotification.c
   chaseformation.c

@@ -1,4 +1,4 @@
-#include "n64/drafts/localizedbanner.h"
+#include "n64/localizedbanner.h"
 
 #include "n64/drafts/framebuffertiles.h"
 #include "n64/font.h"
@@ -30,11 +30,11 @@ void DrawAnimatedLocalizedTextBanner(void) {
     u16 *text;
 
     phase = g_flLocalizedTextBannerPhase;
+    frame = g_pMenuGraphicsFrame;
+    transform = &frame->matrices[frame->matrixCount++];
     fade = g_flLocalizedTextBannerPeakOpacity -
            __builtin_fabsf(phase * g_flLocalizedTextBannerOpacitySlope -
                            g_flLocalizedTextBannerOpacityOffset);
-    frame = g_pMenuGraphicsFrame;
-    transform = &frame->matrices[frame->matrixCount++];
     if (!(fade >= 0)) {
         fade = 0;
     }

@@ -445,6 +445,7 @@ xg1_add_sn64_sources(xg1_n64
   menuquadtexture.c
   paklistqueue.c
   pakdeletequeue.c
+  localizedbanner.c
   localizedbannerstart.c
   localizedbannerupdate.c
   menuscreenrequest.c

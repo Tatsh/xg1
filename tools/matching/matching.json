@@ -1330,6 +1330,9 @@
   "src/n64/localization.c": {
     "ResolveLocalizedMenuText": "0x8005d840"
   },
+  "src/n64/localizedbanner.c": {
+    "DrawAnimatedLocalizedTextBanner": "0x80060be4"
+  },
   "src/n64/localizedbannerstart.c": {
     "StartAnimatedLocalizedTextBanner": "0x80060a48"
   },

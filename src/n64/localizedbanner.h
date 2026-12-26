@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_LOCALIZEDBANNER_H
-#define XG1_N64_DRAFTS_LOCALIZEDBANNER_H
+#ifndef XG1_N64_LOCALIZEDBANNER_H
+#define XG1_N64_LOCALIZEDBANNER_H
 
 #include "common/libultra/include/ultratypes.h"
 
