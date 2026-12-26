@@ -41,7 +41,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CreateAreaExplosionWithDebris](src/n64/drafts/areaexplosioncreate.c)                 | `0x800b6a90` | 95.12%              | 856            | 848            | No          |
 | [UpdateAreaExplosionWithDebris](src/n64/drafts/areaexplosionupdate.c)                 | `0x800b6de8` | 87.65%              | 1304           | 1292           | No          |
 | [RenderAnimatedMenuArtworkPanel](src/n64/drafts/artworkpanel.c)                       | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
-| [RelocatePackedAssetPointers](src/n64/drafts/assetpointerrelocate.c)                  | `0x8004d7a4` | 99.76%              | 336            | 336            | No          |
 | [GetCachedAudioSampleDmaAddress](src/n64/drafts/audiodmacache.c)                      | `0x800585b8` | 91.82%              | 384            | 380            | No          |
 | [BuildNextAudioFrameTask](src/n64/drafts/audioframetask.c)                            | `0x80058f58` | 92.24%              | 536            | 528            | No          |
 | [SnapshotRacerAudioMotion](src/n64/drafts/audiosnapshot.c)                            | `0x8005b7d8` | 95.64%              | 596            | 612            | No          |
@@ -56,7 +55,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderTournamentBracketBackgroundModel](src/n64/drafts/bracketbackground.c)          | `0x800f42e4` | 99.93%              | 1148           | 1148           | No          |
 | [DrawTournamentBracketMatchBox](src/n64/drafts/bracketmatch.c)                        | `0x800f37a0` | 97.61%              | 1248           | 1244           | No          |
 | [DrawTournamentBracketSubtree](src/n64/drafts/bracketsubtree.c)                       | `0x800f3c80` | 85.16%              | 1092           | 1064           | No          |
-| [SkipCameraSetupHook](src/n64/drafts/camerasetuphook.c)                               | `0x800a2e28` | 50.00%              | 16             | 8              | No          |
 | [InitializeCartridgeTransferHandshake](src/n64/drafts/cartridgetransferinit.c)        | `0x800758b4` | 97.80%              | 364            | 364            | No          |
 | [RenderCenteredViewportMessage](src/n64/drafts/centeredviewportmessage.c)             | `0x800bfd7c` | 93.15%              | 292            | 292            | No          |
 | [UpdateSixRacerChaseFormation](src/n64/drafts/chaseformation.c)                       | `0x800ab8fc` | 94.09%              | 2704           | 2700           | No          |
@@ -107,7 +105,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadLzssResourceIntoHeap](src/n64/drafts/lzssresourceload.c)                         | `0x8004d484` | 88.17%              | 328            | 308            | No          |
 | [ReadLzssStreamByte](src/n64/drafts/lzssstreambyte.c)                                 | `0x80056ba0` | 96.53%              | 380            | 380            | No          |
 | [InitializeProceduralMenuBackground](src/n64/drafts/menubackgroundinit.c)             | `0x800f0d74` | 96.05%              | 512            | 516            | No          |
-| [DispatchMenuEntryButtonBits](src/n64/drafts/menuentryinput.c)                        | `0x8006f400` | 99.92%              | 484            | 484            | No          |
 | [UpdateMenuEntryInput](src/n64/drafts/menuentryupdate.c)                              | `0x8006f8c0` | 92.39%              | 360            | 368            | No          |
 | [UpdateMenuScreenFadeTransition](src/n64/drafts/menufade.c)                           | `0x8005f154` | 88.35%              | 980            | 1012           | No          |
 | [LoadMenuLocalization](src/n64/drafts/menulocalizationload.c)                         | `0x8005d7a8` | 68.09%              | 136            | 124            | No          |
@@ -158,7 +155,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderProceduralMenuBackground](src/n64/drafts/proceduralbackground.c)               | `0x800f14f0` | 98.72%              | 1544           | 1544           | No          |
 | [UpdateProceduralHeatTextureSources](src/n64/drafts/proceduralheat.c)                 | `0x800b2094` | 94.14%              | 536            | 532            | No          |
 | [UpdateProceduralMenuTexture](src/n64/drafts/proceduraltexture.c)                     | `0x800f11a0` | 91.96%              | 848            | 824            | No          |
-| [ProjectPointWithGuardedHomogeneousDivide](src/n64/drafts/project_point_guarded.c)    | `0x80055564` | 99.55%              | 224            | 224            | No          |
 | [CreateRacerWeaponProjectile](src/n64/drafts/projectilecreate.c)                      | `0x800c4dcc` | 94.16%              | 948            | 940            | No          |
 | [UpdateTrackGuidedProjectileFormation](src/n64/drafts/projectileformation.c)          | `0x800c49e0` | 97.11%              | 996            | 988            | No          |
 | [RenderRacerWeaponProjectile](src/n64/drafts/projectilerender.c)                      | `0x800c5f9c` | 97.68%              | 2256           | 2268           | No          |
@@ -170,7 +166,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadRacerStartPosition](src/n64/drafts/racer_start_load.c)                           | `0x800a5138` | 84.21%              | 228            | 220            | No          |
 | [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                      | `0x800acca4` | 93.02%              | 6472           | 6536           | No          |
 | [InitializeRacerCamera](src/n64/drafts/racercamerainit.c)                             | `0x8004eca0` | 93.00%              | 400            | 400            | No          |
-| [UpdateRacerImpactAndAreaField](src/n64/drafts/racerimpact.c)                         | `0x800b3b44` | 99.98%              | 2196           | 2196           | No          |
 | [InitializeRacerImpactFrame](src/n64/drafts/racerimpactframe.c)                       | `0x800b3694` | 93.72%              | 468            | 468            | No          |
 | [RenderRacerImpactAndAreaField](src/n64/drafts/racerimpactrender.c)                   | `0x800b43d8` | 97.00%              | 1704           | 1688           | No          |
 | [RenderProjectedRacerLabels](src/n64/drafts/racerlabels.c)                            | `0x8006ab30` | 96.43%              | 1620           | 1636           | No          |

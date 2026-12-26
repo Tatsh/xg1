@@ -216,6 +216,9 @@
   "src/n64/artworkwidget.c": {
     "HandleWavingArtworkMenuWidget": "0x80069b98"
   },
+  "src/n64/assetpointerrelocate.c": {
+    "RelocatePackedAssetPointers": "0x8004d7a4"
+  },
   "src/n64/audiodmacacheinit.c": {
     "InitializeAudioSampleDmaCache": "0x80058738"
   },
