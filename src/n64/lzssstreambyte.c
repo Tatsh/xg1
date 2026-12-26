@@ -8,6 +8,7 @@ s32 ReadLzssStreamByte(ResourceStreamState *stream) {
     u8 *dmaBanks;
     u32 cursor;
     u32 bank;
+    u32 romAddress;
     s32 *pendingTransfers;
 
     if (!stream->prefetchSize) {
@@ -19,13 +20,13 @@ s32 ReadLzssStreamByte(ResourceStreamState *stream) {
         --*pendingTransfers;
     }
     bank = 1 - stream->bank;
-    logicalSize = stream->remainingSize;
     stream->cursor = 0;
     stream->bank = bank;
     stream->availableSize = stream->prefetchSize;
-    if (logicalSize == 0) {
+    if (stream->remainingSize == 0) {
         stream->prefetchSize = 0;
     } else {
+        logicalSize = stream->remainingSize;
         if (logicalSize > RESOURCE_STREAM_BANK_SIZE) {
             logicalSize = RESOURCE_STREAM_BANK_SIZE;
         }
@@ -34,10 +35,11 @@ s32 ReadLzssStreamByte(ResourceStreamState *stream) {
             transferSize = (logicalSize + ROM_DMA_BUFFER_ALIGNMENT - 1) & -ROM_DMA_BUFFER_ALIGNMENT;
             dmaBanks = (u8 *)g_abResourceStreamDmaBuffers;
             osInvalDCache(dmaBanks + (1 - stream->bank) * RESOURCE_STREAM_BANK_SIZE, transferSize);
+            romAddress = stream->nextRomAddress;
             osPiStartDma(&g_adResourceStreamIoMessage,
                          OS_MESG_PRI_NORMAL,
                          OS_READ,
-                         stream->nextRomAddress,
+                         romAddress,
                          dmaBanks + (1 - stream->bank) * RESOURCE_STREAM_BANK_SIZE,
                          transferSize,
                          &g_adPiDmaCompletionQueue);

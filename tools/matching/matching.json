@@ -1372,6 +1372,9 @@
   "src/n64/lzss.c": {
     "DecompressLzssRomStream": "0x80058594"
   },
+  "src/n64/lzssstreambyte.c": {
+    "ReadLzssStreamByte": "0x80056ba0"
+  },
   "src/n64/mainthread.c": {
     "RunMainGameStateThread": "0x8004de78"
   },

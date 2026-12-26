@@ -33,7 +33,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     lzhufbyte.c
     lzhufinit.c
     lzssdecode.c
-    lzssstreambyte.c
     PROPERTIES
       COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(opponentmarkers.c PROPERTIES
@@ -232,7 +231,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   lzssdecode.c
   lzssresourceload.c
   lzhufresourceload.c
-  lzssstreambyte.c
   modecategory.c
   menupanel.c
   menuquaduv.c
