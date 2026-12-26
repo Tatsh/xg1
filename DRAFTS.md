@@ -105,7 +105,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [QueueMenuTexturedQuadXZ](src/n64/drafts/menuquadxz.c)                                | `0x8005cae0` | 90.19%              | 648            | 628            | No          |
 | [BeginFrontendScreenTransition](src/n64/drafts/menutransitionbegin.c)                 | `0x8005f6bc` | 63.82%              | 408            | 368            | No          |
 | [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                              | `0x800de0c0` | 94.04%              | 2928           | 2916           | No          |
-| [UpdateModeCategoryDecorativeSprites](src/n64/drafts/modecategoryupdate.c)            | `0x800dde58` | 97.92%              | 616            | 620            | No          |
 | [UpdateRaceModeSelectionMenu](src/n64/drafts/modeselection.c)                         | `0x800dd368` | 96.65%              | 1784           | 1756           | No          |
 | [InstallCartridgeMonitorExceptionVectors](src/n64/drafts/monitorvectors.c)            | `0x800761f8` | 35.93%              | 172            | 184            | No          |
 | [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                      | `0x800be51c` | 84.48%              | 1536           | 1548           | No          |

@@ -25,8 +25,8 @@ void UpdateModeCategoryDecorativeSprites(MenuEntry *panel, s32 category) {
     s32 count = 0;
 
     (void)panel;
-    for (decoration = g_apModeCategoryDecorations[category]; decoration->spriteIndex >= 0;
-         decoration++, count++) {
+    decoration = g_apModeCategoryDecorations[category];
+    while (decoration->spriteIndex >= 0) {
         if (decoration->age >= 0) {
             decoration->age = (s32)((u32)decoration->age + 1);
             decoration->x += decoration->velocityX;
@@ -42,6 +42,8 @@ void UpdateModeCategoryDecorativeSprites(MenuEntry *panel, s32 category) {
             }
             active++;
         }
+        decoration++;
+        count++;
     }
     if (active > 0) {
         if (active >= MODE_DECORATION_MAX_ACTIVE) {

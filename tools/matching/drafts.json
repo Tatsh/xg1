@@ -439,11 +439,6 @@
     "function": "RenderModeCategoryPanel",
     "rodata_address": "0x8009e220"
   },
-  "src/n64/drafts/modecategoryupdate.c": {
-    "address": "0x800dde58",
-    "function": "UpdateModeCategoryDecorativeSprites",
-    "rodata_address": "0x8009e1f0"
-  },
   "src/n64/drafts/modeselection.c": {
     "address": "0x800dd368",
     "function": "UpdateRaceModeSelectionMenu",

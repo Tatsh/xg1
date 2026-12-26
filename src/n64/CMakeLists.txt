@@ -403,6 +403,7 @@ xg1_add_sn64_sources(xg1_n64
   audioinit.c
   trackselectionupdate.c
   modecategoryitem.c
+  modecategoryupdate.c
   resultscascade.c
   spinningeffectrender.c
   swaypropupdate.c

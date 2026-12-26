@@ -167,6 +167,12 @@
       "size": 28
     }
   },
+  "src/n64/modecategoryupdate.c": {
+    ".rdata": {
+      "address": "0x8009e1f0",
+      "size": 48
+    }
+  },
   "src/n64/monitorcommands.c": {
     ".rdata": {
       "address": "0x8004c7b0",
