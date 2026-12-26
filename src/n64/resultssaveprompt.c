@@ -18,7 +18,6 @@ enum {
 
 s32 UpdateRaceResultsSavePromptSequence(MenuControllerInput *input) {
     s32 port;
-    s32 nextStage;
 
     if (IsMenuScreenPresent(g_apfnPakOperationCallbacks)) {
         return 0;
@@ -26,32 +25,31 @@ s32 UpdateRaceResultsSavePromptSequence(MenuControllerInput *input) {
     switch ((u32)g_nRaceResultsSavePromptStage) {
     case RESULTS_SAVE_INITIAL_STAGE:
         if (IsMenuScreenPresent(g_adTextEntryScreenDescriptor)) {
-            return 0;
+            break;
         }
         if (FindUsableControllerPakPort() < 0) {
-            nextStage = RESULTS_SAVE_NO_PAK_STAGE;
+            g_nRaceResultsSavePromptStage = RESULTS_SAVE_NO_PAK_STAGE;
         } else {
-            nextStage = RESULTS_SAVE_BEGIN;
+            g_nRaceResultsSavePromptStage = RESULTS_SAVE_BEGIN;
         }
-        goto setStage;
+        break;
     case RESULTS_SAVE_BEGIN:
         if (FindUsableControllerPakPort() < 0) {
             /* The completion callback ignores the status poll's arguments. */
             BeginControllerPakStatusPoll(input,
                                          (void (*)(void *, s32))AdvanceRaceResultsSavePromptStage);
-            nextStage = RESULTS_SAVE_POLL_STAGE;
-            goto setStage;
+            g_nRaceResultsSavePromptStage = RESULTS_SAVE_POLL_STAGE;
+            break;
         }
-        goto queueSnapshot;
+        /* Fall through. */
     case RESULTS_SAVE_AFTER_POLL_STAGE:
     case RESULTS_SAVE_AFTER_NOTIFICATION_STAGE:
-    queueSnapshot:
         QueuePostRaceSaveSnapshot(input);
-        return 0;
+        break;
     case POST_RACE_SAVE_NO_PAK_STAGE:
         g_nRaceResultsSavePromptStage = RESULTS_SAVE_COMPLETE;
         if (!g_nPostRaceCanContinue || g_nPostRacePendingMenuChoice == RESULTS_CHOICE_EXIT) {
-            return 0;
+            break;
         }
         for (port = 0; port < CONTROLLER_PORT_COUNT; port++) {
             if (g_anPostRaceRumblePakPresent[port] &&
@@ -63,22 +61,20 @@ s32 UpdateRaceResultsSavePromptSequence(MenuControllerInput *input) {
                                                 RESULTS_ACCESSORY_CONFIRM_TEXT,
                                                 0,
                                                 0);
-                nextStage = RESULTS_SAVE_ACCESSORY_PROMPT_STAGE;
-                goto setStage;
+                g_nRaceResultsSavePromptStage = RESULTS_SAVE_ACCESSORY_PROMPT_STAGE;
+                break;
             }
         }
-        return 0;
+        break;
     case RESULTS_SAVE_NO_PAK_STAGE:
     case RESULTS_SAVE_POLL_STAGE:
     case RESULTS_SAVE_NOTIFICATION_STAGE:
     case RESULTS_SAVE_WRITE_STAGE:
     case RESULTS_SAVE_ACCESSORY_PROMPT_STAGE:
-        return 0;
+        break;
     case RESULTS_SAVE_COMPLETE:
     default:
         return 1;
     }
-setStage:
-    g_nRaceResultsSavePromptStage = nextStage;
     return 0;
 }

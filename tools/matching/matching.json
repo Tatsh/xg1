@@ -1854,6 +1854,9 @@
   "src/n64/resultsrow.c": {
     "BeginAnimatedResultsRow": "0x800eace0"
   },
+  "src/n64/resultssaveprompt.c": {
+    "UpdateRaceResultsSavePromptSequence": "0x800e8128"
+  },
   "src/n64/resultsupdate.c": {
     "UpdatePostRaceResultsScreen": "0x800ea33c"
   },

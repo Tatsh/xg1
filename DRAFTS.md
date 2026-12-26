@@ -185,7 +185,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderResultNotificationPresentation](src/n64/drafts/resultnotification.c)           | `0x800ee7fc` | 95.58%              | 1096           | 1104           | No          |
 | [DrawAnimatedResultsCell](src/n64/drafts/resultscell.c)                               | `0x800eb0e0` | 93.18%              | 2112           | 2072           | No          |
 | [EndAnimatedResultsRow](src/n64/drafts/resultsrowend.c)                               | `0x800eaf44` | 95.78%              | 412            | 416            | No          |
-| [UpdateRaceResultsSavePromptSequence](src/n64/drafts/resultssaveprompt.c)             | `0x800e8128` | 99.73%              | 376            | 376            | No          |
 | [ReadRomWithDoubleBufferedDma](src/n64/drafts/romdmabuffered.c)                       | `0x80056d74` | 90.00%              | 568            | 568            | No          |
 | [UpdateRotatingCollisionBeam](src/n64/drafts/rotatingbeamupdate.c)                    | `0x800fc14c` | 98.83%              | 972            | 972            | No          |
 | [UpdateControllerRumbleMotors](src/n64/drafts/rumbleupdate.c)                         | `0x80074c44` | 88.18%              | 968            | 928            | No          |
