@@ -1876,6 +1876,9 @@
     "LoadPrimaryRacerModel_8004E380": "0x8004e380",
     "LoadPrimaryRacerModel_8004E3F0": "0x8004e3f0"
   },
+  "src/n64/racerportalupdate.c": {
+    "UpdateRacerPortalEndpoint": "0x800d5904"
+  },
   "src/n64/racerrumblerequest.c": {
     "RequestRacerControllerRumble": "0x8007500c"
   },

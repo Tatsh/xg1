@@ -299,6 +299,12 @@
       "size": 8
     }
   },
+  "src/n64/racerportalupdate.c": {
+    ".rdata": {
+      "address": "0x8009de00",
+      "size": 4
+    }
+  },
   "src/n64/racershadowcreate.c": {
     ".rdata": {
       "address": "0x8009dd10",

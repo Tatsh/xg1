@@ -609,11 +609,6 @@
     "function": "UpdateRacerPhysicsAndControl",
     "rodata_address": "0x8009bb9c"
   },
-  "src/n64/drafts/racerportalupdate.c": {
-    "address": "0x800d5904",
-    "function": "UpdateRacerPortalEndpoint",
-    "rodata_address": "0x8009de00"
-  },
   "src/n64/drafts/racerrankings.c": {
     "address": "0x800a521c",
     "function": "UpdateRacerProgressRankings",

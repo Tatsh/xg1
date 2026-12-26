@@ -9,6 +9,7 @@ typedef struct {
 } PortalPredictionVector;
 
 void UpdateRacerPortalEndpoint(RacerPortalEndpointPrefix *endpoint, void *previous) {
+    RacerPortalEndpointPrefix *view = endpoint;
     PortalTransitState *paired = endpoint->transit.paired;
     RacerPhysicsStateCandidate *racer = endpoint->transit.racer;
     PortalPredictionVector position;
@@ -29,24 +30,24 @@ void UpdateRacerPortalEndpoint(RacerPortalEndpointPrefix *endpoint, void *previo
                 velocity.components[2] += racer->gravity.acceleration[2];
             }
             *(PortalPredictionVector *)endpoint->transit.path.samplePositions[0] = position;
-            *(PortalPredictionVector *)endpoint->position = position;
+            *(PortalPredictionVector *)view->position = position;
             RACER_PORTAL_PREDICTION_FRAMES(&endpoint->transit) -= RACER_PORTAL_PREDICTION_DECREMENT;
         } else {
             endpoint->transit.path.samplePositions[0][0] = racer->position[0];
             endpoint->transit.path.samplePositions[0][1] = racer->position[1];
             endpoint->transit.path.samplePositions[0][2] = racer->position[2];
-            endpoint->position[0] = racer->position[0];
-            endpoint->position[1] = racer->position[1];
-            endpoint->position[2] = racer->position[2];
+            view->position[0] = racer->position[0];
+            view->position[1] = racer->position[1];
+            view->position[2] = racer->position[2];
         }
     }
     if (endpoint->transit.phase == PORTAL_DORMANT) {
-        endpoint->position[0] =
+        view->position[0] =
             racer->trackProbe.path.samplePositions[racer->trackProbe.path.activeSample][0];
-        endpoint->position[1] =
+        view->position[1] =
             racer->trackProbe.path.samplePositions[racer->trackProbe.path.activeSample][1];
-        endpoint->position[2] =
+        view->position[2] =
             racer->trackProbe.path.samplePositions[racer->trackProbe.path.activeSample][2];
     }
-    UpdatePortalTransitState(&endpoint->transit, paired, endpoint->position);
+    UpdatePortalTransitState(&endpoint->transit, paired, view->position);
 }
