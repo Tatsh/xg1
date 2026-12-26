@@ -1,6 +1,7 @@
 #include "n64/drafts/menufade.h"
 
 #include "n64/drafts/gamesaveread.h"
+#include "n64/localization.h"
 #include "n64/resource.h"
 #include "n64/trackselectionupdate.h"
 

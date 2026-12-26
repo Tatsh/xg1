@@ -344,11 +344,6 @@
     "function": "UpdateMenuScreenFadeTransition",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/menulocalizationload.c": {
-    "address": "0x8005d7a8",
-    "function": "LoadMenuLocalization",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/menunavigation.c": {
     "address": "0x8006f5e4",
     "function": "MoveMenuSelectionByDirection",

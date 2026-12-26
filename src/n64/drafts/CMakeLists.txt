@@ -120,7 +120,6 @@ xg1_add_sn64_sources(xg1_n64_drafts selectionpanel.c FUNCTIONS
   HandleVehicleSelectionPreviewSound UpdateVehicleSelectionPanel
   RenderVehicleSelectionModelPreview)
 xg1_add_sn64_sources(xg1_n64_drafts
-  menulocalizationload.c
   animationframe.c
   animationlight.c
   heatstyle.c

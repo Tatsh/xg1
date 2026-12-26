@@ -87,12 +87,6 @@ extern MenuScreenDescriptor *g_pFrontendTransitionTargetScreen;
  */
 extern FrontendTransitionScreenFactory g_pFrontendTransitionScreenFactory;
 
-/** Replace the menu localisation resource and publish its identifier after successful loading.
- * @param identifier Localisation identifier to publish if resource allocation succeeds.
- * @return One for a nonzero resource handle, or zero after allocation failure.
- * @ghidraAddress USA: 0x8005d7a8
- */
-s32 LoadMenuLocalization(u32 identifier);
 /** Insert a screen at a direct index or a negative selector relative to the executing layer.
  * @param descriptor Screen descriptor to insert.
  * @param index Insertion index or MENU_FADE_FIRST through MENU_FADE_END selector.
