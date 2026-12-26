@@ -10,7 +10,7 @@ enum {
 };
 
 static u32 ReadMidiVariableLengthValue(ALSeq *sequence) {
-    u8 byte;
+    u32 byte;
     u32 value;
 
     byte = *sequence->location++;
