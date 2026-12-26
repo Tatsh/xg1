@@ -529,6 +529,9 @@
   "src/n64/lensflarerelease.c": {
     "ReleaseReusableLensFlare": "0x801008dc"
   },
+  "src/n64/lensflareupdate.c": {
+    "UpdateSceneLensFlareSource": "0x800ff128"
+  },
   "src/n64/libultra/audio/allocparam.c": {
     "__allocParam": "0x80085110"
   },

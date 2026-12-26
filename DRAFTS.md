@@ -92,7 +92,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateLensFlareOcclusionFromDepthBuffer](src/n64/drafts/lensflareocclusion.c)        | `0x80100560` | 97.58%              | 512            | 512            | No          |
 | [ProjectLensFlareSourceForView](src/n64/drafts/lensflareproject.c)                    | `0x800ff1c4` | 91.84%              | 664            | 664            | No          |
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                      | `0x800ff98c` | 91.14%              | 2812           | 2720           | No          |
-| [UpdateSceneLensFlareSource](src/n64/drafts/lensflareupdate.c)                        | `0x800ff128` | 98.21%              | 156            | 156            | No          |
 | [RelocateLevelPointers](src/n64/drafts/levelrelocate.c)                               | `0x8004f498` | 91.54%              | 920            | 932            | No          |
 | [LoadLevelResources](src/n64/drafts/levelresources.c)                                 | `0x8004f954` | 92.51%              | 8272           | 8220           | No          |
 | [DrawAnimatedLocalizedTextBanner](src/n64/drafts/localizedbanner.c)                   | `0x80060be4` | 99.70%              | 672            | 672            | No          |
@@ -104,7 +103,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadLzssResourceIntoHeap](src/n64/drafts/lzssresourceload.c)                         | `0x8004d484` | 88.17%              | 328            | 308            | No          |
 | [ReadLzssStreamByte](src/n64/drafts/lzssstreambyte.c)                                 | `0x80056ba0` | 96.53%              | 380            | 380            | No          |
 | [InitializeProceduralMenuBackground](src/n64/drafts/menubackgroundinit.c)             | `0x800f0d74` | 96.05%              | 512            | 516            | No          |
-| [UpdateMenuEntryInput](src/n64/drafts/menuentryupdate.c)                              | `0x8006f8c0` | 92.39%              | 360            | 368            | No          |
 | [UpdateMenuScreenFadeTransition](src/n64/drafts/menufade.c)                           | `0x8005f154` | 88.35%              | 980            | 1012           | No          |
 | [LoadMenuLocalization](src/n64/drafts/menulocalizationload.c)                         | `0x8005d7a8` | 68.09%              | 136            | 124            | No          |
 | [MoveMenuSelectionByDirection](src/n64/drafts/menunavigation.c)                       | `0x8006f5e4` | 95.19%              | 732            | 732            | No          |
@@ -190,7 +188,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [EndAnimatedResultsRow](src/n64/drafts/resultsrowend.c)                               | `0x800eaf44` | 95.78%              | 412            | 416            | No          |
 | [UpdateRaceResultsSavePromptSequence](src/n64/drafts/resultssaveprompt.c)             | `0x800e8128` | 99.73%              | 376            | 376            | No          |
 | [ReadRomWithDoubleBufferedDma](src/n64/drafts/romdmabuffered.c)                       | `0x80056d74` | 90.00%              | 568            | 568            | No          |
-| [ReadUnalignedRomDmaBlocking](src/n64/drafts/romdmaunaligned.c)                       | `0x8004d1a8` | 99.23%              | 364            | 364            | No          |
 | [UpdateRotatingCollisionBeam](src/n64/drafts/rotatingbeamupdate.c)                    | `0x800fc14c` | 98.83%              | 972            | 972            | No          |
 | [UpdateControllerRumbleMotors](src/n64/drafts/rumbleupdate.c)                         | `0x80074c44` | 88.18%              | 968            | 928            | No          |
 | [DrawScaledFontGlyph](src/n64/drafts/scaledglyph.c)                                   | `0x8006202c` | 92.27%              | 2324           | 2360           | No          |

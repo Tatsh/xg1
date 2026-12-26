@@ -6,8 +6,14 @@ enum { LENS_FLARE_VISIBILITY_STEP = 16, LENS_FLARE_VISIBILITY_MAXIMUM = 255 };
 void UpdateSceneLensFlareSource(SceneObject *object, SceneObject *previous) {
     LensFlareSource *source = (LensFlareSource *)object;
     s32 index;
+
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+    register s32 current __asm__("$6");
+    register s32 visibility __asm__("$5");
+#else
     s32 current;
     s32 visibility;
+#endif
 
     for (index = 0; index < g_nActiveRaceViewportCount; index++) {
         if (source->views[index].projectedVisible && !source->views[index].occluded &&
