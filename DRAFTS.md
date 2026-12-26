@@ -105,7 +105,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [InstallCartridgeMonitorExceptionVectors](src/n64/drafts/monitorvectors.c)            | `0x800761f8` | 35.93%              | 172            | 184            | No          |
 | [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                      | `0x800be51c` | 84.48%              | 1536           | 1548           | No          |
 | [RenderOrderedSceneAnimationSlots](src/n64/drafts/orderedanimation.c)                 | `0x800fb15c` | 97.00%              | 1292           | 1276           | No          |
-| [DeleteControllerPakFileWithPrompt](src/n64/drafts/pakdelete.c)                       | `0x8007261c` | 98.83%              | 616            | 616            | No          |
 | [InitializeControllerPakDialogScreen](src/n64/drafts/pakdialoginit.c)                 | `0x80073a0c` | 93.59%              | 440            | 432            | No          |
 | [ProcessControllerPakOperations](src/n64/drafts/pakdispatcher.c)                      | `0x80070b48` | 95.13%              | 908            | 924            | No          |
 | [HandleControllerPakOperationError](src/n64/drafts/pakerror.c)                        | `0x80072884` | 91.46%              | 412            | 412            | No          |

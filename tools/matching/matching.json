@@ -1599,6 +1599,9 @@
   "src/n64/pakcapacitybegin.c": {
     "BeginControllerPakCapacityCheck": "0x800710a4"
   },
+  "src/n64/pakdelete.c": {
+    "DeleteControllerPakFileWithPrompt": "0x8007261c"
+  },
   "src/n64/pakdeletequeue.c": {
     "QueueControllerPakFileDeletion": "0x80071820"
   },

@@ -31,12 +31,11 @@ void DeleteControllerPakFileWithPrompt(MenuControllerInput *inputs,
     character = 0;
     if (confirm) {
         u16 *name = nameStorage;
-        u16 *destination = name;
         const u8 *source = file->state.game_name;
 
-        for (; character < PAK_FILE_ROW_NAME_CHARACTERS; character++, source++) {
-            *destination = DecodeControllerPakFontCharacter(*source);
-            if (*destination++ == '~') {
+        for (; character < PAK_FILE_ROW_NAME_CHARACTERS; character++) {
+            name[character] = DecodeControllerPakFontCharacter(source[character]);
+            if (name[character] == '~') {
                 name[0] = 'O';
                 name[1] = 'T';
                 name[2] = 'H';
