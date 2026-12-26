@@ -118,6 +118,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     cseqtickstosec.c
     seqnew.c
     seqtickstosec.c
+    mainbuspull.c
     timetosamples.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O3")
@@ -171,6 +172,7 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   lookupvoice.c
   lookupsoundquick.c
   mainbusnew.c
+  mainbuspull.c
   mapvoice.c
   resetperfchanstate.c
   resamplenew.c
