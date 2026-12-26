@@ -90,6 +90,9 @@
   "src/common/lzhufrebuild.c": {
     "RebuildLzhufTree": "0x80057428"
   },
+  "src/common/lzhuftreeinit.c": {
+    "InitializeLzhufTree": "0x80057324"
+  },
   "src/common/matrixrotate.c": {
     "BuildClockwiseEulerZYXRotationMatrix": "0x8005493c",
     "BuildXRotationMatrixDegrees": "0x8005472c",

@@ -10,12 +10,11 @@ void InitializeLzhufTree(void) {
         g_anLzhufNodeParents[child + LZHUF_TREE_SIZE] = child;
     }
     for (child = 0, node = LZHUF_SYMBOL_COUNT; node < LZHUF_TREE_SIZE;
-         node++, child += LZHUF_CHILD_PAIR_SIZE) {
+         child += LZHUF_CHILD_PAIR_SIZE, node++) {
         g_awLzhufNodeFrequencies[node] =
             g_awLzhufNodeFrequencies[child] + g_awLzhufNodeFrequencies[child + 1];
-        g_anLzhufNodeParents[child] = node;
         g_awLzhufNodeChildren[node] = child;
-        g_anLzhufNodeParents[child + 1] = node;
+        g_anLzhufNodeParents[child] = g_anLzhufNodeParents[child + 1] = node;
     }
     g_awLzhufNodeFrequencies[LZHUF_TREE_SIZE] = LZHUF_FREQUENCY_SENTINEL;
     g_anLzhufNodeParents[LZHUF_ROOT] = 0;
