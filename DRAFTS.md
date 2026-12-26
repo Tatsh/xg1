@@ -82,7 +82,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawAlternatingHingedStripWipe](src/n64/drafts/hingedstripwipe.c)                    | `0x80060218` | 98.42%              | 1292           | 1288           | No          |
 | [RenderLensFlareGhostSprite](src/n64/drafts/lensflareghost.c)                         | `0x800ff45c` | 98.46%              | 1328           | 1324           | No          |
 | [LoadSceneLensFlareSource](src/n64/drafts/lensflareload.c)                            | `0x800fefb8` | 92.72%              | 368            | 368            | No          |
-| [UpdateLensFlareOcclusionFromDepthBuffer](src/n64/drafts/lensflareocclusion.c)        | `0x80100560` | 97.58%              | 512            | 512            | No          |
 | [ProjectLensFlareSourceForView](src/n64/drafts/lensflareproject.c)                    | `0x800ff1c4` | 91.84%              | 664            | 664            | No          |
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                      | `0x800ff98c` | 91.14%              | 2812           | 2720           | No          |
 | [RelocateLevelPointers](src/n64/drafts/levelrelocate.c)                               | `0x8004f498` | 91.54%              | 920            | 932            | No          |

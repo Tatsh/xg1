@@ -9,7 +9,6 @@
 #define LENS_OCCLUSION_FULL_DEPTH 262143.0f
 #define LENS_OCCLUSION_DEPTH_BIAS 0.99
 
-/* shortcut: Table-address setup and register allocation differ; revisit expressions to match. */
 void UpdateLensFlareOcclusionFromDepthBuffer(u16 *depthBuffer) {
     s32 sourceIndex;
     s32 viewIndex;
@@ -19,6 +18,7 @@ void UpdateLensFlareOcclusionFromDepthBuffer(u16 *depthBuffer) {
     f32 projectedDepth;
     f32 depth;
     u32 packed;
+    u32 exponent;
     s32 expanded;
 
     for (sourceIndex = 0; sourceIndex < g_nLensFlareSourceCount; sourceIndex++) {
@@ -49,12 +49,11 @@ void UpdateLensFlareOcclusionFromDepthBuffer(u16 *depthBuffer) {
                 depth = projectedDepth * LENS_OCCLUSION_FULL_DEPTH * LENS_OCCLUSION_DEPTH_BIAS;
             }
             packed = depthBuffer[y * RACE_GRAPHICS_SCREEN_WIDTH + x];
+            exponent = packed >> LENS_OCCLUSION_EXPONENT_SHIFT;
             expanded =
                 ((s32)(packed & LENS_OCCLUSION_MANTISSA_MASK) >> LENS_OCCLUSION_MANTISSA_SHIFT)
-                << g_adLensFlareDepthExpansion[packed >> LENS_OCCLUSION_EXPONENT_SHIFT]
-                       .mantissaShift;
-            expanded +=
-                g_adLensFlareDepthExpansion[packed >> LENS_OCCLUSION_EXPONENT_SHIFT].baseDepth;
+                << g_adLensFlareDepthExpansion[exponent].mantissaShift;
+            expanded += g_adLensFlareDepthExpansion[exponent].baseDepth;
             if ((f32)expanded < depth) {
                 g_adLensFlareSources[sourceIndex]->views[viewIndex].occluded = 1;
             }

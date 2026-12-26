@@ -541,6 +541,9 @@
   "src/n64/lensflareacquire.c": {
     "AcquireReusableLensFlareAtPosition": "0x80100820"
   },
+  "src/n64/lensflareocclusion.c": {
+    "UpdateLensFlareOcclusionFromDepthBuffer": "0x80100560"
+  },
   "src/n64/lensflarepoolinit.c": {
     "InitializeReusableLensFlarePool": "0x80100760"
   },

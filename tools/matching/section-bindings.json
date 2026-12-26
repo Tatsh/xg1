@@ -131,6 +131,12 @@
       "size": 8
     }
   },
+  "src/n64/lensflareocclusion.c": {
+    ".rdata": {
+      "address": "0x8009f0e8",
+      "size": 16
+    }
+  },
   "src/n64/libultra/libc/xprintf.c": {
     ".rodata": {
       "address": "0x8004cfc8",

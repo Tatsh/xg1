@@ -498,6 +498,7 @@ xg1_add_sn64_sources(xg1_n64
   fontbatchqueue.c
   racerimpactframe.c
   tripwirerender.c
+  lensflareocclusion.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

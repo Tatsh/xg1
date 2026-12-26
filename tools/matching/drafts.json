@@ -324,11 +324,6 @@
     "function": "LoadSceneLensFlareSource",
     "rodata_address": "0x8009f010"
   },
-  "src/n64/drafts/lensflareocclusion.c": {
-    "address": "0x80100560",
-    "function": "UpdateLensFlareOcclusionFromDepthBuffer",
-    "rodata_address": "0x8009f0e8"
-  },
   "src/n64/drafts/lensflareproject.c": {
     "address": "0x800ff1c4",
     "function": "ProjectLensFlareSourceForView",
