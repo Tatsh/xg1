@@ -469,6 +469,7 @@ xg1_add_sn64_sources(xg1_n64
   closestpathnode.c
   graphicstaskframe.c
   trackpickuprecycle.c
+  trackpickuprender.c
   menuentryinit.c
   graphicstasksubmit.c
   trackflashcreate.c

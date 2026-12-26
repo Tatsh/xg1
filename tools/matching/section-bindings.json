@@ -443,6 +443,12 @@
       "size": 8
     }
   },
+  "src/n64/trackpickuprender.c": {
+    ".rdata": {
+      "address": "0x8009b9c0",
+      "size": 4
+    }
+  },
   "src/n64/transitionpattern.c": {
     ".rdata": {
       "address": "0x8009df38",
