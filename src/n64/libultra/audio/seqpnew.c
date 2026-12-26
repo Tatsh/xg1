@@ -10,8 +10,9 @@ enum {
 void alSeqpNew(ALSeqPlayer *player, ALSeqpConfig *config) {
     ALSequenceVoice *voices;
     ALSequenceVoice *voice;
-    ALHeap *heap = config->heap;
     s32 index;
+    ALEventListItem *events;
+    ALHeap *heap = config->heap;
 
     player->bank = 0;
     player->sequence = 0;
@@ -46,9 +47,8 @@ void alSeqpNew(ALSeqPlayer *player, ALSeqpConfig *config) {
     player->activeVoiceHead = 0;
     player->activeVoiceTail = 0;
 
-    alEvtqNew(&player->eventQueue,
-              alHeapDBAlloc(0, 0, heap, config->maxEvents, sizeof(ALEventListItem)),
-              config->maxEvents);
+    events = alHeapDBAlloc(0, 0, heap, config->maxEvents, sizeof(ALEventListItem));
+    alEvtqNew(&player->eventQueue, events, config->maxEvents);
     player->player.next = 0;
     player->player.handler = HandleStandardSequencePlayerEvents;
     player->player.clientData = player;

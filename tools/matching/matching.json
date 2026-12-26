@@ -734,6 +734,9 @@
   "src/n64/libultra/audio/seqnewmarker.c": {
     "alSeqNewMarker": "0x80084148"
   },
+  "src/n64/libultra/audio/seqpnew.c": {
+    "alSeqpNew": "0x80083da4"
+  },
   "src/n64/libultra/audio/seqpostnext.c": {
     "__postNextSeqEvent": "0x80082a70"
   },

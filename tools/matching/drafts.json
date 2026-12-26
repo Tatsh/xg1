@@ -1296,11 +1296,6 @@
     "rodata_address": "0x8004b400",
     "text_address": "0x80083f78"
   },
-  "src/n64/libultra/drafts/audio/seqpnew.c": {
-    "address": "0x80083da4",
-    "function": "alSeqpNew",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/libultra/drafts/audio/sndplayer.c": {
     "functions": {
       "HandleSoundPlayerEvent": "0x800845d4",
