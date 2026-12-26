@@ -12,47 +12,42 @@ enum {
     LZSS_RESOURCE_ALLOCATION_ALIGNMENT = 16
 };
 
+static __inline__ void *AllocateResourceBytes(u32 size) {
+    u8 *current = g_pWorkHeapCursor;
+    u32 alignedSize =
+        (size + LZSS_RESOURCE_ALLOCATION_ALIGNMENT - 1) & -LZSS_RESOURCE_ALLOCATION_ALIGNMENT;
+    u8 *next = current + alignedSize;
+
+    if ((s32)(unsigned long)g_awRaceDepthBuffer < (s32)(unsigned long)next) {
+        N64_DEBUG_BREAK();
+        return 0;
+    }
+    g_pWorkHeapCursor = next;
+    return current;
+}
+
 void *LoadLzssResourceIntoHeap(u32 romAddress) {
     OSIoMesg transfer;
     OSMesg message;
     u8 *destination;
-    u8 *current;
-    u8 *next;
     s32 decodedSize;
+    u32 headerAddress = romAddress;
 
-    current = g_pWorkHeapCursor;
-    if ((s32)(unsigned long)g_awRaceDepthBuffer <
-        (s32)(unsigned long)&current[LZSS_RESOURCE_HEADER_DMA_BYTES]) {
-        N64_DEBUG_BREAK();
-        destination = 0;
-    } else {
-        g_pWorkHeapCursor = &current[LZSS_RESOURCE_HEADER_DMA_BYTES];
-        destination = current;
-    }
+    destination = AllocateResourceBytes(LZSS_RESOURCE_HEADER_DMA_BYTES);
     osInvalDCache(destination, LZSS_RESOURCE_HEADER_DMA_BYTES);
     osPiStartDma(&transfer,
                  OS_MESG_PRI_NORMAL,
                  OS_READ,
-                 romAddress,
+                 headerAddress,
                  destination,
                  LZSS_RESOURCE_HEADER_DMA_BYTES,
                  &g_adPiDmaCompletionQueue);
     osRecvMesg(&g_adPiDmaCompletionQueue, &message, OS_MESG_BLOCK);
     decodedSize = *(s32 *)destination;
     if (decodedSize < LZSS_RESOURCE_ALLOCATION_ALIGNMENT) {
-        next = (u8 *)g_pWorkHeapCursor + LZSS_RESOURCE_ALLOCATION_ALIGNMENT;
-        if ((s32)(unsigned long)g_awRaceDepthBuffer < (s32)(unsigned long)next) {
-            N64_DEBUG_BREAK();
-        } else {
-            g_pWorkHeapCursor = next;
-        }
+        AllocateResourceBytes(LZSS_RESOURCE_ALLOCATION_ALIGNMENT);
     } else {
-        next = (u8 *)g_pWorkHeapCursor + ((decodedSize - 1) & -LZSS_RESOURCE_ALLOCATION_ALIGNMENT);
-        if ((s32)(unsigned long)g_awRaceDepthBuffer < (s32)(unsigned long)next) {
-            N64_DEBUG_BREAK();
-        } else {
-            g_pWorkHeapCursor = next;
-        }
+        AllocateResourceBytes(decodedSize - LZSS_RESOURCE_HEADER_DMA_BYTES);
     }
     DecompressLzssRomStream(romAddress + LZSS_RESOURCE_SIZE_WORD_BYTES, destination, decodedSize);
     return destination;
