@@ -12,6 +12,7 @@ enum {
 RacerTriangleParticleEmitter *CreateRacerTriangleParticlePool(RacerPhysicsStateCandidate *racer) {
     RacerTriangleParticleEmitter *emitter;
     s32 i;
+    RacerTriangleRingPoint *ring;
     u32 angle;
 
     emitter = AllocateSceneObject(sizeof(*emitter));
@@ -38,18 +39,18 @@ RacerTriangleParticleEmitter *CreateRacerTriangleParticlePool(RacerPhysicsStateC
         emitter->particles[i].acceleration[1] =
             g_flRacerTriangleParticleInitialVerticalAcceleration;
         emitter->particles[i].acceleration[2] = 0;
+        emitter->particles[i].velocity[0] = 0;
         emitter->particles[i].velocity[1] = 0;
         emitter->particles[i].velocity[2] = 0;
+        emitter->particles[i].position[0] = 0;
         emitter->particles[i].position[1] = 0;
         emitter->particles[i].position[2] = 0;
-        emitter->particles[i].position[0] = 0;
-        emitter->particles[i].velocity[0] = 0;
     }
-    for (i = 0, angle = 0; i < RACER_TRIANGLE_RING_POINTS;
-         i++, angle += RACER_TRIANGLE_RING_ANGLE_STEP) {
-        g_awRacerTriangleParticleRing[i][0] =
+    for (i = 0, ring = g_awRacerTriangleParticleRing, angle = 0; i < RACER_TRIANGLE_RING_POINTS;
+         ring++, i++, angle += RACER_TRIANGLE_RING_ANGLE_STEP) {
+        (*ring)[0] =
             (s16)((sins((u16)angle) * RACER_TRIANGLE_RING_RADIUS) / RACER_TRIANGLE_RING_FIXED_UNIT);
-        g_awRacerTriangleParticleRing[i][1] =
+        (*ring)[1] =
             (s16)((coss((u16)angle) * RACER_TRIANGLE_RING_RADIUS) / RACER_TRIANGLE_RING_FIXED_UNIT);
     }
     return emitter;

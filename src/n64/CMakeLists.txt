@@ -477,6 +477,7 @@ xg1_add_sn64_sources(xg1_n64
   playlistsoundchannel.c
   transitionpattern.c
   collisiontrailcreate.c
+  racertrianglecreate.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

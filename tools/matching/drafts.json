@@ -749,11 +749,6 @@
     "function": "RenderRacerProjectedShadow",
     "rodata_address": "0x8009dd18"
   },
-  "src/n64/drafts/racertrianglecreate.c": {
-    "address": "0x80100fa8",
-    "function": "CreateRacerTriangleParticlePool",
-    "rodata_address": "0x8009f108"
-  },
   "src/n64/drafts/racertriangleemit.c": {
     "address": "0x80101704",
     "function": "EmitRacerTriangleParticle",
