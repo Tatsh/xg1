@@ -6,22 +6,25 @@
 #define RESAMPLE_SOURCE_DMEM 320
 #define RESAMPLE_SAMPLE_SHIFT 1
 
-/* shortcut: Temporary registers and a stack slot still differ; revisit expressions to match. */
 Acmd *alResamplePull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *commands) {
-    register ALResampler *resampler = state;
-    register ALFilter *source = resampler->filter.source;
-    s16 input = RESAMPLE_SOURCE_DMEM;
-    Acmd *next = commands;
+    register ALResampler *resampler;
+    Acmd *next;
+    s16 input;
+    register ALFilter *source;
     s32 inputCount;
     f32 fractionalCount;
     s32 pitch;
 
+    resampler = state;
+    source = resampler->filter.source;
+    input = RESAMPLE_SOURCE_DMEM;
+    next = commands;
     if (count == 0) {
         return next;
     }
     if (resampler->unityPitch) {
         next = source->pullHandler(source, &input, count, sampleOffset, next);
-        aDMEMMove(next++, input, *output, count << RESAMPLE_SAMPLE_SHIFT);
+        aDMEMMove(next++, input, *output & 0xffff, count << RESAMPLE_SAMPLE_SHIFT);
     } else {
         if (resampler->ratio > RESAMPLE_MAX_RATIO) {
             resampler->ratio = RESAMPLE_MAX_RATIO;

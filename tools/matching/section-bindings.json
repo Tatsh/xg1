@@ -161,6 +161,12 @@
       "size": 16
     }
   },
+  "src/n64/libultra/audio/resample.c": {
+    ".rodata": {
+      "address": "0x8004cf50",
+      "size": 16
+    }
+  },
   "src/n64/libultra/libc/xprintf.c": {
     ".rodata": {
       "address": "0x8004cfc8",

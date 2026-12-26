@@ -738,6 +738,9 @@
   "src/n64/libultra/audio/physicalvoice.c": {
     "SelectPhysicalSynthVoiceForPriority": "0x80093ea0"
   },
+  "src/n64/libultra/audio/resample.c": {
+    "alResamplePull": "0x8008799c"
+  },
   "src/n64/libultra/audio/resamplenew.c": {
     "alResampleNew": "0x800857cc"
   },

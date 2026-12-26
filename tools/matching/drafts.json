@@ -1079,11 +1079,6 @@
     "function": "alRaw16Pull",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/libultra/drafts/audio/resample.c": {
-    "address": "0x8008799c",
-    "function": "alResamplePull",
-    "rodata_address": "0x8004cf50"
-  },
   "src/n64/libultra/drafts/audio/seqmidimsg.c": {
     "functions": {
       "HandleStandardSequenceMidiMessage": "0x80082dec",

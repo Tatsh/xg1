@@ -100,6 +100,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     cspsetchlpriority.c
     lookupsoundquick.c
     voiceneedsnotekill.c
+    resample.c
     resamplenew.c
     envmixernew.c
     savepull.c
@@ -182,6 +183,7 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   mainbuspull.c
   mapvoice.c
   resetperfchanstate.c
+  resample.c
   resamplenew.c
   resampleparam.c
   savenew.c
