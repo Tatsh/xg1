@@ -17,6 +17,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(lowpassinit.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
   set_source_files_properties(cspnew.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
   set_source_files_properties(seqpnew.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
+  set_source_files_properties(synnew.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
   set_source_files_properties(evtqpost.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
   set_source_files_properties(seqpreleasevoice.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
   set_source_files_properties(
@@ -220,6 +221,7 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   synstartvoice.c
   synstartvoiceparams.c
   synfreevoice.c
+  synnew.c
   synsetvol.c
   unlink.c
   unmapvoice.c

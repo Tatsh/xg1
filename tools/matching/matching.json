@@ -845,6 +845,9 @@
   "src/n64/libultra/audio/synfreevoice.c": {
     "alSynFreeVoice": "0x80088920"
   },
+  "src/n64/libultra/audio/synnew.c": {
+    "alSynNew": "0x800853e0"
+  },
   "src/n64/libultra/audio/synsetfxmix.c": {
     "alSynSetFXMix": "0x80088d00"
   },
