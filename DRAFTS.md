@@ -134,7 +134,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderScenePlaylistEntry](src/n64/drafts/playlistentry.c)                            | `0x800d982c` | 92.03%              | 1796           | 1796           | No          |
 | [RenderScenePlaylistPresentation](src/n64/drafts/playlistrender.c)                    | `0x800d9f30` | 96.23%              | 1932           | 1932           | No          |
 | [UpdateScenePlaylistSpatialSoundParameters](src/n64/drafts/playlistsound.c)           | `0x800da73c` | 96.35%              | 1980           | 1976           | No          |
-| [HandleScenePlaylistSoundChannel](src/n64/drafts/playlistsoundchannel.c)              | `0x800daef8` | 87.31%              | 260            | 260            | No          |
 | [UpdateScenePlaylistPresentation](src/n64/drafts/playlistupdate.c)                    | `0x800d7b4c` | 97.54%              | 1268           | 1260           | No          |
 | [SelectStrongestLocalPointLights](src/n64/drafts/pointlights.c)                       | `0x800a13e8` | 93.74%              | 2252           | 2240           | No          |
 | [UpdatePooledRacerShots](src/n64/drafts/pooledshotupdate.c)                           | `0x800c2618` | 91.76%              | 2504           | 2512           | No          |

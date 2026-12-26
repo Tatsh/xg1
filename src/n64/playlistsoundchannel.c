@@ -4,7 +4,8 @@ enum { PLAYLIST_CHANNEL_CENTER_PAN = 64, PLAYLIST_CHANNEL_FADE_STEP = 1024 };
 
 #define PLAYLIST_CHANNEL_PITCH_ONE 1.0f
 #define PLAYLIST_CHANNEL_MAX_VOLUME 65536.0f
-#define PLAYLIST_CHANNEL_MIN(a, b) ((a) >= (b) ? (b) : (a))
+#define PLAYLIST_CHANNEL_MIN(a, b) ((a) <= (b) ? (a) : (b))
+#define PLAYLIST_CHANNEL_MAX(a, b) ((a) <= (b) ? (b) : (a))
 
 s32 HandleScenePlaylistSoundChannel(s32 event,
                                     SoundEffectSlot *slot,
@@ -30,10 +31,8 @@ s32 HandleScenePlaylistSoundChannel(s32 event,
     case SOUND_EFFECT_CALLBACK_UPDATE:
         if (channel) {
             slot->pitchMultiplier = channel->pitchMultiplier;
-            slot->volumeFixed16 =
-                PLAYLIST_CHANNEL_MIN(channel->volumeFixed16, PLAYLIST_CHANNEL_MAX_VOLUME) <= 0.0f ?
-                    0 :
-                    (s32)PLAYLIST_CHANNEL_MIN(channel->volumeFixed16, PLAYLIST_CHANNEL_MAX_VOLUME);
+            slot->volumeFixed16 = (s32)PLAYLIST_CHANNEL_MAX(
+                PLAYLIST_CHANNEL_MIN(channel->volumeFixed16, PLAYLIST_CHANNEL_MAX_VOLUME), 0.0f);
             slot->pan = channel->pan;
         } else {
             faded = slot->volumeFixed16 < PLAYLIST_CHANNEL_FADE_STEP ?

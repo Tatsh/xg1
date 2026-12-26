@@ -1658,6 +1658,9 @@
   "src/n64/playlistoverlay.c": {
     "RenderScenePlaylistOverlay": "0x800d95c0"
   },
+  "src/n64/playlistsoundchannel.c": {
+    "HandleScenePlaylistSoundChannel": "0x800daef8"
+  },
   "src/n64/pooledshots.c": {
     "RenderPooledRacerShots": "0x800c2fe0"
   },

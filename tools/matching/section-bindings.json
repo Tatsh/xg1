@@ -185,6 +185,12 @@
       "size": 4
     }
   },
+  "src/n64/playlistsoundchannel.c": {
+    ".rdata": {
+      "address": "0x8009e058",
+      "size": 8
+    }
+  },
   "src/n64/proceduralquadload.c": {
     ".rdata": {
       "address": "0x8009c1e8",
