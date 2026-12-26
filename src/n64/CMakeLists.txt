@@ -51,6 +51,7 @@ add_library(xg1_n64 STATIC
   racemodeselection.c
   raceprogressionremaining.c
   resource.c
+  resourcehandleallocate.c
   resourcestream.c
   resultoutcomeupdate.c
   resultoutcomeinit.c
@@ -125,6 +126,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
       COMPILE_OPTIONS "-B${XG1_R4300_BINUTILS}/;-Wa,-mcpu=4300,-mips2,-32")
   set_source_files_properties(
     controller.c
+    resourcehandleallocate.c
     resourceinit.c
     soundslots.c
     framebuffer.c

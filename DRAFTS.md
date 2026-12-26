@@ -172,7 +172,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawRearRacerRadar](src/n64/drafts/rearradar.c)                                      | `0x800bde7c` | 90.35%              | 1696           | 1688           | No          |
 | [LoadRelocatedLzssAsset](src/n64/drafts/relocatedlzssasset.c)                         | `0x8004d8f4` | 96.00%              | 380            | 384            | No          |
 | [CompactMovableResourceHeap](src/n64/drafts/resourcecompact.c)                        | `0x80061470` | 92.21%              | 272            | 264            | No          |
-| [AllocateMovableResourceHandle](src/n64/drafts/resourcehandleallocate.c)              | `0x80061220` | 95.00%              | 248            | 240            | No          |
 | [LoadResourceWithMovableHandle](src/n64/drafts/resourcehandleload.c)                  | `0x8006171c` | 96.91%              | 324            | 328            | No          |
 | [RenderResultNotificationPresentation](src/n64/drafts/resultnotification.c)           | `0x800ee7fc` | 95.58%              | 1096           | 1104           | No          |
 | [DrawAnimatedResultsCell](src/n64/drafts/resultscell.c)                               | `0x800eb0e0` | 93.18%              | 2112           | 2072           | No          |

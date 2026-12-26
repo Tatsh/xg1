@@ -1854,6 +1854,9 @@
     "GetResourceHeapFreeSpaceStatistics": "0x80061580",
     "LoadResourceIntoPermanentStorage": "0x80061860"
   },
+  "src/n64/resourcehandleallocate.c": {
+    "AllocateMovableResourceHandle": "0x80061220"
+  },
   "src/n64/resourceinit.c": {
     "InitializeMovableResourceHeap": "0x80061128"
   },
