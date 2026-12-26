@@ -1,4 +1,4 @@
-#include "n64/drafts/positiontargetframe.h"
+#include "n64/positiontargetframe.h"
 
 void BuildFixedFrameFromPositionTargetAndUp(Mtx *matrix,
                                             f32 x,
@@ -10,6 +10,8 @@ void BuildFixedFrameFromPositionTargetAndUp(Mtx *matrix,
                                             f32 upX,
                                             f32 upY,
                                             f32 upZ) {
+    /* The original frame reserves 64 unused bytes before the basis vectors. */
+    Mtx unused;
     f32 right[3];
     f32 up[3];
     f32 direction[3];

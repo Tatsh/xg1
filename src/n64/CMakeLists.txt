@@ -182,6 +182,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(playlistsoundchannel.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(spinningeffectload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racerimpactframe.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(positiontargetframe.c PROPERTIES
+    COMPILE_OPTIONS "-ffast-math")
 endif()
 
 xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c)
@@ -502,6 +504,7 @@ xg1_add_sn64_sources(xg1_n64
   racerimpactframe.c
   tripwirerender.c
   lensflareocclusion.c
+  positiontargetframe.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

@@ -1712,6 +1712,9 @@
   "src/n64/positionindicator.c": {
     "DrawRacerPositionIndicator": "0x800bb80c"
   },
+  "src/n64/positiontargetframe.c": {
+    "BuildFixedFrameFromPositionTargetAndUp": "0x80056704"
+  },
   "src/n64/postracenotification.c": {
     "CompletePostRaceResultsNotification": "0x800ef604"
   },

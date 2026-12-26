@@ -569,11 +569,6 @@
     "function": "UpdatePortalMembraneWaves",
     "rodata_address": "0x8009deec"
   },
-  "src/n64/drafts/positiontargetframe.c": {
-    "address": "0x80056704",
-    "function": "BuildFixedFrameFromPositionTargetAndUp",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/postraceresults.c": {
     "address": "0x800ec31c",
     "function": "RenderPostRaceResultsScreen",

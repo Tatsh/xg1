@@ -131,7 +131,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdatePortalMembraneVertexNormals](src/n64/drafts/portalnormals.c)                   | `0x800d7494` | 91.54%              | 820            | 804            | No          |
 | [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                            | `0x800d5b00` | 91.86%              | 3440           | 3484           | No          |
 | [UpdatePortalMembraneWaves](src/n64/drafts/portalwaves.c)                             | `0x800d704c` | 94.87%              | 1096           | 1096           | No          |
-| [BuildFixedFrameFromPositionTargetAndUp](src/n64/drafts/positiontargetframe.c)        | `0x80056704` | 98.09%              | 920            | 920            | No          |
 | [RenderPostRaceResultsScreen](src/n64/drafts/postraceresults.c)                       | `0x800ec31c` | 95.21%              | 7888           | 7824           | No          |
 | [QueuePostRaceSaveSnapshot](src/n64/drafts/postracesave.c)                            | `0x800e7ba8` | 98.18%              | 1408           | 1404           | No          |
 | [RenderPreparedTextLine](src/n64/drafts/preparedtext.c)                               | `0x80063820` | 91.66%              | 1624           | 1648           | No          |
