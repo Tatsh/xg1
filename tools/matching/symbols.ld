@@ -1,4 +1,5 @@
 /* Addresses recovered from the USA ROM disassembly. */
+PROVIDE(CreateSceneAnimationBoundObject = 0x800f8770);
 PROVIDE(g_adProtectiveRacerFieldSetup = 0x80107430);
 PROVIDE(g_adAreaDamageRacerFieldSetup = 0x801074f0);
 PROVIDE(g_dAudioMicrosecondsPerSecond = 0x8004CE98);
