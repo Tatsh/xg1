@@ -55,7 +55,8 @@ void DeserializeDriverSaveRecord(const u8 **source,
         profile->identity.finishPlaceCounts[index] = ReadDriverByte(&cursor, &length);
     }
     value = (s8)ReadDriverByte(&cursor, &length);
-    profile->identity.resultRating = ClampDriverValue(value, 0, DRIVER_SAVE_MAX_RATING);
+    value = ClampDriverValue(value, 0, DRIVER_SAVE_MAX_RATING);
+    profile->identity.resultRating = value;
     for (index = 0; index < SAVE_NAME_CHARACTERS; index++) {
         profile->identity.name[index] = ReadDriverByte(&cursor, &length);
     }
