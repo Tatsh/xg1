@@ -518,6 +518,7 @@ xg1_add_sn64_sources(xg1_n64
   racertrianglecreate.c
   spinningeffectload.c
   fixedscaledeuler.c
+  fixedslider.c
   fontbatchqueue.c
   racerimpactframe.c
   tripwirerender.c

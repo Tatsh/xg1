@@ -1,10 +1,12 @@
-#include "n64/drafts/fixedslider.h"
+#include "n64/fixedslider.h"
 
 s32 HandleFixedPointSliderMenuItem(
     MenuEntry *entries, s32 index, s32 event, u32 buttons, void *context) {
     s32 *value = entries[index].value.sliderValue;
     void (*applyValue)(s32) = entries[index].option.applySliderValue;
     s32 thumbX, nextValue;
+    const SpriteFrame *frames;
+    s16 trackX, centerY;
 
     switch (event) {
     case FIXED_SLIDER_RENDER:
@@ -30,13 +32,15 @@ s32 HandleFixedPointSliderMenuItem(
                             FIXED_SLIDER_NORMAL_COMPONENT,
                             FIXED_SLIDER_TRACK_OPACITY);
         }
-        RenderSpriteWithUniformScale(
-            &g_pGraphicsCommandWriteCursor,
-            GetResourceHandlePointer(g_wGameOptionsSliderSpriteHandle),
-            FIXED_SLIDER_TRACK_FRAME,
-            (s16)(entries[index].x * FIXED_SLIDER_PIXEL_SCALE),
-            (s16)((entries[index].height / 2 + entries[index].y) * FIXED_SLIDER_PIXEL_SCALE),
-            FIXED_SLIDER_ONE);
+        frames = GetResourceHandlePointer(g_wGameOptionsSliderSpriteHandle);
+        trackX = entries[index].x * FIXED_SLIDER_PIXEL_SCALE;
+        centerY = entries[index].y + entries[index].height / 2;
+        RenderSpriteWithUniformScale(&g_pGraphicsCommandWriteCursor,
+                                     frames,
+                                     FIXED_SLIDER_TRACK_FRAME,
+                                     trackX,
+                                     centerY * FIXED_SLIDER_PIXEL_SCALE,
+                                     FIXED_SLIDER_ONE);
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
         if (entries[index].flags & MENU_ENTRY_SELECTED) {
             gDPSetPrimColor(g_pGraphicsCommandWriteCursor++,
@@ -55,13 +59,14 @@ s32 HandleFixedPointSliderMenuItem(
                             FIXED_SLIDER_NORMAL_COMPONENT,
                             FIXED_SLIDER_THUMB_OPACITY);
         }
-        RenderSpriteWithUniformScale(
-            &g_pGraphicsCommandWriteCursor,
-            GetResourceHandlePointer(g_wGameOptionsSliderSpriteHandle),
-            entries[index].content.spriteIndex,
-            (s16)(thumbX * FIXED_SLIDER_PIXEL_SCALE),
-            (s16)((entries[index].height / 2 + entries[index].y) * FIXED_SLIDER_PIXEL_SCALE),
-            FIXED_SLIDER_ONE);
+        frames = GetResourceHandlePointer(g_wGameOptionsSliderSpriteHandle);
+        centerY = entries[index].y + entries[index].height / 2;
+        RenderSpriteWithUniformScale(&g_pGraphicsCommandWriteCursor,
+                                     frames,
+                                     entries[index].content.spriteIndex,
+                                     (s16)(thumbX * FIXED_SLIDER_PIXEL_SCALE),
+                                     centerY * FIXED_SLIDER_PIXEL_SCALE,
+                                     FIXED_SLIDER_ONE);
         break;
     case FIXED_SLIDER_REPEAT_INPUT:
         if (buttons & (MENU_STICK_RIGHT | CONT_RIGHT)) {

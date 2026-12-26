@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_FIXEDSLIDER_H
-#define XG1_N64_DRAFTS_FIXEDSLIDER_H
+#ifndef XG1_N64_FIXEDSLIDER_H
+#define XG1_N64_FIXEDSLIDER_H
 
 #include "n64/gameoptions.h"
 #include "n64/graphicsmemory.h"
