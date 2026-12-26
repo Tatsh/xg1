@@ -207,6 +207,9 @@
   "src/n64/animationslotrelease.c": {
     "ReleaseSceneAnimationSlotKinds": "0x800f7408"
   },
+  "src/n64/animationstateadvance.c": {
+    "AdvanceSceneAnimationState": "0x800f669c"
+  },
   "src/n64/animationstateinit.c": {
     "InitializeSceneAnimationState": "0x800f62c4"
   },

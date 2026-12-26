@@ -36,10 +36,8 @@ void AdvanceSceneAnimationState(SceneAnimationState *state, f32 frames) {
             soundParameter = key->soundParameter;
             sound = key->frame == state->frame && state->frameFraction == 0 ? key->sound : 0;
             PlaySceneAnimationSoundEvent(kind, slot, soundParameter, sound);
-            nextFrame = state->frameCount - 1;
-            if (nextFrame >= *currentFrame + 1) {
-                nextFrame = *currentFrame + 1;
-            }
+            nextFrame = state->frame + 1;
+            nextFrame = nextFrame > state->frameCount - 1 ? state->frameCount - 1 : nextFrame;
             InterpolateSceneAnimationSlotPosition(
                 slot, *currentFrame, nextFrame, state->frameFraction);
         } else if (slot->kind >= 0) {

@@ -1057,6 +1057,7 @@ g_adScenePresentationCommonAsset = 0x8004b6a8;
 g_adScenePresentationExpandedAsset = 0x8004b6b8;
 g_adScenePresentationSpinningAsset = 0x8004b6c8;
 g_adScenePresentationSwayAsset = 0x8004b6d8;
+g_flSceneAnimationFrameFractionUnit = 0x8009eb50;
 g_pSceneAnimationHeatSimulation = 0x8017ae44;
 g_nSceneAnimationHeatUpdateTick = 0x8017ae48;
 g_pSceneAnimationScrollingImages = 0x8017ac40;
