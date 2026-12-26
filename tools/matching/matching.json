@@ -1370,6 +1370,9 @@
   "src/n64/menuentryinit.c": {
     "InitializeMenuSelectionCallbacks": "0x8006f28c"
   },
+  "src/n64/menuentryinput.c": {
+    "DispatchMenuEntryButtonBits": "0x8006f400"
+  },
   "src/n64/menuentryrender.c": {
     "RenderMenuEntryLayers": "0x8006fa28"
   },

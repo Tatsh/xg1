@@ -147,7 +147,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   contacteffectupdate.c
   project_point_guarded.c
   racer_start_load.c
-  menuentryinput.c
   menuentryupdate.c
   proceduralheat.c
   fontload.c

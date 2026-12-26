@@ -26,7 +26,7 @@ s32 DispatchMenuEntryButtonBits(MenuEntry *entries,
 
     if (*buttons != 0) {
         bit = 1;
-        entry = &entries[index];
+        entry = (MenuEntry *)(index * sizeof(*entries) + (unsigned long)entries);
         pitch = 1.0f;
         for (; bit <= MENU_INPUT_BIT_LIMIT - 1; bit <<= 1) {
             if ((*buttons & bit) != 0) {
