@@ -1,4 +1,4 @@
-#include "n64/drafts/orderedanimation.h"
+#include "n64/orderedanimation.h"
 
 /** Signed byte conversion multiplier for animation light directions. */
 #define ANIMATION_LIGHT_DIRECTION_SCALE 128.0

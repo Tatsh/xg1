@@ -1,6 +1,6 @@
 #include <stddef.h>
 
-#include "n64/drafts/orderedanimation.h"
+#include "n64/orderedanimation.h"
 
 void UpdateAndDrawSceneAnimationSlots(SceneAnimationState *state) {
     SceneAnimationSlot *visible[SCENE_PLAYLIST_SLOT_COUNT];

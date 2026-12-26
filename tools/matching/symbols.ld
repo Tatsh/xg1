@@ -624,6 +624,7 @@ PROVIDE(g_adSceneAnimationReflectionEye = 0x8017aea0);
 PROVIDE(g_adSceneAnimationReflectionUp = 0x8017aeac);
 PROVIDE(g_adSceneAnimationReflectionTarget = 0x8017aeb8);
 PROVIDE(g_apSceneAnimationRacerModels = 0x8017ac18);
+PROVIDE(g_nSceneAnimationRenderFrame = 0x8017ae4c);
 PROVIDE(g_nSceneAnimationSelectedModel = 0x8010dbc8);
 PROVIDE(g_pDeferredSceneAnimationModel = 0x8017ae9c);
 PROVIDE(g_pSceneAnimationLightSets = 0x8017ae60);

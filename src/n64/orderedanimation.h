@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_ORDEREDANIMATION_H
-#define XG1_N64_DRAFTS_ORDEREDANIMATION_H
+#ifndef XG1_N64_ORDEREDANIMATION_H
+#define XG1_N64_ORDEREDANIMATION_H
 
 #include "n64/animationlighting.h"
 #include "n64/cheatlabel.h"

@@ -1,5 +1,5 @@
 #include "n64/drafts/lensflarerender.h"
-#include "n64/drafts/orderedanimation.h"
+#include "n64/orderedanimation.h"
 
 enum { ANIMATED_LENS_FLARE_MAX_CATCHUP_LAG = 5 };
 

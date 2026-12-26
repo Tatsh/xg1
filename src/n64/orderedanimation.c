@@ -1,4 +1,4 @@
-#include "n64/drafts/orderedanimation.h"
+#include "n64/orderedanimation.h"
 
 void RenderOrderedSceneAnimationSlots(SceneAnimationRenderState *state,
                                       SceneAnimationSlot **slots,
@@ -77,12 +77,14 @@ void RenderOrderedSceneAnimationSlots(SceneAnimationRenderState *state,
     for (; i < count && slots[i]->kind == ORDERED_ANIMATION_BILLBOARD_KIND; i++) {
         RenderAnimatedCameraFacingBillboard(slots[i]);
     }
-    for (; i < count && slots[i]->kind == ORDERED_ANIMATION_EMITTER_KIND; i++) {
+    while (i < count && slots[i]->kind == ORDERED_ANIMATION_EMITTER_KIND) {
         if (g_pDeferredSceneAnimationModel &&
             slots[i]->color[1] < ORDERED_ANIMATION_COLOR_MAXIMUM) {
+            i++;
             continue;
         }
         RenderAnimatedEightParticleEmitter(slots[i]);
+        i++;
     }
     for (; i < count && slots[i]->kind == ORDERED_ANIMATION_DIRECTIONAL_KIND; i++) {
         RenderAnimatedDirectionalTexturedQuad(slots[i]);

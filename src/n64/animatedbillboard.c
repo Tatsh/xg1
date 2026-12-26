@@ -1,5 +1,5 @@
 #include "n64/drafts/animationcamera.h"
-#include "n64/drafts/orderedanimation.h"
+#include "n64/orderedanimation.h"
 #include "n64/scenebillboard.h"
 
 enum { ANIMATED_BILLBOARD_MAX_CATCHUP_LAG = 5 };

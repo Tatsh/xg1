@@ -1603,6 +1603,9 @@
   "src/n64/objectproxsound.c": {
     "UpdateObjectProxSfx": "0x8005abe4"
   },
+  "src/n64/orderedanimation.c": {
+    "RenderOrderedSceneAnimationSlots": "0x800fb15c"
+  },
   "src/n64/orientedquad.c": {
     "DrawCi8TextureOrientedQuad": "0x800b9d5c"
   },

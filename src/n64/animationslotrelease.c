@@ -1,5 +1,5 @@
 #include "common/sceneanimation.h"
-#include "n64/drafts/orderedanimation.h"
+#include "n64/orderedanimation.h"
 #include "n64/scenehooks.h"
 
 enum { SCENE_ANIMATION_SLOT_UNASSIGNED = -1, SCENE_ANIMATION_SLOT_RELEASE = 1 };

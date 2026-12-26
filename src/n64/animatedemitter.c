@@ -1,4 +1,4 @@
-#include "n64/drafts/orderedanimation.h"
+#include "n64/orderedanimation.h"
 #include "n64/sceneemitter.h"
 
 enum { ANIMATED_EMITTER_MAX_CATCHUP_LAG = 5 };
