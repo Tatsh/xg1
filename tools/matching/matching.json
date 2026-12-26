@@ -660,6 +660,9 @@
   "src/n64/libultra/audio/lookupvoice.c": {
     "__lookupVoice": "0x80082c0c"
   },
+  "src/n64/libultra/audio/lowpassinit.c": {
+    "init_lpfilter": "0x800859a0"
+  },
   "src/n64/libultra/audio/mainbusnew.c": {
     "alMainBusNew": "0x80085724"
   },

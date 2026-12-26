@@ -3,8 +3,8 @@
 enum { LOW_PASS_COEFFICIENT_SCALE = 1 << 14, LOW_PASS_CUTOFF_FRACTION_BITS = 15 };
 
 void init_lpfilter(ALLowPass *filter) {
-    s32 cutoff = filter->fc;
-    s16 coefficient = (LOW_PASS_COEFFICIENT_SCALE * cutoff) >> LOW_PASS_CUTOFF_FRACTION_BITS;
+    s32 scaledCutoff = filter->fc * LOW_PASS_COEFFICIENT_SCALE;
+    s16 coefficient = scaledCutoff >> LOW_PASS_CUTOFF_FRACTION_BITS;
     s32 index;
     f64 power;
     f64 ratio;

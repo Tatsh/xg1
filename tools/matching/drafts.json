@@ -1329,11 +1329,6 @@
     "function": "__handleMetaMsg",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/libultra/drafts/audio/lowpassinit.c": {
-    "address": "0x800859a0",
-    "function": "init_lpfilter",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/libultra/drafts/audio/mainbuspull.c": {
     "address": "0x80087790",
     "function": "alMainBusPull",
