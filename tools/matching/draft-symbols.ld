@@ -522,7 +522,6 @@ PROVIDE(g_adControllerRumbleEffects = 0x8016eef8);
 PROVIDE(g_pProceduralMenuWaveTable = 0x80095f60);
 PROVIDE(g_flProceduralMenuFirstTriangleScale = 0x8009e984);
 PROVIDE(g_flProceduralMenuFinalTriangleScale = 0x8009e988);
-PROVIDE(RasterizeAnimatedTriangleToTexture = 0x800f0ad8);
 PROVIDE(g_abDefaultWorkHeap = 0x801a7000);
 PROVIDE(g_flViewRotationRightFallbackX = 0x8004bcbc);
 PROVIDE(g_flViewRotationUpFallbackX = 0x8004bcc0);

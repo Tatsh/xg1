@@ -1,7 +1,7 @@
 #ifndef XG1_N64_DRAFTS_PROCEDURALTEXTURE_H
 #define XG1_N64_DRAFTS_PROCEDURALTEXTURE_H
 
-#include "common/drafts/triangleraster.h"
+#include "common/triangleraster.h"
 #include "n64/menubackground.h"
 #include "n64/raceviewport.h"
 #include "n64/resource.h"

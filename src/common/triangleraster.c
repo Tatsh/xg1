@@ -1,4 +1,4 @@
-#include "common/drafts/triangleraster.h"
+#include "common/triangleraster.h"
 
 #define TRIANGLE_CENTER_EXTENT_SCALE 0.5f
 
@@ -45,9 +45,9 @@ void RasterizeAnimatedTriangleToTexture(
 
         firstX = vertexX[index];
         firstY = vertexY[index];
-        next = (index + 1) % TRIANGLE_VERTEX_COUNT;
-        lastY = vertexY[next];
-        lastX = vertexX[next];
+        next = index + 1;
+        lastY = vertexY[next % TRIANGLE_VERTEX_COUNT];
+        lastX = vertexX[next % TRIANGLE_VERTEX_COUNT];
         if (lastY < firstY) {
             f32 temporaryX;
             s32 temporaryY;

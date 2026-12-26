@@ -134,6 +134,9 @@
   "src/common/trianglenormal.c": {
     "ComputeShortTriangleUnitNormal": "0x80055a18"
   },
+  "src/common/triangleraster.c": {
+    "RasterizeAnimatedTriangleToTexture": "0x800f0ad8"
+  },
   "src/common/vector.c": {
     "CalculateFloatTriangleCrossProduct": "0x8005587c",
     "DotProduct3": "0x800559e8",

@@ -35,6 +35,12 @@
       "size": 32
     }
   },
+  "src/common/triangleraster.c": {
+    ".rdata": {
+      "address": "0x8009e978",
+      "size": 4
+    }
+  },
   "src/common/widedecimal.c": {
     ".rdata": {
       "address": "0x8004c088",

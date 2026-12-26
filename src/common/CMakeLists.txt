@@ -52,6 +52,7 @@ xg1_add_sn64_sources(xg1_common trianglenormal.c affinepoint.c animationinit.c a
   widedecimal.c
   pointoscillator.c
   boundedrandom.c
+  triangleraster.c
   vectornormalize.c vectorlengthdouble.c interpolateinteger.c gravityinit.c pointoscillatorinit.c scaledeuler.c)
 xg1_add_sn64_sources(xg1_common matrixrotate.c FUNCTIONS
   BuildXRotationMatrixDegrees
