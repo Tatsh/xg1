@@ -11,6 +11,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
 endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_vi
+  createmanager.c
   viinit.c
   viswapcontext.c
   viblack.c

@@ -1333,6 +1333,9 @@
   "src/n64/libultra/os/yieldthread.c": {
     "osYieldThread": "0x800915d0"
   },
+  "src/n64/libultra/vi/createmanager.c": {
+    "osCreateViManager": "0x80089620"
+  },
   "src/n64/libultra/vi/viblack.c": {
     "osViBlack": "0x8008a2d0"
   },

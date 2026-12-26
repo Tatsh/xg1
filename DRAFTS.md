@@ -252,7 +252,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ClassifyPrintfFloatingValue](src/n64/libultra/drafts/libc/xldtob.c)                  | `0x800937f8` | 100.00%             | 8              | 8              | Yes         |
 | [_Ldtob](src/n64/libultra/drafts/libc/xldtob.c)                                       | `0x80093800` | 96.34%              | 1356           | 1352           | No          |
 | [__osInsertTimer](src/n64/libultra/drafts/os/inserttimer.c)                           | `0x8007fd38` | 91.63%              | 392            | 400            | No          |
-| [osCreateViManager](src/n64/libultra/drafts/vi/createmanager.c)                       | `0x80089620` | 93.37%              | 392            | 408            | No          |
 | [viMgrMain](src/n64/libultra/drafts/vi/vimgrmain.c)                                   | `0x800897a8` | 95.19%              | 416            | 436            | No          |
 
 Regenerate with `.sbclaude-venv/bin/python .wiswa-ci/draft-score.py`.

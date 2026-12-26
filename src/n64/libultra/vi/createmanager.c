@@ -1,6 +1,8 @@
 #include "n64/libultra/include/vi.h"
 
 OSDevMgr g_adViDeviceManager = {0};
+OSIoMesg g_adViRetraceEventMessage;
+OSIoMesg g_adViCounterEventMessage;
 
 void osCreateViManager(OSPri priority) {
     u32 interruptMask;
