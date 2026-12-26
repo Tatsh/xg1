@@ -253,6 +253,7 @@ xg1_add_sn64_sources(xg1_n64
   pakdialogsession.c
   racershadowcreate.c
   fontbegin.c
+  fontload.c
   fontwidth.c
   textentryinsert.c
   menusceneinit.c

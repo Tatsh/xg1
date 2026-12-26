@@ -14,15 +14,16 @@ enum {
 };
 
 void LoadAndRelocateFontDatabase(void) {
-    u32 size = g_dwFontDatabaseRomSize;
-    u32 romAddress = g_dwFontDatabaseRomAddress;
-    u32 i, j;
+    /* The range and strike counters hold the transfer arguments across allocation. */
+    u32 i = g_dwFontDatabaseRomSize;
+    u32 j = g_dwFontDatabaseRomAddress;
+    u32 k;
     FontCharacterRange *range;
     FontFaceStrike *strike;
     FontGlyphCandidate *glyph;
 
-    g_pFontDatabase = AllocateMainResourceArena(size);
-    ReadRomDmaBlocking(romAddress, g_pFontDatabase, size);
+    g_pFontDatabase = AllocateMainResourceArena(i);
+    ReadRomDmaBlocking(j, g_pFontDatabase, i);
     g_pFontDatabase->ranges =
         (FontCharacterRange *)((u8 *)g_pFontDatabase + (u32)g_pFontDatabase->ranges);
     for (i = 0; i < g_pFontDatabase->rangeCount; i++) {
@@ -31,8 +32,8 @@ void LoadAndRelocateFontDatabase(void) {
         for (j = 0; j < range->strikeCount; j++) {
             strike = &range->strikes[j];
             strike->glyphs = (FontGlyphCandidate *)((u8 *)g_pFontDatabase + (u32)strike->glyphs);
-            for (j = 0; j < strike->glyphCount; j++) {
-                glyph = strike->glyphs + j;
+            for (k = 0; k < strike->glyphCount; k++) {
+                glyph = strike->glyphs + k;
                 glyph->pixels = (u8 *)g_pFontDatabase + (u32)glyph->pixels;
             }
         }

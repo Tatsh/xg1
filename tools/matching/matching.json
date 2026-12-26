@@ -394,6 +394,9 @@
   "src/n64/fontheight.c": {
     "SetFontPixelHeight": "0x80061c28"
   },
+  "src/n64/fontload.c": {
+    "LoadAndRelocateFontDatabase": "0x800619e8"
+  },
   "src/n64/fontwidth.c": {
     "CalculateFontTextWidth": "0x80062fe8"
   },
