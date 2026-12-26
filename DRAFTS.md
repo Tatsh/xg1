@@ -270,7 +270,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateRacerWeaponController](src/n64/drafts/weaponupdate.c)                          | `0x800c6978` | 92.91%              | 10796          | 10952          | No          |
 | [RenderWideSplitRaceHud](src/n64/drafts/wideracehud.c)                                | `0x800c06e4` | 96.49%              | 1840           | 1844           | No          |
 | [HandleRacerWindSound](src/n64/drafts/windcallback.c)                                 | `0x8005aff8` | 97.72%              | 788            | 788            | No          |
-| [ResetWorkHeap](src/n64/drafts/workheapreset.c)                                       | `0x8004d344` | 39.50%              | 40             | 40             | No          |
 | [AppendAdpcmDecodeCommands](src/n64/libultra/drafts/audio/adpcm.c)                    | `0x80086400` | 100.00%             | 300            | 300            | Yes         |
 | [alAdpcmPull](src/n64/libultra/drafts/audio/adpcm.c)                                  | `0x8008652c` | 90.57%              | 1184           | 1172           | No          |
 | [__nextSampleTime](src/n64/libultra/drafts/audio/audioframe.c)                        | `0x80085000` | 100.00%             | 8              | 8              | Yes         |

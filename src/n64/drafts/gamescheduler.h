@@ -40,8 +40,6 @@ enum {
 extern u16 g_awRaceFramebuffer0[];
 /** @ghidraAddress USA: 0x80025c00 */
 extern u16 g_awRaceFramebuffer1[];
-/** @ghidraAddress USA: 0x80094b70 */
-extern void *g_pHeapResetBase;
 /** @ghidraAddress USA: 0x80095698 */
 extern s32 g_bControllerPakOperationNeedsControllerBus;
 /** @ghidraAddress USA: 0x8009569c */
@@ -103,10 +101,6 @@ extern s32 g_nExportScreenshotMessage;
 
 /** @ghidraAddress USA: 0x800662e0 */
 void InitializeDefaultGameSettings(void);
-/** Reset the work-heap cursor to its saved base, or the default heap before one is saved.
- * @ghidraAddress USA: 0x8004d344
- */
-void ResetWorkHeap(void);
 /** @ghidraAddress USA: 0x80058890 */
 void InitializeGameAudioRuntime(void);
 /** Full-screen fill display list appended during screenshot capture phase two.

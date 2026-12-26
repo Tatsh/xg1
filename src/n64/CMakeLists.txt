@@ -79,6 +79,7 @@ add_library(xg1_n64 STATIC
   trackselection.c
   viewoverlay.c
   vehicleselection.c
+  workheapreset.c
   interrupt.c
   mfs.c
   mfsread.c
@@ -111,6 +112,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(speedometer.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racerspeedtext.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(litparticleupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(workheapreset.c PROPERTIES COMPILE_OPTIONS "-O1;-fforce-addr")
 endif()
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)

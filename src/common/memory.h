@@ -25,6 +25,11 @@ void *AllocateMainResourceArena(u32 size);
 /** @ghidraAddress USA: 0x80094b6c */
 extern void *g_pWorkHeapCursor;
 
+/** Saved work heap base or null before the scheduler saves it.
+ * @ghidraAddress USA: 0x80094b70
+ */
+extern void *g_pHeapResetBase;
+
 /** @ghidraAddress USA: 0x80094b74 */
 extern void *g_pSavedHeapTop;
 
@@ -36,5 +41,10 @@ void SaveHeapCheckpoint(void);
 
 /** @ghidraAddress USA: 0x8004d32c */
 void RestoreHeapCheckpoint(void);
+
+/** Reset the work heap cursor to its saved base or the default heap if the base is null.
+ * @ghidraAddress USA: 0x8004d344
+ */
+void ResetWorkHeap(void);
 
 #endif
