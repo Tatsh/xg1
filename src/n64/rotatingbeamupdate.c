@@ -1,4 +1,4 @@
-#include "n64/drafts/rotatingbeamupdate.h"
+#include "n64/rotatingbeamupdate.h"
 
 #include "combateffect.h"
 #include "gu.h"
@@ -42,25 +42,25 @@ void UpdateRotatingCollisionBeam(RotatingCollisionBeamUpdateView *object, void *
     TransformPointByAffineMatrix(beam->orientation, direction, scratch);
     BuildYRotationMatrixDegrees(transform, beam->angle);
     TransformPointByAffineMatrix(transform, scratch, direction);
-    endpoint[0] = direction[0] + beam->position[0];
-    endpoint[1] = direction[1] + beam->position[1];
-    endpoint[2] = direction[2] + beam->position[2];
+    endpoint[0] = direction[0] + object->beam.position[0];
+    endpoint[1] = direction[1] + object->beam.position[1];
+    endpoint[2] = direction[2] + object->beam.position[2];
     length = __builtin_sqrtf(direction[0] * direction[0] + direction[1] * direction[1] +
                              direction[2] * direction[2]);
     guNormalize(&direction[0], &direction[1], &direction[2]);
     for (i = 0; i < g_nCollisionRacerLimit; ++i) {
         RacerPhysicsStateCandidate *racer = &g_adRacerPhysicsStates[i];
 
-        scratch[0] = racer->chassisEndpoints[0][0] - beam->position[0];
-        scratch[1] = racer->chassisEndpoints[0][1] - beam->position[1];
-        scratch[2] = racer->chassisEndpoints[0][2] - beam->position[2];
+        scratch[0] = racer->chassisEndpoints[0][0] - object->beam.position[0];
+        scratch[1] = racer->chassisEndpoints[0][1] - object->beam.position[1];
+        scratch[2] = racer->chassisEndpoints[0][2] - object->beam.position[2];
         distance = DotProduct3(scratch, direction);
         if ((distance < 0.0) | (distance > length)) {
             continue;
         }
-        scratch[0] = beam->position[0] + direction[0] * distance;
-        scratch[1] = beam->position[1] + direction[1] * distance;
-        scratch[2] = beam->position[2] + direction[2] * distance;
+        scratch[0] = direction[0] * distance + object->beam.position[0];
+        scratch[1] = direction[1] * distance + object->beam.position[1];
+        scratch[2] = direction[2] * distance + object->beam.position[2];
         /* An in-range miss changes the direction used for later racers. */
         direction[0] = racer->chassisEndpoints[0][0] - scratch[0];
         direction[1] = racer->chassisEndpoints[0][1] - scratch[1];
@@ -78,6 +78,7 @@ void UpdateRotatingCollisionBeam(RotatingCollisionBeamUpdateView *object, void *
         }
     }
     if (g_nCombatEffectRemovalRequested == 0) {
-        UpdateObjectProxSfx(ROTATING_BEAM_PROXIMITY_SOUND, beam->position, &object->soundHandle);
+        UpdateObjectProxSfx(
+            ROTATING_BEAM_PROXIMITY_SOUND, object->beam.position, &object->soundHandle);
     }
 }

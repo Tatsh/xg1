@@ -159,7 +159,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawAnimatedResultsCell](src/n64/drafts/resultscell.c)                               | `0x800eb0e0` | 93.18%              | 2112           | 2072           | No          |
 | [EndAnimatedResultsRow](src/n64/drafts/resultsrowend.c)                               | `0x800eaf44` | 95.78%              | 412            | 416            | No          |
 | [ReadRomWithDoubleBufferedDma](src/n64/drafts/romdmabuffered.c)                       | `0x80056d74` | 90.00%              | 568            | 568            | No          |
-| [UpdateRotatingCollisionBeam](src/n64/drafts/rotatingbeamupdate.c)                    | `0x800fc14c` | 98.83%              | 972            | 972            | No          |
 | [UpdateControllerRumbleMotors](src/n64/drafts/rumbleupdate.c)                         | `0x80074c44` | 88.18%              | 968            | 928            | No          |
 | [DrawScaledFontGlyph](src/n64/drafts/scaledglyph.c)                                   | `0x8006202c` | 92.27%              | 2324           | 2360           | No          |
 | [RenderScatteredFramebufferTile](src/n64/drafts/scatteredtile.c)                      | `0x800f0260` | 94.17%              | 1180           | 1176           | No          |

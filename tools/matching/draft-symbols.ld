@@ -61,15 +61,6 @@ PROVIDE(g_nRumblePreviousSuppression = 0x80097aa8);
 PROVIDE(osMotorStop = 0x8008fb00);
 PROVIDE(osMotorStart = 0x8008fc68);
 PROVIDE(osMotorInit = 0x8008ff50);
-PROVIDE(g_flRotatingBeamAngularSpeedStart = 0x8009ee44);
-PROVIDE(g_flRotatingBeamAngularSpeedEnd = 0x8009ee48);
-PROVIDE(g_flRotatingBeamEndpointScaleStart = 0x8009ee4c);
-PROVIDE(g_flRotatingBeamEndpointScaleEnd = 0x8009ee50);
-PROVIDE(g_dRotatingBeamBaseScaleStep = 0x8009ee58);
-PROVIDE(g_dRotatingBeamMaximumBaseScale = 0x8009ee60);
-PROVIDE(g_flRotatingBeamMaximumBaseScale = 0x8009ee68);
-PROVIDE(g_flRotatingBeamCollisionHeight = 0x8009ee6c);
-PROVIDE(g_dRotatingBeamCollisionRadius = 0x8009ee70);
 /* Verified USA addresses used by partial drafts. */
 PROVIDE(g_abWeaponFlareTexture = 0x8012afe0);
 PROVIDE(g_abWeaponLauncherCoverTexture = 0x8012b9e0);
