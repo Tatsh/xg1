@@ -30,6 +30,9 @@ enum {
 
 #define TEXT_DIALOG_WHITE 0x00ffffffU
 #define TEXT_DIALOG_SEPARATOR_GRAY 0x00404040U
+#define TEXT_DIALOG_FILL_COLOR (((u32)g_nTextEntryOpacity << 24) | TEXT_DIALOG_WHITE)
+#define TEXT_DIALOG_BORDER_COLOR ((((u32)g_nTextEntryOpacity >> 1) << 24) | TEXT_DIALOG_WHITE)
+#define TEXT_DIALOG_SHADOW_COLOR ((((u32)g_nTextEntryOpacity * 2) / 3) << 24)
 #define TEXT_DIALOG_PANEL_TOP_LEFT 0x00a0a0a0U
 #define TEXT_DIALOG_PANEL_TOP_RIGHT 0x00555550U
 #define TEXT_DIALOG_PANEL_BOTTOM_LEFT 0x00353530U
@@ -37,7 +40,6 @@ enum {
 void RenderTextEntryDialog(void *context) {
     u16 number[TEXT_DIALOG_NUMBER_CAPACITY];
     const u16 *prompt;
-    u32 color;
 
     FormatWideSignedInteger(number, g_bTextEntryControllerPort + 1);
     if (g_pTextEntryPromptArgument) {
@@ -66,7 +68,6 @@ void RenderTextEntryDialog(void *context) {
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
         gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_XLU_SURF, G_RM_NOOP2);
         gDPSetCombineMode(g_pGraphicsCommandWriteCursor++, G_CC_SHADE, G_CC_SHADE);
-        color = ((u32)g_nTextEntryOpacity << 24) | TEXT_DIALOG_WHITE;
         QueueMenuTexturedQuadXY(
             &g_pGraphicsCommandWriteCursor,
             0,
@@ -77,10 +78,9 @@ void RenderTextEntryDialog(void *context) {
             0,
             0,
             (((u32)g_nTextEntryOpacity >> 3) << 24) | TEXT_DIALOG_SEPARATOR_GRAY,
-            color,
-            color,
+            TEXT_DIALOG_FILL_COLOR,
+            TEXT_DIALOG_FILL_COLOR,
             (((u32)g_nTextEntryOpacity >> 3) << 24) | TEXT_DIALOG_SEPARATOR_GRAY);
-        color = (((u32)g_nTextEntryOpacity >> 1) << 24) | TEXT_DIALOG_WHITE;
         QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                                 TEXT_DIALOG_KEYBOARD_LEFT,
                                 TEXT_DIALOG_KEYBOARD_TOP,
@@ -89,11 +89,10 @@ void RenderTextEntryDialog(void *context) {
                                 0,
                                 0,
                                 0,
-                                color,
-                                color,
-                                color,
-                                color);
-        color = (((u32)g_nTextEntryOpacity >> 1) << 24) | TEXT_DIALOG_WHITE;
+                                TEXT_DIALOG_BORDER_COLOR,
+                                TEXT_DIALOG_BORDER_COLOR,
+                                TEXT_DIALOG_BORDER_COLOR,
+                                TEXT_DIALOG_BORDER_COLOR);
         QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                                 TEXT_DIALOG_KEYBOARD_LEFT + TEXT_DIALOG_BORDER,
                                 TEXT_DIALOG_KEYBOARD_TOP,
@@ -102,11 +101,10 @@ void RenderTextEntryDialog(void *context) {
                                 0,
                                 0,
                                 0,
-                                color,
-                                color,
-                                color,
-                                color);
-        color = (((u32)g_nTextEntryOpacity * 2) / 3) << 24;
+                                TEXT_DIALOG_BORDER_COLOR,
+                                TEXT_DIALOG_BORDER_COLOR,
+                                TEXT_DIALOG_BORDER_COLOR,
+                                TEXT_DIALOG_BORDER_COLOR);
         QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                                 TEXT_DIALOG_KEYBOARD_LEFT + TEXT_DIALOG_KEYBOARD_WIDTH +
                                     TEXT_DIALOG_BORDER,
@@ -116,11 +114,10 @@ void RenderTextEntryDialog(void *context) {
                                 0,
                                 0,
                                 0,
-                                color,
-                                color,
-                                color,
-                                color);
-        color = (((u32)g_nTextEntryOpacity * 2) / 3) << 24;
+                                TEXT_DIALOG_SHADOW_COLOR,
+                                TEXT_DIALOG_SHADOW_COLOR,
+                                TEXT_DIALOG_SHADOW_COLOR,
+                                TEXT_DIALOG_SHADOW_COLOR);
         QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                                 TEXT_DIALOG_KEYBOARD_LEFT + TEXT_DIALOG_SHADOW_OFFSET,
                                 TEXT_DIALOG_KEYBOARD_TOP + TEXT_DIALOG_KEYBOARD_HEIGHT +
@@ -130,10 +127,10 @@ void RenderTextEntryDialog(void *context) {
                                 0,
                                 0,
                                 0,
-                                color,
-                                color,
-                                color,
-                                color);
+                                TEXT_DIALOG_SHADOW_COLOR,
+                                TEXT_DIALOG_SHADOW_COLOR,
+                                TEXT_DIALOG_SHADOW_COLOR,
+                                TEXT_DIALOG_SHADOW_COLOR);
         FlushMenuQuadBatch(&g_pGraphicsCommandWriteCursor);
     } else {
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
@@ -151,7 +148,6 @@ void RenderTextEntryDialog(void *context) {
                                 ((u32)g_nTextEntryOpacity << 24) | TEXT_DIALOG_PANEL_TOP_RIGHT,
                                 (u32)g_nTextEntryOpacity << 24,
                                 ((u32)g_nTextEntryOpacity << 24) | TEXT_DIALOG_PANEL_BOTTOM_LEFT);
-        color = ((u32)g_nTextEntryOpacity << 24) | TEXT_DIALOG_WHITE;
         QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                                 TEXT_DIALOG_WINDOW_LEFT,
                                 TEXT_DIALOG_WINDOW_TOP,
@@ -160,11 +156,10 @@ void RenderTextEntryDialog(void *context) {
                                 0,
                                 0,
                                 0,
-                                color,
-                                color,
-                                color,
-                                color);
-        color = ((u32)g_nTextEntryOpacity << 24) | TEXT_DIALOG_WHITE;
+                                TEXT_DIALOG_FILL_COLOR,
+                                TEXT_DIALOG_FILL_COLOR,
+                                TEXT_DIALOG_FILL_COLOR,
+                                TEXT_DIALOG_FILL_COLOR);
         QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                                 TEXT_DIALOG_WINDOW_LEFT,
                                 TEXT_DIALOG_WINDOW_TOP + TEXT_DIALOG_WINDOW_HEIGHT -
@@ -174,11 +169,10 @@ void RenderTextEntryDialog(void *context) {
                                 0,
                                 0,
                                 0,
-                                color,
-                                color,
-                                color,
-                                color);
-        color = ((u32)g_nTextEntryOpacity << 24) | TEXT_DIALOG_WHITE;
+                                TEXT_DIALOG_FILL_COLOR,
+                                TEXT_DIALOG_FILL_COLOR,
+                                TEXT_DIALOG_FILL_COLOR,
+                                TEXT_DIALOG_FILL_COLOR);
         QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                                 TEXT_DIALOG_WINDOW_LEFT,
                                 TEXT_DIALOG_WINDOW_TOP + TEXT_DIALOG_BORDER,
@@ -187,11 +181,10 @@ void RenderTextEntryDialog(void *context) {
                                 0,
                                 0,
                                 0,
-                                color,
-                                color,
-                                color,
-                                color);
-        color = ((u32)g_nTextEntryOpacity << 24) | TEXT_DIALOG_WHITE;
+                                TEXT_DIALOG_FILL_COLOR,
+                                TEXT_DIALOG_FILL_COLOR,
+                                TEXT_DIALOG_FILL_COLOR,
+                                TEXT_DIALOG_FILL_COLOR);
         QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                                 TEXT_DIALOG_WINDOW_LEFT + TEXT_DIALOG_WINDOW_WIDTH -
                                     TEXT_DIALOG_BORDER,
@@ -201,10 +194,10 @@ void RenderTextEntryDialog(void *context) {
                                 0,
                                 0,
                                 0,
-                                color,
-                                color,
-                                color,
-                                color);
+                                TEXT_DIALOG_FILL_COLOR,
+                                TEXT_DIALOG_FILL_COLOR,
+                                TEXT_DIALOG_FILL_COLOR,
+                                TEXT_DIALOG_FILL_COLOR);
         QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                                 TEXT_DIALOG_WINDOW_LEFT,
                                 TEXT_DIALOG_WINDOW_TOP - TEXT_DIALOG_BORDER,
