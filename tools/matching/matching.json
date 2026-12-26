@@ -713,6 +713,9 @@
     "ReadMidiBigEndianUint32": "0x800843f8",
     "alSeqNew": "0x80084478"
   },
+  "src/n64/libultra/audio/seqnewmarker.c": {
+    "alSeqNewMarker": "0x80084148"
+  },
   "src/n64/libultra/audio/seqpostnext.c": {
     "__postNextSeqEvent": "0x80082a70"
   },

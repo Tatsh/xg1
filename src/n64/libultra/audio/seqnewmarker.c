@@ -6,9 +6,9 @@ void alSeqNewMarker(ALSeq *sequence, ALSeqMarker *marker, u32 targetTicks) {
     u8 *markerLocation;
     s32 savedTicks;
     s32 markerTicks;
-    u32 currentTicks;
-    s16 markerStatus;
     s16 savedStatus;
+    s16 markerStatus;
+    u32 currentTicks;
 
     if (targetTicks == 0) {
         marker->location = sequence->trackStart;

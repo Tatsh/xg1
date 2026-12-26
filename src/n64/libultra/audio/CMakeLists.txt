@@ -55,6 +55,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     cseqsetloc.c
     setchannelinstrument.c
     seqsetloc.c
+    seqnewmarker.c
     seqpostnext.c
     seqpstoposc.c
     sndpsetpriority.c
@@ -176,6 +177,7 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   seqfilenew.c
   setchannelinstrument.c
   seqgetloc.c
+  seqnewmarker.c
   seqpostnext.c
   timetosamples.c
   seqsetloc.c

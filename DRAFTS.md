@@ -301,7 +301,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [alResamplePull](src/n64/libultra/drafts/audio/resample.c)                            | `0x8008799c` | 98.23%              | 520            | 520            | No          |
 | [HandleStandardSequenceMidiMessage](src/n64/libultra/drafts/audio/seqmidimsg.c)       | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |
 | [HandleStandardSequencePlayerEvents](src/n64/libultra/drafts/audio/seqmidimsg.c)      | `0x8008360c` | 92.01%              | 1572           | 1556           | No          |
-| [alSeqNewMarker](src/n64/libultra/drafts/audio/seqnewmarker.c)                        | `0x80084148` | 99.86%              | 288            | 288            | No          |
 | [ReadMidiVariableLengthValue](src/n64/libultra/drafts/audio/seqnext.c)                | `0x80083f78` | 100.00%             | 76             | 76             | Yes         |
 | [alSeqNextDelta](src/n64/libultra/drafts/audio/seqnext.c)                             | `0x800843a0` | 98.41%              | 88             | 88             | No          |
 | [alSeqNextEvent](src/n64/libultra/drafts/audio/seqnext.c)                             | `0x80083fc4` | 87.42%              | 388            | 388            | No          |
