@@ -8,9 +8,8 @@ OSTime __osInsertTimer(OSTimer *timer) {
     interruptMask = __osDisableInt_8007EFB0();
     next = g_pTimerListSentinel->next;
     remaining = timer->value;
-    while (next != g_pTimerListSentinel && remaining > next->value) {
+    for (; next != g_pTimerListSentinel && remaining > next->value; next = next->next) {
         remaining -= next->value;
-        next = next->next;
     }
 
     timer->value = remaining;
