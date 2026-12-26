@@ -151,7 +151,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   audioframetask.c
   audiodmacache.c
   audiosubmit.c
-  uncompressedasset.c
   relocatedlzssasset.c
   racerrankings.c
   fontbatchqueue.c

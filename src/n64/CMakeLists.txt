@@ -175,6 +175,7 @@ xg1_add_sn64_sources(xg1_n64 ASSEMBLER_RELEASE 2.56 screenflashdecay.c)
 
 xg1_add_sn64_sources(xg1_n64
   assetpointerrelocate.c
+  uncompressedasset.c
   menusceneanimationload.c
   sceneobjectallocate.c
   finishmenudisplaylist.c

@@ -2143,6 +2143,9 @@
   "src/n64/triangleparticles.c": {
     "RenderRacerTriangleParticles": "0x80101298"
   },
+  "src/n64/uncompressedasset.c": {
+    "LoadUncompressedRelocatedAsset": "0x8004da70"
+  },
   "src/n64/vectorfieldnext.c": {
     "FindNextTrackVectorFieldBoundary": "0x800a2688"
   },

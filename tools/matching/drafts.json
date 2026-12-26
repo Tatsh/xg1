@@ -1197,11 +1197,6 @@
     "function": "QueryTwoSidedCrossingsInTrackGrid",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/uncompressedasset.c": {
-    "address": "0x8004da70",
-    "function": "LoadUncompressedRelocatedAsset",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/vehicleselectioninit.c": {
     "address": "0x800e7144",
     "function": "InitializeVehicleSelectionScreen",

@@ -21,6 +21,7 @@ RelocatedAssetHeader *LoadUncompressedRelocatedAsset(RomAssetDescriptor *descrip
     u32 *location;
     u32 mask;
     u32 value;
+    u32 offset;
     Gfx *command;
 
     initialBase = g_pWorkHeapCursor;
@@ -56,10 +57,11 @@ RelocatedAssetHeader *LoadUncompressedRelocatedAsset(RomAssetDescriptor *descrip
             mask = relocations->mask;
             value = *location;
             relocations++;
-            *location =
-                (((value & mask & ASSET_RELOCATION_OFFSET_MASK) + (u32)(unsigned long)assetBase) &
-                 mask) |
-                (value & ~mask);
+            offset = value & mask & ASSET_RELOCATION_OFFSET_MASK;
+            offset += (u32)(unsigned long)assetBase;
+            offset &= mask;
+            value &= ~mask;
+            *location = value | offset;
         }
     }
     if (segments && *segments) {
