@@ -2042,6 +2042,9 @@
   "src/n64/splitscreen.c": {
     "ConfigureSplitScreenViewports": "0x8004e47c"
   },
+  "src/n64/spreadvolley.c": {
+    "FireRacerSpreadVolley": "0x800c44b8"
+  },
   "src/n64/sprite.c": {
     "BeginSpriteRendering": "0x80064ae8",
     "EnableBatchedSpriteQuadDrawing": "0x80064bb0",

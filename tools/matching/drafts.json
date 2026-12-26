@@ -977,11 +977,6 @@
     "function": "CreateOrientedSpinningTrackEffect",
     "rodata_address": "0x8009f250"
   },
-  "src/n64/drafts/spreadvolley.c": {
-    "address": "0x800c44b8",
-    "function": "FireRacerSpreadVolley",
-    "rodata_address": "0x8009ccf0"
-  },
   "src/n64/drafts/styledtext.c": {
     "address": "0x80064404",
     "function": "RenderFormattedStyledText",

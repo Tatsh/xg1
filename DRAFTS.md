@@ -216,7 +216,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderSpinningAreaBlast](src/n64/drafts/spinningblast.c)                             | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
 | [UpdateSpinningAreaBlast](src/n64/drafts/spinningblastupdate.c)                       | `0x800b8e64` | 93.77%              | 992            | 980            | No          |
 | [CreateOrientedSpinningTrackEffect](src/n64/drafts/spinningeffectload.c)              | `0x80103e78` | 97.81%              | 420            | 412            | No          |
-| [FireRacerSpreadVolley](src/n64/drafts/spreadvolley.c)                                | `0x800c44b8` | 99.17%              | 504            | 500            | No          |
 | [RenderFormattedStyledText](src/n64/drafts/styledtext.c)                              | `0x80064404` | 93.98%              | 1764           | 1744           | No          |
 | [RenderSwayingTrackProp](src/n64/drafts/swayproprender.c)                             | `0x80103a6c` | 91.54%              | 1036           | 1020           | No          |
 | [QuerySweptTrackCollision](src/n64/drafts/sweptcollision.c)                           | `0x800af5a4` | 81.38%              | 1392           | 1376           | No          |

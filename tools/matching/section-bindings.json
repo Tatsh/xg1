@@ -347,6 +347,12 @@
       "size": 24
     }
   },
+  "src/n64/spreadvolley.c": {
+    ".rdata": {
+      "address": "0x8009ccf0",
+      "size": 24
+    }
+  },
   "src/n64/spriteparticles.c": {
     ".rdata": {
       "address": "0x8009f188",

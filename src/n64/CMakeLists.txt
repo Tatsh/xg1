@@ -231,6 +231,7 @@ xg1_add_sn64_sources(xg1_n64
   pickupcounttext.c
   racerboostreserve.c
   speedsiphoncreate.c
+  spreadvolley.c
   paksavewritebegin.c
   musicfadedurations.c
   musicplayback.c

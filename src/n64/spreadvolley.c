@@ -24,7 +24,8 @@ void FireRacerSpreadVolley(RacerPhysicsStateCandidate *racer) {
                                                  SPREAD_VOLLEY_OUTER_NEGATIVE_ANGLE,
                                                  SPREAD_VOLLEY_INNER_POSITIVE_ANGLE,
                                                  SPREAD_VOLLEY_OUTER_POSITIVE_ANGLE};
-    s32 index = 0;
+    u32 first;
+    s32 index;
     s32 limit;
     s32 stride;
     f32 sine;
@@ -32,13 +33,15 @@ void FireRacerSpreadVolley(RacerPhysicsStateCandidate *racer) {
 
     direction = *(ProjectileVector3 *)racer->weaponAimDirection;
     if (racer->nWeaponCode == SPREAD_VOLLEY_TWO_SHOT_WEAPON) {
+        first = 0;
         limit = SPREAD_VOLLEY_TWO_SHOT_LIMIT;
         stride = SPREAD_VOLLEY_TWO_SHOT_STRIDE;
     } else {
+        first = 0;
         limit = SPREAD_VOLLEY_FOUR_SHOT_LIMIT;
         stride = SPREAD_VOLLEY_FOUR_SHOT_STRIDE;
     }
-    for (; index < limit; index += stride) {
+    for (index = first; index < limit; index += stride) {
         sine = sins(angles[index]);
         cosine = coss(angles[index]);
         racer->weaponAimDirection[0] =
