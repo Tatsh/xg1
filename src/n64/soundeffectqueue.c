@@ -5,6 +5,7 @@ s32 QueueSoundEffectWithControls(
     SoundEffectSlot *slot;
     s32 index;
     s32 token;
+    s32 *nextToken;
     s32 priority;
 
     priority = g_abSoundEffectDefaultPriorities[sample];
@@ -16,7 +17,8 @@ s32 QueueSoundEffectWithControls(
         }
         token = g_nNextSoundEffectRequestToken;
         if (++g_nNextSoundEffectRequestToken <= 0) {
-            g_nNextSoundEffectRequestToken = 1;
+            nextToken = &g_nNextSoundEffectRequestToken;
+            *nextToken = 1;
         }
         if (sample > SOUND_EFFECT_SAMPLE_MAX_INDEX) {
             sample = SOUND_EFFECT_SAMPLE_MAX_INDEX;

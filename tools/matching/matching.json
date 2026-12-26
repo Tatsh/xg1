@@ -1992,6 +1992,9 @@
     "SetGeneralSoundEffectVolumeScale": "0x80059868",
     "SetMusicMasterVolume": "0x800591fc"
   },
+  "src/n64/soundeffectqueue.c": {
+    "QueueSoundEffectWithControls": "0x80059584"
+  },
   "src/n64/soundslots.c": {
     "ClearSoundEffectUserData": "0x800596f4",
     "SetSoundEffectUserData": "0x80059770",
