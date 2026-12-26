@@ -802,11 +802,6 @@
     "rodata_address": "0x8009c7c0",
     "text_address": "0x800b7d6c"
   },
-  "src/n64/drafts/shotdispatch.c": {
-    "address": "0x800c3d08",
-    "function": "DispatchRacerShotOperation",
-    "rodata_address": "0x8009cc88"
-  },
   "src/n64/drafts/soundeffectupdate.c": {
     "address": "0x80059898",
     "function": "UpdateSoundEffectSlots",

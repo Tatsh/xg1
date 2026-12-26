@@ -1,5 +1,5 @@
-#ifndef XG1_SHOTDISPATCH_DRAFT_H
-#define XG1_SHOTDISPATCH_DRAFT_H
+#ifndef XG1_SHOTDISPATCH_H
+#define XG1_SHOTDISPATCH_H
 
 #include "pooledshots.h"
 

@@ -77,7 +77,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     ballisticcreate.c
     continuoussound.c
     racerreset.c
-    shotdispatch.c
     soundeffectupdate.c
     raceviewport.c
     scorepickupupdate.c
@@ -265,7 +264,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   raceworker.c
   resultscell.c
   scaledglyph.c
-  shotdispatch.c
   speedsiphon.c
   soundeffectupdate.c
   spinningblast.c

@@ -371,6 +371,12 @@
       "size": 20
     }
   },
+  "src/n64/shotdispatch.c": {
+    ".rdata": {
+      "address": "0x8009cc88",
+      "size": 104
+    }
+  },
   "src/n64/soundeffectcallbackqueue.c": {
     ".rdata": {
       "address": "0x8004bd20",

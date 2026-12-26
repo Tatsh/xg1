@@ -2,7 +2,6 @@
 
 #include "common/libultra/include/memory.h"
 
-/* @stub Exact instruction matching remains unfinished. */
 s32 DispatchRacerShotOperation(RacerPhysicsStateCandidate *racer, f32 position[3], s32 operation) {
     f32 lateral[3];
     f32 damage[RACER_SHOT_DAMAGE_PROFILE_COUNT] = {
@@ -114,27 +113,24 @@ s32 DispatchRacerShotOperation(RacerPhysicsStateCandidate *racer, f32 position[3
         if (target == -1) {
             memcpy(direction, racer->weaponAimDirection, sizeof(direction));
         } else {
+            u32 targetOffset;
+            RacerPhysicsStateCandidate *targetRacer;
+
             speed = sqrtf(racer->frameDisplacement[0] * racer->frameDisplacement[0] +
                           racer->frameDisplacement[1] * racer->frameDisplacement[1] +
                           racer->frameDisplacement[2] * racer->frameDisplacement[2]);
             speed += RACER_SHOT_FORWARD_SPEED;
             speed = targetProjection / speed;
+            targetOffset = target * sizeof(*targetRacer);
+            targetRacer =
+                (RacerPhysicsStateCandidate *)((u8 *)&g_adRacerPhysicsStates + targetOffset);
             leadTime = speed * RACER_SHOT_TARGET_LEAD_SCALE;
-            lead[0] = (g_adRacerPhysicsStates[target].velocity[0] +
-                       g_adRacerPhysicsStates[target].previousVelocity[0]) *
-                      leadTime;
-            lead[1] = (g_adRacerPhysicsStates[target].velocity[1] +
-                       g_adRacerPhysicsStates[target].previousVelocity[1]) *
-                      leadTime;
-            lead[2] = (g_adRacerPhysicsStates[target].velocity[2] +
-                       g_adRacerPhysicsStates[target].previousVelocity[2]) *
-                      leadTime;
-            direction[0] = g_adRacerPhysicsStates[target].position[0] + lead[0] -
-                           racer->chassisEndpoints[0][0];
-            direction[1] = g_adRacerPhysicsStates[target].position[1] + lead[1] -
-                           racer->chassisEndpoints[0][1];
-            direction[2] = g_adRacerPhysicsStates[target].position[2] + lead[2] -
-                           racer->chassisEndpoints[0][2];
+            lead[0] = (targetRacer->velocity[0] + targetRacer->previousVelocity[0]) * leadTime;
+            lead[1] = (targetRacer->velocity[1] + targetRacer->previousVelocity[1]) * leadTime;
+            lead[2] = (targetRacer->velocity[2] + targetRacer->previousVelocity[2]) * leadTime;
+            direction[0] = targetRacer->position[0] + lead[0] - racer->chassisEndpoints[0][0];
+            direction[1] = targetRacer->position[1] + lead[1] - racer->chassisEndpoints[0][1];
+            direction[2] = targetRacer->position[2] + lead[2] - racer->chassisEndpoints[0][2];
             NormalizeVectorComponentsUnchecked(&direction[0], &direction[1], &direction[2]);
         }
         for (index = 0; index < RACER_SHOT_CAPACITY; index++) {

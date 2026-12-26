@@ -2089,6 +2089,9 @@
   "src/n64/serialevent.c": {
     "RunSerialEventRelayThread": "0x8004ddfc"
   },
+  "src/n64/shotdispatch.c": {
+    "DispatchRacerShotOperation": "0x800c3d08"
+  },
   "src/n64/sound.c": {
     "PlaySpatialSound": "0x8005a4e8",
     "RequestMusicStop": "0x800591c0",
