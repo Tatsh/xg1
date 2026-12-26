@@ -806,6 +806,9 @@
   "src/n64/libultra/audio/sndpgetstate.c": {
     "alSndpGetState": "0x80084e30"
   },
+  "src/n64/libultra/audio/sndpnew.c": {
+    "alSndpNew": "0x80084b24"
+  },
   "src/n64/libultra/audio/sndpplay.c": {
     "alSndpPlay": "0x80084d70"
   },

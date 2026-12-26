@@ -110,6 +110,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     synfreevoice.c
     fxlowpass.c
     fxloadbuffer.c
+    sndpnew.c
     lowpassinit.c
     fxoutput.c
     fxnew.c
@@ -201,6 +202,7 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   cseqsectoticks.c
   sndpdeallocate.c
   sndpgetstate.c
+  sndpnew.c
   sndpplay.c
   sndpsetfxmix.c
   sndpsetpan.c
