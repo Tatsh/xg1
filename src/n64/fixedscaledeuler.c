@@ -1,4 +1,4 @@
-#include "n64/drafts/fixedscaledeuler.h"
+#include "n64/fixedscaledeuler.h"
 
 #include "math.h"
 
@@ -13,19 +13,20 @@ void BuildFixedScaledEulerTransform(Mtx *matrix,
                                     f32 y,
                                     f32 z) {
     f32 floating[4][4];
+    f32 xRadians, yRadians, zRadians;
     f32 sineX, cosineX;
     f32 sineY, cosineY;
     f32 sineZ, cosineZ;
 
-    xDegrees *= g_flFixedEulerRadiansPerDegree;
-    yDegrees *= g_flFixedEulerRadiansPerDegree;
-    zDegrees *= g_flFixedEulerRadiansPerDegree;
-    sineX = sinf(xDegrees);
-    cosineX = cosf(xDegrees);
-    sineY = sinf(yDegrees);
-    cosineY = cosf(yDegrees);
-    sineZ = sinf(zDegrees);
-    cosineZ = cosf(zDegrees);
+    xRadians = xDegrees * g_flFixedEulerRadiansPerDegree;
+    yRadians = yDegrees * g_flFixedEulerRadiansPerDegree;
+    zRadians = zDegrees * g_flFixedEulerRadiansPerDegree;
+    sineX = sinf(xRadians);
+    cosineX = cosf(xRadians);
+    sineY = sinf(yRadians);
+    cosineY = cosf(yRadians);
+    sineZ = sinf(zRadians);
+    cosineZ = cosf(zRadians);
 
     floating[0][0] = (cosineY * cosineZ) * scaleX;
     floating[0][1] = (cosineY * sineZ) * scaleX;

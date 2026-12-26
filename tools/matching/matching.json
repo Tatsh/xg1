@@ -370,6 +370,9 @@
   "src/n64/finishranking.c": {
     "RankRacersByProjectedFinishTime": "0x800ae5ec"
   },
+  "src/n64/fixedscaledeuler.c": {
+    "BuildFixedScaledEulerTransform": "0x8005de84"
+  },
   "src/n64/fogplaneindexnext.c": {
     "GetNextTrackFogPlaneIndex": "0x800a21f8"
   },

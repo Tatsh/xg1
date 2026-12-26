@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_FIXEDSCALEDEULER_H
-#define XG1_N64_DRAFTS_FIXEDSCALEDEULER_H
+#ifndef XG1_N64_FIXEDSCALEDEULER_H
+#define XG1_N64_FIXEDSCALEDEULER_H
 
 #include "common/scaledeuler.h"
 #include "n64/libultra/include/gu.h"

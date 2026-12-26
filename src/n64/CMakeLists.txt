@@ -482,6 +482,7 @@ xg1_add_sn64_sources(xg1_n64
   collisiontrailcreate.c
   racertrianglecreate.c
   spinningeffectload.c
+  fixedscaledeuler.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS
