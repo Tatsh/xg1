@@ -1407,3 +1407,6 @@ PROVIDE(g_flRacerTriangleParticleDefaultScale = 0x8009F124);
 PROVIDE(g_flRacerTriangleParticleModeOneScale = 0x8009F128);
 PROVIDE(g_flRacerTriangleParticleModeTwoScale = 0x8009F12C);
 PROVIDE(g_flRacerTriangleParticleModeThreeFourScale = 0x8009F130);
+PROVIDE(g_flViewRotationRightFallbackX = 0x8004bcbc);
+PROVIDE(g_flViewRotationUpFallbackX = 0x8004bcc0);
+PROVIDE(g_flViewRotationHomogeneousUnit = 0x8004bcc4);

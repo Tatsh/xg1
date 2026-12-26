@@ -1,7 +1,9 @@
-#include "common/drafts/viewrotation.h"
+#include "common/viewrotation.h"
 
 void BuildViewRotationFromDirectionAndUp(
     f32 matrix[4][4], f32 directionX, f32 directionY, f32 directionZ, f32 upX, f32 upY, f32 upZ) {
+    /* The original stack frame reserves an unused matrix before the three vectors. */
+    f32 unused[4][4];
     f32 right[3];
     f32 up[3];
     f32 direction[3];
@@ -47,6 +49,15 @@ void BuildViewRotationFromDirectionAndUp(
     matrix[0][3] = 0;
     matrix[1][3] = 0;
     matrix[2][3] = 0;
+    right[0] = rightX;
+    right[1] = rightY;
+    right[2] = rightZ;
+    up[0] = correctedUpX;
+    up[1] = correctedUpY;
+    up[2] = correctedUpZ;
+    direction[0] = forwardX;
+    direction[1] = forwardY;
+    direction[2] = forwardZ;
     matrix[0][0] = rightX;
     matrix[1][0] = rightY;
     matrix[2][0] = rightZ;
