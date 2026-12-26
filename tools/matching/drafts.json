@@ -9,11 +9,6 @@
     "function": "BuildAndSampleCubicBezierSegment",
     "rodata_address": "0x8009ec90"
   },
-  "src/common/drafts/beziertangent.c": {
-    "address": "0x800f7784",
-    "function": "CalculateBezierControlPointFromBlendedTangents",
-    "rodata_address": "0x8004b400"
-  },
   "src/common/drafts/bytewideformat.c": {
     "address": "0x80063518",
     "function": "FormatWideTextFromByteFormatString",

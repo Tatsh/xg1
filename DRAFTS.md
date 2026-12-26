@@ -19,7 +19,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | ------------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)       | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
 | [BuildAndSampleCubicBezierSegment](src/common/drafts/beziersample.c)                  | `0x800f7b64` | 90.80%              | 324            | 316            | No          |
-| [CalculateBezierControlPointFromBlendedTangents](src/common/drafts/beziertangent.c)   | `0x800f7784` | 98.52%              | 772            | 772            | No          |
 | [FormatWideTextFromByteFormatString](src/common/drafts/bytewideformat.c)              | `0x80063518` | 96.91%              | 776            | 776            | No          |
 | [BuildDirectionUpOrientationMatrixF](src/common/drafts/orientationmatrix.c)           | `0x800560bc` | 93.55%              | 992            | 1048           | No          |
 | [BuildViewRotationFromDirectionAndUp](src/common/drafts/viewrotation.c)               | `0x8005649c` | 91.79%              | 616            | 580            | No          |

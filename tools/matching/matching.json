@@ -14,6 +14,9 @@
   "src/common/bezierevaluate.c": {
     "EvaluateCubicBezierPosition": "0x800f75ac"
   },
+  "src/common/beziertangent.c": {
+    "CalculateBezierControlPointFromBlendedTangents": "0x800f7784"
+  },
   "src/common/boundedrandom.c": {
     "GenerateBoundedGameRandom": "0x80056a9c"
   },

@@ -4,7 +4,6 @@ set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_common_drafts)
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(viewrotation.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(beziertangent.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(orientationmatrix.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
 endif()
 
@@ -12,6 +11,5 @@ xg1_add_sn64_sources(xg1_common_drafts
   beziersample.c
   viewrotation.c
   animationorientation.c
-  beziertangent.c
   bytewideformat.c
   orientationmatrix.c)
