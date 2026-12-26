@@ -1723,6 +1723,9 @@
   "src/n64/racerhealthtext.c": {
     "DrawRacerHealthText": "0x800c18b4"
   },
+  "src/n64/racerimpact.c": {
+    "UpdateRacerImpactAndAreaField": "0x800b3b44"
+  },
   "src/n64/racerimpactsound.c": {
     "HandleRacerImpactSoundEvent": "0x800b3a20"
   },

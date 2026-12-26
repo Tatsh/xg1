@@ -1,4 +1,6 @@
 /* Addresses recovered from the USA ROM disassembly. */
+PROVIDE(g_adProtectiveRacerFieldSetup = 0x80107430);
+PROVIDE(g_adAreaDamageRacerFieldSetup = 0x801074f0);
 PROVIDE(g_dAudioMicrosecondsPerSecond = 0x8004CE98);
 PROVIDE(g_asCartridgeMonitorMemoryRegions = 0x80097AB0);
 PROVIDE(HandleCartridgeMonitorException = 0x800762F4);

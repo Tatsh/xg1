@@ -2,6 +2,12 @@
 
 #include "n64/racerimpactframe.h"
 
+static __inline__ void SetInitialScale(RacerImpactEffectCandidate *effect, f32 scale) {
+    effect->animatedScale[0] = scale;
+    effect->animatedScale[1] = scale;
+    effect->animatedScale[2] = scale;
+}
+
 void UpdateRacerImpactAndAreaField(RacerImpactEffectCandidate *effect, SceneObject *previous) {
     RacerPhysicsStateCandidate *racer;
     RacerPhysicsStateCandidate *other;
@@ -30,12 +36,12 @@ void UpdateRacerImpactAndAreaField(RacerImpactEffectCandidate *effect, SceneObje
             effect->facingDirection = *(RacerImpactVectorCandidate *)racer->lateralDirection;
             effect->phase = RACER_FIELD_GROW;
             effect->remainingFrames = RACER_FIELD_HOLD_FRAMES;
-            effect->textureOffsetT = 0;
-            effect->textureOffsetS = 0;
+            effect->textureOffsetS = effect->textureOffsetT = 0;
             effect->primitiveOpacity = 0;
             effect->environmentOpacity = 0;
             effect->fieldSetup = g_adProtectiveRacerFieldSetup;
             effect->weight = 0;
+            SetInitialScale(effect, initialScale);
             break;
         case RACER_FIELD_AREA_DAMAGE:
             initialScale = RACER_AREA_FIELD_INITIAL_SCALE;
@@ -46,13 +52,15 @@ void UpdateRacerImpactAndAreaField(RacerImpactEffectCandidate *effect, SceneObje
             effect->environmentOpacity = RACER_FIELD_OPACITY;
             effect->primitiveOpacity = RACER_FIELD_OPACITY;
             effect->textureOffsetT = 0;
-            effect->weight = 0;
-            effect->fieldSetup = g_adAreaDamageRacerFieldSetup;
             effect->textureOffsetS = 0;
+            effect->fieldSetup = g_adAreaDamageRacerFieldSetup;
+            effect->weight = 0;
+            SetInitialScale(effect, initialScale);
             break;
         default:
             if (InitializeRacerImpactFrame(racer, effect)) {
                 initialScale = RACER_IMPACT_INITIAL_SCALE;
+                SetInitialScale(effect, initialScale);
                 effect->primitiveOpacity = RACER_IMPACT_OPAQUE;
                 effect->textureOffsetT = RACER_IMPACT_INITIAL_TEXTURE_OFFSET;
                 effect->phase = RACER_IMPACT_HOLD;
@@ -63,9 +71,6 @@ void UpdateRacerImpactAndAreaField(RacerImpactEffectCandidate *effect, SceneObje
             }
             break;
         }
-        effect->animatedScale[0] = initialScale;
-        effect->animatedScale[1] = initialScale;
-        effect->animatedScale[2] = initialScale;
         break;
     case RACER_IMPACT_HOLD:
         if (racer->activeFieldMode == RACER_FIELD_PROTECTIVE ||

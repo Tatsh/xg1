@@ -102,7 +102,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     trackrecordpreview.c
     turnindicator.c
     tripwire.c
-    racerimpact.c
     racershadow.c
     diagonalbarwipe.c
     speedsiphon.c
@@ -302,7 +301,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   projectilerender.c
   racershadow.c
   raceprogressstrip.c
-  racerimpact.c
   racerlabels.c
   racerimpactrender.c
   raceworker.c
