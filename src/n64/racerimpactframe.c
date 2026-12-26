@@ -17,6 +17,7 @@ s32 InitializeRacerImpactFrame(RacerPhysicsStateCandidate *racer,
                                RacerImpactEffectCandidate *effect) {
     f32 reference[3];
     f32 length;
+    f32 correctionZ;
     s32 rearKind;
     RaceSessionDifficultyParametersCandidate *parameters;
 
@@ -27,25 +28,24 @@ s32 InitializeRacerImpactFrame(RacerPhysicsStateCandidate *racer,
         racer->impactPending = 0;
         RequestRacerControllerRumble(
             racer, RACER_IMPACT_RUMBLE_FRAMES, RACER_IMPACT_RUMBLE_RANDOM_PERIOD);
-    } else {
-        rearKind = racer->rearTrackContact.kind;
-        if (rearKind <= 0 && racer->frontTrackContact.kind <= 0) {
-            return 0;
-        }
+    } else if ((rearKind = racer->rearTrackContact.kind) > 0 || racer->frontTrackContact.kind > 0) {
         if (rearKind > 0) {
             effect->impactDirection.values[0] = -racer->rearTrackContact.velocityCorrection[0];
             effect->impactDirection.values[1] = -racer->rearTrackContact.velocityCorrection[1];
-            effect->impactDirection.values[2] = -racer->rearTrackContact.velocityCorrection[2];
+            correctionZ = racer->rearTrackContact.velocityCorrection[2];
         } else {
             effect->impactDirection.values[0] = -racer->frontTrackContact.velocityCorrection[0];
             effect->impactDirection.values[1] = -racer->frontTrackContact.velocityCorrection[1];
-            effect->impactDirection.values[2] = -racer->frontTrackContact.velocityCorrection[2];
+            correctionZ = racer->frontTrackContact.velocityCorrection[2];
         }
+        effect->impactDirection.values[2] = -correctionZ;
         parameters = (RaceSessionDifficultyParametersCandidate *)g_pRacerNeighborResponse;
         ApplyRacerImpactDamage(
             racer, effect->impactDirection.values, -parameters->trackImpactDamage);
         racer->impactPending = 0;
         racer->raceEventFlags |= RACER_IMPACT_TRACK_CONTACT_EVENT;
+    } else {
+        return 0;
     }
     NormalizeVectorComponentsOrZero(&effect->impactDirection.values[0],
                                     &effect->impactDirection.values[1],

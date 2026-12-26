@@ -154,7 +154,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadRacerStartPosition](src/n64/drafts/racer_start_load.c)                           | `0x800a5138` | 84.21%              | 228            | 220            | No          |
 | [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                      | `0x800acca4` | 93.02%              | 6472           | 6536           | No          |
 | [InitializeRacerCamera](src/n64/drafts/racercamerainit.c)                             | `0x8004eca0` | 93.00%              | 400            | 400            | No          |
-| [InitializeRacerImpactFrame](src/n64/drafts/racerimpactframe.c)                       | `0x800b3694` | 93.72%              | 468            | 468            | No          |
 | [RenderRacerImpactAndAreaField](src/n64/drafts/racerimpactrender.c)                   | `0x800b43d8` | 97.00%              | 1704           | 1688           | No          |
 | [RenderProjectedRacerLabels](src/n64/drafts/racerlabels.c)                            | `0x8006ab30` | 96.43%              | 1620           | 1636           | No          |
 | [InitializeRacerAheadAlongTrackPath](src/n64/drafts/racerpathplacement.c)             | `0x800a6dc0` | 90.54%              | 996            | 1012           | No          |

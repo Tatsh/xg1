@@ -1370,3 +1370,4 @@ PROVIDE(g_dLocalizedTextBannerDepthScale = 0x8004c048);
 PROVIDE(g_flLocalizedTextBannerScale = 0x8004c050);
 PROVIDE(g_flLocalizedTextBannerCenterX = 0x8004c054);
 PROVIDE(g_flLocalizedTextBannerCenterY = 0x8004c058);
+PROVIDE(g_pRacerNeighborResponse = 0x80169ad8);

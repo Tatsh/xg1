@@ -239,6 +239,12 @@
       "size": 80
     }
   },
+  "src/n64/racerimpactframe.c": {
+    ".rdata": {
+      "address": "0x8009c240",
+      "size": 8
+    }
+  },
   "src/n64/racershadowcreate.c": {
     ".rdata": {
       "address": "0x8009dd10",

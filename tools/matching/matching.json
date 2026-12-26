@@ -1783,6 +1783,9 @@
   "src/n64/racerimpact.c": {
     "UpdateRacerImpactAndAreaField": "0x800b3b44"
   },
+  "src/n64/racerimpactframe.c": {
+    "InitializeRacerImpactFrame": "0x800b3694"
+  },
   "src/n64/racerimpactsound.c": {
     "HandleRacerImpactSoundEvent": "0x800b3a20"
   },

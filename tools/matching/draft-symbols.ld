@@ -255,7 +255,6 @@ PROVIDE(g_anLapProgressRacerOrder = 0x801689f0);
 PROVIDE(g_dwLastRacerInputButtons = 0x80106eb8);
 PROVIDE(g_dwRacerInputOptions = 0x80095f68);
 PROVIDE(g_flAccelerationRaceScale = 0x80167c20);
-PROVIDE(g_pRacerNeighborResponse = 0x80169ad8);
 PROVIDE(g_sPhysicsRaceConfiguration = 0x801687a4);
 PROVIDE(g_pResultRecordNameEntryTarget = 0x8015D368);
 PROVIDE(g_adRaceViewportCameras = 0x80094b80);
