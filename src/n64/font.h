@@ -232,9 +232,6 @@ enum {
     FONT_BATCH_GLYPH_CAPACITY = 1024, /*!< Record slots, including terminator slot zero. */
     FONT_BATCH_GROUP_CAPACITY = 64,   /*!< Distinct bitmap-descriptor and scale pairs. */
     FONT_BATCH_COLOR_CAPACITY = 16,   /*!< Distinct packed ARGB colours per batch. */
-    FONT_BATCH_LINK_SHIFT = 4,        /*!< Low colour-index bits below the previous-record link. */
-    FONT_BATCH_COLOR_MASK = 0x000f,   /*!< Palette-index bits in a glyph record. */
-    FONT_BATCH_LINK_MASK = 0xfff0,    /*!< Previous-record link bits in a glyph record. */
     FONT_BATCH_LIST_END = 0,          /*!< Empty group or end of a linked glyph list. */
     FONT_BATCH_CULL_WIDTH = 320,      /*!< Horizontal unit for the coarse queue acceptance box. */
     FONT_BATCH_CULL_HEIGHT = 240      /*!< Vertical unit for the coarse queue acceptance box. */
@@ -292,9 +289,10 @@ s32 QueueDeferredFontGlyph(FontGlyphCandidate *glyph, u32 scaleFixed16, s16 x, s
 
 /** One positioned glyph record in the deferred drawing queue. */
 typedef struct {
-    u16 nextAndColorIndex; /*!< Previous record in bits 15..4; colour index in bits 3..0. */
-    s16 x;                 /*!< Horizontal drawing coordinate in pixels. */
-    s16 y;                 /*!< Vertical drawing coordinate in pixels. */
+    u16 next : 12;      /*!< Previous record in the group, or FONT_BATCH_LIST_END. */
+    u16 colorIndex : 4; /*!< Index into the batch palette. */
+    s16 x;              /*!< Horizontal drawing coordinate in pixels. */
+    s16 y;              /*!< Vertical drawing coordinate in pixels. */
 } FontGlyphRecord;
 
 /** Deferred glyph group sharing a bitmap descriptor and scale. */

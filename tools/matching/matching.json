@@ -397,6 +397,9 @@
   "src/n64/fontbatchflush.c": {
     "FlushFontGlyphBatch": "0x80062ea0"
   },
+  "src/n64/fontbatchqueue.c": {
+    "QueueDeferredFontGlyph": "0x80062940"
+  },
   "src/n64/fontbegin.c": {
     "BeginFontRendering": "0x80062b78"
   },

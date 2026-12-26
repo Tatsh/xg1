@@ -17,10 +17,8 @@ void FlushFontGlyphBatch(Gfx **displayList) {
                 g_pQueuedTextGlyphGroups[groupIndex].scaleFixed16,
                 g_pQueuedTextGlyphRecords[recordIndex].x,
                 g_pQueuedTextGlyphRecords[recordIndex].y,
-                g_adQueuedTextGlyphColors[g_pQueuedTextGlyphRecords[recordIndex].nextAndColorIndex &
-                                          FONT_BATCH_COLOR_MASK]);
-            recordIndex =
-                g_pQueuedTextGlyphRecords[recordIndex].nextAndColorIndex >> FONT_BATCH_LINK_SHIFT;
+                g_adQueuedTextGlyphColors[g_pQueuedTextGlyphRecords[recordIndex].colorIndex]);
+            recordIndex = g_pQueuedTextGlyphRecords[recordIndex].next;
         }
     }
     FlushMenuQuadBatch(displayList);

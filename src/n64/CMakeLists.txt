@@ -486,6 +486,7 @@ xg1_add_sn64_sources(xg1_n64
   racertrianglecreate.c
   spinningeffectload.c
   fixedscaledeuler.c
+  fontbatchqueue.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

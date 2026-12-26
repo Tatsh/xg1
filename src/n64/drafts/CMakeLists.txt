@@ -147,7 +147,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   audiosubmit.c
   relocatedlzssasset.c
   racerrankings.c
-  fontbatchqueue.c
   romdmabuffered.c
   framebufferprepare.c
   audiosnapshot.c
