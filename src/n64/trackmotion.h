@@ -1,8 +1,8 @@
-#ifndef XG1_TRACKMOTION_DRAFT_H
-#define XG1_TRACKMOTION_DRAFT_H
+#ifndef XG1_TRACKMOTION_H
+#define XG1_TRACKMOTION_H
 
-#include "chaseformation.h"
-#include "combateffect.h"
+#include "n64/combateffect.h"
+#include "n64/drafts/chaseformation.h"
 
 typedef struct {
     f32 values[3];
@@ -27,8 +27,7 @@ enum {
 #define TRACK_MOTION_DEFEAT_HEALTH 50.0f
 
 /**
- * @stub
- * Exact instructions and remaining racer layout ranges are unfinished.
+ * Advance the racer along the track and update both chassis contacts.
  * @ghidraAddress USA: 0x800ac38c
  */
 void IntegrateRacerTrackConstrainedMotion(RacerPhysicsStateCandidate *racer);

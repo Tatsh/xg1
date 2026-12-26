@@ -235,7 +235,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderTournamentRosterScreen](src/n64/drafts/tournamentrosterrender.c)               | `0x800f2dcc` | 93.29%              | 1472           | 1488           | No          |
 | [HandleTrackCategoryMenuItem](src/n64/drafts/trackcategory.c)                         | `0x800e1654` | 92.71%              | 1448           | 1452           | No          |
 | [TraverseTrackCollisionGeometry](src/n64/drafts/trackcollisiongeometry.c)             | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
-| [IntegrateRacerTrackConstrainedMotion](src/n64/drafts/trackmotion.c)                  | `0x800ac38c` | 99.83%              | 2060           | 2060           | No          |
 | [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                     | `0x800a01d8` | 91.29%              | 2244           | 2260           | No          |
 | [LoadTrackPickup](src/n64/drafts/trackpickupload.c)                                   | `0x8009fc50` | 93.83%              | 1416           | 1412           | No          |
 | [RenderTrackPickup](src/n64/drafts/trackpickuprender.c)                               | `0x800a0a9c` | 99.69%              | 1304           | 1304           | No          |

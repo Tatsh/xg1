@@ -468,6 +468,7 @@ xg1_add_sn64_sources(xg1_n64
   romdmaunaligned.c
   lensflareupdate.c
   resultssaveprompt.c
+  trackmotion.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

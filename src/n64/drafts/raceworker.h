@@ -8,6 +8,7 @@
 #include "gameevent.h"
 #include "n64/drafts/screenshot.h"
 #include "n64/racerrankings.h"
+#include "n64/trackmotion.h"
 #include "racehud.h"
 #include "racerai.h"
 #include "raceworker_types.h"
@@ -15,7 +16,6 @@
 #include "sceneanimation.h"
 #include "sound.h"
 #include "taskthread.h"
-#include "trackmotion.h"
 #include "weaponcontrols.h"
 
 /** @ghidraAddress USA: 0x80168820 */

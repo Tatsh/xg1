@@ -2144,6 +2144,9 @@
   "src/n64/trackitem.c": {
     "HandleTrackSelectionItem": "0x800e1bfc"
   },
+  "src/n64/trackmotion.c": {
+    "IntegrateRacerTrackConstrainedMotion": "0x800ac38c"
+  },
   "src/n64/trackmovementprobe.c": {
     "QueryCurrentTrackTwoSidedCrossings": "0x800b172c",
     "ResolveCurrentTrackSegmentCollision": "0x800b16f0",

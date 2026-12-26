@@ -1077,11 +1077,6 @@
     "function": "TraverseTrackCollisionGeometry",
     "rodata_address": "0x8009c1d8"
   },
-  "src/n64/drafts/trackmotion.c": {
-    "address": "0x800ac38c",
-    "function": "IntegrateRacerTrackConstrainedMotion",
-    "rodata_address": "0x8009bf20"
-  },
   "src/n64/drafts/trackpickup.c": {
     "address": "0x800a01d8",
     "function": "UpdateTrackPickup",

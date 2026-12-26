@@ -1,9 +1,11 @@
-#include "trackmotion.h"
+#include "n64/trackmotion.h"
 
 void IntegrateRacerTrackConstrainedMotion(RacerPhysicsStateCandidate *racer) {
     f32 pathUp[3];
     TrackMotionVector previousVelocity;
     f32 separation[3];
+    /* The original frame reserves another vector slot after separation. */
+    f32 unusedVector[3];
     s32 activeSample;
     f32 projection;
     TrackPathProbeCandidate *path;

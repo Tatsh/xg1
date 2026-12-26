@@ -1349,3 +1349,4 @@ PROVIDE(g_nResultsRowOpacity = 0x8017abc4);
 PROVIDE(g_nResultsRowRevealTick = 0x8017abc0);
 PROVIDE(g_nResultsRowSlideOffsetX = 0x8017abc8);
 PROVIDE(g_pResultsRowFlipMatrix = 0x8017abd4);
+PROVIDE(g_nRacerMovementMode = 0x80167668);

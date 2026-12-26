@@ -273,7 +273,6 @@ PROVIDE(g_anLapProgressRacerOrder = 0x801689f0);
 PROVIDE(g_dwLastRacerInputButtons = 0x80106eb8);
 PROVIDE(g_dwRacerInputOptions = 0x80095f68);
 PROVIDE(g_flAccelerationRaceScale = 0x80167c20);
-PROVIDE(g_nRacerMovementMode = 0x80167668);
 PROVIDE(g_pRacerNeighborResponse = 0x80169ad8);
 PROVIDE(g_sPhysicsRaceConfiguration = 0x801687a4);
 PROVIDE(g_pResultRecordNameEntryTarget = 0x8015D368);

@@ -377,6 +377,12 @@
       "size": 12
     }
   },
+  "src/n64/trackmotion.c": {
+    ".rdata": {
+      "address": "0x8009bf20",
+      "size": 36
+    }
+  },
   "src/n64/trackpickuprecycle.c": {
     ".rdata": {
       "address": "0x8009b9c8",
