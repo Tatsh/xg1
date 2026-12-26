@@ -664,11 +664,6 @@
     "function": "RenderRacerProjectedShadow",
     "rodata_address": "0x8009dd18"
   },
-  "src/n64/drafts/racertriangleemit.c": {
-    "address": "0x80101704",
-    "function": "EmitRacerTriangleParticle",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/raceviewport.c": {
     "address": "0x8006b1ac",
     "function": "RenderRaceSceneViewport",

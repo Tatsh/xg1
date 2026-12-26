@@ -1876,6 +1876,9 @@
   "src/n64/racertrianglecreate.c": {
     "CreateRacerTriangleParticlePool": "0x80100fa8"
   },
+  "src/n64/racertriangleemit.c": {
+    "EmitRacerTriangleParticle": "0x80101704"
+  },
   "src/n64/racertriangleupdate.c": {
     "UpdateRacerTriangleParticles": "0x80101134"
   },
