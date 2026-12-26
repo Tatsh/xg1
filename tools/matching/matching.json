@@ -1775,6 +1775,9 @@
   "src/n64/postracenotification.c": {
     "CompletePostRaceResultsNotification": "0x800ef604"
   },
+  "src/n64/postracesave.c": {
+    "QueuePostRaceSaveSnapshot": "0x800e7ba8"
+  },
   "src/n64/presentation.c": {
     "ReleaseResultNotificationPresentation": "0x800ee680",
     "ReleaseResultOutcomePresentation": "0x800ee2b4",

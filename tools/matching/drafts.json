@@ -509,11 +509,6 @@
     "function": "RenderPostRaceResultsScreen",
     "rodata_address": "0x8009e7a8"
   },
-  "src/n64/drafts/postracesave.c": {
-    "address": "0x800e7ba8",
-    "function": "QueuePostRaceSaveSnapshot",
-    "rodata_address": "0x8009e668"
-  },
   "src/n64/drafts/preparedtext.c": {
     "address": "0x80063820",
     "function": "RenderPreparedTextLine",

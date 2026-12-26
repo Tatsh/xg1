@@ -1,7 +1,7 @@
 #include "n64/controllerpak.h"
 #include "n64/drafts/menufade.h"
 #include "n64/drafts/pakfilemanager.h"
-#include "n64/drafts/postracesave.h"
+#include "n64/postracesave.h"
 
 enum {
     PAK_CAPACITY_CHECKSUM_BYTES = 4,

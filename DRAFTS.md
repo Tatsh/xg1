@@ -119,7 +119,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                            | `0x800d5b00` | 91.86%              | 3440           | 3484           | No          |
 | [UpdatePortalMembraneWaves](src/n64/drafts/portalwaves.c)                             | `0x800d704c` | 94.87%              | 1096           | 1096           | No          |
 | [RenderPostRaceResultsScreen](src/n64/drafts/postraceresults.c)                       | `0x800ec31c` | 95.21%              | 7888           | 7824           | No          |
-| [QueuePostRaceSaveSnapshot](src/n64/drafts/postracesave.c)                            | `0x800e7ba8` | 98.18%              | 1408           | 1404           | No          |
 | [RenderPreparedTextLine](src/n64/drafts/preparedtext.c)                               | `0x80063820` | 91.66%              | 1624           | 1648           | No          |
 | [RenderProceduralMenuBackground](src/n64/drafts/proceduralbackground.c)               | `0x800f14f0` | 98.72%              | 1544           | 1544           | No          |
 | [UpdateProceduralHeatTextureSources](src/n64/drafts/proceduralheat.c)                 | `0x800b2094` | 94.14%              | 536            | 532            | No          |

@@ -1,4 +1,4 @@
-#include "n64/drafts/postracesave.h"
+#include "n64/postracesave.h"
 
 void QueuePostRaceSaveSnapshot(void *context) {
     s32 port;
@@ -35,8 +35,8 @@ void QueuePostRaceSaveSnapshot(void *context) {
                 g_sSavedGameState.gridSlotMap[i] = g_sLiveGameSave.gridSlotMap[i];
             }
             for (i = 0; i < GAME_SAVE_LOCAL_PROFILES; i++) {
-                g_sLiveGameSave.secondaryPlayers[i] = g_sLiveGameSave.primaryPlayers[i];
-                g_sSavedGameState.secondaryPlayers[i] = g_sLiveGameSave.secondaryPlayers[i];
+                g_sSavedGameState.secondaryPlayers[i] = g_sLiveGameSave.secondaryPlayers[i] =
+                    g_sLiveGameSave.primaryPlayers[i];
             }
             for (i = 0; i < GAME_SAVE_AI_PROFILES; i++) {
                 g_sSavedGameState.aiRacers[i] = g_sLiveGameSave.aiRacers[i];

@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_POSTRACESAVE_H
-#define XG1_N64_DRAFTS_POSTRACESAVE_H
+#ifndef XG1_N64_POSTRACESAVE_H
+#define XG1_N64_POSTRACESAVE_H
 
 #include "n64/drafts/resultsinit.h"
 #include "n64/gamesave.h"
