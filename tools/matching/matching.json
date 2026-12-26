@@ -1607,6 +1607,9 @@
     "ContinueOriginalGeneralExceptionVector": "0x800761b0",
     "ContinueOriginalTlbExceptionVector": "0x800761e8"
   },
+  "src/n64/monitorvectors.s": {
+    "InstallCartridgeMonitorExceptionVectors": "0x800761f8"
+  },
   "src/n64/multipartmodel.c": {
     "RenderSceneAnimationMultipartModel": "0x800f9c60"
   },

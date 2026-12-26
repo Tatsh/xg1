@@ -233,6 +233,7 @@ elapsedlaptime
 enddl
 endforeach
 endfunction
+endm
 energygauge
 enginecallback
 entrylo
@@ -383,6 +384,7 @@ laprecords
 laptimepopup
 layeredimage
 lcart
+lcopy
 lcounter
 ldblk
 ldcache

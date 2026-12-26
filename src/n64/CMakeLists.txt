@@ -95,6 +95,7 @@ set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64)
 
 if(CMAKE_CROSSCOMPILING)
   target_sources(xg1_n64 PRIVATE bootcache.s rammain.s startgame.s)
+  target_sources(xg1_n64 PRIVATE monitorvectors.s)
   target_sources(xg1_n64 PRIVATE monitorcache.s monitorexception.s monitorstatus.s monitorvectorcontinuations.s monitorvectortemplates.s)
   target_sources(xg1_n64 PRIVATE racermodeldata.c screenflashdata.c vehiclepreviewdata.c)
 endif()
