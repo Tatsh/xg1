@@ -924,11 +924,6 @@
     "function": "alFxPull",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/libultra/drafts/audio/handlemetamsg.c": {
-    "address": "0x80082b4c",
-    "function": "__handleMetaMsg",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/libultra/drafts/audio/raw16.c": {
     "address": "0x80086054",
     "function": "alRaw16Pull",
@@ -937,10 +932,11 @@
   "src/n64/libultra/drafts/audio/seqmidimsg.c": {
     "functions": {
       "HandleStandardSequenceMidiMessage": "0x80082dec",
-      "HandleStandardSequencePlayerEvents": "0x8008360c"
+      "HandleStandardSequencePlayerEvents": "0x8008360c",
+      "__handleMetaMsg": "0x80082b4c"
     },
     "rodata_address": "0x8004cc08",
-    "text_address": "0x80082dec"
+    "text_address": "0x80082b4c"
   },
   "src/n64/libultra/drafts/audio/sndplayer.c": {
     "functions": {

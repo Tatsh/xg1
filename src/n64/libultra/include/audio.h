@@ -528,15 +528,6 @@ s32 alSeqNextDelta(ALSeq *sequence, s32 *deltaTicks);
  */
 void alSeqNextEvent(ALSeq *sequence, ALAudioEvent *event);
 
-/** Apply a standard MIDI tempo meta-event to the sequence player's tick duration.
- * Other events leave the player unchanged. Without a sequence, the tempo event selects
- * the SDK's default 488 microseconds per tick.
- * @param event Readable standard MIDI event.
- * @param player Writable sequence player.
- * @ghidraAddress USA: 0x80082b4c
- */
-void __handleMetaMsg(ALAudioEvent *event, ALSeqPlayer *player);
-
 /**
  * Find the earliest delta among active compressed-sequence tracks.
  * Optionally subtract the last event delta from each active track, then clear that flag.
