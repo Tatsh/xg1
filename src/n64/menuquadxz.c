@@ -7,13 +7,15 @@ void QueueMenuTexturedQuadXZ(Gfx **displayList,
                              s32 width,
                              s32 length,
                              s32 y,
-                             s32 textureWidth,
+                             s16 textureWidth,
                              s32 textureLength,
                              u32 startLeft,
                              u32 startRight,
                              u32 endRight,
                              u32 endLeft) {
     Vtx *vertices;
+    s16 left = x;
+    s16 start = z;
     u16 vertexY = y;
     s32 right;
     s32 end;
@@ -25,9 +27,9 @@ void QueueMenuTexturedQuadXZ(Gfx **displayList,
     }
     right = x + width;
     vertices = &g_pMenuQuadBatchVertices[g_dwMenuQuadBatchVertexCount];
-    vertices[0].v.ob[0] = x;
+    vertices[0].v.ob[0] = left;
     vertices[0].v.ob[1] = vertexY;
-    vertices[0].v.ob[2] = z;
+    vertices[0].v.ob[2] = start;
     vertices[0].v.flag = 0;
     vertices[0].v.tc[0] = 0;
     vertices[0].v.tc[1] = 0;
@@ -38,7 +40,7 @@ void QueueMenuTexturedQuadXZ(Gfx **displayList,
     vertices = &g_pMenuQuadBatchVertices[g_dwMenuQuadBatchVertexCount];
     vertices[1].v.ob[0] = right;
     vertices[1].v.ob[1] = vertexY;
-    vertices[1].v.ob[2] = z;
+    vertices[1].v.ob[2] = start;
     vertices[1].v.flag = 0;
     vertices[1].v.tc[0] = (u32)textureWidth << MENU_QUAD_TEXTURE_FRACTION_BITS;
     vertices[1].v.tc[1] = 0;
@@ -59,7 +61,7 @@ void QueueMenuTexturedQuadXZ(Gfx **displayList,
     vertices[2].v.cn[2] = endRight >> 16;
     vertices[2].v.cn[3] = endRight >> 24;
     vertices = &g_pMenuQuadBatchVertices[g_dwMenuQuadBatchVertexCount];
-    vertices[3].v.ob[0] = x;
+    vertices[3].v.ob[0] = left;
     vertices[3].v.ob[1] = vertexY;
     vertices[3].v.ob[2] = end;
     vertices[3].v.flag = 0;

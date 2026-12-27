@@ -422,6 +422,7 @@ xg1_add_sn64_sources(xg1_n64
   guidedprojectilerender.c
   menuquadbatch.c
   menuquadxy.c
+  menuquadxz.c
   speedometer.c
   healthgauge.c
   racerhealthtext.c

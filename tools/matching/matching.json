@@ -1643,6 +1643,9 @@
   "src/n64/menuquadxy.c": {
     "QueueMenuTexturedQuadXY": "0x8005c858"
   },
+  "src/n64/menuquadxz.c": {
+    "QueueMenuTexturedQuadXZ": "0x8005cae0"
+  },
   "src/n64/menuresources.c": {
     "InitializeMenuResources": "0x8005bbd0"
   },
