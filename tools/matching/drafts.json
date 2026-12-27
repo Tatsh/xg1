@@ -641,11 +641,6 @@
     "function": "RenderWavingPanelMesh",
     "rodata_address": "0x8009ef48"
   },
-  "src/n64/drafts/wavingpanelsilhouette.c": {
-    "address": "0x800fd68c",
-    "function": "DrawWavingPanelSilhouette",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/weaponcontrols.c": {
     "address": "0x800b6320",
     "function": "ProcessRacerWeaponControls",

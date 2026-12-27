@@ -2576,6 +2576,9 @@
   "src/n64/wavingpanelrelease.c": {
     "ReleaseWavingArtworkResources": "0x800fcb00"
   },
+  "src/n64/wavingpanelsilhouette.c": {
+    "DrawWavingPanelSilhouette": "0x800fd68c"
+  },
   "src/n64/wavingpaneltexture.c": {
     "SelectWavingPanelTexture": "0x800fcb44"
   },

@@ -31,7 +31,10 @@ void DrawWavingPanelSilhouette(WavingArtworkPanel *panel, s32 highOpacity) {
             g_pGraphicsCommandWriteCursor++, 0, 0, 0, 0, 0, WAVING_SILHOUETTE_LOW_ALPHA);
     }
     for (row = 0; row < WAVING_ARTWORK_VERTEX_ROWS - 1; row++) {
-        gSPVertex(g_pGraphicsCommandWriteCursor++, vertices, WAVING_ARTWORK_VERTEX_COLUMNS * 2, 0);
+        gSPVertex(g_pGraphicsCommandWriteCursor++,
+                  vertices + row * WAVING_ARTWORK_VERTEX_COLUMNS,
+                  WAVING_ARTWORK_VERTEX_COLUMNS * 2,
+                  0);
         for (column = 0; column < WAVING_ARTWORK_VERTEX_COLUMNS - 1; column++) {
             gSP1Triangle(g_pGraphicsCommandWriteCursor++,
                          column,
@@ -44,7 +47,6 @@ void DrawWavingPanelSilhouette(WavingArtworkPanel *panel, s32 highOpacity) {
                          column + WAVING_ARTWORK_VERTEX_COLUMNS + 1,
                          0);
         }
-        vertices += WAVING_ARTWORK_VERTEX_COLUMNS;
     }
     gDPPipeSync(g_pGraphicsCommandWriteCursor++);
     gDPSetDepthSource(g_pGraphicsCommandWriteCursor++, G_ZS_PIXEL);
