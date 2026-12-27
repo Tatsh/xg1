@@ -1,13 +1,13 @@
 #include "gamesaveread.h"
 
 static __inline__ s32 ClampSaveValue(s32 value, s32 low, s32 high) {
-    s32 result = value;
     if (value < low) {
-        result = low;
-    } else if (high < value) {
-        result = high;
+        return low;
     }
-    return result;
+    if (value > high) {
+        return high;
+    }
+    return value;
 }
 #define CLAMP_SAVE_VALUE(value, low, high)                                                         \
     if ((value) < (low)) {                                                                         \
@@ -97,8 +97,8 @@ s32 DeserializeGameSave(const u8 *source, s32 remaining) {
     g_sLiveGameSave.soundEffectVolume = value;
     g_sLiveGameSave.multiplayerVerticalSplit = (s8)ReadSaveByte(&source, &remaining);
     g_sLiveGameSave.threePlayerWidePanel = (s8)ReadSaveByte(&source, &remaining);
-    value = (s8)ReadSaveByte(&source, &remaining);
-    g_sLiveGameSave.bikeLabelDisplayMode = ClampSaveValue(value, 0, GAME_SAVE_MAX_LABEL_MODE);
+    g_sLiveGameSave.bikeLabelDisplayMode =
+        ClampSaveValue((s8)ReadSaveByte(&source, &remaining), 0, GAME_SAVE_MAX_LABEL_MODE);
     if ((s8)ReadSaveByte(&source, &remaining)) {
         g_sLiveGameSave.unlocks.secondSeriesUnlocked = 1;
     }
@@ -108,32 +108,30 @@ s32 DeserializeGameSave(const u8 *source, s32 remaining) {
     if ((s8)ReadSaveByte(&source, &remaining)) {
         g_sLiveGameSave.unlocks.secretRacerUnlocked = 1;
     }
-    value = (s8)ReadSaveByte(&source, &remaining);
-    g_sLiveGameSave.unlocks.secretRacerLevel = g_sLiveGameSave.unlocks.secretRacerLevel < value ?
-                                                   value :
-                                                   g_sLiveGameSave.unlocks.secretRacerLevel;
-    value = (s8)ReadSaveByte(&source, &remaining);
-    g_sLiveGameSave.difficulty = ClampSaveValue(value, 0, GAME_SAVE_MAX_DIFFICULTY);
+    i = (s8)ReadSaveByte(&source, &remaining);
+    g_sLiveGameSave.unlocks.secretRacerLevel = g_sLiveGameSave.unlocks.secretRacerLevel >= i ?
+                                                   g_sLiveGameSave.unlocks.secretRacerLevel :
+                                                   i;
+    g_sLiveGameSave.difficulty =
+        ClampSaveValue((s8)ReadSaveByte(&source, &remaining), 0, GAME_SAVE_MAX_DIFFICULTY);
     g_sLiveGameSave.weaponsEnabled = (s8)ReadSaveByte(&source, &remaining);
-    value = (s8)ReadSaveByte(&source, &remaining);
-    g_sLiveGameSave.progressionMode =
-        ClampSaveValue(value, GAME_SAVE_FIRST_PROGRESSION_MODE, GAME_SAVE_THIRD_PROGRESSION_MODE);
-    value = (s8)ReadSaveByte(&source, &remaining);
-    g_sLiveGameSave.progressionPlayerCount = ClampSaveValue(value, 1, 2);
-    value = (s8)ReadSaveByte(&source, &remaining);
+    g_sLiveGameSave.progressionMode = ClampSaveValue((s8)ReadSaveByte(&source, &remaining),
+                                                     GAME_SAVE_FIRST_PROGRESSION_MODE,
+                                                     GAME_SAVE_THIRD_PROGRESSION_MODE);
+    g_sLiveGameSave.progressionPlayerCount =
+        ClampSaveValue((s8)ReadSaveByte(&source, &remaining), 1, 2);
     g_sLiveGameSave.progressionStageIndex =
-        ClampSaveValue(value, 0, GAME_SAVE_MAX_PROGRESSION_STAGE);
+        ClampSaveValue((s8)ReadSaveByte(&source, &remaining), 0, GAME_SAVE_MAX_PROGRESSION_STAGE);
     g_sLiveGameSave.progressionResume = (s8)ReadSaveByte(&source, &remaining);
     g_sLiveGameSave.progressionVerticalSplit = (s8)ReadSaveByte(&source, &remaining);
-    value = (s8)ReadSaveByte(&source, &remaining);
     g_sLiveGameSave.progressionBikeLabelDisplayMode =
-        ClampSaveValue(value, 0, GAME_SAVE_MAX_LABEL_MODE);
-    value = (s8)ReadSaveByte(&source, &remaining);
-    g_sLiveGameSave.progressionDifficulty = ClampSaveValue(value, 0, GAME_SAVE_MAX_DIFFICULTY);
+        ClampSaveValue((s8)ReadSaveByte(&source, &remaining), 0, GAME_SAVE_MAX_LABEL_MODE);
+    g_sLiveGameSave.progressionDifficulty =
+        ClampSaveValue((s8)ReadSaveByte(&source, &remaining), 0, GAME_SAVE_MAX_DIFFICULTY);
     g_sLiveGameSave.progressionWeaponsEnabled = (s8)ReadSaveByte(&source, &remaining);
     for (i = 0; i < GAME_SAVE_GRID_SLOTS; ++i) {
-        value = (s8)ReadSaveByte(&source, &remaining);
-        g_sLiveGameSave.gridSlotMap[i] = ClampSaveValue(value, 0, GAME_SAVE_GRID_SLOTS - 1);
+        g_sLiveGameSave.gridSlotMap[i] =
+            ClampSaveValue((s8)ReadSaveByte(&source, &remaining), 0, GAME_SAVE_GRID_SLOTS - 1);
     }
     for (i = 0; i < GAME_SAVE_LOCAL_PROFILES; ++i) {
         DeserializeDriverSaveRecord(&source, &remaining, &g_sLiveGameSave.primaryPlayers[i]);
@@ -144,22 +142,21 @@ s32 DeserializeGameSave(const u8 *source, s32 remaining) {
     for (i = 0; i < GAME_SAVE_AI_PROFILES; ++i) {
         DeserializeDriverSaveRecord(&source, &remaining, &g_sLiveGameSave.aiRacers[i]);
     }
-    value = (s8)ReadSaveByte(&source, &remaining);
-    g_sLiveGameSave.firstAiProfileIndex = ClampSaveValue(value, 0, GAME_SAVE_AI_PROFILES - 1);
+    g_sLiveGameSave.firstAiProfileIndex =
+        ClampSaveValue((s8)ReadSaveByte(&source, &remaining), 0, GAME_SAVE_AI_PROFILES - 1);
     g_sLiveGameSave.tournamentEntrantCount = (s8)ReadSaveByte(&source, &remaining);
     g_sLiveGameSave.tournamentStageIndex = (s8)ReadSaveByte(&source, &remaining);
-    value = (s8)ReadSaveByte(&source, &remaining);
-    g_sLiveGameSave.tournamentRaceType =
-        ClampSaveValue(value, 0, GAME_SAVE_MAX_TOURNAMENT_RACE_TYPE);
+    g_sLiveGameSave.tournamentRaceType = ClampSaveValue(
+        (s8)ReadSaveByte(&source, &remaining), 0, GAME_SAVE_MAX_TOURNAMENT_RACE_TYPE);
     g_sLiveGameSave.tournamentResume = (s8)ReadSaveByte(&source, &remaining);
     g_sLiveGameSave.tournamentWeaponsEnabled = (s8)ReadSaveByte(&source, &remaining);
     for (i = 0; i < GAME_SAVE_CUSTOM_PROFILES; ++i) {
         DeserializeDriverSaveRecord(&source, &remaining, &g_sLiveGameSave.customRacers[i]);
     }
-    value = (s8)ReadSaveByte(&source, &remaining);
-    g_sLiveGameSave.selectedRaceMode = ClampSaveValue(value, 0, GAME_SAVE_MAX_RACE_MODE);
-    value = (s8)ReadSaveByte(&source, &remaining);
-    g_sLiveGameSave.selectedTrackIndex = ClampSaveValue(value, 0, GAME_SAVE_MAX_TRACK_INDEX);
+    g_sLiveGameSave.selectedRaceMode =
+        ClampSaveValue((s8)ReadSaveByte(&source, &remaining), 0, GAME_SAVE_MAX_RACE_MODE);
+    g_sLiveGameSave.selectedTrackIndex =
+        ClampSaveValue((s8)ReadSaveByte(&source, &remaining), 0, GAME_SAVE_MAX_TRACK_INDEX);
     if (g_sLiveGameSave.progressionResume &&
         (g_sLiveGameSave.selectedRaceMode == GAME_SAVE_FIRST_PROGRESSION_MODE ||
          g_sLiveGameSave.selectedRaceMode == GAME_SAVE_SECOND_PROGRESSION_MODE ||

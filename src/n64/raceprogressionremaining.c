@@ -1,6 +1,6 @@
-#include "n64/drafts/gamesaveread.h"
 #include "n64/drafts/raceconfiguration.h"
 #include "n64/drafts/resultsinit.h"
+#include "n64/gamesaveread.h"
 #include "n64/racestage.h"
 
 enum { RACE_PROGRESSION_TOURNAMENT_FINAL_OFFSET = 2 };

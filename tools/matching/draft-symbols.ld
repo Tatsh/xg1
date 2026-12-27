@@ -347,7 +347,6 @@ PROVIDE(g_nUpdateRaceAndMarkActiveMessage = 0x8016a558);
 PROVIDE(g_nRenderMessage = 0x8016a548);
 PROVIDE(g_nControllerReadCompleteMessage = 0x80168a80);
 PROVIDE(g_nControllerBusAvailableMessage = 0x80175570);
-PROVIDE(g_dwPendingInterfaceStringTableSelection = 0x800961a8);
 PROVIDE(g_nExpandedModeCategory = 0x8017a9c8);
 PROVIDE(g_sLensFlareGhostAtlas = 0x8014f440);
 PROVIDE(g_abLensFlareHaloTextures = 0x8014f9d8);

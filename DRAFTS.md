@@ -47,7 +47,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LookupFontGlyph](src/n64/drafts/fontlookup.c)                                     | `0x80061d04` | 92.10%              | 808            | 804            | No          |
 | [RenderFramebufferTileTransition](src/n64/drafts/framebuffertiles.c)               | `0x800ef808` | 90.34%              | 1648           | 1632           | No          |
 | [RenderFullViewportRaceHud](src/n64/drafts/fullracehud.c)                          | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |
-| [DeserializeGameSave](src/n64/drafts/gamesaveread.c)                               | `0x80067710` | 98.15%              | 3152           | 3152           | No          |
 | [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                             | `0x80053978` | 91.87%              | 3308           | 3332           | No          |
 | [CreateTrackGuidedProjectileFormation](src/n64/drafts/guidedformationcreate.c)     | `0x800c46b0` | 95.66%              | 816            | 812            | No          |
 | [UpdateTrackGuidedAreaProjectile](src/n64/drafts/guidedprojectileupdate.c)         | `0x800fe6f4` | 91.57%              | 944            | 928            | No          |

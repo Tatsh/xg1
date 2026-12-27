@@ -1,8 +1,8 @@
 #ifndef XG1_RACECONFIGURATION_DRAFT_H
 #define XG1_RACECONFIGURATION_DRAFT_H
 
-#include "gamesaveread.h"
 #include "menu.h"
+#include "n64/gamesaveread.h"
 #include "n64/raceinterface.h"
 #include "tournamentbracket.h"
 #include "trackselection.h"

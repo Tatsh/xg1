@@ -1,5 +1,5 @@
-#ifndef XG1_GAMESAVEREAD_DRAFT_H
-#define XG1_GAMESAVEREAD_DRAFT_H
+#ifndef XG1_GAMESAVEREAD_H
+#define XG1_GAMESAVEREAD_H
 
 #include "gamesave.h"
 #include "gamesavestate.h"
@@ -27,7 +27,10 @@ enum {
 extern u32 g_dwPendingInterfaceStringTableSelection;
 
 /**
- * @stub
+ * Restore game settings and records from a big-endian save.
+ * @param source Input buffer with at least remaining readable bytes for a positive count.
+ * @param remaining Number of available bytes.
+ * @return Zero for an invalid signature or an unsupported older version, otherwise one.
  * @ghidraAddress USA: 0x80067710
  */
 s32 DeserializeGameSave(const u8 *source, s32 remaining);

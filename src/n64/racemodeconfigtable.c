@@ -1,4 +1,4 @@
-#include "n64/drafts/gamesaveread.h"
+#include "n64/gamesaveread.h"
 #include "n64/racestage.h"
 
 RaceProgressionStageCandidate *GetRaceModeConfigurationTable(u32 mode) {

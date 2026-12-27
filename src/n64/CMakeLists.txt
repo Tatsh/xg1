@@ -433,6 +433,7 @@ xg1_add_sn64_sources(xg1_n64
   sceneemitterupdate.c
   elapsedlaptext.c
   driversavewrite.c
+  gamesaveread.c
   gamesavewrite.c
   matrixmultiply.c
   matrixpack.c

@@ -149,11 +149,6 @@
     "function": "RenderFullViewportRaceHud",
     "rodata_address": "0x8009cac0"
   },
-  "src/n64/drafts/gamesaveread.c": {
-    "address": "0x80067710",
-    "function": "DeserializeGameSave",
-    "rodata_address": "0x8004c298"
-  },
   "src/n64/drafts/gamescheduler.c": {
     "address": "0x80053978",
     "function": "RunGameTaskScheduler",

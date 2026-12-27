@@ -532,6 +532,9 @@
     "ExportGameSaveSnapshot": "0x800672f8",
     "GetSerializedGameSaveSize": "0x800672d8"
   },
+  "src/n64/gamesaveread.c": {
+    "DeserializeGameSave": "0x80067710"
+  },
   "src/n64/gamesavewrite.c": {
     "SerializeGameSaveSnapshot": "0x80066ad4"
   },
