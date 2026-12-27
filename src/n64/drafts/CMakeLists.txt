@@ -196,7 +196,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   playlistupdate.c
   pointlights.c
   preparedtext.c
-  proceduralbackground.c
   pooledshotupdate.c
   portalmembrane.c
   portaltransit.c

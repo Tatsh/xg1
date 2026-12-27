@@ -1881,6 +1881,9 @@
   "src/n64/presentationtextline.c": {
     "DrawScenePresentationTextLine": "0x800f7f7c"
   },
+  "src/n64/proceduralbackground.c": {
+    "RenderProceduralMenuBackground": "0x800f14f0"
+  },
   "src/n64/proceduralheat.c": {
     "UpdateProceduralHeatTextureSources": "0x800b2094"
   },

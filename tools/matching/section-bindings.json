@@ -305,6 +305,12 @@
       "size": 124
     }
   },
+  "src/n64/proceduralbackground.c": {
+    ".rdata": {
+      "address": "0x8009e98c",
+      "size": 16
+    }
+  },
   "src/n64/proceduralquadload.c": {
     ".rdata": {
       "address": "0x8009c1e8",

@@ -94,7 +94,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdatePortalMembraneWaves](src/n64/drafts/portalwaves.c)                          | `0x800d704c` | 94.87%              | 1096           | 1096           | No          |
 | [RenderPostRaceResultsScreen](src/n64/drafts/postraceresults.c)                    | `0x800ec31c` | 95.21%              | 7888           | 7824           | No          |
 | [RenderPreparedTextLine](src/n64/drafts/preparedtext.c)                            | `0x80063820` | 91.66%              | 1624           | 1648           | No          |
-| [RenderProceduralMenuBackground](src/n64/drafts/proceduralbackground.c)            | `0x800f14f0` | 98.72%              | 1544           | 1544           | No          |
 | [UpdateProceduralMenuTexture](src/n64/drafts/proceduraltexture.c)                  | `0x800f11a0` | 91.96%              | 848            | 824            | No          |
 | [CreateRacerWeaponProjectile](src/n64/drafts/projectilecreate.c)                   | `0x800c4dcc` | 94.16%              | 948            | 940            | No          |
 | [UpdateTrackGuidedProjectileFormation](src/n64/drafts/projectileformation.c)       | `0x800c49e0` | 97.11%              | 996            | 988            | No          |

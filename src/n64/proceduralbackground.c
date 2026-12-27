@@ -6,10 +6,14 @@
 #include "n64/menuquad.h"
 #include "n64/resource.h"
 
+#define PROCEDURAL_MENU_TINT(red, green, blue)                                                     \
+    ((u32)(red) | ((u32)(green) << 8) | ((u32)(blue) << 16) | 0xff000000U)
+
 void RenderProceduralMenuBackground(s32 red, s32 green, s32 blue, s32 opacity) {
     ProceduralMenuBackground *background;
     void *palette;
-    u32 tint;
+    /* The original frame reserves 64 unused bytes alongside the projection and model-view setup. */
+    Mtx unused;
 
     background = GetResourceHandlePointer(g_wProceduralMenuBackgroundHandle);
     palette = GetResourceHandlePointer(background->paletteHandle);
@@ -75,7 +79,6 @@ void RenderProceduralMenuBackground(s32 red, s32 green, s32 blue, s32 opacity) {
             PROCEDURAL_MENU_BLACK_CORNER,
             PROCEDURAL_MENU_BLACK_CORNER);
     } else {
-        tint = (green << 8) | red | (blue << 16) | 0xff000000U;
         QueueMenuTexturedQuadWithUv(
             &g_pGraphicsCommandWriteCursor,
             0,
@@ -91,10 +94,10 @@ void RenderProceduralMenuBackground(s32 red, s32 green, s32 blue, s32 opacity) {
             ((s32)(background->textureCoordinateScale * (f32)PROCEDURAL_MENU_TEXTURE_HEIGHT)
              << PROCEDURAL_MENU_UV_SHIFT) >>
                 1,
-            tint,
-            tint,
+            PROCEDURAL_MENU_TINT(red, green, blue),
+            PROCEDURAL_MENU_TINT(red, green, blue),
             PROCEDURAL_MENU_BLACK_CORNER,
-            tint,
+            PROCEDURAL_MENU_TINT(red, green, blue),
             1);
         QueueMenuTexturedQuadWithUv(
             &g_pGraphicsCommandWriteCursor,
@@ -112,9 +115,9 @@ void RenderProceduralMenuBackground(s32 red, s32 green, s32 blue, s32 opacity) {
             ((s32)(background->textureCoordinateScale * (f32)PROCEDURAL_MENU_TEXTURE_HEIGHT)
              << PROCEDURAL_MENU_UV_SHIFT) >>
                 1,
-            tint,
-            tint,
-            tint,
+            PROCEDURAL_MENU_TINT(red, green, blue),
+            PROCEDURAL_MENU_TINT(red, green, blue),
+            PROCEDURAL_MENU_TINT(red, green, blue),
             PROCEDURAL_MENU_BLACK_CORNER,
             0);
         QueueMenuTexturedQuadWithUv(
@@ -133,10 +136,10 @@ void RenderProceduralMenuBackground(s32 red, s32 green, s32 blue, s32 opacity) {
                 1,
             (s32)(background->textureCoordinateScale * (f32)PROCEDURAL_MENU_TEXTURE_HEIGHT)
                 << PROCEDURAL_MENU_UV_SHIFT,
-            tint,
+            PROCEDURAL_MENU_TINT(red, green, blue),
             PROCEDURAL_MENU_BLACK_CORNER,
-            tint,
-            tint,
+            PROCEDURAL_MENU_TINT(red, green, blue),
+            PROCEDURAL_MENU_TINT(red, green, blue),
             0);
         QueueMenuTexturedQuadWithUv(
             &g_pGraphicsCommandWriteCursor,
@@ -156,9 +159,9 @@ void RenderProceduralMenuBackground(s32 red, s32 green, s32 blue, s32 opacity) {
             (s32)(background->textureCoordinateScale * (f32)PROCEDURAL_MENU_TEXTURE_HEIGHT)
                 << PROCEDURAL_MENU_UV_SHIFT,
             PROCEDURAL_MENU_BLACK_CORNER,
-            tint,
-            tint,
-            tint,
+            PROCEDURAL_MENU_TINT(red, green, blue),
+            PROCEDURAL_MENU_TINT(red, green, blue),
+            PROCEDURAL_MENU_TINT(red, green, blue),
             1);
     }
     FlushMenuQuadBatch(&g_pGraphicsCommandWriteCursor);
