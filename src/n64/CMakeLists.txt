@@ -564,6 +564,7 @@ xg1_add_sn64_sources(xg1_n64
   animationbound.c
   lensflareghost.c
   scatterprepare.c
+  pakwrite.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

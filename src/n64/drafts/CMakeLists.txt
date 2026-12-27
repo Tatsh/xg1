@@ -142,7 +142,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   pakread.c
   pakfilerow.c
   pakfilemanagerrender.c
-  pakwrite.c
   scatteredtile.c
   animationcamera.c
   animationmodel.c

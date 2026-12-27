@@ -1,4 +1,4 @@
-#include "n64/drafts/pakwrite.h"
+#include "n64/pakwrite.h"
 
 #include "common/checksum.h"
 #include "common/memfill.h"
@@ -48,11 +48,11 @@ void WriteChecksummedControllerPakSave(MenuControllerInput *inputs,
     }
     *checksumWord = checksum;
 retry:
-    g_adControllerPakIoState.operationSucceeded = 1;
+    g_adControllerPakDirectoryRuntime.operations.operationSucceeded = 1;
     if (g_anControllerAccessoryTypes[port] != CONTROLLER_PAK_READY) {
         InitializeControllerPakPortWithRecovery(inputs, port, PAK_RECOVERY_REQUIRE_STORAGE);
         if (g_anControllerAccessoryTypes[port] != CONTROLLER_PAK_READY) {
-            g_adControllerPakIoState.operationSucceeded = 0;
+            g_adControllerPakDirectoryRuntime.operations.operationSucceeded = 0;
         }
     }
     if (!g_adControllerPakIoState.operationSucceeded) {

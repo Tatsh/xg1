@@ -2,9 +2,9 @@
 
 #include "common/libultra/include/memory.h"
 #include "common/memory.h"
-#include "n64/drafts/pakwrite.h"
 #include "n64/libultra/include/pfsdeletefile.h"
 #include "n64/paklist.h"
+#include "n64/pakwrite.h"
 
 s32 VerifyControllerPakFileReadWrite(s32 port) {
     u8 original[PAK_VERIFY_TRANSFER_BYTES];

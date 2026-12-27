@@ -1,9 +1,9 @@
 #ifndef XG1_N64_PAKPORT_H
 #define XG1_N64_PAKPORT_H
 
-#include "n64/drafts/pakwrite.h"
 #include "n64/libultra/include/pfsidentify.h"
 #include "n64/pakverify.h"
+#include "n64/pakwrite.h"
 
 /** Contiguous eighty-byte rumble state, with one four-port array per effect parameter. */
 typedef struct {

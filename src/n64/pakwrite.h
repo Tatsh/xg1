@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_PAKWRITE_H
-#define XG1_N64_DRAFTS_PAKWRITE_H
+#ifndef XG1_N64_PAKWRITE_H
+#define XG1_N64_PAKWRITE_H
 
 #include "n64/drafts/pakdispatcher.h"
 #include "n64/libultra/include/pfsallocatefile.h"

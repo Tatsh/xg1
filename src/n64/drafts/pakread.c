@@ -2,8 +2,8 @@
 
 #include "common/checksum.h"
 #include "common/memfill.h"
-#include "n64/drafts/pakwrite.h"
 #include "n64/paklist.h"
+#include "n64/pakwrite.h"
 #include "n64/resource.h"
 
 void LoadChecksummedControllerPakSave(MenuControllerInput *inputs,
