@@ -189,11 +189,6 @@
     "function": "ConvertHeatIntensityToRenderTextures",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/lensflareload.c": {
-    "address": "0x800fefb8",
-    "function": "LoadSceneLensFlareSource",
-    "rodata_address": "0x8009f010"
-  },
   "src/n64/drafts/lensflareproject.c": {
     "address": "0x800ff1c4",
     "function": "ProjectLensFlareSourceForView",

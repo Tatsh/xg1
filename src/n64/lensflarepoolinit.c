@@ -1,4 +1,4 @@
-#include "n64/drafts/lensflareload.h"
+#include "n64/lensflareload.h"
 #include "n64/sceneallocation.h"
 #include "n64/scenehooks.h"
 #include "n64/sceneobjectload.h"

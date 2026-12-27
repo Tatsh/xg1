@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_LENSFLARELOAD_H
-#define XG1_N64_DRAFTS_LENSFLARELOAD_H
+#ifndef XG1_N64_LENSFLARELOAD_H
+#define XG1_N64_LENSFLARELOAD_H
 
 #include "n64/drafts/lensflarerender.h"
 

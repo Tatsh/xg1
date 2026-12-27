@@ -87,7 +87,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     textentrycharacter.c
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(lensflareload.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns;-fno-cse-follow-jumps")
   set_source_files_properties(playlistsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
   set_source_files_properties(postraceresults.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(preparedtext.c PROPERTIES COMPILE_OPTIONS "-fno-rerun-cse-after-loop")
@@ -168,7 +167,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   levelresources.c
   lensflarerender.c
   lensflareproject.c
-  lensflareload.c
   scenebillboardload.c
   lzhufdecode.c
   lzhufbyte.c

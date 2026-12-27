@@ -1,4 +1,4 @@
-#include "n64/drafts/lensflareload.h"
+#include "n64/lensflareload.h"
 
 #include "n64/drafts/lensflareproject.h"
 #include "n64/drafts/racerphysics.h"
@@ -7,12 +7,16 @@
 enum { LENS_FLARE_CREATE_PLAYER_LIMIT = 2, LENS_FLARE_POOL_ACTIVE = 1, LENS_FLARE_SCENE_FLAGS = 8 };
 
 s32 LoadSceneLensFlareSource(const void *recordData,
-                             s32 kind,
-                             ReusableLensFlarePoolPrefix *pool,
-                             s32 slot) {
+                             s32 kindArg,
+                             ReusableLensFlarePoolPrefix *poolArg,
+                             s32 slotArg) {
     LensFlareSource *source;
-    const LensFlarePlacementRecord *record = recordData;
-    const u8 *color;
+    LensFlarePlacementRecord *record = (LensFlarePlacementRecord *)recordData;
+    ReusableLensFlarePoolPrefix *pool = poolArg;
+    s32 slot = slotArg;
+    s32 kind = kindArg;
+    u8 *color;
+    f32 up;
     u32 flags;
     s32 index;
 
@@ -24,6 +28,7 @@ s32 LoadSceneLensFlareSource(const void *recordData,
     if (!source) {
         return sizeof(*record);
     }
+    up = 1.0f;
     flags = source->renderable.flags;
     source->renderable.scene.update = UpdateSceneLensFlareSource;
     source->renderable.scene.render = (SceneObjectRender *)ProjectLensFlareSourceForView;
@@ -46,7 +51,7 @@ s32 LoadSceneLensFlareSource(const void *recordData,
         source->views[index].projectedVisible = 0;
         source->views[index].occluded = 0;
         source->views[index].up[0] = 0;
-        source->views[index].up[1] = 1.0f;
+        source->views[index].up[1] = up;
         source->views[index].up[2] = 0;
     }
     g_adLensFlareSources[g_nLensFlareSourceCount++] = source;

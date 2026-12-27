@@ -1,5 +1,5 @@
-#include "n64/drafts/lensflareload.h"
 #include "n64/lensflare.h"
+#include "n64/lensflareload.h"
 
 enum { LENS_FLARE_INVALID_POSITION_INDEX = -1 };
 

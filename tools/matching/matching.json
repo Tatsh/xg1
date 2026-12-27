@@ -613,6 +613,9 @@
   "src/n64/lensflareghost.c": {
     "RenderLensFlareGhostSprite": "0x800ff45c"
   },
+  "src/n64/lensflareload.c": {
+    "LoadSceneLensFlareSource": "0x800fefb8"
+  },
   "src/n64/lensflareocclusion.c": {
     "UpdateLensFlareOcclusionFromDepthBuffer": "0x80100560"
   },

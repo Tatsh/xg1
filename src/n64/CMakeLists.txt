@@ -208,6 +208,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(rotatingbeamupdate.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
+  set_source_files_properties(lensflareload.c PROPERTIES
+    COMPILE_OPTIONS "-fno-schedule-insns;-fno-cse-follow-jumps")
 endif()
 
 xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c)
@@ -589,6 +591,7 @@ xg1_add_sn64_sources(xg1_n64
   projectileformation.c
   audioframetask.c
   racerrankings.c
+  lensflareload.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

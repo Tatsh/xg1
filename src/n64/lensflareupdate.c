@@ -1,4 +1,4 @@
-#include "n64/drafts/lensflareload.h"
+#include "n64/lensflareload.h"
 #include "n64/spatialsound.h"
 
 enum { LENS_FLARE_VISIBILITY_STEP = 16, LENS_FLARE_VISIBILITY_MAXIMUM = 255 };

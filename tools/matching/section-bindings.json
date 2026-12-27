@@ -197,6 +197,12 @@
       "size": 44
     }
   },
+  "src/n64/lensflareload.c": {
+    ".rdata": {
+      "address": "0x8009f010",
+      "size": 4
+    }
+  },
   "src/n64/lensflareocclusion.c": {
     ".rdata": {
       "address": "0x8009f0e8",
