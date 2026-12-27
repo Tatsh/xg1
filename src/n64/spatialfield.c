@@ -1,4 +1,4 @@
-#include "n64/drafts/spatialfield.h"
+#include "n64/spatialfield.h"
 
 #include "common/vector.h"
 #include "n64/drafts/levelresources.h"
@@ -32,8 +32,9 @@ void SampleTrackSpatialVectorField(TrackVectorFieldSample *sample, f32 x, f32 y,
                     index = TRACK_VECTOR_FIELD_FIRST_INDEX;
                 }
                 boundary = g_pLevelRuntime->dataRoot->vectorFields[index].boundary;
-                skip = 0;
-                if (boundary) {
+                if (boundary == 0) {
+                    skip = 0;
+                } else {
                     boundaryDelta[0] = x - boundary->origin[0];
                     boundaryDelta[1] = y - boundary->origin[1];
                     boundaryDelta[2] = z - boundary->origin[2];
@@ -58,7 +59,6 @@ void SampleTrackSpatialVectorField(TrackVectorFieldSample *sample, f32 x, f32 y,
         }
     } else {
         index = sample->index;
-        secondDistance = firstDistance;
         while (firstDistance < 0.0f) {
             secondDistance = firstDistance;
             second = first;
@@ -68,8 +68,9 @@ void SampleTrackSpatialVectorField(TrackVectorFieldSample *sample, f32 x, f32 y,
                     index = g_pLevelRuntime->dataRoot->vectorFieldLastIndex;
                 }
                 boundary = g_pLevelRuntime->dataRoot->vectorFields[index].boundary;
-                skip = 0;
-                if (boundary) {
+                if (boundary == 0) {
+                    skip = 0;
+                } else {
                     boundaryDelta[0] = x - boundary->origin[0];
                     boundaryDelta[1] = y - boundary->origin[1];
                     boundaryDelta[2] = z - boundary->origin[2];
@@ -95,9 +96,10 @@ void SampleTrackSpatialVectorField(TrackVectorFieldSample *sample, f32 x, f32 y,
         }
     }
     difference = firstDistance - secondDistance;
-    fraction = 0.0f;
     if (difference != 0.0f) {
         fraction = firstDistance / difference;
+    } else {
+        fraction = 0.0f;
     }
     if (first->magnitude == 0.0f) {
         firstVector[0] = first->vector[0];
@@ -125,7 +127,7 @@ void SampleTrackSpatialVectorField(TrackVectorFieldSample *sample, f32 x, f32 y,
         secondVector[1] *= second->magnitude;
         secondVector[2] *= second->magnitude;
     }
-    sample->vector[0] = firstVector[0] + (secondVector[0] - firstVector[0]) * fraction;
-    sample->vector[1] = firstVector[1] + (secondVector[1] - firstVector[1]) * fraction;
-    sample->vector[2] = firstVector[2] + (secondVector[2] - firstVector[2]) * fraction;
+    sample->vector[0] = (secondVector[0] - firstVector[0]) * fraction + firstVector[0];
+    sample->vector[1] = (secondVector[1] - firstVector[1]) * fraction + firstVector[1];
+    sample->vector[2] = (secondVector[2] - firstVector[2]) * fraction + firstVector[2];
 }

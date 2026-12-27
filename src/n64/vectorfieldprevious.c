@@ -1,6 +1,6 @@
 #include "common/vector.h"
 #include "n64/drafts/levelresources.h"
-#include "n64/drafts/spatialfield.h"
+#include "n64/spatialfield.h"
 
 s32 FindPreviousTrackVectorFieldBoundary(f32 x, f32 y, f32 z, s32 currentIndex) {
     f32 delta[3];

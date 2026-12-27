@@ -193,7 +193,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   segmentcollision.c
   segmentgrid.c
   scorepickupupdate.c
-  spatialfield.c
   swayproprender.c
   sweptcollision.c
   styledtext.c

@@ -2,8 +2,8 @@
 #define XG1_LEVELRESOURCES_H
 
 #include "levelgeometry.h"
-#include "n64/drafts/spatialfield.h"
 #include "n64/lighting.h"
+#include "n64/spatialfield.h"
 #include "pointlighttypes.h"
 #include "raceviewport.h"
 

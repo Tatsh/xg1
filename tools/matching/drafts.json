@@ -471,11 +471,6 @@
     "function": "UpdateSoundEffectSlots",
     "rodata_address": "0x8004bd28"
   },
-  "src/n64/drafts/spatialfield.c": {
-    "address": "0x800a28b4",
-    "function": "SampleTrackSpatialVectorField",
-    "rodata_address": "0x8009bb38"
-  },
   "src/n64/drafts/speedsiphon.c": {
     "address": "0x800fd950",
     "function": "UpdateRacerSpeedSiphonBeam",

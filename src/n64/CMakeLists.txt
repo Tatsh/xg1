@@ -461,6 +461,7 @@ xg1_add_sn64_sources(xg1_n64
   pathframe.c
   pathclassify.c
   pathweightcompare.c
+  spatialfield.c
   vectorfieldnext.c
   vectorfieldprevious.c
   rosterentry.c

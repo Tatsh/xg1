@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_SPATIALFIELD_H
-#define XG1_N64_DRAFTS_SPATIALFIELD_H
+#ifndef XG1_N64_SPATIALFIELD_H
+#define XG1_N64_SPATIALFIELD_H
 
 #include "common/libultra/include/ultratypes.h"
 

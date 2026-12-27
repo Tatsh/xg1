@@ -2342,6 +2342,9 @@
     "SetSoundEffectUserData": "0x80059770",
     "StopSoundEffectRequest": "0x800597e8"
   },
+  "src/n64/spatialfield.c": {
+    "SampleTrackSpatialVectorField": "0x800a28b4"
+  },
   "src/n64/spatialsound.c": {
     "CalculateSpatialSoundParameters": "0x8005a038"
   },
