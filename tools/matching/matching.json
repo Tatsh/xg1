@@ -305,6 +305,9 @@
   "src/n64/bracketbackground.c": {
     "RenderTournamentBracketBackgroundModel": "0x800f42e4"
   },
+  "src/n64/bracketmatch.c": {
+    "DrawTournamentBracketMatchBox": "0x800f37a0"
+  },
   "src/n64/bracketscreen.c": {
     "RenderTournamentBracketScreen": "0x800f40c4"
   },

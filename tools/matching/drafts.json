@@ -59,11 +59,6 @@
     "function": "DrawBottomRightDiagonalScreenWipe",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/bracketmatch.c": {
-    "address": "0x800f37a0",
-    "function": "DrawTournamentBracketMatchBox",
-    "rodata_address": "0x8009e9e0"
-  },
   "src/n64/drafts/bracketsubtree.c": {
     "address": "0x800f3c80",
     "function": "DrawTournamentBracketSubtree",

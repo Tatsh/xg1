@@ -1,4 +1,4 @@
-#include "n64/drafts/bracketmatch.h"
+#include "n64/bracketmatch.h"
 
 void DrawTournamentBracketMatchBox(s32 x,
                                    s32 y,
@@ -10,21 +10,22 @@ void DrawTournamentBracketMatchBox(s32 x,
                                    s32 rightMatch,
                                    s32 rightCount,
                                    s32 *rightEntrants) {
+    s32 width;
     s32 height;
     s32 borderHeight;
-    s32 borderWidth;
-    s32 top;
     s32 textAlpha;
     s32 fillAlpha;
     u32 leftColor;
     u32 rightColor;
+    s32 borderWidth;
     u32 lightBorder;
     u32 darkBorder;
 
     height = depth * BRACKET_MATCH_DEPTH_HEIGHT + BRACKET_MATCH_HEIGHT;
-    borderWidth = BRACKET_MATCH_WIDTH;
+    width = BRACKET_MATCH_WIDTH;
+    borderWidth = width;
     borderHeight = height;
-    top = y - depth * BRACKET_MATCH_DEPTH_Y;
+    y -= depth * BRACKET_MATCH_DEPTH_Y;
     if (match < g_sLiveGameSave.tournamentStageIndex) {
         leftColor = BRACKET_MATCH_ELIMINATED_COLOR |
                     -(match < g_sLiveGameSave.customRacers[*leftEntrants].identity.points);
@@ -39,9 +40,9 @@ void DrawTournamentBracketMatchBox(s32 x,
             (f64)sinf((f32)((f64)(f32)g_nMenuWorkerFrameCounter * g_dBracketMatchPulseRate)) *
                 g_dBracketMatchPulseAmplitude +
             g_dBracketMatchPulseBias;
-        leftColor = BRACKET_MATCH_CURRENT_TEXT_COLOR;
         rightColor = BRACKET_MATCH_CURRENT_TEXT_COLOR;
-        borderWidth = BRACKET_MATCH_WIDTH + BRACKET_MATCH_BORDER_WIDTH;
+        leftColor = BRACKET_MATCH_CURRENT_TEXT_COLOR;
+        borderWidth = width + BRACKET_MATCH_BORDER_WIDTH;
         borderHeight = height + BRACKET_MATCH_BORDER_WIDTH;
         fillAlpha = BRACKET_MATCH_CURRENT_FILL_ALPHA;
         lightBorder =
@@ -61,8 +62,8 @@ void DrawTournamentBracketMatchBox(s32 x,
     if (fillAlpha) {
         QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                                 (s16)x,
-                                (s16)top,
-                                BRACKET_MATCH_WIDTH,
+                                (s16)y,
+                                width,
                                 (s16)height,
                                 0,
                                 0,
@@ -74,7 +75,7 @@ void DrawTournamentBracketMatchBox(s32 x,
     }
     QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                             (s16)(x - BRACKET_MATCH_BORDER_WIDTH),
-                            (s16)(top - BRACKET_MATCH_BORDER_WIDTH),
+                            (s16)(y - BRACKET_MATCH_BORDER_WIDTH),
                             BRACKET_MATCH_BORDER_WIDTH,
                             (s16)(borderHeight + BRACKET_MATCH_BORDER_WIDTH),
                             0,
@@ -86,7 +87,7 @@ void DrawTournamentBracketMatchBox(s32 x,
                             lightBorder);
     QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                             (s16)x,
-                            (s16)(top - BRACKET_MATCH_BORDER_WIDTH),
+                            (s16)(y - BRACKET_MATCH_BORDER_WIDTH),
                             borderWidth,
                             BRACKET_MATCH_BORDER_WIDTH,
                             0,
@@ -97,8 +98,8 @@ void DrawTournamentBracketMatchBox(s32 x,
                             lightBorder,
                             lightBorder);
     QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
-                            (s16)(x + BRACKET_MATCH_WIDTH),
-                            (s16)top,
+                            (s16)(x + width),
+                            (s16)y,
                             BRACKET_MATCH_BORDER_WIDTH,
                             (s16)height,
                             0,
@@ -110,8 +111,8 @@ void DrawTournamentBracketMatchBox(s32 x,
                             darkBorder);
     QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                             (s16)x,
-                            (s16)(top + height),
-                            BRACKET_MATCH_WIDTH + BRACKET_MATCH_BORDER_WIDTH,
+                            (s16)(y + height),
+                            width + BRACKET_MATCH_BORDER_WIDTH,
                             BRACKET_MATCH_BORDER_WIDTH,
                             0,
                             0,
@@ -129,9 +130,9 @@ void DrawTournamentBracketMatchBox(s32 x,
                               leftColor,
                               textAlpha,
                               x,
-                              top + height * BRACKET_MATCH_TEXT_Y_NUMERATOR /
-                                        BRACKET_MATCH_TEXT_Y_DENOMINATOR,
-                              BRACKET_MATCH_WIDTH,
+                              y + height * BRACKET_MATCH_TEXT_Y_NUMERATOR /
+                                      BRACKET_MATCH_TEXT_Y_DENOMINATOR,
+                              width,
                               height,
                               leftCount == BRACKET_MATCH_SINGLE_ENTRANT ?
                                   g_sLiveGameSave.customRacers[*leftEntrants].identity.name :

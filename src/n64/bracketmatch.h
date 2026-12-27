@@ -1,12 +1,12 @@
-#ifndef XG1_N64_DRAFTS_BRACKETMATCH_H
-#define XG1_N64_DRAFTS_BRACKETMATCH_H
+#ifndef XG1_N64_BRACKETMATCH_H
+#define XG1_N64_BRACKETMATCH_H
 
-#include "font.h"
-#include "gamesavestate.h"
-#include "graphicsmemory.h"
-#include "math.h"
-#include "menuquad.h"
-#include "postraceresults.h"
+#include "common/libultra/include/math.h"
+#include "n64/drafts/postraceresults.h"
+#include "n64/font.h"
+#include "n64/gamesavestate.h"
+#include "n64/graphicsmemory.h"
+#include "n64/menuquad.h"
 
 /** Match-box dimensions, state opacity, and text layout parameters. */
 enum {

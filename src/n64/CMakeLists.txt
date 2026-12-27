@@ -337,6 +337,7 @@ xg1_add_sn64_sources(xg1_n64
   trackpathprobeinit.c
   beamemitterrender.c
   bracketbackground.c
+  bracketmatch.c
   bracketscreen.c
   tournamentbranch.c
   racerdetach.c
