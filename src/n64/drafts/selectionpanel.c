@@ -34,7 +34,7 @@ s32 HandleVehicleSelectionPreviewSound(s32 event,
     s32 phase;
     s32 longPulse;
     s32 shortPulse;
-    s32 difference;
+    s32 *currentVolume;
 
     switch (event) {
     case SOUND_EFFECT_CALLBACK_START:
@@ -54,35 +54,36 @@ s32 HandleVehicleSelectionPreviewSound(s32 event,
                                            PREVIEW_SOUND_PAN_MAXIMUM);
             volume = 0;
             if (panel->state != SELECT_PANEL_READY && !panel->controlsOpen) {
-                phase = panel->previewTicks % PREVIEW_SOUND_LONG_PERIOD;
+                phase = panel->previewTicks;
+                phase %= PREVIEW_SOUND_LONG_PERIOD;
                 if (phase - PREVIEW_SOUND_LONG_PEAK >= 0) {
                     longPulse = (PREVIEW_SOUND_LONG_PERIOD - phase) * PREVIEW_SOUND_LONG_GAIN;
                 } else {
                     longPulse = phase * PREVIEW_SOUND_LONG_GAIN;
                 }
-                phase = panel->previewTicks % PREVIEW_SOUND_SHORT_PERIOD;
+                phase = panel->previewTicks;
+                phase %= PREVIEW_SOUND_SHORT_PERIOD;
                 if (phase - PREVIEW_SOUND_SHORT_PEAK >= 0) {
-                    shortPulse =
-                        (PREVIEW_SOUND_SHORT_REFLECTION - phase) * PREVIEW_SOUND_SHORT_GAIN;
+                    shortPulse = (PREVIEW_SOUND_SHORT_REFLECTION - phase) *
+                                 PREVIEW_SOUND_SHORT_GAIN * PREVIEW_SOUND_SHORT_MULTIPLIER;
                 } else {
-                    shortPulse = phase * PREVIEW_SOUND_SHORT_GAIN;
+                    shortPulse = phase * PREVIEW_SOUND_SHORT_GAIN * PREVIEW_SOUND_SHORT_MULTIPLIER;
                 }
-                shortPulse *= PREVIEW_SOUND_SHORT_MULTIPLIER;
-                volume = longPulse <= shortPulse ? shortPulse : longPulse;
+                volume = longPulse;
+                if (volume < shortPulse) {
+                    volume = shortPulse;
+                }
                 volume = volume * panel->previewOpacity / PREVIEW_SOUND_OPACITY_DIVISOR;
             }
-            if (slot->volumeFixed16 < volume) {
-                difference = volume - slot->volumeFixed16;
-                if (difference >= PREVIEW_SOUND_VOLUME_STEP) {
-                    difference = PREVIEW_SOUND_VOLUME_STEP;
-                }
-                slot->volumeFixed16 += difference;
+            currentVolume = &slot->volumeFixed16;
+            if (*currentVolume < volume) {
+                *currentVolume = (volume - *currentVolume) < PREVIEW_SOUND_VOLUME_STEP ?
+                                     *currentVolume + (volume - *currentVolume) :
+                                     *currentVolume + PREVIEW_SOUND_VOLUME_STEP;
             } else {
-                difference = slot->volumeFixed16 - volume;
-                if (difference >= PREVIEW_SOUND_VOLUME_STEP) {
-                    difference = PREVIEW_SOUND_VOLUME_STEP;
-                }
-                slot->volumeFixed16 -= difference;
+                *currentVolume = (*currentVolume - volume) < PREVIEW_SOUND_VOLUME_STEP ?
+                                     *currentVolume - (*currentVolume - volume) :
+                                     *currentVolume - PREVIEW_SOUND_VOLUME_STEP;
             }
         } else {
             slot->volumeFixed16 = slot->volumeFixed16 < PREVIEW_SOUND_VOLUME_STEP ?
