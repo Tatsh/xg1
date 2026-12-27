@@ -463,6 +463,7 @@ xg1_add_sn64_sources(xg1_n64
   ambientcolor.c
   raceentrantroster.c
   animationframeseek.c
+  fadeoverlay.c
   fading_racer_notification.c
   animationstateinit.c
   monitorstreamread.c

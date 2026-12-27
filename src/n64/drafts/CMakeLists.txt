@@ -96,7 +96,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(audiosnapshot.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(beamemittercreate.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
-  set_source_files_properties(fadeoverlay.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns2")
   set_source_files_properties(lensflareload.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns;-fno-cse-follow-jumps")
   set_source_files_properties(playlistsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
   set_source_files_properties(postraceresults.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -138,7 +137,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   screenshot.c
   menunavigation.c
   menutransitionbegin.c
-  fadeoverlay.c
   topleftwipe.c
   selectionstats.c
   pathprobeahead.c

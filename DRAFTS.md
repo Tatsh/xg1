@@ -54,7 +54,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawDiagonalRotatingBarWipe](src/n64/drafts/diagonalbarwipe.c)                    | `0x8005fba8` | 90.69%              | 1648           | 1636           | No          |
 | [DeserializeDriverSaveRecord](src/n64/drafts/driversaveread.c)                     | `0x80067318` | 100.00%             | 1016           | 1016           | Yes         |
 | [SerializeDriverSaveRecord](src/n64/drafts/driversavewrite.c)                      | `0x800666b4` | 91.53%              | 1056           | 1056           | No          |
-| [RenderMenuScreenFadeOverlay](src/n64/drafts/fadeoverlay.c)                        | `0x8005f528` | 91.53%              | 404            | 400            | No          |
 | [BuildFixedOrientationFromDirectionAndUp](src/n64/drafts/fixedorientation.c)       | `0x80055be8` | 86.94%              | 1236           | 1300           | No          |
 | [UpdateRacerFollowCamera](src/n64/drafts/followcamera.c)                           | `0x800a2e38` | 96.82%              | 8956           | 8960           | No          |
 | [LookupFontGlyph](src/n64/drafts/fontlookup.c)                                     | `0x80061d04` | 92.10%              | 808            | 804            | No          |

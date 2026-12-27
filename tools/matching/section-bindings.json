@@ -137,6 +137,12 @@
       "size": 44
     }
   },
+  "src/n64/fadeoverlay.c": {
+    ".rdata": {
+      "address": "0x8004bf90",
+      "size": 28
+    }
+  },
   "src/n64/fading_racer_notification.c": {
     ".rdata": {
       "address": "0x8009caa0",
