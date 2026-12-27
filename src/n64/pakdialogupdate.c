@@ -1,8 +1,8 @@
 #include "n64/controllerpak.h"
 #include "n64/drafts/menufade.h"
-#include "n64/drafts/pakdispatcher.h"
 #include "n64/menu.h"
 #include "n64/pakdialogrender.h"
+#include "n64/pakdispatcher.h"
 #include "n64/paklist.h"
 #include "n64/pakscan.h"
 

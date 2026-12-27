@@ -1782,6 +1782,9 @@
   "src/n64/pakdialogupdate.c": {
     "UpdateControllerPakDialogScreen": "0x80073c00"
   },
+  "src/n64/pakdispatcher.c": {
+    "ProcessControllerPakOperations": "0x80070b48"
+  },
   "src/n64/pakerror.c": {
     "HandleControllerPakOperationError": "0x80072884"
   },

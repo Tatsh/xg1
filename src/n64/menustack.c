@@ -1,7 +1,7 @@
 #include "n64/menustack.h"
 
-#include "n64/drafts/pakdispatcher.h"
 #include "n64/menuinput.h"
+#include "n64/pakdispatcher.h"
 
 s32 UpdateMenuScreenStack(void) {
     u32 i;

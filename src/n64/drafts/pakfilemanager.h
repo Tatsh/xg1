@@ -1,7 +1,7 @@
 #ifndef XG1_N64_DRAFTS_PAKFILEMANAGER_H
 #define XG1_N64_DRAFTS_PAKFILEMANAGER_H
 
-#include "n64/drafts/pakdispatcher.h"
+#include "n64/pakdispatcher.h"
 
 /** Directory rows, action entries, request initialization, and fade controls. */
 enum {
@@ -16,14 +16,6 @@ enum {
     PAK_FILE_MANAGER_SOUND_VOLUME = 0xa000, /*!< Exit sound volume in unsigned 16.16 units. */
     PAK_FILE_MANAGER_SOUND_PAN = 64         /*!< Centred pan for the exit sound. */
 };
-
-/**
- * Existing complete request-stack region, including its shared index and session fields.
- * The two unfinished words in each request remain explicitly unresolved in its shared type.
- * This aliases the existing request-array symbol at the same address.
- * @ghidraAddress USA: 0x8016ec28
- */
-extern ControllerPakOperationState g_adControllerPakOperationState;
 
 /** Frontend descriptor that opens and runs the nested Controller Pak file manager.
  * @ghidraAddress USA: 0x800976a4

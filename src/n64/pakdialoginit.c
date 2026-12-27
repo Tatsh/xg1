@@ -1,6 +1,6 @@
 #include "n64/controllerpak.h"
-#include "n64/drafts/pakdispatcher.h"
 #include "n64/pakdialogrender.h"
+#include "n64/pakdispatcher.h"
 #include "n64/resource.h"
 
 enum {

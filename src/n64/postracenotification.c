@@ -1,6 +1,6 @@
-#include "n64/drafts/pakdispatcher.h"
 #include "n64/drafts/postraceresults.h"
 #include "n64/drafts/resultsinit.h"
+#include "n64/pakdispatcher.h"
 #include "n64/raceresults.h"
 
 void CompletePostRaceResultsNotification(void) {

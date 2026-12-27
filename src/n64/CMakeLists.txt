@@ -366,6 +366,7 @@ xg1_add_sn64_sources(xg1_n64
   lzssresourceload.c
   lzssstreambyte.c
   pakscan.c
+  pakdispatcher.c
   pakpoll.c
   layeredimage.c
   resultsborder.c

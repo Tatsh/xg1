@@ -239,11 +239,6 @@
     "function": "DrawOffscreenOpponentMarkers",
     "rodata_address": "0x8009ca28"
   },
-  "src/n64/drafts/pakdispatcher.c": {
-    "address": "0x80070b48",
-    "function": "ProcessControllerPakOperations",
-    "rodata_address": "0x8004c6c8"
-  },
   "src/n64/drafts/pakfilemanagerrender.c": {
     "address": "0x80074608",
     "function": "RenderControllerPakFileManagerScreen",

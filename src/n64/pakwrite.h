@@ -1,11 +1,11 @@
 #ifndef XG1_N64_PAKWRITE_H
 #define XG1_N64_PAKWRITE_H
 
-#include "n64/drafts/pakdispatcher.h"
 #include "n64/libultra/include/pfsallocatefile.h"
 #include "n64/libultra/include/pfsfilestate.h"
 #include "n64/libultra/include/pfsreadwritefile.h"
 #include "n64/nestedpakdialog.h"
+#include "n64/pakdispatcher.h"
 
 /** Save-file framing and the localized failure dialog. */
 enum {

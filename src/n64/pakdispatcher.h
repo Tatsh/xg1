@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_PAKDISPATCHER_H
-#define XG1_N64_DRAFTS_PAKDISPATCHER_H
+#ifndef XG1_N64_PAKDISPATCHER_H
+#define XG1_N64_PAKDISPATCHER_H
 
 #include "n64/controllerpak.h"
 #include "n64/drafts/rumbleupdate.h"
@@ -78,6 +78,8 @@ typedef struct {
     void *previousFocus; /*!< Frontend descriptor restored when the operation layer closes. */
 } ControllerPakOperationState;
 
+/** Shared request stack and session fields. @ghidraAddress USA: 0x8016ec28 */
+extern ControllerPakOperationState g_adControllerPakOperationState;
 /** Request stack and session state. @ghidraAddress USA: 0x8016ec28 */
 extern ControllerPakOperation g_adControllerPakOperations[PAK_OPERATION_STACK_CAPACITY];
 /** Current request stack index, or minus one when idle. @ghidraAddress USA: 0x8016ed30 */

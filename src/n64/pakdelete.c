@@ -1,8 +1,8 @@
 #include "n64/pakdelete.h"
 
 #include "n64/controllerpak.h"
-#include "n64/drafts/pakdispatcher.h"
 #include "n64/libultra/include/pfsdeletefile.h"
+#include "n64/pakdispatcher.h"
 #include "n64/pakfilerow.h"
 #include "n64/paklist.h"
 
