@@ -112,7 +112,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   heattextureconvert.c
   racer_start_load.c
   audioframetask.c
-  audiodmacache.c
   racerrankings.c
   romdmabuffered.c
   trackpickupspawn.c

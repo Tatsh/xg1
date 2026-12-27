@@ -28,7 +28,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [CreateAreaExplosionWithDebris](src/n64/drafts/areaexplosioncreate.c)              | `0x800b6a90` | 95.12%              | 856            | 848            | No          |
 | [UpdateAreaExplosionWithDebris](src/n64/drafts/areaexplosionupdate.c)              | `0x800b6de8` | 87.65%              | 1304           | 1292           | No          |
 | [RenderAnimatedMenuArtworkPanel](src/n64/drafts/artworkpanel.c)                    | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
-| [GetCachedAudioSampleDmaAddress](src/n64/drafts/audiodmacache.c)                   | `0x800585b8` | 91.82%              | 384            | 380            | No          |
 | [BuildNextAudioFrameTask](src/n64/drafts/audioframetask.c)                         | `0x80058f58` | 92.24%              | 536            | 528            | No          |
 | [CreateBallisticRacerProjectile](src/n64/drafts/ballisticcreate.c)                 | `0x800d1c48` | 88.50%              | 1080           | 1068           | No          |
 | [RenderBallisticRacerProjectile](src/n64/drafts/ballisticrender.c)                 | `0x800d25ec` | 95.78%              | 1436           | 1436           | No          |

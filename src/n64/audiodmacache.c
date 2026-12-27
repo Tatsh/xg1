@@ -8,29 +8,34 @@ s32 GetCachedAudioSampleDmaAddress(s32 romAddress, s32 byteCount, void *state) {
     AudioDmaCacheBlock *block;
     AudioDmaCacheBlock *insertion;
     AudioDmaCacheBlock *head;
+    AudioDmaCacheBlock **freeList;
     OSIoMesg *message;
     u8 *data;
     s32 endAddress;
     s32 offset;
-    s32 requestIndex;
+    s32 *outstanding;
 
     block = g_pActiveAudioDmaBlocks;
     insertion = 0;
     endAddress = (s32)((u32)romAddress + (u32)byteCount);
     while (block) {
+        s32 blockEnd = (s32)(block->romStart + AUDIO_SAMPLE_DMA_BLOCK_BYTES);
+
         if (romAddress < (s32)block->romStart) {
             break;
         }
         insertion = block;
-        if ((s32)(block->romStart + AUDIO_SAMPLE_DMA_BLOCK_BYTES) >= endAddress) {
+        if (blockEnd >= endAddress) {
             block->lastUsedFrame = g_dwAudioDmaFrameCounter;
-            return osVirtualToPhysical(block->data + romAddress - (s32)block->romStart);
+            data = (u8 *)((unsigned long)block->data + (u32)romAddress - block->romStart);
+            return osVirtualToPhysical(data);
         }
         block = (AudioDmaCacheBlock *)block->node.next;
     }
 
-    block = g_pFreeAudioDmaBlocks;
-    g_pFreeAudioDmaBlocks = (AudioDmaCacheBlock *)block->node.next;
+    freeList = &g_pFreeAudioDmaBlocks;
+    block = *freeList;
+    *freeList = (AudioDmaCacheBlock *)block->node.next;
     alUnlink(&block->node);
     if (insertion) {
         alLink(&block->node, &insertion->node);
@@ -54,9 +59,8 @@ s32 GetCachedAudioSampleDmaAddress(s32 romAddress, s32 byteCount, void *state) {
     block->romStart = romAddress;
     block->lastUsedFrame = g_dwAudioDmaFrameCounter;
     data = block->data;
-    requestIndex = g_nOutstandingAudioSampleDmaCount;
-    message = &g_adAudioSampleDmaMessages[requestIndex];
-    g_nOutstandingAudioSampleDmaCount = requestIndex + 1;
+    outstanding = &g_nOutstandingAudioSampleDmaCount;
+    message = &g_adAudioSampleDmaMessages[(*outstanding)++];
     osPiStartDma(message,
                  OS_MESG_PRI_NORMAL,
                  OS_READ,

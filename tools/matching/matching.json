@@ -252,6 +252,9 @@
   "src/n64/assetpointerrelocate.c": {
     "RelocatePackedAssetPointers": "0x8004d7a4"
   },
+  "src/n64/audiodmacache.c": {
+    "GetCachedAudioSampleDmaAddress": "0x800585b8"
+  },
   "src/n64/audiodmacacheinit.c": {
     "InitializeAudioSampleDmaCache": "0x80058738"
   },
