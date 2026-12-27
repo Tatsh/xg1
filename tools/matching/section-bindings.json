@@ -575,6 +575,12 @@
       "size": 28
     }
   },
+  "src/n64/turnindicator.c": {
+    ".rdata": {
+      "address": "0x8009c908",
+      "size": 24
+    }
+  },
   "src/n64/vehicleselectionpanelinit.c": {
     ".rdata": {
       "address": "0x8009e318",

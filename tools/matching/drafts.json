@@ -782,11 +782,6 @@
     "function": "UpdateTrackTripwireTrap",
     "rodata_address": "0x8009dc80"
   },
-  "src/n64/drafts/turnindicator.c": {
-    "address": "0x800bad60",
-    "function": "DrawTrackTurnDirectionIndicator",
-    "rodata_address": "0x8009c908"
-  },
   "src/n64/drafts/twosidedcollision.c": {
     "address": "0x800b090c",
     "function": "TestTwoSidedTrackTriangleCrossings",

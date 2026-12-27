@@ -1,11 +1,11 @@
 #ifndef XG1_FULLRACEHUD_DRAFT_H
 #define XG1_FULLRACEHUD_DRAFT_H
 
-#include "n64/drafts/turnindicator.h"
 #include "n64/elapsedlaptime.h"
 #include "n64/energygauge.h"
 #include "n64/healthgauge.h"
 #include "n64/racegraphicsbegin.h"
+#include "n64/turnindicator.h"
 #include "raceconfiguration.h"
 #include "raceprogressstrip.h"
 #include "speedometer.h"

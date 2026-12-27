@@ -126,6 +126,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(windcallback.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(objectenginesound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(speedometer.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(turnindicator.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racerspeedtext.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(litparticleupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(workheapreset.c PROPERTIES COMPILE_OPTIONS "-O1;-fforce-addr")
@@ -547,6 +548,7 @@ xg1_add_sn64_sources(xg1_n64
   racerimpactframe.c
   tripwirecreate.c
   tripwirerender.c
+  turnindicator.c
   lensflareocclusion.c
   positiontargetframe.c
   rotatingbeamupdate.c

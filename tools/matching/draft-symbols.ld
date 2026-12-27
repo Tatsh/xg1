@@ -431,7 +431,6 @@ PROVIDE(g_szProjectedLabelPositionFormat = 0x8004c3a8);
 PROVIDE(g_szProjectedLabelNameFormat = 0x8004c3ac);
 PROVIDE(g_szTournamentRosterHeadingStyle = 0x8009e9b8);
 PROVIDE(g_szTournamentRosterHeadingFormat = 0x8009e9c0);
-PROVIDE(g_adTurnIndicatorModel = 0x80109488);
 PROVIDE(g_adBallisticProjectileModelSetup = 0x8010aa40);
 PROVIDE(g_adBallisticProjectileTrailSetup = 0x8010aa98);
 PROVIDE(g_adBallisticProjectileTrailTextures = 0x8010ab00);

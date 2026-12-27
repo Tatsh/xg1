@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_TURNINDICATOR_H
-#define XG1_N64_DRAFTS_TURNINDICATOR_H
+#ifndef XG1_N64_TURNINDICATOR_H
+#define XG1_N64_TURNINDICATOR_H
 
 #include "n64/drafts/raceviewport.h"
 

@@ -1,10 +1,10 @@
 #include "n64/weaponhud.h"
 
-#include "n64/drafts/turnindicator.h"
 #include "n64/drafts/weaponupdate.h"
 #include "n64/graphicsmemory.h"
 #include "n64/matrix.h"
 #include "n64/scene.h"
+#include "n64/turnindicator.h"
 
 void DrawRacerWeaponHudModel(RacerPhysicsStateCandidate *racer, s32 x, s32 y, f32 scale) {
     RacerWeaponControllerCandidate *controller = racer->weaponController;

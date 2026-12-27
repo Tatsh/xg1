@@ -83,7 +83,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     racerpathplacement.c
     trackpickup.c
     trackrecordpreview.c
-    turnindicator.c
     tripwire.c
     racershadow.c
     diagonalbarwipe.c
@@ -267,7 +266,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   tripwire.c
   twosidedcollision.c
   twosidedgrid.c
-  turnindicator.c
   weaponcontrols.c
   weaponrender.c
   weaponupdate.c

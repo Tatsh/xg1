@@ -1,4 +1,4 @@
-#include "n64/drafts/turnindicator.h"
+#include "n64/turnindicator.h"
 
 #include "n64/drafts/racerai.h"
 #include "n64/drafts/weaponprojectile.h"
@@ -17,7 +17,7 @@ void DrawTrackTurnDirectionIndicator(RaceViewportCameraCandidate *camera,
     TrackPathProbeCandidate *path;
     TrackPathNodeCandidate *nodes;
     s32 sample, current, next, following, branch;
-    f32 distance, remaining, lateral, forward;
+    f32 distance, remaining, forward;
 
     path = &racer->trackProbe.path;
     sample = path->activeSample;
@@ -59,25 +59,27 @@ void DrawTrackTurnDirectionIndicator(RaceViewportCameraCandidate *camera,
     point.values[1] -= normal[1] * distance;
     point.values[2] -= normal[2] * distance;
     NormalizeVectorComponentsUnchecked(&point.values[0], &point.values[1], &point.values[2]);
-    lateral = DotProduct3(
+    distance = DotProduct3(
         point.values,
         racer->trackProbe.path.sampleLateralDirections[racer->trackProbe.path.activeSample]);
     forward = DotProduct3(
         point.values, racer->trackProbe.path.sampleDirections[racer->trackProbe.path.activeSample]);
     BuildClockwiseEulerZYXRotationMatrix(
-        rotation, TURN_INDICATOR_PITCH, -lateral * TURN_INDICATOR_YAW_SCALE, 0);
+        rotation, TURN_INDICATOR_PITCH, -distance * TURN_INDICATOR_YAW_SCALE, 0);
     if (branch ||
-        ((f64)lateral < TURN_INDICATOR_STRAIGHT_MAXIMUM &&
-         (f64)lateral > TURN_INDICATOR_STRAIGHT_MINIMUM) ||
+        ((f64)distance < TURN_INDICATOR_STRAIGHT_MAXIMUM &&
+         (f64)distance > TURN_INDICATOR_STRAIGHT_MINIMUM) ||
         forward < 0) {
-        camera->turnIndicatorOpacity = camera->turnIndicatorOpacity > TURN_INDICATOR_FADE_STEP ?
-                                           camera->turnIndicatorOpacity - TURN_INDICATOR_FADE_STEP :
-                                           0;
+        if (camera->turnIndicatorOpacity > TURN_INDICATOR_FADE_STEP) {
+            camera->turnIndicatorOpacity -= TURN_INDICATOR_FADE_STEP;
+        } else {
+            camera->turnIndicatorOpacity = 0;
+        }
+    } else if (camera->turnIndicatorOpacity <
+               TURN_INDICATOR_MAX_OPACITY - TURN_INDICATOR_FADE_STEP) {
+        camera->turnIndicatorOpacity += TURN_INDICATOR_FADE_STEP;
     } else {
-        camera->turnIndicatorOpacity =
-            camera->turnIndicatorOpacity < TURN_INDICATOR_MAX_OPACITY - TURN_INDICATOR_FADE_STEP ?
-                camera->turnIndicatorOpacity + TURN_INDICATOR_FADE_STEP :
-                TURN_INDICATOR_MAX_OPACITY;
+        camera->turnIndicatorOpacity = TURN_INDICATOR_MAX_OPACITY;
     }
     if (camera->turnIndicatorOpacity) {
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adTurnIndicatorSetup);
