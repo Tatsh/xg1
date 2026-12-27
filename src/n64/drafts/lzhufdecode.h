@@ -27,6 +27,11 @@ typedef struct {
  */
 extern ResourceStreamState g_sLzhufByteStreamState;
 
+/** Direct access to the first word of g_sLzhufByteStreamState for ROM prefetch.
+ * @ghidraAddress USA: 0x80159bb0
+ */
+extern u32 g_dwLzhufNextRomAddress;
+
 /** Shared high-bit-first 16-bit compressed-input reservoir.
  * @ghidraAddress USA: 0x80158b56
  */

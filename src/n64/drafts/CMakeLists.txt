@@ -23,7 +23,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     tallracehud.c
     lzhufdecode.c
     lzhufbyte.c
-    lzhufinit.c
     lzssdecode.c
     PROPERTIES
       COMPILE_OPTIONS "-fno-force-addr")
@@ -179,7 +178,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   scenebillboardload.c
   lzhufdecode.c
   lzhufbyte.c
-  lzhufinit.c
   lzssdecode.c
   modecategory.c
   menupanel.c

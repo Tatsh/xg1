@@ -64,7 +64,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadLevelResources](src/n64/drafts/levelresources.c)                              | `0x8004f954` | 92.51%              | 8272           | 8220           | No          |
 | [DecodeNextLzhufByte](src/n64/drafts/lzhufbyte.c)                                  | `0x80057f48` | 88.09%              | 1580           | 1592           | No          |
 | [DecodeLzhufStream](src/n64/drafts/lzhufdecode.c)                                  | `0x80057698` | 90.30%              | 1864           | 1864           | No          |
-| [InitializeLzhufByteStream](src/n64/drafts/lzhufinit.c)                            | `0x80057de0` | 82.67%              | 360            | 352            | No          |
 | [DecodeLzssStream](src/n64/drafts/lzssdecode.c)                                    | `0x80056fac` | 92.97%              | 888            | 892            | No          |
 | [UpdateMenuScreenFadeTransition](src/n64/drafts/menufade.c)                        | `0x8005f154` | 88.35%              | 980            | 1012           | No          |
 | [MoveMenuSelectionByDirection](src/n64/drafts/menunavigation.c)                    | `0x8006f5e4` | 95.19%              | 732            | 732            | No          |

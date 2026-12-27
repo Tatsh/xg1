@@ -234,11 +234,6 @@
     "function": "DecodeLzhufStream",
     "rodata_address": "0x80095af8"
   },
-  "src/n64/drafts/lzhufinit.c": {
-    "address": "0x80057de0",
-    "function": "InitializeLzhufByteStream",
-    "rodata_address": "0x80095af8"
-  },
   "src/n64/drafts/lzssdecode.c": {
     "address": "0x80056fac",
     "function": "DecodeLzssStream",
