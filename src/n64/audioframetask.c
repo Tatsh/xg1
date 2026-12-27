@@ -17,6 +17,7 @@ void BuildNextAudioFrameTask(void) {
     s32 commandCount;
     Acmd *end;
     OSTask_t *task;
+    u64 *volatile *commandBase;
 
     g_pCurrentAudioTask = g_apAudioTasks[g_nAudioTaskIndex];
     g_pAudioCommandWriteCursor = (Acmd *)g_pAudioCommandBufferBase;
@@ -49,13 +50,14 @@ void BuildNextAudioFrameTask(void) {
     task->ucode_boot = g_adRspBootMicrocode;
     task->ucode_boot_size = (u8 *)g_adRspDefaultGraphicsTextMicrocode - (u8 *)g_adRspBootMicrocode;
     task->ucode = g_adRspAudioTextMicrocode;
+    task->flags = 0;
     task->ucode_data = g_adRspAudioDataMicrocode;
     task->ucode_size = SP_UCODE_SIZE;
     task->ucode_data_size =
         (g_adRspDefaultGraphicsDataMicrocode - g_adRspAudioDataMicrocode) * sizeof(u64);
-    task->flags = 0;
-    task->data_ptr = g_pAudioCommandBufferBase;
-    task->data_size = ((u64 *)end - g_pAudioCommandBufferBase) * sizeof(u64);
+    commandBase = &g_pAudioCommandBufferBase;
+    task->data_ptr = *commandBase;
+    task->data_size = ((u64 *)end - *commandBase) * sizeof(u64);
     UpdateMusicPlaybackAndFade();
     UpdateSoundEffectSlots();
 }

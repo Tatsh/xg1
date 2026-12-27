@@ -585,6 +585,7 @@ xg1_add_sn64_sources(xg1_n64
   proceduralbackground.c
   audiodmacache.c
   projectileformation.c
+  audioframetask.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

@@ -261,6 +261,9 @@
   "src/n64/audiodmarecycle.c": {
     "RecycleExpiredAudioSampleDmaBlocks": "0x800587e8"
   },
+  "src/n64/audioframetask.c": {
+    "BuildNextAudioFrameTask": "0x80058f58"
+  },
   "src/n64/audioinit.c": {
     "InitializeGameAudioRuntime": "0x80058890"
   },
