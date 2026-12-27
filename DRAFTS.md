@@ -185,7 +185,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ProcessSoundPlayerEvents](src/n64/libultra/drafts/audio/sndplayer.c)              | `0x800845dc` | 94.44%              | 1352           | 1364           | No          |
 | [RemoveAudioEventsForVoice](src/n64/libultra/drafts/audio/sndplayer.c)             | `0x80084550` | 100.00%             | 124            | 124            | Yes         |
 | [ScaleSoundEnvelopeTime](src/n64/libultra/drafts/audio/sndplayer.c)                | `0x800845cc` | 100.00%             | 8              | 8              | Yes         |
-| [guRotateF](src/n64/libultra/drafts/gu/rotatef.c)                                  | `0x8007d9c0` | 97.23%              | 404            | 404            | No          |
 | [AssemblePrintfFloatingField](src/n64/libultra/drafts/libc/xldtob.c)               | `0x80093290` | 100.00%             | 1384           | 1384           | Yes         |
 | [ClassifyPrintfFloatingValue](src/n64/libultra/drafts/libc/xldtob.c)               | `0x800937f8` | 100.00%             | 8              | 8              | Yes         |
 | [_Ldtob](src/n64/libultra/drafts/libc/xldtob.c)                                    | `0x80093800` | 96.34%              | 1356           | 1352           | No          |

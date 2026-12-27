@@ -1024,6 +1024,9 @@
   "src/n64/libultra/gu/rotate.c": {
     "guRotate": "0x8007db54"
   },
+  "src/n64/libultra/gu/rotatef.c": {
+    "guRotateF": "0x8007d9c0"
+  },
   "src/n64/libultra/gu/rotaterpy.c": {
     "guRotateRPY": "0x8007dcfc"
   },

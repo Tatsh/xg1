@@ -28,6 +28,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     mtxf2l.c
     mtxl2f.c
     lookatreflectf.c
+    rotatef.c
     sinf.c
     cosf.c
     PROPERTIES
@@ -50,6 +51,7 @@ xg1_add_ido_sources(xg1_n64_libultra_gu
   perspective.c
   position.c
   rotate.c
+  rotatef.c
   rotaterpy.c
   scale.c
   sinf.c
