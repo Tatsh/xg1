@@ -128,7 +128,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(musicplayback.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racerimpact.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(radialflash.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
-  set_source_files_properties(pathselect.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(pathprobeahead.c pathselect.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(proceduralquadload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racer_start_load.c PROPERTIES COMPILE_OPTIONS "-mmips-as")
   set_source_files_properties(scenebillboardload.c PROPERTIES
@@ -326,6 +326,7 @@ xg1_add_sn64_sources(xg1_n64
   textentryinsert.c
   menusceneinit.c
   menubackgroundinit.c
+  pathprobeahead.c
   pathselect.c
   screenflash.c
   proceduralmenuadvance.c
