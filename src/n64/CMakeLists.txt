@@ -421,6 +421,7 @@ xg1_add_sn64_sources(xg1_n64
   rotatingbeamcreate.c
   guidedprojectilerender.c
   menuquadbatch.c
+  menuquadxy.c
   speedometer.c
   healthgauge.c
   racerhealthtext.c
