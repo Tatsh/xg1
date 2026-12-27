@@ -20,6 +20,11 @@
   "src/common/boundedrandom.c": {
     "GenerateBoundedGameRandom": "0x80056a9c"
   },
+  "src/common/bytewideformat.c": {
+    "FormatWideSignedInteger": "0x8006317c",
+    "FormatWideTextFromByteFormatString": "0x80063518",
+    "FormatWideTwoDigitInteger": "0x80063254"
+  },
   "src/common/checksum.c": {
     "CalculateScrambledByteChecksum": "0x800708bc"
   },
@@ -173,15 +178,11 @@
   "src/common/viewrotation.c": {
     "BuildViewRotationFromDirectionAndUp": "0x8005649c"
   },
-  "src/common/wide_signed_integer.c": {
-    "FormatWideSignedInteger": "0x8006317c"
-  },
   "src/common/widedecimal.c": {
     "FormatWideDecimalTwoPlaces": "0x80063330"
   },
   "src/common/wideformat.c": {
-    "FormatWideHexInteger": "0x80063298",
-    "FormatWideTwoDigitInteger": "0x80063254"
+    "FormatWideHexInteger": "0x80063298"
   },
   "src/common/widestring.c": {
     "AppendWideString": "0x800630c0",

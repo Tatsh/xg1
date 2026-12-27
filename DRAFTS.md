@@ -19,7 +19,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | ---------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)    | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
 | [BuildAndSampleCubicBezierSegment](src/common/drafts/beziersample.c)               | `0x800f7b64` | 90.80%              | 324            | 316            | No          |
-| [FormatWideTextFromByteFormatString](src/common/drafts/bytewideformat.c)           | `0x80063518` | 96.91%              | 776            | 776            | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                      | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [UpdateAndDrawSceneAnimationSlots](src/n64/drafts/animationframe.c)                | `0x800f7254` | 85.14%              | 436            | 436            | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)               | `0x800fa634` | 96.72%              | 2296           | 2296           | No          |

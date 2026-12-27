@@ -273,6 +273,7 @@ fgain
 filternew
 finishmenudisplaylist
 finishranking
+finline
 fixedorientation
 fixedscaledeuler
 fixedslider

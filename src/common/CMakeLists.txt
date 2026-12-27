@@ -55,7 +55,6 @@ xg1_add_sn64_sources(xg1_common trianglenormal.c affinepoint.c animationinit.c a
   vectorcross3.c
   orientationmatrix.c
   viewrotation.c
-  wide_signed_integer.c
   widedecimal.c
   pointoscillator.c
   boundedrandom.c
@@ -66,5 +65,13 @@ xg1_add_sn64_sources(xg1_common matrixrotate.c FUNCTIONS
   BuildYRotationMatrixDegrees
   BuildZRotationMatrixDegrees
   BuildClockwiseEulerZYXRotationMatrix)
+
+if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
+  set_source_files_properties(bytewideformat.c PROPERTIES COMPILE_OPTIONS "-finline-functions")
+endif()
+xg1_add_sn64_sources(xg1_common bytewideformat.c FUNCTIONS
+  FormatWideSignedInteger
+  FormatWideTwoDigitInteger
+  FormatWideTextFromByteFormatString)
 
 add_subdirectory(libultra)
