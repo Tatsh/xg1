@@ -439,11 +439,6 @@
     "function": "UpdateRacerPhysicsAndControl",
     "rodata_address": "0x8009bb9c"
   },
-  "src/n64/drafts/racerrankings.c": {
-    "address": "0x800a521c",
-    "function": "UpdateRacerProgressRankings",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/racerreset.c": {
     "address": "0x8004ee58",
     "function": "InitializeRacerRaceState",

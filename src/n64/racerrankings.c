@@ -11,7 +11,6 @@ void UpdateRacerProgressRankings(void) {
     s32 i;
     s32 j;
     s32 temporary;
-    s32 pass;
 
     for (i = 0; i < g_nCollisionRacerLimit; i++) {
         RacerPhysicsStateCandidate *racer = &g_adRacerPhysicsStates[i];
@@ -21,8 +20,8 @@ void UpdateRacerProgressRankings(void) {
         lapProgress[i] = (u16)racer->trackProbe.path.progress;
         g_anLapProgressRacerOrder[i] = i;
     }
-    for (i = 0, pass = 1; i < g_nCollisionRacerLimit - 1; i++, pass++) {
-        for (j = 0; j < g_nCollisionRacerLimit - pass; j++) {
+    for (i = 0; i < g_nCollisionRacerLimit - 1; i++) {
+        for (j = 0; j < g_nCollisionRacerLimit - 1 - i; j++) {
             if (progress[j] < progress[j + 1]) {
                 temporary = progress[j + 1];
                 progress[j + 1] = progress[j];

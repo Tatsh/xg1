@@ -1993,6 +1993,9 @@
   "src/n64/racerportalupdate.c": {
     "UpdateRacerPortalEndpoint": "0x800d5904"
   },
+  "src/n64/racerrankings.c": {
+    "UpdateRacerProgressRankings": "0x800a521c"
+  },
   "src/n64/racerreposition.c": {
     "RepositionRacerAtNextFlaggedPathNode": "0x800a695c"
   },
