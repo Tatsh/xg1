@@ -1391,6 +1391,7 @@ PROVIDE(g_adAreaExplosionShell = 0x8013db70);
 PROVIDE(g_adAreaExplosionDetail = 0x8013da98);
 PROVIDE(g_adSpinningAreaBlastShell = 0x8013dff8);
 PROVIDE(g_adAreaExplosionProjectileMaterial = 0x80108d70);
+PROVIDE(g_fGuAlignRadiansPerDegree = 0x8015F388);
 PROVIDE(g_flGuRotateRPYRadiansPerDegree = 0x8015F3A8);
 PROVIDE(g_nLoadedRaceTrackIndex = 0x80095688);
 PROVIDE(g_nRaceSetupLocalPlayerCount = 0x801687b0);

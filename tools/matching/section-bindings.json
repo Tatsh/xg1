@@ -11,6 +11,12 @@
       "size": 24
     }
   },
+  "src/common/libultra/gu/alignf.c": {
+    ".rodata": {
+      "address": "0x8004c7d8",
+      "size": 16
+    }
+  },
   "src/common/libultra/gu/positionf.c": {
     ".rodata": {
       "address": "0x8004c8d8",

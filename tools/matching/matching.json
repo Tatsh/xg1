@@ -35,6 +35,9 @@
   "src/common/interpolateinteger.c": {
     "InterpolateIntegersFixed12": "0x80056b40"
   },
+  "src/common/libultra/gu/alignf.c": {
+    "guAlignF": "0x8007c3f0"
+  },
   "src/common/libultra/gu/lookatf.c": {
     "guLookAtF": "0x8007c7b0"
   },

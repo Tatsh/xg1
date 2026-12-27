@@ -14,6 +14,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O2")
   set_source_files_properties(
+    alignf.c
     mtxxfmf.c
     lookatf.c
     perspective.c
@@ -27,6 +28,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
 endif()
 
 xg1_add_ido_sources(xg1_common_libultra_gu
+  alignf.c
   lookatf.c
   mtxxfmf.c
   mtxcatf.c
