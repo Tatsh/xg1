@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_PORTALWAVES_H
-#define XG1_N64_DRAFTS_PORTALWAVES_H
+#ifndef XG1_N64_PORTALWAVES_H
+#define XG1_N64_PORTALWAVES_H
 
 #include "n64/libultra/include/gbi.h"
 #include "n64/scene.h"

@@ -1,7 +1,7 @@
 #ifndef XG1_N64_PORTALGRID_H
 #define XG1_N64_PORTALGRID_H
 
-#include "n64/drafts/portalwaves.h"
+#include "n64/portalwaves.h"
 
 /** Membrane styles, bank count, vertex coordinates, and initial vertex attributes. */
 enum {

@@ -1,7 +1,7 @@
 #ifndef XG1_N64_DRAFTS_PORTALNORMALS_H
 #define XG1_N64_DRAFTS_PORTALNORMALS_H
 
-#include "n64/drafts/portalwaves.h"
+#include "n64/portalwaves.h"
 
 /** Tangent X component, in membrane mesh units between neighbouring columns.
  * @ghidraAddress USA: 0x8009df20

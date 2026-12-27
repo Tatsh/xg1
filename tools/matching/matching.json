@@ -1904,6 +1904,9 @@
   "src/n64/portalrendertrack.c": {
     "RenderTrackPortalEndpoint": "0x800d6870"
   },
+  "src/n64/portalwaves.c": {
+    "UpdatePortalMembraneWaves": "0x800d704c"
+  },
   "src/n64/positionindicator.c": {
     "DrawRacerPositionIndicator": "0x800bb80c"
   },

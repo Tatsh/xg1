@@ -1,4 +1,4 @@
-#include "n64/drafts/portalwaves.h"
+#include "n64/portalwaves.h"
 
 #include "common/random.h"
 
@@ -34,16 +34,18 @@ void UpdatePortalMembraneWaves(PortalMembraneSimulation *simulation, SceneObject
         }
     }
     for (row = 1; row < PORTAL_WAVE_SIDE - 1; row++) {
-        for (column = 1, index = row * PORTAL_WAVE_SIDE + 1; column < PORTAL_WAVE_SIDE - 1;
-             column++, index++) {
+        index = row * PORTAL_WAVE_SIDE;
+        index++;
+        for (column = 1; column < PORTAL_WAVE_SIDE - 1; index++, column++) {
             integratedHeight = simulation->height[index] + simulation->velocity[index];
             simulation->height[index] = integratedHeight;
             simulation->velocity[index] -= integratedHeight * PORTAL_WAVE_RESTORING_SCALE;
         }
     }
     for (row = 1; row < PORTAL_WAVE_SIDE - 1; row++) {
-        for (column = 1, index = row * PORTAL_WAVE_SIDE + 1; column < PORTAL_WAVE_SIDE - 1;
-             column++, index++) {
+        index = row * PORTAL_WAVE_SIDE;
+        index++;
+        for (column = 1; column < PORTAL_WAVE_SIDE - 1; index++, column++) {
             amplitude = simulation->velocity[index];
             amplitude +=
                 simulation->velocity[index - PORTAL_WAVE_SIDE - 1] * PORTAL_WAVE_DIAGONAL_WEIGHT;
@@ -57,7 +59,8 @@ void UpdatePortalMembraneWaves(PortalMembraneSimulation *simulation, SceneObject
             amplitude += simulation->velocity[index + PORTAL_WAVE_SIDE] * PORTAL_WAVE_AXIAL_WEIGHT;
             amplitude +=
                 simulation->velocity[index + PORTAL_WAVE_SIDE + 1] * PORTAL_WAVE_DIAGONAL_WEIGHT;
-            nextVelocity[row][column] = amplitude - amplitude * PORTAL_WAVE_FILTER_DAMPING;
+            amplitude -= amplitude * PORTAL_WAVE_FILTER_DAMPING;
+            nextVelocity[row][column] = amplitude;
             amplitude = simulation->height[index];
             amplitude +=
                 simulation->height[index - PORTAL_WAVE_SIDE - 1] * PORTAL_WAVE_DIAGONAL_WEIGHT;
@@ -71,12 +74,13 @@ void UpdatePortalMembraneWaves(PortalMembraneSimulation *simulation, SceneObject
             amplitude += simulation->height[index + PORTAL_WAVE_SIDE] * PORTAL_WAVE_AXIAL_WEIGHT;
             amplitude +=
                 simulation->height[index + PORTAL_WAVE_SIDE + 1] * PORTAL_WAVE_DIAGONAL_WEIGHT;
-            nextHeight[row][column] = amplitude - amplitude * PORTAL_WAVE_FILTER_DAMPING;
+            amplitude -= amplitude * PORTAL_WAVE_FILTER_DAMPING;
+            nextHeight[row][column] = amplitude;
         }
     }
     for (row = 0; row < PORTAL_WAVE_SIDE; row++) {
         for (column = 0, index = row * PORTAL_WAVE_SIDE; column < PORTAL_WAVE_SIDE;
-             column++, index++) {
+             index++, column++) {
             simulation->velocity[index] = nextVelocity[row][column];
             nextVelocity[row][column] = 0.0;
             simulation->height[index] = nextHeight[row][column];

@@ -335,6 +335,12 @@
       "size": 36
     }
   },
+  "src/n64/portalwaves.c": {
+    ".rdata": {
+      "address": "0x8009deec",
+      "size": 44
+    }
+  },
   "src/n64/proceduralbackground.c": {
     ".rdata": {
       "address": "0x8009e98c",
