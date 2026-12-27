@@ -140,6 +140,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(lzssresourceload.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(lzssstreambyte.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(romblockheap.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
+  set_source_files_properties(romdmabuffered.c PROPERTIES
+    COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
   set_source_files_properties(spatialsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(windcallback.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(objectenginesound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -575,6 +577,7 @@ xg1_add_sn64_sources(xg1_n64
   resultsrow.c
   resultsrowend.c
   contacteffectupdate.c
+  romdmabuffered.c
   romdmaunaligned.c
   lensflareupdate.c
   resultssaveprompt.c

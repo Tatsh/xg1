@@ -404,11 +404,6 @@
     "function": "DrawAnimatedResultsCell",
     "rodata_address": "0x8009e6f0"
   },
-  "src/n64/drafts/romdmabuffered.c": {
-    "address": "0x80056d74",
-    "function": "ReadRomWithDoubleBufferedDma",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/rumbleupdate.c": {
     "address": "0x80074c44",
     "function": "UpdateControllerRumbleMotors",

@@ -98,7 +98,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawRearRacerRadar](src/n64/drafts/rearradar.c)                                   | `0x800bde7c` | 90.35%              | 1696           | 1688           | No          |
 | [RenderResultNotificationPresentation](src/n64/drafts/resultnotification.c)        | `0x800ee7fc` | 95.58%              | 1096           | 1104           | No          |
 | [DrawAnimatedResultsCell](src/n64/drafts/resultscell.c)                            | `0x800eb0e0` | 93.18%              | 2112           | 2072           | No          |
-| [ReadRomWithDoubleBufferedDma](src/n64/drafts/romdmabuffered.c)                    | `0x80056d74` | 90.00%              | 568            | 568            | No          |
 | [UpdateControllerRumbleMotors](src/n64/drafts/rumbleupdate.c)                      | `0x80074c44` | 88.18%              | 968            | 928            | No          |
 | [DrawScaledFontGlyph](src/n64/drafts/scaledglyph.c)                                | `0x8006202c` | 92.27%              | 2324           | 2360           | No          |
 | [RenderScatteredFramebufferTile](src/n64/drafts/scatteredtile.c)                   | `0x800f0260` | 94.17%              | 1180           | 1176           | No          |
