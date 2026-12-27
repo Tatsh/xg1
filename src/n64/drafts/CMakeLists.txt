@@ -247,7 +247,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   swayproprender.c
   sweptcollision.c
   styledtext.c
-  appendwidetext.c
   trackcollisiongeometry.c
   trackcategory.c
   scorepickupinit.c

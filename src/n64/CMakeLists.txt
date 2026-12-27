@@ -415,6 +415,7 @@ xg1_add_sn64_sources(xg1_n64
   matrixmultiply.c
   matrixpack.c
   textwrap.c
+  appendwidetext.c
   pooledshots.c
   weapondisplacement.c
   weaponcontrollercreate.c

@@ -34,11 +34,6 @@
     "function": "RenderSceneAnimationResourceModel",
     "rodata_address": "0x8009edd0"
   },
-  "src/n64/drafts/appendwidetext.c": {
-    "address": "0x800642a4",
-    "function": "AppendWideTextToLayout",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/areaexplosion.c": {
     "address": "0x800b7300",
     "function": "RenderAreaExplosionWithDebris",
