@@ -154,8 +154,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleCompressedSequencePlayerEvents](src/n64/libultra/drafts/audio/cspmidimsg.c) | `0x80081e0c` | 99.95%              | 1556           | 1556           | No          |
 | [HandleCompressedSequenceTempoEvent](src/n64/libultra/drafts/audio/cspmidimsg.c)   | `0x8008140c` | 100.00%             | 464            | 464            | Yes         |
 | [SetSequencePlayerTempo](src/n64/libultra/drafts/audio/cspmidimsg.c)               | `0x800813d0` | 100.00%             | 52             | 52             | Yes         |
-| [AppendEnvelopeMixCommands](src/n64/libultra/drafts/audio/envmixer.c)              | `0x80086ea4` | 96.45%              | 664            | 664            | No          |
-| [CalculateEnvelopeRateFixed16](src/n64/libultra/drafts/audio/envmixer.c)           | `0x80086cd4` | 80.86%              | 464            | 432            | No          |
+| [AppendEnvelopeMixCommands](src/n64/libultra/drafts/audio/envmixer.c)              | `0x80086ea4` | 100.00%             | 664            | 664            | Yes         |
+| [CalculateEnvelopeRateFixed16](src/n64/libultra/drafts/audio/envmixer.c)           | `0x80086cd4` | 80.69%              | 464            | 428            | No          |
 | [ScaleEnvelopeGainForSamples](src/n64/libultra/drafts/audio/envmixer.c)            | `0x8008713c` | 100.00%             | 176            | 176            | Yes         |
 | [alEnvmixerPull](src/n64/libultra/drafts/audio/envmixer.c)                         | `0x800871ec` | 91.45%              | 1352           | 1356           | No          |
 | [alFxPull](src/n64/libultra/drafts/audio/fxpull.c)                                 | `0x800884bc` | 90.36%              | 832            | 828            | No          |

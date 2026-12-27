@@ -7,8 +7,8 @@
         Acmd *entry = (packet);                                                                    \
         entry->words.w0 =                                                                          \
             (ENVMIX_VOLUME_COMMAND << 24) | ((flags) << 16) | ((gain) & ENVMIX_FRACTION_MAXIMUM);  \
-        entry->words.w1 =                                                                          \
-            ((u32)(high) << ENVMIX_FRACTION_BITS) | ((low) & ENVMIX_FRACTION_MAXIMUM);             \
+        entry->words.w1 = (((u32)(high) & ENVMIX_FRACTION_MAXIMUM) << ENVMIX_FRACTION_BITS) |      \
+                          ((low) & ENVMIX_FRACTION_MAXIMUM);                                       \
     }
 
 #define ENVMIX_RUN(packet, flags, state)                                                           \
@@ -20,6 +20,7 @@
 
 static s16 CalculateEnvelopeRateFixed16(f64 initial, f64 target, s32 count, u16 *fraction) {
     f64 mantissa, logarithm, step, power, rate;
+    s32 steps = count;
     s32 exponent;
     s32 scale = ENVMIX_ROOT_SCALE;
     s32 bins = ENVMIX_LOG_SCALE;
@@ -41,18 +42,18 @@ static s16 CalculateEnvelopeRateFixed16(f64 initial, f64 target, s32 count, u16 
     {
         f64 logarithms[ENVMIX_LOG_BINS] = {
             -0.912537, -0.752072, -0.607683, -0.476438, -0.356144, -0.245112, -0.142019, -0.045804};
-        count = (1.0 / count) * scale;
+        steps = (1.0 / steps) * scale;
         mantissa = ExtractDoubleMantissaExponent(target / initial, &exponent);
         logarithm =
             (logarithms[(s32)(mantissa * bins) - ENVMIX_LOG_BINS] + exponent) * 0.6931471805599453;
         step = logarithm / (1.0 * scale);
         power = 1.0 + step;
         rate = 1.0;
-        for (; count; count >>= 1) {
-            if (count & 1) {
+        for (; steps; steps >>= 1) {
+            if (steps & 1) {
                 rate *= power;
-                power *= power;
             }
+            power *= power;
         }
         power = rate * rate;
         step = power * power;
