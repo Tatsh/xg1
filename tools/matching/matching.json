@@ -397,6 +397,9 @@
   "src/n64/driverprofileinit.c": {
     "InitializeDriverProfile": "0x80066120"
   },
+  "src/n64/driversavewrite.c": {
+    "SerializeDriverSaveRecord": "0x800666b4"
+  },
   "src/n64/elapsedlaptext.c": {
     "DrawRacerElapsedLapTimeText": "0x800c15cc"
   },

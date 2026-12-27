@@ -124,11 +124,6 @@
     "function": "DeserializeDriverSaveRecord",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/driversavewrite.c": {
-    "address": "0x800666b4",
-    "function": "SerializeDriverSaveRecord",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/fixedorientation.c": {
     "address": "0x80055be8",
     "function": "BuildFixedOrientationFromDirectionAndUp",

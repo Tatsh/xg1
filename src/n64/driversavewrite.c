@@ -1,4 +1,4 @@
-#include "n64/gamesavewrite.h"
+#include "gamesavewrite.h"
 
 static __inline__ void WriteDriverByte(u8 **destination, u32 *size, u8 value) {
     u8 *cursor = *destination;
@@ -34,6 +34,7 @@ void SerializeDriverSaveRecord(u8 **destination, u32 *size, DriverSaveProfileCan
     u8 *cursor = *destination;
     u32 length = *size;
     s32 index;
+    u8 button;
 
     WriteDriverHalfword(&cursor, &length, profile->identity.points);
     WriteDriverByte(&cursor, &length, profile->identity.controllerIndex);
@@ -47,21 +48,22 @@ void SerializeDriverSaveRecord(u8 **destination, u32 *size, DriverSaveProfileCan
     }
     WriteDriverByte(&cursor, &length, profile->identity.nameConfirmed);
     WriteDriverByte(&cursor, &length, profile->identity.humanControlled);
-    WriteDriverByte(
-        &cursor, &length, EncodeDriverButton(profile->bindings.actions.speedControlMask));
-    WriteDriverByte(
-        &cursor, &length, EncodeDriverButton(profile->bindings.actions.secondaryActionMask));
-    WriteDriverByte(
-        &cursor, &length, EncodeDriverButton(profile->bindings.actions.cameraCycleMask));
-    WriteDriverByte(
-        &cursor, &length, EncodeDriverButton(profile->bindings.actions.forcedMovementButtonMask));
-    WriteDriverByte(
-        &cursor, &length, EncodeDriverButton(profile->bindings.actions.boostButtonMask));
-    WriteDriverByte(
-        &cursor, &length, EncodeDriverButton(profile->bindings.actions.primaryFireMask));
-    WriteDriverByte(&cursor, &length, EncodeDriverButton(profile->bindings.actions.weaponFireMask));
-    WriteDriverByte(
-        &cursor, &length, EncodeDriverButton(profile->bindings.actions.racerLabelDisplayMask));
+    button = EncodeDriverButton(profile->bindings.actions.speedControlMask);
+    WriteDriverByte(&cursor, &length, button);
+    button = EncodeDriverButton(profile->bindings.actions.secondaryActionMask);
+    WriteDriverByte(&cursor, &length, button);
+    button = EncodeDriverButton(profile->bindings.actions.cameraCycleMask);
+    WriteDriverByte(&cursor, &length, button);
+    button = EncodeDriverButton(profile->bindings.actions.forcedMovementButtonMask);
+    WriteDriverByte(&cursor, &length, button);
+    button = EncodeDriverButton(profile->bindings.actions.boostButtonMask);
+    WriteDriverByte(&cursor, &length, button);
+    button = EncodeDriverButton(profile->bindings.actions.primaryFireMask);
+    WriteDriverByte(&cursor, &length, button);
+    button = EncodeDriverButton(profile->bindings.actions.weaponFireMask);
+    WriteDriverByte(&cursor, &length, button);
+    button = EncodeDriverButton(profile->bindings.actions.racerLabelDisplayMask);
+    WriteDriverByte(&cursor, &length, button);
     *destination = cursor;
     *size = length;
 }
