@@ -1062,6 +1062,7 @@ g_dBezierOutgoingUnitLength = 0x8009ec68;
 g_dBezierOutgoingFallbackZ = 0x8009ec70;
 g_dBezierTangentBlendUnit = 0x8009ec78;
 g_dBezierBlendedMinimumLength = 0x8009ec80;
+g_dBezierSamplingBlendUnit = 0x8009ec90;
 g_adRacerControlInputs = 0x80177248;
 g_adFrontendControllerInputs = 0x8016a470;
 g_nFrontendActiveControllerPort = 0x80096198;

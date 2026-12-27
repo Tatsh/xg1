@@ -14,6 +14,9 @@
   "src/common/bezierevaluate.c": {
     "EvaluateCubicBezierPosition": "0x800f75ac"
   },
+  "src/common/beziersample.c": {
+    "BuildAndSampleCubicBezierSegment": "0x800f7b64"
+  },
   "src/common/beziertangent.c": {
     "CalculateBezierControlPointFromBlendedTangents": "0x800f7784"
   },

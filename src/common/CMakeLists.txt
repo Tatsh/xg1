@@ -48,6 +48,7 @@ add_subdirectory(drafts)
 
 xg1_add_sn64_sources(xg1_common trianglenormal.c affinepoint.c animationinit.c animationposition.c lzhufrebuild.c
   bezierevaluate.c
+  beziersample.c
   beziertangent.c
   lzhuftreeinit.c
   floatapproach.c
