@@ -32,7 +32,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [BuildNextAudioFrameTask](src/n64/drafts/audioframetask.c)                         | `0x80058f58` | 92.24%              | 536            | 528            | No          |
 | [CreateBallisticRacerProjectile](src/n64/drafts/ballisticcreate.c)                 | `0x800d1c48` | 88.50%              | 1080           | 1068           | No          |
 | [RenderBallisticRacerProjectile](src/n64/drafts/ballisticrender.c)                 | `0x800d25ec` | 95.78%              | 1436           | 1436           | No          |
-| [UpdateBallisticRacerProjectile](src/n64/drafts/ballisticupdate.c)                 | `0x800d2080` | 97.46%              | 1388           | 1372           | No          |
 | [UpdateDeployableBeamEmitter](src/n64/drafts/beamemitter.c)                        | `0x800b4ca4` | 93.19%              | 2476           | 2476           | No          |
 | [DrawBottomRightDiagonalScreenWipe](src/n64/drafts/bottomrightwipe.c)              | `0x800d8348` | 88.79%              | 792            | 792            | No          |
 | [DrawTournamentBracketMatchBox](src/n64/drafts/bracketmatch.c)                     | `0x800f37a0` | 97.61%              | 1248           | 1244           | No          |

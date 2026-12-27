@@ -1,4 +1,4 @@
-#include "n64/drafts/ballisticupdate.h"
+#include "n64/ballisticupdate.h"
 #include "n64/drafts/weaponupdate.h"
 #include "n64/lensflare.h"
 #include "n64/matrix.h"

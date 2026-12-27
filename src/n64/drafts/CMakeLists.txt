@@ -144,7 +144,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   artworkpanel.c
   ballisticcreate.c
   ballisticrender.c
-  ballisticupdate.c
   beamemitter.c
   bracketmatch.c
   bracketsubtree.c

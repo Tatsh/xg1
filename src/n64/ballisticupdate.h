@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_BALLISTICUPDATE_H
-#define XG1_N64_DRAFTS_BALLISTICUPDATE_H
+#ifndef XG1_N64_BALLISTICUPDATE_H
+#define XG1_N64_BALLISTICUPDATE_H
 
 #include "n64/drafts/ballisticrender.h"
 

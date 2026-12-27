@@ -270,6 +270,9 @@
   "src/n64/audiosubmit.c": {
     "SubmitAudioFrameAndRecycleDma": "0x80058d7c"
   },
+  "src/n64/ballisticupdate.c": {
+    "UpdateBallisticRacerProjectile": "0x800d2080"
+  },
   "src/n64/beamemittercreate.c": {
     "CreateDeployableBeamEmitter": "0x800b5e4c"
   },

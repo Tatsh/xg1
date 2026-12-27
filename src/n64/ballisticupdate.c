@@ -1,4 +1,4 @@
-#include "n64/drafts/ballisticupdate.h"
+#include "n64/ballisticupdate.h"
 
 #include "n64/drafts/areaexplosion.h"
 #include "n64/drafts/trackcollisiongeometry.h"
@@ -12,6 +12,8 @@ void UpdateBallisticRacerProjectile(BallisticProjectilePrefix *object, void *pre
     ProjectileVector3 trackDrift;
     ProjectileVector3 entryDirection;
     ProjectileVector3 side;
+    /* The position accesses use a separate base register across the collision probe. */
+    BallisticProjectilePrefix *projectile = object;
     s32 i, index, angle;
     f32 sine, cosine;
 
@@ -22,18 +24,18 @@ void UpdateBallisticRacerProjectile(BallisticProjectilePrefix *object, void *pre
     NormalizeVectorComponentsUnchecked(&side.values[0], &side.values[1], &side.values[2]);
     switch (object->phase) {
     case BALLISTIC_PROJECTILE_FLYING:
-        relative = object->position;
-        object->position.values[0] += object->velocity.values[0];
-        object->position.values[1] += object->velocity.values[1];
-        object->position.values[2] += object->velocity.values[2];
+        relative = projectile->position;
+        projectile->position.values[0] += object->velocity.values[0];
+        projectile->position.values[1] += object->velocity.values[1];
+        projectile->position.values[2] += object->velocity.values[2];
         if (object->collisionDelay) {
             object->collisionDelay--;
             contact.kind = TRACK_COLLISION_NO_CONTACT;
         } else {
             RunActiveTrackMovementProbe(
-                relative.values, object->position.values, BALLISTIC_COLLISION_RADIUS, &contact);
+                relative.values, projectile->position.values, BALLISTIC_COLLISION_RADIUS, &contact);
         }
-        relative = object->position;
+        relative = projectile->position;
         probe.activeSample = object->activePathSample;
         probe.nodeIndices[0] = object->pathNodes[0];
         probe.nodeIndices[1] = object->pathNodes[1];
@@ -56,7 +58,7 @@ void UpdateBallisticRacerProjectile(BallisticProjectilePrefix *object, void *pre
             explosionDirection[1] = trackDrift.values[0];
             explosionDirection[2] = trackDrift.values[1];
             explosionDirection[3] = trackDrift.values[2];
-            CreateAreaExplosionWithDebris(object->position.values,
+            CreateAreaExplosionWithDebris(projectile->position.values,
                                           explosionDirection,
                                           BALLISTIC_EXPLOSION_EXCLUDED_MASK,
                                           AREA_EXPLOSION_TRIPLE_SHELL_FIRST);
@@ -74,7 +76,7 @@ void UpdateBallisticRacerProjectile(BallisticProjectilePrefix *object, void *pre
             currentDirection.values, object->trailUp.values, relative.values);
         CrossProductWithXAxisFallback(
             relative.values, currentDirection.values, object->trailUp.values);
-        SetReusableLensFlarePosition(object->position.values, object->lensFlareIndex);
+        SetReusableLensFlarePosition(projectile->position.values, object->lensFlareIndex);
         break;
     case BALLISTIC_PROJECTILE_TERMINAL:
         g_nCombatEffectRemovalRequested = 1;
@@ -107,12 +109,15 @@ void UpdateBallisticRacerProjectile(BallisticProjectilePrefix *object, void *pre
         object->trailNormals[i][index][0] = relative.values[0] * PROJECTILE_NORMAL_SCALE;
         object->trailNormals[i][index][1] = relative.values[1] * PROJECTILE_NORMAL_SCALE;
         object->trailNormals[i][index][2] = relative.values[2] * PROJECTILE_NORMAL_SCALE;
-        angle = (u16)(angle + PROJECTILE_ANGLE_THIRD_TURN);
+        angle += PROJECTILE_ANGLE_THIRD_TURN;
+        angle = (u16)angle;
     }
     object->trailAngle += object->trailAngleStep;
     if (GenerateBoundedGameRandom(BALLISTIC_TRAIL_TURN_CHOICES) & 1) {
         object->trailAngleStep = -object->trailAngleStep;
     }
+    /* The original wraps the angle again after the random turn check. */
+    object->trailAngle = (u16)object->trailAngle;
     for (i = 0; i < PROJECTILE_TRAIL_POINT_CAPACITY; i++) {
         if (i != index) {
             object->trailPositions[i].values[0] -= entryDirection.values[0];

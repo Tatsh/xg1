@@ -89,6 +89,12 @@
       "size": 28
     }
   },
+  "src/n64/ballisticupdate.c": {
+    ".rdata": {
+      "address": "0x8009dc48",
+      "size": 28
+    }
+  },
   "src/n64/beamemittercreate.c": {
     ".rdata": {
       "address": "0x8009c368",
