@@ -1,14 +1,8 @@
 #ifndef XG1_N64_DRAFTS_SCATTEREDTILE_H
 #define XG1_N64_DRAFTS_SCATTEREDTILE_H
 
+#include "n64/framebuffertransition.h"
 #include "n64/graphicsmemory.h"
-
-/** Captured mixed-generator state used to reproduce a frame's scattered tile trajectories.
- * Preparation at 0x800ef69c copies the full generator state; each tile multiplies a coordinate
- * hash by the snapshot and passes only the low 32 bits to SeedMixed64RandomGenerator.
- * @ghidraAddress USA: 0x8017abf0
- */
-extern u64 g_qwFramebufferScatterSeed;
 
 /** Unit scale for the scattered tile model matrix.
  * @ghidraAddress USA: 0x8009e930

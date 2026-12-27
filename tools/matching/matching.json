@@ -466,6 +466,9 @@
   "src/n64/framebufferfold.c": {
     "BuildFramebufferFoldTransform": "0x800efe78"
   },
+  "src/n64/framebufferprepare.c": {
+    "PrepareFramebufferTileTransition": "0x800ef69c"
+  },
   "src/n64/framebuffertransition.c": {
     "SelectFramebufferTileTransition": "0x800ef650",
     "SetFramebufferFoldFade": "0x800f005c"

@@ -49,9 +49,9 @@ extern u32 g_dwMenuTransitionRenderedFrames;
 void RenderMenuTransitionFrame(s32 phase, s32 fade);
 
 /** Prepare captured framebuffer rendering and select a transition descriptor.
- * Clear the depth framebuffer through the colour target, restore the colour target,
- * publish transition progress and a copy of the current random state, then select
- * the requested identifier or the terminating default descriptor.
+ * Clear the current colour target, then bind the race colour buffer as the depth image
+ * and the race depth buffer as the colour image. Save progress and the random state,
+ * then select the requested identifier or the terminating default descriptor.
  * @param identifier Transition-table identifier; menu rendering uses the scatter effect.
  * @param progress Signed 16.16 progress forwarded unchanged to transition callbacks.
  * @pre Depth and colour framebuffer pointers, the graphics cursor, random state, and

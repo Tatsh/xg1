@@ -52,7 +52,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [BuildFixedOrientationFromDirectionAndUp](src/n64/drafts/fixedorientation.c)       | `0x80055be8` | 86.94%              | 1236           | 1300           | No          |
 | [UpdateRacerFollowCamera](src/n64/drafts/followcamera.c)                           | `0x800a2e38` | 96.82%              | 8956           | 8960           | No          |
 | [LookupFontGlyph](src/n64/drafts/fontlookup.c)                                     | `0x80061d04` | 92.10%              | 808            | 804            | No          |
-| [PrepareFramebufferTileTransition](src/n64/drafts/framebufferprepare.c)            | `0x800ef69c` | 83.63%              | 364            | 356            | No          |
 | [RenderFramebufferTileTransition](src/n64/drafts/framebuffertiles.c)               | `0x800ef808` | 90.34%              | 1648           | 1632           | No          |
 | [RenderFullViewportRaceHud](src/n64/drafts/fullracehud.c)                          | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |
 | [DeserializeGameSave](src/n64/drafts/gamesaveread.c)                               | `0x80067710` | 98.15%              | 3152           | 3152           | No          |

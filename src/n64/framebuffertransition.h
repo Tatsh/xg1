@@ -52,6 +52,11 @@ extern FramebufferTileTransition *g_pFramebufferTileTransition;
 /** @ghidraAddress USA: 0x8017abe8 */
 extern s32 g_nFramebufferTileTransitionProgress;
 
+/** Random state captured before the scatter effect seeds each tile from its coordinates.
+ * @ghidraAddress USA: 0x8017abf0
+ */
+extern u64 g_qwFramebufferScatterSeed;
+
 /** @ghidraAddress USA: 0x800ef650 */
 void SelectFramebufferTileTransition(s32 identifier, s32 progress);
 

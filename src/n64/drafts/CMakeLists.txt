@@ -119,7 +119,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   audiodmacache.c
   racerrankings.c
   romdmabuffered.c
-  framebufferprepare.c
   audiosnapshot.c
   trackpickupspawn.c
   textbutton.c

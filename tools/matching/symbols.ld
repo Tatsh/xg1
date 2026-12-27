@@ -397,6 +397,7 @@ g_pMovableResourceHandleEntries = 0x8015C8B8;
 g_wMovableResourceFreeHandleHead = 0x8015C8BC;
 g_adMovableResourceFreeListSentinel = 0x8015C8C0;
 g_qwGameRandomState = 0x80096050;
+g_qwFramebufferScatterSeed = 0x8017ABF0;
 g_nFrontendTransitionPhase = 0x8015C888;
 g_nFrontendTransitionOpacity = 0x8015C894;
 g_flGuRotateDegreesToRadians = 0x8015F398;
