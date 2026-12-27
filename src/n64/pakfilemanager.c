@@ -18,14 +18,19 @@ void UpdateControllerPakFileManagerScreen(MenuControllerInput *inputs, s32 activ
     }
     if (active) {
         if (selected < 0) {
-            if ((inputs[g_nFrontendActiveControllerPort].pressedButtons & CONT_B) ||
-                (inputs[g_nFrontendActiveControllerPort].pressedButtons & CONT_G)) {
-                selected = PAK_FILE_MANAGER_EXIT_ENTRY;
+            MenuControllerInput *input = &inputs[g_nFrontendActiveControllerPort];
+
+            if (input->pressedButtons & CONT_B) {
+                goto exitManager;
+            }
+            if (input->pressedButtons & CONT_G) {
+            exitManager:
                 QueueSoundEffectWithControls(SOUND_EFFECT_MENU_ACCEPT,
                                              1.0f,
                                              PAK_FILE_MANAGER_SOUND_VOLUME,
                                              PAK_FILE_MANAGER_SOUND_PAN,
                                              0);
+                selected = PAK_FILE_MANAGER_EXIT_ENTRY;
             }
         }
         switch (selected) {
@@ -43,6 +48,8 @@ void UpdateControllerPakFileManagerScreen(MenuControllerInput *inputs, s32 activ
             break;
         default:
             if ((u32)selected < PAK_FILE_MANAGER_FILE_COUNT) {
+                s32 confirmDeletion = PAK_FILE_MANAGER_CONFIRM_DELETE;
+
                 g_adControllerPakOperationState
                     .requests[g_adControllerPakOperationState.stackIndex + 1]
                     .operation = PAK_OPERATION_DELETE;
@@ -54,7 +61,7 @@ void UpdateControllerPakFileManagerScreen(MenuControllerInput *inputs, s32 activ
                     .argument.fileIndex = selected;
                 g_adControllerPakOperationState
                     .requests[g_adControllerPakOperationState.stackIndex + 1]
-                    .prompt.confirmDeletion = PAK_FILE_MANAGER_CONFIRM_DELETE;
+                    .prompt.confirmDeletion = confirmDeletion;
                 g_adControllerPakOperationState
                     .requests[g_adControllerPakOperationState.stackIndex + 1]
                     .dialogResult = PAK_FILE_MANAGER_NO_RESPONSE;

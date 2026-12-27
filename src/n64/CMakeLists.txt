@@ -318,6 +318,7 @@ xg1_add_sn64_sources(xg1_n64
   framebufferfold.c
   fullscreenoverlay.c
   pakfilemanagerinit.c
+  pakfilemanager.c
   racegraphicsbegin.c
   scrollingmesh.c
   menutransition.c
