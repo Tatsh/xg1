@@ -436,6 +436,7 @@ xg1_add_sn64_sources(xg1_n64
   contacteffect.c
   contactorientation.c
   guidedprojectilecreate.c
+  hingedstripwipe.c
   hostcommand101.c
   litparticlecreate.c
   mainthread.c

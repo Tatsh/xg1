@@ -224,11 +224,6 @@
     "function": "ConvertHeatIntensityToRenderTextures",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/hingedstripwipe.c": {
-    "address": "0x80060218",
-    "function": "DrawAlternatingHingedStripWipe",
-    "rodata_address": "0x8004bfe8"
-  },
   "src/n64/drafts/lensflareload.c": {
     "address": "0x800fefb8",
     "function": "LoadSceneLensFlareSource",

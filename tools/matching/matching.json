@@ -533,6 +533,9 @@
   "src/n64/heattextureprepare.c": {
     "PrepareProceduralHeatTexturesForFrame": "0x800b22ac"
   },
+  "src/n64/hingedstripwipe.c": {
+    "DrawAlternatingHingedStripWipe": "0x80060218"
+  },
   "src/n64/hooks.c": {
     "SkipFirstMainStateDispatchHook": "0x8006a3c0",
     "SkipRuntimeInitializationHook": "0x8004e21c",

@@ -1,8 +1,11 @@
-#include "n64/drafts/hingedstripwipe.h"
+#include "n64/hingedstripwipe.h"
 
 void DrawAlternatingHingedStripWipe(s32 progress, s32 red, s32 green, s32 blue) {
     s32 strip;
     s32 y;
+    u32 redGreen;
+    u32 alpha;
+    u32 blendedRed;
     f32 phase, roll;
     u32 firstColor, secondColor;
     Mtx *transform;
@@ -26,30 +29,30 @@ void DrawAlternatingHingedStripWipe(s32 progress, s32 red, s32 green, s32 blue) 
         roll = (HINGE_WIPE_PHASE_FULL - phase) * HINGE_WIPE_DEGREES_PER_PHASE;
         firstColor =
             (u32)red | ((u32)green << 8) | ((u32)blue << 16) | ((u32)HINGE_WIPE_COLOR_MAX << 24);
-        secondColor =
+        blendedRed =
             HINGE_WIPE_COLOR(red * phase * HINGE_WIPE_COLOR_RECIPROCAL +
                              (HINGE_WIPE_COLOR_MAX - red) * (HINGE_WIPE_PHASE_FULL - phase) *
                                  HINGE_WIPE_COLOR_RECIPROCAL);
-        secondColor |=
+        redGreen = blendedRed;
+        redGreen |=
             HINGE_WIPE_COLOR(green * phase * HINGE_WIPE_COLOR_RECIPROCAL +
                              (HINGE_WIPE_COLOR_MAX - green) * (HINGE_WIPE_PHASE_FULL - phase) *
                                  HINGE_WIPE_COLOR_RECIPROCAL)
             << 8;
-        secondColor |=
-            ((u32)phase << 24) |
+        alpha = (u32)phase << 24;
+        secondColor =
+            redGreen |
             (HINGE_WIPE_COLOR(blue * phase * HINGE_WIPE_COLOR_RECIPROCAL +
                               (HINGE_WIPE_COLOR_MAX - blue) * (HINGE_WIPE_PHASE_FULL - phase) *
                                   HINGE_WIPE_COLOR_RECIPROCAL)
-             << 16);
+             << 16) |
+            alpha;
         transform = &g_pMenuGraphicsFrame->matrices[g_pMenuGraphicsFrame->matrixCount++];
         if (strip & 1) {
             guPosition(
                 (u32 *)transform, roll, 0.0f, 0.0f, HINGE_WIPE_MATRIX_SCALE, 0.0f, 0.0f, 0.0f);
             y = 0;
         } else {
-            firstColor ^= secondColor;
-            secondColor ^= firstColor;
-            firstColor ^= secondColor;
             guPosition((u32 *)transform,
                        -roll,
                        0.0f,
@@ -58,6 +61,9 @@ void DrawAlternatingHingedStripWipe(s32 progress, s32 red, s32 green, s32 blue) 
                        0.0f,
                        HINGE_WIPE_HEIGHT,
                        0.0f);
+            firstColor ^= secondColor;
+            secondColor ^= firstColor;
+            firstColor ^= secondColor;
             y = HINGE_WIPE_REVERSED_LOCAL_Y;
         }
         gSPMatrix(g_pGraphicsCommandWriteCursor++,

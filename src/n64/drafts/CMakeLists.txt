@@ -183,7 +183,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   gamescheduler.c
   guidedprojectileupdate.c
   gamesaveread.c
-  hingedstripwipe.c
   levelrelocate.c
   levelresources.c
   lensflarerender.c

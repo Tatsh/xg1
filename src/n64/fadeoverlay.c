@@ -1,7 +1,7 @@
 #include "n64/drafts/diagonalbarwipe.h"
-#include "n64/drafts/hingedstripwipe.h"
 #include "n64/drafts/menufade.h"
 #include "n64/drafts/scatterwipe.h"
+#include "n64/hingedstripwipe.h"
 #include "n64/menutransition.h"
 #include "n64/transitionpattern.h"
 

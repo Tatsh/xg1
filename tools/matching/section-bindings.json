@@ -167,6 +167,12 @@
       "size": 24
     }
   },
+  "src/n64/hingedstripwipe.c": {
+    ".rdata": {
+      "address": "0x8004bfe8",
+      "size": 40
+    }
+  },
   "src/n64/impactinit.c": {
     ".rdata": {
       "address": "0x8009c238",
