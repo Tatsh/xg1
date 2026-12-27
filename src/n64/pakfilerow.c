@@ -1,4 +1,4 @@
-#include "n64/drafts/pakfilerow.h"
+#include "n64/pakfilerow.h"
 
 #include "n64/controllerpak.h"
 #include "n64/font.h"
@@ -9,9 +9,7 @@ s32 HandleControllerPakFileRowEvent(
     MenuEntry *entries, s32 index, s32 event, u32 buttons, void *context) {
     ControllerPakFileRow *file = &g_adControllerPakDirectoryRuntime.rows[index];
     u16 nameStorage[PAK_FILE_ROW_NAME_CHARACTERS + 1];
-    Gfx **displayList;
     s32 character, baseline;
-    u32 color;
 
     switch (event) {
     case PAK_FILE_ROW_INITIALIZE:
@@ -32,12 +30,11 @@ s32 HandleControllerPakFileRowEvent(
     case PAK_FILE_ROW_RENDER_TEXT:
         if (file->present) {
             u16 *name = nameStorage;
-            u16 *destination = name;
             const u8 *source = file->state.game_name;
 
-            for (character = 0; character < PAK_FILE_ROW_NAME_CHARACTERS; character++, source++) {
-                *destination = DecodeControllerPakFontCharacter(*source);
-                if (*destination++ == '~') {
+            for (character = 0; character < PAK_FILE_ROW_NAME_CHARACTERS; character++) {
+                name[character] = DecodeControllerPakFontCharacter(source[character]);
+                if (name[character] == '~') {
                     name[0] = 'O';
                     name[1] = 'T';
                     name[2] = 'H';
@@ -61,20 +58,16 @@ s32 HandleControllerPakFileRowEvent(
         } else {
             nameStorage[0] = 0;
         }
-        if (entries[index].flags & MENU_ENTRY_SELECTED) {
-            color = g_dwMenuWidgetSecondaryTextColorRgb;
-        } else {
-            color = g_dwMenuWidgetDefaultTextColorRgb;
-        }
         RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                   g_szPakFileRowStyle,
                                   PAK_FILE_ROW_FONT_HEIGHT,
-                                  color,
+                                  entries[index].flags & MENU_ENTRY_SELECTED ?
+                                      g_dwMenuWidgetSecondaryTextColorRgb :
+                                      g_dwMenuWidgetDefaultTextColorRgb,
                                   g_nPakFileManagerOpacity);
-        displayList = &g_pGraphicsCommandWriteCursor;
         baseline = entries[index].y + entries[index].height * PAK_FILE_ROW_BASELINE_NUMERATOR /
                                           PAK_FILE_ROW_BASELINE_DENOMINATOR;
-        RenderFormattedStyledText(displayList,
+        RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                   g_szPakFileRowNumberFormat,
                                   FONT_ALIGN_RIGHT,
                                   PAK_FILE_ROW_NUMBER_X,
@@ -85,7 +78,7 @@ s32 HandleControllerPakFileRowEvent(
                                   ':',
                                   FONT_ALIGN_LEFT);
         if (file->present) {
-            RenderFormattedStyledText(displayList,
+            RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                       g_szPakFileRowNameFormat,
                                       PAK_FILE_ROW_NAME_X,
                                       baseline,
@@ -95,12 +88,12 @@ s32 HandleControllerPakFileRowEvent(
             if (file->state.ext_name[0]) {
                 u16 extension = DecodeControllerPakFontCharacter(file->state.ext_name[0]);
 
-                RenderFormattedStyledText(displayList,
+                RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                           g_szPakFileRowExtensionFormat,
                                           g_szPakFileRowExtensionSeparator,
                                           extension);
             }
-            RenderFormattedStyledText(displayList,
+            RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                       g_szPakFileRowPagesFormat,
                                       FONT_ALIGN_RIGHT,
                                       PAK_FILE_ROW_PAGES_X,

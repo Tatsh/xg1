@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_PAKFILEROW_H
-#define XG1_N64_DRAFTS_PAKFILEROW_H
+#ifndef XG1_N64_PAKFILEROW_H
+#define XG1_N64_PAKFILEROW_H
 
 #include "n64/libultra/include/pfsfilestate.h"
 #include "n64/menuentry.h"

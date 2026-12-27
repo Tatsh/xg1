@@ -2,8 +2,8 @@
 
 #include "n64/controllerpak.h"
 #include "n64/drafts/pakdispatcher.h"
-#include "n64/drafts/pakfilerow.h"
 #include "n64/libultra/include/pfsdeletefile.h"
+#include "n64/pakfilerow.h"
 #include "n64/paklist.h"
 
 enum {

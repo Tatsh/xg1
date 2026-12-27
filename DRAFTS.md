@@ -67,7 +67,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                   | `0x800be51c` | 84.48%              | 1536           | 1548           | No          |
 | [ProcessControllerPakOperations](src/n64/drafts/pakdispatcher.c)                   | `0x80070b48` | 95.13%              | 908            | 924            | No          |
 | [RenderControllerPakFileManagerScreen](src/n64/drafts/pakfilemanagerrender.c)      | `0x80074608` | 92.40%              | 732            | 740            | No          |
-| [HandleControllerPakFileRowEvent](src/n64/drafts/pakfilerow.c)                     | `0x800748e4` | 96.83%              | 864            | 860            | No          |
 | [InitializePathProbeAheadOfRacer](src/n64/drafts/pathprobeahead.c)                 | `0x800aafb4` | 89.92%              | 788            | 792            | No          |
 | [ResolveTrackPathProbeBranches](src/n64/drafts/pathresolve.c)                      | `0x800a63cc` | 91.14%              | 1424           | 1368           | No          |
 | [DrawRacerPickupQueue](src/n64/drafts/pickupqueue.c)                               | `0x800ba4f8` | 87.20%              | 1256           | 1280           | No          |

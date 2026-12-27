@@ -602,6 +602,7 @@ xg1_add_sn64_sources(xg1_n64
   racerrankings.c
   lensflareload.c
   playlistupdate.c
+  pakfilerow.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS
