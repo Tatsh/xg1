@@ -573,6 +573,9 @@
   "src/n64/healthgauge.c": {
     "DrawRacerHealthGauge": "0x800bc00c"
   },
+  "src/n64/heattextureconvert.c": {
+    "ConvertHeatIntensityToRenderTextures": "0x800b1eac"
+  },
   "src/n64/heattextureprepare.c": {
     "PrepareProceduralHeatTexturesForFrame": "0x800b22ac"
   },

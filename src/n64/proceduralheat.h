@@ -41,7 +41,7 @@ extern const u16 *g_apProceduralHeatPalettes[];
  * The ROM table has 48 bytes. The converter performs no upper-bound check.
  * @ghidraAddress USA: 0x80107158
  */
-extern const u8 g_abProceduralHeatIntensityNibbles[];
+extern u8 g_abProceduralHeatIntensityNibbles[];
 
 /** Convert all 48 visible intensity rows into RGBA16 colour and packed I4 detail textures.
  * Each source row colours the odd output row and colours the preceding even row after a
