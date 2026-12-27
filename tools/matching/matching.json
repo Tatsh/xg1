@@ -207,6 +207,9 @@
   "src/n64/animatedlensflare.c": {
     "RenderAnimatedLensFlareSource": "0x800f8620"
   },
+  "src/n64/animationbound.c": {
+    "CreateSceneAnimationBoundObject": "0x800f8770"
+  },
   "src/n64/animationframeseek.c": {
     "SeekSceneAnimationFrame": "0x800f6558"
   },

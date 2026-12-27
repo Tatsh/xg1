@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_ANIMATIONBOUND_H
-#define XG1_N64_DRAFTS_ANIMATIONBOUND_H
+#ifndef XG1_N64_ANIMATIONBOUND_H
+#define XG1_N64_ANIMATIONBOUND_H
 
 #include "common/drafts/animationorientation.h"
 #include "n64/drafts/raceinit.h"

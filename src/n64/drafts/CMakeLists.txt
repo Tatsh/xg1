@@ -129,7 +129,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   framebufferprepare.c
   audiosnapshot.c
   trackpickupspawn.c
-  animationbound.c
   textbutton.c
   menuquadxy.c
   menuquadxz.c

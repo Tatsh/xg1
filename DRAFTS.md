@@ -22,7 +22,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [FormatWideTextFromByteFormatString](src/common/drafts/bytewideformat.c)           | `0x80063518` | 96.91%              | 776            | 776            | No          |
 | [BuildDirectionUpOrientationMatrixF](src/common/drafts/orientationmatrix.c)        | `0x800560bc` | 93.55%              | 992            | 1048           | No          |
 | [guAlignF](src/common/libultra/drafts/gu/alignf.c)                                 | `0x8007c3f0` | 93.48%              | 448            | 448            | No          |
-| [CreateSceneAnimationBoundObject](src/n64/drafts/animationbound.c)                 | `0x800f8770` | 99.34%              | 728            | 728            | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                      | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
 | [UpdateAndDrawSceneAnimationSlots](src/n64/drafts/animationframe.c)                | `0x800f7254` | 85.14%              | 436            | 436            | No          |
 | [RenderSceneAnimationResourceModel](src/n64/drafts/animationmodel.c)               | `0x800fa634` | 96.72%              | 2296           | 2296           | No          |

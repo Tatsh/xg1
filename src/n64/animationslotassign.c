@@ -1,5 +1,5 @@
 #include "common/animationinit.h"
-#include "n64/drafts/animationbound.h"
+#include "n64/animationbound.h"
 #include "n64/drafts/playlistsound.h"
 #include "n64/scenehooks.h"
 
