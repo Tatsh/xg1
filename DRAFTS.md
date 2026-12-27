@@ -132,7 +132,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateControllerRumbleMotors](src/n64/drafts/rumbleupdate.c)                      | `0x80074c44` | 88.18%              | 968            | 928            | No          |
 | [DrawScaledFontGlyph](src/n64/drafts/scaledglyph.c)                                | `0x8006202c` | 92.27%              | 2324           | 2360           | No          |
 | [RenderScatteredFramebufferTile](src/n64/drafts/scatteredtile.c)                   | `0x800f0260` | 94.17%              | 1180           | 1176           | No          |
-| [PrepareFramebufferScatterFade](src/n64/drafts/scatterprepare.c)                   | `0x800f00d8` | 93.06%              | 392            | 384            | No          |
 | [DrawScatteredTileScreenWipe](src/n64/drafts/scatterwipe.c)                        | `0x80060724` | 88.01%              | 804            | 804            | No          |
 | [LoadCameraFacingSceneBillboard](src/n64/drafts/scenebillboardload.c)              | `0x801018b8` | 92.66%              | 316            | 316            | No          |
 | [InitializeScorePickupPlacement](src/n64/drafts/scorepickupinit.c)                 | `0x801045e8` | 94.30%              | 516            | 508            | No          |

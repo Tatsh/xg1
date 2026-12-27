@@ -3,8 +3,10 @@
 #include "n64/transitionpattern.h"
 
 void PrepareFramebufferScatterFade(s32 progress) {
-    s32 opacity = TRANSITION_MAX(
-        TRANSITION_MIN(progress / MENU_TRANSITION_FADE_QUANTUM, MENU_TRANSITION_COMPONENT_MAX), 0);
+    s32 opacity = progress;
+
+    opacity = TRANSITION_MAX(
+        TRANSITION_MIN(opacity / MENU_TRANSITION_FADE_QUANTUM, MENU_TRANSITION_COMPONENT_MAX), 0);
 
     DrawFullScreenColorOverlay(MENU_TRANSITION_COMPONENT_MAX, opacity, opacity, opacity);
     gDPPipeSync(g_pGraphicsCommandWriteCursor++);
