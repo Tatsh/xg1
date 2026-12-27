@@ -1,7 +1,7 @@
 #ifndef XG1_N64_DRAFTS_ANIMATIONCAMERA_H
 #define XG1_N64_DRAFTS_ANIMATIONCAMERA_H
 
-#include "n64/drafts/animationmodel.h"
+#include "n64/animationmodel.h"
 
 /** Animation-camera clipping, fog, and colour limits. */
 enum {

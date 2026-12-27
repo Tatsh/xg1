@@ -83,6 +83,12 @@
       "size": 72
     }
   },
+  "src/n64/animationmodel.c": {
+    ".rdata": {
+      "address": "0x8009edd0",
+      "size": 32
+    }
+  },
   "src/n64/animationtransform.c": {
     ".rdata": {
       "address": "0x8009ed30",

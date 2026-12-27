@@ -396,6 +396,7 @@ xg1_add_sn64_sources(xg1_n64
   animationtransform.c
   animationlight.c
   animationlighting.c
+  animationmodel.c
   animatedbillboard.c
   animatedemitter.c
   animatedlensflare.c

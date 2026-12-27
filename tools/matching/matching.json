@@ -229,6 +229,9 @@
   "src/n64/animationlighting.c": {
     "ApplySceneAnimationLighting": "0x800f8a84"
   },
+  "src/n64/animationmodel.c": {
+    "RenderSceneAnimationResourceModel": "0x800fa634"
+  },
   "src/n64/animationreset.c": {
     "ResetSceneAnimationState": "0x800f5e60"
   },

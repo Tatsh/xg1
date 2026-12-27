@@ -1,11 +1,10 @@
-#include "animationmodel.h"
+#include "n64/animationmodel.h"
 
 void RenderSceneAnimationResourceModel(SceneAnimationSlot *slot) {
     f32 rotation[4][4];
     f32 rotatedUp[3];
     Mtx reflectionMatrix;
     s32 index;
-    s32 wipeColumn;
     u32 setGeometry = 0;
     u32 clearGeometry = 0;
     SceneAnimationModelResource *resource;
@@ -34,28 +33,33 @@ void RenderSceneAnimationResourceModel(SceneAnimationSlot *slot) {
                   &rotatedUp[0],
                   &rotatedUp[1],
                   &rotatedUp[2]);
-        slot->up[0] = rotatedUp[0];
-        slot->up[1] = rotatedUp[1];
-        slot->up[2] = rotatedUp[2];
+        {
+            f32 x = rotatedUp[0];
+            f32 y = rotatedUp[1];
+            f32 z = rotatedUp[2];
+
+            slot->up[0] = x;
+            slot->up[1] = y;
+            slot->up[2] = z;
+        }
     }
     if (!ApplySceneAnimationModelTransform(slot)) {
         return;
     }
     if (slot->kind == SCENE_MODEL_TEXTURE_WIPE_KIND) {
         if (g_nSceneAnimationRenderFrame < 0) {
-            wipeColumn = 0;
+            index = 0;
         } else if (g_nSceneAnimationRenderFrame < SCENE_MODEL_WIPE_FIRST_FRAME) {
-            wipeColumn = SCENE_MODEL_WIPE_FRACTION_ONE;
+            index = SCENE_MODEL_WIPE_FRACTION_ONE;
         } else if (g_nSceneAnimationRenderFrame < SCENE_MODEL_WIPE_LAST_FRAME) {
-            wipeColumn = SCENE_MODEL_WIPE_FRACTION_ONE -
-                         ((g_nSceneAnimationRenderFrame - SCENE_MODEL_WIPE_FIRST_FRAME)
-                          << SCENE_MODEL_WIPE_FRACTION_SHIFT) /
-                             (SCENE_MODEL_WIPE_LAST_FRAME - SCENE_MODEL_WIPE_FIRST_FRAME);
+            index = SCENE_MODEL_WIPE_FRACTION_ONE -
+                    ((g_nSceneAnimationRenderFrame - SCENE_MODEL_WIPE_FIRST_FRAME)
+                     << SCENE_MODEL_WIPE_FRACTION_SHIFT) /
+                        (SCENE_MODEL_WIPE_LAST_FRAME - SCENE_MODEL_WIPE_FIRST_FRAME);
         } else {
-            wipeColumn = 0;
+            index = 0;
         }
-        wipeColumn =
-            SCENE_MODEL_MAX(SCENE_MODEL_MIN(wipeColumn, SCENE_MODEL_WIPE_COLUMN_MAXIMUM), 0);
+        index = SCENE_MODEL_MAX(SCENE_MODEL_MIN(index, SCENE_MODEL_WIPE_COLUMN_MAXIMUM), 0);
         gSPSegment(g_pGraphicsCommandWriteCursor++,
                    SCENE_MODEL_WIPE_SEGMENT,
                    g_pAlternateDisplayListCursor);
@@ -73,7 +77,7 @@ void RenderSceneAnimationResourceModel(SceneAnimationSlot *slot) {
                         SCENE_MODEL_COLOR_MAXIMUM);
         gDPSetTileSize(g_pAlternateDisplayListCursor++,
                        G_TX_RENDERTILE,
-                       wipeColumn << G_TEXTURE_IMAGE_FRAC,
+                       index << G_TEXTURE_IMAGE_FRAC,
                        SCENE_MODEL_WIPE_FIRST_ROW << G_TEXTURE_IMAGE_FRAC,
                        (SCENE_MODEL_WIPE_TEXTURE_WIDTH - 1) << G_TEXTURE_IMAGE_FRAC,
                        (SCENE_MODEL_WIPE_TEXTURE_HEIGHT - 1) << G_TEXTURE_IMAGE_FRAC);
@@ -138,15 +142,15 @@ void RenderSceneAnimationResourceModel(SceneAnimationSlot *slot) {
         billboard = slot->boundObject;
         if (slot->kind == SCENE_MODEL_FORWARD_ATTACHMENT_KIND) {
             ((CameraFacingSceneBillboard *)slot->boundObject)->position[0] =
-                slot->position[0] - g_adSceneAnimationCameraOffset[0] +
+                slot->position[0] - g_flSceneAnimationCameraOffsetX +
                 g_pSceneAnimationViewContext->eyePosition[0] +
                 slot->forward[0] * (slot->scale * SCENE_MODEL_FORWARD_ATTACHMENT_DISTANCE);
             ((CameraFacingSceneBillboard *)slot->boundObject)->position[1] =
-                -slot->position[2] - g_adSceneAnimationCameraOffset[1] +
+                -slot->position[2] - g_flSceneAnimationCameraOffsetY +
                 g_pSceneAnimationViewContext->eyePosition[1] -
                 slot->forward[2] * (slot->scale * SCENE_MODEL_FORWARD_ATTACHMENT_DISTANCE);
             ((CameraFacingSceneBillboard *)slot->boundObject)->position[2] =
-                slot->position[1] - g_adSceneAnimationCameraOffset[2] +
+                slot->position[1] - g_flSceneAnimationCameraOffsetZ +
                 g_pSceneAnimationViewContext->eyePosition[2] +
                 slot->forward[1] * (slot->scale * SCENE_MODEL_FORWARD_ATTACHMENT_DISTANCE);
             billboard->color[0] = 0;
@@ -156,15 +160,15 @@ void RenderSceneAnimationResourceModel(SceneAnimationSlot *slot) {
             billboard->scale[1] = slot->scale * SCENE_MODEL_FORWARD_ATTACHMENT_SCALE;
         } else {
             ((CameraFacingSceneBillboard *)slot->boundObject)->position[0] =
-                slot->position[0] - g_adSceneAnimationCameraOffset[0] +
+                slot->position[0] - g_flSceneAnimationCameraOffsetX +
                 g_pSceneAnimationViewContext->eyePosition[0] +
                 slot->up[0] * (slot->scale * SCENE_MODEL_UP_ATTACHMENT_DISTANCE);
             ((CameraFacingSceneBillboard *)slot->boundObject)->position[1] =
-                -slot->position[2] - g_adSceneAnimationCameraOffset[1] +
+                -slot->position[2] - g_flSceneAnimationCameraOffsetY +
                 g_pSceneAnimationViewContext->eyePosition[1] -
                 slot->up[2] * (slot->scale * SCENE_MODEL_UP_ATTACHMENT_DISTANCE);
             ((CameraFacingSceneBillboard *)slot->boundObject)->position[2] =
-                slot->position[1] - g_adSceneAnimationCameraOffset[2] +
+                slot->position[1] - g_flSceneAnimationCameraOffsetZ +
                 g_pSceneAnimationViewContext->eyePosition[2] +
                 slot->up[1] * (slot->scale * SCENE_MODEL_UP_ATTACHMENT_DISTANCE);
             billboard->color[0] = SCENE_MODEL_COLOR_MAXIMUM;

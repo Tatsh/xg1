@@ -1,12 +1,12 @@
-#ifndef XG1_ANIMATIONMODEL_DRAFT_H
-#define XG1_ANIMATIONMODEL_DRAFT_H
+#ifndef XG1_ANIMATIONMODEL_H
+#define XG1_ANIMATIONMODEL_H
 
-#include "animationorientation.h"
+#include "common/drafts/animationorientation.h"
 #include "n64/animationlighting.h"
 #include "n64/animationtransform.h"
+#include "n64/drafts/raceviewport.h"
+#include "n64/scenebillboard.h"
 #include "n64/scrollingquadpair.h"
-#include "raceviewport.h"
-#include "scenebillboard.h"
 
 enum {
     SCENE_MODEL_FIRST_KIND = 23,
@@ -71,7 +71,7 @@ extern f32 g_adSceneAnimationReflectionUp[3];
 extern f32 g_adSceneAnimationReflectionTarget[3];
 
 /**
- * @stub
+ * Renders the model and any attached billboard for the active animation slot.
  * @ghidraAddress USA: 0x800fa634
  */
 void RenderSceneAnimationResourceModel(SceneAnimationSlot *slot);

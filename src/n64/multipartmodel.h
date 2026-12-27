@@ -1,7 +1,7 @@
 #ifndef XG1_N64_MULTIPARTMODEL_H
 #define XG1_N64_MULTIPARTMODEL_H
 
-#include "n64/drafts/animationmodel.h"
+#include "n64/animationmodel.h"
 
 /** Model selection, random displacement, and segmented display-list indices. */
 enum {

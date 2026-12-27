@@ -1,6 +1,6 @@
 #include "n64/scheduledanimationrender.h"
 
-#include "n64/drafts/animationmodel.h"
+#include "n64/animationmodel.h"
 #include "n64/scene.h"
 #include "n64/scheduledanimationload.h"
 

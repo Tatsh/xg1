@@ -115,7 +115,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   pakfilemanagerrender.c
   scatteredtile.c
   animationcamera.c
-  animationmodel.c
   areaexplosion.c
   areaexplosionupdate.c
   artworkpanel.c
