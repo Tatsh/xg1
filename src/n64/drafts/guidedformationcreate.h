@@ -2,7 +2,7 @@
 #define XG1_N64_DRAFTS_GUIDEDFORMATIONCREATE_H
 
 #include "n64/drafts/projectilecreate.h"
-#include "n64/drafts/projectileformation.h"
+#include "n64/projectileformation.h"
 
 /** Weapon formation variants and the corresponding five binary-angle entries. */
 enum {

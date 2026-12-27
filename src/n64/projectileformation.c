@@ -1,4 +1,4 @@
-#include "n64/drafts/projectileformation.h"
+#include "n64/projectileformation.h"
 
 #include "common/libultra/include/memory.h"
 #include "common/vector.h"
@@ -8,7 +8,6 @@ void UpdateTrackGuidedProjectileFormation(TrackGuidedProjectileFormationCandidat
     f32 up[3], lateral[3];
     f32 factors[PROJECTILE_FORMATION_COUNT] = {0.0f, -0.35f, -0.7f, 0.35f, 0.7f};
     f32 offset;
-    RacerWeaponProjectileCandidate *projectile;
     s32 i, count;
     ProjectileFormationPrefixCandidate *formation = &object->formation;
 
@@ -34,37 +33,36 @@ void UpdateTrackGuidedProjectileFormation(TrackGuidedProjectileFormationCandidat
                              PROJECTILE_FORMATION_FORWARD_SPEED;
     count = 0;
     for (i = 0; i < PROJECTILE_FORMATION_COUNT; i++) {
-        projectile = formation->projectiles[i];
-        if (projectile) {
+        if (formation->projectiles[i]) {
+            RacerWeaponProjectileCandidate *member = formation->projectiles[i];
+            RacerWeaponProjectileCandidate *projectile = member;
+            TrackGuidedProjectileFormationCandidate *center;
+            TrackPathProbeCandidate *path = &object->formation.path;
+
             count++;
             offset = factors[i] * object->spread;
             if (factors[i] < 0.0) {
                 lateral[0] =
-                    formation->path.sampleLateralDirections[formation->path.activeSample][0] *
-                    formation->path.sideWidths[1];
+                    path->sampleLateralDirections[path->activeSample][0] * path->sideWidths[1];
                 lateral[1] =
-                    formation->path.sampleLateralDirections[formation->path.activeSample][1] *
-                    formation->path.sideWidths[1];
+                    path->sampleLateralDirections[path->activeSample][1] * path->sideWidths[1];
                 lateral[2] =
-                    formation->path.sampleLateralDirections[formation->path.activeSample][2] *
-                    formation->path.sideWidths[1];
+                    path->sampleLateralDirections[path->activeSample][2] * path->sideWidths[1];
             } else {
                 lateral[0] =
-                    formation->path.sampleLateralDirections[formation->path.activeSample][0] *
-                    formation->path.sideWidths[0];
+                    path->sampleLateralDirections[path->activeSample][0] * path->sideWidths[0];
                 lateral[1] =
-                    formation->path.sampleLateralDirections[formation->path.activeSample][1] *
-                    formation->path.sideWidths[0];
+                    path->sampleLateralDirections[path->activeSample][1] * path->sideWidths[0];
                 lateral[2] =
-                    formation->path.sampleLateralDirections[formation->path.activeSample][2] *
-                    formation->path.sideWidths[0];
+                    path->sampleLateralDirections[path->activeSample][2] * path->sideWidths[0];
             }
-            projectile->position.values[0] = object->position[0] + lateral[0] * offset + up[0];
-            projectile->position.values[1] = object->position[1] + lateral[1] * offset + up[1];
-            projectile->position.values[2] = object->position[2] + lateral[2] * offset + up[2];
-            memcpy(projectile->velocity.values,
-                   formation->velocity,
-                   sizeof(projectile->velocity.values));
+            center = (TrackGuidedProjectileFormationCandidate *)formation;
+            projectile->position.values[0] = center->position[0] + lateral[0] * offset + up[0];
+            projectile->position.values[1] = center->position[1] + lateral[1] * offset + up[1];
+            projectile->position.values[2] = center->position[2] + lateral[2] * offset + up[2];
+            memcpy(member->velocity.values,
+                   object->formation.velocity,
+                   sizeof(member->velocity.values));
         }
     }
     if (object->spread < PROJECTILE_FORMATION_MAXIMUM_SPREAD) {

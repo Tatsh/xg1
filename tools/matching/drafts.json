@@ -384,11 +384,6 @@
     "function": "CreateRacerWeaponProjectile",
     "rodata_address": "0x8009cd88"
   },
-  "src/n64/drafts/projectileformation.c": {
-    "address": "0x800c49e0",
-    "function": "UpdateTrackGuidedProjectileFormation",
-    "rodata_address": "0x8009cd40"
-  },
   "src/n64/drafts/projectilerender.c": {
     "address": "0x800c5f9c",
     "function": "RenderRacerWeaponProjectile",

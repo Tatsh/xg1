@@ -1909,6 +1909,9 @@
   "src/n64/project_point_guarded.c": {
     "ProjectPointWithGuardedHomogeneousDivide": "0x80055564"
   },
+  "src/n64/projectileformation.c": {
+    "UpdateTrackGuidedProjectileFormation": "0x800c49e0"
+  },
   "src/n64/racedifficultyitem.c": {
     "HandleRaceDifficultyMenuItem": "0x800df418"
   },

@@ -584,6 +584,7 @@ xg1_add_sn64_sources(xg1_n64
   ballisticupdate.c
   proceduralbackground.c
   audiodmacache.c
+  projectileformation.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

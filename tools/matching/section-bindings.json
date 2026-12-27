@@ -323,6 +323,12 @@
       "size": 12
     }
   },
+  "src/n64/projectileformation.c": {
+    ".rdata": {
+      "address": "0x8009cd40",
+      "size": 48
+    }
+  },
   "src/n64/raceentrantroster.c": {
     ".rdata": {
       "address": "0x8004c328",
