@@ -46,8 +46,9 @@ enum {
 };
 
 /**
- * @stub
- * Private handlers are compiled together; original instruction layout remains unfinished.
+ * Process compressed sequence events until the next event has a nonzero delay.
+ * @param clientData Compressed sequence player registered with the synthesizer.
+ * @return Microseconds until the next event.
  * @ghidraAddress USA: 0x80081e0c
  */
 s32 HandleCompressedSequencePlayerEvents(void *clientData);

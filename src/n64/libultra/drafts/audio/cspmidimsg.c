@@ -86,10 +86,10 @@ static void HandleCompressedSequenceTempoEvent(ALCSPlayer *player, ALAudioEvent 
 
 /** @stub @ghidraAddress USA: 0x800815dc */
 static void HandleCompressedSequenceMidiMessage(ALCSPlayer *player, ALAudioEvent *event) {
-    u8 status = event->payload.midiEvent.status;
+    u8 channel = event->payload.midiEvent.status & CSP_MIDI_CHANNEL_MASK;
     u8 key = event->payload.midiEvent.data1;
     u8 velocity = event->payload.midiEvent.data2;
-    s32 command = status & CSP_MIDI_COMMAND_MASK;
+    s32 command = event->payload.midiEvent.status & CSP_MIDI_COMMAND_MASK;
     ALSequenceVoice *voice;
     ALSound *sound;
     ALInstrument *instrument;
@@ -105,28 +105,27 @@ static void HandleCompressedSequenceMidiMessage(ALCSPlayer *player, ALAudioEvent
     u8 pan;
     u8 effectMix;
 
-    status &= CSP_MIDI_CHANNEL_MASK;
     switch (command) {
     case CSP_MIDI_NOTE_ON:
         if (velocity != 0) {
             if (player->state != AL_PLAYING) {
                 break;
             }
-            sound = __lookupSoundQuick((ALSeqPlayer *)player, key, velocity, status);
+            sound = __lookupSoundQuick((ALSeqPlayer *)player, key, velocity, channel);
             if (!sound) {
                 break;
             }
-            configuration.priority = player->channels[status].priority;
+            configuration.priority = player->channels[channel].priority;
             configuration.effectBus = 0;
             configuration.unityPitch = 0;
-            voice = __mapVoice((ALSeqPlayer *)player, key, velocity, status);
+            voice = __mapVoice((ALSeqPlayer *)player, key, velocity, channel);
             if (!voice) {
                 break;
             }
             alSynAllocVoice(player->synthesizer, &voice->voice, &configuration);
             voice->sound = sound;
             voice->envelopePhase = CSP_PHASE_ATTACK;
-            voice->phase = player->channels[status].sustain >= CSP_SUSTAIN_THRESHOLD ?
+            voice->phase = player->channels[channel].sustain >= CSP_SUSTAIN_THRESHOLD ?
                                CSP_PHASE_SUSTAIN :
                                CSP_PHASE_NOTE_ON;
             cents = (key - sound->keyMap->keyBase) * CSP_CENTS_PER_SEMITONE + sound->keyMap->detune;
@@ -135,7 +134,7 @@ static void HandleCompressedSequenceMidiMessage(ALCSPlayer *player, ALAudioEvent
             voice->envelopeEndMicroseconds =
                 player->currentMicroseconds + sound->envelope->attackTime;
             voice->oscillatorFlags = 0;
-            instrument = player->channels[status].instrument;
+            instrument = player->channels[channel].instrument;
             oscillatorValue = AL_VOL_FULL;
             if (instrument->tremoloType && player->initOscillator) {
                 delay = player->initOscillator(&oscillatorState,
@@ -165,14 +164,14 @@ static void HandleCompressedSequenceMidiMessage(ALCSPlayer *player, ALAudioEvent
                     nextEvent.type = CSP_VIBRATO_EVENT;
                     nextEvent.payload.oscillator.voice = voice;
                     nextEvent.payload.oscillator.state = oscillatorState;
-                    nextEvent.payload.oscillator.channel = status;
+                    nextEvent.payload.oscillator.channel = channel;
                     alEvtqPostEvent(&player->eventQueue, &nextEvent, delay);
                     voice->oscillatorFlags |= CSP_VIBRATO_ACTIVE;
                 }
             }
             voice->vibratoRatio = oscillatorValue;
-            pitch = player->channels[status].pitchBend * voice->basePitch * voice->vibratoRatio;
-            effectMix = player->channels[status].effectMix;
+            pitch = player->channels[channel].pitchBend * voice->basePitch * voice->vibratoRatio;
+            effectMix = player->channels[channel].effectMix;
             pan = __vsPan(voice, (ALSeqPlayer *)player);
             volume = __vsVol(voice, (ALSeqPlayer *)player);
             attackTime = sound->envelope->attackTime;
@@ -191,7 +190,7 @@ static void HandleCompressedSequenceMidiMessage(ALCSPlayer *player, ALAudioEvent
             alEvtqPostEvent(&player->eventQueue, &nextEvent, attackTime);
             if (event->payload.midiEvent.durationTicks) {
                 nextEvent.type = CSP_DURATION_NOTE_OFF_EVENT;
-                nextEvent.payload.midiEvent.status = status | CSP_MIDI_NOTE_OFF;
+                nextEvent.payload.midiEvent.status = channel | CSP_MIDI_NOTE_OFF;
                 nextEvent.payload.midiEvent.data1 = key;
                 nextEvent.payload.midiEvent.data2 = 0;
                 delay = (u32)player->microsecondsPerTick * event->payload.midiEvent.durationTicks;
@@ -201,7 +200,7 @@ static void HandleCompressedSequenceMidiMessage(ALCSPlayer *player, ALAudioEvent
         }
         /* Fall through. */
     case CSP_MIDI_NOTE_OFF:
-        voice = __lookupVoice((ALSeqPlayer *)player, key, status);
+        voice = __lookupVoice((ALSeqPlayer *)player, key, channel);
         if (voice) {
             if (voice->phase == CSP_PHASE_SUSTAIN) {
                 voice->phase = CSP_PHASE_SUSTAIN_RELEASE;
@@ -213,7 +212,7 @@ static void HandleCompressedSequenceMidiMessage(ALCSPlayer *player, ALAudioEvent
         }
         break;
     case CSP_MIDI_KEY_PRESSURE:
-        voice = __lookupVoice((ALSeqPlayer *)player, key, status);
+        voice = __lookupVoice((ALSeqPlayer *)player, key, channel);
         if (voice) {
             voice->velocity = velocity;
             volume = __vsVol(voice, (ALSeqPlayer *)player);
@@ -223,7 +222,7 @@ static void HandleCompressedSequenceMidiMessage(ALCSPlayer *player, ALAudioEvent
         break;
     case CSP_MIDI_CHANNEL_PRESSURE:
         for (voice = player->activeVoiceHead; voice; voice = voice->next) {
-            if (voice->channel == status) {
+            if (voice->channel == channel) {
                 voice->velocity = key;
                 volume = __vsVol(voice, (ALSeqPlayer *)player);
                 delay = __vsDelta(voice, player->currentMicroseconds);
@@ -234,18 +233,18 @@ static void HandleCompressedSequenceMidiMessage(ALCSPlayer *player, ALAudioEvent
     case CSP_MIDI_CONTROL_CHANGE:
         switch (key) {
         case CSP_MIDI_PAN:
-            player->channels[status].pan = velocity;
+            player->channels[channel].pan = velocity;
             for (voice = player->activeVoiceHead; voice; voice = voice->next) {
-                if (voice->channel == status) {
+                if (voice->channel == channel) {
                     pan = __vsPan(voice, (ALSeqPlayer *)player);
                     alSynSetPan(player->synthesizer, &voice->voice, pan);
                 }
             }
             break;
         case CSP_MIDI_VOLUME:
-            player->channels[status].volume = velocity;
+            player->channels[channel].volume = velocity;
             for (voice = player->activeVoiceHead; voice; voice = voice->next) {
-                if (voice->channel == status && voice->envelopePhase != CSP_PHASE_RELEASE) {
+                if (voice->channel == channel && voice->envelopePhase != CSP_PHASE_RELEASE) {
                     volume = __vsVol(voice, (ALSeqPlayer *)player);
                     delay = __vsDelta(voice, player->currentMicroseconds);
                     alSynSetVol(player->synthesizer, &voice->voice, volume, delay);
@@ -253,12 +252,12 @@ static void HandleCompressedSequenceMidiMessage(ALCSPlayer *player, ALAudioEvent
             }
             break;
         case CSP_MIDI_PRIORITY:
-            player->channels[status].priority = velocity;
+            player->channels[channel].priority = velocity;
             break;
         case CSP_MIDI_SUSTAIN:
-            player->channels[status].sustain = velocity;
+            player->channels[channel].sustain = velocity;
             for (voice = player->activeVoiceHead; voice; voice = voice->next) {
-                if (voice->channel == status && voice->phase != CSP_PHASE_RELEASE) {
+                if (voice->channel == channel && voice->phase != CSP_PHASE_RELEASE) {
                     if (velocity >= CSP_SUSTAIN_THRESHOLD) {
                         if (voice->phase == CSP_PHASE_NOTE_ON) {
                             voice->phase = CSP_PHASE_SUSTAIN;
@@ -275,9 +274,9 @@ static void HandleCompressedSequenceMidiMessage(ALCSPlayer *player, ALAudioEvent
             }
             break;
         case CSP_MIDI_EFFECT_MIX:
-            player->channels[status].effectMix = velocity;
+            player->channels[channel].effectMix = velocity;
             for (voice = player->activeVoiceHead; voice; voice = voice->next) {
-                if (voice->channel == status) {
+                if (voice->channel == channel) {
                     alSynSetFXMix(player->synthesizer, &voice->voice, velocity);
                 }
             }
@@ -286,17 +285,17 @@ static void HandleCompressedSequenceMidiMessage(ALCSPlayer *player, ALAudioEvent
         break;
     case CSP_MIDI_PROGRAM_CHANGE:
         if (key < player->bank->instrumentCount) {
-            __setInstChanState((ALSeqPlayer *)player, player->bank->instruments[key], status);
+            __setInstChanState((ALSeqPlayer *)player, player->bank->instruments[key], channel);
         }
         break;
     case CSP_MIDI_PITCH_BEND:
         pitch =
-            alCents2Ratio(player->channels[status].pitchBendRange *
+            alCents2Ratio(player->channels[channel].pitchBendRange *
                           ((velocity << CSP_PITCH_BEND_MSB_SHIFT) + key - CSP_PITCH_BEND_CENTER) /
                           CSP_PITCH_BEND_CENTER);
-        player->channels[status].pitchBend = pitch;
+        player->channels[channel].pitchBend = pitch;
         for (voice = player->activeVoiceHead; voice; voice = voice->next) {
-            if (voice->channel == status) {
+            if (voice->channel == channel) {
                 alSynSetPitch(player->synthesizer,
                               &voice->voice,
                               voice->basePitch * pitch * voice->vibratoRatio);
@@ -311,8 +310,8 @@ s32 HandleCompressedSequencePlayerEvents(void *clientData) {
     ALAudioEvent nextEvent;
     ALVoice *voice;
     ALSequenceVoice *state;
-    void *oscillatorState;
-    f32 pitch;
+    void *tremoloState;
+    void *vibratoState;
     f32 oscillatorValue;
     u8 channel;
     s32 delay;
@@ -368,36 +367,38 @@ s32 HandleCompressedSequencePlayerEvents(void *clientData) {
             if (state->envelopePhase == CSP_PHASE_ATTACK) {
                 state->envelopePhase = CSP_PHASE_DECAY;
             }
-            ramp = player->nextEvent.payload.voiceRamp.rampMicroseconds;
-            state->envelopeEndMicroseconds = player->currentMicroseconds + ramp;
+            delay = player->nextEvent.payload.voiceRamp.rampMicroseconds;
+            state->envelopeEndMicroseconds = player->currentMicroseconds + delay;
             state->envelopeGain = player->nextEvent.payload.voiceRamp.volume;
             volume = __vsVol(state, (ALSeqPlayer *)player);
-            alSynSetVol(player->synthesizer, voice, volume, ramp);
+            alSynSetVol(player->synthesizer, voice, volume, delay);
             break;
         case AL_TREM_OSC_EVT:
-            oscillatorState = player->nextEvent.payload.oscillator.state;
+            tremoloState = player->nextEvent.payload.oscillator.state;
             state = player->nextEvent.payload.oscillator.voice;
-            delay = player->updateOscillator(oscillatorState, &oscillatorValue);
+            delay = player->updateOscillator(tremoloState, &oscillatorValue);
             state->tremoloVolume = (u32)oscillatorValue;
             volume = __vsVol(state, (ALSeqPlayer *)player);
             ramp = __vsDelta(state, player->currentMicroseconds);
             alSynSetVol(player->synthesizer, &state->voice, volume, ramp);
             nextEvent.type = AL_TREM_OSC_EVT;
             nextEvent.payload.oscillator.voice = state;
-            nextEvent.payload.oscillator.state = oscillatorState;
+            nextEvent.payload.oscillator.state = tremoloState;
             alEvtqPostEvent(&player->eventQueue, &nextEvent, delay);
             break;
         case AL_VIB_OSC_EVT:
-            oscillatorState = player->nextEvent.payload.oscillator.state;
+            vibratoState = player->nextEvent.payload.oscillator.state;
             state = player->nextEvent.payload.oscillator.voice;
             channel = player->nextEvent.payload.oscillator.channel;
-            delay = player->updateOscillator(oscillatorState, &oscillatorValue);
+            delay = player->updateOscillator(vibratoState, &oscillatorValue);
             state->vibratoRatio = oscillatorValue;
-            pitch = player->channels[channel].pitchBend * (state->basePitch * state->vibratoRatio);
-            alSynSetPitch(player->synthesizer, &state->voice, pitch);
+            alSynSetPitch(player->synthesizer,
+                          &state->voice,
+                          player->channels[channel].pitchBend *
+                              (state->basePitch * state->vibratoRatio));
             nextEvent.type = AL_VIB_OSC_EVT;
             nextEvent.payload.oscillator.voice = state;
-            nextEvent.payload.oscillator.state = oscillatorState;
+            nextEvent.payload.oscillator.state = vibratoState;
             nextEvent.payload.oscillator.channel = channel;
             alEvtqPostEvent(&player->eventQueue, &nextEvent, delay);
             break;
