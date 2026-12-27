@@ -12,12 +12,17 @@ enum {
     SPATIAL_SOUND_NEAREST_LISTENER = -1 /*!< Select the closest active listener. */
 };
 
+/** Per-frame movement copied as a unit into the inactive audio bank. */
+typedef struct {
+    f32 values[3]; /*!< World-space displacement along X, Y, and Z. */
+} AudioMotionVector;
+
 /** One complete 60-byte camera/listener snapshot, copied before the active bank changes. */
 typedef struct {
-    f32 eyePosition[3];    /*!< Camera eye, copied from the camera's first vector. */
-    f32 targetPosition[3]; /*!< Camera target used as the acoustic distance origin. */
-    f32 upVector[3];       /*!< Camera up vector used to construct the stereo axis. */
-    f32 velocity[3]; /*!< Camera eye displacement per update, copied from camera offset 0xc0. */
+    f32 eyePosition[3];         /*!< Camera eye, copied from the camera's first vector. */
+    f32 targetPosition[3];      /*!< Camera target used as the acoustic distance origin. */
+    f32 upVector[3];            /*!< Camera up vector used to construct the stereo axis. */
+    AudioMotionVector velocity; /*!< Camera eye displacement copied from camera offset 0xc0. */
     f32 attachedPosition[3]; /*!< Position from camera offset 0xd0's pointer, or zero if absent. */
 } AudioListenerSnapshot;
 

@@ -15,13 +15,13 @@ enum {
 
 /** Complete 44-byte racer audio snapshot, written before the active bank changes. */
 typedef struct {
-    f32 position[3];        /*!< World position copied from the racer origin. */
-    f32 displacement[3];    /*!< Per-update movement copied from racer offset 0x53c. */
-    f32 forwardSpeed;       /*!< Signed speed used for engine volume and pitch. */
-    s32 cameraMode;         /*!< Camera mode used by wind-sound response selection. */
-    s32 soundRacerIndex;    /*!< Racer index copied from offset 0x6c4. */
-    s32 frontContactFrames; /*!< Contact updates used to suppress airborne wind. */
-    s32 frontContactKind;   /*!< Front movement contact kind copied from racer offset 0x33c. */
+    f32 position[3];                /*!< World position copied from the racer origin. */
+    AudioMotionVector displacement; /*!< Per-update movement copied from racer offset 0x53c. */
+    f32 forwardSpeed;               /*!< Signed speed used for engine volume and pitch. */
+    s32 cameraMode;                 /*!< Camera mode used by wind-sound response selection. */
+    s32 soundRacerIndex;            /*!< Racer index copied from offset 0x6c4. */
+    s32 frontContactFrames;         /*!< Contact updates used to suppress airborne wind. */
+    s32 frontContactKind; /*!< Front movement contact kind copied from racer offset 0x33c. */
 } AudioRacerSnapshot;
 
 /** Two consecutive snapshots per racer, with an 88-byte racer stride. */

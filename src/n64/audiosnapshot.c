@@ -1,6 +1,5 @@
 #include "n64/audiosnapshot.h"
 
-#include "common/libultra/include/memory.h"
 #include "n64/drafts/continuoussound.h"
 #include "n64/drafts/raceviewport.h"
 
@@ -29,9 +28,8 @@ void SnapshotRacerAudioMotion(void) {
             camera->view.upVector[1];
         g_adAudioListenerSnapshots[index][1 - g_nAudioSnapshotBank].upVector[2] =
             camera->view.upVector[2];
-        memcpy(g_adAudioListenerSnapshots[index][1 - g_nAudioSnapshotBank].velocity,
-               camera->frameDisplacement,
-               sizeof(camera->frameDisplacement));
+        g_adAudioListenerSnapshots[index][1 - g_nAudioSnapshotBank].velocity =
+            *(const AudioMotionVector *)camera->frameDisplacement;
         if (camera->racer) {
             g_adAudioListenerSnapshots[index][1 - g_nAudioSnapshotBank].attachedPosition[0] =
                 camera->racer->position[0];
@@ -50,9 +48,8 @@ void SnapshotRacerAudioMotion(void) {
         g_adAudioRacerSnapshots[index][1 - g_nAudioSnapshotBank].position[0] = racer->position[0];
         g_adAudioRacerSnapshots[index][1 - g_nAudioSnapshotBank].position[1] = racer->position[1];
         g_adAudioRacerSnapshots[index][1 - g_nAudioSnapshotBank].position[2] = racer->position[2];
-        memcpy(g_adAudioRacerSnapshots[index][1 - g_nAudioSnapshotBank].displacement,
-               racer->frameDisplacement,
-               sizeof(racer->frameDisplacement));
+        g_adAudioRacerSnapshots[index][1 - g_nAudioSnapshotBank].displacement =
+            *(const AudioMotionVector *)racer->frameDisplacement;
         g_adAudioRacerSnapshots[index][1 - g_nAudioSnapshotBank].forwardSpeed = racer->forwardSpeed;
         g_adAudioRacerSnapshots[index][1 - g_nAudioSnapshotBank].cameraMode = racer->cameraMode;
         g_adAudioRacerSnapshots[index][1 - g_nAudioSnapshotBank].soundRacerIndex =

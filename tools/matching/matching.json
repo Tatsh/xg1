@@ -264,6 +264,9 @@
   "src/n64/audiolistenerrange.c": {
     "IsPointWithinAudioListenerRange": "0x8005ab24"
   },
+  "src/n64/audiosnapshot.c": {
+    "SnapshotRacerAudioMotion": "0x8005b7d8"
+  },
   "src/n64/audiosubmit.c": {
     "SubmitAudioFrameAndRecycleDma": "0x80058d7c"
   },

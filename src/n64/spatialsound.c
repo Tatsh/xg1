@@ -71,9 +71,9 @@ s32 CalculateSpatialSoundParameters(f32 x,
             return 0;
         }
         *volumeFixed16 *= g_dSpatialSoundUnity - distance * g_flSpatialSoundDistanceScale;
-        relativeVelocity[0] = listener->velocity[0] - velocityX;
-        relativeVelocity[1] = listener->velocity[1] - velocityY;
-        relativeVelocity[2] = listener->velocity[2] - velocityZ;
+        relativeVelocity[0] = listener->velocity.values[0] - velocityX;
+        relativeVelocity[1] = listener->velocity.values[1] - velocityY;
+        relativeVelocity[2] = listener->velocity.values[2] - velocityZ;
         NormalizeVectorComponentsOrZero(&direction[0], &direction[1], &direction[2]);
         radialVelocity = DotProduct3(direction, relativeVelocity);
         pitch =

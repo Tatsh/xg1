@@ -18,9 +18,9 @@ s32 HandleRacerWindSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 us
         /* Release also applies the final control update. */
     case SOUND_EFFECT_CALLBACK_UPDATE:
         if (racer->frontContactFrames >= WIND_SOUND_MINIMUM_CONTACT_FRAMES) {
-            speed = __builtin_sqrtf(racer->displacement[0] * racer->displacement[0] +
-                                    racer->displacement[1] * racer->displacement[1] +
-                                    racer->displacement[2] * racer->displacement[2]);
+            speed = __builtin_sqrtf(racer->displacement.values[0] * racer->displacement.values[0] +
+                                    racer->displacement.values[1] * racer->displacement.values[1] +
+                                    racer->displacement.values[2] * racer->displacement.values[2]);
             switch (racer->frontContactKind) {
             case WIND_SOUND_NORMAL_RESPONSE_CONTACT:
                 pitch = SPATIAL_SOUND_MIN(speed * g_dWindSoundNormalPitchScale,

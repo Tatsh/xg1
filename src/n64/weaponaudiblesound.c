@@ -19,7 +19,7 @@ s32 HandleAudibleTrackedSourceSound(s32 event,
         return HandleSpatialSoundLifecycle(event,
                                            slot,
                                            position,
-                                           source->displacement,
+                                           source->displacement.values,
                                            source->soundRacerIndex,
                                            TRACKED_SOUND_STOP_WHEN_SILENT,
                                            0);
