@@ -1,4 +1,4 @@
-#include "n64/drafts/guidedprojectileupdate.h"
+#include "n64/guidedprojectileupdate.h"
 
 #include "combateffect.h"
 #include "n64/drafts/weaponupdate.h"
@@ -9,7 +9,7 @@ void UpdateTrackGuidedAreaProjectile(TrackGuidedAreaProjectileUpdateView *object
     TrackGuidedAreaProjectilePrefix *projectile;
     f32 position[3], up[3], negativePosition[3];
     f32 *pathPosition, *direction;
-    f32 width, targetScale, disruption;
+    f32 width, targetScale;
     s32 i;
     RacerPhysicsStateCandidate *racer;
 
@@ -47,9 +47,11 @@ void UpdateTrackGuidedAreaProjectile(TrackGuidedAreaProjectileUpdateView *object
     *(GuidedProjectileHistoryVector *)projectile->historyUpVectors[projectile->historyPhase >> 1] =
         *(GuidedProjectileHistoryVector *)
              projectile->path.sampleUpVectors[projectile->path.activeSample];
-    width = projectile->path.sideWidths[0] < projectile->path.sideWidths[1] ?
-                projectile->path.sideWidths[0] :
-                projectile->path.sideWidths[1];
+    if (projectile->path.sideWidths[0] < projectile->path.sideWidths[1]) {
+        width = projectile->path.sideWidths[0];
+    } else {
+        width = projectile->path.sideWidths[1];
+    }
     targetScale = width * g_dGuidedProjectileWidthScale;
     if (projectile->remainingFrames > GUIDED_PROJECTILE_FADE_FRAMES) {
         projectile->scale = InterpolateFloatWith4096Weight(
@@ -62,8 +64,9 @@ void UpdateTrackGuidedAreaProjectile(TrackGuidedAreaProjectileUpdateView *object
     projectile->velocity[0] = negativePosition[0] + object->projectile.position[0];
     projectile->velocity[1] = negativePosition[1] + object->projectile.position[1];
     projectile->velocity[2] = negativePosition[2] + object->projectile.position[2];
-    disruption = g_flGuidedProjectileSteeringDisruption;
-    for (i = 0; i < g_nCollisionRacerLimit; ++i) {
+
+    /* The original loop rereads the limit after each racer and the tick on each hit. */
+    for (i = 0; i < *(volatile s32 *)&g_nCollisionRacerLimit; ++i) {
         racer = &g_adRacerPhysicsStates[i];
         if (racer != projectile->owner) {
             /* The distance sum uses X, Z, Y order for its single-precision rounding. */
@@ -72,9 +75,9 @@ void UpdateTrackGuidedAreaProjectile(TrackGuidedAreaProjectileUpdateView *object
             position[1] = racer->position[2] - object->projectile.position[2];
             if (__builtin_sqrtf(position[0] * position[0] + position[1] * position[1] +
                                 position[2] * position[2]) <= width) {
-                racer->steeringDisruption = disruption;
+                racer->steeringDisruption = g_flGuidedProjectileSteeringDisruption;
                 racer->inputEffectFrames = GUIDED_PROJECTILE_INPUT_EFFECT_FRAMES;
-                racer->lastHitTick = g_nSimulationTick;
+                racer->lastHitTick = *(volatile s32 *)&g_nSimulationTick;
             }
         }
     }

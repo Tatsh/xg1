@@ -1,7 +1,7 @@
 #ifndef XG1_N64_GUIDEDPROJECTILECREATE_H
 #define XG1_N64_GUIDEDPROJECTILECREATE_H
 
-#include "n64/drafts/guidedprojectileupdate.h"
+#include "n64/guidedprojectileupdate.h"
 #include "n64/sound.h"
 
 /** Constructor lifetime, visibility, and spatial sound parameters. */

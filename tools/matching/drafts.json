@@ -159,11 +159,6 @@
     "function": "CreateTrackGuidedProjectileFormation",
     "rodata_address": "0x8009cd08"
   },
-  "src/n64/drafts/guidedprojectileupdate.c": {
-    "address": "0x800fe6f4",
-    "function": "UpdateTrackGuidedAreaProjectile",
-    "rodata_address": "0x8009efe8"
-  },
   "src/n64/drafts/heatstyle.c": {
     "address": "0x800b2324",
     "function": "AcquireProceduralTextureStyle",

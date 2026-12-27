@@ -1454,3 +1454,7 @@ PROVIDE(g_flOrientationMatrixRecomputedUpFallbackX = 0x8004bcb4);
 PROVIDE(g_nVehicleSelectionExitAllowed = 0x801806d8);
 PROVIDE(g_nVehicleSelectionExitRequested = 0x801802d0);
 PROVIDE(g_flOrientationMatrixHomogeneousUnit = 0x8004bcb8);
+PROVIDE(g_dGuidedProjectileForwardDistance = 0x8009efe8);
+PROVIDE(g_flGuidedProjectilePositionWeight = 0x8009eff0);
+PROVIDE(g_dGuidedProjectileWidthScale = 0x8009eff8);
+PROVIDE(g_flGuidedProjectileSteeringDisruption = 0x8009f000);

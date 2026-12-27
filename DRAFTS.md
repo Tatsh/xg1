@@ -49,7 +49,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderFullViewportRaceHud](src/n64/drafts/fullracehud.c)                          | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |
 | [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                             | `0x80053978` | 91.87%              | 3308           | 3332           | No          |
 | [CreateTrackGuidedProjectileFormation](src/n64/drafts/guidedformationcreate.c)     | `0x800c46b0` | 95.66%              | 816            | 812            | No          |
-| [UpdateTrackGuidedAreaProjectile](src/n64/drafts/guidedprojectileupdate.c)         | `0x800fe6f4` | 91.57%              | 944            | 928            | No          |
 | [AcquireProceduralTextureStyle](src/n64/drafts/heatstyle.c)                        | `0x800b2324` | 100.00%             | 484            | 484            | Yes         |
 | [ConvertHeatIntensityToRenderTextures](src/n64/drafts/heattextureconvert.c)        | `0x800b1eac` | 63.82%              | 288            | 288            | No          |
 | [ProjectLensFlareSourceForView](src/n64/drafts/lensflareproject.c)                 | `0x800ff1c4` | 91.84%              | 664            | 664            | No          |
