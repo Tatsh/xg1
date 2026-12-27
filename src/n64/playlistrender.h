@@ -1,10 +1,10 @@
-#ifndef XG1_PLAYLISTRENDER_DRAFT_H
-#define XG1_PLAYLISTRENDER_DRAFT_H
+#ifndef XG1_PLAYLISTRENDER_H
+#define XG1_PLAYLISTRENDER_H
 
 #include "font.h"
 #include "graphicsmemory.h"
 #include "localization.h"
-#include "playlistsound.h"
+#include "n64/drafts/playlistsound.h"
 #include "presentation.h"
 
 enum {
@@ -68,7 +68,7 @@ void RenderScenePlaylistEntry(SceneAnimationState *animation,
                               s32 overlayEnabled);
 
 /**
- * @stub Exact instruction matching remains unfinished.
+ * Render the playlist transition and its timed text lines.
  * @ghidraAddress USA: 0x800d9f30
  */
 void RenderScenePlaylistPresentation(void);

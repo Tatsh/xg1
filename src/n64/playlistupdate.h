@@ -2,8 +2,8 @@
 #define XG1_N64_PLAYLISTUPDATE_H
 
 #include "n64/drafts/lensflarerender.h"
-#include "n64/drafts/playlistrender.h"
 #include "n64/menu.h"
+#include "n64/playlistrender.h"
 
 /** Sequence bounds, fixed-point thresholds, flare handling, and menu exit parameters. */
 enum {

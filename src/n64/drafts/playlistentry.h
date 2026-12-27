@@ -4,7 +4,7 @@
 #include "framebuffertransition.h"
 #include "lensflare.h"
 #include "n64/playlistoverlay.h"
-#include "playlistrender.h"
+#include "n64/playlistrender.h"
 #include "resource.h"
 #include "sprite.h"
 

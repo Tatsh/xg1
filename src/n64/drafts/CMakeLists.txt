@@ -4,7 +4,6 @@ set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_drafts)
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(areaexplosion.c PROPERTIES COMPILE_OPTIONS "-fno-cse-follow-jumps")
-  set_source_files_properties(playlistrender.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(driversaveread.c PROPERTIES COMPILE_OPTIONS "-fno-cse-follow-jumps")
   set_source_files_properties(selectionpanel.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(lensflareproject.c PROPERTIES
@@ -157,7 +156,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   pickupqueue.c
   pathresolve.c
   playlistentry.c
-  playlistrender.c
   playlistsound.c
   pointlights.c
   preparedtext.c

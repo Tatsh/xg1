@@ -249,11 +249,6 @@
     "function": "RenderScenePlaylistEntry",
     "rodata_address": "0x8009df5c"
   },
-  "src/n64/drafts/playlistrender.c": {
-    "address": "0x800d9f30",
-    "function": "RenderScenePlaylistPresentation",
-    "rodata_address": "0x8009df74"
-  },
   "src/n64/drafts/playlistsound.c": {
     "address": "0x800da73c",
     "function": "UpdateScenePlaylistSpatialSoundParameters",

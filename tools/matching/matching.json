@@ -1898,6 +1898,9 @@
   "src/n64/playlistoverlay.c": {
     "RenderScenePlaylistOverlay": "0x800d95c0"
   },
+  "src/n64/playlistrender.c": {
+    "RenderScenePlaylistPresentation": "0x800d9f30"
+  },
   "src/n64/playlistsoundchannel.c": {
     "HandleScenePlaylistSoundChannel": "0x800daef8"
   },

@@ -1,4 +1,4 @@
-#include "playlistrender.h"
+#include "n64/playlistrender.h"
 
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -11,6 +11,7 @@ void RenderScenePlaylistPresentation(void) {
     s32 phase;
     s32 alpha;
     s32 slidePhase;
+    s32 linePhase;
     f32 firstOffset;
     f32 secondOffset;
 
@@ -48,13 +49,14 @@ void RenderScenePlaylistPresentation(void) {
         pair = g_nScenePlaylistTextClockFixed16 / PLAYLIST_TEXT_FIXED_ONE;
         phase = g_nScenePlaylistTextClockFixed16 & PLAYLIST_TEXT_FRACTION_MASK;
         alpha = MAX(MIN(TEXT_FADE(phase), PLAYLIST_TEXT_OPAQUE), 0);
-        slidePhase =
-            phase * PLAYLIST_TEXT_SLIDE_RATE_NUMERATOR / PLAYLIST_TEXT_SLIDE_RATE_DENOMINATOR;
-        firstOffset = PLAYLIST_TEXT_SLIDE_DISTANCE - slidePhase * PLAYLIST_TEXT_SLIDE_SCALE;
+        slidePhase = phase * PLAYLIST_TEXT_SLIDE_RATE_NUMERATOR;
+        linePhase = slidePhase / PLAYLIST_TEXT_SLIDE_RATE_DENOMINATOR;
+        firstOffset = PLAYLIST_TEXT_SLIDE_DISTANCE - linePhase * PLAYLIST_TEXT_SLIDE_SCALE;
         firstOffset = firstOffset >= 0.0f ? firstOffset : 0.0f;
         firstOffset = firstOffset * firstOffset * firstOffset * PLAYLIST_TEXT_CUBIC_SCALE;
-        secondOffset = PLAYLIST_TEXT_SLIDE_DISTANCE -
-                       (slidePhase - PLAYLIST_TEXT_SECOND_LINE_DELAY) * PLAYLIST_TEXT_SLIDE_SCALE;
+        linePhase =
+            slidePhase / PLAYLIST_TEXT_SLIDE_RATE_DENOMINATOR - PLAYLIST_TEXT_SECOND_LINE_DELAY;
+        secondOffset = PLAYLIST_TEXT_SLIDE_DISTANCE - linePhase * PLAYLIST_TEXT_SLIDE_SCALE;
         secondOffset = secondOffset >= 0.0f ? secondOffset : 0.0f;
         secondOffset = secondOffset * secondOffset * secondOffset * PLAYLIST_TEXT_CUBIC_SCALE;
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
