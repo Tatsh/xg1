@@ -439,11 +439,6 @@
     "function": "LoadCameraFacingSceneBillboard",
     "rodata_address": "0x8009f138"
   },
-  "src/n64/drafts/scorepickupinit.c": {
-    "address": "0x801045e8",
-    "function": "InitializeScorePickupPlacement",
-    "rodata_address": "0x8009f278"
-  },
   "src/n64/drafts/scorepickupupdate.c": {
     "address": "0x80104b48",
     "function": "UpdateScorePickupState",

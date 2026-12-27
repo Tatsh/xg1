@@ -2260,6 +2260,9 @@
   "src/n64/scorepickupcreate.c": {
     "CreateTrackScorePickup": "0x801047ec"
   },
+  "src/n64/scorepickupinit.c": {
+    "InitializeScorePickupPlacement": "0x801045e8"
+  },
   "src/n64/scorepickuprender.c": {
     "RenderScorePickupArtwork": "0x801052ac"
   },

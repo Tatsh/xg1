@@ -485,6 +485,12 @@
       "size": 8
     }
   },
+  "src/n64/scorepickupinit.c": {
+    ".rdata": {
+      "address": "0x8009f278",
+      "size": 4
+    }
+  },
   "src/n64/screenflash.c": {
     ".rdata": {
       "address": "0x8009ea68",

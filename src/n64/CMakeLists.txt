@@ -554,6 +554,7 @@ xg1_add_sn64_sources(xg1_n64
   graphicstasksubmit.c
   trackflashcreate.c
   scorepickupcreate.c
+  scorepickupinit.c
   scrollingtrackcreate.c
   scrollingtrackeffect.c
   spatialsoundlifecycle.c

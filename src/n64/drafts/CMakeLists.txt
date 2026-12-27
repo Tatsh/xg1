@@ -89,7 +89,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(preparedtext.c PROPERTIES COMPILE_OPTIONS "-fno-rerun-cse-after-loop")
   set_source_files_properties(raceviewport.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-rerun-cse-after-loop")
   set_source_files_properties(rearradar.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
-  set_source_files_properties(scorepickupinit.c PROPERTIES COMPILE_OPTIONS "-fno-expensive-optimizations")
   set_source_files_properties(tallracehud.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
   set_source_files_properties(textentryupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(textracehud.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-expensive-optimizations;-fno-cse-follow-jumps")
@@ -208,7 +207,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   styledtext.c
   trackcollisiongeometry.c
   trackcategory.c
-  scorepickupinit.c
   trackpickup.c
   trackrecordpreview.c
   trackpickupload.c
