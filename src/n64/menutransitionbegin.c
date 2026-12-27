@@ -5,14 +5,9 @@ void BeginFrontendScreenTransition(MenuScreenDescriptor *descriptor) {
     s32 index, selected, executing, currentOrFirst;
     u32 count;
     MenuScreenDescriptor *screen;
-    MenuScreenLayer *layers;
     s32 openingStyle, openingStep, closingStyle, closingStep;
     u32 color;
 
-    count = g_nMenuScreenCount;
-    layers = g_adFrontendScreenLayers;
-    executing = g_nExecutingFrontendScreenLayerIndex;
-    currentOrFirst = executing >= 0 ? executing : 0;
     openingStyle = g_nNextFrontendTransitionOpeningStyle;
     openingStep = g_nNextFrontendTransitionOpeningStep;
     closingStyle = g_nNextFrontendTransitionClosingStyle;
@@ -25,13 +20,18 @@ void BeginFrontendScreenTransition(MenuScreenDescriptor *descriptor) {
     g_nNextFrontendTransitionClosingStep = MENU_FADE_DEFAULT_STEP;
     g_dwNextFrontendTransitionColor = MENU_FADE_DEFAULT_COLOR;
 
+    executing = g_nExecutingFrontendScreenLayerIndex;
+    currentOrFirst = executing < 0 ? 0 : executing;
+    count = g_nMenuScreenCount;
+
     g_nFrontendTransitionOpeningStyle = openingStyle;
     g_nFrontendTransitionOpeningStep = openingStep;
     g_nFrontendTransitionClosingStyle = closingStyle;
     g_nFrontendTransitionClosingStep = closingStep;
     g_dwFrontendTransitionColor = color;
 
-    for (index = 0;; index++) {
+    index = 0;
+    while (1) {
         if ((u32)index >= count) {
             break;
         }
@@ -49,15 +49,15 @@ void BeginFrontendScreenTransition(MenuScreenDescriptor *descriptor) {
         if (selected < 0) {
             if ((u32)selected >= count) {
                 screen = 0;
-            } else {
-                screen = layers[selected].descriptor;
+                goto compare;
             }
-        } else {
-            screen = layers[selected].descriptor;
         }
+        screen = g_adFrontendScreenLayers[selected].descriptor;
+    compare:
         if (screen == descriptor) {
             break;
         }
+        index++;
     }
     InsertMenuScreen(
         (MenuScreenDescriptor *)g_apfnFrontendTransitionCallbacks, index, MENU_FADE_FOCUS);

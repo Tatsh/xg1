@@ -1689,6 +1689,9 @@
   "src/n64/menutransition.c": {
     "RenderMenuTransitionFrame": "0x8005c0a8"
   },
+  "src/n64/menutransitionbegin.c": {
+    "BeginFrontendScreenTransition": "0x8005f6bc"
+  },
   "src/n64/menuworker.c": {
     "MenuTaskThreadMain": "0x8005c2e4"
   },
