@@ -102,6 +102,7 @@ g_nPakDialogOpacity = 0x80097698;
 g_szPakDialogMessageFormat = 0x8004c73c;
 g_dwMenuWidgetDefaultTextColorRgb = 0x8016a500;
 g_dwMenuWidgetSecondaryTextColorRgb = 0x80175390;
+g_szMenuCyclingChoiceTextFormat = 0x8004c4ac;
 g_nMenuWidgetFontPixelHeight = 0x80168980;
 g_nMenuWidgetTextOpacity = 0x8016a1b8;
 g_adControllerPakOperations = 0x8016ec28;

@@ -427,7 +427,6 @@ PROVIDE(g_dFixedOrientationUpPerturbation = 0x8004bc88);
 PROVIDE(g_flFixedOrientationPerturbedCrossFallbackX = 0x8004bc90);
 PROVIDE(g_flFixedOrientationRecomputedUpFallbackX = 0x8004bc94);
 PROVIDE(g_flFixedOrientationFixedScale = 0x8004bc98);
-PROVIDE(g_szMenuCyclingChoiceTextFormat = 0x8004c4ac);
 PROVIDE(g_flProjectileInitialTrailRadius = 0x8009cd70);
 PROVIDE(g_dProjectileTrailRestartFraction = 0x8009cd78);
 PROVIDE(g_flProjectileInitialRadiusStep = 0x8009cd80);

@@ -10,10 +10,15 @@ s32 HandleMenuTextButtonEvent(
     s32 y;
     s32 width;
     s32 height;
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+    register s32 quarterHeight __asm__("$3");
+#else
     s32 quarterHeight;
+#endif
     u32 flags;
     s32 opacity;
     u32 color;
+    s32 *fontHeight;
 
     (void)context;
     switch (event) {
@@ -28,12 +33,13 @@ s32 HandleMenuTextButtonEvent(
                   MENU_TEXT_BUTTON_DIM_ALPHA;
         color = flags & MENU_ENTRY_SELECTED ? g_dwMenuWidgetSecondaryTextColorRgb :
                                               g_dwMenuWidgetDefaultTextColorRgb;
+        fontHeight = &g_nMenuWidgetFontPixelHeight;
         quarterHeight = g_nMenuWidgetFontPixelHeight / CHOICE_WIDGET_HEIGHT_DIVISOR;
         RenderFormattedStyledText(
             &g_pGraphicsCommandWriteCursor,
             g_szMenuCyclingChoiceTextFormat,
-            g_nMenuWidgetFontPixelHeight,
-            g_nMenuWidgetFontPixelHeight + quarterHeight,
+            *fontHeight,
+            *fontHeight + quarterHeight,
             flags & CHOICE_WIDGET_LEFT_ALIGNED ? FONT_ALIGN_LEFT : FONT_ALIGN_CENTER,
             color,
             g_nMenuWidgetTextOpacity * opacity / CHOICE_WIDGET_OPACITY_DIVISOR,

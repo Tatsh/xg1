@@ -2366,6 +2366,9 @@
   "src/n64/teleportpair.c": {
     "CreateRacerTeleportPortalPair": "0x800d4f8c"
   },
+  "src/n64/textbutton.c": {
+    "HandleMenuTextButtonEvent": "0x8006fcf8"
+  },
   "src/n64/textentry.c": {
     "InitializeTextEntryKeyboard": "0x800db1b8",
     "ReleaseTextEntryKeyboard": "0x800db24c"

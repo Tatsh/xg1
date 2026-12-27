@@ -105,6 +105,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(audiosnapshot.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(audiodmacache.c audiosubmit.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(framebufferprepare.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
+  set_source_files_properties(textbutton.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(centeredviewportmessage.c PROPERTIES
     COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(beamemittercreate.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
@@ -214,6 +215,7 @@ xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c)
 xg1_add_sn64_sources(xg1_n64 ASSEMBLER_RELEASE 2.56 screenflashdecay.c)
 
 xg1_add_sn64_sources(xg1_n64
+  textbutton.c
   animationslotassign.c
   animationstateadvance.c
   postracesave.c
