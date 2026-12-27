@@ -9,6 +9,10 @@ enum { AUDIO_STEREO_FRAME_BYTES = 4, AUDIO_DMA_CACHE_RETENTION_FRAMES = 2 };
 s32 SubmitAudioFrameAndRecycleDma(s32 unused) {
     s32 outputIndex;
     s32 i;
+    s32 *frameIndex;
+    s32 *taskIndex;
+    u32 *dmaFrameCounter;
+    OSTask **currentTask;
     AudioDmaCacheBlock *block;
     AudioDmaCacheBlock *next;
 
@@ -21,8 +25,9 @@ s32 SubmitAudioFrameAndRecycleDma(s32 unused) {
             osRecvMesg(&g_sAudioDmaCompletionQueue, 0, OS_MESG_NOBLOCK);
         }
         osWritebackDCacheAll();
-        osSpTaskLoad(g_pCurrentAudioTask);
-        osSpTaskStartGo(g_pCurrentAudioTask);
+        currentTask = &g_pCurrentAudioTask;
+        osSpTaskLoad(*currentTask);
+        osSpTaskStartGo(*currentTask);
         for (block = g_pActiveAudioDmaBlocks; block; block = next) {
             next = (AudioDmaCacheBlock *)block->node.next;
             if (block->lastUsedFrame + AUDIO_DMA_CACHE_RETENTION_FRAMES <
@@ -40,10 +45,13 @@ s32 SubmitAudioFrameAndRecycleDma(s32 unused) {
                 }
             }
         }
+        dmaFrameCounter = &g_dwAudioDmaFrameCounter;
+        (*dmaFrameCounter)++;
+        taskIndex = &g_nAudioTaskIndex;
+        (*taskIndex) ^= 1;
+        frameIndex = &g_nAudioFrameIndex;
+        (*frameIndex)++;
         g_nOutstandingAudioSampleDmaCount = 0;
-        g_dwAudioDmaFrameCounter++;
-        g_nAudioTaskIndex ^= 1;
-        g_nAudioFrameIndex++;
     }
     return 0;
 }
