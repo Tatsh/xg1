@@ -373,6 +373,9 @@
   "src/n64/contactorientation.c": {
     "OrientEffectFromRacerContact": "0x80105c8c"
   },
+  "src/n64/continuoussound.c": {
+    "UpdateRacerContinuousSounds": "0x8005b3ac"
+  },
   "src/n64/continuoussoundinit.c": {
     "InitializeRacerContinuousSoundSlots": "0x8005b30c"
   },

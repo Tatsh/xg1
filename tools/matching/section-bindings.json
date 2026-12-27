@@ -137,6 +137,12 @@
       "size": 24
     }
   },
+  "src/n64/continuoussound.c": {
+    ".rdata": {
+      "address": "0x8004be78",
+      "size": 8
+    }
+  },
   "src/n64/directionalquad.c": {
     ".rdata": {
       "address": "0x8009c1fc",

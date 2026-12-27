@@ -1480,3 +1480,4 @@ PROVIDE(g_szPakFileRowNameFormat = 0x8004c770);
 PROVIDE(g_szPakFileRowExtensionFormat = 0x8004c774);
 PROVIDE(g_szPakFileRowExtensionSeparator = 0x8004c778);
 PROVIDE(g_szPakFileRowPagesFormat = 0x8004c77c);
+PROVIDE(g_anVehicleEngineSoundSamples = 0x80095f18);

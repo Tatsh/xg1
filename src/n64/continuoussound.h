@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_CONTINUOUSSOUND_H
-#define XG1_N64_DRAFTS_CONTINUOUSSOUND_H
+#ifndef XG1_N64_CONTINUOUSSOUND_H
+#define XG1_N64_CONTINUOUSSOUND_H
 
 #include "n64/sound.h"
 #include "n64/spatialsound.h"
@@ -50,10 +50,6 @@ extern s32 g_anRacerWindSoundRequested[CONTINUOUS_SOUND_RACERS];
  * @ghidraAddress USA: 0x80095f18
  */
 extern const s32 g_anVehicleEngineSoundSamples[CONTINUOUS_SOUND_VEHICLES];
-/** Initial four-entry ranking distance, in world units. @ghidraAddress USA: 0x8004be78 */
-extern const f32 g_flContinuousSoundRankingDistance;
-/** Initial nearest-listener distance, in world units. @ghidraAddress USA: 0x8004be7c */
-extern const f32 g_flContinuousSoundListenerDistance;
 
 /** Engine-slot lifecycle callback for a racer audio snapshot.
  * Start sets pitch 1, zero volume and mix, centre pan, and priority 127. Release clears only

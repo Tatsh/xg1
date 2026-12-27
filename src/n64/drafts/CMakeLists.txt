@@ -57,7 +57,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     racerai.c
     racerphysics.c
     ballisticcreate.c
-    continuoussound.c
     racerreset.c
     soundeffectupdate.c
     raceviewport.c
@@ -133,7 +132,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   chaseformation.c
   choicewidget.c
   controllersettings.c
-  continuoussound.c
   diagonalbarwipe.c
   driversaveread.c
   racerpathplacement.c

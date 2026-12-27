@@ -1,13 +1,15 @@
-#include "n64/drafts/continuoussound.h"
+#include "n64/continuoussound.h"
 
 #include "n64/drafts/raceinit.h"
 #include "n64/drafts/resultsinit.h"
 
+#define CONTINUOUS_SOUND_DISTANCE_LIMIT 28672.0f
+
 void UpdateRacerContinuousSounds(void) {
     f32 distances[SPATIAL_SOUND_LISTENERS];
     s32 rankedRacers[SPATIAL_SOUND_LISTENERS];
-    s32 selected[RACE_SESSION_RACER_CAPACITY];
-    s32 racer, listener, nearestListener, rank, shift;
+    s32 selected[CONTINUOUS_SOUND_RACERS];
+    s32 racer, nearestListener, slot, shift;
     f32 nearestDistance, distance;
 
     for (racer = 0; racer < g_nActiveRaceViewportCount; racer++) {
@@ -33,60 +35,49 @@ void UpdateRacerContinuousSounds(void) {
     if (g_nActiveRaceViewportCount < g_nCollisionRacerLimit &&
         g_nActiveRaceViewportCount < SPATIAL_SOUND_LISTENERS) {
         for (racer = 0; racer < SPATIAL_SOUND_LISTENERS; racer++) {
-            distances[racer] = g_flContinuousSoundRankingDistance;
+            distances[racer] = CONTINUOUS_SOUND_DISTANCE_LIMIT;
             rankedRacers[racer] = CONTINUOUS_SOUND_NO_LISTENER;
         }
         for (racer = g_nActiveRaceViewportCount; racer < g_nCollisionRacerLimit; racer++) {
-            nearestDistance = g_flContinuousSoundListenerDistance;
+            nearestDistance = CONTINUOUS_SOUND_DISTANCE_LIMIT;
             nearestListener = 0;
-            listener = 0;
-            if (g_nActiveRaceViewportCount > 0) {
-                f32 sourceX, sourceY, sourceZ;
-                sourceX = g_adAudioRacerSnapshots[racer][g_nAudioSnapshotBank].position[0];
-                sourceY = g_adAudioRacerSnapshots[racer][g_nAudioSnapshotBank].position[1];
-                sourceZ = g_adAudioRacerSnapshots[racer][g_nAudioSnapshotBank].position[2];
-                do {
-                    f32 dx, dy, dz;
-                    dx = g_adAudioListenerSnapshots[listener][g_nAudioSnapshotBank]
-                             .targetPosition[0] -
-                         sourceX;
-                    dy = g_adAudioListenerSnapshots[listener][g_nAudioSnapshotBank]
-                             .targetPosition[1] -
-                         sourceY;
-                    dz = g_adAudioListenerSnapshots[listener][g_nAudioSnapshotBank]
-                             .targetPosition[2] -
-                         sourceZ;
-                    distance = __builtin_sqrtf(dx * dx + dy * dy + dz * dz);
-                    if (distance < nearestDistance) {
-                        nearestListener = listener;
-                        nearestDistance = distance;
-                    }
-                    listener++;
-                } while (listener < g_nActiveRaceViewportCount);
+            for (slot = 0; slot < g_nActiveRaceViewportCount; slot++) {
+                f32 dx, dy, dz;
+                dx = g_adAudioListenerSnapshots[slot][g_nAudioSnapshotBank].targetPosition[0] -
+                     g_adAudioRacerSnapshots[racer][g_nAudioSnapshotBank].position[0];
+                dy = g_adAudioListenerSnapshots[slot][g_nAudioSnapshotBank].targetPosition[1] -
+                     g_adAudioRacerSnapshots[racer][g_nAudioSnapshotBank].position[1];
+                dz = g_adAudioListenerSnapshots[slot][g_nAudioSnapshotBank].targetPosition[2] -
+                     g_adAudioRacerSnapshots[racer][g_nAudioSnapshotBank].position[2];
+                distance = __builtin_sqrtf(dx * dx + dy * dy + dz * dz);
+                if (distance < nearestDistance) {
+                    nearestListener = slot;
+                    nearestDistance = distance;
+                }
             }
             g_anRacerSoundListeners[racer] = nearestListener;
-            for (rank = 0; rank < SPATIAL_SOUND_LISTENERS; rank++) {
-                if (nearestDistance < distances[rank]) {
-                    for (shift = SPATIAL_SOUND_LISTENERS - 1; shift > rank; shift--) {
+            for (slot = 0; slot < SPATIAL_SOUND_LISTENERS; slot++) {
+                if (nearestDistance < distances[slot]) {
+                    for (shift = SPATIAL_SOUND_LISTENERS - 1; shift > slot; shift--) {
                         distances[shift] = distances[shift - 1];
                         rankedRacers[shift] = rankedRacers[shift - 1];
                     }
-                    distances[rank] = nearestDistance;
-                    rankedRacers[rank] = racer;
+                    distances[slot] = nearestDistance;
+                    rankedRacers[slot] = racer;
                     break;
                 }
             }
         }
-        /* The original clears only the four listener-sized entries. */
+        /* The original clears only the four slot-sized entries. */
         for (racer = SPATIAL_SOUND_LISTENERS - 1; racer >= 0; racer--) {
             selected[racer] = 0;
         }
-        for (racer = g_nActiveRaceViewportCount, rank = 0;
+        for (racer = g_nActiveRaceViewportCount, slot = 0;
              racer < (g_nCollisionRacerLimit < SPATIAL_SOUND_LISTENERS ? g_nCollisionRacerLimit :
                                                                          SPATIAL_SOUND_LISTENERS);
-             racer++, rank++) {
-            if (rankedRacers[rank] >= 0) {
-                selected[rankedRacers[rank]] = 1;
+             racer++, slot++) {
+            if (rankedRacers[slot] >= 0) {
+                selected[rankedRacers[slot]] = 1;
             }
         }
         for (racer = g_nActiveRaceViewportCount; racer < g_nCollisionRacerLimit; racer++) {

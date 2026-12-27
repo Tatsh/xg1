@@ -1,7 +1,7 @@
 #ifndef XG1_N64_ENGINECALLBACK_H
 #define XG1_N64_ENGINECALLBACK_H
 
-#include "n64/drafts/continuoussound.h"
+#include "n64/continuoussound.h"
 
 /** Engine control limits and first-person response verified from the callback. */
 enum {

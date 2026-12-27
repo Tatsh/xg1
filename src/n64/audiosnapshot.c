@@ -1,6 +1,6 @@
 #include "n64/audiosnapshot.h"
 
-#include "n64/drafts/continuoussound.h"
+#include "n64/continuoussound.h"
 #include "n64/drafts/raceviewport.h"
 
 void SnapshotRacerAudioMotion(void) {

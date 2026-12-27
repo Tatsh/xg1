@@ -279,7 +279,7 @@ void UpdateSoundEffectSlots(void);
  * Strict distance ties favour earlier listeners and racers. Ranking uses a four-engine budget
  * after subtracting local racers. Queue failure preserves the outstanding flag.
  * The original clears only four temporary eligibility entries; unselected indices above three
- * can receive stale stack values. This unfinished draft preserves the partial initialisation.
+ * can receive stale stack values.
  * @pre Racer count is zero through eight, listener count is zero through four and does not
  * exceed racer count, and the active audio bank is zero or one. Local profiles select valid
  * engine sample entries. Snapshots, racers, sound arrays, and request services are initialised.

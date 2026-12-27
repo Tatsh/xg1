@@ -1,4 +1,4 @@
-#include "n64/drafts/continuoussound.h"
+#include "n64/continuoussound.h"
 #include "n64/drafts/weaponupdate.h"
 #include "n64/spatialsoundlifecycle.h"
 
