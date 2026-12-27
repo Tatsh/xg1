@@ -1,6 +1,4 @@
-#include "n64/drafts/selectionpanellayout.h"
-
-#include "n64/drafts/vehicleselectionupdate.h"
+#include "n64/selectionpanellayout.h"
 
 void ArrangeVehicleSelectionPanels(s32 changedController, s32 snapToTargets) {
     s32 *layout;
@@ -9,7 +7,6 @@ void ArrangeVehicleSelectionPanels(s32 changedController, s32 snapToTargets) {
     s32 coordinateIndex;
     s32 selected;
     s32 distanceLimit;
-    f32 midpointScale;
     f32 horizontalDistance;
     f32 verticalDistance;
 
@@ -42,42 +39,37 @@ void ArrangeVehicleSelectionPanels(s32 changedController, s32 snapToTargets) {
     }
     coordinateIndex = 0;
     for (index = 0; index < VEHICLE_SELECTION_PLAYER_COUNT; index++) {
-        VehicleSelectionPanel *panel = &g_pVehicleSelectionPanels[index];
-
-        if (panel->state) {
-            panel->targetLeft = layout[coordinateIndex];
-            panel->targetRight = layout[coordinateIndex + 1];
-            panel->targetTop = layout[coordinateIndex + 2];
-            panel->targetBottom = layout[coordinateIndex + 3];
+        if (g_pVehicleSelectionPanels[index].state) {
+            g_pVehicleSelectionPanels[index].targetLeft = layout[coordinateIndex];
+            g_pVehicleSelectionPanels[index].targetRight = layout[coordinateIndex + 1];
+            g_pVehicleSelectionPanels[index].targetTop = layout[coordinateIndex + 2];
+            g_pVehicleSelectionPanels[index].targetBottom = layout[coordinateIndex + 3];
             coordinateIndex += SELECTION_LAYOUT_COORDINATES;
         }
     }
     if (snapToTargets) {
         for (index = 0; index < VEHICLE_SELECTION_PLAYER_COUNT; index++) {
-            VehicleSelectionPanel *panel = &g_pVehicleSelectionPanels[index];
-
-            panel->leftVelocity = 0;
-            panel->rightVelocity = 0;
-            panel->topVelocity = 0;
-            panel->bottomVelocity = 0;
-            panel->left = panel->targetLeft;
-            panel->right = panel->targetRight;
-            panel->top = panel->targetTop;
-            panel->bottom = panel->targetBottom;
+            g_pVehicleSelectionPanels[index].leftVelocity = 0;
+            g_pVehicleSelectionPanels[index].rightVelocity = 0;
+            g_pVehicleSelectionPanels[index].topVelocity = 0;
+            g_pVehicleSelectionPanels[index].bottomVelocity = 0;
+            g_pVehicleSelectionPanels[index].left = g_pVehicleSelectionPanels[index].targetLeft;
+            g_pVehicleSelectionPanels[index].right = g_pVehicleSelectionPanels[index].targetRight;
+            g_pVehicleSelectionPanels[index].top = g_pVehicleSelectionPanels[index].targetTop;
+            g_pVehicleSelectionPanels[index].bottom = g_pVehicleSelectionPanels[index].targetBottom;
         }
     } else if (changedController >= 0) {
-        selected = changedController;
         distanceLimit = SELECTION_LAYOUT_DONOR_DISTANCE_LIMIT;
-        midpointScale = g_flVehicleSelectionPanelMidpointScale;
         changed = &g_pVehicleSelectionPanels[changedController];
+        selected = changedController;
         for (index = 0; index < VEHICLE_SELECTION_PLAYER_COUNT; index++) {
             if (index != changedController && g_pVehicleSelectionPanels[index].state) {
                 VehicleSelectionPanel *panel = &g_pVehicleSelectionPanels[index];
 
-                horizontalDistance = (panel->left + panel->right) * midpointScale -
-                                     (changed->targetLeft + changed->targetRight) * midpointScale;
-                verticalDistance = (panel->top + panel->bottom) * midpointScale -
-                                   (changed->targetTop + changed->targetBottom) * midpointScale;
+                horizontalDistance = (panel->left + panel->right) * 0.5f -
+                                     (changed->targetLeft + changed->targetRight) * 0.5f;
+                verticalDistance = (panel->top + panel->bottom) * 0.5f -
+                                   (changed->targetTop + changed->targetBottom) * 0.5f;
                 if ((s32)(__builtin_fabsf(horizontalDistance) + __builtin_fabsf(verticalDistance)) <
                     distanceLimit) {
                     selected = index;

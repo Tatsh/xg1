@@ -23,10 +23,6 @@ enum {
     VEHICLE_SELECTION_SOUND_PAN = 64 /*!< Centre pan for join and cancellation sounds. */
 };
 
-/** Four contiguous 416-byte panels, refreshed from their movable resource on screen entry.
- * @ghidraAddress USA: 0x8017aa14
- */
-extern VehicleSelectionPanel *g_pVehicleSelectionPanels;
 /** Nonzero elapsed counter for controls-customisation hint 195; advanced per join and update.
  * @ghidraAddress USA: 0x8017aa30
  */

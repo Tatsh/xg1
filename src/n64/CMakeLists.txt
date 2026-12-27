@@ -448,6 +448,7 @@ xg1_add_sn64_sources(xg1_n64
   swaypropupdate.c
   artworkwidget.c
   finishranking.c
+  selectionpanellayout.c
   selectionpanelrender.c
   bracketscreeninput.c
   gameoptionsupdate.c

@@ -688,11 +688,6 @@
     "rodata_address": "0x8009e328",
     "text_address": "0x800e2608"
   },
-  "src/n64/drafts/selectionpanellayout.c": {
-    "address": "0x800e21f0",
-    "function": "ArrangeVehicleSelectionPanels",
-    "rodata_address": "0x8009e300"
-  },
   "src/n64/drafts/selectionstats.c": {
     "address": "0x800e5d68",
     "function": "DrawVehicleSelectionStatistics",

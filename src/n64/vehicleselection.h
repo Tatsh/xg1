@@ -47,6 +47,10 @@ struct VehicleSelectionPanel {
 
 #define VEHICLE_SELECTION_PLAYER_COUNT 4
 
+/** Four contiguous 416-byte panels refreshed from their movable resource on screen entry.
+ * @ghidraAddress USA: 0x8017aa14
+ */
+extern VehicleSelectionPanel *g_pVehicleSelectionPanels;
 /** @ghidraAddress USA: 0x8017aa20 */
 extern VehicleSelectionPanel
     *g_apVehicleSelectionPreviewSoundPanels[VEHICLE_SELECTION_PLAYER_COUNT];

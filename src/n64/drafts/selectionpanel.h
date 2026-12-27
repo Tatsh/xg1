@@ -2,8 +2,8 @@
 #define XG1_SELECTIONPANEL_DRAFT_H
 #include "io.h"
 #include "menu.h"
-#include "n64/drafts/selectionpanellayout.h"
 #include "n64/resultnameentry.h"
+#include "n64/selectionpanellayout.h"
 #include "postraceresults.h"
 #include "racerphysics.h"
 #include "vehicleselection.h"
@@ -78,8 +78,6 @@ enum {
 #define SELECTION_PANEL_SPRING (1.0f / 28.0f)
 #define SELECTION_PANEL_DAMPING 0.75
 
-/** @ghidraAddress USA: 0x8017aa38 */
-extern s32 g_nVehicleSelectionPlayerCount;
 /** @ghidraAddress USA: 0x8017aa3c */
 extern s32 g_nVehicleSelectionMinimumPlayers;
 /** @ghidraAddress USA: 0x8017aa40 */
@@ -88,10 +86,6 @@ extern s32 g_nVehicleSelectionAvailableVehicles;
 extern s32 g_nVehicleSelectionExitAllowed;
 /** @ghidraAddress USA: 0x801802d0 */
 extern s32 g_nVehicleSelectionExitRequested;
-/** @ghidraAddress USA: 0x80167bfc */
-extern s32 g_nMultiplayerVerticalSplit;
-/** @ghidraAddress USA: 0x80167c00 */
-extern s32 g_nThreePlayerWidePanel;
 /** @ghidraAddress USA: 0x80167ebc */
 extern RacerPhysicsInputMapping g_sPlayerControlResetMapping;
 /** @ghidraAddress USA: 0x8010ce78 */

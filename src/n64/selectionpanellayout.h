@@ -39,10 +39,12 @@ extern s32 g_anVehicleSelectionThreeHorizontalLayout[3 * SELECTION_LAYOUT_COORDI
  */
 extern s32
     g_anVehicleSelectionFourLayout[VEHICLE_SELECTION_PLAYER_COUNT * SELECTION_LAYOUT_COORDINATES];
-/** One-half multiplier for current and target rectangle midpoint calculations.
- * @ghidraAddress USA: 0x8009e314
- */
-extern const f32 g_flVehicleSelectionPanelMidpointScale;
+/** @ghidraAddress USA: 0x80167bfc */
+extern s32 g_nMultiplayerVerticalSplit;
+/** @ghidraAddress USA: 0x80167c00 */
+extern s32 g_nThreePlayerWidePanel;
+/** @ghidraAddress USA: 0x8017aa38 */
+extern s32 g_nVehicleSelectionPlayerCount;
 
 /**
  * Assign packed layout targets and optionally initialise panel position and velocity.

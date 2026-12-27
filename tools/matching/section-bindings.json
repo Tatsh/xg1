@@ -389,6 +389,12 @@
       "size": 12
     }
   },
+  "src/n64/selectionpanellayout.c": {
+    ".rdata": {
+      "address": "0x8009e300",
+      "size": 24
+    }
+  },
   "src/n64/selectionpanelrender.c": {
     ".rdata": {
       "address": "0x8009e654",
