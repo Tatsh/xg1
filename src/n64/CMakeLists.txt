@@ -5,6 +5,7 @@ add_library(xg1_n64 STATIC
   controller.c
   controllerpakfont.c
   controllerpakthread.c
+  pakdialoginit.c
   font.c
   fontheight.c
   framebuffer.c

@@ -20,9 +20,15 @@ extern u16 g_wPakDialogSecondButtonFlags;
 extern u16 g_wPakDialogThirdButtonFlags;
 
 void InitializeControllerPakDialogScreen(void *context) {
-    ControllerPakOperation *request =
-        &g_adControllerPakOperations[g_nPakOperationRequestStackIndex];
+    ControllerPakOperation *operations = g_adControllerPakOperations;
+    ControllerPakOperation *request = &operations[g_nPakOperationRequestStackIndex];
     u32 textId;
+    u32 button;
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+    register u32 label __asm__("$4");
+#else
+    u32 label;
+#endif
 
     textId = request->prompt.buttonTextId;
     if (textId == 0) {
@@ -42,35 +48,37 @@ firstButtonVisible:
     g_wPakDialogFirstButtonFlags &= ~(MENU_ENTRY_DISABLED | MENU_ENTRY_HIDDEN);
 
 secondButton:
-    textId = request->secondButtonTextId;
-    if (textId == 0) {
+    button = request->secondButtonTextId;
+    label = button;
+    if (button == 0) {
         goto hideSecondButton;
     }
-    if (textId != PAK_DIALOG_DISCONNECTED_TEXT) {
+    if (button != PAK_DIALOG_DISCONNECTED_TEXT) {
         goto secondButtonVisible;
     }
 hideSecondButton:
     g_wPakDialogSecondButtonFlags |= MENU_ENTRY_DISABLED | MENU_ENTRY_HIDDEN;
     goto thirdButton;
 secondButtonVisible:
-    g_adPakDialogButtonDescriptors[PAK_DIALOG_SECOND_BUTTON].content.textId = textId;
+    g_adPakDialogButtonDescriptors[PAK_DIALOG_SECOND_BUTTON].content.textId = label;
     g_adPakDialogButtonDescriptors[PAK_DIALOG_SECOND_BUTTON].x = 0;
     g_adPakDialogButtonDescriptors[PAK_DIALOG_SECOND_BUTTON].width = PAK_DIALOG_BUTTON_WIDTH;
     g_wPakDialogSecondButtonFlags &= ~(MENU_ENTRY_DISABLED | MENU_ENTRY_HIDDEN);
 
 thirdButton:
-    textId = request->thirdButtonTextId;
-    if (textId == 0) {
+    button = request->thirdButtonTextId;
+    label = button;
+    if (button == 0) {
         goto hideThirdButton;
     }
-    if (textId != PAK_DIALOG_DISCONNECTED_TEXT) {
+    if (button != PAK_DIALOG_DISCONNECTED_TEXT) {
         goto thirdButtonVisible;
     }
 hideThirdButton:
     g_wPakDialogThirdButtonFlags |= MENU_ENTRY_DISABLED | MENU_ENTRY_HIDDEN;
     goto initializeSelection;
 thirdButtonVisible:
-    g_adPakDialogButtonDescriptors[PAK_DIALOG_THIRD_BUTTON].content.textId = textId;
+    g_adPakDialogButtonDescriptors[PAK_DIALOG_THIRD_BUTTON].content.textId = label;
     g_adPakDialogButtonDescriptors[PAK_DIALOG_THIRD_BUTTON].x = 0;
     g_adPakDialogButtonDescriptors[PAK_DIALOG_THIRD_BUTTON].width = PAK_DIALOG_BUTTON_WIDTH;
     g_wPakDialogThirdButtonFlags &= ~(MENU_ENTRY_DISABLED | MENU_ENTRY_HIDDEN);

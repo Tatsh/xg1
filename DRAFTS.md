@@ -80,7 +80,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                           | `0x800de0c0` | 94.04%              | 2928           | 2916           | No          |
 | [UpdateRaceModeSelectionMenu](src/n64/drafts/modeselection.c)                      | `0x800dd368` | 96.65%              | 1784           | 1756           | No          |
 | [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                   | `0x800be51c` | 84.48%              | 1536           | 1548           | No          |
-| [InitializeControllerPakDialogScreen](src/n64/drafts/pakdialoginit.c)              | `0x80073a0c` | 93.59%              | 440            | 432            | No          |
 | [ProcessControllerPakOperations](src/n64/drafts/pakdispatcher.c)                   | `0x80070b48` | 95.13%              | 908            | 924            | No          |
 | [RenderControllerPakFileManagerScreen](src/n64/drafts/pakfilemanagerrender.c)      | `0x80074608` | 92.40%              | 732            | 740            | No          |
 | [HandleControllerPakFileRowEvent](src/n64/drafts/pakfilerow.c)                     | `0x800748e4` | 96.83%              | 864            | 860            | No          |

@@ -1713,6 +1713,9 @@
   "src/n64/pakdialogframe.c": {
     "DrawControllerPakDialogFrame": "0x80073374"
   },
+  "src/n64/pakdialoginit.c": {
+    "InitializeControllerPakDialogScreen": "0x80073a0c"
+  },
   "src/n64/pakdialogrender.c": {
     "RenderControllerPakDialogScreen": "0x80073d8c"
   },
