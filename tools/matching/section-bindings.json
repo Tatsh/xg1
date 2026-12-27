@@ -311,6 +311,12 @@
       "size": 8
     }
   },
+  "src/n64/playlistupdate.c": {
+    ".rdata": {
+      "address": "0x8009df34",
+      "size": 4
+    }
+  },
   "src/n64/portalgrid.c": {
     ".rdata": {
       "address": "0x8009dd50",

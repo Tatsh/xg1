@@ -2,10 +2,10 @@
 
 #include "common/memory.h"
 #include "n64/drafts/menufade.h"
-#include "n64/drafts/playlistupdate.h"
 #include "n64/framebuffertransition.h"
 #include "n64/lensflare.h"
 #include "n64/orderedanimation.h"
+#include "n64/playlistupdate.h"
 #include "n64/raceviewport.h"
 #include "n64/resource.h"
 #include "n64/scheduledanimationload.h"

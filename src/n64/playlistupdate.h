@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_PLAYLISTUPDATE_H
-#define XG1_N64_DRAFTS_PLAYLISTUPDATE_H
+#ifndef XG1_N64_PLAYLISTUPDATE_H
+#define XG1_N64_PLAYLISTUPDATE_H
 
 #include "n64/drafts/lensflarerender.h"
 #include "n64/drafts/playlistrender.h"

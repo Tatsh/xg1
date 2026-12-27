@@ -1,4 +1,4 @@
-#include "n64/drafts/playlistupdate.h"
+#include "n64/playlistupdate.h"
 
 #include "n64/drafts/postraceresults.h"
 #include "n64/drafts/raceconfiguration.h"
@@ -8,7 +8,7 @@
 
 void UpdateScenePlaylistPresentation(MenuControllerInput *inputs, s32 allowExit) {
     s32 remaining, step, i;
-    ScenePlaylistSequenceEntry *entry;
+    MenuControllerInput *controller;
     LensFlareSource *flare;
 
     AdvanceSceneAnimationState(g_adScenePlaylistAnimations[g_nScenePlaylistCurrentEntry].state,
@@ -20,7 +20,7 @@ void UpdateScenePlaylistPresentation(MenuControllerInput *inputs, s32 allowExit)
     if (g_nScenePlaylistOutgoingEntry >= 0) {
         remaining = PLAYLIST_UPDATE_FIXED_ONE - g_nScenePlaylistTransitionProgressFixed16;
         step = g_nScenePlaylistTransitionStepFixed16;
-        g_nScenePlaylistTransitionProgressFixed16 += remaining < step ? remaining : step;
+        g_nScenePlaylistTransitionProgressFixed16 += step < remaining ? step : remaining;
         if (g_nScenePlaylistTransitionProgressFixed16 > PLAYLIST_UPDATE_FIXED_LAST) {
             for (i = 0; i < SCENE_PLAYLIST_SLOT_COUNT; i++) {
                 if (((ScenePlaylistAnimationPrefixCandidate *)
@@ -72,15 +72,17 @@ void UpdateScenePlaylistPresentation(MenuControllerInput *inputs, s32 allowExit)
         }
     }
     if ((u32)g_nScenePlaylistSequenceIndex < PLAYLIST_UPDATE_SEQUENCE_COUNT) {
-        entry = &g_adScenePlaylistSequence[g_nScenePlaylistSequenceIndex];
         if (g_adScenePlaylistAnimations[g_nScenePlaylistCurrentEntry].state->frame >=
-            g_adScenePlaylistAnimations[g_nScenePlaylistCurrentEntry].state->frameCount -
-                (PLAYLIST_UPDATE_HALF_FADE / entry->transitionStepFixed16 + 1)) {
+            g_adScenePlaylistAnimations[g_nScenePlaylistCurrentEntry].state->frameCount - 1 -
+                PLAYLIST_UPDATE_HALF_FADE / g_adScenePlaylistSequence[g_nScenePlaylistSequenceIndex]
+                                                .transitionStepFixed16) {
             g_nScenePlaylistOutgoingEntry = g_nScenePlaylistCurrentEntry;
             g_nScenePlaylistTransitionProgressFixed16 = 0;
+            g_nScenePlaylistTransitionStepFixed16 =
+                g_adScenePlaylistSequence[g_nScenePlaylistSequenceIndex].transitionStepFixed16;
+            g_nScenePlaylistOutgoingTransitionPattern =
+                g_adScenePlaylistSequence[g_nScenePlaylistSequenceIndex].transitionPattern;
             g_nScenePlaylistSequenceIndex++;
-            g_nScenePlaylistTransitionStepFixed16 = entry->transitionStepFixed16;
-            g_nScenePlaylistOutgoingTransitionPattern = entry->transitionPattern;
             g_nScenePlaylistOutgoingOverlayEnabled = g_nScenePlaylistCurrentOverlayEnabled;
             g_nScenePlaylistCurrentSoundChannelOffset ^= g_nScenePlaylistOutgoingSoundChannelOffset;
             g_nScenePlaylistOutgoingSoundChannelOffset ^= g_nScenePlaylistCurrentSoundChannelOffset;
@@ -116,8 +118,8 @@ void UpdateScenePlaylistPresentation(MenuControllerInput *inputs, s32 allowExit)
         SeekSceneAnimationFrame(
             g_pScenePlaylistOverlayAnimationState, 0, SCENE_ANIMATION_REBUILD_SLOTS);
     }
-    if (allowExit &&
-        inputs[g_nFrontendActiveControllerPort].pressedButtons & (CONT_A | CONT_START)) {
+    if (allowExit && (controller = &inputs[g_nFrontendActiveControllerPort])->pressedButtons &
+                         (CONT_A | CONT_START)) {
         StopScenePlaylistSounds();
         QueueSoundEffectWithControls(PLAYLIST_UPDATE_EXIT_SOUND,
                                      PLAYLIST_UPDATE_EXIT_PITCH,

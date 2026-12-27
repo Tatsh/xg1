@@ -181,7 +181,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   playlistentry.c
   playlistrender.c
   playlistsound.c
-  playlistupdate.c
   pointlights.c
   preparedtext.c
   pooledshotupdate.c
