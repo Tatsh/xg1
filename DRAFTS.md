@@ -135,7 +135,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateSoundEffectSlots](src/n64/drafts/soundeffectupdate.c)                       | `0x80059898` | 91.68%              | 1952           | 1956           | No          |
 | [SampleTrackSpatialVectorField](src/n64/drafts/spatialfield.c)                     | `0x800a28b4` | 96.98%              | 1396           | 1404           | No          |
 | [UpdateRacerSpeedSiphonBeam](src/n64/drafts/speedsiphon.c)                         | `0x800fd950` | 95.88%              | 1640           | 1656           | No          |
-| [RenderSpinningAreaBlast](src/n64/drafts/spinningblast.c)                          | `0x800b9244` | 98.32%              | 1900           | 1892           | No          |
 | [UpdateSpinningAreaBlast](src/n64/drafts/spinningblastupdate.c)                    | `0x800b8e64` | 93.77%              | 992            | 980            | No          |
 | [RenderFormattedStyledText](src/n64/drafts/styledtext.c)                           | `0x80064404` | 93.98%              | 1764           | 1744           | No          |
 | [RenderSwayingTrackProp](src/n64/drafts/swayproprender.c)                          | `0x80103a6c` | 91.54%              | 1036           | 1020           | No          |
@@ -161,7 +160,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [TestTwoSidedTrackTriangleCrossings](src/n64/drafts/twosidedcollision.c)           | `0x800b090c` | 93.35%              | 2528           | 2556           | No          |
 | [QueryTwoSidedCrossingsInTrackGrid](src/n64/drafts/twosidedgrid.c)                 | `0x800b12ec` | 95.27%              | 960            | 952            | No          |
 | [InitializeVehicleSelectionScreen](src/n64/drafts/vehicleselectioninit.c)          | `0x800e7144` | 91.61%              | 760            | 752            | No          |
-| [UpdateVehicleSelectionScreen](src/n64/drafts/vehicleselectionupdate.c)            | `0x800e74b0` | 98.42%              | 1104           | 1104           | No          |
 | [UpdateWavingPanelOscillators](src/n64/drafts/wavingoscillators.c)                 | `0x800fcb88` | 92.24%              | 1028           | 1032           | No          |
 | [RenderWavingPanelMesh](src/n64/drafts/wavingpanelmesh.c)                          | `0x800fcf8c` | 94.41%              | 1792           | 1800           | No          |
 | [DrawWavingPanelSilhouette](src/n64/drafts/wavingpanelsilhouette.c)                | `0x800fd68c` | 90.98%              | 508            | 504            | No          |

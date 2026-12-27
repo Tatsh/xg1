@@ -483,6 +483,7 @@ xg1_add_sn64_sources(xg1_n64
   gameoptionsupdate.c
   presentationload.c
   vehicleselectionrender.c
+  vehicleselectionupdate.c
   menuinput.c
   monitorstreamwrite.c
   ambientcolor.c

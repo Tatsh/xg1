@@ -1,6 +1,6 @@
 #include "n64/drafts/raceconfiguration.h"
-#include "n64/drafts/vehicleselectionupdate.h"
 #include "n64/gamesavestate.h"
+#include "n64/vehicleselectionupdate.h"
 
 void InitializeRaceEntrantRoster(s32 first, s32 second, s32 third, s32 fourth) {
     s32 count;

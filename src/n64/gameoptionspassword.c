@@ -1,9 +1,9 @@
 #include "n64/drafts/postraceresults.h"
-#include "n64/drafts/vehicleselectionupdate.h"
 #include "n64/gameoptions.h"
 #include "n64/progresspassword.h"
 #include "n64/sound.h"
 #include "n64/trackselectionupdate.h"
+#include "n64/vehicleselectionupdate.h"
 
 #define GAME_OPTIONS_PASSWORD_FAILURE_PITCH 1.0f
 

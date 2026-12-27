@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_VEHICLESELECTIONUPDATE_H
-#define XG1_N64_DRAFTS_VEHICLESELECTIONUPDATE_H
+#ifndef XG1_N64_VEHICLESELECTIONUPDATE_H
+#define XG1_N64_VEHICLESELECTIONUPDATE_H
 
 #include "n64/drafts/selectionpanel.h"
 #include "n64/trackselectionupdate.h"

@@ -1,4 +1,4 @@
-#include "n64/drafts/vehicleselectionupdate.h"
+#include "n64/vehicleselectionupdate.h"
 
 #include "n64/menubackground.h"
 
@@ -6,18 +6,19 @@ void UpdateVehicleSelectionScreen(MenuControllerInput *input, s32 active) {
     s32 readyCount = 0;
     s32 port;
     s32 previousPort;
+    MenuControllerInput *controller;
     s32 panelActive;
-    s32 statistic;
     VehicleSelectionPanel *panel;
-    MenuControllerInput *portInput;
+    s32 statistic;
+    s32 playerCount;
+    s32 hintTicks;
 
-    for (port = 0, portInput = input; port < VEHICLE_SELECTION_PLAYER_COUNT; port++, portInput++) {
-        panel = &g_pVehicleSelectionPanels[port];
+    for (port = 0; port < VEHICLE_SELECTION_PLAYER_COUNT; port++) {
         panelActive = 0;
-        if (panel->state == SELECT_PANEL_HIDDEN) {
+        if (g_pVehicleSelectionPanels[port].state == SELECT_PANEL_HIDDEN) {
             if (active && !g_nVehicleSelectionExitRequested &&
                 g_nVehicleSelectionPlayerCount < g_sLiveGameSave.maximumLocalPlayers &&
-                (portInput->pressedButtons & (CONT_A | CONT_START))) {
+                (input[port].pressedButtons & (CONT_A | CONT_START))) {
                 if (((u32)g_sLiveGameSave.selectedRaceMode - GAME_SAVE_FIRST_PROGRESSION_MODE < 2 ||
                      g_sLiveGameSave.selectedRaceMode == GAME_SAVE_THIRD_PROGRESSION_MODE) &&
                     port != VEHICLE_SELECTION_PROGRESSION_JOIN_PORT) {
@@ -35,9 +36,11 @@ void UpdateVehicleSelectionScreen(MenuControllerInput *input, s32 active) {
                 for (statistic = SELECTION_STATISTIC_COUNT - 1; statistic >= 0; statistic--) {
                     panel->statistics[statistic] = 0;
                 }
+                playerCount = g_nVehicleSelectionPlayerCount;
+                hintTicks = g_nVehicleSelectionControlsHintTicks;
                 panel->state = SELECT_PANEL_BROWSING;
-                g_nVehicleSelectionPlayerCount++;
-                g_nVehicleSelectionControlsHintTicks++;
+                g_nVehicleSelectionPlayerCount = playerCount + 1;
+                g_nVehicleSelectionControlsHintTicks = hintTicks + 1;
                 if (g_nVehicleSelectionPlayerCount >= VEHICLE_SELECTION_LAYOUT_HINT_MIN_PLAYERS) {
                     g_nVehicleSelectionLayoutHintTicks++;
                 }
@@ -49,7 +52,8 @@ void UpdateVehicleSelectionScreen(MenuControllerInput *input, s32 active) {
             if (active) {
                 panelActive = !g_nVehicleSelectionExitRequested;
             }
-            if (!UpdateVehicleSelectionPanel(panel, input, panelActive)) {
+            if (!UpdateVehicleSelectionPanel(
+                    &g_pVehicleSelectionPanels[port], input, panelActive)) {
                 active = panelActive ? 0 : active;
             }
             g_nFrontendActiveControllerPort = previousPort;
@@ -70,7 +74,8 @@ void UpdateVehicleSelectionScreen(MenuControllerInput *input, s32 active) {
         } else if (g_nVehicleSelectionExitAllowed) {
             if (g_nVehicleSelectionExitRequested ||
                 (g_nVehicleSelectionPlayerCount <= 0 &&
-                 (input[g_nFrontendActiveControllerPort].pressedButtons & (CONT_B | CONT_G)))) {
+                 ((controller = &input[g_nFrontendActiveControllerPort])->pressedButtons &
+                  (CONT_B | CONT_G)))) {
                 if (!g_nVehicleSelectionExitRequested) {
                     QueueSoundEffectWithControls(SELECTION_ACTION_SOUND,
                                                  1.0f,

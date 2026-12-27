@@ -706,11 +706,6 @@
     "function": "InitializeVehicleSelectionScreen",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/vehicleselectionupdate.c": {
-    "address": "0x800e74b0",
-    "function": "UpdateVehicleSelectionScreen",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/wavingoscillators.c": {
     "address": "0x800fcb88",
     "function": "UpdateWavingPanelOscillators",

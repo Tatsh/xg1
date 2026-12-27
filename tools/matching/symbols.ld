@@ -1448,4 +1448,6 @@ PROVIDE(g_flOrientationMatrixCrossFallbackX = 0x8004bca4);
 PROVIDE(g_dOrientationMatrixUpPerturbation = 0x8004bca8);
 PROVIDE(g_flOrientationMatrixPerturbedCrossFallbackX = 0x8004bcb0);
 PROVIDE(g_flOrientationMatrixRecomputedUpFallbackX = 0x8004bcb4);
+PROVIDE(g_nVehicleSelectionExitAllowed = 0x801806d8);
+PROVIDE(g_nVehicleSelectionExitRequested = 0x801802d0);
 PROVIDE(g_flOrientationMatrixHomogeneousUnit = 0x8004bcb8);

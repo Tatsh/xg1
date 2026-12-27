@@ -1,7 +1,7 @@
 #include "n64/drafts/menufade.h"
-#include "n64/drafts/vehicleselectionupdate.h"
 #include "n64/localizedbanner.h"
 #include "n64/menu.h"
+#include "n64/vehicleselectionupdate.h"
 
 #define XG1_MENU_SCREEN_PRESENT_DEFINITION extern __inline__
 #include "n64/menuscreenpresent.c"
