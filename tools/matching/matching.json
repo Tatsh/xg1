@@ -1299,6 +1299,11 @@
   "src/n64/libultra/libc/sprintf.c": {
     "sprintf": "0x800920a4"
   },
+  "src/n64/libultra/libc/xldtob.c": {
+    "AssemblePrintfFloatingField": "0x80093290",
+    "ClassifyPrintfFloatingValue": "0x800937f8",
+    "_Ldtob": "0x80093800"
+  },
   "src/n64/libultra/libc/xlitob.c": {
     "_Litob": "0x80092e60"
   },

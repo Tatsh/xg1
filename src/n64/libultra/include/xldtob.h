@@ -1,5 +1,5 @@
-#ifndef XG1_N64_LIBULTRA_DRAFTS_LIBC_XLDTOB_H
-#define XG1_N64_LIBULTRA_DRAFTS_LIBC_XLDTOB_H
+#ifndef XG1_N64_LIBULTRA_INCLUDE_XLDTOB_H
+#define XG1_N64_LIBULTRA_INCLUDE_XLDTOB_H
 
 #include "n64/libultra/include/xstdio.h"
 
@@ -31,9 +31,6 @@ enum {
     PRINTF_FLOAT_EXPONENT_THOUSANDS = 1000 /*!< Divisor for the exponent thousands digit. */
 };
 
-/** Decimal multiplier used to extract the next eight-digit integer chunk. */
-#define PRINTF_FLOAT_CHUNK_BASE 100000000.0
-
 /**
  * Powers 10^(2^index), from ten through 10^256.
  * @ghidraAddress USA: 0x8004d0c8
@@ -45,5 +42,7 @@ extern const char g_szPrintfNaN[PRINTF_FLOAT_SPECIAL_BYTES + 1];
 extern const char g_szPrintfInfinity[PRINTF_FLOAT_SPECIAL_BYTES + 1];
 /** Zero digit with its terminator. @ghidraAddress USA: 0x8004d118 */
 extern const char g_szPrintfFloatingZero[2];
+/** Decimal multiplier for the next eight-digit chunk. @ghidraAddress USA: 0x8004d120 */
+extern const f64 g_dPrintfChunkBase;
 
 #endif

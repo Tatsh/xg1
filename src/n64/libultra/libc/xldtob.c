@@ -1,4 +1,4 @@
-#include "n64/libultra/drafts/libc/xldtob.h"
+#include "n64/libultra/include/xldtob.h"
 
 #include "common/libultra/include/division.h"
 #include "common/libultra/include/memory.h"
@@ -114,18 +114,17 @@ AssemblePrintfFloatingField(_Pft *field, char code, char *digits, s16 significan
 }
 
 static s16 ClassifyPrintfFloatingValue(s16 *exponent, PrintfValue *value) {
+    u16 *words = value->words;
     s16 binaryExponent;
 
-    binaryExponent = (value->words[0] & PRINTF_FLOAT_EXPONENT_MASK) >> PRINTF_FLOAT_EXPONENT_SHIFT;
+    binaryExponent = (words[0] & PRINTF_FLOAT_EXPONENT_MASK) >> PRINTF_FLOAT_EXPONENT_SHIFT;
     if (binaryExponent == PRINTF_FLOAT_EXPONENT_SPECIAL) {
         *exponent = 0;
-        return value->words[0] & PRINTF_FLOAT_MANTISSA_HEAD || value->words[1] || value->words[2] ||
-                       value->words[3] ?
+        return (words[0] & PRINTF_FLOAT_MANTISSA_HEAD) || words[1] || words[2] || words[3] ?
                    PRINTF_FLOAT_NAN :
                    PRINTF_FLOAT_INFINITY;
     } else if (binaryExponent > 0) {
-        value->words[0] =
-            (value->words[0] & PRINTF_FLOAT_SIGN_AND_MANTISSA) | PRINTF_FLOAT_UNIT_EXPONENT;
+        words[0] = (words[0] & PRINTF_FLOAT_SIGN_AND_MANTISSA) | PRINTF_FLOAT_UNIT_EXPONENT;
         *exponent = binaryExponent - PRINTF_FLOAT_EXPONENT_BIAS;
         return PRINTF_FLOAT_FINITE;
     } else if (binaryExponent < 0) {
@@ -138,16 +137,20 @@ static s16 ClassifyPrintfFloatingValue(s16 *exponent, PrintfValue *value) {
 
 void _Ldtob(_Pft *field, char code) {
     char buffer[PRINTF_FIELD_BUFFER_BYTES];
+    s16 significant;
     char *digits = buffer;
     long double value = field->v.ld;
-    long double power;
-    s16 exponent;
-    s16 classification;
-    s16 significant;
-    s32 scale, powerIndex, wanted, available, i, roundedIndex;
     long chunk;
-    ldiv_t divided;
+    s16 exponent;
+    long double power;
     char roundDigit;
+    s32 scale;
+    s32 index;
+    s16 classification;
+    s32 i;
+    ldiv_t divided;
+    s32 digitCount;
+    long double fraction;
 
     if (field->prec < 0) {
         field->prec = PRINTF_FLOAT_DEFAULT_PRECISION;
@@ -165,8 +168,6 @@ void _Ldtob(_Pft *field, char code) {
     if (classification == PRINTF_FLOAT_ZERO) {
         exponent = 0;
     } else {
-        powerIndex = 0;
-        digits = buffer + 1;
         if (value < 0.0) {
             value = -value;
         }
@@ -175,34 +176,35 @@ void _Ldtob(_Pft *field, char code) {
         if (exponent < 0) {
             scale = (PRINTF_FLOAT_SCALE_GROUP - 1 - exponent) & -PRINTF_FLOAT_SCALE_GROUP;
             exponent = -scale;
-            for (; scale > 0; scale >>= 1, powerIndex++) {
+            for (index = 0; scale > 0; scale >>= 1, index++) {
                 if (scale & 1) {
-                    value *= g_adPrintfDecimalPowers[powerIndex];
+                    value *= g_adPrintfDecimalPowers[index];
                 }
             }
         } else if (exponent > 0) {
             power = 1.0;
-            powerIndex = 0;
+            index = 0;
             exponent &= -PRINTF_FLOAT_SCALE_GROUP;
-            for (scale = exponent; scale > 0; scale >>= 1, powerIndex++) {
+            for (scale = exponent; scale > 0; scale >>= 1, index++) {
                 if (scale & 1) {
-                    power *= g_adPrintfDecimalPowers[powerIndex];
+                    power *= g_adPrintfDecimalPowers[index];
                 }
             }
             value /= power;
         }
-        wanted = field->prec + (code == 'f' ? exponent + PRINTF_FLOAT_FIXED_EXTRA_DIGITS :
-                                              PRINTF_FLOAT_DEFAULT_PRECISION);
-        if (wanted > PRINTF_FLOAT_MAX_DIGITS) {
-            wanted = PRINTF_FLOAT_MAX_DIGITS;
+        digitCount = field->prec + (code == 'f' ? exponent + PRINTF_FLOAT_FIXED_EXTRA_DIGITS :
+                                                  PRINTF_FLOAT_DEFAULT_PRECISION);
+        if (digitCount > PRINTF_FLOAT_MAX_DIGITS) {
+            digitCount = PRINTF_FLOAT_MAX_DIGITS;
         }
-        buffer[0] = '0';
-        for (; wanted > 0 && value > 0.0; digits += PRINTF_FLOAT_CHUNK_DIGITS) {
+        *digits++ = '0';
+        for (; digitCount > 0 && value > 0.0; digits += PRINTF_FLOAT_CHUNK_DIGITS) {
             chunk = value;
-            wanted -= PRINTF_FLOAT_CHUNK_DIGITS;
+            digitCount -= PRINTF_FLOAT_CHUNK_DIGITS;
             digits += PRINTF_FLOAT_CHUNK_DIGITS;
-            if (wanted > 0) {
-                value = (value - chunk) * PRINTF_FLOAT_CHUNK_BASE;
+            if (digitCount > 0) {
+                fraction = value - chunk;
+                value = fraction * g_dPrintfChunkBase;
             }
             for (i = PRINTF_FLOAT_CHUNK_DIGITS; chunk > 0 && --i >= 0;) {
                 divided = ldiv(chunk, PRINTF_DECIMAL_BASE);
@@ -213,32 +215,30 @@ void _Ldtob(_Pft *field, char code) {
                 *--digits = '0';
             }
         }
-        available = digits - buffer - 1;
+        digitCount = digits - buffer - 1;
         exponent += PRINTF_FLOAT_CHUNK_DIGITS - 1;
         for (digits = buffer + 1; *digits == '0'; digits++) {
-            available--;
+            digitCount--;
             exponent--;
         }
         significant = field->prec + (code == 'f'                ? exponent + 1 :
                                      code == 'e' || code == 'E' ? 1 :
                                                                   0);
-        if (available < significant) {
-            significant = available;
+        if (digitCount < significant) {
+            significant = digitCount;
         }
         if (significant > 0) {
-            roundDigit = significant < available && digits[significant] >= '5' ? '9' : '0';
-            roundedIndex = significant - 1;
-            while (digits[roundedIndex] == roundDigit) {
+            roundDigit = significant < digitCount && digits[significant] >= '5' ? '9' : '0';
+            index = significant - 1;
+            while (*(index + digits) == roundDigit) {
+                index--;
                 significant--;
-                roundedIndex--;
             }
             if (roundDigit == '9') {
-                digits[roundedIndex]++;
+                digits[index]++;
             }
-            if (roundedIndex < 0) {
-                significant++;
-                exponent++;
-                digits--;
+            if (index < 0) {
+                significant++, exponent++, digits--;
             }
         }
     }
