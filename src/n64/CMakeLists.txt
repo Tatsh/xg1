@@ -400,6 +400,7 @@ xg1_add_sn64_sources(xg1_n64
   splitscreen.c
   recoveryportal.c
   racerportalupdate.c
+  racerreposition.c
   portalrenderracer.c
   portalrendertrack.c
   portalgrid.c

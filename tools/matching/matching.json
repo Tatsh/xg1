@@ -1942,6 +1942,9 @@
   "src/n64/racerportalupdate.c": {
     "UpdateRacerPortalEndpoint": "0x800d5904"
   },
+  "src/n64/racerreposition.c": {
+    "RepositionRacerAtNextFlaggedPathNode": "0x800a695c"
+  },
   "src/n64/racerrumblerequest.c": {
     "RequestRacerControllerRumble": "0x8007500c"
   },

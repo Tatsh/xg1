@@ -1,6 +1,19 @@
-#include "n64/drafts/racerreposition.h"
+#include "n64/racerreposition.h"
 
-#include "memory.h"
+#include "common/libultra/include/memory.h"
+
+static __inline__ s32 NextPathNode(const TrackPathNodeCandidate *nodes, s32 index) {
+    u16 link;
+
+    if (nodes[index].branchLink == PATH_LINK_END) {
+        return PATH_NODE_MISSING;
+    }
+    link = nodes[index + 1].branchLink;
+    if (link == PATH_LINK_END) {
+        return index + 1;
+    }
+    return link & PATH_LINK_END ? link & PATH_LINK_INDEX_MASK : index + 1;
+}
 
 void RepositionRacerAtNextFlaggedPathNode(RacerPhysicsStateCandidate *racer) {
     TrackPathNodeCandidate *nodes = g_pLevelRuntime->dataRoot->pathNodes;
@@ -13,34 +26,10 @@ void RepositionRacerAtNextFlaggedPathNode(RacerPhysicsStateCandidate *racer) {
     f32 normal[3];
 
     while (!(nodes[current].branchAttributes & PATH_PROBE_TRANSITION_END)) {
-        if (nodes[current].branchLink == PATH_LINK_END) {
-            current = PATH_PROBE_MISSING_NODE;
-        } else if (nodes[current + 1].branchLink == PATH_LINK_END) {
-            current++;
-        } else {
-            current = nodes[current + 1].branchLink & PATH_LINK_END ?
-                          nodes[current + 1].branchLink & PATH_LINK_INDEX_MASK :
-                          current + 1;
-        }
+        current = NextPathNode(nodes, current);
     }
-    if (nodes[current].branchLink == PATH_LINK_END) {
-        next = PATH_PROBE_MISSING_NODE;
-    } else if (nodes[current + 1].branchLink == PATH_LINK_END) {
-        next = current + 1;
-    } else {
-        next = nodes[current + 1].branchLink & PATH_LINK_END ?
-                   nodes[current + 1].branchLink & PATH_LINK_INDEX_MASK :
-                   current + 1;
-    }
-    if (nodes[next].branchLink == PATH_LINK_END) {
-        following = PATH_PROBE_MISSING_NODE;
-    } else if (nodes[next + 1].branchLink == PATH_LINK_END) {
-        following = next + 1;
-    } else {
-        following = nodes[next + 1].branchLink & PATH_LINK_END ?
-                        nodes[next + 1].branchLink & PATH_LINK_INDEX_MASK :
-                        next + 1;
-    }
+    next = NextPathNode(nodes, current);
+    following = NextPathNode(nodes, next);
     sample[0] = nodes[current].position[0];
     sample[1] = nodes[current].position[1];
     sample[2] = nodes[current].position[2];

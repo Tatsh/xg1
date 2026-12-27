@@ -123,7 +123,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [InitializeRacerAheadAlongTrackPath](src/n64/drafts/racerpathplacement.c)          | `0x800a6dc0` | 90.54%              | 996            | 1012           | No          |
 | [UpdateRacerPhysicsAndControl](src/n64/drafts/racerphysics.c)                      | `0x800a71a4` | 96.41%              | 15888          | 15840          | No          |
 | [UpdateRacerProgressRankings](src/n64/drafts/racerrankings.c)                      | `0x800a521c` | 96.46%              | 548            | 536            | No          |
-| [RepositionRacerAtNextFlaggedPathNode](src/n64/drafts/racerreposition.c)           | `0x800a695c` | 95.88%              | 1020           | 996            | No          |
 | [InitializeRacerRaceState](src/n64/drafts/racerreset.c)                            | `0x8004ee58` | 91.35%              | 1600           | 1580           | No          |
 | [RenderRacerProjectedShadow](src/n64/drafts/racershadow.c)                         | `0x800d4174` | 97.01%              | 2036           | 2016           | No          |
 | [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                           | `0x8006b1ac` | 97.08%              | 9848           | 9848           | No          |

@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_RACERREPOSITION_H
-#define XG1_N64_DRAFTS_RACERREPOSITION_H
+#ifndef XG1_N64_RACERREPOSITION_H
+#define XG1_N64_RACERREPOSITION_H
 
 #include "n64/drafts/racerai.h"
 #include "n64/drafts/weaponupdate.h"
