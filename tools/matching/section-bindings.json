@@ -503,6 +503,12 @@
       "size": 8
     }
   },
+  "src/n64/spinningblast.c": {
+    ".rdata": {
+      "address": "0x8009c8b8",
+      "size": 12
+    }
+  },
   "src/n64/spinningblastcreate.c": {
     ".rdata": {
       "address": "0x8009c854",

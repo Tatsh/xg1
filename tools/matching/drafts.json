@@ -581,11 +581,6 @@
     "function": "UpdateRacerSpeedSiphonBeam",
     "rodata_address": "0x8009ef64"
   },
-  "src/n64/drafts/spinningblast.c": {
-    "address": "0x800b9244",
-    "function": "RenderSpinningAreaBlast",
-    "rodata_address": "0x8009c8b8"
-  },
   "src/n64/drafts/spinningblastupdate.c": {
     "address": "0x800b8e64",
     "function": "UpdateSpinningAreaBlast",

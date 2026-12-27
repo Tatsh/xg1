@@ -544,6 +544,7 @@ xg1_add_sn64_sources(xg1_n64
   textentrycheat.c
   enginecallback.c
   randomdrift.c
+  spinningblast.c
   spinningblastcreate.c
   trackparticleload.c
   raceinterface.c

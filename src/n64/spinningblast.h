@@ -1,7 +1,7 @@
-#ifndef XG1_SPINNINGBLAST_DRAFT_H
-#define XG1_SPINNINGBLAST_DRAFT_H
+#ifndef XG1_N64_SPINNINGBLAST_H
+#define XG1_N64_SPINNINGBLAST_H
 
-#include "areaexplosion.h"
+#include "n64/drafts/areaexplosion.h"
 
 /** @ghidraAddress USA: 0x8009c8b8 */
 #define SPINNING_BLAST_HALO_UP_Y 1.0f
@@ -14,9 +14,9 @@
 extern Gfx g_adSpinningAreaBlastShell[28];
 
 /**
- * @stub Exact instruction matching remains unfinished.
+ * Draw the spinning blast shell and its optional halo into the alternate display list.
  * @ghidraAddress USA: 0x800b9244
  */
-void RenderSpinningAreaBlast(RacerCameraState *camera, AreaExplosion *object, s32 bufferIndex);
+void RenderSpinningAreaBlast(RacerCameraState *camera, AreaExplosion *effect, s32 bufferIndex);
 
 #endif

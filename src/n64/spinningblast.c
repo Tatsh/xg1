@@ -1,6 +1,7 @@
 #include "spinningblast.h"
 
-void RenderSpinningAreaBlast(RacerCameraState *camera, AreaExplosion *object, s32 bufferIndex) {
+void RenderSpinningAreaBlast(RacerCameraState *camera, AreaExplosion *effect, s32 bufferIndex) {
+    AreaExplosion *object = effect;
     f32 orientation[4][4];
     f32 world[4][4];
     Mtx reflectionMatrix;
@@ -101,13 +102,13 @@ void RenderSpinningAreaBlast(RacerCameraState *camera, AreaExplosion *object, s3
         MultiplyMatrices4x4AliasSafe(world, orientation, orientation);
         CopyMatrixWithAddedTranslation(orientation,
                                        world,
-                                       object->position[0] - camera->eyePosition[0],
-                                       object->position[1] - camera->eyePosition[1],
-                                       object->position[2] - camera->eyePosition[2]);
+                                       effect->position[0] - camera->eyePosition[0],
+                                       effect->position[1] - camera->eyePosition[1],
+                                       effect->position[2] - camera->eyePosition[2]);
         BuildDirectionUpOrientationMatrixF(orientation,
-                                           object->position[0] - camera->eyePosition[0],
+                                           effect->position[0] - camera->eyePosition[0],
                                            0,
-                                           object->position[2] - camera->eyePosition[2],
+                                           effect->position[2] - camera->eyePosition[2],
                                            0,
                                            SPINNING_BLAST_SHELL_UP_Y,
                                            0);

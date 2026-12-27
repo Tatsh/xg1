@@ -214,7 +214,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   scaledglyph.c
   speedsiphon.c
   soundeffectupdate.c
-  spinningblast.c
   spinningblastupdate.c
   menufade.c
   defaultsettings.c
