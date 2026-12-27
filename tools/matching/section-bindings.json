@@ -467,6 +467,12 @@
       "size": 44
     }
   },
+  "src/n64/scenebillboardload.c": {
+    ".rdata": {
+      "address": "0x8009f138",
+      "size": 16
+    }
+  },
   "src/n64/sceneemitter.c": {
     ".rdata": {
       "address": "0x8009c218",

@@ -131,6 +131,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(pathselect.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(proceduralquadload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racer_start_load.c PROPERTIES COMPILE_OPTIONS "-mmips-as")
+  set_source_files_properties(scenebillboardload.c PROPERTIES
+    COMPILE_OPTIONS "-ffast-math;-mmips-as")
   set_source_files_properties(monitorcommands.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(monitortransfer.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(lzhufinit.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
@@ -216,7 +218,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     COMPILE_OPTIONS "-fno-schedule-insns;-fno-cse-follow-jumps")
 endif()
 
-xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c racer_start_load.c)
+xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c racer_start_load.c
+  scenebillboardload.c)
 
 xg1_add_sn64_sources(xg1_n64 ASSEMBLER_RELEASE 2.56 portalwaves.c screenflashdecay.c)
 

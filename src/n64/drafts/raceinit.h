@@ -147,7 +147,6 @@ void ConfigureSplitScreenViewports(void);
  * @param record Readable complete 32-byte scene placement.
  * @return Always SCENE_BILLBOARD_RECORD_BYTES, including allocation failure.
  * @pre The scene allocator is ready and the extent-square sum fits signed 32 bits.
- * @stub Register choices and a few instruction placements remain unmatched.
  * @ghidraAddress USA: 0x801018b8
  */
 s32 LoadCameraFacingSceneBillboard(const RaceMarkerSceneRecordCandidate *record);

@@ -4,8 +4,7 @@
 #include "n64/scenehooks.h"
 #include "n64/visiblescene.h"
 
-const f32 g_flCameraBillboardInitialScale = 1.0f;
-const f64 g_dCameraBillboardExtentScale = 0.02;
+#define SCENE_BILLBOARD_EXTENT_SCALE 0.02
 
 s32 LoadCameraFacingSceneBillboard(const RaceMarkerSceneRecordCandidate *record) {
     CameraFacingSceneBillboard *object;
@@ -22,7 +21,7 @@ s32 LoadCameraFacingSceneBillboard(const RaceMarkerSceneRecordCandidate *record)
         return SCENE_BILLBOARD_RECORD_BYTES;
     }
     flags = object->flags;
-    initialScale = g_flCameraBillboardInitialScale;
+    initialScale = 1.0f;
     object->scene.update = (SceneObjectUpdate *)SkipCameraFacingBillboardUpdate;
     object->scene.render = (SceneObjectRender *)RenderCameraFacingSceneBillboard;
     object->flags = flags | VISIBLE_SCENE_DEFERRED;
@@ -37,7 +36,7 @@ s32 LoadCameraFacingSceneBillboard(const RaceMarkerSceneRecordCandidate *record)
     zSquared = record->extent.values[2] * record->extent.values[2];
     object->scale[0] = object->scale[1] =
         (f32)((f64)__builtin_sqrtf((f32)(xSquared + ySquared + zSquared)) *
-              g_dCameraBillboardExtentScale);
+              SCENE_BILLBOARD_EXTENT_SCALE);
     selector = record->texture - SCENE_BILLBOARD_TEXTURE_VARIANT_BASE;
     if ((u32)selector >= SCENE_BILLBOARD_TEXTURE_VARIANTS) {
         selector = 0;

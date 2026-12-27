@@ -60,15 +60,6 @@ extern u8 g_abCameraBillboardDetailTexture[SCENE_BILLBOARD_TEXTURE_BYTES];
 extern u8 g_aabCameraBillboardTextures[SCENE_BILLBOARD_TEXTURE_VARIANTS]
                                       [SCENE_BILLBOARD_TEXTURE_BYTES];
 
-/** Initial scale before the placement extent determines billboard size.
- * @ghidraAddress USA: 0x8009f138
- */
-extern const f32 g_flCameraBillboardInitialScale;
-/** Scale from signed extent length to billboard size.
- * @ghidraAddress USA: 0x8009f140
- */
-extern const f64 g_dCameraBillboardExtentScale;
-
 /**
  * Build a camera-facing transform and emit a two-texture deferred billboard list.
  * Always refresh orientation from camera target minus eye and the camera up vector. Apply

@@ -5,8 +5,6 @@ set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_drafts)
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(areaexplosion.c PROPERTIES COMPILE_OPTIONS "-fno-cse-follow-jumps")
   set_source_files_properties(playlistrender.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(scenebillboardload.c PROPERTIES
-    COMPILE_OPTIONS "-ffast-math;-O1")
   set_source_files_properties(driversaveread.c PROPERTIES COMPILE_OPTIONS "-fno-cse-follow-jumps")
   set_source_files_properties(romdmabuffered.c PROPERTIES
     COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
@@ -155,7 +153,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   levelresources.c
   lensflarerender.c
   lensflareproject.c
-  scenebillboardload.c
   lzhufdecode.c
   lzhufbyte.c
   lzssdecode.c

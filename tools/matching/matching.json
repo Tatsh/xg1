@@ -2210,6 +2210,9 @@
   "src/n64/scenebillboard.c": {
     "RenderCameraFacingSceneBillboard": "0x801019fc"
   },
+  "src/n64/scenebillboardload.c": {
+    "LoadCameraFacingSceneBillboard": "0x801018b8"
+  },
   "src/n64/sceneemitter.c": {
     "RenderEightParticleSceneEmitter": "0x800b2b8c"
   },

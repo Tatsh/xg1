@@ -103,7 +103,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawScaledFontGlyph](src/n64/drafts/scaledglyph.c)                                | `0x8006202c` | 92.27%              | 2324           | 2360           | No          |
 | [RenderScatteredFramebufferTile](src/n64/drafts/scatteredtile.c)                   | `0x800f0260` | 94.17%              | 1180           | 1176           | No          |
 | [DrawScatteredTileScreenWipe](src/n64/drafts/scatterwipe.c)                        | `0x80060724` | 88.01%              | 804            | 804            | No          |
-| [LoadCameraFacingSceneBillboard](src/n64/drafts/scenebillboardload.c)              | `0x801018b8` | 92.66%              | 316            | 316            | No          |
 | [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                       | `0x80104b48` | 97.48%              | 1892           | 1892           | No          |
 | [ExportMaskedBlurScreenshotTga](src/n64/drafts/screenshot.c)                       | `0x8006a3d8` | 91.83%              | 712            | 712            | No          |
 | [ResolveSegmentAgainstTrackTriangleList](src/n64/drafts/segmentcollision.c)        | `0x800afb14` | 96.06%              | 2616           | 2640           | No          |
