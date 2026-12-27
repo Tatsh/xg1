@@ -19,7 +19,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | -------------------------------------------------------------------------------- | ------------ | ------------------- | -------------- | -------------- | ----------- |
 | [UpdateSceneAnimationSlotOrientation](src/common/drafts/animationorientation.c)  | `0x800f6818` | 90.17%              | 2620           | 2640           | No          |
 | [ApplySceneAnimationCamera](src/n64/drafts/animationcamera.c)                    | `0x800f9104` | 86.24%              | 1336           | 1316           | No          |
-| [UpdateAndDrawSceneAnimationSlots](src/n64/drafts/animationframe.c)              | `0x800f7254` | 85.14%              | 436            | 436            | No          |
 | [RenderAreaExplosionWithDebris](src/n64/drafts/areaexplosion.c)                  | `0x800b7300` | 96.33%              | 2668           | 2628           | No          |
 | [CreateAreaExplosionWithDebris](src/n64/drafts/areaexplosioncreate.c)            | `0x800b6a90` | 95.12%              | 856            | 848            | No          |
 | [UpdateAreaExplosionWithDebris](src/n64/drafts/areaexplosionupdate.c)            | `0x800b6de8` | 87.65%              | 1304           | 1292           | No          |

@@ -476,7 +476,6 @@ g_dEulerRotationNegativePi = 0x8004BC50;
 g_flEulerRotationIdentity = 0x8004BC58;
 g_flTranslationMatrixIdentity = 0x8004BC5C;
 g_flScaleMatrixIdentity = 0x8004BC60;
-UpdateAndDrawSceneAnimationSlots = 0x800F7254;
 PROVIDE(g_nScreenTransitionProgressFixed16 = 0x8017a934);
 PROVIDE(g_aabScreenTransitionTileOrder = 0x8010b804);
 PROVIDE(g_nScreenTransitionPattern = 0x8017a938);

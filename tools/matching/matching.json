@@ -220,6 +220,9 @@
   "src/n64/animationbound.c": {
     "CreateSceneAnimationBoundObject": "0x800f8770"
   },
+  "src/n64/animationframe.c": {
+    "UpdateAndDrawSceneAnimationSlots": "0x800f7254"
+  },
   "src/n64/animationframeseek.c": {
     "SeekSceneAnimationFrame": "0x800f6558"
   },
