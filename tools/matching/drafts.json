@@ -244,11 +244,6 @@
     "function": "DrawAlternatingHingedStripWipe",
     "rodata_address": "0x8004bfe8"
   },
-  "src/n64/drafts/lensflareghost.c": {
-    "address": "0x800ff45c",
-    "function": "RenderLensFlareGhostSprite",
-    "rodata_address": "0x8009f050"
-  },
   "src/n64/drafts/lensflareload.c": {
     "address": "0x800fefb8",
     "function": "LoadSceneLensFlareSource",

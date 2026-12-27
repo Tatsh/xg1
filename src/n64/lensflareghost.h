@@ -1,7 +1,7 @@
-#ifndef XG1_N64_DRAFTS_LENSFLAREGHOST_H
-#define XG1_N64_DRAFTS_LENSFLAREGHOST_H
+#ifndef XG1_N64_LENSFLAREGHOST_H
+#define XG1_N64_LENSFLAREGHOST_H
 
-#include "n64/drafts/lensflarerender.h"
+#include "ultratypes.h"
 
 /** Ghost culling, texture precision, and opacity limits. */
 enum {
@@ -34,11 +34,10 @@ enum {
 #define LENS_GHOST_OPACITY_SCALE (1.0f / 256.0f)
 /** Screen-coordinate conversion to quarter pixels. */
 #define LENS_GHOST_SCREEN_SCALE 4.0f
-/** Approximate distance with full weight on the larger absolute axis. */
+/** Approximate distance from two magnitudes, with full weight on the larger axis. */
 #define LENS_GHOST_RADIAL_DISTANCE(x, y)                                                           \
-    (LENS_GHOST_ABS(y) < LENS_GHOST_ABS(x) ?                                                       \
-         LENS_GHOST_ABS(x) + LENS_GHOST_ABS(y) * LENS_GHOST_SECOND_AXIS_WEIGHT :                   \
-         LENS_GHOST_ABS(y) + LENS_GHOST_ABS(x) * LENS_GHOST_SECOND_AXIS_WEIGHT)
+    ((x) > (y) ? (x) + (y) * LENS_GHOST_SECOND_AXIS_WEIGHT :                                       \
+                 (y) + (x) * LENS_GHOST_SECOND_AXIS_WEIGHT)
 
 /**
  * Draw one white CI4 lens-flare ghost with radial opacity and origin clipping.

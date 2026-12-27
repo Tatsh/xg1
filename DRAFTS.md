@@ -66,7 +66,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [AcquireProceduralTextureStyle](src/n64/drafts/heatstyle.c)                        | `0x800b2324` | 100.00%             | 484            | 484            | Yes         |
 | [ConvertHeatIntensityToRenderTextures](src/n64/drafts/heattextureconvert.c)        | `0x800b1eac` | 63.82%              | 288            | 288            | No          |
 | [DrawAlternatingHingedStripWipe](src/n64/drafts/hingedstripwipe.c)                 | `0x80060218` | 98.42%              | 1292           | 1288           | No          |
-| [RenderLensFlareGhostSprite](src/n64/drafts/lensflareghost.c)                      | `0x800ff45c` | 98.46%              | 1328           | 1324           | No          |
 | [LoadSceneLensFlareSource](src/n64/drafts/lensflareload.c)                         | `0x800fefb8` | 92.72%              | 368            | 368            | No          |
 | [ProjectLensFlareSourceForView](src/n64/drafts/lensflareproject.c)                 | `0x800ff1c4` | 91.84%              | 664            | 664            | No          |
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                   | `0x800ff98c` | 91.14%              | 2812           | 2720           | No          |

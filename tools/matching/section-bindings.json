@@ -173,6 +173,12 @@
       "size": 8
     }
   },
+  "src/n64/lensflareghost.c": {
+    ".rdata": {
+      "address": "0x8009f050",
+      "size": 44
+    }
+  },
   "src/n64/lensflareocclusion.c": {
     ".rdata": {
       "address": "0x8009f0e8",

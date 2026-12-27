@@ -1,4 +1,7 @@
-#include "n64/drafts/lensflareghost.h"
+#include "n64/lensflareghost.h"
+
+#include "n64/graphicsmemory.h"
+#include "n64/raceviewport.h"
 
 void RenderLensFlareGhostSprite(f32 axisPosition,
                                 const u8 *pixels,
@@ -14,6 +17,7 @@ void RenderLensFlareGhostSprite(f32 axisPosition,
     f32 y = projectedY - projectedY * axisPosition;
     f32 screenY = viewport->projectionOffset[1] - y * viewport->projectionScale[1];
     Gfx *command;
+    u32 *origin;
     u32 textureOrigin;
     s16 left;
     f32 upperY, radialDistance;
@@ -24,11 +28,14 @@ void RenderLensFlareGhostSprite(f32 axisPosition,
         screenY > viewport->top + viewport->height + LENS_GHOST_CULL_MARGIN) {
         return;
     }
-    radialDistance = LENS_GHOST_RADIAL_DISTANCE(x, y);
+    radialDistance = LENS_GHOST_RADIAL_DISTANCE(LENS_GHOST_ABS(x), LENS_GHOST_ABS(y));
     if (0.0f <= LENS_GHOST_RADIAL_MAXIMUM - radialDistance * LENS_GHOST_RADIAL_FALLOFF) {
-        radialDistance = LENS_GHOST_RADIAL_DISTANCE(x, y);
-        opacity = (LENS_GHOST_RADIAL_MAXIMUM - radialDistance * LENS_GHOST_RADIAL_FALLOFF) *
-                  opacity * LENS_GHOST_OPACITY_SCALE;
+        f32 distance;
+
+        projectedX = LENS_GHOST_ABS(x);
+        distance = LENS_GHOST_RADIAL_DISTANCE(projectedX, LENS_GHOST_ABS(y));
+        opacity = (LENS_GHOST_RADIAL_MAXIMUM - distance * LENS_GHOST_RADIAL_FALLOFF) * opacity *
+                  LENS_GHOST_OPACITY_SCALE;
     } else {
         opacity = 0;
     }
@@ -66,20 +73,19 @@ void RenderLensFlareGhostSprite(f32 axisPosition,
                          << LENS_GHOST_COMMAND_COORD_BITS) |
                         (LENS_GHOST_MAX((s16)((screenY - width / 2) * LENS_GHOST_SCREEN_SCALE), 0) &
                          LENS_GHOST_COMMAND_COORD_MASK);
-    command = g_pGraphicsCommandWriteCursor++;
-    command->words.w0 = (u32)G_RDPHALF_1 << 24;
+    g_pGraphicsCommandWriteCursor++->words.w0 = (u32)G_RDPHALF_1 << 24;
+    origin = &g_pGraphicsCommandWriteCursor[-1].words.w1;
     if (left < 0) {
         textureOrigin = -LENS_GHOST_MIN(left << LENS_GHOST_TEXTURE_SHIFT, 0)
                         << LENS_GHOST_TEXTURE_COORD_BITS;
     } else {
         textureOrigin = 0;
     }
-    command->words.w1 = textureOrigin;
+    *origin = textureOrigin;
     upperY = (screenY - width / 2) * LENS_GHOST_SCREEN_SCALE;
     if (upperY < 0.0f) {
-        command->words.w1 =
-            textureOrigin | (-LENS_GHOST_MIN((s16)upperY << LENS_GHOST_TEXTURE_SHIFT, 0) &
-                             LENS_GHOST_TEXTURE_COORD_MASK);
+        *origin = textureOrigin | (-LENS_GHOST_MIN((s16)upperY << LENS_GHOST_TEXTURE_SHIFT, 0) &
+                                   LENS_GHOST_TEXTURE_COORD_MASK);
     }
     gDisplayListWords(g_pGraphicsCommandWriteCursor++,
                       (u32)G_RDPHALF_2 << 24,

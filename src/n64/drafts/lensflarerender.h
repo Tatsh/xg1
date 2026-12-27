@@ -3,6 +3,7 @@
 
 #include "lensflare.h"
 #include "matrix.h"
+#include "n64/lensflareghost.h"
 #include "raceviewport.h"
 #include "viewoverlay.h"
 
@@ -86,15 +87,5 @@ extern LensFlareGhostAtlasPrefix g_sLensFlareGhostAtlas;
 extern u8 g_abLensFlareHaloTextures[][LENS_FLARE_HALO_BYTES];
 /** @ghidraAddress USA: 0x8010e028 */
 extern Vtx g_adLensFlareHaloVertices[4];
-
-/** @ghidraAddress USA: 0x800ff45c */
-void RenderLensFlareGhostSprite(f32 axisPosition,
-                                const u8 *pixels,
-                                f32 projectedX,
-                                f32 projectedY,
-                                s32 opacity,
-                                s32 width,
-                                s32 height,
-                                s32 viewIndex);
 
 #endif

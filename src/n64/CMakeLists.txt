@@ -550,6 +550,7 @@ xg1_add_sn64_sources(xg1_n64
   rotatingbeamupdate.c
   racertriangleemit.c
   animationbound.c
+  lensflareghost.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS
