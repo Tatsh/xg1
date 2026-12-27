@@ -791,6 +791,9 @@
   "src/n64/libultra/audio/fxparamhdl.c": {
     "alFxParamHdl": "0x80088248"
   },
+  "src/n64/libultra/audio/fxpull.c": {
+    "alFxPull": "0x800884bc"
+  },
   "src/n64/libultra/audio/fxsavebuffer.c": {
     "_saveBuffer": "0x80087d10"
   },

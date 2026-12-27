@@ -1,4 +1,4 @@
-#include "n64/libultra/drafts/audio/fxpull.h"
+#include "n64/libultra/audio/fxpull.h"
 #include "n64/libultra/include/os.h"
 
 Acmd *_loadBuffer(ALFx *effect, s16 *source, s32 destinationDmem, s32 count, Acmd *commands) {

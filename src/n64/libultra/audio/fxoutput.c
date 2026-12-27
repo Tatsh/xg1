@@ -1,6 +1,6 @@
 #include "n64/libultra/audio/fxoutput.h"
 
-#include "n64/libultra/drafts/audio/fxpull.h"
+#include "n64/libultra/audio/fxpull.h"
 #include "os.h"
 
 #define FX_OUTPUT_UNITY_PITCH 32768.0f

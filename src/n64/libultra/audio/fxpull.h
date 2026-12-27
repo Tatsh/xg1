@@ -1,5 +1,5 @@
-#ifndef XG1_N64_LIBULTRA_DRAFTS_AUDIO_FXPULL_H
-#define XG1_N64_LIBULTRA_DRAFTS_AUDIO_FXPULL_H
+#ifndef XG1_N64_LIBULTRA_AUDIO_FXPULL_H
+#define XG1_N64_LIBULTRA_AUDIO_FXPULL_H
 
 #include "n64/libultra/audio/fxoutput.h"
 #include "n64/libultra/include/audio.h"
