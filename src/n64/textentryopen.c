@@ -1,8 +1,8 @@
 #include "n64/drafts/menufade.h"
 #include "n64/drafts/resultsinit.h"
-#include "n64/drafts/textentrycharacter.h"
 #include "n64/drafts/textentryupdate.h"
 #include "n64/textentry.h"
+#include "n64/textentrycharacter.h"
 #include "n64/textentryrender.h"
 
 void OpenTextEntryDialog(u32 promptTextId,

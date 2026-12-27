@@ -599,6 +599,12 @@
       "size": 8
     }
   },
+  "src/n64/textentrycharacter.c": {
+    ".rdata": {
+      "address": "0x8009e130",
+      "size": 68
+    }
+  },
   "src/n64/topbottomwipe.c": {
     ".rdata": {
       "address": "0x8004bad8",

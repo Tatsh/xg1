@@ -107,6 +107,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(audiosnapshot.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(audiodmacache.c audiosubmit.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(framebufferprepare.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
+  set_source_files_properties(textentrycharacter.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(textbutton.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(centeredviewportmessage.c PROPERTIES
     COMPILE_OPTIONS "-fno-schedule-insns")
@@ -311,6 +312,7 @@ xg1_add_sn64_sources(xg1_n64
   fontbegin.c
   fontload.c
   fontwidth.c
+  textentrycharacter.c
   textentryinsert.c
   menusceneinit.c
   menubackgroundinit.c

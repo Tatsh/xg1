@@ -82,7 +82,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     diagonalbarwipe.c
     speedsiphon.c
     racerlabels.c
-    textentrycharacter.c
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(playlistsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
@@ -215,7 +214,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   trackpickupload.c
   tallracehud.c
   textracehud.c
-  textentrycharacter.c
   textentryupdate.c
   textentrywidget.c
   tournamentresults.c

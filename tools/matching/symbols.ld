@@ -236,6 +236,7 @@ g_szTextEntryFullScreenPromptFormat = 0x8009E118;
 g_szTextEntryWindowPromptFormat = 0x8009E120;
 g_nTextEntryFullScreenLayout = 0x8017A9B4;
 g_nTextEntryOpacity = 0x8017A9B0;
+g_szTextEntryCharacterFormat = 0x8009E128;
 g_szTextEntryBuffer = 0x8017A950;
 g_pTextEntryCompletionCallback = 0x8017A990;
 g_pTextEntryCompletionContext = 0x8017A994;

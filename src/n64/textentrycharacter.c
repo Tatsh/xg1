@@ -1,4 +1,8 @@
-#include "n64/drafts/textentrycharacter.h"
+#include "n64/textentrycharacter.h"
+
+#define XG1_TEXT_ENTRY_INSERT_INLINE
+#include "n64/textentryinsert.c"
+#undef XG1_TEXT_ENTRY_INSERT_INLINE
 
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))
 #define MAX(a, b) ((a) <= (b) ? (b) : (a))
@@ -28,7 +32,7 @@ static __inline__ void OffsetTextEntryKeyPosition(s32 *x, s32 *y, s32 index) {
 
 s32 HandleTextEntryCharacterKey(
     MenuEntry *entries, s32 index, s32 event, u32 buttons, void *context) {
-    s32 x, y, i, character;
+    s32 x, y;
 
     x = entries[index].x;
     y = entries[index].y;
@@ -81,15 +85,7 @@ s32 HandleTextEntryCharacterKey(
         return 0;
     case TEXT_CHARACTER_REPEAT_INPUT:
         if (buttons == CONT_A) {
-            character = entries[index].value.index;
-            if ((u32)g_nTextEntryLength < g_dwTextEntryMaximumLength) {
-                for (i = g_nTextEntryLength; i >= TEXT_ENTRY_CURSOR; i--) {
-                    g_szTextEntryBuffer[i + 1] = g_szTextEntryBuffer[i];
-                }
-                g_szTextEntryBuffer[TEXT_ENTRY_CURSOR] = character;
-                g_nTextEntryLength++;
-                TEXT_ENTRY_CURSOR++;
-            }
+            InsertTextEntryKey(entries[index].value.index);
             return TEXT_CHARACTER_HANDLED;
         }
         return 0;

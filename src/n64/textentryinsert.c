@@ -1,6 +1,11 @@
-#include "n64/drafts/textentrycharacter.h"
+#include "n64/textentrycharacter.h"
 
-void InsertTextEntryCharacterAtCursor(u8 character) {
+#ifdef XG1_TEXT_ENTRY_INSERT_INLINE
+static __inline__ void InsertTextEntryKey(s32 character)
+#else
+void InsertTextEntryCharacterAtCursor(u8 character)
+#endif
+{
     s32 index;
 
     if ((u32)g_nTextEntryLength < g_dwTextEntryMaximumLength) {

@@ -409,7 +409,6 @@ PROVIDE(g_adBallisticProjectileTrailSetup = 0x8010aa98);
 PROVIDE(g_adBallisticProjectileTrailTextures = 0x8010ab00);
 PROVIDE(g_apTrackPickupVariantSets = 0x80106994);
 PROVIDE(g_sPostRaceResultsScreen = 0x8010d1f0);
-PROVIDE(g_szTextEntryCharacterFormat = 0x8009e128);
 PROVIDE(g_flFixedOrientationDirectionFallbackZ = 0x8004bc7c);
 PROVIDE(g_flFixedOrientationUpFallbackY = 0x8004bc80);
 PROVIDE(g_flFixedOrientationCrossFallbackX = 0x8004bc84);
