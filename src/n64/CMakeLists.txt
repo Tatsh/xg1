@@ -252,6 +252,7 @@ xg1_add_sn64_sources(xg1_n64
   romblockheap.c
   pakcapacitybegin.c
   pakstatuspollbegin.c
+  pakport.c
   pakportscanbegin.c
   proceduralheatinit.c
   randomdriftinit.c

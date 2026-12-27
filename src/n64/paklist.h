@@ -2,7 +2,7 @@
 #define XG1_N64_PAKLIST_H
 
 #include "n64/drafts/pakfilerow.h"
-#include "n64/drafts/pakport.h"
+#include "n64/pakport.h"
 
 /** Contiguous shared directory runtime, including existing request and SDK state.
  * Request fields retain their documented unresolved ranges. This is an alias of

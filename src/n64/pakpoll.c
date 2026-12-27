@@ -1,7 +1,7 @@
 #include "n64/drafts/pakdispatcher.h"
-#include "n64/drafts/pakport.h"
 #include "n64/libultra/include/io.h"
 #include "n64/libultra/include/pfsisplug.h"
+#include "n64/pakport.h"
 
 void PollControllerPakPortStatus(MenuControllerInput *inputs) {
     OSContStatus *status;

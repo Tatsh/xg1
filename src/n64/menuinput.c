@@ -2,7 +2,7 @@
 
 #include "n64/drafts/followcamera.h"
 #include "n64/drafts/pakdispatcher.h"
-#include "n64/drafts/pakport.h"
+#include "n64/pakport.h"
 
 #define MENU_INPUT_ABS(value) ((value) >= 0 ? (value) : -(value))
 

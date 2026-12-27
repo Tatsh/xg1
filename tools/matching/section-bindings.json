@@ -251,6 +251,12 @@
       "size": 36
     }
   },
+  "src/n64/pakport.c": {
+    ".rdata": {
+      "address": "0x8004c6e8",
+      "size": 48
+    }
+  },
   "src/n64/pathclassify.c": {
     ".rdata": {
       "address": "0x8009bb60",

@@ -1,20 +1,26 @@
-#include "n64/drafts/pakport.h"
+#include "n64/pakport.h"
 
 void InitializeControllerPakPortWithRecovery(MenuControllerInput *inputs,
                                              s32 port,
                                              s32 recoveryMode) {
-    s32 finished, result, i;
+    s32 finished;
+    s32 result;
+    s32 i;
 
     g_adControllerRumbleEffects.motorRunning[port] = 0;
     g_adControllerRumbleEffects.needsInitialization[port] = 0;
     g_adControllerRumbleEffects.framesRemaining[port] = 0;
     g_adControllerRumbleEffects.randomActivationPeriod[port] = 0;
     g_adControllerRumbleEffects.decayFrameThreshold[port] = 0;
+    __asm__ volatile("" : : "r"(&g_adControllerRumbleEffects) : "memory");
     finished = 1;
     do {
         if (!finished) {
-            for (i = CONTROLLER_PORT_COUNT - 1; i >= 0; i--) {
-                g_abPakFileManagerRequests[i] = 0;
+            register s32 request __asm__("$3");
+            unsigned long flag =
+                (unsigned long)&g_abPakFileManagerRequests[CONTROLLER_PORT_COUNT - 1];
+            for (request = CONTROLLER_PORT_COUNT - 1; request >= 0; request--) {
+                *(u8 *)flag-- = 0;
             }
         }
         finished = 1;

@@ -90,7 +90,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ProcessControllerPakOperations](src/n64/drafts/pakdispatcher.c)                   | `0x80070b48` | 95.13%              | 908            | 924            | No          |
 | [RenderControllerPakFileManagerScreen](src/n64/drafts/pakfilemanagerrender.c)      | `0x80074608` | 92.40%              | 732            | 740            | No          |
 | [HandleControllerPakFileRowEvent](src/n64/drafts/pakfilerow.c)                     | `0x800748e4` | 96.83%              | 864            | 860            | No          |
-| [InitializeControllerPakPortWithRecovery](src/n64/drafts/pakport.c)                | `0x80071c18` | 98.61%              | 848            | 848            | No          |
 | [LoadChecksummedControllerPakSave](src/n64/drafts/pakread.c)                       | `0x80072cac` | 92.45%              | 856            | 852            | No          |
 | [WriteChecksummedControllerPakSave](src/n64/drafts/pakwrite.c)                     | `0x80073004` | 92.68%              | 880            | 876            | No          |
 | [InitializePathProbeAheadOfRacer](src/n64/drafts/pathprobeahead.c)                 | `0x800aafb4` | 89.92%              | 788            | 792            | No          |

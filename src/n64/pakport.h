@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_PAKPORT_H
-#define XG1_N64_DRAFTS_PAKPORT_H
+#ifndef XG1_N64_PAKPORT_H
+#define XG1_N64_PAKPORT_H
 
 #include "n64/drafts/pakwrite.h"
 #include "n64/libultra/include/pfsidentify.h"

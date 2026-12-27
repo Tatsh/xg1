@@ -1,7 +1,7 @@
 #include "n64/drafts/pakfilemanager.h"
-#include "n64/drafts/pakport.h"
 #include "n64/drafts/pakwrite.h"
 #include "n64/libultra/include/pfsidentify.h"
+#include "n64/pakport.h"
 
 s32 HandleControllerPakOperationError(s32 error, s32 port, s32 requiredBytes) {
     s32 response;

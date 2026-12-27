@@ -145,7 +145,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   guidedformationcreate.c
   portalnormals.c
   proceduraltexture.c
-  pakport.c
   trackportalload.c
   areaexplosioncreate.c
   pakread.c
