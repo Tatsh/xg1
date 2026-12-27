@@ -287,7 +287,6 @@ PROVIDE(g_pLevelInitialTextureState = 0x801712e8);
 PROVIDE(g_abLevelDefaultTexturePixels = 0x80095800);
 PROVIDE(g_awLevelDefaultPalette = 0x800957e0);
 PROVIDE(g_adControllerSettingsTextIds = 0x8010d1b0);
-PROVIDE(g_adTextRaceHudRenderState = 0x80109158);
 PROVIDE(g_szHudLapTextFormat = 0x8009cba8);
 PROVIDE(g_szHudLapTotalLabel = 0x8009cbb0);
 PROVIDE(g_szHudBoostTextFormat = 0x8009cbb4);

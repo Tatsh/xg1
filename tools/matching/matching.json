@@ -292,6 +292,9 @@
   "src/n64/cartridgetransferinit.c": {
     "InitializeCartridgeTransferHandshake": "0x800758b4"
   },
+  "src/n64/centeredviewportmessage.c": {
+    "RenderCenteredViewportMessage": "0x800bfd7c"
+  },
   "src/n64/chaseformationdetach.c": {
     "DetachChaseFormationFromTrackSurface": "0x800ab898"
   },

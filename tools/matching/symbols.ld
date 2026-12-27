@@ -205,6 +205,7 @@ g_nBikeLabelDisplayMode = 0x80167C04;
 PROVIDE(g_wBikeLabelDisplayModeChoice = 0x80167C06);
 g_nWeaponsEnabled = 0x80167C1C;
 g_adTextEntryKeyboardEntries = 0x8010B8AC;
+PROVIDE(g_adTextRaceHudRenderState = 0x80109158);
 g_sPortalTrackLights = 0x8010B618;
 g_sPortalTeleportExitLights = 0x8010B640;
 g_sPortalTeleportEntryLights = 0x8010B668;

@@ -101,6 +101,8 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
+  set_source_files_properties(centeredviewportmessage.c PROPERTIES
+    COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(expandingflashcreate.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(trackplane.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns;-Wa,-O00")
   set_source_files_properties(fontwidth.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
@@ -416,6 +418,7 @@ xg1_add_sn64_sources(xg1_n64
   matrixpack.c
   textwrap.c
   appendwidetext.c
+  centeredviewportmessage.c
   pooledshots.c
   weapondisplacement.c
   weaponcontrollercreate.c

@@ -40,7 +40,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawBottomRightDiagonalScreenWipe](src/n64/drafts/bottomrightwipe.c)              | `0x800d8348` | 88.79%              | 792            | 792            | No          |
 | [DrawTournamentBracketMatchBox](src/n64/drafts/bracketmatch.c)                     | `0x800f37a0` | 97.61%              | 1248           | 1244           | No          |
 | [DrawTournamentBracketSubtree](src/n64/drafts/bracketsubtree.c)                    | `0x800f3c80` | 85.16%              | 1092           | 1064           | No          |
-| [RenderCenteredViewportMessage](src/n64/drafts/centeredviewportmessage.c)          | `0x800bfd7c` | 93.15%              | 292            | 292            | No          |
 | [UpdateSixRacerChaseFormation](src/n64/drafts/chaseformation.c)                    | `0x800ab8fc` | 94.09%              | 2704           | 2700           | No          |
 | [HandleMenuCyclingChoiceEvent](src/n64/drafts/choicewidget.c)                      | `0x8006fe70` | 91.63%              | 1228           | 1220           | No          |
 | [RenderRacerCollisionTrail](src/n64/drafts/collisiontrail.c)                       | `0x800f568c` | 96.54%              | 1992           | 1996           | No          |

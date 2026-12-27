@@ -13,15 +13,28 @@ enum {
 
 #define VIEWPORT_MESSAGE_WHITE 0x00ffffffU
 
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+#define FONT_ARGUMENT(list) __asm__("" : "=r"(fontList) : "0"(list))
+#else
+#define FONT_ARGUMENT(list) fontList = (list)
+#endif
+
 void RenderCenteredViewportMessage(RaceViewportRectangleCandidate *viewport) {
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+    register s32 left __asm__("$17");
+    register s32 top __asm__("$16");
+    register Gfx **fontList __asm__("$4");
+#else
     s32 left;
-    s32 right;
     s32 top;
+    Gfx **fontList;
+#endif
+    s32 right;
     s32 bottom;
     Gfx *command;
     Gfx **displayList;
+    u32 colour;
 
-    displayList = &g_pGraphicsCommandWriteCursor;
     left = viewport->left;
     if (left < VIEWPORT_MESSAGE_LEFT_INSET) {
         left = VIEWPORT_MESSAGE_LEFT_INSET;
@@ -38,19 +51,24 @@ void RenderCenteredViewportMessage(RaceViewportRectangleCandidate *viewport) {
     if (bottom > VIEWPORT_MESSAGE_BOTTOM_LIMIT) {
         bottom = VIEWPORT_MESSAGE_BOTTOM_LIMIT;
     }
-    command = (*displayList)++;
-    top += bottom;
+    displayList = &g_pGraphicsCommandWriteCursor;
+    command = *displayList;
+    FONT_ARGUMENT(displayList);
     left += right;
+    top += bottom;
+    ++*displayList;
     gSPDisplayList(command, g_adTextRaceHudRenderState);
     left /= 2;
     top /= 2;
-    BeginFontRendering(displayList);
+    BeginFontRendering(fontList);
     SetFontBatchingEnabled(0);
-    RenderFormattedStyledText(displayList,
+    colour = VIEWPORT_MESSAGE_WHITE;
+    FONT_ARGUMENT(displayList);
+    RenderFormattedStyledText(fontList,
                               g_szHudGameOverTextFormat,
                               FONT_ALIGN_CENTER,
                               VIEWPORT_MESSAGE_FONT_HEIGHT,
-                              VIEWPORT_MESSAGE_WHITE,
+                              colour,
                               left,
                               top,
                               VIEWPORT_MESSAGE_REGION_EXTENT,
