@@ -1,4 +1,4 @@
-#include "n64/libultra/drafts/audio/sndplayer.h"
+#include "n64/libultra/audio/sndplayer.h"
 #include "n64/libultra/include/audioinit.h"
 
 void alSndpNew(ALSndPlayer *player, ALSndpConfig *config) {

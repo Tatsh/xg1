@@ -915,6 +915,12 @@
   "src/n64/libultra/audio/sndpgetstate.c": {
     "alSndpGetState": "0x80084e30"
   },
+  "src/n64/libultra/audio/sndplayer.c": {
+    "HandleSoundPlayerEvent": "0x800845d4",
+    "ProcessSoundPlayerEvents": "0x800845dc",
+    "RemoveAudioEventsForVoice": "0x80084550",
+    "ScaleSoundEnvelopeTime": "0x800845cc"
+  },
   "src/n64/libultra/audio/sndpnew.c": {
     "alSndpNew": "0x80084b24"
   },

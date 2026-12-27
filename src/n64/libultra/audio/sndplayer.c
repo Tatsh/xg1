@@ -1,4 +1,4 @@
-#include "n64/libultra/drafts/audio/sndplayer.h"
+#include "n64/libultra/audio/sndplayer.h"
 
 #include "n64/libultra/include/os.h"
 
@@ -29,14 +29,17 @@ static s32 ScaleSoundEnvelopeTime(s32 time, f32 pitch) {
 }
 
 static void HandleSoundPlayerEvent(ALSndPlayer *player, ALAudioEvent *event) {
+    ALVoiceConfig configuration;
     ALSoundState *state = event->payload.sound.state;
     ALSound *sound = state->sound;
-    ALVoiceConfig configuration;
-    ALAudioEvent nextEvent;
-    s32 time, volume;
-    s16 panValue;
     u8 pan;
     f32 pitch;
+    ALAudioEvent nextEvent;
+    s32 volume;
+    s16 attackVolume;
+    s16 panValue;
+    s32 time;
+    s32 releaseTime;
 
     switch (event->type) {
     case AL_SOUND_PLAY_EVT:
@@ -47,7 +50,7 @@ static void HandleSoundPlayerEvent(ALSndPlayer *player, ALAudioEvent *event) {
         configuration.priority = state->priority;
         configuration.unityPitch = 0;
         alSynAllocVoice(player->synthesizer, &state->voice, &configuration);
-        volume = sound->envelope->attackVolume * state->volume / AL_VOL_FULL;
+        attackVolume = sound->envelope->attackVolume * state->volume / AL_VOL_FULL;
         panValue = state->pan + sound->pan - AL_PAN_CENTER;
         if (panValue <= AL_PAN_LEFT) {
             panValue = AL_PAN_LEFT;
@@ -58,7 +61,7 @@ static void HandleSoundPlayerEvent(ALSndPlayer *player, ALAudioEvent *event) {
         alSynStartVoice(player->synthesizer, &state->voice, sound->waveTable);
         state->state = AL_PLAYING;
         alSynSetPan(player->synthesizer, &state->voice, pan);
-        alSynSetVol(player->synthesizer, &state->voice, volume, time);
+        alSynSetVol(player->synthesizer, &state->voice, attackVolume, time);
         alSynSetPitch(player->synthesizer, &state->voice, pitch);
         alSynSetFXMix(player->synthesizer, &state->voice, state->effectMix);
         nextEvent.type = SNDP_DECAY_EVENT;
@@ -70,12 +73,12 @@ static void HandleSoundPlayerEvent(ALSndPlayer *player, ALAudioEvent *event) {
         if (state->state != AL_PLAYING || !sound) {
             break;
         }
-        time = ScaleSoundEnvelopeTime(sound->envelope->releaseTime, state->pitch);
-        alSynSetVol(player->synthesizer, &state->voice, 0, time);
-        if (time) {
+        releaseTime = ScaleSoundEnvelopeTime(sound->envelope->releaseTime, state->pitch);
+        alSynSetVol(player->synthesizer, &state->voice, 0, releaseTime);
+        if (releaseTime) {
             nextEvent.type = SNDP_END_EVENT;
             nextEvent.payload.sound.state = state;
-            alEvtqPostEvent(&player->eventQueue, &nextEvent, time);
+            alEvtqPostEvent(&player->eventQueue, &nextEvent, releaseTime);
             state->state = AL_STOPPING;
         } else {
             alSynStopVoice(player->synthesizer, &state->voice);
