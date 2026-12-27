@@ -36,7 +36,7 @@ function(xg1_add_sn64_sources target)
   endif()
   set(object_target ${target}_sn64)
   set(launcher "${PROJECT_SOURCE_DIR}/.sbclaude-venv/bin/python"
-    "${PROJECT_SOURCE_DIR}/.wiswa-ci/sn64.py")
+    "${PROJECT_SOURCE_DIR}/tools/sn64.py")
   if(SN64_ASSEMBLER_RELEASE)
     if(NOT SN64_ASSEMBLER_RELEASE MATCHES "^(2\\.56|2\\.72)$")
       message(FATAL_ERROR "Unsupported ASN64 release")
@@ -68,7 +68,7 @@ function(xg1_add_sn64_sources target)
     target_compile_options(${object_target} PRIVATE -mcpu=4000 -fforce-addr)
     set_property(TARGET ${object_target} PROPERTY C_COMPILER_LAUNCHER "${launcher}")
     set_property(SOURCE ${SN64_UNPARSED_ARGUMENTS} APPEND PROPERTY OBJECT_DEPENDS
-      "${PROJECT_SOURCE_DIR}/.wiswa-ci/sn64.py"
+      "${PROJECT_SOURCE_DIR}/tools/sn64.py"
       "${PROJECT_SOURCE_DIR}/.wiswa-ci/section-alignment.py")
   endif()
   target_sources(${target} PRIVATE $<TARGET_OBJECTS:${object_target}>)

@@ -7,7 +7,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(playlistrender.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(scenebillboardload.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-O1")
-  set_source_files_properties(racer_start_load.c PROPERTIES COMPILE_OPTIONS "-O1")
   set_source_files_properties(driversaveread.c PROPERTIES COMPILE_OPTIONS "-fno-cse-follow-jumps")
   set_source_files_properties(romdmabuffered.c PROPERTIES
     COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
@@ -105,7 +104,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   animationframe.c
   heatstyle.c
   heattextureconvert.c
-  racer_start_load.c
   romdmabuffered.c
   trackpickupspawn.c
   menuquadxy.c

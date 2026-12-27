@@ -344,11 +344,6 @@
     "function": "DrawRaceProgressStrip",
     "rodata_address": "0x8009ca50"
   },
-  "src/n64/drafts/racer_start_load.c": {
-    "address": "0x800a5138",
-    "function": "LoadRacerStartPosition",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/racerai.c": {
     "address": "0x800acca4",
     "function": "GenerateRacerAiInput",

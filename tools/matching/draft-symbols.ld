@@ -288,7 +288,6 @@ PROVIDE(g_nPostRaceProgressSavePending = 0x8017ab50);
 PROVIDE(g_nRaceDifficulty = 0x80167c18);
 PROVIDE(g_flAiLookAheadSpeedScale = 0x8009bf4c);
 PROVIDE(g_flAiLookAheadInitialDistance = 0x8009bf50);
-PROVIDE(g_anLiveRaceGridSlotMap = 0x801687e0);
 PROVIDE(g_nPauseFrontendTransitionRequested = 0x8016a634);
 PROVIDE(g_nPostRacePendingSaveRequest = 0x8017ab54);
 PROVIDE(g_adHudFullViewportSetup = 0x800971d8);

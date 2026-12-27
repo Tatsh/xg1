@@ -1329,6 +1329,7 @@ PROVIDE(g_nFrontendActiveControllerPort = 0x80096198);
 PROVIDE(g_nExpandedTrackCategory = 0x8017a9f4);
 PROVIDE(g_nTrackSelectionFrame = 0x8017a9fc);
 PROVIDE(HandleLockedTrackPasswordResult = 0x800e20ec);
+PROVIDE(g_anLiveRaceGridSlotMap = 0x801687e0);
 PROVIDE(g_adRacerPhysicsStates = 0x80163130);
 PROVIDE(g_nCollisionRacerLimit = 0x80095340);
 PROVIDE(g_anModeCategoryRestingX = 0x8010c8e4);

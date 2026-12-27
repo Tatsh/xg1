@@ -1990,6 +1990,9 @@
   "src/n64/raceprogressionremaining.c": {
     "HasRemainingRaceProgression": "0x80069080"
   },
+  "src/n64/racer_start_load.c": {
+    "LoadRacerStartPosition": "0x800a5138"
+  },
   "src/n64/racerboostreserve.c": {
     "ReserveRacerPickupSlot": "0x800a6d58"
   },

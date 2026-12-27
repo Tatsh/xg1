@@ -86,7 +86,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [InitializeRaceSession](src/n64/drafts/raceinit.c)                                 | `0x80051c28` | 92.71%              | 2240           | 2240           | No          |
 | [HandleRaceModeMenuItem](src/n64/drafts/racemodeitem.c)                            | `0x800df004` | 93.74%              | 1044           | 1024           | No          |
 | [DrawRaceProgressStrip](src/n64/drafts/raceprogressstrip.c)                        | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
-| [LoadRacerStartPosition](src/n64/drafts/racer_start_load.c)                        | `0x800a5138` | 84.21%              | 228            | 220            | No          |
 | [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                   | `0x800acca4` | 93.02%              | 6472           | 6536           | No          |
 | [RenderRacerImpactAndAreaField](src/n64/drafts/racerimpactrender.c)                | `0x800b43d8` | 97.00%              | 1704           | 1688           | No          |
 | [RenderProjectedRacerLabels](src/n64/drafts/racerlabels.c)                         | `0x8006ab30` | 96.43%              | 1620           | 1636           | No          |

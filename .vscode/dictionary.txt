@@ -93,7 +93,6 @@ bnel
 bnez
 bnkf
 bnkfnew
-bnkfpatchinst
 bootcache
 bootdirect
 bootram
@@ -232,6 +231,9 @@ edmawrite
 egcs
 elapsedlaptext
 elapsedlaptime
+elfclass
+elffile
+elftools
 enddl
 endforeach
 endfunction
@@ -239,6 +241,7 @@ endm
 energygauge
 enginecallback
 entrylo
+entsize
 envmix
 envmixer
 envmixernew
@@ -345,7 +348,6 @@ guidedprojectilecreate
 guidedprojectilerender
 guidedprojectilesound
 guidedprojectileupdate
-handlemetamsg
 handoff
 hdlr
 healthgauge
@@ -454,7 +456,6 @@ lookupvoice
 loopunroll
 lowpassinit
 lpanic
-lpfilter
 lprenmi
 lprobe
 lrange
@@ -546,6 +547,7 @@ mflo
 mfsread
 minode
 mktemp
+mmips
 moddi
 modecategory
 modecategoryitem
@@ -601,6 +603,7 @@ nege
 nestedpakdialog
 nestedpakfilemanager
 noat
+nobits
 noload
 nolod
 nondecimal
@@ -766,6 +769,7 @@ progresspassword
 projectilecreate
 projectileformation
 projectilerender
+psyq
 putfld
 pycache
 pylock
@@ -831,6 +835,7 @@ randomdrift
 randomdriftinit
 randomnext
 ranlib
+rdata
 rdparty
 rdpfullsync
 rdphalf
@@ -963,16 +968,12 @@ seqfilenew
 seqgetloc
 seqmidimsg
 seqnew
-seqnewmarker
 seqnext
-seqp
 seqpnew
 seqpostnext
 seqpreleasevoice
 seqpstoposc
-seqsectoticks
 seqsetloc
-seqtickstosec
 serialevent
 setblendcolor
 setchannelinstrument
@@ -998,6 +999,7 @@ setzimg
 sgidefs
 shellformat
 shiftt
+shndx
 shockwave
 shockwaveburst
 shockwavecreate
@@ -1093,6 +1095,7 @@ swayproprender
 swaypropupdate
 sweptcollision
 syms
+symtab
 synaddplayer
 synallocfx
 synallocvoice
@@ -1136,6 +1139,7 @@ tlbr
 tlbwi
 tlnext
 tlut
+tnobopt
 topbottomwipe
 topleftwipe
 tournamentbracket
