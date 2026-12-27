@@ -1,7 +1,7 @@
-#include "tripwire.h"
+#include "n64/drafts/tripwire.h"
 
-/* @stub Exact instruction matching and control storage remain unfinished. */
 void UpdateTrackTripwireTrap(TrackTripwireTrap *object, void *previous) {
+    TrackTripwireTrap *trap;
     RacerMovementContactCandidate contact;
     f32 explosionDirection[4];
     TripwireVector direction;
@@ -11,9 +11,10 @@ void UpdateTrackTripwireTrap(TrackTripwireTrap *object, void *previous) {
     s32 detonate;
     s32 i;
     f32 length;
-    f32 projection;
+    f32 distance;
 
     (void)previous;
+    trap = object;
     endpointsTooFar = 0;
     checkTripwire = 0;
     detonate = 0;
@@ -33,28 +34,28 @@ void UpdateTrackTripwireTrap(TrackTripwireTrap *object, void *previous) {
         if (contact.velocityCorrection[0] != 0.0 || contact.velocityCorrection[1] != 0.0 ||
             contact.velocityCorrection[2] != 0.0) {
             if (contact.kind != TRIPWIRE_NO_CONTACT) {
-                object->phase = TRIPWIRE_EXTENDING;
-                object->endpointVelocities[0].values[0] =
-                    object->path.sampleLateralDirections[object->path.activeSample][0] *
+                trap->phase = TRIPWIRE_EXTENDING;
+                trap->endpointVelocities[0].values[0] =
+                    trap->path.sampleLateralDirections[trap->path.activeSample][0] *
                     TRIPWIRE_NEGATIVE_SPREAD_SPEED;
-                object->endpointVelocities[0].values[1] =
-                    object->path.sampleLateralDirections[object->path.activeSample][1] *
+                trap->endpointVelocities[0].values[1] =
+                    trap->path.sampleLateralDirections[trap->path.activeSample][1] *
                     TRIPWIRE_NEGATIVE_SPREAD_SPEED;
-                object->endpointVelocities[0].values[2] =
-                    object->path.sampleLateralDirections[object->path.activeSample][2] *
+                trap->endpointVelocities[0].values[2] =
+                    trap->path.sampleLateralDirections[trap->path.activeSample][2] *
                     TRIPWIRE_NEGATIVE_SPREAD_SPEED;
-                object->endpointVelocities[1].values[0] =
-                    object->path.sampleLateralDirections[object->path.activeSample][0] *
+                trap->endpointVelocities[1].values[0] =
+                    trap->path.sampleLateralDirections[trap->path.activeSample][0] *
                     TRIPWIRE_POSITIVE_SPREAD_SPEED;
-                object->endpointVelocities[1].values[1] =
-                    object->path.sampleLateralDirections[object->path.activeSample][1] *
+                trap->endpointVelocities[1].values[1] =
+                    trap->path.sampleLateralDirections[trap->path.activeSample][1] *
                     TRIPWIRE_POSITIVE_SPREAD_SPEED;
-                object->endpointVelocities[1].values[2] =
-                    object->path.sampleLateralDirections[object->path.activeSample][2] *
+                trap->endpointVelocities[1].values[2] =
+                    trap->path.sampleLateralDirections[trap->path.activeSample][2] *
                     TRIPWIRE_POSITIVE_SPREAD_SPEED;
-                object->endpointMoving[0] = 1;
-                object->endpointMoving[1] = 1;
-                object->unrecoveredContactState = 0;
+                trap->endpointMoving[0] = 1;
+                trap->endpointMoving[1] = 1;
+                trap->unrecoveredContactState = 0;
             }
         } else {
             direction.values[0] = object->position.values[0] -
@@ -63,13 +64,14 @@ void UpdateTrackTripwireTrap(TrackTripwireTrap *object, void *previous) {
                                   object->path.samplePositions[object->path.activeSample][1];
             direction.values[2] = object->position.values[2] -
                                   object->path.samplePositions[object->path.activeSample][2];
-            if (TRIPWIRE_LENGTH(direction) > TRIPWIRE_TRAVEL_LIMIT) {
+            distance = TRIPWIRE_LENGTH(direction);
+            if (distance > TRIPWIRE_TRAVEL_LIMIT) {
                 object->phase = TRIPWIRE_REMOVING;
                 detonate = 1;
             }
         }
-        object->endpointPositions[0] = object->position;
-        object->endpointPositions[1] = object->position;
+        trap->endpointPositions[0] = object->position;
+        trap->endpointPositions[1] = object->position;
         break;
     case TRIPWIRE_EXTENDING:
         checkTripwire = 1;
@@ -110,51 +112,51 @@ void UpdateTrackTripwireTrap(TrackTripwireTrap *object, void *previous) {
             object->endpointAngles[0] =
                 (object->endpointAngles[0] + object->endpointAngleSteps[0]) & TRIPWIRE_ANGLE_MASK;
         }
-        if (object->endpointMoving[1]) {
-            direction = object->endpointPositions[1];
-            object->endpointPositions[1].values[0] += object->endpointVelocities[1].values[0];
-            object->endpointPositions[1].values[1] += object->endpointVelocities[1].values[1];
-            object->endpointPositions[1].values[2] += object->endpointVelocities[1].values[2];
+        if (trap->endpointMoving[1]) {
+            direction = trap->endpointPositions[1];
+            trap->endpointPositions[1].values[0] += trap->endpointVelocities[1].values[0];
+            trap->endpointPositions[1].values[1] += trap->endpointVelocities[1].values[1];
+            trap->endpointPositions[1].values[2] += trap->endpointVelocities[1].values[2];
             RunActiveTrackMovementProbe(direction.values,
-                                        object->endpointPositions[1].values,
+                                        trap->endpointPositions[1].values,
                                         TRIPWIRE_PROBE_RADIUS,
                                         &contact);
             if (contact.kind > 0) {
-                object->endpointMoving[1] = 0;
+                trap->endpointMoving[1] = 0;
             }
-            object->endpointVelocities[1].values[0] += contact.velocityCorrection[0];
-            object->endpointVelocities[1].values[1] += contact.velocityCorrection[1];
-            object->endpointVelocities[1].values[2] += contact.velocityCorrection[2];
-            object->endpointVelocities[1].values[0] += object->gravityAcceleration.values[0];
-            object->endpointVelocities[1].values[1] += object->gravityAcceleration.values[1];
-            object->endpointVelocities[1].values[2] += object->gravityAcceleration.values[2];
-            direction.values[0] = object->endpointPositions[1].values[0] -
-                                  object->path.samplePositions[object->path.activeSample][0];
-            direction.values[1] = object->endpointPositions[1].values[1] -
-                                  object->path.samplePositions[object->path.activeSample][1];
-            direction.values[2] = object->endpointPositions[1].values[2] -
-                                  object->path.samplePositions[object->path.activeSample][2];
+            trap->endpointVelocities[1].values[0] += contact.velocityCorrection[0];
+            trap->endpointVelocities[1].values[1] += contact.velocityCorrection[1];
+            trap->endpointVelocities[1].values[2] += contact.velocityCorrection[2];
+            trap->endpointVelocities[1].values[0] += trap->gravityAcceleration.values[0];
+            trap->endpointVelocities[1].values[1] += trap->gravityAcceleration.values[1];
+            trap->endpointVelocities[1].values[2] += trap->gravityAcceleration.values[2];
+            direction.values[0] = trap->endpointPositions[1].values[0] -
+                                  trap->path.samplePositions[trap->path.activeSample][0];
+            direction.values[1] = trap->endpointPositions[1].values[1] -
+                                  trap->path.samplePositions[trap->path.activeSample][1];
+            direction.values[2] = trap->endpointPositions[1].values[2] -
+                                  trap->path.samplePositions[trap->path.activeSample][2];
             if (TRIPWIRE_LENGTH(direction) > TRIPWIRE_ENDPOINT_TRAVEL_LIMIT) {
                 endpointsTooFar = 1;
             }
         } else {
-            object->endpointAngles[1] =
-                (object->endpointAngles[1] + object->endpointAngleSteps[1]) & TRIPWIRE_ANGLE_MASK;
+            trap->endpointAngles[1] =
+                (trap->endpointAngles[1] + trap->endpointAngleSteps[1]) & TRIPWIRE_ANGLE_MASK;
         }
-        if (!object->endpointMoving[0] && !object->endpointMoving[1]) {
-            object->phase = TRIPWIRE_ARMED;
+        if (!trap->endpointMoving[0] && !trap->endpointMoving[1]) {
+            trap->phase = TRIPWIRE_ARMED;
         }
-        InterpolateTrackAmbientColorAtPosition(&object->lighting,
+        InterpolateTrackAmbientColorAtPosition(&trap->lighting,
                                                object->position.values[0],
                                                object->position.values[1],
                                                object->position.values[2],
                                                0);
-        SelectStrongestLocalPointLights(&object->lighting,
+        SelectStrongestLocalPointLights(&trap->lighting,
                                         object->position.values[0],
                                         object->position.values[1],
                                         object->position.values[2]);
         if (endpointsTooFar) {
-            object->phase = TRIPWIRE_REMOVING;
+            trap->phase = TRIPWIRE_REMOVING;
             detonate = 1;
             checkTripwire = 0;
         }
@@ -188,48 +190,50 @@ void UpdateTrackTripwireTrap(TrackTripwireTrap *object, void *previous) {
     }
     if (checkTripwire) {
         direction.values[0] =
-            object->endpointPositions[0].values[0] - object->endpointPositions[1].values[0];
+            trap->endpointPositions[0].values[0] - trap->endpointPositions[1].values[0];
         direction.values[1] =
-            object->endpointPositions[0].values[1] - object->endpointPositions[1].values[1];
+            trap->endpointPositions[0].values[1] - trap->endpointPositions[1].values[1];
         direction.values[2] =
-            object->endpointPositions[0].values[2] - object->endpointPositions[1].values[2];
+            trap->endpointPositions[0].values[2] - trap->endpointPositions[1].values[2];
         length = TRIPWIRE_LENGTH(direction);
         guNormalize(&direction.values[0], &direction.values[1], &direction.values[2]);
         for (i = 0; i < g_nCollisionRacerLimit; i++) {
             relative.values[0] = g_adRacerPhysicsStates[i].chassisEndpoints[0][0] -
-                                 object->endpointPositions[1].values[0];
+                                 trap->endpointPositions[1].values[0];
             relative.values[1] = g_adRacerPhysicsStates[i].chassisEndpoints[0][1] -
-                                 object->endpointPositions[1].values[1];
+                                 trap->endpointPositions[1].values[1];
             relative.values[2] = g_adRacerPhysicsStates[i].chassisEndpoints[0][2] -
-                                 object->endpointPositions[1].values[2];
-            projection = DotProduct3(relative.values, direction.values);
-            if (!(projection < 0.0 || projection > length)) {
-                relative.values[0] =
-                    direction.values[0] * projection + object->endpointPositions[1].values[0];
-                relative.values[1] =
-                    direction.values[1] * projection + object->endpointPositions[1].values[1];
-                relative.values[2] =
-                    direction.values[2] * projection + object->endpointPositions[1].values[2];
-                relative.values[0] =
-                    g_adRacerPhysicsStates[i].chassisEndpoints[0][0] - relative.values[0];
-                relative.values[1] =
-                    g_adRacerPhysicsStates[i].chassisEndpoints[0][1] - relative.values[1];
-                relative.values[2] =
-                    g_adRacerPhysicsStates[i].chassisEndpoints[0][2] - relative.values[2];
-                if (TRIPWIRE_LENGTH(relative) < TRIPWIRE_TRIGGER_DISTANCE) {
-                    object->phase = TRIPWIRE_REMOVING;
-                    detonate = 1;
-                    break;
-                }
+                                 trap->endpointPositions[1].values[2];
+            distance = DotProduct3(relative.values, direction.values);
+            if (distance < 0.0 || distance > length) {
+                continue;
+            }
+            relative.values[0] =
+                direction.values[0] * distance + trap->endpointPositions[1].values[0];
+            relative.values[1] =
+                direction.values[1] * distance + trap->endpointPositions[1].values[1];
+            relative.values[2] =
+                direction.values[2] * distance + trap->endpointPositions[1].values[2];
+            relative.values[0] =
+                g_adRacerPhysicsStates[i].chassisEndpoints[0][0] - relative.values[0];
+            relative.values[1] =
+                g_adRacerPhysicsStates[i].chassisEndpoints[0][1] - relative.values[1];
+            relative.values[2] =
+                g_adRacerPhysicsStates[i].chassisEndpoints[0][2] - relative.values[2];
+            distance = TRIPWIRE_LENGTH(relative);
+            if (distance < TRIPWIRE_TRIGGER_DISTANCE) {
+                trap->phase = TRIPWIRE_REMOVING;
+                detonate = 1;
+                break;
             }
         }
     }
     if (detonate) {
-        explosionDirection[1] = object->gravityAcceleration.values[0];
-        explosionDirection[2] = object->gravityAcceleration.values[1];
-        explosionDirection[3] = object->gravityAcceleration.values[2];
-        CreateSpinningAreaBlast(object->endpointPositions[0].values, explosionDirection, 0, 0);
-        CreateSpinningAreaBlast(object->endpointPositions[1].values, explosionDirection, 0, 0);
+        explosionDirection[1] = trap->gravityAcceleration.values[0];
+        explosionDirection[2] = trap->gravityAcceleration.values[1];
+        explosionDirection[3] = trap->gravityAcceleration.values[2];
+        CreateSpinningAreaBlast(trap->endpointPositions[0].values, explosionDirection, 0, 0);
+        CreateSpinningAreaBlast(trap->endpointPositions[1].values, explosionDirection, 0, 0);
     }
     if (!g_nCombatEffectRemovalRequested) {
         UpdateObjectProxSfx(TRIPWIRE_IDLE_SOUND, object->position.values, &object->soundHandle);

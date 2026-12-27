@@ -124,7 +124,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [LoadTrackPickup](src/n64/drafts/trackpickupload.c)                              | `0x8009fc50` | 93.83%              | 1416           | 1412           | No          |
 | [LoadLinkedTrackPortalPair](src/n64/drafts/trackportalload.c)                    | `0x800d4c34` | 92.83%              | 856            | 856            | No          |
 | [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                 | `0x800dfe94` | 87.61%              | 1332           | 1288           | No          |
-| [UpdateTrackTripwireTrap](src/n64/drafts/tripwire.c)                             | `0x800d2d5c` | 96.75%              | 2644           | 2636           | No          |
 | [TestTwoSidedTrackTriangleCrossings](src/n64/drafts/twosidedcollision.c)         | `0x800b090c` | 93.35%              | 2528           | 2556           | No          |
 | [QueryTwoSidedCrossingsInTrackGrid](src/n64/drafts/twosidedgrid.c)               | `0x800b12ec` | 95.27%              | 960            | 952            | No          |
 | [InitializeVehicleSelectionScreen](src/n64/drafts/vehicleselectioninit.c)        | `0x800e7144` | 91.61%              | 760            | 752            | No          |

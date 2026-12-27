@@ -70,7 +70,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     racerpathplacement.c
     trackpickup.c
     trackrecordpreview.c
-    tripwire.c
     racershadow.c
     diagonalbarwipe.c
     speedsiphon.c
@@ -197,7 +196,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   tournamentresults.c
   tournamentroster.c
   tournamentrosterrender.c
-  tripwire.c
   twosidedcollision.c
   twosidedgrid.c
   weaponcontrols.c

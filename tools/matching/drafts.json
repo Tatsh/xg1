@@ -526,11 +526,6 @@
     "function": "DrawTrackHighScorePreview",
     "rodata_address": "0x8009e290"
   },
-  "src/n64/drafts/tripwire.c": {
-    "address": "0x800d2d5c",
-    "function": "UpdateTrackTripwireTrap",
-    "rodata_address": "0x8009dc80"
-  },
   "src/n64/drafts/twosidedcollision.c": {
     "address": "0x800b090c",
     "function": "TestTwoSidedTrackTriangleCrossings",
