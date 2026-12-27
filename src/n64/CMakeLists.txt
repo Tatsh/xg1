@@ -107,6 +107,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(centeredviewportmessage.c PROPERTIES
     COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(expandingflashcreate.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
+  set_source_files_properties(shockwavecreate.c PROPERTIES
+    COMPILE_OPTIONS "-ffast-math;-fno-schedule-insns")
   set_source_files_properties(trackplane.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns;-Wa,-O00")
   set_source_files_properties(fontwidth.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(frontendstartupupdate.c pakworkerstart.c
@@ -315,6 +317,7 @@ xg1_add_sn64_sources(xg1_n64
   racemodeconfigtable.c
   scheduledanimationrender.c
   scheduledanimationupdate.c
+  shockwavecreate.c
   shotdispatch.c
   trackflashupdate.c
   cartridgetransferinit.c

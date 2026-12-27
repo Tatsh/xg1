@@ -449,6 +449,12 @@
       "size": 20
     }
   },
+  "src/n64/shockwavecreate.c": {
+    ".rdata": {
+      "address": "0x8009c7c0",
+      "size": 20
+    }
+  },
   "src/n64/shotdispatch.c": {
     ".rdata": {
       "address": "0x8009cc88",

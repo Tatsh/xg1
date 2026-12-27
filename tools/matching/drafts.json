@@ -600,12 +600,11 @@
   },
   "src/n64/drafts/shockwaveburst.c": {
     "functions": {
-      "CreateStaggeredShockwaveBurst": "0x800b7d6c",
       "RenderStaggeredShockwaveBurst": "0x800b8424",
       "UpdateStaggeredShockwaveBurst": "0x800b7f18"
     },
-    "rodata_address": "0x8009c7c0",
-    "text_address": "0x800b7d6c"
+    "rodata_address": "0x8009c7d4",
+    "text_address": "0x800b7f18"
   },
   "src/n64/drafts/soundeffectupdate.c": {
     "address": "0x80059898",
