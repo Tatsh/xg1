@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_SCREENSHOT_H
-#define XG1_N64_DRAFTS_SCREENSHOT_H
+#ifndef XG1_N64_SCREENSHOT_H
+#define XG1_N64_SCREENSHOT_H
 
 #include "ultratypes.h"
 

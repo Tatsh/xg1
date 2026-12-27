@@ -2335,6 +2335,9 @@
   "src/n64/screenrectangle.c": {
     "DrawCi8TextureScreenRectangle": "0x800ba204"
   },
+  "src/n64/screenshot.c": {
+    "ExportMaskedBlurScreenshotTga": "0x8006a3d8"
+  },
   "src/n64/screenwaving.c": {
     "DrawScreenWavingArtwork": "0x801055ac"
   },

@@ -545,6 +545,12 @@
       "size": 12
     }
   },
+  "src/n64/screenshot.c": {
+    ".rdata": {
+      "address": "0x8004c370",
+      "size": 32
+    }
+  },
   "src/n64/selectionpanellayout.c": {
     ".rdata": {
       "address": "0x8009e300",

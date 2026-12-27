@@ -1,4 +1,4 @@
-#include "n64/drafts/screenshot.h"
+#include "n64/screenshot.h"
 
 #include "common/libultra/include/printf.h"
 #include "n64/hosttransfer.h"
@@ -28,6 +28,9 @@ void ExportMaskedBlurScreenshotTga(const char *name, u16 *current, u16 *mask) {
     u8 blueSum;
     u8 greenSum;
     u8 redSum;
+    s32 blueBase;
+    s32 greenBase;
+    s32 redBase;
 
     sprintf(filename, g_szScreenshotFilenameFormat, name, g_nScreenshotSequenceNumber);
     g_nScreenshotSequenceNumber = (u32)g_nScreenshotSequenceNumber + 1;
@@ -51,18 +54,21 @@ void ExportMaskedBlurScreenshotTga(const char *name, u16 *current, u16 *mask) {
                 greenSum += (pixel >> SCREENSHOT_GREEN_SHIFT) & SCREENSHOT_CHANNEL_MAXIMUM;
                 redSum += pixel >> SCREENSHOT_RED_SHIFT;
             }
-            blue = (blue << SCREENSHOT_CHANNEL_EXPANSION) +
-                   ((((blueSum >> SCREENSHOT_AVERAGE_SHIFT) - blue) * weight
-                     << SCREENSHOT_CHANNEL_EXPANSION) /
-                    SCREENSHOT_CHANNEL_MAXIMUM);
-            green = (green << SCREENSHOT_CHANNEL_EXPANSION) +
-                    ((((greenSum >> SCREENSHOT_AVERAGE_SHIFT) - green) * weight
-                      << SCREENSHOT_CHANNEL_EXPANSION) /
-                     SCREENSHOT_CHANNEL_MAXIMUM);
-            red = (red << SCREENSHOT_CHANNEL_EXPANSION) +
-                  ((((redSum >> SCREENSHOT_AVERAGE_SHIFT) - red) * weight
-                    << SCREENSHOT_CHANNEL_EXPANSION) /
-                   SCREENSHOT_CHANNEL_MAXIMUM);
+            blueSum >>= SCREENSHOT_AVERAGE_SHIFT;
+            blueBase = blue;
+            blue = (blueBase << SCREENSHOT_CHANNEL_EXPANSION) +
+                   (blueSum - blueBase) * weight * (1 << SCREENSHOT_CHANNEL_EXPANSION) /
+                       SCREENSHOT_CHANNEL_MAXIMUM;
+            greenSum >>= SCREENSHOT_AVERAGE_SHIFT;
+            greenBase = green;
+            green = (greenBase << SCREENSHOT_CHANNEL_EXPANSION) +
+                    (greenSum - greenBase) * weight * (1 << SCREENSHOT_CHANNEL_EXPANSION) /
+                        SCREENSHOT_CHANNEL_MAXIMUM;
+            redSum >>= SCREENSHOT_AVERAGE_SHIFT;
+            redBase = red;
+            red = (redBase << SCREENSHOT_CHANNEL_EXPANSION) +
+                  (redSum - redBase) * weight * (1 << SCREENSHOT_CHANNEL_EXPANSION) /
+                      SCREENSHOT_CHANNEL_MAXIMUM;
             *output++ = blue;
             *output++ = green;
             *output++ = red;

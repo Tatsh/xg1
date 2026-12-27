@@ -726,6 +726,9 @@ PROVIDE(g_pDiskInterruptHandle = 0x80161E9C);
 g_pRegisteredPiHandleList = 0x8009B7F4;
 
 SECTIONS {
+  .rdata.screenshot 0x8004C370 : SUBALIGN(4) {
+    *screenshot.c.obj(.rdata)
+  }
   .rdata.litparticleupdate 0x8009F1B4 : SUBALIGN(4) {
     *litparticleupdate.c.obj(.rdata)
   }
@@ -803,6 +806,8 @@ SECTIONS {
   }
 }
 
+ASSERT(SIZEOF(.rdata.screenshot) == 0 || SIZEOF(.rdata.screenshot) == 32,
+       "Screenshot neighbour offset table extent differs");
 ASSERT(SIZEOF(.rdata.litparticleupdate) == 0 || SIZEOF(.rdata.litparticleupdate) == 20,
        "Lit particle updater literal section extent differs");
 ASSERT(SIZEOF(.rdata.chaseformationinit) == 0 || SIZEOF(.rdata.chaseformationinit) == 120,
