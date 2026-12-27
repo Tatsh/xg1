@@ -18,6 +18,7 @@ set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_common)
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(beziertangent.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(orientationmatrix.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(viewrotation.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(matrixrotate.c PROPERTIES COMPILE_OPTIONS "-O3")
   set_source_files_properties(
@@ -52,6 +53,7 @@ xg1_add_sn64_sources(xg1_common trianglenormal.c affinepoint.c animationinit.c a
   floatapproach.c
   vectorcrossfallback.c
   vectorcross3.c
+  orientationmatrix.c
   viewrotation.c
   wide_signed_integer.c
   widedecimal.c

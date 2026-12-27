@@ -116,6 +116,9 @@
   "src/common/numberedwidestring.c": {
     "SubstituteNumberedWideStrings": "0x8005d890"
   },
+  "src/common/orientationmatrix.c": {
+    "BuildDirectionUpOrientationMatrixF": "0x800560bc"
+  },
   "src/common/pointoscillator.c": {
     "AdvanceProceduralPointOscillator": "0x800f0874"
   },

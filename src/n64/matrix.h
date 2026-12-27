@@ -1,8 +1,8 @@
 #ifndef XG1_MATRIX_H
 #define XG1_MATRIX_H
 
-#include "common/drafts/orientationmatrix.h"
 #include "common/matrix.h"
+#include "common/orientationmatrix.h"
 #include "gu.h"
 
 /** Unit diagonal value used when building a translation matrix.
