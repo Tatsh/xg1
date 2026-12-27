@@ -400,6 +400,7 @@ xg1_add_sn64_sources(xg1_n64
   racerportalupdate.c
   portalrenderracer.c
   portalrendertrack.c
+  portalgrid.c
   portal_membrane_create.c
   countdownsprite.c
   multipartmodel.c

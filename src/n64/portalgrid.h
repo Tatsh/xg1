@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_PORTALGRID_H
-#define XG1_N64_DRAFTS_PORTALGRID_H
+#ifndef XG1_N64_PORTALGRID_H
+#define XG1_N64_PORTALGRID_H
 
 #include "n64/drafts/portalwaves.h"
 

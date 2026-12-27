@@ -429,11 +429,6 @@
     "function": "UpdatePooledRacerShots",
     "rodata_address": "0x8009cc10"
   },
-  "src/n64/drafts/portalgrid.c": {
-    "address": "0x800d4968",
-    "function": "InitializePortalMembraneGrids",
-    "rodata_address": "0x8009dd50"
-  },
   "src/n64/drafts/portalmembrane.c": {
     "address": "0x800d6918",
     "function": "RenderPortalMembrane",

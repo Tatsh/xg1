@@ -1,4 +1,4 @@
-#include "n64/drafts/portalgrid.h"
+#include "n64/portalgrid.h"
 
 void InitializePortalMembraneGrids(PortalMembraneSimulation *simulation, s32 style) {
     u16 textureS[2] = {PORTAL_GRID_TEXTURE_MINIMUM, PORTAL_GRID_TEXTURE_MAXIMUM};
@@ -12,36 +12,42 @@ void InitializePortalMembraneGrids(PortalMembraneSimulation *simulation, s32 sty
     s32 bank;
     s32 row;
     s32 column;
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+    register s32 x __asm__("$8");
+    register s32 coordinate __asm__("$3");
+#else
     s32 x;
-    s32 normalY;
+    s32 coordinate;
+#endif
     s32 index;
     f32 width;
 
     for (bank = 0; bank < PORTAL_GRID_BANKS; bank++) {
         for (row = 0; row < PORTAL_WAVE_SIDE; row++) {
             index = row * PORTAL_WAVE_SIDE;
-            for (column = 0, x = PORTAL_GRID_LEFT, normalY = 0; column < PORTAL_WAVE_SIDE; column++,
-                index++,
-                x += PORTAL_GRID_COLUMN_SPACING,
-                normalY += PORTAL_GRID_NORMAL_STEP) {
+            for (x = PORTAL_GRID_LEFT, column = 0; column < PORTAL_WAVE_SIDE;
+                 column++, x += PORTAL_GRID_COLUMN_SPACING) {
                 if (style == PORTAL_GRID_RECOVERY) {
-                    simulation->vertices[bank][index].v.ob[1] =
+                    coordinate =
                         (s32)(recoveryHeight[PORTAL_WAVE_SIDE - 1 - row] * PORTAL_GRID_HEIGHT);
+                    simulation->vertices[bank][index].v.ob[1] = coordinate;
                     width = recoveryWidth[row];
                 } else {
-                    simulation->vertices[bank][index].v.ob[1] =
-                        (s32)(trackShape[PORTAL_WAVE_SIDE - 1 - row] * PORTAL_GRID_HEIGHT);
+                    coordinate = (s32)(trackShape[PORTAL_WAVE_SIDE - 1 - row] * PORTAL_GRID_HEIGHT);
+                    simulation->vertices[bank][index].v.ob[1] = coordinate;
                     width = trackShape[row];
                 }
-                simulation->vertices[bank][index].v.ob[0] = (s32)(x * width);
+                coordinate = (s32)(x * width);
+                simulation->vertices[bank][index].v.ob[0] = coordinate;
                 simulation->vertices[bank][index].v.ob[2] = 0;
                 simulation->vertices[bank][index].v.flag = 0;
                 simulation->vertices[bank][index].v.tc[0] = textureS[column & 1];
                 simulation->vertices[bank][index].v.tc[1] = textureT[row & 1];
                 simulation->vertices[bank][index].v.cn[0] = 0;
-                simulation->vertices[bank][index].v.cn[1] = normalY;
+                simulation->vertices[bank][index].v.cn[1] = column * PORTAL_GRID_NORMAL_STEP;
                 simulation->vertices[bank][index].v.cn[2] = 0;
                 simulation->vertices[bank][index].v.cn[3] = PORTAL_GRID_OPACITY;
+                ++index;
             }
         }
     }

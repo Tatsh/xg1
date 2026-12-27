@@ -103,7 +103,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateScenePlaylistPresentation](src/n64/drafts/playlistupdate.c)                 | `0x800d7b4c` | 97.54%              | 1268           | 1260           | No          |
 | [SelectStrongestLocalPointLights](src/n64/drafts/pointlights.c)                    | `0x800a13e8` | 93.74%              | 2252           | 2240           | No          |
 | [UpdatePooledRacerShots](src/n64/drafts/pooledshotupdate.c)                        | `0x800c2618` | 91.76%              | 2504           | 2512           | No          |
-| [InitializePortalMembraneGrids](src/n64/drafts/portalgrid.c)                       | `0x800d4968` | 97.96%              | 716            | 716            | No          |
 | [RenderPortalMembrane](src/n64/drafts/portalmembrane.c)                            | `0x800d6918` | 95.98%              | 1612           | 1636           | No          |
 | [UpdatePortalMembraneVertexNormals](src/n64/drafts/portalnormals.c)                | `0x800d7494` | 91.54%              | 820            | 804            | No          |
 | [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                         | `0x800d5b00` | 91.86%              | 3440           | 3484           | No          |

@@ -133,7 +133,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   textbutton.c
   menuquadxy.c
   menuquadxz.c
-  portalgrid.c
   screenshot.c
   menunavigation.c
   menutransitionbegin.c

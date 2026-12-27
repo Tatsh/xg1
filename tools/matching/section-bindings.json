@@ -269,6 +269,12 @@
       "size": 8
     }
   },
+  "src/n64/portalgrid.c": {
+    ".rdata": {
+      "address": "0x8009dd50",
+      "size": 124
+    }
+  },
   "src/n64/proceduralquadload.c": {
     ".rdata": {
       "address": "0x8009c1e8",
