@@ -254,6 +254,7 @@ xg1_add_sn64_sources(xg1_n64
   pakstatuspollbegin.c
   pakport.c
   pakportscanbegin.c
+  proceduralheat.c
   proceduralheatinit.c
   randomdriftinit.c
   pooledshotsreset.c

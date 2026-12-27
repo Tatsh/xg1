@@ -17,6 +17,7 @@ void UpdateProceduralHeatTextureSources(ProceduralHeatPool *pool, SceneObject *p
     s32 j;
     s32 x;
     s32 y;
+    s32 drift;
     s32 value;
     s32 distance;
     s32 span;
@@ -46,9 +47,10 @@ void UpdateProceduralHeatTextureSources(ProceduralHeatPool *pool, SceneObject *p
                         }
                     }
                 }
-                source->x += GenerateBoundedGameRandom(HEAT_SOURCE_RANDOM_RANGE) /
-                                 HEAT_SOURCE_DRIFT_DIVISOR -
-                             1;
+                drift = GenerateBoundedGameRandom(HEAT_SOURCE_RANDOM_RANGE);
+                drift /= HEAT_SOURCE_DRIFT_DIVISOR;
+                drift--;
+                source->x += drift;
                 span = HEAT_TEXTURE_WIDTH - source->radius * 2;
                 if (source->x < source->radius) {
                     source->x += span;
@@ -58,13 +60,13 @@ void UpdateProceduralHeatTextureSources(ProceduralHeatPool *pool, SceneObject *p
                 }
             }
             for (y = 0; y < HEAT_TEXTURE_HEIGHT; y++) {
-                for (j = 0; j < HEAT_TEXTURE_WIDTH; j++) {
-                    value = pool->styles[i]
-                                .view.intensity[y * HEAT_TEXTURE_WIDTH + j + HEAT_TEXTURE_WIDTH];
-                    if (value > 0) {
-                        value--;
+                for (value = 0; value < HEAT_TEXTURE_WIDTH; value++) {
+                    j = pool->styles[i]
+                            .view.intensity[y * HEAT_TEXTURE_WIDTH + value + HEAT_TEXTURE_WIDTH];
+                    if (j > 0) {
+                        j--;
                     }
-                    pool->styles[i].view.intensity[y * HEAT_TEXTURE_WIDTH + j] = value;
+                    pool->styles[i].view.intensity[y * HEAT_TEXTURE_WIDTH + value] = j;
                 }
             }
         }
