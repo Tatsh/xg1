@@ -1,6 +1,6 @@
 #include "n64/chaseformationinit.h"
 #include "n64/drafts/racerai.h"
-#include "n64/drafts/trackportalload.h"
+#include "n64/trackportalload.h"
 
 static __inline__ s32 NextProbePathNode(const TrackPathNodeCandidate *nodes, s32 index) {
     if (nodes[index].branchLink == PATH_LINK_END) {

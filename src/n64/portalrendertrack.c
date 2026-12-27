@@ -1,7 +1,7 @@
-#include "n64/drafts/trackportalload.h"
 #include "n64/graphicsmemory.h"
 #include "n64/portalmembrane.h"
 #include "n64/recoveryportal.h"
+#include "n64/trackportalload.h"
 
 void RenderTrackPortalEndpoint(const RacerCameraState *camera,
                                TrackPortalEndpoint *object,

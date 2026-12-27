@@ -2587,6 +2587,9 @@
   "src/n64/trackplane.c": {
     "IsPointOnNonnegativeSideOfTrackPlane": "0x800a1cb4"
   },
+  "src/n64/trackportalload.c": {
+    "LoadLinkedTrackPortalPair": "0x800d4c34"
+  },
   "src/n64/trackselection.c": {
     "ReleaseTrackSelectionMenu": "0x800df938"
   },

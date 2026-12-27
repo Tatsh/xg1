@@ -506,11 +506,6 @@
     "function": "LoadTrackPickup",
     "rodata_address": "0x8009b898"
   },
-  "src/n64/drafts/trackportalload.c": {
-    "address": "0x800d4c34",
-    "function": "LoadLinkedTrackPortalPair",
-    "rodata_address": "0x8009ddd0"
-  },
   "src/n64/drafts/trackrecordpreview.c": {
     "address": "0x800dfe94",
     "function": "DrawTrackHighScorePreview",

@@ -1,8 +1,9 @@
-#include "n64/drafts/trackportalload.h"
+#include "n64/trackportalload.h"
 
 s32 LoadLinkedTrackPortalPair(TrackPortalSceneRecord *record) {
     TrackPortalEndpoint *destination, *source;
     f32 acceleration[3];
+    TrackPathProbeCandidate *path;
 
     destination = AllocateSceneObject(sizeof(TrackPortalEndpoint));
     if (!destination) {
@@ -21,23 +22,20 @@ s32 LoadLinkedTrackPortalPair(TrackPortalSceneRecord *record) {
     destination->transit.gravity.acceleration[0] = acceleration[0];
     destination->transit.gravity.acceleration[1] = acceleration[1];
     destination->transit.gravity.acceleration[2] = acceleration[2];
-    destination->position[0] =
-        destination->transit.path.samplePositions[destination->transit.path.activeSample][0];
-    destination->position[1] =
-        destination->transit.path.samplePositions[destination->transit.path.activeSample][1];
-    destination->position[2] =
-        destination->transit.path.samplePositions[destination->transit.path.activeSample][2];
+    path = &destination->transit.path;
+    destination->position[0] = path->samplePositions[path->activeSample][0];
+    destination->position[1] = path->samplePositions[path->activeSample][1];
+    destination->position[2] = path->samplePositions[path->activeSample][2];
     InterpolateTrackAmbientColorAtPosition(&destination->transit.lighting,
                                            destination->position[0],
                                            destination->position[1],
                                            destination->position[2],
                                            0);
-    destination->transit.widthScale =
-        (destination->transit.path.sideWidths[0] + destination->transit.path.sideWidths[1]) *
-        TRACK_PORTAL_WIDTH_SCALE;
-    destination->transit.widthScale *= TRACK_PORTAL_DESTINATION_WIDTH_SCALE;
     destination->transit.membraneVertices[0] = g_apRecoveryPortalMembraneVertices[0];
     destination->transit.membraneVertices[1] = g_apRecoveryPortalMembraneVertices[1];
+    destination->transit.widthScale =
+        (path->sideWidths[0] + path->sideWidths[1]) * TRACK_PORTAL_WIDTH_SCALE;
+    destination->transit.widthScale *= TRACK_PORTAL_DESTINATION_WIDTH_SCALE;
 
     source = AllocateSceneObject(sizeof(TrackPortalEndpoint));
     if (!source) {
@@ -55,25 +53,22 @@ s32 LoadLinkedTrackPortalPair(TrackPortalSceneRecord *record) {
     source->transit.gravity.acceleration[0] = acceleration[0];
     source->transit.gravity.acceleration[1] = acceleration[1];
     source->transit.gravity.acceleration[2] = acceleration[2];
-    source->position[0] =
-        source->transit.path.samplePositions[source->transit.path.activeSample][0];
-    source->position[1] =
-        source->transit.path.samplePositions[source->transit.path.activeSample][1];
-    source->position[2] =
-        source->transit.path.samplePositions[source->transit.path.activeSample][2];
+    path = &source->transit.path;
+    source->position[0] = path->samplePositions[path->activeSample][0];
+    source->position[1] = path->samplePositions[path->activeSample][1];
+    source->position[2] = path->samplePositions[path->activeSample][2];
     InterpolateTrackAmbientColorAtPosition(&source->transit.lighting,
                                            source->position[0],
                                            source->position[1],
                                            source->position[2],
                                            0);
-    source->transit.widthScale =
-        (source->transit.path.sideWidths[0] + source->transit.path.sideWidths[1]) *
-        TRACK_PORTAL_WIDTH_SCALE;
     source->transit.membraneVertices[0] = destination->transit.membraneVertices[0];
     source->transit.membraneVertices[1] = destination->transit.membraneVertices[1];
-    destination->transit.kind = PORTAL_TRACK_DESTINATION;
+    source->transit.widthScale =
+        (path->sideWidths[0] + path->sideWidths[1]) * TRACK_PORTAL_WIDTH_SCALE;
     destination->transit.paired = &source->transit;
     destination->transit.phase = PORTAL_ACTIVE;
+    destination->transit.kind = PORTAL_TRACK_DESTINATION;
     destination->transit.racer = 0;
     destination->transit.openingWeight = TRACK_PORTAL_INITIAL_OPENING_WEIGHT;
     destination->transit.soundHandle = PORTAL_SOUND_NONE;

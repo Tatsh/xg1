@@ -695,6 +695,12 @@
       "size": 16
     }
   },
+  "src/n64/trackportalload.c": {
+    ".rdata": {
+      "address": "0x8009ddd0",
+      "size": 20
+    }
+  },
   "src/n64/transitionpattern.c": {
     ".rdata": {
       "address": "0x8009df38",

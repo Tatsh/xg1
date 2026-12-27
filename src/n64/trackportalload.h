@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_TRACKPORTALLOAD_H
-#define XG1_N64_DRAFTS_TRACKPORTALLOAD_H
+#ifndef XG1_N64_TRACKPORTALLOAD_H
+#define XG1_N64_TRACKPORTALLOAD_H
 
 #include "n64/drafts/pathresolve.h"
 #include "n64/portal.h"
