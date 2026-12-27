@@ -543,6 +543,7 @@ xg1_add_sn64_sources(xg1_n64
   fixedslider.c
   fontbatchqueue.c
   racerimpactframe.c
+  tripwirecreate.c
   tripwirerender.c
   lensflareocclusion.c
   positiontargetframe.c

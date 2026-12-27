@@ -551,6 +551,12 @@
       "size": 36
     }
   },
+  "src/n64/tripwirecreate.c": {
+    ".rdata": {
+      "address": "0x8009dc78",
+      "size": 8
+    }
+  },
   "src/n64/tripwirerender.c": {
     ".rdata": {
       "address": "0x8009dcf0",

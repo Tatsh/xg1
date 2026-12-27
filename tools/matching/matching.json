@@ -2416,6 +2416,9 @@
   "src/n64/triangleparticles.c": {
     "RenderRacerTriangleParticles": "0x80101298"
   },
+  "src/n64/tripwirecreate.c": {
+    "CreateTrackTripwireTrap": "0x800d2b88"
+  },
   "src/n64/tripwirerender.c": {
     "RenderTrackTripwireTrap": "0x800d37b0"
   },

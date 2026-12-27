@@ -18,6 +18,7 @@ enum {
 
 void CreateTrackTripwireTrap(RacerPhysicsStateCandidate *racer, f32 position[3]) {
     TrackTripwireTrap *object;
+    TrackTripwireTrap *trap;
 
     object = AllocateCombatEffectSlot(TRIPWIRE_CREATE_POOL_KIND);
     if (!object) {
@@ -40,23 +41,21 @@ void CreateTrackTripwireTrap(RacerPhysicsStateCandidate *racer, f32 position[3])
     object->gravityAcceleration.values[1] = racer->gravity.acceleration[1];
     object->gravityAcceleration.values[2] = racer->gravity.acceleration[2];
     object->phase = TRIPWIRE_TRAVELLING;
-    object->path = racer->trackProbe.path;
-    object->forwardDirection.values[0] =
-        object->path.sampleDirections[object->path.activeSample][0];
-    object->forwardDirection.values[1] =
-        object->path.sampleDirections[object->path.activeSample][1];
-    object->forwardDirection.values[2] =
-        object->path.sampleDirections[object->path.activeSample][2];
-    object->remainingArmedTicks = TRIPWIRE_CREATE_ARMED_TICKS;
-    object->endpointAngles[0] = 0;
-    object->endpointAngles[1] = 0;
-    object->beamRadius = TRIPWIRE_CREATE_BEAM_RADIUS;
-    object->endpointAngleSteps[0] = GenerateBoundedGameRandom(TRIPWIRE_CREATE_ANGLE_STEP_VARIANTS) +
-                                    TRIPWIRE_CREATE_ANGLE_STEP_MINIMUM;
-    object->endpointAngleSteps[1] = GenerateBoundedGameRandom(TRIPWIRE_CREATE_ANGLE_STEP_VARIANTS) +
-                                    TRIPWIRE_CREATE_ANGLE_STEP_MINIMUM;
-    object->cachedBeamVertices = 0;
-    object->cachedBeamBufferIndex = TRIPWIRE_CREATE_NO_BUFFER;
-    object->endpointScale = TRIPWIRE_CREATE_ENDPOINT_SCALE;
+    trap = object;
+    trap->path = racer->trackProbe.path;
+    trap->forwardDirection.values[0] = trap->path.sampleDirections[trap->path.activeSample][0];
+    trap->forwardDirection.values[1] = trap->path.sampleDirections[trap->path.activeSample][1];
+    trap->forwardDirection.values[2] = trap->path.sampleDirections[trap->path.activeSample][2];
+    trap->remainingArmedTicks = TRIPWIRE_CREATE_ARMED_TICKS;
+    trap->endpointAngles[0] = 0;
+    trap->endpointAngles[1] = 0;
+    trap->beamRadius = TRIPWIRE_CREATE_BEAM_RADIUS;
+    trap->endpointAngleSteps[0] = GenerateBoundedGameRandom(TRIPWIRE_CREATE_ANGLE_STEP_VARIANTS) +
+                                  TRIPWIRE_CREATE_ANGLE_STEP_MINIMUM;
+    trap->endpointAngleSteps[1] = GenerateBoundedGameRandom(TRIPWIRE_CREATE_ANGLE_STEP_VARIANTS) +
+                                  TRIPWIRE_CREATE_ANGLE_STEP_MINIMUM;
+    trap->cachedBeamVertices = 0;
+    trap->cachedBeamBufferIndex = TRIPWIRE_CREATE_NO_BUFFER;
+    trap->endpointScale = TRIPWIRE_CREATE_ENDPOINT_SCALE;
     object->soundHandle = TRIPWIRE_NO_SOUND;
 }
