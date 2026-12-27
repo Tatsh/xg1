@@ -114,11 +114,6 @@
     "function": "CreateDeployableBeamEmitter",
     "rodata_address": "0x8009c368"
   },
-  "src/n64/drafts/beamemitterrender.c": {
-    "address": "0x800b5650",
-    "function": "RenderDeployableBeamEmitter",
-    "rodata_address": "0x8009c358"
-  },
   "src/n64/drafts/bottomrightwipe.c": {
     "address": "0x800d8348",
     "function": "DrawBottomRightDiagonalScreenWipe",

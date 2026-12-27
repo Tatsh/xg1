@@ -40,7 +40,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateBallisticRacerProjectile](src/n64/drafts/ballisticupdate.c)                 | `0x800d2080` | 97.46%              | 1388           | 1372           | No          |
 | [UpdateDeployableBeamEmitter](src/n64/drafts/beamemitter.c)                        | `0x800b4ca4` | 93.19%              | 2476           | 2476           | No          |
 | [CreateDeployableBeamEmitter](src/n64/drafts/beamemittercreate.c)                  | `0x800b5e4c` | 94.65%              | 456            | 452            | No          |
-| [RenderDeployableBeamEmitter](src/n64/drafts/beamemitterrender.c)                  | `0x800b5650` | 98.84%              | 2044           | 2036           | No          |
 | [DrawBottomRightDiagonalScreenWipe](src/n64/drafts/bottomrightwipe.c)              | `0x800d8348` | 88.79%              | 792            | 792            | No          |
 | [DrawTournamentBracketMatchBox](src/n64/drafts/bracketmatch.c)                     | `0x800f37a0` | 97.61%              | 1248           | 1244           | No          |
 | [DrawTournamentBracketSubtree](src/n64/drafts/bracketsubtree.c)                    | `0x800f3c80` | 85.16%              | 1092           | 1064           | No          |

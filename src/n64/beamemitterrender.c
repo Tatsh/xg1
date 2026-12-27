@@ -1,59 +1,63 @@
-#include "beamemitterrender.h"
+#include "n64/beamemitterrender.h"
 
 void RenderDeployableBeamEmitter(RacerCameraState *camera,
                                  DeployableBeamEmitterPrefixCandidate *object,
                                  s32 bufferIndex) {
+    DeployableBeamEmitterPrefixCandidate *emitter = object;
     f32 orientation[4][4];
     f32 rotation[4][4];
     f32 transform[4][4];
     f32 world[4][4];
     Mtx reflectionMatrix;
 
-    object->displayListStart = g_pAlternateDisplayListCursor;
+    emitter->displayListStart = g_pAlternateDisplayListCursor;
     InterpolateTrackAmbientColorAtPosition(
-        &object->lighting, object->position[0], object->position[1], object->position[2], 0);
+        &emitter->lighting, emitter->position[0], emitter->position[1], emitter->position[2], 0);
     SelectStrongestLocalPointLights(
-        &object->lighting, object->position[0], object->position[1], object->position[2]);
-    gSPSetLights7(g_pGraphicsCommandWriteCursor++, object->lighting.lightSets[bufferIndex]);
+        &emitter->lighting, emitter->position[0], emitter->position[1], emitter->position[2]);
+    gSPSetLights7(g_pGraphicsCommandWriteCursor++, emitter->lighting.lightSets[bufferIndex]);
     BuildDirectionUpOrientationMatrixF(orientation,
-                                       object->forwardDirection[0],
-                                       object->forwardDirection[1],
-                                       object->forwardDirection[2],
-                                       -object->velocity[0],
-                                       -object->velocity[1],
-                                       -object->velocity[2]);
-    BuildYRotationMatrixDegrees(rotation, object->rotationDegrees);
-    BuildScaleMatrix4x4(transform, object->modelScale, object->modelScale, object->modelScale);
+                                       emitter->forwardDirection[0],
+                                       emitter->forwardDirection[1],
+                                       emitter->forwardDirection[2],
+                                       -emitter->velocity[0],
+                                       -emitter->velocity[1],
+                                       -emitter->velocity[2]);
+    BuildYRotationMatrixDegrees(rotation, emitter->rotationDegrees);
+    BuildScaleMatrix4x4(transform, emitter->modelScale, emitter->modelScale, emitter->modelScale);
     MultiplyMatrices4x4AliasSafe(transform, rotation, transform);
-    CopyMatrixWithAddedTranslation(
-        transform, world, object->modelOffset[0], object->modelOffset[1], object->modelOffset[2]);
+    CopyMatrixWithAddedTranslation(transform,
+                                   world,
+                                   emitter->modelOffset[0],
+                                   emitter->modelOffset[1],
+                                   emitter->modelOffset[2]);
     MultiplyMatrices4x4AliasSafe(world, orientation, world);
     CopyMatrixWithAddedTranslation(world,
                                    transform,
-                                   object->position[0] - camera->eyePosition[0],
-                                   object->position[1] - camera->eyePosition[1],
-                                   object->position[2] - camera->eyePosition[2]);
+                                   emitter->position[0] - camera->eyePosition[0],
+                                   emitter->position[1] - camera->eyePosition[1],
+                                   emitter->position[2] - camera->eyePosition[2]);
     PackFloatMatrixToRspFixed(transform, &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
     gSPMatrix(g_pGraphicsCommandWriteCursor++,
               &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
               G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
     gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adAreaExplosionDebrisSetup);
     gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adWeaponDefaultAttachmentDetail);
-    BuildScaleMatrix4x4(transform, object->modelScale, object->modelScale, object->modelScale);
+    BuildScaleMatrix4x4(transform, emitter->modelScale, emitter->modelScale, emitter->modelScale);
     MultiplyMatrices4x4AliasSafe(transform, orientation, transform);
     CopyMatrixWithAddedTranslation(transform,
                                    world,
-                                   object->position[0] - camera->eyePosition[0],
-                                   object->position[1] - camera->eyePosition[1],
-                                   object->position[2] - camera->eyePosition[2]);
+                                   emitter->position[0] - camera->eyePosition[0],
+                                   emitter->position[1] - camera->eyePosition[1],
+                                   emitter->position[2] - camera->eyePosition[2]);
     PackFloatMatrixToRspFixed(world, &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
     gSPMatrix(g_pGraphicsCommandWriteCursor++,
               &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
               G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
     gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adWeaponDefaultAttachment);
-    if (object->phase == BEAM_EMITTER_EXPANDING || object->phase == BEAM_EMITTER_ACTIVE) {
+    if (emitter->phase == BEAM_EMITTER_EXPANDING || emitter->phase == BEAM_EMITTER_ACTIVE) {
         guLookAtReflect(&reflectionMatrix,
-                        &object->reflections[bufferIndex],
+                        &emitter->reflections[bufferIndex],
                         camera->eyePosition[0] - camera->targetPosition[0],
                         camera->eyePosition[1] - camera->targetPosition[1],
                         camera->eyePosition[2] - camera->targetPosition[2],
@@ -63,7 +67,7 @@ void RenderDeployableBeamEmitter(RacerCameraState *camera,
                         camera->upVector[0],
                         camera->upVector[1],
                         camera->upVector[2]);
-        gSPLookAt(g_pAlternateDisplayListCursor++, &object->reflections[bufferIndex]);
+        gSPLookAt(g_pAlternateDisplayListCursor++, &emitter->reflections[bufferIndex]);
         gDPPipeSync(g_pAlternateDisplayListCursor++);
         gDPLoadTextureBlock_4b(g_pAlternateDisplayListCursor++,
                                g_abBeamEmitterFieldTexture,
@@ -85,22 +89,22 @@ void RenderDeployableBeamEmitter(RacerCameraState *camera,
                    G_ON);
         gDPSetTileSize(g_pAlternateDisplayListCursor++,
                        G_TX_RENDERTILE,
-                       -(u32)object->rotationDegrees,
-                       object->radius + object->radius,
+                       -(u32)emitter->rotationDegrees,
+                       emitter->radius + emitter->radius,
                        (BEAM_EMITTER_FIELD_TEXTURE_WIDTH << G_TEXTURE_IMAGE_FRAC) -
                            BEAM_EMITTER_FIELD_TEXTURE_HALF_TEXEL,
                        (BEAM_EMITTER_FIELD_TEXTURE_HEIGHT << G_TEXTURE_IMAGE_FRAC) -
                            BEAM_EMITTER_FIELD_TEXTURE_HALF_TEXEL);
         BuildScaleMatrix4x4(transform,
-                            object->radius * BEAM_EMITTER_FIELD_RADIUS_SCALE,
+                            emitter->radius * BEAM_EMITTER_FIELD_RADIUS_SCALE,
                             BEAM_EMITTER_FIELD_HEIGHT_SCALE,
-                            object->radius * BEAM_EMITTER_FIELD_RADIUS_SCALE);
+                            emitter->radius * BEAM_EMITTER_FIELD_RADIUS_SCALE);
         MultiplyMatrices4x4AliasSafe(transform, rotation, transform);
         CopyMatrixWithAddedTranslation(transform,
                                        world,
-                                       object->modelOffset[0],
-                                       object->modelOffset[1],
-                                       object->modelOffset[2]);
+                                       emitter->modelOffset[0],
+                                       emitter->modelOffset[1],
+                                       emitter->modelOffset[2]);
         MultiplyMatrices4x4AliasSafe(world, orientation, transform);
         CopyMatrixWithAddedTranslation(transform,
                                        world,
@@ -114,9 +118,9 @@ void RenderDeployableBeamEmitter(RacerCameraState *camera,
         gDPSetPrimColor(g_pAlternateDisplayListCursor++,
                         0,
                         0,
-                        object->color[0],
-                        object->color[1],
-                        object->color[2],
+                        emitter->color[0],
+                        emitter->color[1],
+                        emitter->color[2],
                         BEAM_EMITTER_FIELD_OPACITY);
         gSPDisplayList(g_pAlternateDisplayListCursor++, g_adBeamEmitterFieldSetup);
     }

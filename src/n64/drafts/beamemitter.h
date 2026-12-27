@@ -83,14 +83,6 @@ struct DeployableBeamEmitterPrefixCandidate {
 /** @ghidraAddress USA: 0x800b4ca4 */
 void UpdateDeployableBeamEmitter(DeployableBeamEmitterPrefixCandidate *object, void *previous);
 /**
- * @stub
- * Exact instruction matching remains unfinished.
- * @ghidraAddress USA: 0x800b5650
- */
-void RenderDeployableBeamEmitter(RacerCameraState *camera,
-                                 DeployableBeamEmitterPrefixCandidate *object,
-                                 s32 bufferIndex);
-/**
  * Allocate and initialise a travelling beam emitter from the racer's aim and path probe.
  * The emitter starts three world units above the supplied position and inherits gravity.
  * When the combat pool is exhausted, the function leaves all state untouched.

@@ -1,3 +1,4 @@
+#include "n64/beamemitterrender.h"
 #include "n64/combateffect.h"
 #include "n64/drafts/beamemitter.h"
 #include "n64/lighting.h"

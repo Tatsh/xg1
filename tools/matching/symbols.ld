@@ -1,5 +1,10 @@
 /* Addresses recovered from the USA ROM disassembly. */
 PROVIDE(CreateSceneAnimationBoundObject = 0x800f8770);
+PROVIDE(g_adBeamEmitterFieldSetup = 0x80107850);
+PROVIDE(g_abBeamEmitterFieldTexture = 0x8014f240);
+PROVIDE(g_adWeaponDefaultAttachment = 0x8014e950);
+PROVIDE(g_adWeaponDefaultAttachmentDetail = 0x8014ec30);
+PROVIDE(g_adAreaExplosionDebrisSetup = 0x801077f0);
 PROVIDE(g_adProtectiveRacerFieldSetup = 0x80107430);
 PROVIDE(g_adAreaDamageRacerFieldSetup = 0x801074f0);
 PROVIDE(g_dAudioMicrosecondsPerSecond = 0x8004CE98);

@@ -255,6 +255,9 @@
   "src/n64/audiolistenerrange.c": {
     "IsPointWithinAudioListenerRange": "0x8005ab24"
   },
+  "src/n64/beamemitterrender.c": {
+    "RenderDeployableBeamEmitter": "0x800b5650"
+  },
   "src/n64/bootcache.s": {
     "osWritebackDCacheAll_8004B464": "0x8004b464"
   },

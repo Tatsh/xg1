@@ -89,6 +89,12 @@
       "size": 28
     }
   },
+  "src/n64/beamemitterrender.c": {
+    ".rdata": {
+      "address": "0x8009c358",
+      "size": 16
+    }
+  },
   "src/n64/bracketbackground.c": {
     ".rdata": {
       "address": "0x8009ea24",
