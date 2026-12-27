@@ -151,7 +151,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [__nextSampleTime](src/n64/libultra/drafts/audio/audioframe.c)                     | `0x80085000` | 100.00%             | 8              | 8              | Yes         |
 | [_timeToSamplesNoRound](src/n64/libultra/drafts/audio/audioframe.c)                | `0x80085140` | 100.00%             | 8              | 8              | Yes         |
 | [alAudioFrame](src/n64/libultra/drafts/audio/audioframe.c)                         | `0x80085148` | 100.00%             | 664            | 664            | Yes         |
-| [HandleCompressedSequenceMidiMessage](src/n64/libultra/drafts/audio/cspmidimsg.c)  | `0x800815dc` | 95.13%              | 2088           | 2072           | No          |
+| [HandleCompressedSequenceMidiMessage](src/n64/libultra/drafts/audio/cspmidimsg.c)  | `0x800815dc` | 100.00%             | 2088           | 2088           | Yes         |
 | [HandleCompressedSequencePlayerEvents](src/n64/libultra/drafts/audio/cspmidimsg.c) | `0x80081e0c` | 99.95%              | 1556           | 1556           | No          |
 | [HandleCompressedSequenceTempoEvent](src/n64/libultra/drafts/audio/cspmidimsg.c)   | `0x8008140c` | 100.00%             | 464            | 464            | Yes         |
 | [SetSequencePlayerTempo](src/n64/libultra/drafts/audio/cspmidimsg.c)               | `0x800813d0` | 100.00%             | 52             | 52             | Yes         |
