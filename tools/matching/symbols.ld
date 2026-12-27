@@ -4,6 +4,7 @@ PROVIDE(g_adBeamEmitterFieldSetup = 0x80107850);
 PROVIDE(g_abBeamEmitterFieldTexture = 0x8014f240);
 PROVIDE(g_adWeaponDefaultAttachment = 0x8014e950);
 PROVIDE(g_adWeaponDefaultAttachmentDetail = 0x8014ec30);
+PROVIDE(UpdateDeployableBeamEmitter = 0x800b4ca4);
 PROVIDE(UpdateStaggeredShockwaveBurst = 0x800b7f18);
 PROVIDE(RenderStaggeredShockwaveBurst = 0x800b8424);
 PROVIDE(g_adAreaExplosionBeamMaterial = 0x80108de8);

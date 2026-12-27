@@ -89,6 +89,12 @@
       "size": 28
     }
   },
+  "src/n64/beamemittercreate.c": {
+    ".rdata": {
+      "address": "0x8009c368",
+      "size": 20
+    }
+  },
   "src/n64/beamemitterrender.c": {
     ".rdata": {
       "address": "0x8009c358",

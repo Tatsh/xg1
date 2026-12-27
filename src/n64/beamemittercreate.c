@@ -39,14 +39,17 @@ static __inline__ DeployableBeamEmitterPrefixCandidate *AllocateBeamEmitterSlot(
 }
 
 void CreateDeployableBeamEmitter(RacerPhysicsStateCandidate *racer, f32 position[3]) {
-    DeployableBeamEmitterPrefixCandidate *object = AllocateBeamEmitterSlot();
+    DeployableBeamEmitterPrefixCandidate *slot = AllocateBeamEmitterSlot();
+    DeployableBeamEmitterPrefixCandidate *object;
 
-    if (!object) {
+    if (!slot) {
         return;
     }
-    object->flags = BEAM_EMITTER_POOL_ACTIVE;
-    object->update = UpdateDeployableBeamEmitter;
-    object->render = RenderDeployableBeamEmitter;
+    slot->flags = BEAM_EMITTER_POOL_ACTIVE;
+    slot->update = UpdateDeployableBeamEmitter;
+    slot->render = RenderDeployableBeamEmitter;
+
+    object = slot;
     __builtin_memcpy(
         object->forwardDirection, racer->weaponAimDirection, sizeof(object->forwardDirection));
     object->velocity[0] = racer->gravity.acceleration[0];
@@ -60,10 +63,13 @@ void CreateDeployableBeamEmitter(RacerPhysicsStateCandidate *racer, f32 position
     object->modelOffset[2] = 0;
     object->unrecoveredTravelValue = 0;
     object->unrecoveredInitialValue = BEAM_EMITTER_INITIAL_VALUE;
-    object->remainingActiveTicks =
-        g_nFinishDetectionDisabled ? BEAM_EMITTER_SHORT_LIFETIME : BEAM_EMITTER_LONG_LIFETIME;
-    object->radius = 0;
+    if (g_nFinishDetectionDisabled) {
+        object->remainingActiveTicks = BEAM_EMITTER_SHORT_LIFETIME;
+    } else {
+        object->remainingActiveTicks = BEAM_EMITTER_LONG_LIFETIME;
+    }
     object->phase = BEAM_EMITTER_TRAVELLING;
+    object->radius = 0;
     object->modelScale = BEAM_EMITTER_INITIAL_SCALE;
     object->path = racer->trackProbe.path;
     object->rotationDegrees = 0;
