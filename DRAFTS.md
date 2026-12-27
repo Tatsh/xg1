@@ -122,7 +122,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                 | `0x800dfe94` | 87.61%              | 1332           | 1288           | No          |
 | [TestTwoSidedTrackTriangleCrossings](src/n64/drafts/twosidedcollision.c)         | `0x800b090c` | 93.35%              | 2528           | 2556           | No          |
 | [QueryTwoSidedCrossingsInTrackGrid](src/n64/drafts/twosidedgrid.c)               | `0x800b12ec` | 95.27%              | 960            | 952            | No          |
-| [InitializeVehicleSelectionScreen](src/n64/drafts/vehicleselectioninit.c)        | `0x800e7144` | 91.61%              | 760            | 752            | No          |
 | [UpdateWavingPanelOscillators](src/n64/drafts/wavingoscillators.c)               | `0x800fcb88` | 92.24%              | 1028           | 1032           | No          |
 | [RenderWavingPanelMesh](src/n64/drafts/wavingpanelmesh.c)                        | `0x800fcf8c` | 94.41%              | 1792           | 1800           | No          |
 | [ProcessRacerWeaponControls](src/n64/drafts/weaponcontrols.c)                    | `0x800b6320` | 95.88%              | 1904           | 1904           | No          |

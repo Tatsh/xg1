@@ -1,6 +1,6 @@
 #include "common/random.h"
 #include "n64/drafts/selectionpanel.h"
-#include "n64/drafts/vehicleselectioninit.h"
+#include "n64/vehicleselectioninit.h"
 
 enum {
     VEHICLE_PANEL_CENTER_X = 160,

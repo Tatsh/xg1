@@ -2635,6 +2635,9 @@
   "src/n64/vehicleselection.c": {
     "ReleaseVehicleSelectionScreen": "0x800e743c"
   },
+  "src/n64/vehicleselectioninit.c": {
+    "InitializeVehicleSelectionScreen": "0x800e7144"
+  },
   "src/n64/vehicleselectionpanelinit.c": {
     "InitializeVehicleSelectionPanel": "0x800e24c4"
   },

@@ -1,8 +1,8 @@
 #include "selectionpanel.h"
 
 #include "n64/drafts/vehiclepreview.h"
-#include "n64/drafts/vehicleselectioninit.h"
 #include "n64/gamesavestate.h"
+#include "n64/vehicleselectioninit.h"
 
 #define PREVIEW_SOUND_MIN(first, second) ((first) <= (second) ? (first) : (second))
 

@@ -1,4 +1,4 @@
-#include "n64/drafts/vehicleselectioninit.h"
+#include "n64/vehicleselectioninit.h"
 
 #include "common/memory.h"
 #include "n64/drafts/raceinit.h"
@@ -10,6 +10,7 @@ void InitializeVehicleSelectionScreen(void) {
     s32 index;
     s32 statistic;
     VehicleSelectionPanel *panel;
+    VehicleSelectionPanel **panelStorage;
 
     g_nVehicleSelectionControlsHintTicks = 0;
     g_nVehicleSelectionLayoutHintTicks = 0;
@@ -18,23 +19,27 @@ void InitializeVehicleSelectionScreen(void) {
         g_apVehicleSelectionModels[index] =
             LoadPrimaryRacerModel_8004E380(g_adRaceVehicleParameters[index]->vehicleIndex);
     }
-    g_nVehicleSelectionAvailableVehicles =
-        !g_sLiveGameSave.unlocks.secretRacerUnlocked ? VEHICLE_SELECTION_BASE_VEHICLES :
-        g_sLiveGameSave.unlocks.secretRacerLevel < VEHICLE_SELECTION_FINAL_UNLOCK_LEVEL ?
-                                                       VEHICLE_SELECTION_FIRST_UNLOCK_VEHICLES :
-                                                       SELECTION_VEHICLE_CAPACITY;
+    if (!g_sLiveGameSave.unlocks.secretRacerUnlocked) {
+        g_nVehicleSelectionAvailableVehicles = VEHICLE_SELECTION_BASE_VEHICLES;
+    } else if (g_sLiveGameSave.unlocks.secretRacerLevel < VEHICLE_SELECTION_FINAL_UNLOCK_LEVEL) {
+        g_nVehicleSelectionAvailableVehicles = VEHICLE_SELECTION_FIRST_UNLOCK_VEHICLES;
+    } else {
+        g_nVehicleSelectionAvailableVehicles = SELECTION_VEHICLE_CAPACITY;
+    }
     g_wVehicleSelectionTextureHandle =
         LoadResourceWithMovableHandle(VEHICLE_SELECTION_TEXTURE_RESOURCE);
     g_wVehicleSelectionStatsSpriteHandle =
         LoadResourceWithMovableHandle(VEHICLE_SELECTION_STATS_RESOURCE);
     g_wVehicleSelectionPanelsHandle = AllocateMovableResourceHandle(sizeof(VehicleSelectionPanel) *
                                                                     VEHICLE_SELECTION_PLAYER_COUNT);
-    g_pVehicleSelectionPanels = GetResourceHandlePointer(g_wVehicleSelectionPanelsHandle);
+    panelStorage = &g_pVehicleSelectionPanels;
+    *panelStorage = GetResourceHandlePointer(g_wVehicleSelectionPanelsHandle);
     for (index = 0; index < VEHICLE_SELECTION_PLAYER_COUNT; index++) {
+        VehicleSelectionPanel **panels = &g_pVehicleSelectionPanels;
         InitializeVehicleSelectionPanel(
-            &g_pVehicleSelectionPanels[index], g_sLiveGameSave.activeEntrantProfiles[index], index);
+            &(*panels)[index], g_sLiveGameSave.activeEntrantProfiles[index], index);
         if (index < g_sLiveGameSave.maximumLocalPlayers) {
-            g_apVehicleSelectionPreviewSoundPanels[index] = &g_pVehicleSelectionPanels[index];
+            g_apVehicleSelectionPreviewSoundPanels[index] = &(*panels)[index];
             QueueCallbackSoundEffect(
                 VEHICLE_SELECTION_PREVIEW_SOUND, HandleVehicleSelectionPreviewSound, 0, index);
         }
