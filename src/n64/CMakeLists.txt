@@ -291,6 +291,7 @@ xg1_add_sn64_sources(xg1_n64
   fontwidth.c
   textentryinsert.c
   menusceneinit.c
+  menubackgroundinit.c
   pathselect.c
   screenflash.c
   proceduralmenuadvance.c

@@ -1485,6 +1485,9 @@
     "ReleaseProceduralMenuBackground": "0x800f0f74",
     "UpdateAnimatedTriangleState": "0x800f0a64"
   },
+  "src/n64/menubackgroundinit.c": {
+    "InitializeProceduralMenuBackground": "0x800f0d74"
+  },
   "src/n64/menuedgegradient.c": {
     "DrawMenuEdgeGradientFrame": "0x800f1de0"
   },

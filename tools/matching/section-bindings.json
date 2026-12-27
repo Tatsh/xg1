@@ -203,6 +203,12 @@
       "size": 20
     }
   },
+  "src/n64/menubackgroundinit.c": {
+    ".rdata": {
+      "address": "0x8009e97c",
+      "size": 8
+    }
+  },
   "src/n64/menuentryinput.c": {
     ".rdata": {
       "address": "0x8004c4a8",

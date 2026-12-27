@@ -262,7 +262,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   trackcollisiongeometry.c
   trackcategory.c
   scorepickupinit.c
-  menubackgroundinit.c
   trackpickup.c
   trackrecordpreview.c
   trackpickupload.c
