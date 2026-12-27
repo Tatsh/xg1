@@ -765,7 +765,6 @@
   "src/n64/libultra/audio/noophooks.c": {
     "SkipCompressedSequenceMetaHook": "0x80081404",
     "SkipCompressedVoiceEventHook": "0x80081e04",
-    "SkipMidiByteReaderHook": "0x80083f70",
     "SkipSequenceDeltaHook": "0x80082778",
     "SkipStandardVoiceEventHook": "0x80083604"
   },
@@ -804,8 +803,14 @@
     "ReadMidiBigEndianUint32": "0x800843f8",
     "alSeqNew": "0x80084478"
   },
-  "src/n64/libultra/audio/seqnewmarker.c": {
-    "alSeqNewMarker": "0x80084148"
+  "src/n64/libultra/audio/seqnext.c": {
+    "ReadMidiVariableLengthValue": "0x80083f78",
+    "SkipMidiByteReaderHook": "0x80083f70",
+    "alSeqNewMarker": "0x80084148",
+    "alSeqNextDelta": "0x800843a0",
+    "alSeqNextEvent": "0x80083fc4",
+    "alSeqSecToTicks": "0x80084268",
+    "alSeqTicksToSec": "0x8008434c"
   },
   "src/n64/libultra/audio/seqpnew.c": {
     "alSeqpNew": "0x80083da4"
@@ -819,14 +824,8 @@
   "src/n64/libultra/audio/seqpstoposc.c": {
     "__seqpStopOsc": "0x80083c30"
   },
-  "src/n64/libultra/audio/seqsectoticks.c": {
-    "alSeqSecToTicks": "0x80084268"
-  },
   "src/n64/libultra/audio/seqsetloc.c": {
     "alSeqSetLoc": "0x80083f4c"
-  },
-  "src/n64/libultra/audio/seqtickstosec.c": {
-    "alSeqTicksToSec": "0x8008434c"
   },
   "src/n64/libultra/audio/sequence.c": {
     "ClearAudioSynthPlayers": "0x800888c0",

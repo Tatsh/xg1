@@ -21,9 +21,4 @@ void SkipSequenceDeltaHook(void);
  */
 void SkipStandardVoiceEventHook(void);
 
-/** Return without side effects before MIDI byte decoding; source name is provisional.
- * @ghidraAddress USA: 0x80083f70
- */
-void SkipMidiByteReaderHook(void);
-
 #endif

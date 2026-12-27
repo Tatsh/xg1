@@ -11,6 +11,3 @@ void SkipSequenceDeltaHook(void) {
 
 void SkipStandardVoiceEventHook(void) {
 }
-
-void SkipMidiByteReaderHook(void) {
-}

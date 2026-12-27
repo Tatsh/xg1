@@ -20,6 +20,9 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(synnew.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
   set_source_files_properties(evtqpost.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
   set_source_files_properties(seqpreleasevoice.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
+  set_source_files_properties(seqnext.c PROPERTIES
+    XG1_IDO_OPTIMIZATION "-O3"
+    XG1_IDO_OPTIONS "-Wab,-r4300_mul")
   set_source_files_properties(
     sequence.c
     PROPERTIES
@@ -60,7 +63,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     cseqsetloc.c
     setchannelinstrument.c
     seqsetloc.c
-    seqnewmarker.c
     seqpostnext.c
     seqpstoposc.c
     sndpsetpriority.c
@@ -91,7 +93,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(
     fxmodulation.c
     cseqsectoticks.c
-    seqsectoticks.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O2"
       XG1_IDO_OPTIONS "-Wab,-r4300_mul")
@@ -126,7 +127,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     cseqnextdelta.c
     cseqtickstosec.c
     seqnew.c
-    seqtickstosec.c
     mainbuspull.c
     timetosamples.c
     PROPERTIES
@@ -198,13 +198,11 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   seqfilenew.c
   setchannelinstrument.c
   seqgetloc.c
-  seqnewmarker.c
+  seqnext.c
   seqpostnext.c
   seqpreleasevoice.c
   timetosamples.c
   seqsetloc.c
-  seqsectoticks.c
-  seqtickstosec.c
   seqpnew.c
   seqpstoposc.c
   sndpallocate.c
