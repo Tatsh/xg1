@@ -1880,6 +1880,9 @@
   "src/n64/portalgrid.c": {
     "InitializePortalMembraneGrids": "0x800d4968"
   },
+  "src/n64/portalmembrane.c": {
+    "RenderPortalMembrane": "0x800d6918"
+  },
   "src/n64/portalrenderracer.c": {
     "RenderRacerPortalEndpoint": "0x800d68c4"
   },

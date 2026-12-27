@@ -323,6 +323,12 @@
       "size": 124
     }
   },
+  "src/n64/portalmembrane.c": {
+    ".rdata": {
+      "address": "0x8009dec8",
+      "size": 36
+    }
+  },
   "src/n64/proceduralbackground.c": {
     ".rdata": {
       "address": "0x8009e98c",

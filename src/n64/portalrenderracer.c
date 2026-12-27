@@ -1,5 +1,5 @@
-#include "n64/drafts/portalmembrane.h"
 #include "n64/graphicsmemory.h"
+#include "n64/portalmembrane.h"
 #include "n64/recoveryportal.h"
 
 void RenderRacerPortalEndpoint(RacerCameraState *camera,

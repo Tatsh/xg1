@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_PORTALMEMBRANE_H
-#define XG1_N64_DRAFTS_PORTALMEMBRANE_H
+#ifndef XG1_N64_PORTALMEMBRANE_H
+#define XG1_N64_PORTALMEMBRANE_H
 
 #include "camera.h"
 #include "portal.h"

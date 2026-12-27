@@ -23,7 +23,6 @@ enum {
 void RenderPortalMembrane(const RacerCameraState *camera,
                           PortalTransitState *state,
                           s32 bufferIndex) {
-    RacerCameraState *cameraData = (RacerCameraState *)camera;
     Mtx reflectionMatrix;
     f32 orientation[4][4];
     f32 transform[4][4];
@@ -33,6 +32,8 @@ void RenderPortalMembrane(const RacerCameraState *camera,
     f32 width;
     f32 height;
     Vtx *vertices;
+    f32(*sample)[3];
+    f32(*forward)[3];
 
     switch (state->kind) {
     case PORTAL_TRACK_SOURCE:
@@ -66,21 +67,25 @@ void RenderPortalMembrane(const RacerCameraState *camera,
     direction[0] = state->path.sampleDirections[state->path.activeSample][0];
     direction[1] = state->path.sampleDirections[state->path.activeSample][1];
     direction[2] = state->path.sampleDirections[state->path.activeSample][2];
-    cameraUp[0] = cameraData->upVector[0];
-    cameraUp[1] = cameraData->upVector[1];
-    cameraUp[2] = cameraData->upVector[2];
-    CrossProductWithXAxisFallback(direction, cameraUp, reflectionUp);
-    guLookAtReflect(&reflectionMatrix,
-                    &state->reflections[bufferIndex],
-                    0.0f,
-                    0.0f,
-                    0.0f,
-                    reflectionUp[0],
-                    reflectionUp[1],
-                    reflectionUp[2],
-                    cameraData->upVector[0],
-                    cameraData->upVector[1],
-                    cameraData->upVector[2]);
+    {
+        RacerCameraState *view = (RacerCameraState *)camera;
+
+        cameraUp[0] = view->upVector[0];
+        cameraUp[1] = view->upVector[1];
+        cameraUp[2] = view->upVector[2];
+        CrossProductWithXAxisFallback(direction, cameraUp, reflectionUp);
+        guLookAtReflect(&reflectionMatrix,
+                        &state->reflections[bufferIndex],
+                        0.0f,
+                        0.0f,
+                        0.0f,
+                        reflectionUp[0],
+                        reflectionUp[1],
+                        reflectionUp[2],
+                        view->upVector[0],
+                        view->upVector[1],
+                        view->upVector[2]);
+    }
     gSPLookAt(g_pGraphicsCommandWriteCursor++, &state->reflections[bufferIndex]);
     gSPTexture(g_pGraphicsCommandWriteCursor++,
                PORTAL_MEMBRANE_TEXTURE_SCALE,
@@ -89,13 +94,15 @@ void RenderPortalMembrane(const RacerCameraState *camera,
                G_TX_RENDERTILE,
                G_ON);
     gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adPortalMembraneSetup);
+    sample = &state->path.sampleUpVectors[state->path.activeSample];
+    forward = &state->path.sampleDirections[state->path.activeSample];
     BuildDirectionUpOrientationMatrixF(orientation,
-                                       state->path.sampleDirections[state->path.activeSample][0],
-                                       state->path.sampleDirections[state->path.activeSample][1],
-                                       state->path.sampleDirections[state->path.activeSample][2],
-                                       -state->path.sampleUpVectors[state->path.activeSample][0],
-                                       -state->path.sampleUpVectors[state->path.activeSample][1],
-                                       -state->path.sampleUpVectors[state->path.activeSample][2]);
+                                       (*forward)[0],
+                                       (*forward)[1],
+                                       (*forward)[2],
+                                       -(*sample)[0],
+                                       -(*sample)[1],
+                                       -(*sample)[2]);
     width = InterpolateFloatWith4096Weight(0.0f, state->widthScale, state->openingWeight);
     if (state->kind == PORTAL_RECOVERY_SOURCE || state->kind == PORTAL_TRACK_DESTINATION) {
         height = width * PORTAL_MEMBRANE_NARROW_HEIGHT;
@@ -105,12 +112,12 @@ void RenderPortalMembrane(const RacerCameraState *camera,
     }
     BuildScaleMatrix4x4(transform, width, height, PORTAL_MEMBRANE_DEPTH_SCALE);
     MultiplyMatrices4x4AliasSafe(transform, orientation, orientation);
-    CopyMatrixWithAddedTranslation(
-        orientation,
-        transform,
-        state->path.samplePositions[state->path.activeSample][0] - cameraData->eyePosition[0],
-        state->path.samplePositions[state->path.activeSample][1] - cameraData->eyePosition[1],
-        state->path.samplePositions[state->path.activeSample][2] - cameraData->eyePosition[2]);
+    sample = &state->path.samplePositions[state->path.activeSample];
+    CopyMatrixWithAddedTranslation(orientation,
+                                   transform,
+                                   (*sample)[0] - camera->eyePosition[0],
+                                   (*sample)[1] - camera->eyePosition[1],
+                                   (*sample)[2] - camera->eyePosition[2]);
     PackFloatMatrixToRspFixed(transform, &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
     gSPMatrix(g_pGraphicsCommandWriteCursor++,
               &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
