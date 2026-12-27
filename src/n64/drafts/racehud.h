@@ -1,7 +1,7 @@
 #ifndef XG1_RACEHUD_DRAFT_H
 #define XG1_RACEHUD_DRAFT_H
 
-#include "n64/drafts/racecountdown.h"
+#include "n64/racecountdown.h"
 #include "postraceresults.h"
 #include "presentation.h"
 #include "raceviewport.h"

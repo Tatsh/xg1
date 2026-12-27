@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_RACECOUNTDOWN_H
-#define XG1_N64_DRAFTS_RACECOUNTDOWN_H
+#ifndef XG1_N64_RACECOUNTDOWN_H
+#define XG1_N64_RACECOUNTDOWN_H
 
 #include "common/libultra/include/ultratypes.h"
 

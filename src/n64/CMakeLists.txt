@@ -322,6 +322,7 @@ xg1_add_sn64_sources(xg1_n64
   radialflash.c
   weaponsound.c
   scorerecord.c
+  racecountdown.c
   racehud.c
   racemodeselectioninit.c
   racemodeconfigtable.c

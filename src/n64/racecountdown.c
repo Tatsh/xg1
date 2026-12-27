@@ -1,4 +1,4 @@
-#include "n64/drafts/racecountdown.h"
+#include "n64/racecountdown.h"
 
 #include "n64/countdownsprite.h"
 #include "n64/drafts/raceconfiguration.h"
@@ -8,13 +8,17 @@
 #include "n64/graphicsmemory.h"
 #include "n64/scene.h"
 
+#define LIMIT_ALPHA(value)                                                                         \
+    ((value) <= RACE_COUNTDOWN_ALPHA_MAXIMUM ? (value) : RACE_COUNTDOWN_ALPHA_MAXIMUM)
+
 void DrawRaceStartCountdown(s32 x, s32 y) {
-    s32 oneOffset;
-    s32 opacity;
-    s32 twoOffset;
     s32 tick;
+    s32 fade;
+    s32 opacity;
+    s32 offset;
+    s32 threeOffset;
+    s32 oneOffset;
     s32 goOffset;
-    s32 textY;
     const u16 *text;
 
     gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adRaceHudTextureSetup);
@@ -37,18 +41,17 @@ void DrawRaceStartCountdown(s32 x, s32 y) {
         EndFontRendering(&g_pGraphicsCommandWriteCursor);
     } else if (tick <= RACE_COUNTDOWN_LAST_TICK) {
         if (g_nRaceLocalPlayerCount == 1 && g_awRaceStagePlacementMessage[0]) {
-            opacity = (RACE_COUNTDOWN_GO_TICK - tick) * RACE_COUNTDOWN_MESSAGE_FADE_STEP;
-            if (opacity > RACE_COUNTDOWN_ALPHA_MAXIMUM) {
-                opacity = RACE_COUNTDOWN_ALPHA_MAXIMUM;
-            }
-            if (opacity < 0) {
+            fade = (RACE_COUNTDOWN_GO_TICK - tick) * RACE_COUNTDOWN_MESSAGE_FADE_STEP;
+            /* The original tests a separately capped copy before clearing the opacity. */
+            opacity = LIMIT_ALPHA(fade);
+            if (LIMIT_ALPHA(fade) <= 0) {
                 opacity = 0;
             }
             if (opacity > 0) {
-                textY = RACE_COUNTDOWN_TEXT_Y;
+                offset = RACE_COUNTDOWN_TEXT_Y;
                 for (text = g_awRaceStagePlacementMessage; *text; text++) {
                     if (*text == '\r' || *text == '\n') {
-                        textY = RACE_COUNTDOWN_MULTILINE_Y;
+                        offset = RACE_COUNTDOWN_MULTILINE_Y;
                         break;
                     }
                 }
@@ -61,7 +64,7 @@ void DrawRaceStartCountdown(s32 x, s32 y) {
                                           RACE_COUNTDOWN_MESSAGE_COLOR,
                                           opacity,
                                           RACE_COUNTDOWN_MESSAGE_X,
-                                          textY,
+                                          offset,
                                           RACE_COUNTDOWN_SCREEN_WIDTH,
                                           RACE_COUNTDOWN_SCREEN_HEIGHT,
                                           g_awRaceStagePlacementMessage);
@@ -70,15 +73,15 @@ void DrawRaceStartCountdown(s32 x, s32 y) {
                 gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_CLD_SURF, G_RM_CLD_SURF2);
             }
         }
-        twoOffset = tick - RACE_COUNTDOWN_TWO_TICK;
-        goOffset = tick - RACE_COUNTDOWN_GO_TICK;
+        offset = tick - RACE_COUNTDOWN_TWO_TICK;
+        threeOffset = tick - RACE_COUNTDOWN_THREE_TICK;
         oneOffset = tick - RACE_COUNTDOWN_ONE_TICK;
-        if (twoOffset < 0) {
-            DrawAnimatedCountdownSprite(
-                RACE_COUNTDOWN_THREE_TEXTURE, tick - RACE_COUNTDOWN_THREE_TICK, x, y);
+        goOffset = tick - RACE_COUNTDOWN_GO_TICK;
+        if (offset < 0) {
+            DrawAnimatedCountdownSprite(RACE_COUNTDOWN_THREE_TEXTURE, threeOffset, x, y);
         }
         if (oneOffset < 0) {
-            DrawAnimatedCountdownSprite(RACE_COUNTDOWN_TWO_TEXTURE, twoOffset, x, y);
+            DrawAnimatedCountdownSprite(RACE_COUNTDOWN_TWO_TEXTURE, offset, x, y);
         }
         DrawAnimatedCountdownSprite(RACE_COUNTDOWN_ONE_TEXTURE, oneOffset, x, y);
         DrawAnimatedCountdownSprite(RACE_COUNTDOWN_GO_TEXTURE, goOffset, x, y);

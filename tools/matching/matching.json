@@ -1933,6 +1933,9 @@
   "src/n64/projectileformation.c": {
     "UpdateTrackGuidedProjectileFormation": "0x800c49e0"
   },
+  "src/n64/racecountdown.c": {
+    "DrawRaceStartCountdown": "0x800bcd5c"
+  },
   "src/n64/racedifficultyitem.c": {
     "HandleRaceDifficultyMenuItem": "0x800df418"
   },
