@@ -572,6 +572,7 @@ xg1_add_sn64_sources(xg1_n64
   scatterprepare.c
   pakwrite.c
   beamemittercreate.c
+  pakread.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

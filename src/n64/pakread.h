@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_PAKREAD_H
-#define XG1_N64_DRAFTS_PAKREAD_H
+#ifndef XG1_N64_PAKREAD_H
+#define XG1_N64_PAKREAD_H
 
 #include "n64/controllerpak.h"
 

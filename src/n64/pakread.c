@@ -1,4 +1,4 @@
-#include "n64/drafts/pakread.h"
+#include "n64/pakread.h"
 
 #include "common/checksum.h"
 #include "common/memfill.h"
@@ -26,12 +26,12 @@ void LoadChecksummedControllerPakSave(MenuControllerInput *inputs,
     u32 remaining;
 
 retry:
-    g_adControllerPakIoState.operationSucceeded = 1;
+    g_adControllerPakDirectoryRuntime.operations.operationSucceeded = 1;
     fileNumber = PAK_LOAD_NO_FILE;
     if (g_anControllerAccessoryTypes[port] != CONTROLLER_PAK_READY) {
         InitializeControllerPakPortWithRecovery(inputs, port, PAK_RECOVERY_REQUIRE_STORAGE);
         if (g_anControllerAccessoryTypes[port] != CONTROLLER_PAK_READY) {
-            g_adControllerPakIoState.operationSucceeded = 0;
+            g_adControllerPakDirectoryRuntime.operations.operationSucceeded = 0;
         }
     }
     if (!g_adControllerPakIoState.operationSucceeded) {
