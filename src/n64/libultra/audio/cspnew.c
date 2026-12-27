@@ -1,4 +1,4 @@
-#include "n64/libultra/drafts/audio/cspmidimsg.h"
+#include "cspmidimsg.h"
 #include "n64/libultra/include/audioinit.h"
 
 enum {

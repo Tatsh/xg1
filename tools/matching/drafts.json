@@ -643,16 +643,6 @@
     "rodata_address": "0x8004cea0",
     "text_address": "0x80085140"
   },
-  "src/n64/libultra/drafts/audio/cspmidimsg.c": {
-    "functions": {
-      "HandleCompressedSequenceMidiMessage": "0x800815dc",
-      "HandleCompressedSequencePlayerEvents": "0x80081e0c",
-      "HandleCompressedSequenceTempoEvent": "0x8008140c",
-      "SetSequencePlayerTempo": "0x800813d0"
-    },
-    "rodata_address": "0x8004c9c8",
-    "text_address": "0x800813d0"
-  },
   "src/n64/libultra/drafts/audio/envmixer.c": {
     "functions": {
       "AppendEnvelopeMixCommands": "0x80086ea4",

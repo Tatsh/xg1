@@ -704,6 +704,14 @@
   "src/n64/libultra/audio/cseqtickstosec.c": {
     "alCSeqTicksToSec": "0x80080c40"
   },
+  "src/n64/libultra/audio/cspmidimsg.c": {
+    "HandleCompressedSequenceMidiMessage": "0x800815dc",
+    "HandleCompressedSequencePlayerEvents": "0x80081e0c",
+    "HandleCompressedSequenceTempoEvent": "0x8008140c",
+    "SetSequencePlayerTempo": "0x800813d0",
+    "SkipCompressedSequenceMetaHook": "0x80081404",
+    "SkipCompressedVoiceEventHook": "0x80081e04"
+  },
   "src/n64/libultra/audio/cspnew.c": {
     "alCSPNew": "0x80082420"
   },
@@ -824,8 +832,6 @@
     "__mapVoice": "0x80082c80"
   },
   "src/n64/libultra/audio/noophooks.c": {
-    "SkipCompressedSequenceMetaHook": "0x80081404",
-    "SkipCompressedVoiceEventHook": "0x80081e04",
     "SkipSequenceDeltaHook": "0x80082778",
     "SkipStandardVoiceEventHook": "0x80083604"
   },

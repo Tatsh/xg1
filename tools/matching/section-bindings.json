@@ -215,6 +215,12 @@
       "size": 16
     }
   },
+  "src/n64/libultra/audio/cspmidimsg.c": {
+    ".rodata": {
+      "address": "0x8004c9c8",
+      "size": 576
+    }
+  },
   "src/n64/libultra/audio/resample.c": {
     ".rodata": {
       "address": "0x8004cf50",

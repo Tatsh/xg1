@@ -3,7 +3,7 @@
 #include "cseqnext.h"
 #include "os.h"
 
-/** @stub @ghidraAddress USA: 0x800813d0 */
+/** @ghidraAddress USA: 0x800813d0 */
 static void SetSequencePlayerTempo(ALCSPlayer *player, f32 microsecondsPerQuarterNote) {
     if (player->sequence) {
         player->microsecondsPerTick =
@@ -13,7 +13,13 @@ static void SetSequencePlayerTempo(ALCSPlayer *player, f32 microsecondsPerQuarte
     }
 }
 
-/** @stub @ghidraAddress USA: 0x8008140c */
+/** The original routine returns immediately. The call site is provisional.
+ * @ghidraAddress USA: 0x80081404
+ */
+static void SkipCompressedSequenceMetaHook(void) {
+}
+
+/** @ghidraAddress USA: 0x8008140c */
 static void HandleCompressedSequenceTempoEvent(ALCSPlayer *player, ALAudioEvent *event) {
     ALSequenceTempoPayload *tempoEvent = &event->payload.tempoEvent;
     ALEventQueue *queue = &player->eventQueue;
@@ -31,6 +37,7 @@ static void HandleCompressedSequenceTempoEvent(ALCSPlayer *player, ALAudioEvent 
 
     if (event->payload.tempoEvent.status != CSP_META_STATUS ||
         event->payload.tempoEvent.type != CSP_TEMPO_META_TYPE) {
+        SkipCompressedSequenceMetaHook();
         return;
     }
     oldMicrosecondsPerTick = player->microsecondsPerTick;
@@ -322,47 +329,54 @@ static void HandleCompressedSequenceMidiMessage(ALCSPlayer *player, ALAudioEvent
     }
 }
 
+/** IDO inlines sequence dispatch and emits only a return at the hook address.
+ * @ghidraAddress USA: 0x80081e04
+ */
+static void SkipCompressedVoiceEventHook(ALCSPlayer *player) {
+    ALAudioEvent event;
+
+    if (!player->sequence) {
+        return;
+    }
+    alCSeqNextEvent(player->sequence, &event);
+    switch (event.type) {
+    case AL_SEQ_MIDI_EVT:
+        HandleCompressedSequenceMidiMessage(player, &event);
+        __CSPPostNextSeqEvent(player);
+        break;
+    case AL_TEMPO_EVT:
+        HandleCompressedSequenceTempoEvent(player, &event);
+        __CSPPostNextSeqEvent(player);
+        break;
+    case AL_SEQ_END_EVT:
+        player->state = AL_STOPPING;
+        event.type = AL_SEQP_STOP_EVT;
+        alEvtqPostEvent(&player->eventQueue, &event, CSP_STOP_EVENT_DELAY);
+        break;
+    case AL_TRACK_END:
+    case AL_CSP_LOOPSTART:
+    case AL_CSP_LOOPEND:
+        __CSPPostNextSeqEvent(player);
+        break;
+    }
+}
+
 s32 HandleCompressedSequencePlayerEvents(void *clientData) {
     ALCSPlayer *player = clientData;
     ALAudioEvent nextEvent;
     ALVoice *voice;
     ALSequenceVoice *state;
-    void *tremoloState;
-    void *vibratoState;
-    f32 oscillatorValue;
+    void *oscillatorState;
     u8 channel;
+    f32 oscillatorValue;
     s32 delay;
     s32 ramp;
     s16 volume;
-    ALAudioEvent event;
 
     do {
         switch (player->nextEvent.type) {
         case AL_SEQ_REF_EVT:
-            if (!player->sequence) {
-                break;
-            }
-            alCSeqNextEvent(player->sequence, &event);
-            switch (event.type) {
-            case AL_SEQ_MIDI_EVT:
-                HandleCompressedSequenceMidiMessage(player, &event);
-                __CSPPostNextSeqEvent(player);
-                break;
-            case AL_TEMPO_EVT:
-                HandleCompressedSequenceTempoEvent(player, &event);
-                __CSPPostNextSeqEvent(player);
-                break;
-            case AL_SEQ_END_EVT:
-                player->state = AL_STOPPING;
-                event.type = AL_SEQP_STOP_EVT;
-                alEvtqPostEvent(&player->eventQueue, &event, CSP_STOP_EVENT_DELAY);
-                break;
-            case AL_TRACK_END:
-            case AL_CSP_LOOPSTART:
-            case AL_CSP_LOOPEND:
-                __CSPPostNextSeqEvent(player);
-                break;
-            }
+            SkipCompressedVoiceEventHook(player);
             break;
         case AL_SEQP_API_EVT:
             nextEvent.type = AL_SEQP_API_EVT;
@@ -391,23 +405,23 @@ s32 HandleCompressedSequencePlayerEvents(void *clientData) {
             alSynSetVol(player->synthesizer, voice, volume, delay);
             break;
         case AL_TREM_OSC_EVT:
-            tremoloState = player->nextEvent.payload.oscillator.state;
+            oscillatorState = player->nextEvent.payload.oscillator.state;
             state = player->nextEvent.payload.oscillator.voice;
-            delay = player->updateOscillator(tremoloState, &oscillatorValue);
+            delay = player->updateOscillator(oscillatorState, &oscillatorValue);
             state->tremoloVolume = (u32)oscillatorValue;
             volume = __vsVol(state, (ALSeqPlayer *)player);
             ramp = __vsDelta(state, player->currentMicroseconds);
             alSynSetVol(player->synthesizer, &state->voice, volume, ramp);
             nextEvent.type = AL_TREM_OSC_EVT;
             nextEvent.payload.oscillator.voice = state;
-            nextEvent.payload.oscillator.state = tremoloState;
+            nextEvent.payload.oscillator.state = oscillatorState;
             alEvtqPostEvent(&player->eventQueue, &nextEvent, delay);
             break;
         case AL_VIB_OSC_EVT:
-            vibratoState = player->nextEvent.payload.oscillator.state;
+            oscillatorState = player->nextEvent.payload.oscillator.state;
             state = player->nextEvent.payload.oscillator.voice;
             channel = player->nextEvent.payload.oscillator.channel;
-            delay = player->updateOscillator(vibratoState, &oscillatorValue);
+            delay = player->updateOscillator(oscillatorState, &oscillatorValue);
             state->vibratoRatio = oscillatorValue;
             alSynSetPitch(player->synthesizer,
                           &state->voice,
@@ -415,7 +429,7 @@ s32 HandleCompressedSequencePlayerEvents(void *clientData) {
                               (state->basePitch * state->vibratoRatio));
             nextEvent.type = AL_VIB_OSC_EVT;
             nextEvent.payload.oscillator.voice = state;
-            nextEvent.payload.oscillator.state = vibratoState;
+            nextEvent.payload.oscillator.state = oscillatorState;
             nextEvent.payload.oscillator.channel = channel;
             alEvtqPostEvent(&player->eventQueue, &nextEvent, delay);
             break;

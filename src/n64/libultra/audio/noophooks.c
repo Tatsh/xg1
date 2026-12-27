@@ -1,11 +1,5 @@
 #include "n64/libultra/include/audiohooks.h"
 
-void SkipCompressedSequenceMetaHook(void) {
-}
-
-void SkipCompressedVoiceEventHook(void) {
-}
-
 void SkipSequenceDeltaHook(void) {
 }
 

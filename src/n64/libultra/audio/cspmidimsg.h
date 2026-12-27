@@ -1,5 +1,5 @@
-#ifndef XG1_CSPMIDIMSG_DRAFT_H
-#define XG1_CSPMIDIMSG_DRAFT_H
+#ifndef XG1_CSPMIDIMSG_H
+#define XG1_CSPMIDIMSG_H
 
 #include "audio.h"
 
