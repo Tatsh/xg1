@@ -90,19 +90,18 @@ AssemblePrintfFloatingField(_Pft *field, char code, char *digits, s16 significan
         if (exponent >= 0) {
             *digits++ = '+';
         } else {
-            exponent = -exponent;
             *digits++ = '-';
+            exponent = -exponent;
         }
         if (exponent >= PRINTF_FLOAT_EXPONENT_HUNDREDS) {
             if (exponent >= PRINTF_FLOAT_EXPONENT_THOUSANDS) {
-                *digits++ = '0' + exponent / PRINTF_FLOAT_EXPONENT_THOUSANDS;
+                *digits++ = '0' + exponent / PRINTF_FLOAT_EXPONENT_THOUSANDS,
                 exponent %= PRINTF_FLOAT_EXPONENT_THOUSANDS;
             }
-            *digits++ = '0' + exponent / PRINTF_FLOAT_EXPONENT_HUNDREDS;
+            *digits++ = '0' + exponent / PRINTF_FLOAT_EXPONENT_HUNDREDS,
             exponent %= PRINTF_FLOAT_EXPONENT_HUNDREDS;
         }
-        *digits++ = '0' + exponent / PRINTF_DECIMAL_BASE;
-        exponent %= PRINTF_DECIMAL_BASE;
+        *digits++ = '0' + exponent / PRINTF_DECIMAL_BASE, exponent %= PRINTF_DECIMAL_BASE;
         *digits++ = '0' + exponent;
         field->n2 = digits - field->s - field->n1;
     }
