@@ -1,6 +1,7 @@
 #include "gamescheduler.h"
 
 #include "n64/gamesavestate.h"
+#include "n64/transitionpattern.h"
 
 void RunGameTaskScheduler(void *argument) {
     s32 graphicsYielded = 0;

@@ -124,14 +124,6 @@ void FinishMenuDisplayList(void);
  * @ghidraAddress USA: 0x8006d93c
  */
 OSTask *SubmitGraphicsTaskFromFrame(RaceWorkerGraphicsFrameCandidate *frame, s32 byteCount);
-/** Draw matching top and bottom fill rectangles over the active framebuffer.
- * Clamp the extent to half the screen and the red fill component to zero;
- * negative extents and overflow of the RGBA5551 conversion follow the ROM.
- * @param amount Fraction of screen closure supplied by the scheduler.
- * @pre The full-viewport setup list and display-list cursor are valid.
- * @ghidraAddress USA: 0x80051aa4
- */
-void RenderTopBottomScreenWipe(f32 amount);
 /**
  * @stub
  * @ghidraAddress USA: 0x80053978

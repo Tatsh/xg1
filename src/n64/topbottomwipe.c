@@ -1,4 +1,3 @@
-#include "n64/drafts/gamescheduler.h"
 #include "n64/drafts/racehud.h"
 #include "n64/transitionpattern.h"
 
@@ -6,7 +5,7 @@ void RenderTopBottomScreenWipe(f32 amount) {
     f32 extent = amount * (TRANSITION_HEIGHT / 2.0f);
     f32 red;
     s32 height;
-    u16 color;
+    u32 color;
 
     if (!(extent <= TRANSITION_HEIGHT / 2.0f)) {
         extent = TRANSITION_HEIGHT / 2.0f;
@@ -16,7 +15,8 @@ void RenderTopBottomScreenWipe(f32 amount) {
     if (!(0.0f <= red)) {
         red = 0.0f;
     }
-    color = GPACK_RGBA5551((u32)red, 0, 0, 1);
+    color = (u32)red;
+    color = GPACK_RGBA5551(color, 0, 0, 1);
 
     gDPPipeSync(g_pGraphicsCommandWriteCursor++);
     gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adHudFullViewportSetup);

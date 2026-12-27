@@ -772,11 +772,6 @@
     "function": "DrawTextRaceHudAndOverlays",
     "rodata_address": "0x8009cbc0"
   },
-  "src/n64/drafts/topbottomwipe.c": {
-    "address": "0x80051aa4",
-    "function": "RenderTopBottomScreenWipe",
-    "rodata_address": "0x8004bad8"
-  },
   "src/n64/drafts/topleftwipe.c": {
     "address": "0x800d8040",
     "function": "DrawTopLeftDiagonalScreenWipe",

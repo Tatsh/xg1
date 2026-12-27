@@ -2303,6 +2303,9 @@
   "src/n64/textwrap.c": {
     "WrapPreparedTextLine": "0x80063e78"
   },
+  "src/n64/topbottomwipe.c": {
+    "RenderTopBottomScreenWipe": "0x80051aa4"
+  },
   "src/n64/tournament_results_update.c": {
     "UpdateTournamentResultsScreen": "0x800eeddc"
   },

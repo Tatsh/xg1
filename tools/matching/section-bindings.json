@@ -479,6 +479,12 @@
       "size": 8
     }
   },
+  "src/n64/topbottomwipe.c": {
+    ".rdata": {
+      "address": "0x8004bad8",
+      "size": 12
+    }
+  },
   "src/n64/trackflashrender.c": {
     ".rdata": {
       "address": "0x8009f100",
