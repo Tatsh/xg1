@@ -6,13 +6,17 @@
 
 XG1_MENU_SELECTED_DEFINITION s32 GetSelectedMenuEntryIndex(const MenuEntry *entries) {
     s32 index = 0;
+    s32 result;
 
     while (entries->callback) {
         if (entries->flags & MENU_ENTRY_SELECTED) {
-            return index;
+            result = index;
+            goto done;
         }
         entries++;
         index++;
     }
-    return MENU_ENTRY_NOT_FOUND;
+    result = MENU_ENTRY_NOT_FOUND;
+done:
+    return result;
 }

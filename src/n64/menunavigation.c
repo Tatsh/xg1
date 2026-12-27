@@ -1,4 +1,4 @@
-#include "n64/drafts/menunavigation.h"
+#include "n64/menunavigation.h"
 
 #include "n64/libultra/include/io.h"
 #include "n64/sound.h"
@@ -55,16 +55,28 @@ void MoveMenuSelectionByDirection(MenuEntry *entries, u32 buttons) {
     bestScore = MENU_ENTRY_DIRECTION_REJECTED;
     centerX = selected->x + selected->width / 2;
     centerY = selected->y + selected->height / 2;
-    for (entry = entries; entry->callback; entry++) {
-        if (!(entry->flags & (MENU_ENTRY_SELECTED | MENU_ENTRY_DISABLED))) {
-            score = scoreCandidate(centerX, centerY, entry);
-            if (score < bestScore) {
-                best = entry;
-                bestScore = score;
+    if (entries->callback) {
+        entry = entries;
+        do {
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+            /* The original big-endian scan reads the aligned fade and flags together. */
+            u32 flags = *(const u32 *)&entry->fade;
+#else
+            u32 flags = entry->flags;
+#endif
+            if (!(flags & (MENU_ENTRY_SELECTED | MENU_ENTRY_DISABLED))) {
+                score = scoreCandidate(centerX, centerY, entry);
+                if (score < bestScore) {
+                    best = entry;
+                    bestScore = score;
+                }
             }
-        }
+            entry++;
+        } while (entry->callback);
     }
     if (best) {
+        f32 pitch = 1.0f;
+
         pan =
             (best->x + best->width / 2) * MENU_NAVIGATION_PAN_SPAN / MENU_NAVIGATION_SCREEN_WIDTH +
             MENU_NAVIGATION_PAN_OFFSET;
@@ -75,7 +87,7 @@ void MoveMenuSelectionByDirection(MenuEntry *entries, u32 buttons) {
             pan = 0;
         }
         QueueSoundEffectWithControls(
-            SOUND_EFFECT_MENU_NAVIGATE, 1.0f, MENU_NAVIGATION_SOUND_VOLUME, pan, 0);
+            SOUND_EFFECT_MENU_NAVIGATE, pitch, MENU_NAVIGATION_SOUND_VOLUME, pan, 0);
         selected->flags &= ~MENU_ENTRY_SELECTED;
         best->flags |= MENU_ENTRY_SELECTED;
     }

@@ -1625,6 +1625,9 @@
   "src/n64/menulocalizationload.c": {
     "LoadMenuLocalization": "0x8005d7a8"
   },
+  "src/n64/menunavigation.c": {
+    "MoveMenuSelectionByDirection": "0x8006f5e4"
+  },
   "src/n64/menuoverlay.c": {
     "DrawMenuBackgroundOverlayTexture": "0x800f1af8"
   },

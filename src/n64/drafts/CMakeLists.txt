@@ -102,7 +102,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   menuquadxy.c
   menuquadxz.c
   screenshot.c
-  menunavigation.c
   menutransitionbegin.c
   topleftwipe.c
   selectionstats.c

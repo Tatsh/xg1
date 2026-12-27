@@ -1,5 +1,5 @@
-#include "n64/drafts/menunavigation.h"
 #include "n64/menuentryinput.h"
+#include "n64/menunavigation.h"
 
 s32 UpdateMenuEntryInput(MenuEntry *entries, MenuControllerInput *input, s32 active) {
     u32 *pressedButtons = &input[g_nFrontendActiveControllerPort].pressedButtons;
