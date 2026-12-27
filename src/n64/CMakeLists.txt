@@ -123,6 +123,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
                               PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(musicplayback.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racerimpact.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(radialflash.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
   set_source_files_properties(pathselect.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(proceduralquadload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(monitorcommands.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
@@ -313,6 +314,7 @@ xg1_add_sn64_sources(xg1_n64
   impactdamage.c
   racerimpact.c
   racerimpactsound.c
+  radialflash.c
   weaponsound.c
   scorerecord.c
   racehud.c

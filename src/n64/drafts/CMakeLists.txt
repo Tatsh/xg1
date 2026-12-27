@@ -3,7 +3,6 @@ target_link_libraries(xg1_n64_drafts PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_drafts)
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set_source_files_properties(radialflash.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(areaexplosion.c PROPERTIES COMPILE_OPTIONS "-fno-cse-follow-jumps")
   set_source_files_properties(playlistrender.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(scenebillboardload.c PROPERTIES
@@ -206,7 +205,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   racerai.c
   racerphysics.c
   racerreset.c
-  radialflash.c
   racecountdown.c
   raceviewport.c
   raceconfiguration.c
