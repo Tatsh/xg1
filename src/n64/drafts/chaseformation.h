@@ -2,8 +2,8 @@
 #define XG1_CHASEFORMATION_DRAFT_H
 
 #include "n64/chaseformationinit.h"
-#include "n64/drafts/trackpickupspawn.h"
 #include "n64/racerdetach.h"
+#include "n64/trackpickupspawn.h"
 #include "racerai.h"
 #include "scene.h"
 

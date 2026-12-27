@@ -677,6 +677,12 @@
       "size": 4
     }
   },
+  "src/n64/trackpickupspawn.c": {
+    ".rdata": {
+      "address": "0x8009b9d0",
+      "size": 16
+    }
+  },
   "src/n64/transitionpattern.c": {
     ".rdata": {
       "address": "0x8009df38",

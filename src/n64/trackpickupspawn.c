@@ -1,31 +1,34 @@
-#include "n64/drafts/trackpickupspawn.h"
+#include "n64/trackpickupspawn.h"
 
 s32 SpawnReusableTrackPickupOnSegment(TrackPathProbeCandidate *path,
                                       f32 sideOffset,
                                       const u16 *variants,
                                       s32 index) {
-    u16 *variantsData = (u16 *)variants;
+    u16 *variantsData;
     ReusableTrackPickupPoolPrefix *pool = g_pReusableTrackPickupPool;
     TrackPickupCandidate *object;
     f32 normal[3];
     f32 *lateral;
     s32 slot;
+    f32 scale;
 
-    variantsData += index;
-    for (slot = 0; slot < PICKUP_LOAD_REUSABLE_SLOTS; slot++) {
+    slot = 0;
+    variantsData = (u16 *)(index * sizeof(*variants) + (u32)variants);
+    for (; slot < PICKUP_LOAD_REUSABLE_SLOTS; slot++) {
         object = pool->slots[slot];
         if (object->phase == TRACK_PICKUP_DORMANT) {
-            sideOffset = -sideOffset;
-            if (sideOffset > 0.0) {
-                sideOffset = path->sideWidths[1] * sideOffset;
+            scale = -sideOffset;
+            if (scale > 0.0) {
+                sideOffset = path->sideWidths[1] * scale;
                 if (path->sideWidths[1] - sideOffset < PICKUP_LOAD_ORIENTATION_OFFSET) {
                     sideOffset = path->sideWidths[1] - PICKUP_LOAD_ORIENTATION_OFFSET;
                 }
             } else {
-                sideOffset = path->sideWidths[0] * sideOffset;
+                sideOffset = path->sideWidths[0] * scale;
                 /* The original comparison uses the opposite side's width. */
                 if (path->sideWidths[1] - sideOffset > PICKUP_SPAWN_NEGATIVE_CLEARANCE) {
-                    sideOffset = -(f32)(path->sideWidths[0] - PICKUP_LOAD_ORIENTATION_OFFSET);
+                    sideOffset = path->sideWidths[0] - PICKUP_LOAD_ORIENTATION_OFFSET;
+                    sideOffset = -sideOffset;
                 }
             }
             lateral = path->sampleLateralDirections[path->activeSample];
@@ -48,10 +51,10 @@ s32 SpawnReusableTrackPickupOnSegment(TrackPathProbeCandidate *path,
                 object->position[1] + object->upVector[1] * PICKUP_LOAD_ORIENTATION_OFFSET;
             object->orientationTarget[2] =
                 object->position[2] + object->upVector[2] * PICKUP_LOAD_ORIENTATION_OFFSET;
+            object->localVariants[0] = *variantsData;
             object->variantIndex = PICKUP_LOAD_BEFORE_FIRST_VARIANT;
             object->phase = TRACK_PICKUP_WAITING;
             object->remainingFrames = PICKUP_LOAD_DEFAULT_DELAY;
-            object->localVariants[0] = *variantsData;
             return 1;
         }
     }
