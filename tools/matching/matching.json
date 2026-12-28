@@ -1546,6 +1546,9 @@
   "src/n64/lzss.c": {
     "DecompressLzssRomStream": "0x80058594"
   },
+  "src/n64/lzssdecode.c": {
+    "DecodeLzssStream": "0x80056fac"
+  },
   "src/n64/lzssresourceload.c": {
     "LoadLzssResourceIntoHeap": "0x8004d484"
   },

@@ -1,11 +1,19 @@
-#include "n64/drafts/lzssdecode.h"
+#include "n64/lzssdecode.h"
 
 #include "n64/lzss.h"
+
+static __inline__ s16 NextLzssByte(ResourceStreamState *stream) {
+    if (stream->cursor >= stream->availableSize) {
+        return ReadLzssStreamByte(stream);
+    }
+    return g_abResourceStreamDmaBuffers[stream->bank][stream->cursor++];
+}
 
 void DecodeLzssStream(u32 romAddress, u8 *destination, s32 decodedSize, u32 compressedSize) {
     u8 window[LZSS_WINDOW_SIZE + LZSS_MAX_MATCH - 1];
     ResourceStreamState stream;
     OSMesg message;
+    u32 dmaAddress;
     u32 transferSize;
     s32 index;
     s32 produced;
@@ -27,11 +35,12 @@ void DecodeLzssStream(u32 romAddress, u8 *destination, s32 decodedSize, u32 comp
     stream.prefetchSize = compressedSize;
     if (compressedSize) {
         transferSize = (compressedSize + LZSS_DMA_ALIGNMENT - 1) & -LZSS_DMA_ALIGNMENT;
-        osInvalDCache(g_abResourceStreamDmaBuffers[0] + RESOURCE_STREAM_BANK_SIZE, transferSize);
+        osInvalDCache(g_abResourceStreamDmaBuffers[1 - stream.bank], transferSize);
+        dmaAddress = stream.nextRomAddress;
         osPiStartDma(&g_adResourceStreamIoMessage,
                      OS_MESG_PRI_NORMAL,
                      OS_READ,
-                     stream.nextRomAddress,
+                     dmaAddress,
                      g_abResourceStreamDmaBuffers[1 - stream.bank],
                      transferSize,
                      &g_adPiDmaCompletionQueue);
@@ -39,8 +48,13 @@ void DecodeLzssStream(u32 romAddress, u8 *destination, s32 decodedSize, u32 comp
         stream.nextRomAddress += stream.prefetchSize;
         stream.remainingSize -= stream.prefetchSize;
     }
-    for (index = LZSS_WINDOW_SIZE - LZSS_MAX_MATCH - 1; index >= 0; index--) {
-        window[index] = 0;
+    {
+        s32 historyIndex;
+
+        for (historyIndex = LZSS_WINDOW_SIZE - LZSS_MAX_MATCH - 1; historyIndex >= 0;
+             historyIndex--) {
+            window[historyIndex] = 0;
+        }
     }
     produced = 0;
     flags = 0;
@@ -48,14 +62,14 @@ void DecodeLzssStream(u32 romAddress, u8 *destination, s32 decodedSize, u32 comp
     for (;;) {
         flags >>= 1;
         if (!(flags & LZSS_FLAGS_AVAILABLE)) {
-            LZSS_READ_STREAM_BYTE(character, stream);
+            character = NextLzssByte(&stream);
             if (character == RESOURCE_STREAM_END) {
                 break;
             }
             flags = character | LZSS_FLAGS_REMAINING;
         }
         if (flags & LZSS_LITERAL_FLAG) {
-            LZSS_READ_STREAM_BYTE(character, stream);
+            character = NextLzssByte(&stream);
             if (character == RESOURCE_STREAM_END) {
                 break;
             }
@@ -66,11 +80,11 @@ void DecodeLzssStream(u32 romAddress, u8 *destination, s32 decodedSize, u32 comp
                 break;
             }
         } else {
-            LZSS_READ_STREAM_BYTE(sourcePosition, stream);
+            sourcePosition = NextLzssByte(&stream);
             if (sourcePosition == RESOURCE_STREAM_END) {
                 break;
             }
-            LZSS_READ_STREAM_BYTE(length, stream);
+            length = NextLzssByte(&stream);
             if (length == RESOURCE_STREAM_END) {
                 break;
             }
