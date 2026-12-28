@@ -1,7 +1,7 @@
-#ifndef XG1_CONTROLLERSETTINGS_DRAFT_H
-#define XG1_CONTROLLERSETTINGS_DRAFT_H
+#ifndef XG1_CONTROLLERSETTINGS_H
+#define XG1_CONTROLLERSETTINGS_H
 
-#include "selectionpanel.h"
+#include "n64/drafts/selectionpanel.h"
 
 enum {
     CONTROLS_ALTERNATE_LIST_CONTROLLERS = 2,
@@ -41,11 +41,17 @@ enum {
                         0,                                                                         \
                         0)
 
-/** @ghidraAddress USA: 0x8010d1b0 */
+/** Localised action labels in controller menu order.
+ * @ghidraAddress USA: 0x8010d1b0
+ */
 extern u32 g_adControllerSettingsTextIds[CONTROLS_ROW_COUNT];
 
 /**
- * @stub
+ * Draw the controller profile and highlight the selected binding.
+ * @param panel Vehicle selection panel with the active controller profile.
+ * @param x Horizontal centre in screen pixels before interpolation.
+ * @param y Vertical centre in screen pixels before interpolation.
+ * @param opacity Panel opacity from zero to 255.
  * @ghidraAddress USA: 0x800e607c
  */
 void DrawVehicleSelectionControllerSettings(VehicleSelectionPanel *panel,

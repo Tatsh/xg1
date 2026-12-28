@@ -7,7 +7,6 @@ void DrawVehicleSelectionControllerSettings(VehicleSelectionPanel *panel,
     Gfx **displayList;
     s32 row;
     s32 rowOffset;
-    u32 *textId;
 
     x = (x * CONTROLS_X_POSITION_WEIGHT + CONTROLS_CENTER_X) / CONTROLS_X_POSITION_DIVISOR;
     y = (y * CONTROLS_Y_POSITION_WEIGHT + CONTROLS_CENTER_Y) / CONTROLS_Y_POSITION_DIVISOR;
@@ -73,12 +72,11 @@ void DrawVehicleSelectionControllerSettings(VehicleSelectionPanel *panel,
                   x + CONTROLS_HALF_WIDTH + CONTROLS_OUTER_BEVEL_WIDTH,
                   y + CONTROLS_HALF_HEIGHT + CONTROLS_OUTER_BEVEL_WIDTH);
     BeginFontRendering(displayList);
-    rowOffset = CONTROLS_FIRST_ROW_OFFSET;
-    textId = g_adControllerSettingsTextIds;
     for (row = 0; row < CONTROLS_ROW_COUNT; ++row) {
         s32 button;
         const char *binding;
 
+        rowOffset = CONTROLS_ROW_HEIGHT * row;
         switch (row) {
         case SELECT_CONTROL_NAME:
             button = 0;
@@ -172,16 +170,16 @@ void DrawVehicleSelectionControllerSettings(VehicleSelectionPanel *panel,
                                       "mrsa",
                                       FONT_ALIGN_RIGHT,
                                       x - CONTROLS_LABEL_GAP,
-                                      y + rowOffset,
+                                      y + CONTROLS_FIRST_ROW_OFFSET + rowOffset,
                                       CONTROLS_TEXT_REGION_WIDTH,
                                       CONTROLS_TEXT_REGION_HEIGHT,
-                                      ResolveLocalizedMenuText(*textId),
+                                      ResolveLocalizedMenuText(g_adControllerSettingsTextIds[row]),
                                       ":");
             RenderFormattedStyledText(displayList,
                                       "mra",
                                       FONT_ALIGN_LEFT,
                                       x,
-                                      y + rowOffset,
+                                      y + CONTROLS_FIRST_ROW_OFFSET + rowOffset,
                                       CONTROLS_TEXT_REGION_WIDTH,
                                       CONTROLS_TEXT_REGION_HEIGHT,
                                       binding);
@@ -190,13 +188,11 @@ void DrawVehicleSelectionControllerSettings(VehicleSelectionPanel *panel,
                                       "mrs",
                                       FONT_ALIGN_CENTER,
                                       x,
-                                      y + rowOffset,
+                                      y + CONTROLS_FIRST_ROW_OFFSET + rowOffset,
                                       CONTROLS_TEXT_REGION_WIDTH,
                                       CONTROLS_TEXT_REGION_HEIGHT,
-                                      ResolveLocalizedMenuText(*textId));
+                                      ResolveLocalizedMenuText(g_adControllerSettingsTextIds[row]));
         }
-        rowOffset += CONTROLS_ROW_HEIGHT;
-        ++textId;
     }
     EndFontRendering(displayList);
     if (displayList == &g_pAlternateDisplayListCursor) {

@@ -543,6 +543,7 @@ xg1_add_sn64_sources(xg1_n64
   artworkwidget.c
   finishranking.c
   selectionpanellayout.c
+  controllersettings.c
   selectionpanelrender.c
   bracketscreeninput.c
   gameoptionsupdate.c

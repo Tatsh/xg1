@@ -413,6 +413,9 @@
   "src/n64/controllerpakthread.c": {
     "ControllerPakWorkerThreadMain": "0x800750a8"
   },
+  "src/n64/controllersettings.c": {
+    "DrawVehicleSelectionControllerSettings": "0x800e607c"
+  },
   "src/n64/countdownsprite.c": {
     "DrawAnimatedCountdownSprite": "0x800bc720"
   },

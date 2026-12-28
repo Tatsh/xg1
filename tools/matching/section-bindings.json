@@ -167,6 +167,12 @@
       "size": 8
     }
   },
+  "src/n64/controllersettings.c": {
+    ".rdata": {
+      "address": "0x8009e588",
+      "size": 188
+    }
+  },
   "src/n64/directionalquad.c": {
     ".rdata": {
       "address": "0x8009c1fc",

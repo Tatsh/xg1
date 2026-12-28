@@ -54,11 +54,6 @@
     "function": "UpdateRacerCollisionTrail",
     "rodata_address": "0x8009eaa8"
   },
-  "src/n64/drafts/controllersettings.c": {
-    "address": "0x800e607c",
-    "function": "DrawVehicleSelectionControllerSettings",
-    "rodata_address": "0x8009e588"
-  },
   "src/n64/drafts/defaultsettings.c": {
     "address": "0x800662e0",
     "function": "InitializeDefaultGameSettings",
