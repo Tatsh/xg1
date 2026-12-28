@@ -1,9 +1,9 @@
 #include "n64/combateffect.h"
 #include "n64/drafts/areaexplosionupdate.h"
-#include "n64/drafts/spinningblastupdate.h"
 #include "n64/recoveryportal.h"
 #include "n64/sound.h"
 #include "n64/spinningblast.h"
+#include "n64/spinningblastupdate.h"
 
 s32 CreateSpinningAreaBlast(f32 position[3], f32 direction[4], s32 unusedOpacity, s32 kind) {
     AreaExplosion *object;

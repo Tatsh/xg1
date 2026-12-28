@@ -1,31 +1,32 @@
-#include "n64/drafts/spinningblastupdate.h"
+#include "n64/spinningblastupdate.h"
 
 #include "n64/drafts/weaponupdate.h"
 
 void UpdateSpinningAreaBlast(AreaExplosion *object, void *previous) {
+    AreaExplosion *shell = object;
     f32 displacement[3], gravity[3], axis[3];
     f32 radius, distance, falloff, impulse, damage, damping;
     s32 i;
     RacerPhysicsStateCandidate *racer;
 
-    if (object->shellPhase >= 0) {
-        if (object->shellPhase <= AREA_UPDATE_PULSED_SHELL) {
-            object->expansionWeight += g_flSpinningBlastWeightStep;
-            if (object->expansionWeight >= g_flSpinningBlastWeightLimit) {
-                object->shellPhase = AREA_EXPLOSION_SHELL_FINISHED;
-                object->expansionWeight = g_flSpinningBlastFinalWeight;
+    if (shell->shellPhase >= 0) {
+        if (shell->shellPhase <= AREA_UPDATE_PULSED_SHELL) {
+            shell->expansionWeight += g_flSpinningBlastWeightStep;
+            if (shell->expansionWeight >= g_flSpinningBlastWeightLimit) {
+                shell->shellPhase = AREA_EXPLOSION_SHELL_FINISHED;
+                shell->expansionWeight = g_flSpinningBlastFinalWeight;
             }
-            object->expansionProgress = InterpolateFloatWith4096Weight(
-                0, g_flSpinningBlastProgressMaximum, object->expansionWeight);
-            object->radius =
-                InterpolateFloatWith4096Weight(0, object->maximumRadius, object->expansionWeight);
-            if (object->expansionWeight > g_flSpinningBlastFadeWeight) {
-                object->shellOpacity = InterpolateFloatWith4096Weight(
-                    g_flSpinningBlastOpacityBase, 0, object->expansionWeight);
+            shell->expansionProgress = InterpolateFloatWith4096Weight(
+                0, g_flSpinningBlastProgressMaximum, shell->expansionWeight);
+            shell->radius =
+                InterpolateFloatWith4096Weight(0, shell->maximumRadius, shell->expansionWeight);
+            if (shell->expansionWeight > g_flSpinningBlastFadeWeight) {
+                shell->shellOpacity = InterpolateFloatWith4096Weight(
+                    g_flSpinningBlastOpacityBase, 0, shell->expansionWeight);
             }
         }
-        if (object->shellPhase == AREA_UPDATE_INITIAL_SHELL) {
-            radius = object->maximumRadius * g_dSpinningBlastRadiusScale;
+        if (shell->shellPhase == AREA_UPDATE_INITIAL_SHELL) {
+            radius = shell->maximumRadius * g_dSpinningBlastRadiusScale;
             for (i = 0; i < g_nCollisionRacerLimit; i++) {
                 racer = &g_adRacerPhysicsStates[i];
                 displacement[0] = racer->position[0] - object->position[0];
@@ -35,10 +36,11 @@ void UpdateSpinningAreaBlast(AreaExplosion *object, void *previous) {
                                            displacement[1] * displacement[1] +
                                            displacement[2] * displacement[2]);
                 if (distance <= radius) {
-                    falloff = g_dSpinningBlastFullFalloff - distance / radius;
+                    falloff = distance / radius;
+                    falloff = g_dSpinningBlastFullFalloff - falloff;
                     impulse = falloff * g_dSpinningBlastImpulseRange + g_dSpinningBlastImpulseBase;
-                    damage = (object->maximumDamage - object->minimumDamage) * falloff +
-                             object->minimumDamage;
+                    damage = (shell->maximumDamage - shell->minimumDamage) * falloff +
+                             shell->minimumDamage;
                     gravity[0] = racer->gravity.acceleration[0];
                     gravity[1] = racer->gravity.acceleration[1];
                     gravity[2] = racer->gravity.acceleration[2];
@@ -73,10 +75,10 @@ void UpdateSpinningAreaBlast(AreaExplosion *object, void *previous) {
                     racer->inputEffectFrames = AREA_UPDATE_INPUT_EFFECT_FRAMES;
                 }
             }
-            object->shellPhase = AREA_UPDATE_PULSED_SHELL;
+            shell->shellPhase = AREA_UPDATE_PULSED_SHELL;
         }
     }
-    if (object->shellPhase == AREA_EXPLOSION_SHELL_FINISHED) {
+    if (shell->shellPhase == AREA_EXPLOSION_SHELL_FINISHED) {
         g_nCombatEffectRemovalRequested = AREA_UPDATE_REMOVE;
     }
 }

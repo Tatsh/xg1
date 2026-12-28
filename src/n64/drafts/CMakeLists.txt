@@ -42,7 +42,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     followcamera.c
     areaexplosionupdate.c
     shockwaveburst.c
-    spinningblastupdate.c
       playlistsound.c
     racerai.c
     racerphysics.c
@@ -149,7 +148,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   scaledglyph.c
   speedsiphon.c
   soundeffectupdate.c
-  spinningblastupdate.c
   menufade.c
   defaultsettings.c
   rumbleupdate.c

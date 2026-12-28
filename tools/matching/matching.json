@@ -2450,6 +2450,9 @@
   "src/n64/spinningblastcreate.c": {
     "CreateSpinningAreaBlast": "0x800b8d30"
   },
+  "src/n64/spinningblastupdate.c": {
+    "UpdateSpinningAreaBlast": "0x800b8e64"
+  },
   "src/n64/spinningeffect.c": {
     "AdvanceSpinningTrackEffect": "0x8010401c"
   },
