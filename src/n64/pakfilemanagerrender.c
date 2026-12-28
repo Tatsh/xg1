@@ -1,4 +1,4 @@
-#include "n64/drafts/pakfilemanagerrender.h"
+#include "n64/pakfilemanagerrender.h"
 
 #include "common/widestring.h"
 #include "n64/drafts/postraceresults.h"
@@ -12,32 +12,35 @@ void RenderControllerPakFileManagerScreen(void *context) {
     s32 foreignFiles = 0;
     s32 index;
     u16 portNumber[PAK_FILE_PANEL_PORT_TEXT_UNITS];
+    u16 *title;
     u16 *text;
     u32 color;
 
-    for (index = g_nPakOperationRequestStackIndex; index >= 0; index--) {
-        if (g_adControllerPakOperations[index].operation == PAK_OPERATION_FILE_MANAGER) {
-            requiredBytes = (s32)g_adControllerPakOperations[index].argument.payloadBytes;
+    for (index = g_adControllerPakOperationState.stackIndex; index >= 0; index--) {
+        if (g_adControllerPakOperationState.requests[index].operation ==
+            PAK_OPERATION_FILE_MANAGER) {
+            requiredBytes =
+                (s32)g_adControllerPakOperationState.requests[index].argument.payloadBytes;
             break;
         }
     }
     if (requiredBytes > 0) {
         for (index = 0; index < PAK_FILE_ROW_COUNT; index++) {
             if (g_adControllerPakDirectoryRuntime.rows[index].present) {
-                if (!g_adControllerPakDirectoryRuntime.rows[index].matchesSave) {
-                    foreignFiles++;
-                } else {
+                if (g_adControllerPakDirectoryRuntime.rows[index].matchesSave) {
                     reclaimableBytes =
                         (s32)((u32)reclaimableBytes +
                               g_adControllerPakDirectoryRuntime.rows[index].state.file_size);
+                } else {
+                    foreignFiles++;
                 }
             }
         }
     }
     DrawControllerPakFileManagerBackdrop(g_nPakFileManagerOpacity);
     FormatWideSignedInteger(portNumber, g_nPakFileManagerPort + 1);
-    text = SubstituteOneWideStringArgument(ResolveLocalizedMenuText(PAK_FILE_PANEL_TITLE_TEXT),
-                                           portNumber);
+    title = SubstituteOneWideStringArgument(ResolveLocalizedMenuText(PAK_FILE_PANEL_TITLE_TEXT),
+                                            portNumber);
     BeginFontRendering(&g_pGraphicsCommandWriteCursor);
     RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                               g_szPakFilePanelTitleFormat,
@@ -49,7 +52,7 @@ void RenderControllerPakFileManagerScreen(void *context) {
                               PAK_FILE_PANEL_FONT_HEIGHT,
                               PAK_FILE_PANEL_DEFAULT_COLOR,
                               g_nPakFileManagerOpacity,
-                              text);
+                              title);
     EndFontRendering(&g_pGraphicsCommandWriteCursor);
     g_dwMenuWidgetDefaultTextColorRgb = PAK_FILE_PANEL_DEFAULT_COLOR;
     g_dwMenuWidgetSecondaryTextColorRgb = PAK_FILE_PANEL_SELECTED_COLOR;

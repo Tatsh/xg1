@@ -1849,6 +1849,9 @@
   "src/n64/pakfilemanagerinit.c": {
     "InitializeControllerPakFileManagerScreen": "0x80074048"
   },
+  "src/n64/pakfilemanagerrender.c": {
+    "RenderControllerPakFileManagerScreen": "0x80074608"
+  },
   "src/n64/pakfilerow.c": {
     "HandleControllerPakFileRowEvent": "0x800748e4"
   },

@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_PAKFILEMANAGERRENDER_H
-#define XG1_N64_DRAFTS_PAKFILEMANAGERRENDER_H
+#ifndef XG1_N64_PAKFILEMANAGERRENDER_H
+#define XG1_N64_PAKFILEMANAGERRENDER_H
 
 #include "n64/drafts/pakfilemanager.h"
 #include "n64/pakfilebackdrop.h"
@@ -7,13 +7,13 @@
 
 /** File-manager title and capacity-label placement in screen pixels. */
 enum {
-    PAK_FILE_PANEL_TITLE_TEXT = 38,      /*!< Localised Controller Pak title with port argument. */
-    PAK_FILE_PANEL_FREE_TEXT = 24,       /*!< Localised Free Notes label. */
-    PAK_FILE_PANEL_REQUIRED_TEXT = 39,   /*!< Localised Wanted label. */
-    PAK_FILE_PANEL_PORT_TEXT_UNITS = 10, /*!< Temporary wide-number buffer capacity. */
-    PAK_FILE_PANEL_WIDTH = 320,          /*!< Width of the centred title region. */
-    PAK_FILE_PANEL_TITLE_Y = 32,         /*!< Title baseline region origin. */
-    PAK_FILE_PANEL_FONT_HEIGHT = 16,     /*!< Title and widget font pixel height. */
+    PAK_FILE_PANEL_TITLE_TEXT = 38,     /*!< Localised Controller Pak title with port argument. */
+    PAK_FILE_PANEL_FREE_TEXT = 24,      /*!< Localised Free Notes label. */
+    PAK_FILE_PANEL_REQUIRED_TEXT = 39,  /*!< Localised Wanted label. */
+    PAK_FILE_PANEL_PORT_TEXT_UNITS = 8, /*!< Temporary wide-number buffer for ports 1 to 4. */
+    PAK_FILE_PANEL_WIDTH = 320,         /*!< Width of the centred title region. */
+    PAK_FILE_PANEL_TITLE_Y = 32,        /*!< Title baseline region origin. */
+    PAK_FILE_PANEL_FONT_HEIGHT = 16,    /*!< Title and widget font pixel height. */
     PAK_FILE_PANEL_STATUS_FONT_HEIGHT = 5, /*!< Footer label font pixel height. */
     PAK_FILE_PANEL_STATUS_X = 256,         /*!< Right-aligned footer region origin. */
     PAK_FILE_PANEL_FREE_Y = 192,           /*!< Available-note label baseline region origin. */

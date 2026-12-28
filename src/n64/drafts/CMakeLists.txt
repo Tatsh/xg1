@@ -81,7 +81,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   heatstyle.c
   portalnormals.c
   proceduraltexture.c
-  pakfilemanagerrender.c
   scatteredtile.c
   animationcamera.c
   areaexplosion.c
