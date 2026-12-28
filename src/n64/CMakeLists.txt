@@ -102,6 +102,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
+  set_source_files_properties(projectilecreate.c PROPERTIES COMPILE_OPTIONS "-ffloat-store")
   set_source_files_properties(guidedprojectileupdate.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
   set_source_files_properties(audiosnapshot.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
@@ -644,6 +645,7 @@ xg1_add_sn64_sources(xg1_n64
   bottomrightwipe.c
   scatterwipe.c
   weaponcontrols.c
+  projectilecreate.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

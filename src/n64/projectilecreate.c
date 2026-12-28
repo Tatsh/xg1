@@ -1,4 +1,4 @@
-#include "n64/drafts/projectilecreate.h"
+#include "n64/projectilecreate.h"
 
 #include "n64/drafts/projectilerender.h"
 #include "n64/recoveryportal.h"
@@ -33,10 +33,10 @@ CreateRacerWeaponProjectile(RacerPhysicsStateCandidate *racer,
         }
     }
     object->owner = racer;
+    object->kind = racer->nWeaponCode;
     object->trailWriteIndex = 0;
     object->trailPointCount = PROJECTILE_TRAIL_POINT_CAPACITY;
     object->updateTrail = 0;
-    object->kind = racer->nWeaponCode;
     object->trailAngle = GenerateBoundedGameRandom(PROJECTILE_INITIAL_ANGLE_RANGE);
     if ((u16)GenerateBoundedGameRandom(PROJECTILE_ANGLE_TURN_CHOICES)) {
         object->trailAngleStep = PROJECTILE_INITIAL_ANGLE_STEP;

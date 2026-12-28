@@ -2008,6 +2008,9 @@
   "src/n64/project_point_guarded.c": {
     "ProjectPointWithGuardedHomogeneousDivide": "0x80055564"
   },
+  "src/n64/projectilecreate.c": {
+    "CreateRacerWeaponProjectile": "0x800c4dcc"
+  },
   "src/n64/projectileformation.c": {
     "UpdateTrackGuidedProjectileFormation": "0x800c49e0"
   },

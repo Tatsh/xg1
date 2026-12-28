@@ -401,6 +401,12 @@
       "size": 12
     }
   },
+  "src/n64/projectilecreate.c": {
+    ".rdata": {
+      "address": "0x8009cd88",
+      "size": 68
+    }
+  },
   "src/n64/projectileformation.c": {
     ".rdata": {
       "address": "0x8009cd40",

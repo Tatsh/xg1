@@ -2,7 +2,7 @@
 
 #include "common/libultra/include/gu.h"
 #include "common/vector.h"
-#include "n64/drafts/projectilecreate.h"
+#include "n64/projectilecreate.h"
 
 enum {
     SPREAD_VOLLEY_TWO_SHOT_WEAPON = PROJECTILE_STRAIGHT_FIRST,

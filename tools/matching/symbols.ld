@@ -1,5 +1,4 @@
 /* Addresses recovered from the USA ROM disassembly. */
-PROVIDE(CreateRacerWeaponProjectile = 0x800c4dcc);
 PROVIDE(g_dwPendingInterfaceStringTableSelection = 0x800961a8);
 PROVIDE(CreateSceneAnimationBoundObject = 0x800f8770);
 PROVIDE(g_adBeamEmitterFieldSetup = 0x80107850);
@@ -1494,3 +1493,18 @@ PROVIDE(g_szPakFileRowExtensionSeparator = 0x8004c778);
 PROVIDE(g_szPakFileRowPagesFormat = 0x8004c77c);
 PROVIDE(g_anVehicleEngineSoundSamples = 0x80095f18);
 PROVIDE(g_anRandomRefillWeaponChoices = 0x801078c0);
+PROVIDE(g_flProjectileInitialTrailRadius = 0x8009cd70);
+PROVIDE(g_dProjectileTrailRestartFraction = 0x8009cd78);
+PROVIDE(g_flProjectileInitialRadiusStep = 0x8009cd80);
+PROVIDE(g_flStraightProjectileTrailRadius = 0x8009cdcc);
+PROVIDE(g_dStraightProjectileRestartFraction = 0x8009cdd0);
+PROVIDE(g_flStraightProjectileRadiusStep = 0x8009cdd8);
+PROVIDE(g_dProjectileInitialSpeed = 0x8009cde0);
+PROVIDE(g_adTrackImpactProjectileTrailMaterial = 0x80109d30);
+PROVIDE(g_adHomingProjectileTrailMaterial = 0x80109da8);
+PROVIDE(g_adStraightProjectileTrailMaterial = 0x80109e20);
+PROVIDE(g_adFormationProjectileTrailMaterial = 0x80109e98);
+PROVIDE(g_adTrackImpactProjectileModel = 0x801343c0);
+PROVIDE(g_adHomingProjectileModel = 0x801349e8);
+PROVIDE(g_adStraightProjectileModel = 0x801355b0);
+PROVIDE(g_adFormationProjectileModel = 0x80134fa8);

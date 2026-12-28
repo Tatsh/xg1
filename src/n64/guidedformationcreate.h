@@ -1,7 +1,7 @@
 #ifndef XG1_N64_GUIDEDFORMATIONCREATE_H
 #define XG1_N64_GUIDEDFORMATIONCREATE_H
 
-#include "n64/drafts/projectilecreate.h"
+#include "n64/projectilecreate.h"
 #include "n64/projectileformation.h"
 
 /** Weapon formation variants and the corresponding five binary-angle entries. */

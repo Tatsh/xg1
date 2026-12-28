@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_PROJECTILECREATE_H
-#define XG1_N64_DRAFTS_PROJECTILECREATE_H
+#ifndef XG1_N64_PROJECTILECREATE_H
+#define XG1_N64_PROJECTILECREATE_H
 
 #include "n64/drafts/weaponprojectile.h"
 

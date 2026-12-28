@@ -270,6 +270,7 @@ fcntl
 fcvec
 ffast
 ffcoef
+ffloat
 fforce
 ffreestanding
 fgain
