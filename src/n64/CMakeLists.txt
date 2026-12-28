@@ -563,6 +563,7 @@ xg1_add_sn64_sources(xg1_n64
   laptimepopup.c
   tournamentresultsinit.c
   racedifficultyitem.c
+  racemodeitem.c
   fadingracestatus.c
   entrant_name_result.c
   pakdialogupdate.c

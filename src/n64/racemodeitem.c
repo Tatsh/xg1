@@ -1,22 +1,18 @@
-#include "n64/drafts/racemodeitem.h"
+#include "n64/racemodeitem.h"
 
 #define ITEM_X(position)                                                                           \
-    (((position) % RACE_MODE_ITEM_ROWS) * RACE_MODE_ITEM_ROW_X_STEP -                              \
-     ((position) / RACE_MODE_ITEM_ROWS) * RACE_MODE_ITEM_COLUMN_STEP + RACE_MODE_ITEM_BASE_X)
+    (((position) % RACE_MODE_ITEM_ROWS) * RACE_MODE_ITEM_ROW_X_STEP +                              \
+     (RACE_MODE_ITEM_BASE_X - ((position) / RACE_MODE_ITEM_ROWS) * RACE_MODE_ITEM_COLUMN_STEP))
 #define ITEM_Y(position)                                                                           \
     (((position) % RACE_MODE_ITEM_ROWS) * RACE_MODE_ITEM_ROW_Y_STEP + RACE_MODE_ITEM_BASE_Y)
+#define ITEM_ENTRY_BIT(position, mask)                                                             \
+    ((position) < RACE_MODE_ITEM_ROWS ? ((position) & (mask)) : (((position) - 1) & (mask)))
 #define ITEM_ENTRY_X(position)                                                                     \
-    ((position) < RACE_MODE_ITEM_ROWS ?                                                            \
-         (!((position) & 1) ? RACE_MODE_ITEM_ENTRY_X_LOW << RACE_MODE_ITEM_FIXED_SHIFT :           \
-                              RACE_MODE_ITEM_ENTRY_X_HIGH << RACE_MODE_ITEM_FIXED_SHIFT) :         \
-         (!(((position) - 1) & 1) ? RACE_MODE_ITEM_ENTRY_X_LOW << RACE_MODE_ITEM_FIXED_SHIFT :     \
-                                    RACE_MODE_ITEM_ENTRY_X_HIGH << RACE_MODE_ITEM_FIXED_SHIFT))
+    ((ITEM_ENTRY_BIT(position, 1) ? RACE_MODE_ITEM_ENTRY_X_HIGH : RACE_MODE_ITEM_ENTRY_X_LOW)      \
+     << RACE_MODE_ITEM_FIXED_SHIFT)
 #define ITEM_ENTRY_Y(position)                                                                     \
-    ((position) < RACE_MODE_ITEM_ROWS ?                                                            \
-         (!((position) & 2) ? RACE_MODE_ITEM_ENTRY_Y_LOW << RACE_MODE_ITEM_FIXED_SHIFT :           \
-                              RACE_MODE_ITEM_ENTRY_Y_HIGH << RACE_MODE_ITEM_FIXED_SHIFT) :         \
-         (!(((position) - 1) & 2) ? RACE_MODE_ITEM_ENTRY_Y_LOW << RACE_MODE_ITEM_FIXED_SHIFT :     \
-                                    RACE_MODE_ITEM_ENTRY_Y_HIGH << RACE_MODE_ITEM_FIXED_SHIFT))
+    ((ITEM_ENTRY_BIT(position, 2) ? RACE_MODE_ITEM_ENTRY_Y_HIGH : RACE_MODE_ITEM_ENTRY_Y_LOW)      \
+     << RACE_MODE_ITEM_FIXED_SHIFT)
 
 s32 HandleRaceModeMenuItem(MenuEntry *entries, s32 index, s32 event, u32 buttons, void *context) {
     s32 mode = entries[index].value.index;

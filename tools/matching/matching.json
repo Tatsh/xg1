@@ -2069,6 +2069,9 @@
   "src/n64/racemodeconfigtable.c": {
     "GetRaceModeConfigurationTable": "0x800660b8"
   },
+  "src/n64/racemodeitem.c": {
+    "HandleRaceModeMenuItem": "0x800df004"
+  },
   "src/n64/racemoderender.c": {
     "RenderRaceModeSelectionMenu": "0x800dda60"
   },

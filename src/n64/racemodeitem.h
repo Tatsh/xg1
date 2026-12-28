@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_RACEMODEITEM_H
-#define XG1_N64_DRAFTS_RACEMODEITEM_H
+#ifndef XG1_N64_RACEMODEITEM_H
+#define XG1_N64_RACEMODEITEM_H
 
 #include "n64/drafts/artworkpanel.h"
 #include "n64/menupanel.h"

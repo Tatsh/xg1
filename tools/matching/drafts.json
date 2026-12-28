@@ -209,11 +209,6 @@
     "function": "InitializeRaceSession",
     "rodata_address": "0x8004baf0"
   },
-  "src/n64/drafts/racemodeitem.c": {
-    "address": "0x800df004",
-    "function": "HandleRaceModeMenuItem",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/raceprogressstrip.c": {
     "address": "0x800beb40",
     "function": "DrawRaceProgressStrip",
