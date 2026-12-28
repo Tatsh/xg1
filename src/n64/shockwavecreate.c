@@ -1,9 +1,9 @@
 #include "n64/areaexplosioncreate.h"
 #include "n64/drafts/beamemitter.h"
-#include "n64/drafts/shockwaveburst.h"
-#include "n64/drafts/shockwaveupdate.h"
 #include "n64/drafts/weaponupdate.h"
 #include "n64/recoveryportal.h"
+#include "n64/shockwaveburst.h"
+#include "n64/shockwaveupdate.h"
 #include "n64/sound.h"
 
 enum {

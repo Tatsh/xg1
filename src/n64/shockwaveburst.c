@@ -1,15 +1,16 @@
-#include "n64/drafts/shockwaveburst.h"
+#include "n64/shockwaveburst.h"
 
 #include "n64/areaexplosioncreate.h"
 #include "n64/drafts/beamemitter.h"
-#include "n64/drafts/shockwaveupdate.h"
 #include "n64/drafts/weaponupdate.h"
 #include "n64/recoveryportal.h"
+#include "n64/shockwaveupdate.h"
 #include "n64/sound.h"
 
 void UpdateStaggeredShockwaveBurst(StaggeredShockwaveBurstPrefixCandidate *object, void *previous) {
     f32 displacement[3], gravity[3], axis[3];
     f32 radius, distance, falloff, impulse, damage, damping;
+    StaggeredShockwaveBurstPrefixCandidate *burst = object;
     s32 i, active;
     u32 angle;
 
@@ -59,14 +60,15 @@ void UpdateStaggeredShockwaveBurst(StaggeredShockwaveBurstPrefixCandidate *objec
     if (object->impactPending) {
         radius = object->pulseMaximumScales[0] * SHOCK_UPDATE_RADIUS_SCALE;
         for (i = 0; i < g_nCollisionRacerLimit; i++) {
-            displacement[0] = g_adRacerPhysicsStates[i].position[0] - object->position[0];
-            displacement[1] = g_adRacerPhysicsStates[i].position[1] - object->position[1];
-            displacement[2] = g_adRacerPhysicsStates[i].position[2] - object->position[2];
+            displacement[0] = g_adRacerPhysicsStates[i].position[0] - burst->position[0];
+            displacement[1] = g_adRacerPhysicsStates[i].position[1] - burst->position[1];
+            displacement[2] = g_adRacerPhysicsStates[i].position[2] - burst->position[2];
             distance = __builtin_sqrtf(displacement[0] * displacement[0] +
                                        displacement[1] * displacement[1] +
                                        displacement[2] * displacement[2]);
             if (distance <= radius) {
-                falloff = SHOCK_UPDATE_FALLOFF_FULL - distance / radius;
+                falloff = distance / radius;
+                falloff = SHOCK_UPDATE_FALLOFF_FULL - falloff;
                 impulse = falloff * SHOCK_UPDATE_IMPULSE_RANGE + SHOCK_UPDATE_IMPULSE_BASE;
                 damage = (object->maximumDamage - object->minimumDamage) * falloff +
                          object->minimumDamage;

@@ -2396,6 +2396,9 @@
   "src/n64/serialevent.c": {
     "RunSerialEventRelayThread": "0x8004ddfc"
   },
+  "src/n64/shockwaveburst.c": {
+    "UpdateStaggeredShockwaveBurst": "0x800b7f18"
+  },
   "src/n64/shockwavecreate.c": {
     "CreateStaggeredShockwaveBurst": "0x800b7d6c"
   },

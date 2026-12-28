@@ -1,8 +1,8 @@
-#ifndef XG1_N64_DRAFTS_SHOCKWAVEUPDATE_H
-#define XG1_N64_DRAFTS_SHOCKWAVEUPDATE_H
+#ifndef XG1_N64_SHOCKWAVEUPDATE_H
+#define XG1_N64_SHOCKWAVEUPDATE_H
 
 #include "n64/combateffect.h"
-#include "n64/drafts/shockwaveburst.h"
+#include "n64/shockwaveburst.h"
 
 /** Input-effect duration and shared-pool removal request written by the updater. */
 enum {

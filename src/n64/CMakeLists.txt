@@ -218,7 +218,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(tripwire.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(spinningeffectload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(spinningblastupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(shockwaverender.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(shockwaveburst.c shockwaverender.c PROPERTIES
+    COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(shotdispatch.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racerimpactframe.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(positiontargetframe.c PROPERTIES
@@ -234,7 +235,10 @@ endif()
 xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c racer_start_load.c
   scenebillboardload.c)
 
-xg1_add_sn64_sources(xg1_n64 ASSEMBLER_RELEASE 2.56 portalwaves.c screenflashdecay.c)
+xg1_add_sn64_sources(xg1_n64 ASSEMBLER_RELEASE 2.56
+  portalwaves.c
+  screenflashdecay.c
+  shockwaveburst.c)
 
 xg1_add_sn64_sources(xg1_n64
   areaexplosioncreate.c

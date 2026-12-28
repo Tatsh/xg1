@@ -353,11 +353,6 @@
     "rodata_address": "0x8009e328",
     "text_address": "0x800e2608"
   },
-  "src/n64/drafts/shockwaveburst.c": {
-    "address": "0x800b7f18",
-    "function": "UpdateStaggeredShockwaveBurst",
-    "rodata_address": "0x8009c7d4"
-  },
   "src/n64/drafts/soundeffectupdate.c": {
     "address": "0x80059898",
     "function": "UpdateSoundEffectSlots",

@@ -1,5 +1,5 @@
-#ifndef XG1_SHOCKWAVEBURST_DRAFT_H
-#define XG1_SHOCKWAVEBURST_DRAFT_H
+#ifndef XG1_SHOCKWAVEBURST_H
+#define XG1_SHOCKWAVEBURST_H
 
 #include "n64/drafts/areaexplosion.h"
 

@@ -1,5 +1,5 @@
 #include "gu.h"
-#include "n64/drafts/shockwaveburst.h"
+#include "n64/shockwaveburst.h"
 #include "random.h"
 
 void RenderStaggeredShockwaveBurst(RacerCameraState *camera,
