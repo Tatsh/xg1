@@ -2,8 +2,8 @@
 #define XG1_N64_DRAFTS_RACEMODEITEM_H
 
 #include "n64/drafts/artworkpanel.h"
-#include "n64/drafts/modeselection.h"
 #include "n64/menupanel.h"
+#include "n64/modeselection.h"
 
 /** Race-mode item events, animation coordinates, artwork dimensions, and callback results. */
 enum {

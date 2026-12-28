@@ -1,6 +1,6 @@
 #include "common/memory.h"
 #include "font.h"
-#include "n64/drafts/modeselection.h"
+#include "n64/modeselection.h"
 #include "n64/racemodeselection.h"
 #include "n64/trackselection.h"
 #include "n64/trackselectionupdate.h"

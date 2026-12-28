@@ -1,6 +1,6 @@
 #include "n64/racemoderender.h"
 
-#include "n64/drafts/modeselection.h"
+#include "n64/modeselection.h"
 #include "sceneanimation.h"
 
 enum {

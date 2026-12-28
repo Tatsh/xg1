@@ -149,11 +149,6 @@
     "function": "RenderModeCategoryPanel",
     "rodata_address": "0x8009e220"
   },
-  "src/n64/drafts/modeselection.c": {
-    "address": "0x800dd368",
-    "function": "UpdateRaceModeSelectionMenu",
-    "rodata_address": "0x8009e1ac"
-  },
   "src/n64/drafts/opponentmarkers.c": {
     "address": "0x800be51c",
     "function": "DrawOffscreenOpponentMarkers",

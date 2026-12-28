@@ -35,7 +35,7 @@ enum {
  * Index twelve selects category three; the twelve ordinary item modes use indices zero to eleven.
  * @ghidraAddress USA: 0x8010c4b4
  */
-extern const u8 g_abRaceModeCategories[MODE_CATEGORY_ITEM_MODE_COUNT];
+extern u8 g_abRaceModeCategories[MODE_CATEGORY_ITEM_MODE_COUNT];
 /** Horizontal resting centres for category values zero through three, in whole pixels.
  * @ghidraAddress USA: 0x8010c8e4
  */

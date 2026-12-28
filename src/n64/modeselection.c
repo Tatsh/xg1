@@ -1,9 +1,10 @@
-#include "modeselection.h"
+#include "n64/modeselection.h"
 
 void UpdateRaceModeSelectionMenu(MenuControllerInput *input, s32 active) {
     s32 selected;
     s32 index;
     s32 titleY;
+    MenuControllerInput *controller;
 
     if (g_nRaceModeSelectionFrame >= MODE_SELECTION_INPUT_DELAY) {
         selected = UpdateMenuEntryInput(g_adRaceModeSelectionMenuEntries, input, active);
@@ -24,7 +25,8 @@ void UpdateRaceModeSelectionMenu(MenuControllerInput *input, s32 active) {
                 RequestMenuScreenTransition(&g_sGameOptionsScreen, 0);
             } else {
                 g_nExpandedModeCategory = category;
-                if (g_abRaceModeCategories[g_sPhysicsRaceConfiguration.mode] == category) {
+                if (g_abRaceModeCategories[g_sPhysicsRaceConfiguration.mode] ==
+                    g_nExpandedModeCategory) {
                     for (index = MODE_SELECTION_FIRST_MODE_ENTRY;
                          index < MODE_SELECTION_FIRST_DIFFICULTY_ENTRY;
                          index++) {
@@ -39,7 +41,7 @@ void UpdateRaceModeSelectionMenu(MenuControllerInput *input, s32 active) {
                          index < MODE_SELECTION_FIRST_DIFFICULTY_ENTRY;
                          index++) {
                         if (g_abRaceModeCategories[g_adRaceModeSelectionMenuEntries[index]
-                                                       .value.index] == category) {
+                                                       .value.index] == g_nExpandedModeCategory) {
                             SelectMenuEntryByIndex(g_adRaceModeSelectionMenuEntries, index);
                             break;
                         }
@@ -83,7 +85,8 @@ void UpdateRaceModeSelectionMenu(MenuControllerInput *input, s32 active) {
                                         MODE_SELECTION_CLOSE_STEP,
                                         MODE_SELECTION_TRANSITION_WHITE);
             ConfigureRaceModeAndEntrants(g_sPhysicsRaceConfiguration.mode);
-        } else if (input[g_nFrontendActiveControllerPort].pressedButtons & (CONT_B | CONT_G)) {
+        } else if ((controller = input + g_nFrontendActiveControllerPort)->pressedButtons &
+                   (CONT_B | CONT_G)) {
             QueueSoundEffectWithControls(SOUND_EFFECT_MENU_ACCEPT,
                                          1.0f,
                                          MODE_SELECTION_SOUND_VOLUME,
@@ -151,12 +154,12 @@ void UpdateRaceModeSelectionMenu(MenuControllerInput *input, s32 active) {
     titleY = (g_nRaceModeTitleYFixed16 * MODE_SELECTION_TITLE_SMOOTHING_WEIGHT +
               MODE_SELECTION_TITLE_TARGET_Y) /
              MODE_SELECTION_TITLE_SMOOTHING_DIVISOR;
-    if (MODE_SELECTION_ABS(g_nRaceModeTitleYFixed16 - MODE_SELECTION_TITLE_TARGET_Y) <
-            MODE_SELECTION_TITLE_SNAP_DISTANCE ||
-        g_nRaceModeTitleYFixed16 == titleY) {
-        g_nRaceModeTitleYFixed16 = MODE_SELECTION_TITLE_TARGET_Y;
-    } else {
+    if (MODE_SELECTION_ABS(g_nRaceModeTitleYFixed16 - MODE_SELECTION_TITLE_TARGET_Y) >=
+            MODE_SELECTION_TITLE_SNAP_DISTANCE &&
+        g_nRaceModeTitleYFixed16 != titleY) {
         g_nRaceModeTitleYFixed16 = titleY;
+    } else {
+        g_nRaceModeTitleYFixed16 = MODE_SELECTION_TITLE_TARGET_Y;
     }
     UpdateStandaloneSceneAnimationPlayback();
     g_nRaceModeSelectionFrame++;

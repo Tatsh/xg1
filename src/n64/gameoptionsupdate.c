@@ -1,9 +1,9 @@
 #include "common/sceneanimation.h"
-#include "n64/drafts/modeselection.h"
 #include "n64/drafts/postraceresults.h"
 #include "n64/drafts/tournamentroster.h"
 #include "n64/gameoptions.h"
 #include "n64/libultra/include/io.h"
+#include "n64/modeselection.h"
 #include "n64/sound.h"
 #include "n64/textentry.h"
 

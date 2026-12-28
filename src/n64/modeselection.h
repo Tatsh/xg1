@@ -1,8 +1,8 @@
-#ifndef XG1_MODESELECTION_DRAFT_H
-#define XG1_MODESELECTION_DRAFT_H
+#ifndef XG1_N64_MODESELECTION_H
+#define XG1_N64_MODESELECTION_H
 
 #include "io.h"
-#include "modecategory.h"
+#include "n64/drafts/modecategory.h"
 #include "n64/modecategoryitem.h"
 #include "n64/resultsupdate.h"
 #include "racemodeselection.h"

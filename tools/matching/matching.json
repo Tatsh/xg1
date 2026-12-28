@@ -1734,6 +1734,9 @@
   "src/n64/modecategoryupdate.c": {
     "UpdateModeCategoryDecorativeSprites": "0x800dde58"
   },
+  "src/n64/modeselection.c": {
+    "UpdateRaceModeSelectionMenu": "0x800dd368"
+  },
   "src/n64/monitorcache.s": {
     "InvalidateMonitorInstructionCache": "0x800762c0",
     "WritebackInvalidateMonitorDataCache": "0x800762a4"

@@ -1,7 +1,7 @@
 #include "n64/bracketscreen.h"
-#include "n64/drafts/modeselection.h"
 #include "n64/drafts/tournamentroster.h"
 #include "n64/menubackground.h"
+#include "n64/modeselection.h"
 #include "n64/presentation.h"
 #include "n64/sound.h"
 #include "n64/tournamentbracket.h"
