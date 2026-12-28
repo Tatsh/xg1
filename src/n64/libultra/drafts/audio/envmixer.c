@@ -22,7 +22,7 @@ static s16 CalculateEnvelopeRateFixed16(f64 initial, f64 target, s32 count, u16 
     f64 mantissa, logarithm, step, power, rate;
     s32 steps = count;
     s32 exponent;
-    s32 scale = ENVMIX_ROOT_SCALE;
+    f64 scale = ENVMIX_ROOT_SCALE;
     s32 bins = ENVMIX_LOG_SCALE;
     s16 integral;
     if (count == 0) {
@@ -37,16 +37,16 @@ static s16 CalculateEnvelopeRateFixed16(f64 initial, f64 target, s32 count, u16 
         target = 1.0;
     }
     if (initial <= 0.0) {
-        initial = 1.0;
+        initial = 1.0f;
     }
     {
         f64 logarithms[ENVMIX_LOG_BINS] = {
             -0.912537, -0.752072, -0.607683, -0.476438, -0.356144, -0.245112, -0.142019, -0.045804};
         steps = (1.0 / steps) * scale;
         mantissa = ExtractDoubleMantissaExponent(target / initial, &exponent);
-        logarithm =
-            (logarithms[(s32)(mantissa * bins) - ENVMIX_LOG_BINS] + exponent) * 0.6931471805599453;
-        step = logarithm / (1.0 * scale);
+        logarithm = (logarithms[(s32)(mantissa * (f32)bins) - ENVMIX_LOG_BINS] + exponent) *
+                    0.6931471805599453;
+        step = logarithm / (1.0f * scale);
         power = 1.0 + step;
         rate = 1.0;
         for (; steps; steps >>= 1) {
@@ -66,10 +66,10 @@ static s16 CalculateEnvelopeRateFixed16(f64 initial, f64 target, s32 count, u16 
 
 static Acmd *AppendEnvelopeMixCommands(ALEnvMixer *mixer,
                                        s16 *inputOffset,
+                                       s16 *outputOffset,
                                        s32 count,
                                        s32 sampleOffset,
-                                       Acmd *commands,
-                                       s16 *outputOffset) {
+                                       Acmd *commands) {
     Acmd *next = commands;
     ALFilter *source = mixer->filter.source;
     s32 bytes;
@@ -137,40 +137,53 @@ static f32 ScaleEnvelopeGainForSamples(f32 gain, s32 count, s16 integral, u16 fr
 }
 
 Acmd *alEnvmixerPull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands) {
-    ALEnvMixer *mixer = filter;
     Acmd *next = commands;
-    ALVoiceUpdate *update;
-    s32 previousTime = sampleOffset;
+    ALEnvMixer *mixer = filter;
+    s16 inputOffset;
+    ALVoiceUpdate *startWithRamp;
+    s32 currentTime = sampleOffset;
+    ALSynth *driver;
+    s16 outputOffset;
+    ALVoiceUpdate *start;
+    ALVoiceUpdate *release;
+    s32 volume;
+    ALVoiceUpdate *control;
+    s32 previousTime;
     f32 pitch;
-    s32 samples, volume;
-    s16 inputOffset = 0;
-    s16 outputOffset = 0;
+    ALVoiceUpdate *change;
+    s32 gain;
+    s32 samples;
+
+    outputOffset = 0;
+    inputOffset = 0;
 
     while (mixer->controlList) {
-        samples = mixer->controlList->sampleTime - previousTime;
-        previousTime = mixer->controlList->sampleTime;
+        control = mixer->controlList;
+        previousTime = currentTime;
+        currentTime = control->sampleTime;
+        samples = currentTime - previousTime;
         if (samples > count) {
             break;
         }
-        switch (mixer->controlList->type) {
+        switch (control->type) {
         case AL_FILTER_START_VOICE_ALT:
-            update = mixer->controlList;
-            if (update->unityPitch) {
+            startWithRamp = mixer->controlList;
+            if (startWithRamp->unityPitch) {
                 mixer->filter.parameterHandler(mixer, AL_FILTER_SET_UNITY_PITCH, 0);
             }
             mixer->filter.parameterHandler(
-                mixer, ENVMIX_SET_WAVETABLE, update->payload.start.waveTable);
+                mixer, ENVMIX_SET_WAVETABLE, startWithRamp->payload.start.waveTable);
             mixer->filter.parameterHandler(mixer, AL_FILTER_START, 0);
             mixer->first = A_INIT;
             mixer->delta = 0;
-            mixer->segmentEnd = update->payload.start.rampSamples;
-            mixer->volume =
-                (update->payload.start.volume * update->payload.start.volume) >> ENVMIX_GAIN_BITS;
-            mixer->pan = update->payload.start.pan;
-            mixer->dryAmount = g_asAudioEqualPowerTable[update->payload.start.effectMix];
+            mixer->segmentEnd = startWithRamp->payload.start.rampSamples;
+            volume = startWithRamp->payload.start.volume * startWithRamp->payload.start.volume;
+            mixer->volume = volume >> ENVMIX_GAIN_BITS;
+            mixer->pan = startWithRamp->payload.start.pan;
+            mixer->dryAmount = g_asAudioEqualPowerTable[startWithRamp->payload.start.effectMix];
             mixer->wetAmount =
-                g_asAudioEqualPowerTable[AL_PAN_RIGHT - update->payload.start.effectMix];
-            if (update->payload.start.rampSamples) {
+                g_asAudioEqualPowerTable[AL_PAN_RIGHT - startWithRamp->payload.start.effectMix];
+            if (startWithRamp->payload.start.rampSamples) {
                 mixer->currentVolumeLeft = ENVMIX_GAIN_MINIMUM;
                 mixer->currentVolumeRight = ENVMIX_GAIN_MINIMUM;
             } else {
@@ -181,7 +194,7 @@ Acmd *alEnvmixerPull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acm
                     ENVMIX_GAIN_BITS;
             }
             if (mixer->filter.source) {
-                pitch = update->payload.start.pitch;
+                pitch = startWithRamp->payload.start.pitch;
                 mixer->filter.source->parameterHandler(
                     mixer->filter.source, AL_FILTER_SET_PITCH, *(void **)&pitch);
             }
@@ -190,7 +203,7 @@ Acmd *alEnvmixerPull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acm
         case AL_FILTER_SET_PAN:
         case AL_FILTER_SET_FXAMT:
             next = AppendEnvelopeMixCommands(
-                mixer, &inputOffset, samples, sampleOffset, next, &outputOffset);
+                mixer, &inputOffset, &outputOffset, samples, sampleOffset, next);
             if (mixer->delta >= mixer->segmentEnd) {
                 mixer->leftTarget =
                     (g_asAudioEqualPowerTable[mixer->pan] * mixer->volume) >> ENVMIX_GAIN_BITS;
@@ -216,56 +229,60 @@ Acmd *alEnvmixerPull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acm
             if (mixer->currentVolumeRight == 0) {
                 mixer->currentVolumeRight = ENVMIX_GAIN_MINIMUM;
             }
-            if (mixer->controlList->type == AL_FILTER_SET_PAN) {
-                mixer->pan = mixer->controlList->payload.pan;
+            change = mixer->controlList;
+            if (change->type == AL_FILTER_SET_PAN) {
+                mixer->pan = change->payload.pan;
             }
-            if (mixer->controlList->type == AL_FILTER_SET_VOLUME) {
+            if (change->type == AL_FILTER_SET_VOLUME) {
                 mixer->delta = 0;
-                volume = mixer->controlList->payload.volumeRamp.volume;
-                mixer->volume = (volume * volume) >> ENVMIX_GAIN_BITS;
-                mixer->segmentEnd = mixer->controlList->payload.volumeRamp.rampSamples;
+                gain = change->payload.volumeRamp.volume;
+                gain *= gain;
+                mixer->volume = gain >> ENVMIX_GAIN_BITS;
+                mixer->segmentEnd = change->payload.volumeRamp.rampSamples;
             }
-            if (mixer->controlList->type == AL_FILTER_SET_FXAMT) {
-                mixer->dryAmount = g_asAudioEqualPowerTable[mixer->controlList->payload.effectMix];
+            if (change->type == AL_FILTER_SET_FXAMT) {
+                mixer->dryAmount = g_asAudioEqualPowerTable[change->payload.effectMix];
                 mixer->wetAmount =
-                    g_asAudioEqualPowerTable[AL_PAN_RIGHT - mixer->controlList->payload.effectMix];
+                    g_asAudioEqualPowerTable[AL_PAN_RIGHT - change->payload.effectMix];
             }
             mixer->first = A_INIT;
             break;
         case AL_FILTER_START_VOICE:
-            update = mixer->controlList;
-            if (update->unityPitch) {
+            start = mixer->controlList;
+            if (start->unityPitch) {
                 mixer->filter.parameterHandler(mixer, AL_FILTER_SET_UNITY_PITCH, 0);
             }
-            mixer->filter.parameterHandler(mixer, ENVMIX_SET_WAVETABLE, update->payload.waveTable);
+            mixer->filter.parameterHandler(mixer, ENVMIX_SET_WAVETABLE, start->payload.waveTable);
             mixer->filter.parameterHandler(mixer, AL_FILTER_START, 0);
             break;
         case AL_FILTER_STOP_VOICE:
             next = AppendEnvelopeMixCommands(
-                mixer, &inputOffset, samples, sampleOffset, next, &outputOffset);
+                mixer, &inputOffset, &outputOffset, samples, sampleOffset, next);
             mixer->filter.parameterHandler(mixer, AL_FILTER_RESET, 0);
             break;
         case AL_FILTER_FREE_VOICE:
-            mixer->controlList->payload.physicalVoice->sampleOffset = 0;
-            _freePVoice(g_pAudioDriver, mixer->controlList->payload.physicalVoice);
+            driver = g_pAudioDriver;
+            release = mixer->controlList;
+            release->payload.physicalVoice->sampleOffset = 0;
+            _freePVoice(driver, release->payload.physicalVoice);
             break;
         default:
             next = AppendEnvelopeMixCommands(
-                mixer, &inputOffset, samples, sampleOffset, next, &outputOffset);
+                mixer, &inputOffset, &outputOffset, samples, sampleOffset, next);
             mixer->filter.parameterHandler(
                 mixer, mixer->controlList->type, mixer->controlList->payload.waveTable);
             break;
         }
         outputOffset += samples * sizeof(s16);
         count -= samples;
-        update = mixer->controlList;
-        mixer->controlList = update->next;
+        control = mixer->controlList;
+        mixer->controlList = control->next;
         if (!mixer->controlList) {
             mixer->controlTail = 0;
         }
-        __freeParam(update);
+        __freeParam(control);
     }
-    next = AppendEnvelopeMixCommands(mixer, &inputOffset, count, sampleOffset, next, &outputOffset);
+    next = AppendEnvelopeMixCommands(mixer, &inputOffset, &outputOffset, count, sampleOffset, next);
     if (mixer->delta > mixer->segmentEnd) {
         mixer->delta = mixer->segmentEnd;
     }
