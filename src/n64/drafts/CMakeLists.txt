@@ -88,7 +88,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   fontlookup.c
   portalnormals.c
   proceduraltexture.c
-  areaexplosioncreate.c
   pakfilemanagerrender.c
   scatteredtile.c
   animationcamera.c

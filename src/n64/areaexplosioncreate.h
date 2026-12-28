@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_AREAEXPLOSIONCREATE_H
-#define XG1_N64_DRAFTS_AREAEXPLOSIONCREATE_H
+#ifndef XG1_N64_AREAEXPLOSIONCREATE_H
+#define XG1_N64_AREAEXPLOSIONCREATE_H
 
 #include "gbi.h"
 
@@ -56,7 +56,7 @@ extern Gfx g_adAreaExplosionBeamMaterial[15];
 /** Ten fixed XYZ launch directions, multiplied by radius-dependent debris speed.
  * @ghidraAddress USA: 0x80108ed8
  */
-extern const f32 g_adAreaExplosionDebrisLaunchDirections[10][3];
+extern f32 g_adAreaExplosionDebrisLaunchDirections[10][3];
 /** Ten debris display-list pointers, cycling through three verified meshes.
  * @ghidraAddress USA: 0x80108fc8
  */

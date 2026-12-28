@@ -256,6 +256,9 @@
   "src/n64/appendwidetext.c": {
     "AppendWideTextToLayout": "0x800642a4"
   },
+  "src/n64/areaexplosioncreate.c": {
+    "CreateAreaExplosionWithDebris": "0x800b6a90"
+  },
   "src/n64/articulatedmounts.c": {
     "UpdateArticulatedWeaponMounts": "0x800d1474"
   },

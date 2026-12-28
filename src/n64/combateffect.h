@@ -2,7 +2,7 @@
 #define XG1_COMBATEFFECT_H
 
 #include "camera.h"
-#include "n64/drafts/areaexplosioncreate.h"
+#include "n64/areaexplosioncreate.h"
 #include "ultratypes.h"
 
 /** Request code consumed after an active combat-effect update. */

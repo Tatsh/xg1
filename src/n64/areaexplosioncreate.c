@@ -1,4 +1,4 @@
-#include "n64/drafts/areaexplosioncreate.h"
+#include "n64/areaexplosioncreate.h"
 
 #include "common/libultra/include/memory.h"
 #include "common/random.h"
@@ -8,25 +8,28 @@
 #include "n64/sound.h"
 
 s32 CreateAreaExplosionWithDebris(f32 position[3], f32 direction[4], s32 excludedMask, s32 kind) {
-    AreaExplosion *object = AllocateCombatEffectSlot(AREA_CREATE_POOL_KIND);
-    f32 scale, speed;
+    AreaExplosion *slot = AllocateCombatEffectSlot(AREA_CREATE_POOL_KIND);
+    AreaExplosion *object;
+    f32 scale;
+    f32 speed;
     s32 i;
 
-    if (!object) {
+    if (!slot) {
         return 0;
     }
-    object->update = UpdateAreaExplosionWithDebris;
-    object->render = RenderAreaExplosionWithDebris;
-    object->renderFlags = AREA_CREATE_RENDER_FLAGS;
-    object->position[0] = position[0];
-    object->position[1] = position[1];
-    object->position[2] = position[2];
+    slot->update = UpdateAreaExplosionWithDebris;
+    slot->render = RenderAreaExplosionWithDebris;
+    slot->renderFlags = AREA_CREATE_RENDER_FLAGS;
+    slot->position[0] = position[0];
+    slot->position[1] = position[1];
+    slot->position[2] = position[2];
+    object = slot;
     object->debrisAcceleration[0] = direction[1];
     object->debrisAcceleration[1] = direction[2];
     object->debrisAcceleration[2] = direction[3];
+    object->radius = AREA_EXPLOSION_INITIAL_RADIUS;
     object->shellPhase = AREA_UPDATE_INITIAL_SHELL;
     object->shellOpacity = AREA_EXPLOSION_ALPHA_MAX;
-    object->radius = AREA_EXPLOSION_INITIAL_RADIUS;
     switch (kind) {
     case AREA_CREATE_BEAM_KIND:
     case PROJECTILE_HOMING_FIRST:
@@ -117,7 +120,7 @@ s32 CreateAreaExplosionWithDebris(f32 position[3], f32 direction[4], s32 exclude
         object->debrisVelocities[i][0] = g_adAreaExplosionDebrisLaunchDirections[i][0] * speed;
         object->debrisVelocities[i][1] = g_adAreaExplosionDebrisLaunchDirections[i][1] * speed;
         object->debrisVelocities[i][2] = g_adAreaExplosionDebrisLaunchDirections[i][2] * speed;
-        memcpy(object->debrisPositions[i], object->position, sizeof(object->position));
+        memcpy(object->debrisPositions[i], slot->position, sizeof(slot->position));
         object->debrisAngles[i][0] = 0;
         object->debrisAngles[i][1] = 0;
         object->debrisAngles[i][2] = 0;
