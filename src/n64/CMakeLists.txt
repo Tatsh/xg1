@@ -636,6 +636,7 @@ xg1_add_sn64_sources(xg1_n64
   trackpickupspawn.c
   trackportalload.c
   menutransitionbegin.c
+  bottomrightwipe.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS
