@@ -348,11 +348,6 @@
     "function": "UpdateRacerWeaponController",
     "rodata_address": "0x8009cecc"
   },
-  "src/n64/drafts/wideracehud.c": {
-    "address": "0x800c06e4",
-    "function": "RenderWideSplitRaceHud",
-    "rodata_address": "0x8009caf8"
-  },
   "src/n64/libultra/drafts/audio/adpcm.c": {
     "functions": {
       "AppendAdpcmDecodeCommands": "0x80086400",

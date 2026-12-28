@@ -151,6 +151,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
   set_source_files_properties(spatialsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(continuoussound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(wideracehud.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(windcallback.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(objectenginesound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(speedometer.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -452,6 +453,7 @@ xg1_add_sn64_sources(xg1_n64
   orientedquad.c
   triangleparticles.c
   spatialsound.c
+  wideracehud.c
   windcallback.c
   spatialsoundplay.c
   heattextureprepare.c

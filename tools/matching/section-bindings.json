@@ -880,5 +880,11 @@
       "address": "0x8009c8d8",
       "size": 24
     }
+  },
+  "src/n64/wideracehud.c": {
+    ".rdata": {
+      "address": "0x8009caf8",
+      "size": 56
+    }
   }
 }

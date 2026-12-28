@@ -2813,6 +2813,9 @@
   "src/n64/weapontrackedsound.c": {
     "HandleTrackedSourceSpatialSound": "0x8005a8e8"
   },
+  "src/n64/wideracehud.c": {
+    "RenderWideSplitRaceHud": "0x800c06e4"
+  },
   "src/n64/windcallback.c": {
     "HandleRacerWindSound": "0x8005aff8"
   },

@@ -6,7 +6,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(driversaveread.c PROPERTIES COMPILE_OPTIONS "-fno-cse-follow-jumps")
   set_source_files_properties(selectionpanel.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(
-    wideracehud.c
     tallracehud.c
     lzhufdecode.c
     lzhufbyte.c
@@ -60,7 +59,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(textentryupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(textracehud.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-expensive-optimizations;-fno-cse-follow-jumps")
   set_source_files_properties(trackpickupload.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
-  set_source_files_properties(wideracehud.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
 endif()
 
 xg1_add_sn64_sources(xg1_n64_drafts selectionpanel.c FUNCTIONS
@@ -133,5 +131,4 @@ xg1_add_sn64_sources(xg1_n64_drafts
   weaponrender.c
   weaponupdate.c
   wavingpanelmesh.c
-  weaponprojectile.c
-  wideracehud.c)
+  weaponprojectile.c)

@@ -1,7 +1,7 @@
-#ifndef XG1_WIDERACEHUD_DRAFT_H
-#define XG1_WIDERACEHUD_DRAFT_H
+#ifndef XG1_WIDERACEHUD_H
+#define XG1_WIDERACEHUD_H
 
-#include "fullracehud.h"
+#include "n64/drafts/fullracehud.h"
 
 enum {
     WIDE_HUD_WEAPON_X = 272,

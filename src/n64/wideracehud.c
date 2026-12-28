@@ -6,6 +6,13 @@ void RenderWideSplitRaceHud(RacerPhysicsStateCandidate *racer,
                             f32 scale,
                             s32 yOffset) {
     s32 shakeX, shakeY;
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+    register Gfx **fontCursor __asm__("$4");
+#else
+    Gfx **fontCursor;
+#endif
+    Gfx **cursor;
+    Mtx *projection;
     u16 normalization;
 
     if (g_sPhysicsRaceConfiguration.mode == TEXT_HUD_SUPPRESSED_MODE) {
@@ -32,8 +39,10 @@ void RenderWideSplitRaceHud(RacerPhysicsStateCandidate *racer,
     } else {
         shakeX = shakeY = 0;
     }
-    gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adTextRaceHudRenderState);
-    guPerspective((u32 *)&g_adWideHudProjectionMatrix,
+    cursor = &g_pGraphicsCommandWriteCursor;
+    gSPDisplayList((*cursor)++, g_adTextRaceHudRenderState);
+    projection = &g_adWideHudProjectionMatrix;
+    guPerspective((u32 *)projection,
                   &normalization,
                   FULL_HUD_FIELD_OF_VIEW,
                   FULL_HUD_ASPECT_RATIO,
@@ -44,9 +53,7 @@ void RenderWideSplitRaceHud(RacerPhysicsStateCandidate *racer,
             FULL_HUD_WORLD_SCALE,
             FULL_HUD_WORLD_SCALE,
             FULL_HUD_WORLD_SCALE);
-    gSPMatrix(g_pGraphicsCommandWriteCursor++,
-              &g_adWideHudProjectionMatrix,
-              G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPMatrix((*cursor)++, projection, G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
     if (!g_nFinishDetectionDisabled) {
         s32 x, y;
         x = shakeX + FULL_HUD_PICKUP_X;
@@ -206,21 +213,26 @@ void RenderWideSplitRaceHud(RacerPhysicsStateCandidate *racer,
         y += shakeY;
         y += WIDE_HUD_RECORD_Y;
         if (racer->recordNotificationFrames) {
-            BeginFontRendering(&g_pGraphicsCommandWriteCursor);
+            s32 opacity;
+
+            fontCursor = &g_pGraphicsCommandWriteCursor;
+            BeginFontRendering(fontCursor);
             SetFontBatchingEnabled(0);
-            RenderFormattedStyledText(
-                &g_pGraphicsCommandWriteCursor,
-                g_szHudRecordTextFormat,
-                FONT_ALIGN_CENTER,
-                FULL_HUD_FONT_HEIGHT,
-                TEXT_HUD_POSITION_COLOR,
-                (s32)(racer->recordNotificationFrames * TEXT_HUD_RECORD_FADE_SCALE),
-                x - TEXT_HUD_RECORD_X_OFFSET,
-                y,
-                TEXT_HUD_RECORD_REGION_SIZE,
-                TEXT_HUD_RECORD_REGION_SIZE,
-                g_awHudLapRecordText);
-            EndFontRendering(&g_pGraphicsCommandWriteCursor);
+            opacity = (s32)(racer->recordNotificationFrames * TEXT_HUD_RECORD_FADE_SCALE);
+            fontCursor = &g_pGraphicsCommandWriteCursor;
+            RenderFormattedStyledText(fontCursor,
+                                      g_szHudRecordTextFormat,
+                                      FONT_ALIGN_CENTER,
+                                      FULL_HUD_FONT_HEIGHT,
+                                      TEXT_HUD_POSITION_COLOR,
+                                      opacity,
+                                      x - TEXT_HUD_RECORD_X_OFFSET,
+                                      y,
+                                      TEXT_HUD_RECORD_REGION_SIZE,
+                                      TEXT_HUD_RECORD_REGION_SIZE,
+                                      g_awHudLapRecordText);
+            fontCursor = &g_pGraphicsCommandWriteCursor;
+            EndFontRendering(fontCursor);
             racer->recordNotificationFrames = (u32)racer->recordNotificationFrames - 1U;
         }
         {
