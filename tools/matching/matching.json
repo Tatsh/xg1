@@ -2096,6 +2096,9 @@
   "src/n64/racehud.c": {
     "RenderRaceHudForViewportLayout": "0x8006dc64"
   },
+  "src/n64/raceinit.c": {
+    "InitializeRaceSession": "0x80051c28"
+  },
   "src/n64/raceinterface.c": {
     "PrepareRaceInterfaceTextAndCheats": "0x8005bdd0"
   },

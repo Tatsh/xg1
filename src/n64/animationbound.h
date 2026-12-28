@@ -2,7 +2,7 @@
 #define XG1_N64_ANIMATIONBOUND_H
 
 #include "common/drafts/animationorientation.h"
-#include "n64/drafts/raceinit.h"
+#include "n64/raceinit.h"
 #include "n64/sceneemitterload.h"
 
 /** Animation kinds with detached scene objects and their initialisation parameters. */

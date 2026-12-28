@@ -1,5 +1,5 @@
 #include "n64/continuoussound.h"
-#include "n64/drafts/raceinit.h"
+#include "n64/raceinit.h"
 
 void InitializeRacerContinuousSoundSlots(void) {
     s32 racer;

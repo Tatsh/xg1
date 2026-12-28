@@ -226,6 +226,8 @@ extern u32 g_dwRacerInputOptions;
 typedef struct {
     s32 mode;
     s32 recordTrackIndex;
+    u8 unrecovered08[0x14];
+    struct ResultsDriverProfilePrefixCandidate *entrantProfiles[8];
 } RacerRaceConfigurationCandidate;
 
 /** @ghidraAddress USA: 0x801771b8 */

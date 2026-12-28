@@ -2,7 +2,7 @@
 #define XG1_N64_PROCEDURALQUADLOAD_H
 
 #include "n64/directionalquad.h"
-#include "n64/drafts/raceinit.h"
+#include "n64/raceinit.h"
 
 /** One four-byte heat source contributing to the bottom intensity row. */
 typedef struct {

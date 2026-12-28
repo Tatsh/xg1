@@ -1,13 +1,13 @@
-#ifndef XG1_RACEINIT_DRAFT_H
-#define XG1_RACEINIT_DRAFT_H
+#ifndef XG1_RACEINIT_H
+#define XG1_RACEINIT_H
 
-#include "chaseformation.h"
-#include "gamescheduler.h"
 #include "lensflare.h"
 #include "memfill.h"
+#include "n64/drafts/chaseformation.h"
+#include "n64/drafts/gamescheduler.h"
+#include "n64/drafts/raceconfiguration.h"
+#include "n64/drafts/raceprogressstrip.h"
 #include "n64/indexedobjectcache.h"
-#include "raceconfiguration.h"
-#include "raceprogressstrip.h"
 #include "scorepickup.h"
 
 enum {
@@ -105,11 +105,11 @@ extern RaceSessionDifficultyParametersCandidate g_adRaceDifficultyParameters[];
 /** @ghidraAddress USA: 0x8004bae4 */
 extern const RaceMarkerExtentCandidate g_adRaceMarkerExtents[1];
 /** @ghidraAddress USA: 0x80095ad8 */
-extern const u8 g_abRaceMarkerRed[];
+extern u8 g_abRaceMarkerRed[];
 /** @ghidraAddress USA: 0x80095ae0 */
-extern const u8 g_abRaceMarkerGreen[];
+extern u8 g_abRaceMarkerGreen[];
 /** @ghidraAddress USA: 0x80095ae8 */
-extern const u8 g_abRaceMarkerBlue[];
+extern u8 g_abRaceMarkerBlue[];
 
 /** Allocate a scene-list sentinel and dispatch the supplied tagged object stream.
  * Allocation failure clears the root pointer without resetting the frame counter.

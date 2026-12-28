@@ -1,7 +1,7 @@
 #ifndef XG1_N64_SWAYPROPCREATE_H
 #define XG1_N64_SWAYPROPCREATE_H
 
-#include "n64/drafts/raceinit.h"
+#include "n64/raceinit.h"
 
 /** Placement stride, signed player-count cutoffs, and initial RSP lighting colours. */
 enum {

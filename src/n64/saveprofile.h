@@ -4,7 +4,7 @@
 #include "n64/drafts/racerphysics.h"
 #include "trackrecords.h"
 
-typedef struct {
+typedef struct ResultsDriverProfilePrefixCandidate {
     s32 points;
     s32 controllerIndex;
     s32 vehicleIndex;

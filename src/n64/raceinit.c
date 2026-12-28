@@ -1,4 +1,4 @@
-#include "raceinit.h"
+#include "n64/raceinit.h"
 
 #include "n64/scheduledanimationload.h"
 
@@ -71,7 +71,8 @@ void InitializeRaceSession(void) {
     LoadLevelResources(g_nLoadedRaceTrackIndex);
     for (index = 0; index < g_nRaceLocalPlayerCount; index++) {
         g_adRacerInputMappings[index] =
-            ((DriverSaveProfileCandidate *)g_adActiveRaceEntrantProfiles[index])->bindings.actions;
+            ((DriverSaveProfileCandidate *)g_sPhysicsRaceConfiguration.entrantProfiles[index])
+                ->bindings.actions;
     }
     for (index = RACER_MODEL_ASSET_COUNT - 1; index >= 0; index--) {
         g_adRaceSessionModelCache[index] = 0;
@@ -81,18 +82,18 @@ void InitializeRaceSession(void) {
            (index < RACE_SESSION_CHASE_RACER_CAPACITY && g_nChaseFormationEnabled)) {
         if (index < g_nRaceLocalPlayerCount ||
             g_sPhysicsRaceConfiguration.mode == RACE_CONFIGURATION_ATTRACT) {
-            parameters = g_adActiveRaceEntrantProfiles[index]->vehicleIndex;
+            parameters = g_sPhysicsRaceConfiguration.entrantProfiles[index]->vehicleIndex;
             if (g_sPhysicsRaceConfiguration.mode == RACE_CONFIGURATION_ATTRACT) {
                 g_adRacerPhysicsStates[index].controlMode = RACER_CONTROL_AI;
             } else {
                 g_adRacerPhysicsStates[index].controlMode = RACER_CONTROL_HUMAN;
             }
         } else if (!g_nChaseFormationEnabled) {
-            parameters = g_adActiveRaceEntrantProfiles[index]->vehicleIndex +
+            parameters = g_sPhysicsRaceConfiguration.entrantProfiles[index]->vehicleIndex +
                          RACE_SESSION_AI_PARAMETER_OFFSET;
-            g_adRacerPhysicsStates[index].controlMode = RACER_CONTROL_AI;
             g_adRacerPhysicsStates[index].boostStrength =
                 g_adRaceAiBoostStrengths[index - g_nRaceLocalPlayerCount];
+            g_adRacerPhysicsStates[index].controlMode = RACER_CONTROL_AI;
         } else {
             parameters = RACE_SESSION_CHASE_PARAMETER_INDEX;
             g_adRacerPhysicsStates[index].controlMode = RACER_CONTROL_TRACK_MOTION;
@@ -106,8 +107,8 @@ void InitializeRaceSession(void) {
                                              (RacerState *)&g_adRacerPhysicsStates[index]);
             *cachedModel = g_adRacerPhysicsStates[index].pModelRoot;
         }
-        g_adRacerPhysicsStates[index].effectsInitialized = 0;
         g_adRacerPhysicsStates[index].vehicleParameters = g_adRaceVehicleParameters[parameters];
+        g_adRacerPhysicsStates[index].effectsInitialized = 0;
         index++;
     }
     for (; index < RACE_SESSION_RACER_CAPACITY; index++) {
@@ -131,10 +132,10 @@ void InitializeRaceSession(void) {
     g_nRaceCountdownStartTick = g_nSchedulerRetraceCounter;
     g_nRacerMovementMode = 0;
     g_nRaceCountdownStartTick = 0;
-    if (g_sPhysicsRaceConfiguration.mode == RACE_CONFIGURATION_ATTRACT) {
-        g_nSimulationTick = RACE_WORKER_MOVEMENT_START_TICK + 1;
-    } else {
+    if (g_sPhysicsRaceConfiguration.mode != RACE_CONFIGURATION_ATTRACT) {
         g_nSimulationTick = 0;
+    } else {
+        g_nSimulationTick = RACE_WORKER_MOVEMENT_START_TICK + 1;
     }
     g_nUnrecoveredRaceSessionState = 0;
     g_nRacePaused = 0;

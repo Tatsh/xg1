@@ -1,7 +1,7 @@
 #include "n64/racerimpactframe.h"
 
 #include "common/vector.h"
-#include "n64/drafts/raceinit.h"
+#include "n64/raceinit.h"
 
 enum {
     RACER_IMPACT_RUMBLE_FRAMES = 32,

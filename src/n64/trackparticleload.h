@@ -1,7 +1,7 @@
 #ifndef XG1_N64_TRACKPARTICLELOAD_H
 #define XG1_N64_TRACKPARTICLELOAD_H
 
-#include "n64/drafts/raceinit.h"
+#include "n64/raceinit.h"
 #include "n64/spriteparticleupdate.h"
 
 /**

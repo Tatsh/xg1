@@ -1,7 +1,7 @@
 #include "n64/vehicleselectioninit.h"
 
 #include "common/memory.h"
-#include "n64/drafts/raceinit.h"
+#include "n64/raceinit.h"
 #include "n64/racestage.h"
 #include "n64/selectionpanelrender.h"
 #include "n64/vehicleselectionupdate.h"

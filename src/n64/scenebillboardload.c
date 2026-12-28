@@ -1,4 +1,4 @@
-#include "n64/drafts/raceinit.h"
+#include "n64/raceinit.h"
 #include "n64/sceneallocation.h"
 #include "n64/scenebillboard.h"
 #include "n64/scenehooks.h"
