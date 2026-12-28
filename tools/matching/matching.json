@@ -1659,6 +1659,9 @@
   "src/n64/menufactoryrequest.c": {
     "TransitionUsingFrontendScreenFactory": "0x8005f924"
   },
+  "src/n64/menufade.c": {
+    "UpdateMenuScreenFadeTransition": "0x8005f154"
+  },
   "src/n64/menuhooks.c": {
     "SkipFrontendStartupCleanup": "0x80060e98",
     "SkipMenuFadeTransitionHook": "0x8005f14c",

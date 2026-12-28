@@ -1,10 +1,14 @@
 #include "n64/drafts/menufade.h"
 #include "n64/menuworker.h"
 
-/* The original inlines this lookup into both routines below; it has no routine of its own. */
 static __inline__ s32 GetCurrentOrFirstMenuScreenIndex(void) {
-    return g_nExecutingFrontendScreenLayerIndex < 0 ? 0 : g_nExecutingFrontendScreenLayerIndex;
+    s32 current = g_nExecutingFrontendScreenLayerIndex;
+
+    return current < 0 ? 0 : current;
 }
+
+#ifndef XG1_MENU_SCREEN_LOOKUP_DEFINITION
+#define XG1_MENU_SCREEN_LOOKUP_DEFINITION
 
 void InsertMenuScreen(MenuScreenDescriptor *descriptor, s32 index, u32 flags) {
     s32 insertion;
@@ -47,24 +51,30 @@ void InsertMenuScreen(MenuScreenDescriptor *descriptor, s32 index, u32 flags) {
     }
 }
 
-MenuScreenDescriptor *GetMenuScreenAtIndex(s32 index, u32 *flags) {
-    s32 current;
+#endif
+
+XG1_MENU_SCREEN_LOOKUP_DEFINITION MenuScreenDescriptor *GetMenuScreenAtIndex(s32 index,
+                                                                             u32 *flags) {
+    s32 selected;
 
     if (index == MENU_SCREEN_LOOKUP_FIRST) {
-        index = 0;
+        selected = 0;
     } else if (index == MENU_SCREEN_LOOKUP_CURRENT_OR_FIRST) {
-        index = GetCurrentOrFirstMenuScreenIndex();
+        selected = GetCurrentOrFirstMenuScreenIndex();
     } else if (index == MENU_SCREEN_LOOKUP_AFTER_CURRENT_OR_END) {
-        current = g_nExecutingFrontendScreenLayerIndex;
-        index = current < 0 ? g_nMenuScreenCount : current + 1;
+        selected = g_nExecutingFrontendScreenLayerIndex < 0 ?
+                       g_nMenuScreenCount :
+                       g_nExecutingFrontendScreenLayerIndex + 1;
     } else if (index == MENU_SCREEN_LOOKUP_END) {
-        index = g_nMenuScreenCount;
+        selected = g_nMenuScreenCount;
+    } else {
+        selected = index;
     }
-    if (index < 0 && (u32)index >= (u32)g_nMenuScreenCount) {
+    if (selected < 0 && (u32)selected >= (u32)g_nMenuScreenCount) {
         return 0;
     }
     if (flags) {
-        *flags = g_adFrontendScreenLayers[index].flags;
+        *flags = g_adFrontendScreenLayers[selected].flags;
     }
-    return g_adFrontendScreenLayers[index].descriptor;
+    return g_adFrontendScreenLayers[selected].descriptor;
 }

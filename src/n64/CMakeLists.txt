@@ -482,6 +482,7 @@ xg1_add_sn64_sources(xg1_n64
   chaseformationinit.c
   chaseformationdetach.c
   litparticleupdate.c
+  menufade.c
   menuworker.c
   splitscreen.c
   recoveryportal.c

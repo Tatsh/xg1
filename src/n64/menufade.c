@@ -13,35 +13,20 @@
 #include "n64/menuscreenclose.c"
 #undef XG1_MENU_SCREEN_CLOSE_DEFINITION
 
+#define XG1_MENU_SCREEN_LOOKUP_DEFINITION extern __inline__
+#include "n64/menuscreenindex.c"
+#undef XG1_MENU_SCREEN_LOOKUP_DEFINITION
+
 void UpdateMenuScreenFadeTransition(void *context) {
-    s32 index, selected, executing, currentOrFirst;
-    u32 screenCount;
+    s32 index;
     MenuScreenDescriptor *screen;
 
     switch ((u32)g_nFrontendTransitionPhase) {
     case MENU_FADE_OUT:
         g_nFrontendTransitionOpacity += g_nFrontendTransitionOpeningStep;
         if (g_nFrontendTransitionOpacity >= MENU_FADE_OPAQUE || !g_nFrontendTransitionOpeningStep) {
-            screenCount = g_nMenuScreenCount;
-            executing = g_nExecutingFrontendScreenLayerIndex;
-            currentOrFirst = executing >= 0 ? executing : 0;
             for (index = 0;; index++) {
-                if (index == MENU_FADE_FIRST) {
-                    selected = 0;
-                } else if (index == MENU_FADE_CURRENT) {
-                    selected = currentOrFirst;
-                } else if (index == MENU_FADE_AFTER_CURRENT) {
-                    selected = executing >= 0 ? executing + 1 : g_nMenuScreenCount;
-                } else if (index == MENU_FADE_END) {
-                    selected = g_nMenuScreenCount;
-                } else {
-                    selected = index;
-                }
-                if (selected < 0 && (u32)selected >= screenCount) {
-                    screen = 0;
-                } else {
-                    screen = g_adFrontendScreenLayers[selected].descriptor;
-                }
+                screen = GetMenuScreenAtIndex(index, 0);
                 if (screen == (void *)g_apfnFrontendTransitionCallbacks) {
                     break;
                 }
@@ -58,12 +43,8 @@ void UpdateMenuScreenFadeTransition(void *context) {
     case MENU_FADE_LOAD:
         if (g_adFrontendScreenLayers[0].descriptor == (void *)g_apfnFrontendTransitionCallbacks) {
             g_nClearFramebufferBeforeMenuDraw = MENU_FADE_CLEAR_FRAMEBUFFER;
-            if (g_nMenuScreenCount < 0) {
-                screen = 0;
-            } else {
-                screen = g_adFrontendScreenLayers[g_nMenuScreenCount].descriptor;
-            }
-            if (screen == (void *)g_apfnFrontendTransitionCallbacks) {
+            if (GetMenuScreenAtIndex(MENU_FADE_END, 0) ==
+                (void *)g_apfnFrontendTransitionCallbacks) {
                 CompactMovableResourceHeap();
                 if (g_dwPendingInterfaceStringTableSelection &&
                     g_dwPendingInterfaceStringTableSelection != GetMenuLocalizationIdentifier()) {
