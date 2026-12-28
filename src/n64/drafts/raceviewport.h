@@ -3,11 +3,11 @@
 
 #include "common/interpolate.h"
 #include "common/matrix.h"
-#include "n64/drafts/racerlabels.h"
 #include "n64/drafts/racerphysics.h"
 #include "n64/drafts/weaponrender_types.h"
 #include "n64/graphicsmemory.h"
 #include "n64/racercheatbillboard.h"
+#include "n64/racerlabels.h"
 #include "n64/raceviewport.h"
 #include "n64/viewoverlay.h"
 

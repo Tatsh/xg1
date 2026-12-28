@@ -59,7 +59,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     trackrecordpreview.c
     diagonalbarwipe.c
     speedsiphon.c
-    racerlabels.c
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(postraceresults.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -129,7 +128,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   raceinit.c
   projectilerender.c
   raceprogressstrip.c
-  racerlabels.c
   racerimpactrender.c
   raceworker.c
   resultscell.c

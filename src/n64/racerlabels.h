@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_RACERLABELS_H
-#define XG1_N64_DRAFTS_RACERLABELS_H
+#ifndef XG1_N64_RACERLABELS_H
+#define XG1_N64_RACERLABELS_H
 
 #include "gbi.h"
 

@@ -1,4 +1,4 @@
-#include "n64/drafts/racerlabels.h"
+#include "n64/racerlabels.h"
 
 enum { PROJECT_POINT_MATRIX_COLUMNS = 4 };
 

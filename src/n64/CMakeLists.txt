@@ -223,6 +223,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(shotdispatch.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(scorepickupupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(racerlabels.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racerimpactframe.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racershadow.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(positiontargetframe.c PROPERTIES
@@ -634,6 +635,7 @@ xg1_add_sn64_sources(xg1_n64
   fixedscaledeuler.c
   fixedslider.c
   fontbatchqueue.c
+  racerlabels.c
   racerimpactframe.c
   tripwire.c
   tripwirecreate.c

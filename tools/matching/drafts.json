@@ -249,11 +249,6 @@
     "function": "RenderRacerImpactAndAreaField",
     "rodata_address": "0x8009c2c0"
   },
-  "src/n64/drafts/racerlabels.c": {
-    "address": "0x8006ab30",
-    "function": "RenderProjectedRacerLabels",
-    "rodata_address": "0x8004c3b0"
-  },
   "src/n64/drafts/racerpathplacement.c": {
     "address": "0x800a6dc0",
     "function": "InitializeRacerAheadAlongTrackPath",

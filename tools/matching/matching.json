@@ -2105,6 +2105,9 @@
   "src/n64/racerimpactsound.c": {
     "HandleRacerImpactSoundEvent": "0x800b3a20"
   },
+  "src/n64/racerlabels.c": {
+    "RenderProjectedRacerLabels": "0x8006ab30"
+  },
   "src/n64/racerlapindicator.c": {
     "DrawRacerLapIndicator": "0x800bb76c"
   },

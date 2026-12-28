@@ -1,4 +1,4 @@
-#include "n64/drafts/racerlabels.h"
+#include "n64/racerlabels.h"
 
 #include "n64/drafts/raceconfiguration.h"
 #include "n64/drafts/raceviewport.h"
@@ -50,7 +50,9 @@ void RenderProjectedRacerLabels(s32 cameraIndex) {
         toEye[1] = -point[1];
         toEye[2] = -point[2];
         if ((f64)DotProduct3(toEye, forward) >= 0.0) {
-            goto hideLabel;
+            camera->racerLabelInView[index] = 0;
+            camera->racerLabelNear[index] = 0;
+            continue;
         }
         ProjectPointWithGuardedHomogeneousDivide(matrix, point, point);
         if (point[0] <= PROJECTED_LABEL_CLIP_MINIMUM || point[0] >= PROJECTED_LABEL_CLIP_MAXIMUM ||
@@ -63,8 +65,11 @@ void RenderProjectedRacerLabels(s32 cameraIndex) {
             camera->racerLabelNear[index] = (f64)point[2] < PROJECTED_LABEL_UNRESTRICTED_DEPTH;
         } else {
             camera->racerLabelInView[index] = (f64)point[2] < PROJECTED_LABEL_VISIBLE_DEPTH;
-            camera->racerLabelNear[index] = g_sLiveGameSave.projectedRacerLabelMode &&
-                                            (f64)point[2] < PROJECTED_LABEL_NEAR_DEPTH;
+            if (g_sLiveGameSave.projectedRacerLabelMode) {
+                camera->racerLabelNear[index] = (f64)point[2] < PROJECTED_LABEL_NEAR_DEPTH;
+            } else {
+                camera->racerLabelNear[index] = 0;
+            }
         }
         point[0] = g_adRaceViewportRectangles[cameraIndex].projectionOffset[0] +
                    point[0] * g_adRaceViewportRectangles[cameraIndex].projectionScale[0];

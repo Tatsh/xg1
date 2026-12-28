@@ -479,6 +479,12 @@
       "size": 8
     }
   },
+  "src/n64/racerlabels.c": {
+    ".rdata": {
+      "address": "0x8004c3b0",
+      "size": 48
+    }
+  },
   "src/n64/racerportalupdate.c": {
     ".rdata": {
       "address": "0x8009de00",
