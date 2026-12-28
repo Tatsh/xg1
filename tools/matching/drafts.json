@@ -184,11 +184,6 @@
     "function": "RenderRacerImpactAndAreaField",
     "rodata_address": "0x8009c2c0"
   },
-  "src/n64/drafts/racerpathplacement.c": {
-    "address": "0x800a6dc0",
-    "function": "InitializeRacerAheadAlongTrackPath",
-    "rodata_address": "0x8009bb98"
-  },
   "src/n64/drafts/racerphysics.c": {
     "address": "0x800a71a4",
     "function": "UpdateRacerPhysicsAndControl",

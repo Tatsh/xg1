@@ -10,17 +10,21 @@ static __inline__ s32 NextPlacementPathNode(const TrackPathNodeCandidate *nodes,
     } else if (nodes[index + 1].branchLink == PATH_LINK_END) {
         return index + 1;
     }
-    return nodes[index + 1].branchLink & PATH_LINK_END ?
-               nodes[index + 1].branchLink & PATH_LINK_INDEX_MASK :
-               index + 1;
+    if (nodes[index + 1].branchLink & PATH_LINK_END) {
+        index = nodes[index + 1].branchLink & PATH_LINK_INDEX_MASK;
+    } else {
+        index++;
+    }
+    return index;
 }
 
 void InitializeRacerAheadAlongTrackPath(RacerPhysicsStateCandidate *reference,
                                         RacerPhysicsStateCandidate *racer,
                                         f32 distance) {
     TrackPathNodeCandidate *nodes = g_pLevelRuntime->dataRoot->pathNodes;
-    s32 current = reference->trackProbe.path.nodeIndices[reference->trackProbe.path.activeSample];
-    u32 progress = reference->trackProbe.path.progress & TRACK_PATH_PROGRESS_LAP_MASK;
+    TrackPathProbeCandidate *path = &reference->trackProbe.path;
+    s32 current = path->nodeIndices[path->activeSample];
+    u32 progress = path->progress & TRACK_PATH_PROGRESS_LAP_MASK;
     s32 next = NextPlacementPathNode(nodes, current);
     s32 following = NextPlacementPathNode(nodes, next);
     f32 position[3];
@@ -32,21 +36,24 @@ void InitializeRacerAheadAlongTrackPath(RacerPhysicsStateCandidate *reference,
     position[2] = nodes[current].position[2];
     do {
         if (nodes[next].branchLink == PATH_LINK_END) {
-            next = NextPlacementPathNode(nodes, nodes[current].branchLink);
+            s32 link = nodes[current].branchLink;
+            next = NextPlacementPathNode(nodes, link);
             following = NextPlacementPathNode(nodes, next);
         }
         direction[0] = nodes[next].position[0] - position[0];
+        length = direction[0] * direction[0];
         direction[1] = nodes[next].position[1] - position[1];
+        length += direction[1] * direction[1];
         direction[2] = nodes[next].position[2] - position[2];
-        length = __builtin_sqrtf(direction[0] * direction[0] + direction[1] * direction[1] +
-                                 direction[2] * direction[2]);
+        length += direction[2] * direction[2];
+        length = __builtin_sqrtf(length);
+        distance -= length;
         current = next;
-        next = following;
         position[0] = nodes[current].position[0];
         position[1] = nodes[current].position[1];
         position[2] = nodes[current].position[2];
+        next = following;
         following = NextPlacementPathNode(nodes, next);
-        distance -= length;
         if (!nodes[current].progress) {
             progress += PATH_PROBE_LAP_INCREMENT;
         }

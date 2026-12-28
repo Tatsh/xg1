@@ -43,7 +43,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     pooledshotupdate.c
     portaltransit.c
     chaseformation.c
-    racerpathplacement.c
     trackpickup.c
     trackrecordpreview.c
     diagonalbarwipe.c
@@ -73,7 +72,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   chaseformation.c
   diagonalbarwipe.c
   driversaveread.c
-  racerpathplacement.c
   fixedorientation.c
   followcamera.c
   framebuffertiles.c
