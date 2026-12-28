@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_TOURNAMENTROSTER_H
-#define XG1_N64_DRAFTS_TOURNAMENTROSTER_H
+#ifndef XG1_N64_TOURNAMENTROSTER_H
+#define XG1_N64_TOURNAMENTROSTER_H
 
 #include "n64/rosterentry.h"
 #include "n64/saveprofile.h"

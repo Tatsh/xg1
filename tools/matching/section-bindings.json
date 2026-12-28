@@ -749,6 +749,12 @@
       "size": 12
     }
   },
+  "src/n64/tournamentroster.c": {
+    ".rdata": {
+      "address": "0x8009e9a0",
+      "size": 24
+    }
+  },
   "src/n64/trackflashrender.c": {
     ".rdata": {
       "address": "0x8009f100",

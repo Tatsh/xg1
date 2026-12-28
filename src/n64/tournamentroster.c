@@ -1,4 +1,4 @@
-#include "n64/drafts/tournamentroster.h"
+#include "n64/tournamentroster.h"
 
 #include "io.h"
 #include "n64/drafts/raceconfiguration.h"
@@ -7,6 +7,12 @@
 #include "presentation.h"
 #include "sound.h"
 #include "textentry.h"
+
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+
+static __inline__ s32 GetSelectedEntrantIndex(void) {
+    return GetSelectedMenuEntryIndex(g_adTournamentRosterEntrantEntries);
+}
 
 void UpdateTournamentRosterScreen(MenuControllerInput *input, s32 active) {
     DriverSaveProfileCandidate removed;
@@ -43,14 +49,16 @@ void UpdateTournamentRosterScreen(MenuControllerInput *input, s32 active) {
     if (active) {
         if (g_nTournamentRosterEditAction == TOURNAMENT_ROSTER_EDIT_NONE) {
             choice = UpdateMenuEntryInput(g_adTournamentRosterMenuEntries, input, active);
-            if (choice < 0 &&
-                (input[g_nFrontendActiveControllerPort].pressedButtons & (CONT_B | CONT_G))) {
-                QueueSoundEffectWithControls(SOUND_EFFECT_MENU_ACCEPT,
-                                             1.0f,
-                                             TOURNAMENT_ROSTER_SOUND_VOLUME,
-                                             TOURNAMENT_ROSTER_SOUND_PAN_CENTER,
-                                             0);
-                choice = TOURNAMENT_ROSTER_ENTRY_CANCEL;
+            if (choice < 0) {
+                MenuControllerInput *controller = &input[g_nFrontendActiveControllerPort];
+                if (controller->pressedButtons & (CONT_B | CONT_G)) {
+                    QueueSoundEffectWithControls(SOUND_EFFECT_MENU_ACCEPT,
+                                                 1.0f,
+                                                 TOURNAMENT_ROSTER_SOUND_VOLUME,
+                                                 TOURNAMENT_ROSTER_SOUND_PAN_CENTER,
+                                                 0);
+                    choice = TOURNAMENT_ROSTER_ENTRY_CANCEL;
+                }
             }
             switch (choice) {
             case TOURNAMENT_ROSTER_ENTRY_ADD_PLAYER:
@@ -70,27 +78,26 @@ void UpdateTournamentRosterScreen(MenuControllerInput *input, s32 active) {
                 if (g_sLiveGameSave.tournamentEntrantCount > 0) {
                     g_nTournamentRosterEditAction = TOURNAMENT_ROSTER_EDIT_DELETE_PLAYER;
                     g_nTournamentRosterLastEditAction = TOURNAMENT_ROSTER_EDIT_DELETE_PLAYER;
-                    if (GetSelectedMenuEntryIndex(g_adTournamentRosterEntrantEntries) < 0) {
-                        SelectMenuEntryByIndex(g_adTournamentRosterEntrantEntries, 0);
-                    } else if (GetSelectedMenuEntryIndex(g_adTournamentRosterEntrantEntries) >=
-                               g_sLiveGameSave.tournamentEntrantCount) {
-                        index = g_sLiveGameSave.tournamentEntrantCount - 1;
-                        SelectMenuEntryByIndex(g_adTournamentRosterEntrantEntries,
-                                               index < 0 ? 0 : index);
+                    if (GetSelectedEntrantIndex() < 0) {
+                        goto selectFirst;
                     }
+                    goto checkSelection;
                 }
                 break;
             case TOURNAMENT_ROSTER_ENTRY_RENAME_PLAYER:
                 if (g_sLiveGameSave.tournamentEntrantCount > 0) {
                     g_nTournamentRosterEditAction = TOURNAMENT_ROSTER_EDIT_RENAME_PLAYER;
                     g_nTournamentRosterLastEditAction = TOURNAMENT_ROSTER_EDIT_RENAME_PLAYER;
-                    if (GetSelectedMenuEntryIndex(g_adTournamentRosterEntrantEntries) < 0) {
-                        SelectMenuEntryByIndex(g_adTournamentRosterEntrantEntries, 0);
-                    } else if (GetSelectedMenuEntryIndex(g_adTournamentRosterEntrantEntries) >=
-                               g_sLiveGameSave.tournamentEntrantCount) {
-                        index = g_sLiveGameSave.tournamentEntrantCount - 1;
+                    if (GetSelectedEntrantIndex() >= 0) {
+                        goto checkSelection;
+                    }
+                selectFirst:
+                    SelectMenuEntryByIndex(g_adTournamentRosterEntrantEntries, 0);
+                    break;
+                checkSelection:
+                    if (GetSelectedEntrantIndex() >= g_sLiveGameSave.tournamentEntrantCount) {
                         SelectMenuEntryByIndex(g_adTournamentRosterEntrantEntries,
-                                               index < 0 ? 0 : index);
+                                               MAX(0, g_sLiveGameSave.tournamentEntrantCount - 1));
                     }
                 }
                 break;
@@ -116,7 +123,8 @@ void UpdateTournamentRosterScreen(MenuControllerInput *input, s32 active) {
         } else {
             choice = UpdateMenuEntryInput(g_adTournamentRosterEntrantEntries, input, active);
             if (choice < 0) {
-                if (input[g_nFrontendActiveControllerPort].pressedButtons & (CONT_B | CONT_G)) {
+                MenuControllerInput *controller = &input[g_nFrontendActiveControllerPort];
+                if (controller->pressedButtons & (CONT_B | CONT_G)) {
                     QueueSoundEffectWithControls(SOUND_EFFECT_MENU_ACCEPT,
                                                  1.0f,
                                                  TOURNAMENT_ROSTER_SOUND_VOLUME,
@@ -125,7 +133,7 @@ void UpdateTournamentRosterScreen(MenuControllerInput *input, s32 active) {
                     g_nTournamentRosterEditAction = TOURNAMENT_ROSTER_EDIT_NONE;
                 }
             } else {
-                selected = GetSelectedMenuEntryIndex(g_adTournamentRosterEntrantEntries);
+                selected = GetSelectedEntrantIndex();
                 if (selected >= 0 && selected < g_sLiveGameSave.tournamentEntrantCount) {
                     if (g_nTournamentRosterEditAction == TOURNAMENT_ROSTER_EDIT_RENAME_PLAYER) {
                         OpenTextEntryDialog(

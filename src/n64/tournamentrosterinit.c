@@ -1,9 +1,9 @@
 #include "common/memory.h"
 #include "n64/drafts/resultsinit.h"
 #include "n64/drafts/tournamentresults.h"
-#include "n64/drafts/tournamentroster.h"
 #include "n64/menubackground.h"
 #include "n64/menuentry.h"
+#include "n64/tournamentroster.h"
 
 void InitializeTournamentRosterScreen(void *context) {
     u16 raceType;

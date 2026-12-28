@@ -1,5 +1,5 @@
 #include "n64/drafts/tournamentresults.h"
-#include "n64/drafts/tournamentroster.h"
+#include "n64/tournamentroster.h"
 
 enum {
     ROSTER_FONT_HEIGHT = 16,

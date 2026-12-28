@@ -4,7 +4,6 @@
 #include "n64/drafts/postraceresults.h"
 #include "n64/drafts/raceconfiguration.h"
 #include "n64/drafts/raceworker.h"
-#include "n64/drafts/tournamentroster.h"
 #include "n64/font.h"
 #include "n64/frontendstartup.h"
 #include "n64/localization.h"
@@ -16,6 +15,7 @@
 #include "n64/resultsupdate.h"
 #include "n64/scene.h"
 #include "n64/sceneplaylist.h"
+#include "n64/tournamentroster.h"
 #include "n64/trackselectionupdate.h"
 #include "n64/transitionpattern.h"
 

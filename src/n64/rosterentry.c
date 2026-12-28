@@ -1,11 +1,11 @@
 #include "n64/rosterentry.h"
 
 #include "n64/drafts/postraceresults.h"
-#include "n64/drafts/tournamentroster.h"
 #include "n64/font.h"
 #include "n64/graphicsmemory.h"
 #include "n64/libultra/include/io.h"
 #include "n64/menuquad.h"
+#include "n64/tournamentroster.h"
 
 enum {
     ROSTER_ENTRY_EVENT_UPDATE = 2,

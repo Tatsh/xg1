@@ -2,9 +2,9 @@
 
 #include "n64/drafts/postraceresults.h"
 #include "n64/drafts/raceconfiguration.h"
-#include "n64/drafts/tournamentroster.h"
 #include "n64/libultra/include/io.h"
 #include "n64/sound.h"
+#include "n64/tournamentroster.h"
 
 void UpdateScenePlaylistPresentation(MenuControllerInput *inputs, s32 allowExit) {
     s32 remaining, step, i;

@@ -2628,6 +2628,9 @@
   "src/n64/tournamentresultsinit.c": {
     "InitializeTournamentResultsScreen": "0x800eec44"
   },
+  "src/n64/tournamentroster.c": {
+    "UpdateTournamentRosterScreen": "0x800f273c"
+  },
   "src/n64/tournamentrosterinit.c": {
     "InitializeTournamentRosterScreen": "0x800f25f4"
   },

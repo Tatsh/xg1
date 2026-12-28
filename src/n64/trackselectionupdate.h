@@ -4,10 +4,10 @@
 #include "common/sceneanimation.h"
 #include "n64/drafts/postraceresults.h"
 #include "n64/drafts/raceconfiguration.h"
-#include "n64/drafts/tournamentroster.h"
 #include "n64/libultra/include/io.h"
 #include "n64/sound.h"
 #include "n64/textentry.h"
+#include "n64/tournamentroster.h"
 #include "n64/trackitem.h"
 
 /** Track-menu input, transitions, and fixed-point animation parameters. */

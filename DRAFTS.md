@@ -83,7 +83,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleTextEntryFieldWidget](src/n64/drafts/textentrywidget.c)                   | `0x800dc724` | 96.32%              | 2244           | 2248           | No          |
 | [DrawTextRaceHudAndOverlays](src/n64/drafts/textracehud.c)                       | `0x800c1c14` | 90.90%              | 2416           | 2408           | No          |
 | [RenderTournamentResultsScreen](src/n64/drafts/tournamentresults.c)              | `0x800eeebc` | 94.11%              | 1840           | 1820           | No          |
-| [UpdateTournamentRosterScreen](src/n64/drafts/tournamentroster.c)                | `0x800f273c` | 94.85%              | 1680           | 1664           | No          |
 | [RenderTournamentRosterScreen](src/n64/drafts/tournamentrosterrender.c)          | `0x800f2dcc` | 93.29%              | 1472           | 1488           | No          |
 | [TraverseTrackCollisionGeometry](src/n64/drafts/trackcollisiongeometry.c)        | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
 | [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                | `0x800a01d8` | 91.29%              | 2244           | 2260           | No          |

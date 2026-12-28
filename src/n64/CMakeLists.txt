@@ -507,6 +507,7 @@ xg1_add_sn64_sources(xg1_n64
   vectorfieldprevious.c
   rosterentry.c
   tournamententrantremove.c
+  tournamentroster.c
   tournamentrosterinit.c
   tournamentrosterrelease.c
   animateddirectionalquad.c
