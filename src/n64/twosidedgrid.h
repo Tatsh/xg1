@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_TWOSIDEDGRID_H
-#define XG1_N64_DRAFTS_TWOSIDEDGRID_H
+#ifndef XG1_N64_TWOSIDEDGRID_H
+#define XG1_N64_TWOSIDEDGRID_H
 
 #include "n64/drafts/sweptcollision.h"
 

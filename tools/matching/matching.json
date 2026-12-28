@@ -2659,6 +2659,9 @@
   "src/n64/turnindicator.c": {
     "DrawTrackTurnDirectionIndicator": "0x800bad60"
   },
+  "src/n64/twosidedgrid.c": {
+    "QueryTwoSidedCrossingsInTrackGrid": "0x800b12ec"
+  },
   "src/n64/uncompressedasset.c": {
     "LoadUncompressedRelocatedAsset": "0x8004da70"
   },

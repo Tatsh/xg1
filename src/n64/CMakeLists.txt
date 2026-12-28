@@ -238,6 +238,7 @@ xg1_add_sn64_sources(xg1_n64 ASSEMBLER_RELEASE 2.56 portalwaves.c screenflashdec
 xg1_add_sn64_sources(xg1_n64
   areaexplosioncreate.c
   segmentgrid.c
+  twosidedgrid.c
   textbutton.c
   animationslotassign.c
   animationstateadvance.c
