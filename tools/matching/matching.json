@@ -431,6 +431,9 @@
   "src/n64/decayingsound.c": {
     "HandleDecayingPositionalSound": "0x8005aa7c"
   },
+  "src/n64/defaultsettings.c": {
+    "InitializeDefaultGameSettings": "0x800662e0"
+  },
   "src/n64/directionalquad.c": {
     "RenderDirectionalTexturedSceneQuad": "0x800b1990"
   },

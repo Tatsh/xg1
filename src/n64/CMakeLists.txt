@@ -698,6 +698,7 @@ xg1_add_sn64_sources(xg1_n64
   choicewidget.c
   collisiontrailupdate.c
   textentrywidget.c
+  defaultsettings.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

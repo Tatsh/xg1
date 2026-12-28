@@ -25,7 +25,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateDeployableBeamEmitter](src/n64/drafts/beamemitter.c)                      | `0x800b4ca4` | 93.19%              | 2476           | 2476           | No          |
 | [DrawTournamentBracketSubtree](src/n64/drafts/bracketsubtree.c)                  | `0x800f3c80` | 85.16%              | 1092           | 1064           | No          |
 | [UpdateSixRacerChaseFormation](src/n64/drafts/chaseformation.c)                  | `0x800ab8fc` | 94.09%              | 2704           | 2700           | No          |
-| [InitializeDefaultGameSettings](src/n64/drafts/defaultsettings.c)                | `0x800662e0` | 88.76%              | 980            | 992            | No          |
 | [DrawDiagonalRotatingBarWipe](src/n64/drafts/diagonalbarwipe.c)                  | `0x8005fba8` | 90.69%              | 1648           | 1636           | No          |
 | [DeserializeDriverSaveRecord](src/n64/drafts/driversaveread.c)                   | `0x80067318` | 100.00%             | 1016           | 1016           | Yes         |
 | [BuildFixedOrientationFromDirectionAndUp](src/n64/drafts/fixedorientation.c)     | `0x80055be8` | 86.94%              | 1236           | 1300           | No          |

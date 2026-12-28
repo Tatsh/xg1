@@ -1,30 +1,31 @@
-#include "n64/drafts/defaultsettings.h"
+#include "n64/defaultsettings.h"
 
 #include "common/memory.h"
 
 void InitializeDefaultGameSettings(void) {
-    s32 index, rank;
+    s32 index;
+    s32 rank;
     u32 nameIndex;
     u8 character;
-    const char *name;
-    char *lapName, *scoreName;
-    s32 *trackFactor;
+    char *name;
+    char *lapName;
+    char *scoreName;
 
-    for (index = 0, trackFactor = g_anDefaultLapTrackFactors; index < TRACK_RECORD_COUNT;
-         index++, trackFactor++) {
+    for (index = 0; index < TRACK_RECORD_COUNT; index++) {
         g_sLiveGameSave.tracks[index].unlocked = index == DEFAULT_SETTINGS_FIRST_CATEGORY_TRACK ||
                                                  index == DEFAULT_SETTINGS_SECOND_CATEGORY_TRACK ||
                                                  index == DEFAULT_SETTINGS_THIRD_CATEGORY_TRACK ||
                                                  index == DEFAULT_SETTINGS_EXTRA_TRACK;
         for (rank = 0; rank < TRACK_RECORD_RANKS; rank++) {
-            nameIndex = (u32)(index * TRACK_RECORD_RANKS + rank) % GAME_SAVE_AI_PROFILES;
-            g_sLiveGameSave.tracks[index].lapRecords[rank].ticks =
-                *trackFactor * g_anDefaultLapRankFactors[rank];
-            g_sLiveGameSave.tracks[index].scoreRecords[rank].points =
-                DEFAULT_SETTINGS_TOP_SCORE - rank * DEFAULT_SETTINGS_SCORE_STEP;
-            name = g_apDefaultRacerNames[nameIndex];
+            nameIndex = index * TRACK_RECORD_RANKS + rank;
+            nameIndex %= GAME_SAVE_AI_PROFILES;
             lapName = g_sLiveGameSave.tracks[index].lapRecords[rank].name;
             scoreName = g_sLiveGameSave.tracks[index].scoreRecords[rank].name;
+            name = g_apDefaultRacerNames[nameIndex];
+            g_sLiveGameSave.tracks[index].lapRecords[rank].ticks =
+                g_anDefaultLapTrackFactors[index] * g_anDefaultLapRankFactors[rank];
+            g_sLiveGameSave.tracks[index].scoreRecords[rank].points =
+                DEFAULT_SETTINGS_TOP_SCORE - rank * DEFAULT_SETTINGS_SCORE_STEP;
             character = (u8)*name;
             while (character) {
                 name++;
