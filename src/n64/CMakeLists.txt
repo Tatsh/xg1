@@ -354,6 +354,7 @@ xg1_add_sn64_sources(xg1_n64
   pathselect.c
   screenflash.c
   proceduralmenuadvance.c
+  proceduraltexture.c
   driverprofileinit.c
   impactdamage.c
   racerimpact.c

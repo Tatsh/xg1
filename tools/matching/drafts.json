@@ -204,11 +204,6 @@
     "function": "RenderPreparedTextLine",
     "rodata_address": "0x8004c098"
   },
-  "src/n64/drafts/proceduraltexture.c": {
-    "address": "0x800f11a0",
-    "function": "UpdateProceduralMenuTexture",
-    "rodata_address": "0x8009e984"
-  },
   "src/n64/drafts/raceconfiguration.c": {
     "address": "0x80068360",
     "function": "ConfigureRaceModeAndEntrants",

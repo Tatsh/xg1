@@ -1,10 +1,19 @@
-#include "n64/drafts/proceduraltexture.h"
+#include "n64/proceduraltexture.h"
+
+#include <stddef.h>
+
+static __inline__ u8 *GetMenuTexturePixels(ProceduralMenuBackground *background, u32 bank) {
+    size_t offset = bank * sizeof(ProceduralMenuTexture);
+    return (u8 *)(offset + (size_t)background + offsetof(ProceduralMenuBackground, textures));
+}
 
 void UpdateProceduralMenuTexture(void) {
     ProceduralMenuBackground *background;
     u8 *pixels;
     s32 rowFirst, rowSecond, rowThird, columnFirst, columnSecond, columnThird;
-    s32 rowValue, x, y, i;
+    s32 row;
+    s32 rowValue, x, y;
+    s32 pixel;
     u8 value;
     f32 scale;
 
@@ -50,42 +59,47 @@ void UpdateProceduralMenuTexture(void) {
             rowThird += MENU_PLASMA_ROW_STEP_THIRD;
         }
     } else {
-        for (i = 0; i < (s32)sizeof(ProceduralMenuTexture); i++) {
-            (&background->textures[g_nViewportMatrixBank].pixels[0][0])[i] =
-                (&background->textures[1 - g_nViewportMatrixBank].pixels[0][0])[i];
+        for (pixel = 0; pixel < (s32)sizeof(ProceduralMenuTexture); pixel++) {
+            GetMenuTexturePixels(background, g_nViewportMatrixBank)[pixel] =
+                ((u8 *)&background->textures[1 - g_nViewportMatrixBank])[pixel];
         }
-        for (i = sizeof(background->scratchPixels) - 1; i >= 0; i--) {
-            ((u8 *)background->scratchPixels)[i] = 0;
+        for (pixel = 0; pixel < (s32)sizeof(background->scratchPixels); pixel++) {
+            ((u8 *)background->scratchPixels)[pixel] = 0;
         }
+        pixels = &background->textures[g_nViewportMatrixBank].pixels[0][0];
         scale = g_flProceduralMenuFirstTriangleScale;
-        RasterizeAnimatedTriangleToTexture(
-            &background->textures[g_nViewportMatrixBank].pixels[0][0],
-            PROCEDURAL_MENU_TEXTURE_WIDTH,
-            PROCEDURAL_MENU_TEXTURE_HEIGHT,
-            &background->triangles[0],
-            scale);
+        RasterizeAnimatedTriangleToTexture(pixels,
+                                           PROCEDURAL_MENU_TEXTURE_WIDTH,
+                                           PROCEDURAL_MENU_TEXTURE_HEIGHT,
+                                           &background->triangles[0],
+                                           scale);
         RasterizeAnimatedTriangleToTexture(&background->scratchPixels[0][0],
                                            PROCEDURAL_MENU_SCRATCH_WIDTH,
                                            PROCEDURAL_MENU_SCRATCH_HEIGHT,
                                            &background->triangles[1],
                                            scale);
-        for (x = 0; x < PROCEDURAL_MENU_SCRATCH_WIDTH; x++) {
-            for (i = 0; i < PROCEDURAL_MENU_SCRATCH_HEIGHT; i++) {
-                value = background->scratchPixels[i][x];
+        for (pixel = 0; pixel < PROCEDURAL_MENU_SCRATCH_WIDTH; pixel++) {
+            for (row = 0; row < PROCEDURAL_MENU_SCRATCH_HEIGHT; row++) {
+                value = *((u8 *)background + (row * PROCEDURAL_MENU_SCRATCH_WIDTH + pixel) +
+                          offsetof(ProceduralMenuBackground, scratchPixels));
                 if (value) {
-                    (&background->textures[g_nViewportMatrixBank]
-                          .pixels[0][0])[i * PROCEDURAL_MENU_TEXTURE_WIDTH + x] = value;
-                    (&background->textures[g_nViewportMatrixBank]
-                          .pixels[0][0])[i * PROCEDURAL_MENU_TEXTURE_WIDTH +
-                                         (PROCEDURAL_MENU_TEXTURE_WIDTH - 1) - x] = value;
-                    (&background->textures[g_nViewportMatrixBank]
-                          .pixels[0][0])[(PROCEDURAL_MENU_TEXTURE_HEIGHT - 1 - i) *
-                                             PROCEDURAL_MENU_TEXTURE_WIDTH +
-                                         x] = value;
-                    (&background->textures[g_nViewportMatrixBank]
-                          .pixels[0][0])[(PROCEDURAL_MENU_TEXTURE_HEIGHT - 1 - i) *
-                                             PROCEDURAL_MENU_TEXTURE_WIDTH +
-                                         (PROCEDURAL_MENU_TEXTURE_WIDTH - 1) - x] = value;
+                    GetMenuTexturePixels(
+                        background,
+                        g_nViewportMatrixBank)[row * PROCEDURAL_MENU_TEXTURE_WIDTH + pixel] = value;
+                    GetMenuTexturePixels(
+                        background,
+                        g_nViewportMatrixBank)[row * PROCEDURAL_MENU_TEXTURE_WIDTH +
+                                               (PROCEDURAL_MENU_TEXTURE_WIDTH - 1 - pixel)] = value;
+                    GetMenuTexturePixels(
+                        background,
+                        g_nViewportMatrixBank)[(PROCEDURAL_MENU_TEXTURE_HEIGHT - 1 - row) *
+                                                   PROCEDURAL_MENU_TEXTURE_WIDTH +
+                                               pixel] = value;
+                    GetMenuTexturePixels(
+                        background,
+                        g_nViewportMatrixBank)[(PROCEDURAL_MENU_TEXTURE_HEIGHT - 1 - row) *
+                                                   PROCEDURAL_MENU_TEXTURE_WIDTH +
+                                               (PROCEDURAL_MENU_TEXTURE_WIDTH - 1 - pixel)] = value;
                 }
             }
         }

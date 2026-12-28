@@ -77,7 +77,6 @@ xg1_add_sn64_sources(xg1_n64_drafts selectionpanel.c FUNCTIONS
 xg1_add_sn64_sources(xg1_n64_drafts
   heatstyle.c
   portalnormals.c
-  proceduraltexture.c
   animationcamera.c
   areaexplosionupdate.c
   artworkpanel.c

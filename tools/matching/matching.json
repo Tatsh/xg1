@@ -2026,6 +2026,9 @@
   "src/n64/proceduralquadload.c": {
     "LoadProceduralTextureBillboard": "0x800b1768"
   },
+  "src/n64/proceduraltexture.c": {
+    "UpdateProceduralMenuTexture": "0x800f11a0"
+  },
   "src/n64/progresspassword.c": {
     "DecodeProgressUnlockPassword": "0x800694a8",
     "EncodeProgressUnlockPassword": "0x800692d0"

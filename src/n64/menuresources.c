@@ -2,7 +2,6 @@
 
 #include "n64/drafts/menufade.h"
 #include "n64/drafts/postraceresults.h"
-#include "n64/drafts/proceduraltexture.h"
 #include "n64/drafts/raceconfiguration.h"
 #include "n64/drafts/raceworker.h"
 #include "n64/drafts/tournamentroster.h"
@@ -11,6 +10,7 @@
 #include "n64/localization.h"
 #include "n64/menuquad.h"
 #include "n64/menuworker.h"
+#include "n64/proceduraltexture.h"
 #include "n64/resource.h"
 #include "n64/resultsmodel.h"
 #include "n64/resultsupdate.h"
