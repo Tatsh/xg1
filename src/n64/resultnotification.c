@@ -1,12 +1,15 @@
-#include "n64/drafts/resultnotification.h"
+#include "n64/resultnotification.h"
 
 void RenderResultNotificationPresentation(void) {
     u16 lines[RESULT_NOTIFICATION_LINE_COUNT][RESULT_NOTIFICATION_LINE_UNITS];
     u16 character[2];
     s32 opacity;
+    s32 scale;
     s32 line;
     s32 characterIndex;
     s32 x;
+    s32 width;
+    u16 first;
     s32 y;
     u16 *text;
     u16 *cursor;
@@ -59,12 +62,21 @@ void RenderResultNotificationPresentation(void) {
             }
         }
         characterIndex = 0;
+        scale = 1;
         for (lineStart = lines[0], y = RESULT_NOTIFICATION_LINE_Y;
              y < RESULT_NOTIFICATION_LINE_Y +
                      RESULT_NOTIFICATION_LINE_COUNT * RESULT_NOTIFICATION_LINE_STEP;
              lineStart += RESULT_NOTIFICATION_LINE_UNITS, y += RESULT_NOTIFICATION_LINE_STEP) {
-            x = (RESULT_NOTIFICATION_SCREEN_WIDTH - CalculateFontTextWidth(lineStart)) / 2;
+            width = CalculateFontTextWidth(lineStart);
+            first = *lineStart;
+            x = (RESULT_NOTIFICATION_SCREEN_WIDTH - width) / 2;
+            /* The separate entry keeps the character buffer address local to the draw call. */
+            if (first) {
+                cursor = lineStart;
+                goto drawCharacter;
+            }
             for (cursor = lineStart; *cursor; cursor++) {
+            drawCharacter:
                 character[0] = *cursor;
                 character[1] = 0;
                 if (g_nResultNotificationTextFullyVisible) {
@@ -83,8 +95,8 @@ void RenderResultNotificationPresentation(void) {
                                               opacity,
                                               x,
                                               y,
-                                              1,
-                                              1,
+                                              scale,
+                                              scale,
                                               character);
                 }
                 x += CalculateFontTextWidth(character) + g_nFontCharacterSpacing;

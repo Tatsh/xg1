@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_RESULTNOTIFICATION_H
-#define XG1_N64_DRAFTS_RESULTNOTIFICATION_H
+#ifndef XG1_N64_RESULTNOTIFICATION_H
+#define XG1_N64_RESULTNOTIFICATION_H
 
 #include "common/sceneanimation.h"
 #include "n64/drafts/resultsinit.h"

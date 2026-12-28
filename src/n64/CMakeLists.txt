@@ -334,6 +334,7 @@ xg1_add_sn64_sources(xg1_n64
   textentrykeys.c
   textentryrender.c
   resultnameentry.c
+  resultnotification.c
   resultnotificationinit.c
   resultnotificationupdate.c
   vehicleselectioninit.c

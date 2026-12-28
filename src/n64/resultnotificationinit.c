@@ -1,11 +1,11 @@
 #include "common/memory.h"
 #include "n64/cheatlabel.h"
 #include "n64/drafts/menufade.h"
-#include "n64/drafts/resultnotification.h"
 #include "n64/framebuffer.h"
 #include "n64/multipartmodel.h"
 #include "n64/presentation.h"
 #include "n64/resource.h"
+#include "n64/resultnotification.h"
 #include "n64/scheduledanimationload.h"
 
 enum {

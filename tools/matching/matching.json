@@ -2227,6 +2227,9 @@
   "src/n64/resultnameentry.c": {
     "OpenResultRecordNameEntry": "0x800696b4"
   },
+  "src/n64/resultnotification.c": {
+    "RenderResultNotificationPresentation": "0x800ee7fc"
+  },
   "src/n64/resultnotificationinit.c": {
     "InitializeResultNotificationPresentation": "0x800ee540"
   },
