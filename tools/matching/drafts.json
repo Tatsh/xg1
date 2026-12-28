@@ -333,11 +333,6 @@
     "function": "RenderTournamentRosterScreen",
     "rodata_address": "0x8009e9b8"
   },
-  "src/n64/drafts/trackcategory.c": {
-    "address": "0x800e1654",
-    "function": "HandleTrackCategoryMenuItem",
-    "rodata_address": "0x8009e2d8"
-  },
   "src/n64/drafts/trackcollisiongeometry.c": {
     "address": "0x800ae828",
     "function": "TraverseTrackCollisionGeometry",

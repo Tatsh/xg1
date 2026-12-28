@@ -1,7 +1,7 @@
 #ifndef XG1_N64_TRACKITEM_H
 #define XG1_N64_TRACKITEM_H
 
-#include "n64/drafts/trackcategory.h"
+#include "n64/trackcategory.h"
 
 /** Track-item placement, artwork dimensions, and callback results. */
 enum {

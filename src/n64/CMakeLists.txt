@@ -532,6 +532,7 @@ xg1_add_sn64_sources(xg1_n64
   trackfog.c
   trackinfluencelink.c
   resultsupdate.c
+  trackcategory.c
   trackitem.c
   audioinit.c
   trackselectionupdate.c

@@ -1,4 +1,4 @@
-#include "n64/drafts/trackcategory.h"
+#include "n64/trackcategory.h"
 
 #include "io.h"
 
@@ -51,22 +51,29 @@ s32 HandleTrackCategoryMenuItem(
         break;
     case TRACK_CATEGORY_UPDATE:
         if (g_nExpandedTrackCategory < 0) {
+            MenuEntry *categoryPanel;
+
             entries[index].flags &= ~(MENU_ENTRY_DISABLED | MENU_ENTRY_HIDDEN);
+            categoryPanel = &entries[index];
             x = g_sPhysicsRaceConfiguration.mode == RACE_CONFIGURATION_MULTIPLAYER_LABELS ?
-                    ((entries[index].value.index == TRACK_CATEGORY_MODE5_LOWER_RIGHT ||
-                      entries[index].value.index == TRACK_CATEGORY_MODE5_UPPER_RIGHT) ?
-                         TRACK_CATEGORY_RIGHT :
-                         TRACK_CATEGORY_LEFT) :
-                    ((entries[index].value.index & 2) ? TRACK_CATEGORY_RIGHT : TRACK_CATEGORY_LEFT);
+                    ((categoryPanel->value.index == TRACK_CATEGORY_MODE5_LOWER_RIGHT ||
+                      categoryPanel->value.index == TRACK_CATEGORY_MODE5_UPPER_RIGHT) ?
+                         TRACK_CATEGORY_RIGHT << TRACK_CATEGORY_FIXED_SHIFT :
+                         TRACK_CATEGORY_LEFT << TRACK_CATEGORY_FIXED_SHIFT) :
+                    ((categoryPanel->value.index & 2) ?
+                         TRACK_CATEGORY_RIGHT << TRACK_CATEGORY_FIXED_SHIFT :
+                         TRACK_CATEGORY_LEFT << TRACK_CATEGORY_FIXED_SHIFT);
             y = g_sPhysicsRaceConfiguration.mode == RACE_CONFIGURATION_MULTIPLAYER_LABELS ?
                     ((entries[index].value.index == TRACK_CATEGORY_MODE5_LOWER_RIGHT ||
                       entries[index].value.index == TRACK_CATEGORY_MODE5_LOWER_LEFT) ?
-                         TRACK_CATEGORY_BOTTOM :
-                         TRACK_CATEGORY_TOP) :
-                    ((entries[index].value.index & 1) ? TRACK_CATEGORY_BOTTOM : TRACK_CATEGORY_TOP);
-            AnimateMenuPanelTransformAndFade(&entries[index],
-                                             x << TRACK_CATEGORY_FIXED_SHIFT,
-                                             y << TRACK_CATEGORY_FIXED_SHIFT,
+                         TRACK_CATEGORY_BOTTOM << TRACK_CATEGORY_FIXED_SHIFT :
+                         TRACK_CATEGORY_TOP << TRACK_CATEGORY_FIXED_SHIFT) :
+                    ((entries[index].value.index & 1) ?
+                         TRACK_CATEGORY_BOTTOM << TRACK_CATEGORY_FIXED_SHIFT :
+                         TRACK_CATEGORY_TOP << TRACK_CATEGORY_FIXED_SHIFT);
+            AnimateMenuPanelTransformAndFade(categoryPanel,
+                                             x,
+                                             y,
                                              ARTWORK_SCALE_ONE,
                                              ARTWORK_OPACITY_MAX,
                                              entries[index].flags & MENU_ENTRY_SELECTED,
@@ -122,8 +129,8 @@ s32 HandleTrackCategoryMenuItem(
             found = 0;
             entries[index].flags &= ~MENU_ENTRY_SELECTED;
             for (i = 0; i < TRACK_CATEGORY_TRACKS; i++) {
-                panel = &entries[TRACK_CATEGORY_COUNT +
-                                 g_nExpandedTrackCategory * TRACK_CATEGORY_TRACKS + i];
+                panel = &entries[i + g_nExpandedTrackCategory * TRACK_CATEGORY_TRACKS +
+                                 TRACK_CATEGORY_COUNT];
                 panel->flags &= ~(MENU_ENTRY_DISABLED | MENU_ENTRY_HIDDEN);
                 if (g_sPhysicsRaceConfiguration.recordTrackIndex == panel->value.index) {
                     panel->flags |= MENU_ENTRY_SELECTED;
