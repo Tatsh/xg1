@@ -715,6 +715,7 @@ xg1_add_sn64_sources(xg1_n64
   swayproprender.c
   wavingpanelmesh.c
   raceinit.c
+  bracketsubtree.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

@@ -62,7 +62,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   areaexplosionupdate.c
   artworkpanel.c
   beamemitter.c
-  bracketsubtree.c
   chaseformation.c
   diagonalbarwipe.c
   driversaveread.c

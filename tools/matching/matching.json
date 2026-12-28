@@ -335,6 +335,9 @@
   "src/n64/bracketscreeninput.c": {
     "UpdateTournamentBracketScreenInput": "0x800f36a8"
   },
+  "src/n64/bracketsubtree.c": {
+    "DrawTournamentBracketSubtree": "0x800f3c80"
+  },
   "src/n64/camerasetuphook.c": {
     "SkipCameraSetupHook": "0x800a2e28"
   },

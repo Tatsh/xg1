@@ -1,8 +1,8 @@
-#ifndef XG1_N64_DRAFTS_BRACKETSUBTREE_H
-#define XG1_N64_DRAFTS_BRACKETSUBTREE_H
+#ifndef XG1_N64_BRACKETSUBTREE_H
+#define XG1_N64_BRACKETSUBTREE_H
 
 #include "n64/bracketmatch.h"
-#include "tournamentbracket.h"
+#include "n64/tournamentbracket.h"
 
 /** Tournament tree dimensions and entrant-count thresholds. */
 enum {

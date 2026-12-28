@@ -6,7 +6,6 @@ PROVIDE(g_adQueuedTextGlyphColors = 0x8015c900);
 PROVIDE(g_wQueuedTextGlyphColorCount = 0x8015c940);
 PROVIDE(InitializeRaceEntrantRoster = 0x8006916c);
 PROVIDE(StartAnimatedLocalizedTextBanner = 0x80060a48);
-PROVIDE(g_anTournamentBracketChildOffsets = 0x8010d894);
 PROVIDE(g_aabPickupQueuePaletteColors = 0x80109100);
 PROVIDE(g_aawPickupQueuePaletteBuffers = 0x801801d0);
 PROVIDE(g_dPickupQueueCountdownWeightScale = 0x8009c8d0);

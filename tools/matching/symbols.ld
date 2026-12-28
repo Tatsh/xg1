@@ -1594,3 +1594,4 @@ PROVIDE(g_flBallisticDirectionSample = 0x8009dc24);
 PROVIDE(g_flBallisticInitialTrailRadius = 0x8009dc30);
 PROVIDE(g_dBallisticTrailRestartFraction = 0x8009dc38);
 PROVIDE(g_flBallisticInitialRadiusStep = 0x8009dc40);
+PROVIDE(g_anTournamentBracketChildOffsets = 0x8010d894);

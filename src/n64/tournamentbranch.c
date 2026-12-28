@@ -1,14 +1,18 @@
 #include "tournamentbracket.h"
 
-void ResolveTournamentMatchBranches(s32 entrantCount,
-                                    s32 match,
-                                    s32 *leftMatch,
-                                    s32 *leftCount,
-                                    s32 *leftEntrants,
-                                    s32 *rightMatch,
-                                    s32 *rightCount,
-                                    s32 *rightEntrants,
-                                    s32 *round) {
+#ifndef XG1_TOURNAMENT_BRANCH_DEFINITION
+#define XG1_TOURNAMENT_BRANCH_DEFINITION
+#endif
+
+XG1_TOURNAMENT_BRANCH_DEFINITION void ResolveTournamentMatchBranches(s32 entrantCount,
+                                                                     s32 match,
+                                                                     s32 *leftMatch,
+                                                                     s32 *leftCount,
+                                                                     s32 *leftEntrants,
+                                                                     s32 *rightMatch,
+                                                                     s32 *rightCount,
+                                                                     s32 *rightEntrants,
+                                                                     s32 *round) {
     s32 leftNode, rightNode;
     s32 leftChildMatch, leftChildNode;
     s32 rightChildMatch, rightChildNode;

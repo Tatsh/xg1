@@ -149,6 +149,12 @@
       "size": 4
     }
   },
+  "src/n64/bracketsubtree.c": {
+    ".rdata": {
+      "address": "0x8009e9f8",
+      "size": 20
+    }
+  },
   "src/n64/cheatlabel.c": {
     ".rdata": {
       "address": "0x8009eda0",

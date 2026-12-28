@@ -1,7 +1,12 @@
 #include "n64/drafts/tournamentresults.h"
 #include "n64/gamesavestate.h"
 
-void RemoveEliminatedTournamentEntrants(s32 *count, s32 *entrants, s32 stage) {
+#ifndef XG1_TOURNAMENT_REMOVE_DEFINITION
+#define XG1_TOURNAMENT_REMOVE_DEFINITION
+#endif
+
+XG1_TOURNAMENT_REMOVE_DEFINITION void
+RemoveEliminatedTournamentEntrants(s32 *count, s32 *entrants, s32 stage) {
     s32 unchanged;
     s32 index;
     s32 shift;
