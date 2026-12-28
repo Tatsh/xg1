@@ -256,6 +256,9 @@
   "src/n64/appendwidetext.c": {
     "AppendWideTextToLayout": "0x800642a4"
   },
+  "src/n64/areaexplosion.c": {
+    "RenderAreaExplosionWithDebris": "0x800b7300"
+  },
   "src/n64/areaexplosioncreate.c": {
     "CreateAreaExplosionWithDebris": "0x800b6a90"
   },

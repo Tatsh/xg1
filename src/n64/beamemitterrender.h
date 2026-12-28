@@ -1,7 +1,7 @@
 #ifndef XG1_N64_BEAMEMITTERRENDER_H
 #define XG1_N64_BEAMEMITTERRENDER_H
 
-#include "n64/drafts/areaexplosion.h"
+#include "n64/areaexplosion.h"
 #include "n64/drafts/beamemitter.h"
 
 enum {

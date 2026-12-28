@@ -1,6 +1,6 @@
 #include "n64/ballisticupdate.h"
 
-#include "n64/drafts/areaexplosion.h"
+#include "n64/areaexplosion.h"
 #include "n64/drafts/trackcollisiongeometry.h"
 
 void UpdateBallisticRacerProjectile(BallisticProjectilePrefix *object, void *previous) {

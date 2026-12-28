@@ -1,5 +1,5 @@
-#ifndef XG1_AREAEXPLOSION_DRAFT_H
-#define XG1_AREAEXPLOSION_DRAFT_H
+#ifndef XG1_N64_AREAEXPLOSION_H
+#define XG1_N64_AREAEXPLOSION_H
 
 #include "camera.h"
 #include "graphicsmemory.h"

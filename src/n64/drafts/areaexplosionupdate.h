@@ -1,8 +1,8 @@
 #ifndef XG1_N64_DRAFTS_AREAEXPLOSIONUPDATE_H
 #define XG1_N64_DRAFTS_AREAEXPLOSIONUPDATE_H
 
+#include "n64/areaexplosion.h"
 #include "n64/combateffect.h"
-#include "n64/drafts/areaexplosion.h"
 
 /** Shell damage-pulse, debris simulation, and removal transition values. */
 enum {

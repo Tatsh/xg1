@@ -1,6 +1,5 @@
-#include "areaexplosion.h"
+#include "n64/areaexplosion.h"
 
-/* @stub Exact instruction matching and subtype storage remain unfinished. */
 void RenderAreaExplosionWithDebris(RacerCameraState *camera,
                                    AreaExplosion *object,
                                    s32 bufferIndex) {
@@ -12,8 +11,8 @@ void RenderAreaExplosionWithDebris(RacerCameraState *camera,
     f32 xAngle;
     f32 yAngle;
     f32 zAngle;
-    s32 opacity;
-    s32 i;
+    s32 alphaOrIndex;
+    AreaExplosion *effect = object;
 
     object->displayListStart = g_pAlternateDisplayListCursor;
     if (object->shellPhase != AREA_EXPLOSION_SHELL_FINISHED) {
@@ -42,7 +41,7 @@ void RenderAreaExplosionWithDebris(RacerCameraState *camera,
         gDPSetTileSize(g_pAlternateDisplayListCursor++,
                        G_TX_RENDERTILE,
                        0,
-                       (-object->texturePhase << AREA_EXPLOSION_SCROLL_SHIFT) &
+                       (-effect->texturePhase << AREA_EXPLOSION_SCROLL_SHIFT) &
                            AREA_EXPLOSION_SCROLL_MASK,
                        (AREA_EXPLOSION_TEXTURE_WIDTH - 1) << G_TEXTURE_IMAGE_FRAC,
                        (AREA_EXPLOSION_TEXTURE_HEIGHT - 1) << G_TEXTURE_IMAGE_FRAC);
@@ -62,7 +61,7 @@ void RenderAreaExplosionWithDebris(RacerCameraState *camera,
         if (g_sPhysicsRaceConfiguration.mode != AREA_EXPLOSION_REDUCED_MODE &&
             g_nRaceLocalPlayerCount < AREA_EXPLOSION_REDUCED_PLAYER_COUNT) {
             BuildScaleMatrix4x4(
-                orientation, object->radius * 2, object->radius * 2, object->radius * 2);
+                orientation, effect->radius * 2, effect->radius * 2, effect->radius * 2);
             CopyMatrixWithAddedTranslation(orientation,
                                            world,
                                            object->position[0] - camera->eyePosition[0],
@@ -89,18 +88,18 @@ void RenderAreaExplosionWithDebris(RacerCameraState *camera,
                             AREA_EXPLOSION_HALO_COLOR,
                             AREA_EXPLOSION_HALO_COLOR,
                             AREA_EXPLOSION_HALO_COLOR,
-                            (u8)object->shellOpacity);
+                            (u8)effect->shellOpacity);
             gDPSetCombineMode(g_pAlternateDisplayListCursor++,
                               AREA_EXPLOSION_CC_TINTED_ALPHA,
                               AREA_EXPLOSION_CC_PASS);
             gSPDisplayList(g_pAlternateDisplayListCursor++, g_adAreaExplosionShell);
         }
         gDPSetRenderMode(g_pAlternateDisplayListCursor++, AREA_EXPLOSION_RENDER_MODE(ZMODE_XLU), 0);
-        gSPDisplayList(g_pAlternateDisplayListCursor++, object->shellModel);
+        gSPDisplayList(g_pAlternateDisplayListCursor++, effect->shellModel);
         gDPSetTileSize(g_pAlternateDisplayListCursor++,
                        G_TX_RENDERTILE,
                        0,
-                       (object->texturePhase << AREA_EXPLOSION_SCROLL_SHIFT) &
+                       (effect->texturePhase << AREA_EXPLOSION_SCROLL_SHIFT) &
                            AREA_EXPLOSION_SCROLL_MASK,
                        (AREA_EXPLOSION_TEXTURE_WIDTH - 1) << G_TEXTURE_IMAGE_FRAC,
                        (AREA_EXPLOSION_TEXTURE_HEIGHT - 1) << G_TEXTURE_IMAGE_FRAC);
@@ -108,7 +107,7 @@ void RenderAreaExplosionWithDebris(RacerCameraState *camera,
         yAngle = GenerateBoundedGameRandom(AREA_EXPLOSION_RANDOM_ANGLE_BOUND);
         zAngle = GenerateBoundedGameRandom(AREA_EXPLOSION_RANDOM_ANGLE_BOUND);
         BuildClockwiseEulerZYXRotationMatrix(world, xAngle, yAngle, zAngle);
-        BuildScaleMatrix4x4(orientation, object->radius, object->radius, object->radius);
+        BuildScaleMatrix4x4(orientation, effect->radius, effect->radius, effect->radius);
         MultiplyMatrices4x4AliasSafe(world, orientation, orientation);
         CopyMatrixWithAddedTranslation(orientation,
                                        world,
@@ -129,9 +128,9 @@ void RenderAreaExplosionWithDebris(RacerCameraState *camera,
                   G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
         if (g_sPhysicsRaceConfiguration.mode != AREA_EXPLOSION_REDUCED_MODE &&
             g_nRaceLocalPlayerCount < AREA_EXPLOSION_REDUCED_PLAYER_COUNT) {
-            opacity = object->shellOpacity * 2;
-            if (opacity >= AREA_EXPLOSION_ALPHA_MAX + 1) {
-                opacity = AREA_EXPLOSION_ALPHA_MAX;
+            alphaOrIndex = effect->shellOpacity * 2;
+            if (alphaOrIndex >= AREA_EXPLOSION_ALPHA_MAX + 1) {
+                alphaOrIndex = AREA_EXPLOSION_ALPHA_MAX;
             }
             gDPSetPrimColor(g_pAlternateDisplayListCursor++,
                             0,
@@ -139,7 +138,7 @@ void RenderAreaExplosionWithDebris(RacerCameraState *camera,
                             AREA_EXPLOSION_ALPHA_MAX,
                             AREA_EXPLOSION_ALPHA_MAX,
                             AREA_EXPLOSION_ALPHA_MAX,
-                            opacity);
+                            alphaOrIndex);
             gDPSetCombineMode(g_pAlternateDisplayListCursor++,
                               AREA_EXPLOSION_CC_TINTED_ALPHA,
                               AREA_EXPLOSION_CC_PASS);
@@ -151,7 +150,7 @@ void RenderAreaExplosionWithDebris(RacerCameraState *camera,
                        G_ON);
             gDPSetTileSize(g_pAlternateDisplayListCursor++,
                            AREA_EXPLOSION_DETAIL_TILE,
-                           (object->texturePhase << AREA_EXPLOSION_SCROLL_SHIFT) &
+                           (effect->texturePhase << AREA_EXPLOSION_SCROLL_SHIFT) &
                                AREA_EXPLOSION_SCROLL_MASK,
                            0,
                            (AREA_EXPLOSION_TEXTURE_WIDTH - 1) << G_TEXTURE_IMAGE_FRAC,
@@ -164,7 +163,7 @@ void RenderAreaExplosionWithDebris(RacerCameraState *camera,
                         AREA_EXPLOSION_ALPHA_MAX,
                         AREA_EXPLOSION_ALPHA_MAX,
                         AREA_EXPLOSION_ALPHA_MAX,
-                        (u8)object->shellOpacity);
+                        (u8)effect->shellOpacity);
         gDPSetCombineMode(g_pAlternateDisplayListCursor++,
                           AREA_EXPLOSION_CC_TEXTURE_ALPHA,
                           AREA_EXPLOSION_CC_PASS);
@@ -180,8 +179,9 @@ void RenderAreaExplosionWithDebris(RacerCameraState *camera,
                        0,
                        (AREA_EXPLOSION_TEXTURE_WIDTH - 1) << G_TEXTURE_IMAGE_FRAC,
                        (AREA_EXPLOSION_TEXTURE_HEIGHT - 1) << G_TEXTURE_IMAGE_FRAC);
-        if (object->kind <= AREA_EXPLOSION_TRIPLE_SHELL_LAST &&
-            object->kind >= AREA_EXPLOSION_TRIPLE_SHELL_FIRST) {
+        if (effect->kind <= AREA_EXPLOSION_TRIPLE_SHELL_LAST ?
+                effect->kind >= AREA_EXPLOSION_TRIPLE_SHELL_FIRST :
+                0) {
             gSPDisplayList(g_pAlternateDisplayListCursor++, g_adAreaExplosionTripleShellFirst);
             gSPDisplayList(g_pAlternateDisplayListCursor++, g_adAreaExplosionTripleShellSecond);
             gSPDisplayList(g_pAlternateDisplayListCursor++, g_adAreaExplosionTripleShellThird);
@@ -192,7 +192,7 @@ void RenderAreaExplosionWithDebris(RacerCameraState *camera,
     gSPEndDisplayList(g_pAlternateDisplayListCursor++);
     if (g_sPhysicsRaceConfiguration.mode != AREA_EXPLOSION_REDUCED_MODE &&
         g_nRaceLocalPlayerCount < AREA_EXPLOSION_REDUCED_PLAYER_COUNT &&
-        object->debrisPhase != AREA_EXPLOSION_DEBRIS_FINISHED) {
+        effect->debrisPhase != AREA_EXPLOSION_DEBRIS_FINISHED) {
         gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adAreaExplosionDebrisSetup);
         gSPClearGeometryMode(g_pGraphicsCommandWriteCursor++,
                              G_CULL_BACK | G_CULL_FRONT | G_TEXTURE_GEN);
@@ -203,23 +203,24 @@ void RenderAreaExplosionWithDebris(RacerCameraState *camera,
                         AREA_EXPLOSION_ALPHA_MAX,
                         AREA_EXPLOSION_ALPHA_MAX,
                         0,
-                        (u8)object->debrisOpacity);
+                        (u8)effect->debrisOpacity);
         BuildScaleMatrix4x4(debrisScale,
-                            object->maximumRadius * AREA_EXPLOSION_DEBRIS_SCALE,
-                            object->maximumRadius * AREA_EXPLOSION_DEBRIS_SCALE,
-                            object->maximumRadius * AREA_EXPLOSION_DEBRIS_SCALE);
-        BuildYRotationMatrixDegrees(spin, object->texturePhase);
-        for (i = 0; i < AREA_EXPLOSION_DEBRIS_COUNT; i++) {
+                            effect->maximumRadius * AREA_EXPLOSION_DEBRIS_SCALE,
+                            effect->maximumRadius * AREA_EXPLOSION_DEBRIS_SCALE,
+                            effect->maximumRadius * AREA_EXPLOSION_DEBRIS_SCALE);
+        BuildYRotationMatrixDegrees(spin, effect->texturePhase);
+        for (alphaOrIndex = 0; alphaOrIndex < AREA_EXPLOSION_DEBRIS_COUNT; alphaOrIndex++) {
             BuildClockwiseEulerZYXRotationMatrix(orientation,
-                                                 object->debrisAngles[i][0],
-                                                 object->debrisAngles[i][1],
-                                                 object->debrisAngles[i][2]);
+                                                 effect->debrisAngles[alphaOrIndex][0],
+                                                 effect->debrisAngles[alphaOrIndex][1],
+                                                 effect->debrisAngles[alphaOrIndex][2]);
             MultiplyMatrices4x4AliasSafe(debrisScale, orientation, orientation);
-            CopyMatrixWithAddedTranslation(orientation,
-                                           world,
-                                           object->debrisPositions[i][0] - object->position[0],
-                                           object->debrisPositions[i][1] - object->position[1],
-                                           object->debrisPositions[i][2] - object->position[2]);
+            CopyMatrixWithAddedTranslation(
+                orientation,
+                world,
+                effect->debrisPositions[alphaOrIndex][0] - object->position[0],
+                effect->debrisPositions[alphaOrIndex][1] - object->position[1],
+                effect->debrisPositions[alphaOrIndex][2] - object->position[2]);
             MultiplyMatrices4x4AliasSafe(world, spin, orientation);
             CopyMatrixWithAddedTranslation(orientation,
                                            world,
@@ -231,7 +232,7 @@ void RenderAreaExplosionWithDebris(RacerCameraState *camera,
             gSPMatrix(g_pGraphicsCommandWriteCursor++,
                       &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
                       G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
-            gSPDisplayList(g_pGraphicsCommandWriteCursor++, object->debrisModels[i]);
+            gSPDisplayList(g_pGraphicsCommandWriteCursor++, effect->debrisModels[alphaOrIndex]);
         }
     }
 }

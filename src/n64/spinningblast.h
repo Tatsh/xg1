@@ -1,7 +1,7 @@
 #ifndef XG1_N64_SPINNINGBLAST_H
 #define XG1_N64_SPINNINGBLAST_H
 
-#include "n64/drafts/areaexplosion.h"
+#include "n64/areaexplosion.h"
 
 /** @ghidraAddress USA: 0x8009c8b8 */
 #define SPINNING_BLAST_HALO_UP_Y 1.0f
