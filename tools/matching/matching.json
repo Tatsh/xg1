@@ -2608,6 +2608,9 @@
   "src/n64/textentryrender.c": {
     "RenderTextEntryDialog": "0x800dbb88"
   },
+  "src/n64/textentrywidget.c": {
+    "HandleTextEntryFieldWidget": "0x800dc724"
+  },
   "src/n64/texturequad.c": {
     "DrawPalettedTextureOrientedQuad": "0x800b9c80"
   },

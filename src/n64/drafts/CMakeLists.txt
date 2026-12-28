@@ -120,7 +120,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   trackpickupload.c
   textracehud.c
   textentryupdate.c
-  textentrywidget.c
   tournamentresults.c
   tournamentrosterrender.c
   twosidedcollision.c

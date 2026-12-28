@@ -1,4 +1,6 @@
-#include "textentrywidget.h"
+#include "n64/textentrywidget.h"
+
+#define ABS(x) ((x) < 0 ? -(x) : (x))
 
 s32 HandleTextEntryFieldWidget(
     MenuEntry *entries, s32 index, s32 event, u32 buttons, void *context) {
@@ -6,7 +8,7 @@ s32 HandleTextEntryFieldWidget(
     u8 *string;
     u16 saved;
     s32 amount;
-    s32 opacity;
+    s32 scrollPixels;
     s32 lowerOpacity;
 
     string = entries[index].value.textBuffer;
@@ -21,8 +23,9 @@ s32 HandleTextEntryFieldWidget(
         SetFontPixelHeight(TEXT_FIELD_FONT_HEIGHT);
         g_nTextEntryTextWidth = CalculateFontTextWidth(text);
         if (g_nTextEntryTextWidth >= entries[index].width - TEXT_FIELD_WIDTH_MARGIN) {
-            amount =
-                g_nTextEntryTextWidth - (entries[index].width / 2 - TEXT_FIELD_SIDE_FADE_WIDTH);
+            s32 inset = entries[index].width / 2 - TEXT_FIELD_SIDE_FADE_WIDTH;
+            amount = g_nTextEntryTextWidth - inset;
+
             if (amount > 0) {
                 entries[index].transition.textScrollOffset =
                     entries[index].fade.targetTextScrollOffset =
@@ -61,11 +64,11 @@ s32 HandleTextEntryFieldWidget(
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
         gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
         gDPSetCombineMode(g_pGraphicsCommandWriteCursor++, G_CC_SHADE, G_CC_SHADE);
-        opacity = g_nTextEntryOpacity;
-        lowerOpacity = opacity;
+        amount = g_nTextEntryOpacity;
+        lowerOpacity = amount;
         if (g_nTextEntryFullScreenLayout) {
+            amount /= 2;
             lowerOpacity /= 3;
-            opacity /= 2;
         }
         QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                                 (s16)entries[index].x,
@@ -75,9 +78,9 @@ s32 HandleTextEntryFieldWidget(
                                 0,
                                 0,
                                 0,
-                                ((u32)opacity << 24) | TEXT_FIELD_GRADIENT_TOP,
+                                ((u32)amount << 24) | TEXT_FIELD_GRADIENT_TOP,
                                 ((u32)lowerOpacity << 24) | TEXT_FIELD_GRADIENT_TOP,
-                                ((u32)opacity << 24) | TEXT_FIELD_GRADIENT_BOTTOM,
+                                ((u32)amount << 24) | TEXT_FIELD_GRADIENT_BOTTOM,
                                 ((u32)lowerOpacity << 24) | TEXT_FIELD_GRADIENT_BOTTOM);
         if (g_nTextEntryFullScreenLayout) {
             QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
@@ -116,9 +119,10 @@ s32 HandleTextEntryFieldWidget(
                       0,
                       entries[index].x + entries[index].width - TEXT_FIELD_CLIP_RIGHT_INSET,
                       TEXT_FIELD_SCREEN_HEIGHT);
+        scrollPixels = TEXT_FIELD_SCROLL_PIXELS(entries[index]);
         RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                   g_szTextEntryFieldFormat,
-                                  entries[index].x - TEXT_FIELD_SCROLL_PIXELS(entries[index]),
+                                  entries[index].x - scrollPixels,
                                   entries[index].y + TEXT_FIELD_TEXT_BASELINE,
                                   1,
                                   1,
@@ -145,17 +149,13 @@ s32 HandleTextEntryFieldWidget(
             g_nTextEntryCharacterWidth = TEXT_FIELD_EMPTY_CHARACTER_WIDTH;
         }
         if (g_nTextEntryTextWidth >= entries[index].width - TEXT_FIELD_WIDTH_MARGIN) {
-            amount =
-                g_nTextEntryCursorWidth - (entries[index].width / 2 - TEXT_FIELD_SIDE_FADE_WIDTH);
+            s32 inset = entries[index].width / 2 - TEXT_FIELD_SIDE_FADE_WIDTH;
+            amount = g_nTextEntryCursorWidth - inset;
+
             if (amount > 0) {
-                if (((entries[index].transition.textScrollOffset >>
-                      TEXT_FIELD_SCROLL_FRACTION_BITS) >= amount ?
-                         (entries[index].transition.textScrollOffset >>
-                          TEXT_FIELD_SCROLL_FRACTION_BITS) -
-                             amount :
-                         amount - (entries[index].transition.textScrollOffset >>
-                                   TEXT_FIELD_SCROLL_FRACTION_BITS)) <
-                    TEXT_FIELD_SCROLL_HYSTERESIS) {
+                if (ABS((entries[index].transition.textScrollOffset >>
+                         TEXT_FIELD_SCROLL_FRACTION_BITS) -
+                        amount) < TEXT_FIELD_SCROLL_HYSTERESIS) {
                     entries[index].fade.targetTextScrollOffset =
                         entries[index].transition.textScrollOffset;
                 } else {
@@ -183,6 +183,7 @@ s32 HandleTextEntryFieldWidget(
         gDPSetCombineMode(g_pGraphicsCommandWriteCursor++, G_CC_SHADE, G_CC_SHADE);
         if ((entries[index].display.cursorBlinkFrame & TEXT_FIELD_BLINK_MASK) <
             TEXT_FIELD_BLINK_VISIBLE_FRAMES) {
+            amount = TEXT_FIELD_CARET_COLOR;
             QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                                     (s16)(entries[index].x -
                                           TEXT_FIELD_SCROLL_PIXELS(entries[index]) +
@@ -193,10 +194,10 @@ s32 HandleTextEntryFieldWidget(
                                     0,
                                     0,
                                     0,
-                                    TEXT_FIELD_CARET_COLOR,
-                                    TEXT_FIELD_CARET_COLOR,
-                                    TEXT_FIELD_CARET_COLOR,
-                                    TEXT_FIELD_CARET_COLOR);
+                                    amount,
+                                    amount,
+                                    amount,
+                                    amount);
         }
         QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
                                 (s16)entries[index].x,

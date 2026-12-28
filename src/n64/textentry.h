@@ -94,7 +94,7 @@ extern s32 g_nTextEntryCharacterWidth;
 extern s32 g_nTextEntryOpacity;
 
 /**
- * @stub
+ * Scroll the text to follow the cursor and draw the field, text, and blinking caret.
  * @ghidraAddress USA: 0x800dc724
  */
 s32 HandleTextEntryFieldWidget(

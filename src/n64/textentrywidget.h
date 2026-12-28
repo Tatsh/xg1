@@ -1,5 +1,5 @@
-#ifndef XG1_TEXTENTRYWIDGET_DRAFT_H
-#define XG1_TEXTENTRYWIDGET_DRAFT_H
+#ifndef XG1_TEXTENTRYWIDGET_H
+#define XG1_TEXTENTRYWIDGET_H
 
 #include "font.h"
 #include "graphicsmemory.h"

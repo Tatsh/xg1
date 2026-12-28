@@ -273,11 +273,6 @@
     "function": "UpdateTextEntryDialog",
     "rodata_address": "0x8009e0e8"
   },
-  "src/n64/drafts/textentrywidget.c": {
-    "address": "0x800dc724",
-    "function": "HandleTextEntryFieldWidget",
-    "rodata_address": "0x8009e180"
-  },
   "src/n64/drafts/textracehud.c": {
     "address": "0x800c1c14",
     "function": "DrawTextRaceHudAndOverlays",

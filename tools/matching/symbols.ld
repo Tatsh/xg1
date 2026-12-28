@@ -1551,3 +1551,7 @@ PROVIDE(g_adProjectileModelMaterial = 0x80109bf0);
 PROVIDE(g_adProjectileTrailSetup = 0x80109c58);
 PROVIDE(g_adProjectileHaloQuad = 0x80109d08);
 PROVIDE(g_abProjectileHaloTexture = 0x801359e8);
+PROVIDE(g_nTextEntryCursorWidth = 0x8017a940);
+PROVIDE(g_nTextEntryTextWidth = 0x8017a944);
+PROVIDE(g_nTextEntryCharacterWidth = 0x8017a948);
+PROVIDE(g_szTextEntryFieldFormat = 0x8009e174);
