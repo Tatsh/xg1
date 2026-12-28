@@ -2692,6 +2692,9 @@
   "src/n64/weaponcontrollercreate.c": {
     "CreateRacerWeaponController": "0x800c6884"
   },
+  "src/n64/weaponcontrols.c": {
+    "ProcessRacerWeaponControls": "0x800b6320"
+  },
   "src/n64/weapondisplacement.c": {
     "CalculateWeaponAttachmentDisplacement": "0x800d1258"
   },

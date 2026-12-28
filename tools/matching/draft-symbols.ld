@@ -384,7 +384,6 @@ PROVIDE(g_dwFullViewportHudDrawCount = 0x80109670);
 PROVIDE(g_adFullHudProjectionMatrix = 0x8017a7b0);
 PROVIDE(g_adFullHudScaleMatrix = 0x8017a770);
 PROVIDE(RenderScenePlaylistEntry = 0x800d982c);
-PROVIDE(g_anRandomRefillWeaponChoices = 0x801078c0);
 PROVIDE(g_adRacerImpactTransformSetup = 0x80107368);
 PROVIDE(g_adRacerImpactFlashSetup = 0x801073e0);
 PROVIDE(g_adRacerImpactFieldMesh = 0x801484e0);

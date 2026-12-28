@@ -1,7 +1,7 @@
 #include "n64/drafts/resultsinit.h"
 #include "n64/drafts/selectionpanel.h"
-#include "n64/drafts/weaponcontrols.h"
 #include "n64/resultsmodel.h"
+#include "n64/weaponcontrols.h"
 
 void InsertRaceHighScoreAndPromptName(void) {
     RacerTrackRecordCandidate *track =

@@ -1,4 +1,4 @@
-#include "n64/drafts/weaponcontrols.h"
+#include "n64/weaponcontrols.h"
 
 #include "n64/tripwirecreate.h"
 
@@ -92,11 +92,7 @@ void ProcessRacerWeaponControls(RacerPhysicsInput *input,
     if (racer->nWeaponCode == RACER_SECONDARY_PORTAL_RETURN &&
         racer->storedPortalProgress == PORTAL_RETURN_EXPIRED) {
         input->buttons |= mapping->weaponFireMask;
-        if (mapping->weaponFireMask) {
-            previousButtons = 0;
-        } else {
-            previousButtons &= 1;
-        }
+        previousButtons &= !mapping->weaponFireMask;
     }
     if ((input->buttons & mapping->weaponFireMask) &&
         !(previousButtons & mapping->weaponFireMask)) {
@@ -190,20 +186,32 @@ void ProcessRacerWeaponControls(RacerPhysicsInput *input,
             CreateRacerCollisionTrail(racer);
             SelectRacerWeaponCode61((RacerState *)racer);
             break;
-        case RACER_SECONDARY_PROTECTIVE_FIELD:
-            racer->activeFieldMode = RACER_FIELD_PROTECTIVE;
+        case RACER_SECONDARY_SEQUENTIAL_LAUNCHER_FIRST:
+        case RACER_SECONDARY_SEQUENTIAL_LAUNCHER_FIRST + 1:
+        case RACER_SECONDARY_SEQUENTIAL_LAUNCHER_FIRST + 2:
+        case RACER_SECONDARY_SEQUENTIAL_LAUNCHER_LAST:
             SelectRacerWeaponCode61((RacerState *)racer);
+            RequestRacerControllerRumble(racer, RACER_WEAPON_RUMBLE_PROJECTILE, 0);
+            sound = RACER_WEAPON_SOUND_PROJECTILE;
+            racer->lastProjectileLaunchTick = g_nSimulationTick;
             break;
         case RACER_SECONDARY_DAMAGE_FIELD:
             racer->activeFieldMode = RACER_FIELD_AREA_DAMAGE;
             SelectRacerWeaponCode61((RacerState *)racer);
             break;
-        case RACER_SECONDARY_AIMED_BEAM:
+        case RACER_SECONDARY_PROTECTIVE_FIELD:
+            racer->activeFieldMode = RACER_FIELD_PROTECTIVE;
             SelectRacerWeaponCode61((RacerState *)racer);
-            racer->lastProjectileLaunchTick = g_nSimulationTick;
+            break;
+        case RACER_SECONDARY_RISING_LAUNCHER:
+            SelectRacerWeaponCode61((RacerState *)racer);
             break;
         case RACER_SECONDARY_AREA_PROJECTILE:
             CreateTrackGuidedAreaProjectile(racer);
+            SelectRacerWeaponCode61((RacerState *)racer);
+            racer->lastProjectileLaunchTick = g_nSimulationTick;
+            break;
+        case RACER_SECONDARY_AIMED_BEAM:
             SelectRacerWeaponCode61((RacerState *)racer);
             racer->lastProjectileLaunchTick = g_nSimulationTick;
             break;
@@ -225,13 +233,6 @@ void ProcessRacerWeaponControls(RacerPhysicsInput *input,
             SelectRacerWeaponCode61((RacerState *)racer);
             sound = RACER_WEAPON_SOUND_DEPLOYED;
             RequestRacerControllerRumble(racer, RACER_WEAPON_RUMBLE_DEPLOYED, 0);
-            break;
-        case RACER_SECONDARY_RISING_LAUNCHER:
-        case RACER_SECONDARY_SEQUENTIAL_LAUNCHER_FIRST:
-        case RACER_SECONDARY_SEQUENTIAL_LAUNCHER_FIRST + 1:
-        case RACER_SECONDARY_SEQUENTIAL_LAUNCHER_FIRST + 2:
-        case RACER_SECONDARY_SEQUENTIAL_LAUNCHER_LAST:
-            SelectRacerWeaponCode61((RacerState *)racer);
             break;
         case RACER_SECONDARY_CLOAK:
             racer->nWeaponCode = RACER_WEAPON_UNEQUIPPED;

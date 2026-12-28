@@ -9,6 +9,7 @@
 #include "n64/racerrankings.h"
 #include "n64/screenshot.h"
 #include "n64/trackmotion.h"
+#include "n64/weaponcontrols.h"
 #include "racehud.h"
 #include "racerai.h"
 #include "raceworker_types.h"
@@ -16,7 +17,6 @@
 #include "sceneanimation.h"
 #include "sound.h"
 #include "taskthread.h"
-#include "weaponcontrols.h"
 
 /** @ghidraAddress USA: 0x80168820 */
 extern s32 g_nRaceSimulationRacerIndex;

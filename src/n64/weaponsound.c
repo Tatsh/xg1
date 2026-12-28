@@ -1,4 +1,4 @@
-#include "n64/drafts/weaponcontrols.h"
+#include "n64/weaponcontrols.h"
 
 enum {
     WEAPON_SOUND_DEFAULT_VOLUME = 0x10000,

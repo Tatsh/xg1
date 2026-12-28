@@ -1,5 +1,5 @@
-#include "n64/drafts/weaponcontrols.h"
 #include "n64/spatialsound.h"
+#include "n64/weaponcontrols.h"
 
 s32 CalculateRacerSpatialSoundParameters(
     RacerPhysicsStateCandidate *racer, f32 *pitch, s32 *volume, s32 *pan, s32 *effectsMix) {

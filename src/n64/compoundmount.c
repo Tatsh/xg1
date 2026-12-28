@@ -1,10 +1,10 @@
 #include "common/matrix.h"
 #include "common/orientationmatrix.h"
-#include "n64/drafts/weaponcontrols.h"
 #include "n64/drafts/weaponrender_types.h"
 #include "n64/drafts/weaponupdate.h"
 #include "n64/matrix.h"
 #include "n64/weaponcontroller.h"
+#include "n64/weaponcontrols.h"
 
 void UpdateHalfScaleWeaponMount(RacerWeaponControllerCandidate *controller) {
     RacerState *racer = controller->racer;

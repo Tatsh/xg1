@@ -1,4 +1,4 @@
-#include "n64/drafts/weaponcontrols.h"
+#include "n64/weaponcontrols.h"
 
 enum {
     SUSTAINED_SOUND_START_VOLUME = 0xc000,

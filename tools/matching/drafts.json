@@ -501,11 +501,6 @@
     "function": "RenderWavingPanelMesh",
     "rodata_address": "0x8009ef48"
   },
-  "src/n64/drafts/weaponcontrols.c": {
-    "address": "0x800b6320",
-    "function": "ProcessRacerWeaponControls",
-    "rodata_address": "0x8009c3b0"
-  },
   "src/n64/drafts/weaponprojectile.c": {
     "address": "0x800c5180",
     "function": "UpdateRacerWeaponProjectile",

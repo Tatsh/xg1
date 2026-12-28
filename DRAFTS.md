@@ -119,7 +119,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [QueryTwoSidedCrossingsInTrackGrid](src/n64/drafts/twosidedgrid.c)               | `0x800b12ec` | 95.27%              | 960            | 952            | No          |
 | [UpdateWavingPanelOscillators](src/n64/drafts/wavingoscillators.c)               | `0x800fcb88` | 92.24%              | 1028           | 1032           | No          |
 | [RenderWavingPanelMesh](src/n64/drafts/wavingpanelmesh.c)                        | `0x800fcf8c` | 94.41%              | 1792           | 1800           | No          |
-| [ProcessRacerWeaponControls](src/n64/drafts/weaponcontrols.c)                    | `0x800b6320` | 95.88%              | 1904           | 1904           | No          |
 | [UpdateRacerWeaponProjectile](src/n64/drafts/weaponprojectile.c)                 | `0x800c5180` | 90.75%              | 3612           | 3572           | No          |
 | [RenderRacerWeaponController](src/n64/drafts/weaponrender.c)                     | `0x800c93a4` | 97.69%              | 32436          | 32404          | No          |
 | [UpdateRacerWeaponController](src/n64/drafts/weaponupdate.c)                     | `0x800c6978` | 92.91%              | 10796          | 10952          | No          |

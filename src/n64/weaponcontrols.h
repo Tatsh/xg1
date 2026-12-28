@@ -1,5 +1,5 @@
-#ifndef XG1_WEAPONCONTROLS_DRAFT_H
-#define XG1_WEAPONCONTROLS_DRAFT_H
+#ifndef XG1_WEAPONCONTROLS_H
+#define XG1_WEAPONCONTROLS_H
 
 #include "beamemitter.h"
 #include "collisiontrail.h"
@@ -141,7 +141,8 @@ extern const f32 g_flHalfScaleWeaponMountLocalHeight;
  */
 void UpdateHalfScaleWeaponMount(struct RacerWeaponControllerCandidate *controller);
 /**
- * @stub Exact instruction matching remains unfinished.
+ * Process held primary fire and new secondary presses. An expired portal forces a return
+ * even when the racer holds the fire button.
  * @ghidraAddress USA: 0x800b6320
  */
 void ProcessRacerWeaponControls(RacerPhysicsInput *input,
