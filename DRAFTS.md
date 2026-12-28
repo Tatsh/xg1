@@ -42,13 +42,11 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderFullViewportRaceHud](src/n64/drafts/fullracehud.c)                        | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |
 | [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                           | `0x80053978` | 91.87%              | 3308           | 3332           | No          |
 | [AcquireProceduralTextureStyle](src/n64/drafts/heatstyle.c)                      | `0x800b2324` | 100.00%             | 484            | 484            | Yes         |
-| [ProjectLensFlareSourceForView](src/n64/drafts/lensflareproject.c)               | `0x800ff1c4` | 91.84%              | 664            | 664            | No          |
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                 | `0x800ff98c` | 91.14%              | 2812           | 2720           | No          |
 | [RelocateLevelPointers](src/n64/drafts/levelrelocate.c)                          | `0x8004f498` | 91.54%              | 920            | 932            | No          |
 | [LoadLevelResources](src/n64/drafts/levelresources.c)                            | `0x8004f954` | 92.51%              | 8272           | 8220           | No          |
 | [DecodeNextLzhufByte](src/n64/drafts/lzhufbyte.c)                                | `0x80057f48` | 88.09%              | 1580           | 1592           | No          |
 | [DecodeLzhufStream](src/n64/drafts/lzhufdecode.c)                                | `0x80057698` | 90.30%              | 1864           | 1864           | No          |
-| [DecodeLzssStream](src/n64/drafts/lzssdecode.c)                                  | `0x80056fac` | 92.97%              | 888            | 892            | No          |
 | [UpdateMenuScreenFadeTransition](src/n64/drafts/menufade.c)                      | `0x8005f154` | 88.35%              | 980            | 1012           | No          |
 | [AnimateMenuPanelTransformAndFade](src/n64/drafts/menupanel.c)                   | `0x800e0734` | 77.21%              | 1032           | 916            | No          |
 | [QueueMenuTexturedQuadWithUv](src/n64/drafts/menuquaduv.c)                       | `0x8005cd68` | 91.68%              | 964            | 956            | No          |

@@ -1,7 +1,7 @@
 #include "n64/lensflareload.h"
 
-#include "n64/drafts/lensflareproject.h"
 #include "n64/drafts/racerphysics.h"
+#include "n64/lensflareproject.h"
 #include "n64/sceneallocation.h"
 
 enum { LENS_FLARE_CREATE_PLAYER_LIMIT = 2, LENS_FLARE_POOL_ACTIVE = 1, LENS_FLARE_SCENE_FLAGS = 8 };

@@ -662,6 +662,9 @@
   "src/n64/lensflareposition.c": {
     "SetReusableLensFlarePosition": "0x80100888"
   },
+  "src/n64/lensflareproject.c": {
+    "ProjectLensFlareSourceForView": "0x800ff1c4"
+  },
   "src/n64/lensflarerelease.c": {
     "ReleaseReusableLensFlare": "0x801008dc"
   },

@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_LENSFLAREPROJECT_H
-#define XG1_N64_DRAFTS_LENSFLAREPROJECT_H
+#ifndef XG1_N64_LENSFLAREPROJECT_H
+#define XG1_N64_LENSFLAREPROJECT_H
 
 #include "n64/drafts/lensflarerender.h"
 #include "n64/drafts/raceviewport.h"

@@ -233,6 +233,12 @@
       "size": 16
     }
   },
+  "src/n64/lensflareproject.c": {
+    ".rdata": {
+      "address": "0x8009f018",
+      "size": 56
+    }
+  },
   "src/n64/libultra/audio/cspmidimsg.c": {
     ".rodata": {
       "address": "0x8004c9c8",
