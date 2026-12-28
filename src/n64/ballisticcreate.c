@@ -14,17 +14,20 @@ void CreateBallisticRacerProjectile(WeaponUpdateRacerCandidate *racer,
     ProjectileVector3 point;
     ProjectileVector3 rearPoint;
     ProjectileVector3 direction;
+    BallisticProjectilePrefix *slot;
     BallisticProjectilePrefix *object;
+    volatile f32 *radius;
     s32 pointIndex;
     s32 side;
 
-    object = AllocateCombatEffectSlot(racer->nWeaponCode);
-    if (!object) {
+    slot = AllocateCombatEffectSlot(racer->nWeaponCode);
+    if (!slot) {
         return;
     }
-    object->update = UpdateBallisticRacerProjectile;
-    object->render = RenderBallisticRacerProjectile;
-    object->flags |= BALLISTIC_DEFERRED_RENDER;
+    slot->update = UpdateBallisticRacerProjectile;
+    slot->render = RenderBallisticRacerProjectile;
+    slot->flags |= BALLISTIC_DEFERRED_RENDER;
+    object = slot;
     object->position.values[0] = origin[0];
     object->position.values[1] = origin[1];
     object->position.values[2] = origin[2];
@@ -84,20 +87,24 @@ void CreateBallisticRacerProjectile(WeaponUpdateRacerCandidate *racer,
         direction.values[2] = z;
     }
     guNormalize(&direction.values[0], &direction.values[1], &direction.values[2]);
-    object->position.values[0] += origin[0];
-    object->position.values[1] += origin[1];
-    object->position.values[2] += origin[2];
     {
+        f32 x, y, z;
         f64 launchX, launchY, launchZ;
+        x = object->position.values[0];
+        y = object->position.values[1];
+        z = object->position.values[2];
+        object->position.values[0] = x + origin[0];
+        object->position.values[1] = y + origin[1];
         launchX = direction.values[0] * BALLISTIC_LAUNCH_SPEED;
+        object->position.values[2] = z + origin[2];
         launchY = direction.values[1] * BALLISTIC_LAUNCH_SPEED;
-        launchZ = direction.values[2] * BALLISTIC_LAUNCH_SPEED;
         object->velocity.values[0] =
-            launchX + (f64)(racer->weaponAimDirection[0] * object->inheritedSpeed);
+            launchX + racer->weaponAimDirection[0] * object->inheritedSpeed;
+        launchZ = direction.values[2] * BALLISTIC_LAUNCH_SPEED;
         object->velocity.values[1] =
-            launchY + (f64)(racer->weaponAimDirection[1] * object->inheritedSpeed);
+            launchY + racer->weaponAimDirection[1] * object->inheritedSpeed;
         object->velocity.values[2] =
-            launchZ + (f64)(racer->weaponAimDirection[2] * object->inheritedSpeed);
+            launchZ + racer->weaponAimDirection[2] * object->inheritedSpeed;
     }
     object->lifetime = BALLISTIC_INITIAL_LIFETIME;
     object->collisionDelay = BALLISTIC_INITIAL_COLLISION_DELAY;
@@ -106,16 +113,16 @@ void CreateBallisticRacerProjectile(WeaponUpdateRacerCandidate *racer,
     object->cachedTrailBufferIndex = BALLISTIC_UNCACHED_BUFFER;
     object->trailWriteIndex = 0;
     object->trailPointCount = PROJECTILE_TRAIL_POINT_CAPACITY;
-    object->unrecovered21c[0] = 0;
-    object->unrecovered21c[1] = 0;
+    object->unrecovered21c = 0;
     object->trailAngle = GenerateBoundedGameRandom(BALLISTIC_INITIAL_ANGLE_RANGE);
     if ((u16)GenerateBoundedGameRandom(BALLISTIC_TRAIL_TURN_CHOICES)) {
         object->trailAngleStep = BALLISTIC_INITIAL_ANGLE_STEP;
     } else {
         object->trailAngleStep = -BALLISTIC_INITIAL_ANGLE_STEP;
     }
-    object->trailMaximumRadius = g_flBallisticInitialTrailRadius;
-    object->trailRadiusRestart = -(object->trailMaximumRadius * g_dBallisticTrailRestartFraction);
+    radius = &object->trailMaximumRadius;
+    *radius = g_flBallisticInitialTrailRadius;
+    object->trailRadiusRestart = -(*radius * g_dBallisticTrailRestartFraction);
     object->trailRadiusStep = g_flBallisticInitialRadiusStep;
     object->cachedTrailVertices = 0;
     for (pointIndex = 0; pointIndex < PROJECTILE_TRAIL_POINT_CAPACITY; pointIndex++) {
@@ -131,5 +138,5 @@ void CreateBallisticRacerProjectile(WeaponUpdateRacerCandidate *racer,
     object->activePathSample = racer->trackProbe.path.activeSample;
     object->pathNodes[0] = racer->trackProbe.path.nodeIndices[0];
     object->pathNodes[1] = racer->trackProbe.path.nodeIndices[1];
-    object->lensFlareIndex = AcquireReusableLensFlareAtPosition(object->position.values);
+    object->lensFlareIndex = AcquireReusableLensFlareAtPosition(slot->position.values);
 }

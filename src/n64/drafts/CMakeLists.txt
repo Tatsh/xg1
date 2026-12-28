@@ -31,7 +31,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     areaexplosionupdate.c
     racerai.c
     racerphysics.c
-    ballisticcreate.c
     racerreset.c
     soundeffectupdate.c
     raceviewport.c
@@ -62,7 +61,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   animationcamera.c
   areaexplosionupdate.c
   artworkpanel.c
-  ballisticcreate.c
   beamemitter.c
   bracketsubtree.c
   chaseformation.c

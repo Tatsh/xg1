@@ -19,11 +19,6 @@
     "function": "RenderAnimatedMenuArtworkPanel",
     "rodata_address": "0x8009e2a8"
   },
-  "src/n64/drafts/ballisticcreate.c": {
-    "address": "0x800d1c48",
-    "function": "CreateBallisticRacerProjectile",
-    "rodata_address": "0x8009dc28"
-  },
   "src/n64/drafts/beamemitter.c": {
     "address": "0x800b4ca4",
     "function": "UpdateDeployableBeamEmitter",
