@@ -1,15 +1,25 @@
-#include "n64/drafts/fixedorientation.h"
+#include "n64/fixedorientation.h"
 
 void BuildFixedOrientationFromDirectionAndUp(
     Mtx *matrix, f32 x, f32 y, f32 z, f32 upX, f32 upY, f32 upZ) {
-    Mtx packed;
+    /* The original stack frame reserves 64 bytes before the three basis vectors. */
+    Mtx unused;
     f32 right[3];
     f32 up[3];
     f32 direction[3];
     f32 rightLength;
     f32 upLength;
     f32 directionLength;
-    u32 *words;
+    u32 *words = (u32 *)matrix;
+    f32 rightX;
+    f32 rightY;
+    f32 rightZ;
+    f32 unitUpX;
+    f32 unitUpY;
+    f32 unitUpZ;
+    f32 directionX;
+    f32 directionY;
+    f32 directionZ;
     u32 first;
     u32 second;
     u32 third;
@@ -51,41 +61,52 @@ void BuildFixedOrientationFromDirectionAndUp(
     upLength = __builtin_sqrtf(up[0] * up[0] + up[1] * up[1] + up[2] * up[2]);
     directionLength = __builtin_sqrtf(direction[0] * direction[0] + direction[1] * direction[1] +
                                       direction[2] * direction[2]);
-    right[0] /= rightLength;
-    right[1] /= rightLength;
-    right[2] /= rightLength;
-    up[0] /= upLength;
-    up[1] /= upLength;
-    up[2] /= upLength;
-    direction[0] /= directionLength;
-    direction[1] /= directionLength;
-    direction[2] /= directionLength;
 
-    words = (u32 *)&packed;
+    rightX = right[0] / rightLength;
+    rightY = right[1] / rightLength;
+    rightZ = right[2] / rightLength;
+    unitUpX = up[0] / upLength;
+    unitUpY = up[1] / upLength;
+    unitUpZ = up[2] / upLength;
+    directionX = direction[0] / directionLength;
+    directionY = direction[1] / directionLength;
+    directionZ = direction[2] / directionLength;
+
     words[6] = 0;
     words[7] = 1;
     words[14] = 0;
-    first = (s32)(right[0] * g_flFixedOrientationFixedScale);
-    second = (s32)(right[1] * g_flFixedOrientationFixedScale);
-    third = (s32)(right[2] * g_flFixedOrientationFixedScale);
+
+    /* Preserve the original vector stores after the homogeneous row is initialised. */
+    right[0] = rightX;
+    right[1] = rightY;
+    right[2] = rightZ;
+    up[0] = unitUpX;
+    up[1] = unitUpY;
+    up[2] = unitUpZ;
+    direction[0] = directionX;
+    direction[1] = directionY;
+    direction[2] = directionZ;
+
+    first = (s32)(rightX * g_flFixedOrientationFixedScale);
+    second = (s32)(rightY * g_flFixedOrientationFixedScale);
+    third = (s32)(rightZ * g_flFixedOrientationFixedScale);
     words[0] = (first & GU_MTX_INTEGER_MASK) | (second >> GU_MTX_FRACTION_BITS);
     words[1] = third & GU_MTX_INTEGER_MASK;
     words[8] = (first << GU_MTX_FRACTION_BITS) | (second & GU_MTX_FRACTION_MASK);
     words[9] = third << GU_MTX_FRACTION_BITS;
-    first = (s32)(up[0] * g_flFixedOrientationFixedScale);
-    second = (s32)(up[1] * g_flFixedOrientationFixedScale);
-    third = (s32)(up[2] * g_flFixedOrientationFixedScale);
+    first = (s32)(unitUpX * g_flFixedOrientationFixedScale);
+    second = (s32)(unitUpY * g_flFixedOrientationFixedScale);
+    third = (s32)(unitUpZ * g_flFixedOrientationFixedScale);
     words[2] = (first & GU_MTX_INTEGER_MASK) | (second >> GU_MTX_FRACTION_BITS);
     words[3] = third & GU_MTX_INTEGER_MASK;
     words[10] = (first << GU_MTX_FRACTION_BITS) | (second & GU_MTX_FRACTION_MASK);
     words[11] = third << GU_MTX_FRACTION_BITS;
-    first = (s32)(direction[0] * g_flFixedOrientationFixedScale);
-    second = (s32)(direction[1] * g_flFixedOrientationFixedScale);
-    third = (s32)(direction[2] * g_flFixedOrientationFixedScale);
+    first = (s32)(directionX * g_flFixedOrientationFixedScale);
+    second = (s32)(directionY * g_flFixedOrientationFixedScale);
+    third = (s32)(directionZ * g_flFixedOrientationFixedScale);
     words[4] = (first & GU_MTX_INTEGER_MASK) | (second >> GU_MTX_FRACTION_BITS);
     words[5] = third & GU_MTX_INTEGER_MASK;
     words[12] = (first << GU_MTX_FRACTION_BITS) | (second & GU_MTX_FRACTION_MASK);
     words[13] = third << GU_MTX_FRACTION_BITS;
     words[15] = 0;
-    *matrix = packed;
 }

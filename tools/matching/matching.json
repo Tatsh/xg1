@@ -482,6 +482,9 @@
   "src/n64/finishranking.c": {
     "RankRacersByProjectedFinishTime": "0x800ae5ec"
   },
+  "src/n64/fixedorientation.c": {
+    "BuildFixedOrientationFromDirectionAndUp": "0x80055be8"
+  },
   "src/n64/fixedscaledeuler.c": {
     "BuildFixedScaledEulerTransform": "0x8005de84"
   },

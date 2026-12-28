@@ -235,6 +235,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(racerlabels.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racerimpactframe.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racershadow.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(fixedorientation.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(positiontargetframe.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(rotatingbeamupdate.c PROPERTIES
@@ -668,6 +669,7 @@ xg1_add_sn64_sources(xg1_n64
   tripwirerender.c
   turnindicator.c
   lensflareocclusion.c
+  fixedorientation.c
   positiontargetframe.c
   rotatingbeamupdate.c
   racertriangleemit.c
