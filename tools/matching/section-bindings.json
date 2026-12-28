@@ -197,6 +197,12 @@
       "size": 24
     }
   },
+  "src/n64/guidedformationcreate.c": {
+    ".rdata": {
+      "address": "0x8009cd08",
+      "size": 56
+    }
+  },
   "src/n64/hingedstripwipe.c": {
     ".rdata": {
       "address": "0x8004bfe8",

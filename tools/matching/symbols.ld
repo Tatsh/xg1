@@ -1,4 +1,5 @@
 /* Addresses recovered from the USA ROM disassembly. */
+PROVIDE(CreateRacerWeaponProjectile = 0x800c4dcc);
 PROVIDE(g_dwPendingInterfaceStringTableSelection = 0x800961a8);
 PROVIDE(CreateSceneAnimationBoundObject = 0x800f8770);
 PROVIDE(g_adBeamEmitterFieldSetup = 0x80107850);

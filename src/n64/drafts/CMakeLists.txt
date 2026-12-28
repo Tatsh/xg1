@@ -97,7 +97,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   bottomrightwipe.c
   scatterwipe.c
   fontlookup.c
-  guidedformationcreate.c
   portalnormals.c
   proceduraltexture.c
   areaexplosioncreate.c

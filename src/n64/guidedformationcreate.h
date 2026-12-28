@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_GUIDEDFORMATIONCREATE_H
-#define XG1_N64_DRAFTS_GUIDEDFORMATIONCREATE_H
+#ifndef XG1_N64_GUIDEDFORMATIONCREATE_H
+#define XG1_N64_GUIDEDFORMATIONCREATE_H
 
 #include "n64/drafts/projectilecreate.h"
 #include "n64/projectileformation.h"

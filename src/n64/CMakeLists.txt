@@ -483,6 +483,7 @@ xg1_add_sn64_sources(xg1_n64
   animateddirectionalquad.c
   contacteffect.c
   contactorientation.c
+  guidedformationcreate.c
   guidedprojectilecreate.c
   guidedprojectileupdate.c
   hingedstripwipe.c

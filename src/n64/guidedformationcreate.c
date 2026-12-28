@@ -1,4 +1,4 @@
-#include "n64/drafts/guidedformationcreate.h"
+#include "n64/guidedformationcreate.h"
 
 #include "common/libultra/include/memory.h"
 #include "n64/scenehooks.h"
@@ -11,20 +11,22 @@ void CreateTrackGuidedProjectileFormation(RacerPhysicsStateCandidate *racer) {
                                               GUIDED_FORMATION_INNER_RIGHT_ANGLE,
                                               GUIDED_FORMATION_OUTER_RIGHT_ANGLE};
     f32 sine, cosine;
-    TrackGuidedProjectileFormationCandidate *object;
+    TrackGuidedProjectileFormationCandidate *slot;
+    TrackGuidedProjectileFormationCandidate *controller;
     s32 first, limit, step, index, next, requestSound;
 
-    object = AllocateCombatEffectSlot(racer->nWeaponCode);
-    if (object) {
-        object->update = UpdateTrackGuidedProjectileFormation;
-        object->flags = 0;
-        object->render = SkipWeaponFormationControllerRendering;
-        memcpy(object->position, racer->chassisEndpoints[1], sizeof(object->position));
-        object->formation.path = racer->trackProbe.path;
-        memcpy(object->formation.velocity,
+    slot = AllocateCombatEffectSlot(racer->nWeaponCode);
+    if (slot) {
+        slot->update = UpdateTrackGuidedProjectileFormation;
+        slot->flags = 0;
+        slot->render = SkipWeaponFormationControllerRendering;
+        memcpy(slot->position, racer->chassisEndpoints[1], sizeof(slot->position));
+        controller = slot;
+        controller->formation.path = racer->trackProbe.path;
+        memcpy(controller->formation.velocity,
                racer->weaponAimDirection,
-               sizeof(object->formation.velocity));
-        object->spread = GUIDED_FORMATION_INITIAL_SPREAD;
+               sizeof(controller->formation.velocity));
+        controller->spread = GUIDED_FORMATION_INITIAL_SPREAD;
         memcpy(aim, racer->weaponAimDirection, sizeof(aim));
         switch (racer->nWeaponCode) {
         case GUIDED_FORMATION_SINGLE:
@@ -48,10 +50,6 @@ void CreateTrackGuidedProjectileFormation(RacerPhysicsStateCandidate *racer) {
             step = 1;
             break;
         case GUIDED_FORMATION_FIVE:
-            first = 0;
-            limit = 5;
-            step = 1;
-            break;
         default:
             first = 0;
             limit = 5;
@@ -59,7 +57,7 @@ void CreateTrackGuidedProjectileFormation(RacerPhysicsStateCandidate *racer) {
             break;
         }
         for (index = PROJECTILE_FORMATION_COUNT - 1; index >= 0; index--) {
-            object->formation.projectiles[index] = 0;
+            controller->formation.projectiles[index] = 0;
         }
         requestSound = 1;
         for (index = first; index < limit; index = next) {
@@ -78,8 +76,12 @@ void CreateTrackGuidedProjectileFormation(RacerPhysicsStateCandidate *racer) {
             NormalizeVectorComponentsUnchecked(&racer->weaponAimDirection[0],
                                                &racer->weaponAimDirection[1],
                                                &racer->weaponAimDirection[2]);
-            object->formation.projectiles[index] = CreateRacerWeaponProjectile(
-                racer, racer->weaponMountPositions[index], &object->formation, index, requestSound);
+            controller->formation.projectiles[index] =
+                CreateRacerWeaponProjectile(racer,
+                                            racer->weaponMountPositions[index],
+                                            &controller->formation,
+                                            index,
+                                            requestSound);
             requestSound = 0;
         }
         memcpy(racer->weaponAimDirection, aim, sizeof(aim));

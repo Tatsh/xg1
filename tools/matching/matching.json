@@ -564,6 +564,9 @@
   "src/n64/graphicstasksubmit.c": {
     "SubmitGraphicsTaskFromDisplayList": "0x8006d824"
   },
+  "src/n64/guidedformationcreate.c": {
+    "CreateTrackGuidedProjectileFormation": "0x800c46b0"
+  },
   "src/n64/guidedprojectilecreate.c": {
     "CreateTrackGuidedAreaProjectile": "0x800fe418"
   },

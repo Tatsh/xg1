@@ -42,7 +42,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderFramebufferTileTransition](src/n64/drafts/framebuffertiles.c)             | `0x800ef808` | 90.34%              | 1648           | 1632           | No          |
 | [RenderFullViewportRaceHud](src/n64/drafts/fullracehud.c)                        | `0x800bfea0` | 93.64%              | 2116           | 2096           | No          |
 | [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                           | `0x80053978` | 91.87%              | 3308           | 3332           | No          |
-| [CreateTrackGuidedProjectileFormation](src/n64/drafts/guidedformationcreate.c)   | `0x800c46b0` | 95.66%              | 816            | 812            | No          |
 | [AcquireProceduralTextureStyle](src/n64/drafts/heatstyle.c)                      | `0x800b2324` | 100.00%             | 484            | 484            | Yes         |
 | [ProjectLensFlareSourceForView](src/n64/drafts/lensflareproject.c)               | `0x800ff1c4` | 91.84%              | 664            | 664            | No          |
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                 | `0x800ff98c` | 91.14%              | 2812           | 2720           | No          |
@@ -92,7 +91,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderScatteredFramebufferTile](src/n64/drafts/scatteredtile.c)                 | `0x800f0260` | 94.17%              | 1180           | 1176           | No          |
 | [DrawScatteredTileScreenWipe](src/n64/drafts/scatterwipe.c)                      | `0x80060724` | 88.01%              | 804            | 804            | No          |
 | [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                     | `0x80104b48` | 97.48%              | 1892           | 1892           | No          |
-| [ExportMaskedBlurScreenshotTga](src/n64/drafts/screenshot.c)                     | `0x8006a3d8` | 91.83%              | 712            | 712            | No          |
 | [ResolveSegmentAgainstTrackTriangleList](src/n64/drafts/segmentcollision.c)      | `0x800afb14` | 96.06%              | 2616           | 2640           | No          |
 | [ResolveSegmentThroughTrackCollisionGrid](src/n64/drafts/segmentgrid.c)          | `0x800b054c` | 95.27%              | 960            | 952            | No          |
 | [HandleVehicleSelectionPreviewSound](src/n64/drafts/selectionpanel.c)            | `0x800e2608` | 100.00%             | 660            | 660            | Yes         |
