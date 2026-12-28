@@ -705,6 +705,7 @@ xg1_add_sn64_sources(xg1_n64
   textentrywidget.c
   defaultsettings.c
   levelrelocate.c
+  swayproprender.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

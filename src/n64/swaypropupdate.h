@@ -1,7 +1,7 @@
 #ifndef XG1_N64_SWAYPROPUPDATE_H
 #define XG1_N64_SWAYPROPUPDATE_H
 
-#include "n64/drafts/swayproprender.h"
+#include "n64/swayproprender.h"
 
 /** Initial squared-distance bound for nearest-racer selection, in world units squared.
  * @ghidraAddress USA: 0x8009f1f4

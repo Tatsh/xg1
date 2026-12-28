@@ -105,7 +105,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   speedsiphon.c
   soundeffectupdate.c
   segmentcollision.c
-  swayproprender.c
   sweptcollision.c
   styledtext.c
   trackcollisiongeometry.c

@@ -238,11 +238,6 @@
     "function": "RenderFormattedStyledText",
     "rodata_address": "0x8004c098"
   },
-  "src/n64/drafts/swayproprender.c": {
-    "address": "0x80103a6c",
-    "function": "RenderSwayingTrackProp",
-    "rodata_address": "0x8009f230"
-  },
   "src/n64/drafts/sweptcollision.c": {
     "address": "0x800af5a4",
     "function": "QuerySweptTrackCollision",

@@ -2582,6 +2582,9 @@
   "src/n64/swaypropcreate.c": {
     "CreateSwayingTrackProp": "0x80103410"
   },
+  "src/n64/swayproprender.c": {
+    "RenderSwayingTrackProp": "0x80103a6c"
+  },
   "src/n64/swaypropupdate.c": {
     "UpdateSwayingTrackProp": "0x801036d8"
   },

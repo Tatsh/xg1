@@ -1,4 +1,4 @@
-#include "n64/drafts/swayproprender.h"
+#include "n64/swayproprender.h"
 
 #include "common/libultra/include/math.h"
 
@@ -6,18 +6,30 @@ void RenderSwayingTrackProp(const RacerCameraState *camera,
                             SwayingTrackPropCandidate *object,
                             s32 bufferIndex) {
     f32 transform[4][4];
-    f32 orientation[4][4];
+    f32 rotation[4][4];
     Mtx *packed = &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex];
+    u32 command = (u32)G_DL << 24;
+    Gfx **displayList = &g_pGraphicsCommandWriteCursor;
+    Gfx *matrix;
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+    register f32(*orientation)[4] __asm__("$16");
+#else
+    f32(*orientation)[4];
+#endif
     f32 x;
     f32 y;
     f32 z;
     f32 sway;
 
-    gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adLitTrackPropSetup);
-    gSPNumLights(g_pGraphicsCommandWriteCursor++, 1);
-    gSPLight(g_pGraphicsCommandWriteCursor++, &object->lighting.l[0], 1);
-    gSPLight(g_pGraphicsCommandWriteCursor++, &object->lighting.a, 2);
-    gSPTexture(g_pGraphicsCommandWriteCursor++,
+    {
+        Gfx *packet = (*displayList)++;
+        packet->words.w0 = command;
+        packet->words.w1 = (u32)(unsigned long)g_adLitTrackPropSetup;
+    }
+    gSPNumLights((*displayList)++, 1);
+    gSPLight((*displayList)++, &object->lighting.l[0], 1);
+    gSPLight((*displayList)++, &object->lighting.a, 2);
+    gSPTexture((*displayList)++,
                SWAY_PROP_TEXTURE_SCALE,
                SWAY_PROP_TEXTURE_SCALE,
                0,
@@ -34,6 +46,7 @@ void RenderSwayingTrackProp(const RacerCameraState *camera,
             object->direction[2] * sway;
         BuildScaleMatrix4x4(
             transform, SWAY_PROP_SWAY_SCALE, SWAY_PROP_SWAY_SCALE, SWAY_PROP_SWAY_SCALE);
+        orientation = rotation;
         BuildDirectionUpOrientationMatrixF(
             orientation,
             object->direction[0] + object->axis[0] * sway * SWAY_PROP_BEND_FACTOR,
@@ -53,6 +66,7 @@ void RenderSwayingTrackProp(const RacerCameraState *camera,
                             SWAY_PROP_ROTATING_SCALE,
                             SWAY_PROP_ROTATING_SCALE,
                             SWAY_PROP_ROTATING_SCALE);
+        orientation = rotation;
         BuildYRotationMatrixDegrees(orientation,
                                     g_nSimulationTick * SWAY_PROP_ROTATION_PER_TICK +
                                         object->phase * SWAY_PROP_ROTATION_PER_PHASE);
@@ -72,7 +86,17 @@ void RenderSwayingTrackProp(const RacerCameraState *camera,
                                    y - camera->eyePosition[1],
                                    z - camera->eyePosition[2]);
     PackFloatMatrixToRspFixed(orientation, packed);
-    gSPMatrix(g_pGraphicsCommandWriteCursor++, packed, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
-    gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_pSwayingTrackPropDisplayList);
+    matrix = (*displayList)++;
+    gSPMatrix(matrix, packed, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    {
+        Gfx *packet = matrix + 1;
+        *displayList = matrix + 2;
+        packet->words.w0 = command;
+        packet->words.w1 = (u32)(unsigned long)g_pSwayingTrackPropDisplayList;
+    }
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+    /* Finish both commands before reloading the cursor for the pipe sync. */
+    __asm__ volatile("" ::: "memory");
+#endif
     gDPPipeSync(g_pGraphicsCommandWriteCursor++);
 }

@@ -1,11 +1,11 @@
 #include "n64/presentationload.h"
 
 #include "common/memory.h"
-#include "n64/drafts/swayproprender.h"
 #include "n64/multipartmodel.h"
 #include "n64/racermodel.h"
 #include "n64/resource.h"
 #include "n64/sceneobjectload.h"
+#include "n64/swayproprender.h"
 
 ScheduledSceneAnimationRecord *LoadScenePresentationResources(s32 selection) {
     ScheduledSceneAnimationRecord *schedule = 0;

@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_SWAYPROPRENDER_H
-#define XG1_N64_DRAFTS_SWAYPROPRENDER_H
+#ifndef XG1_N64_SWAYPROPRENDER_H
+#define XG1_N64_SWAYPROPRENDER_H
 
 #include "n64/drafts/weaponrender_types.h"
 #include "n64/graphicsmemory.h"

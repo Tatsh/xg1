@@ -2,8 +2,8 @@
 
 #include "common/vector.h"
 #include "n64/drafts/raceviewport.h"
-#include "n64/drafts/swayproprender.h"
 #include "n64/libultra/include/gu.h"
+#include "n64/swayproprender.h"
 
 void RenderLitTrackParticles(WeaponRenderCameraCandidate *camera,
                              SceneObject *sceneObject,
