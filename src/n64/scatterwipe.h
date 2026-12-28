@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_SCATTERWIPE_H
-#define XG1_N64_DRAFTS_SCATTERWIPE_H
+#ifndef XG1_N64_SCATTERWIPE_H
+#define XG1_N64_SCATTERWIPE_H
 
 #include "n64/drafts/framebuffertiles.h"
 #include "n64/menu.h"

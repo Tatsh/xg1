@@ -2257,6 +2257,9 @@
   "src/n64/scatterprepare.c": {
     "PrepareFramebufferScatterFade": "0x800f00d8"
   },
+  "src/n64/scatterwipe.c": {
+    "DrawScatteredTileScreenWipe": "0x80060724"
+  },
   "src/n64/scene.c": {
     "MoveSceneObjectSuccessors": "0x8009fc40",
     "UpdateSceneObjectList": "0x8009f630"
