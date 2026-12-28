@@ -359,6 +359,9 @@
   "src/n64/collisioncontact.c": {
     "ResetCollisionContact": "0x8004ee30"
   },
+  "src/n64/collisiontrail.c": {
+    "RenderRacerCollisionTrail": "0x800f568c"
+  },
   "src/n64/collisiontrailcreate.c": {
     "CreateRacerCollisionTrail": "0x800f4f30"
   },

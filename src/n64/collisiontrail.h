@@ -1,5 +1,5 @@
-#ifndef XG1_COLLISIONTRAIL_DRAFT_H
-#define XG1_COLLISIONTRAIL_DRAFT_H
+#ifndef XG1_COLLISIONTRAIL_H
+#define XG1_COLLISIONTRAIL_H
 
 #include "n64/projectilerender.h"
 #include "pooledshots.h"
@@ -146,7 +146,6 @@ void CreateRacerCollisionTrail(RacerPhysicsStateCandidate *racer);
 void UpdateRacerCollisionTrail(RacerCollisionTrailPrefixCandidate *object, void *previous);
 /**
  * Build or reuse a trail mesh and draw the animated halo and trail material.
- * Exact instructions and the marked pool ranges remain unfinished.
  * @param camera Readable eye, target, and up vectors.
  * @param object Writable trail prefix with valid ring and normal data.
  * @param bufferIndex Graphics bank, zero or one.

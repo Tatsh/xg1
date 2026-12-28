@@ -39,11 +39,6 @@
     "function": "UpdateSixRacerChaseFormation",
     "rodata_address": "0x8009bec8"
   },
-  "src/n64/drafts/collisiontrail.c": {
-    "address": "0x800f568c",
-    "function": "RenderRacerCollisionTrail",
-    "rodata_address": "0x8009eae0"
-  },
   "src/n64/drafts/defaultsettings.c": {
     "address": "0x800662e0",
     "function": "InitializeDefaultGameSettings",

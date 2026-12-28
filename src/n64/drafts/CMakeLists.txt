@@ -74,7 +74,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   diagonalbarwipe.c
   driversaveread.c
   racerpathplacement.c
-  collisiontrail.c
   fixedorientation.c
   followcamera.c
   framebuffertiles.c

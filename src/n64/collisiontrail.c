@@ -13,21 +13,23 @@ void RenderRacerCollisionTrail(RacerCameraState *camera,
                                                                   COLLISION_TRAIL_EDGE_T,
                                                                   COLLISION_TRAIL_EDGE_T,
                                                                   COLLISION_TRAIL_EDGE_T};
-    Vtx *vertices;
+    RacerCollisionTrailPrefixCandidate *trail;
+    Vtx *vertices = 0;
     Vtx *center;
     f32 radius;
     f32 radiusStep;
     s32 point;
     s32 trailIndex;
+    s32 oldestPoint;
     s32 side;
     s32 textureS;
 
-    vertices = 0;
-    if (object->cachedTrailBufferIndex != bufferIndex) {
+    trail = object;
+    if (trail->cachedTrailBufferIndex != bufferIndex) {
         vertices = (Vtx *)g_pAlternateDisplayListCursor;
         g_pAlternateDisplayListCursor += COLLISION_TRAIL_VERTEX_COUNT * sizeof(Vtx) / sizeof(Gfx);
     }
-    object->displayListStart = g_pAlternateDisplayListCursor;
+    trail->displayListStart = g_pAlternateDisplayListCursor;
     direction[0] = camera->targetPosition[0];
     direction[1] = camera->targetPosition[1];
     direction[2] = camera->targetPosition[2];
@@ -36,9 +38,9 @@ void RenderRacerCollisionTrail(RacerCameraState *camera,
     up[2] = camera->upVector[2];
     CrossProductWithXAxisFallback(direction, up, right);
     guNormalize(&right[0], &right[1], &right[2]);
-    direction[0] = object->position[0] - camera->eyePosition[0];
-    direction[1] = object->position[2] - camera->eyePosition[1];
-    direction[2] = object->position[1] - camera->eyePosition[2];
+    direction[0] = trail->position[0] - camera->eyePosition[0];
+    direction[1] = trail->position[2] - camera->eyePosition[1];
+    direction[2] = trail->position[1] - camera->eyePosition[2];
     BuildZRotationMatrixDegrees(
         rotation, DotProduct3(right, direction) * COLLISION_TRAIL_HALO_ROTATION_SCALE);
     CopyMatrixWithAddedTranslation(rotation, halo, 0, 0, COLLISION_TRAIL_HALO_DEPTH_OFFSET);
@@ -82,9 +84,9 @@ void RenderRacerCollisionTrail(RacerCameraState *camera,
                    COLLISION_TRAIL_HALO_TILE_EXTENT << G_TEXTURE_IMAGE_FRAC);
     CopyMatrixWithAddedTranslation(orientation,
                                    rotation,
-                                   object->position[0] - camera->eyePosition[0],
-                                   object->position[1] - camera->eyePosition[1],
-                                   object->position[2] - camera->eyePosition[2]);
+                                   trail->position[0] - camera->eyePosition[0],
+                                   trail->position[1] - camera->eyePosition[1],
+                                   trail->position[2] - camera->eyePosition[2]);
     MultiplyMatrices4x4AliasSafe(halo, rotation, rotation);
     PackFloatMatrixToRspFixed(rotation, &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
     gSPMatrix(g_pAlternateDisplayListCursor++,
@@ -102,53 +104,59 @@ void RenderRacerCollisionTrail(RacerCameraState *camera,
                         COLLISION_TRAIL_HALO_COLOR_MINIMUM,
                     COLLISION_TRAIL_HALO_OPACITY);
     gSPDisplayList(g_pAlternateDisplayListCursor++, g_adRacerShotLargeMesh);
-    if (object->cachedTrailBufferIndex != bufferIndex) {
+    if (trail->cachedTrailBufferIndex != bufferIndex) {
         radius = COLLISION_TRAIL_INITIAL_RADIUS;
-        radiusStep = object->trailRadiusStep;
-        object->cachedTrailBufferIndex = bufferIndex;
-        object->cachedTrailVertices = vertices;
-        trailIndex = object->trailWriteIndex + 1;
-        if (trailIndex >= object->trailPointCount) {
-            trailIndex = 0;
+        radiusStep = trail->trailRadiusStep;
+        trailIndex = trail->trailWriteIndex;
+        trail->cachedTrailBufferIndex = bufferIndex;
+        trail->cachedTrailVertices = vertices;
+        oldestPoint = trailIndex + 1;
+        if (oldestPoint >= trail->trailPointCount) {
+            oldestPoint = 0;
         }
-        center = vertices;
-        for (point = 0; point < object->trailPointCount; point++) {
-            if (point == 0) {
+        trailIndex = oldestPoint;
+
+        for (point = 0; point < trail->trailPointCount; point++) {
+            center = &vertices[point * COLLISION_TRAIL_VERTICES_PER_POINT];
+            switch (point) {
+            case 0:
                 textureS = COLLISION_TRAIL_FIRST_S;
-            } else if (point == COLLISION_TRAIL_POINT_CAPACITY - 1) {
+                break;
+            case COLLISION_TRAIL_POINT_CAPACITY - 1:
                 textureS = COLLISION_TRAIL_LAST_S;
-            } else {
+                break;
+            default:
                 textureS = (COLLISION_TRAIL_POINT_CAPACITY - 1 - point) * COLLISION_TRAIL_S_STEP;
+                break;
             }
-            center->v.ob[0] = object->trailPositions[trailIndex][0];
-            center->v.ob[1] = object->trailPositions[trailIndex][1];
-            center->v.ob[2] = object->trailPositions[trailIndex][2];
+            center->v.ob[0] = trail->trailPositions[trailIndex][0];
+            center->v.ob[1] = trail->trailPositions[trailIndex][1];
+            center->v.ob[2] = trail->trailPositions[trailIndex][2];
             center->v.tc[0] = textureS;
             center->v.tc[1] = textureCoordinates[0];
             for (side = 0; side < COLLISION_TRAIL_SIDES; side++) {
                 vertices[point * COLLISION_TRAIL_VERTICES_PER_POINT + side + 1].v.ob[0] =
-                    object->trailPositions[trailIndex][0] +
-                    object->trailNormals[side][trailIndex][0] * radius *
+                    trail->trailPositions[trailIndex][0] +
+                    trail->trailNormals[side][trailIndex][0] * radius *
                         COLLISION_TRAIL_NORMAL_SCALE;
                 vertices[point * COLLISION_TRAIL_VERTICES_PER_POINT + side + 1].v.ob[1] =
-                    object->trailPositions[trailIndex][1] +
-                    object->trailNormals[side][trailIndex][1] * radius *
+                    trail->trailPositions[trailIndex][1] +
+                    trail->trailNormals[side][trailIndex][1] * radius *
                         COLLISION_TRAIL_NORMAL_SCALE;
                 vertices[point * COLLISION_TRAIL_VERTICES_PER_POINT + side + 1].v.ob[2] =
-                    object->trailPositions[trailIndex][2] +
-                    object->trailNormals[side][trailIndex][2] * radius *
+                    trail->trailPositions[trailIndex][2] +
+                    trail->trailNormals[side][trailIndex][2] * radius *
                         COLLISION_TRAIL_NORMAL_SCALE;
                 vertices[point * COLLISION_TRAIL_VERTICES_PER_POINT + side + 1].v.tc[0] = textureS;
                 vertices[point * COLLISION_TRAIL_VERTICES_PER_POINT + side + 1].v.tc[1] =
                     textureCoordinates[side + 1];
             }
             radius += radiusStep;
-            if (radius >= object->trailMaximumRadius) {
-                radiusStep = object->trailRadiusAfterMaximumStep;
+            if (radius >= trail->trailMaximumRadius) {
+                radiusStep = trail->trailRadiusAfterMaximumStep;
             }
             trailIndex++;
-            center += COLLISION_TRAIL_VERTICES_PER_POINT;
-            if (trailIndex >= object->trailPointCount) {
+            if (trailIndex >= trail->trailPointCount) {
                 trailIndex = 0;
             }
         }
@@ -164,17 +172,17 @@ void RenderRacerCollisionTrail(RacerCameraState *camera,
               &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
               G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
     gSPVertex(g_pAlternateDisplayListCursor++,
-              object->cachedTrailVertices,
+              trail->cachedTrailVertices,
               PROJECTILE_TRAIL_BATCH_VERTICES,
               0);
     gSPDisplayList(g_pAlternateDisplayListCursor++, g_adProjectileTrailBatchTriangles);
     gSPVertex(g_pAlternateDisplayListCursor++,
-              object->cachedTrailVertices + PROJECTILE_TRAIL_BATCH_ADVANCE,
+              trail->cachedTrailVertices + PROJECTILE_TRAIL_BATCH_ADVANCE,
               PROJECTILE_TRAIL_BATCH_VERTICES,
               0);
     gSPDisplayList(g_pAlternateDisplayListCursor++, g_adProjectileTrailBatchTriangles);
     gSPVertex(g_pAlternateDisplayListCursor++,
-              object->cachedTrailVertices + PROJECTILE_TRAIL_BATCH_ADVANCE * 2,
+              trail->cachedTrailVertices + PROJECTILE_TRAIL_BATCH_ADVANCE * 2,
               PROJECTILE_TRAIL_FINAL_VERTICES,
               0);
     gSPDisplayList(g_pAlternateDisplayListCursor++, g_adProjectileTrailFinalTriangles);

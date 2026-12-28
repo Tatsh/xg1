@@ -1,5 +1,5 @@
 #include "common/random.h"
-#include "n64/drafts/collisiontrail.h"
+#include "n64/collisiontrail.h"
 #include "n64/recoveryportal.h"
 
 void CreateRacerCollisionTrail(RacerPhysicsStateCandidate *racer) {

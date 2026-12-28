@@ -649,6 +649,7 @@ xg1_add_sn64_sources(xg1_n64
   playlistsound.c
   playlistsoundchannel.c
   transitionpattern.c
+  collisiontrail.c
   collisiontrailcreate.c
   racertrianglecreate.c
   spinningeffectload.c

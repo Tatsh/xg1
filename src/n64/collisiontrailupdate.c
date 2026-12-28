@@ -1,5 +1,5 @@
+#include "n64/collisiontrail.h"
 #include "n64/combateffect.h"
-#include "n64/drafts/collisiontrail.h"
 #include "n64/drafts/weaponrender_types.h"
 #include "n64/weaponcontroller.h"
 
