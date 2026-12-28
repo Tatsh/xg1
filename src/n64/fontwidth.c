@@ -1,4 +1,4 @@
-#include "n64/drafts/fontlookup.h"
+#include "n64/fontlookup.h"
 
 enum {
     FONT_WIDTH_SCALE_SHIFT = 16,

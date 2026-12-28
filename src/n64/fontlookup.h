@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_FONTLOOKUP_H
-#define XG1_N64_DRAFTS_FONTLOOKUP_H
+#ifndef XG1_N64_FONTLOOKUP_H
+#define XG1_N64_FONTLOOKUP_H
 
 #include "n64/font.h"
 

@@ -500,6 +500,9 @@
   "src/n64/fontload.c": {
     "LoadAndRelocateFontDatabase": "0x800619e8"
   },
+  "src/n64/fontlookup.c": {
+    "LookupFontGlyph": "0x80061d04"
+  },
   "src/n64/fontwidth.c": {
     "CalculateFontTextWidth": "0x80062fe8"
   },

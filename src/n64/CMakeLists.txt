@@ -338,6 +338,7 @@ xg1_add_sn64_sources(xg1_n64
   racershadowcreate.c
   fontbegin.c
   fontload.c
+  fontlookup.c
   fontwidth.c
   textentrycharacter.c
   textentryinsert.c

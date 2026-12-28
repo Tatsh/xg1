@@ -1,4 +1,25 @@
-#include "n64/drafts/fontlookup.h"
+#include "n64/fontlookup.h"
+
+static inline s32 StrikeCost(FontFaceStrike *strike) {
+    if (strike->pixelHeight < g_nFontPixelHeight) {
+        s32 heightCost = (g_nFontPixelHeight - strike->pixelHeight) * FONT_LOOKUP_UPSCALE_PENALTY;
+        if (strike->family != g_nFontFamily) {
+            heightCost += FONT_LOOKUP_FAMILY_PENALTY;
+        }
+        return heightCost;
+    } else {
+        s32 heightCost = strike->pixelHeight - g_nFontPixelHeight;
+        if (strike->family != g_nFontFamily) {
+            heightCost += FONT_LOOKUP_FAMILY_PENALTY;
+        }
+        return heightCost;
+    }
+}
+
+static inline void CacheFontStrike(FontFaceStrike *strike, s32 *scaleFixed16) {
+    g_pCachedFontFaceStrike = strike;
+    *scaleFixed16 = (g_nFontPixelHeight << FONT_LOOKUP_SCALE_SHIFT) / strike->pixelHeight;
+}
 
 FontGlyphCandidate *
 LookupFontGlyph(u16 character, s32 *scaleFixed16, FontGlyphCandidate **companion) {
@@ -23,38 +44,11 @@ LookupFontGlyph(u16 character, s32 *scaleFixed16, FontGlyphCandidate **companion
             range = &g_pFontDatabase->ranges[i];
             if (character >= range->firstCharacter &&
                 character < range->firstCharacter + range->characterCount) {
-                strike = range->strikes;
                 best = 0;
-                if (strike->pixelHeight < g_nFontPixelHeight) {
-                    s32 heightCost =
-                        (g_nFontPixelHeight - strike->pixelHeight) * FONT_LOOKUP_UPSCALE_PENALTY;
-                    if (strike->family != g_nFontFamily) {
-                        heightCost += FONT_LOOKUP_FAMILY_PENALTY;
-                    }
-                    cost = heightCost;
-                } else {
-                    s32 heightCost = strike->pixelHeight - g_nFontPixelHeight;
-                    if (strike->family != g_nFontFamily) {
-                        heightCost += FONT_LOOKUP_FAMILY_PENALTY;
-                    }
-                    cost = heightCost;
-                }
+                cost = StrikeCost(&range->strikes[0]);
                 for (j = 1; j < range->strikeCount; j++) {
                     strike = &range->strikes[j];
-                    if (strike->pixelHeight < g_nFontPixelHeight) {
-                        s32 heightCost = (g_nFontPixelHeight - strike->pixelHeight) *
-                                         FONT_LOOKUP_UPSCALE_PENALTY;
-                        if (strike->family != g_nFontFamily) {
-                            heightCost += FONT_LOOKUP_FAMILY_PENALTY;
-                        }
-                        candidateCost = heightCost;
-                    } else {
-                        s32 heightCost = strike->pixelHeight - g_nFontPixelHeight;
-                        if (strike->family != g_nFontFamily) {
-                            heightCost += FONT_LOOKUP_FAMILY_PENALTY;
-                        }
-                        candidateCost = heightCost;
-                    }
+                    candidateCost = StrikeCost(strike);
                     if (candidateCost < cost) {
                         cost = candidateCost;
                         best = j;
@@ -62,9 +56,7 @@ LookupFontGlyph(u16 character, s32 *scaleFixed16, FontGlyphCandidate **companion
                 }
                 strike = &range->strikes[best];
                 g_pCachedFontCharacterRange = range;
-                g_pCachedFontFaceStrike = strike;
-                *scaleFixed16 =
-                    (g_nFontPixelHeight << FONT_LOOKUP_SCALE_SHIFT) / strike->pixelHeight;
+                CacheFontStrike(strike, scaleFixed16);
                 if (companion) {
                     *companion = 0;
                 }
