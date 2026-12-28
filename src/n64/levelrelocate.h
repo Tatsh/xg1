@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_LEVELRELOCATE_H
-#define XG1_N64_DRAFTS_LEVELRELOCATE_H
+#ifndef XG1_N64_LEVELRELOCATE_H
+#define XG1_N64_LEVELRELOCATE_H
 
 #include "n64/drafts/sweptcollision.h"
 

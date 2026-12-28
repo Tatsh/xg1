@@ -77,7 +77,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   rearradar.c
   fullracehud.c
   gamescheduler.c
-  levelrelocate.c
   levelresources.c
   lensflarerender.c
   lzhufdecode.c

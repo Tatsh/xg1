@@ -1,4 +1,4 @@
-#include "n64/drafts/levelrelocate.h"
+#include "n64/levelrelocate.h"
 
 #include "common/memory.h"
 #include "common/trianglenormal.h"
@@ -9,8 +9,10 @@ enum { LEVEL_RELOCATION_OFFSET_MASK = 0x00ffffff, LEVEL_RELOCATION_FIELD_EXTRA_R
     ((void *)(((u32)(pointer) & LEVEL_RELOCATION_OFFSET_MASK) + (u32)(base)))
 
 void RelocateLevelPointers(LevelRelocationRootPrefix *dataRoot, void *assetBase) {
-    s32 i, j, cellCount, maximumNormalIndex;
+    void *payload;
+    s32 i, nextNormal, cellCount, index;
     s32 groupIndex, normalIndex;
+    TrackVectorFieldRecord *field;
     LevelSpatialCellCandidate **cells;
     LevelSpatialCellCandidate *cell;
     LevelPointLightPrefixCandidate **lights;
@@ -20,7 +22,6 @@ void RelocateLevelPointers(LevelRelocationRootPrefix *dataRoot, void *assetBase)
     LevelVertexBatchCandidate *batches;
     s16(*positions)[3];
     Vtx *vertices;
-    const s16 *firstVertex, *secondVertex, *thirdVertex;
     u32 address, vertexFormat;
     s32 first, second, third;
 
@@ -35,12 +36,12 @@ void RelocateLevelPointers(LevelRelocationRootPrefix *dataRoot, void *assetBase)
     if (dataRoot->collision.level.vectorFields) {
         dataRoot->collision.level.vectorFields =
             LEVEL_RELOCATED_ADDRESS(assetBase, dataRoot->collision.level.vectorFields);
+        field = dataRoot->collision.level.vectorFields;
         for (i = 0; i < dataRoot->collision.level.vectorFieldLastIndex +
                             LEVEL_RELOCATION_FIELD_EXTRA_RECORDS;
-             i++) {
-            if (dataRoot->collision.level.vectorFields[i].boundary) {
-                dataRoot->collision.level.vectorFields[i].boundary = LEVEL_RELOCATED_ADDRESS(
-                    assetBase, dataRoot->collision.level.vectorFields[i].boundary);
+             i++, field++) {
+            if (field->boundary) {
+                field->boundary = LEVEL_RELOCATED_ADDRESS(assetBase, field->boundary);
             }
         }
     }
@@ -69,16 +70,18 @@ void RelocateLevelPointers(LevelRelocationRootPrefix *dataRoot, void *assetBase)
     cellCount = dataRoot->collision.level.spatialCellsX * dataRoot->collision.level.spatialCellsZ;
     cells = dataRoot->collision.level.spatialCells;
     for (i = 0; i < cellCount; i++) {
-        if (cells[i]) {
-            cells[i] = LEVEL_RELOCATED_ADDRESS(assetBase, cells[i]);
-            for (cell = cells[i]; cell->payload.data; cell++) {
+        if (*cells) {
+            *cells = LEVEL_RELOCATED_ADDRESS(assetBase, *cells);
+            for (cell = *cells; cell->payload.data; cell++) {
                 if ((u32)cell->payload.data & LEVEL_RELOCATION_ADDRESS_BIT) {
                     break;
                 }
-                cell->payload.data = LEVEL_RELOCATED_ADDRESS(assetBase, cell->payload.data);
+                payload = cell->payload.data =
+                    LEVEL_RELOCATED_ADDRESS(assetBase, cell->payload.data);
                 if (cell->countAndFlags & LEVEL_CELL_POINT_LIGHTS) {
-                    lights = cell->payload.pointLights;
-                    for (j = cell->countAndFlags & LEVEL_CELL_COUNT_MASK; j > 0; j--, lights++) {
+                    lights = payload;
+                    for (index = cell->countAndFlags & LEVEL_CELL_COUNT_MASK; index > 0;
+                         index--, lights++) {
                         if (!((u32)*lights & LEVEL_RELOCATION_ADDRESS_BIT)) {
                             *lights = LEVEL_RELOCATED_ADDRESS(assetBase, *lights);
                         }
@@ -86,29 +89,33 @@ void RelocateLevelPointers(LevelRelocationRootPrefix *dataRoot, void *assetBase)
                 }
             }
         }
+        cells++;
     }
-    maximumNormalIndex = 0;
-    groupIndex = 0;
+    index = 0;
     normalIndex = 0;
-    triangles = dataRoot->collision.triangles;
-    for (i = 0; i < dataRoot->triangleCount; i++) {
-        normalIndex = (u16)(normalIndex + triangles[i].normalIndex);
-        triangles[i].normalIndex = normalIndex;
-        groupIndex = (u16)(groupIndex + triangles[i].groupIndex);
-        triangles[i].groupIndex = groupIndex;
-        if (maximumNormalIndex < triangles[i].normalIndex) {
-            maximumNormalIndex = triangles[i].normalIndex;
+    groupIndex = 0;
+    payload = dataRoot->collision.triangles;
+    triangle = payload;
+    for (i = 0; i < dataRoot->triangleCount; i++, triangle++) {
+        normalIndex = triangle->normalIndex += normalIndex;
+        groupIndex = triangle->groupIndex += groupIndex;
+        if (index < triangle->normalIndex) {
+            index = triangle->normalIndex;
         }
     }
-    dataRoot->collision.normals =
-        AllocateMainResourceArena((maximumNormalIndex + 1) * sizeof(*normal));
-    triangles = dataRoot->collision.triangles;
+    dataRoot->collision.normals = AllocateMainResourceArena((index + 1) * sizeof(*normal));
+    payload = dataRoot->collision.triangles;
+    triangles = payload;
     batches = dataRoot->collision.level.vertexBatches;
     normal = dataRoot->collision.normals;
-    j = 0;
-    for (i = 0, triangle = triangles; i < dataRoot->triangleCount; i++, triangle++) {
-        if (triangles[i].normalIndex == j) {
-            address = batches[triangles[i].groupIndex].vertexAddressAndFlags;
+    nextNormal = 0;
+    /* The original loop advances separate cursors for the indices and the batch metadata. */
+    for (i = 0; i < dataRoot->triangleCount;
+         triangles++, i++, payload = (TrackCollisionTriangleCandidate *)payload + 1) {
+        index = triangles->normalIndex;
+        if (index == nextNormal) {
+            triangle = payload;
+            address = batches[triangles->groupIndex].vertexAddressAndFlags;
             vertexFormat = address & LEVEL_POSITION_BATCH_FLAG;
             address |= LEVEL_RELOCATION_ADDRESS_BIT;
             first = triangle->vertexIndices & LEVEL_TRIANGLE_VERTEX_MASK;
@@ -118,18 +125,16 @@ void RelocateLevelPointers(LevelRelocationRootPrefix *dataRoot, void *assetBase)
                     LEVEL_TRIANGLE_VERTEX_MASK;
             if (vertexFormat) {
                 positions = (s16(*)[3])address;
-                firstVertex = positions[first];
-                secondVertex = positions[second];
-                thirdVertex = positions[third];
+                ComputeShortTriangleUnitNormal(
+                    positions[first], positions[second], positions[third], normal[nextNormal]);
             } else {
                 vertices = (Vtx *)address;
-                firstVertex = vertices[first].v.ob;
-                secondVertex = vertices[second].v.ob;
-                thirdVertex = vertices[third].v.ob;
+                ComputeShortTriangleUnitNormal(vertices[first].v.ob,
+                                               vertices[second].v.ob,
+                                               vertices[third].v.ob,
+                                               normal[nextNormal]);
             }
-            ComputeShortTriangleUnitNormal(firstVertex, secondVertex, thirdVertex, *normal);
-            normal++;
-            j++;
+            nextNormal++;
         }
     }
 }

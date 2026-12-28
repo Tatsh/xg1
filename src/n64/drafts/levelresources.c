@@ -3,7 +3,7 @@
 #include "lzhuf.h"
 #include "memory.h"
 #include "n64/breakpoint.h"
-#include "n64/drafts/levelrelocate.h"
+#include "n64/levelrelocate.h"
 #include "n64/romdma.h"
 #include "resource.h"
 #include "textureutil.h"

@@ -1,5 +1,5 @@
-#include "n64/drafts/levelrelocate.h"
 #include "n64/drafts/racerai.h"
+#include "n64/levelrelocate.h"
 
 /** Path-weight slots used by this comparison. */
 enum {

@@ -84,11 +84,6 @@
     "function": "RenderLensFlareSourceForView",
     "rodata_address": "0x8009f07c"
   },
-  "src/n64/drafts/levelrelocate.c": {
-    "address": "0x8004f498",
-    "function": "RelocateLevelPointers",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/levelresources.c": {
     "address": "0x8004f954",
     "function": "LoadLevelResources",
