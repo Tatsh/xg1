@@ -815,6 +815,12 @@
       "size": 36
     }
   },
+  "src/n64/trackpickupload.c": {
+    ".rdata": {
+      "address": "0x8009b898",
+      "size": 24
+    }
+  },
   "src/n64/trackpickuprecycle.c": {
     ".rdata": {
       "address": "0x8009b9c8",

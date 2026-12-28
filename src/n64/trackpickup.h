@@ -24,7 +24,7 @@ typedef struct TrackPickupCandidate {
     f32 scale;
     f32 trackDirectionY;
     u16 textureScroll;
-    u8 unrecoveredD2[2]; /* +0xd2; initialised, but no reader established. */
+    u16 unrecoveredD2; /* +0xd2. The loader clears this halfword. */
     u8 variantSet;
     u8 variantIndex;
     s16 phase;

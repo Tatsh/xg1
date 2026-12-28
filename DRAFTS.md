@@ -75,7 +75,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderTournamentRosterScreen](src/n64/drafts/tournamentrosterrender.c)          | `0x800f2dcc` | 93.29%              | 1472           | 1488           | No          |
 | [TraverseTrackCollisionGeometry](src/n64/drafts/trackcollisiongeometry.c)        | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
 | [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                | `0x800a01d8` | 91.29%              | 2244           | 2260           | No          |
-| [LoadTrackPickup](src/n64/drafts/trackpickupload.c)                              | `0x8009fc50` | 93.83%              | 1416           | 1412           | No          |
 | [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                 | `0x800dfe94` | 87.61%              | 1332           | 1288           | No          |
 | [TestTwoSidedTrackTriangleCrossings](src/n64/drafts/twosidedcollision.c)         | `0x800b090c` | 93.35%              | 2528           | 2556           | No          |
 | [RenderWavingPanelMesh](src/n64/drafts/wavingpanelmesh.c)                        | `0x800fcf8c` | 94.41%              | 1792           | 1800           | No          |

@@ -344,7 +344,6 @@ PROVIDE(g_aavFramebufferTransitionVertices = 0x801807d0);
 PROVIDE(g_sMenuPerspectiveViewProjection = 0x801630a8);
 PROVIDE(g_szTournamentRosterHeadingStyle = 0x8009e9b8);
 PROVIDE(g_szTournamentRosterHeadingFormat = 0x8009e9c0);
-PROVIDE(g_apTrackPickupVariantSets = 0x80106994);
 PROVIDE(g_sPostRaceResultsScreen = 0x8010d1f0);
 PROVIDE(g_flFixedOrientationDirectionFallbackZ = 0x8004bc7c);
 PROVIDE(g_flFixedOrientationUpFallbackY = 0x8004bc80);

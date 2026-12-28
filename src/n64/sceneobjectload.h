@@ -3,7 +3,6 @@
 
 #include "n64/drafts/lensflarerender.h"
 #include "n64/drafts/raceinit.h"
-#include "n64/drafts/trackpickupload.h"
 #include "n64/lensflareload.h"
 #include "n64/pooledshots.h"
 #include "n64/proceduralquadload.h"
@@ -12,6 +11,7 @@
 #include "n64/scheduledanimationload.h"
 #include "n64/swaypropcreate.h"
 #include "n64/trackparticleload.h"
+#include "n64/trackpickupload.h"
 #include "n64/trackportalload.h"
 
 /** Scene-stream tags observed in the dispatcher and their constructor behaviour. */

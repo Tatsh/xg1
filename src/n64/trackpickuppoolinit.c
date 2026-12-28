@@ -1,5 +1,5 @@
-#include "n64/drafts/trackpickupload.h"
 #include "n64/sceneobjectload.h"
+#include "n64/trackpickupload.h"
 #include "n64/trackpickupspawn.h"
 
 void InitializeReusableTrackPickupPool(void) {

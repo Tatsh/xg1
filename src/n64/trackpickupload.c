@@ -1,13 +1,17 @@
-#include "n64/drafts/trackpickupload.h"
+#include "n64/trackpickupload.h"
+
+#include <stddef.h>
 
 typedef struct {
     f32 values[3];
 } PickupLoadVector;
 
-s32 LoadTrackPickup(TrackPickupSceneRecord *record, ReusableTrackPickupPoolPrefix *pool, s32 slot) {
+s32 LoadTrackPickup(TrackPickupSceneRecord *entry, ReusableTrackPickupPoolPrefix *pool, s32 slot) {
     PickupLoadVector start, normal;
     TrackPathProbeCandidate path;
+    TrackPickupSceneRecord *record = entry;
     s32 i;
+    size_t cooldownBase;
     TrackPickupCandidate *object;
 
     if (record->variantSet != PICKUP_LOAD_BOOST_SET && slot == PICKUP_LOAD_NO_SLOT) {
@@ -29,8 +33,8 @@ s32 LoadTrackPickup(TrackPickupSceneRecord *record, ReusableTrackPickupPoolPrefi
         return PICKUP_LOAD_RECORD_BYTES;
     }
     object->scene.update = (SceneObjectUpdate *)UpdateTrackPickup;
-    object->scene.render = (SceneObjectRender *)RenderTrackPickup;
     object->flags = PICKUP_LOAD_ENABLED;
+    object->scene.render = (SceneObjectRender *)RenderTrackPickup;
     object->variantSet = record->variantSet;
     object->variantIndex = record->initialVariantIndex;
     object->position[0] = record->position[0];
@@ -48,8 +52,7 @@ s32 LoadTrackPickup(TrackPickupSceneRecord *record, ReusableTrackPickupPoolPrefi
         g_adWeaponActivationConfigurations[object->variants[object->variantIndex]].displayList;
     object->variantIndex = PICKUP_LOAD_BEFORE_FIRST_VARIANT;
     object->textureScroll = PICKUP_LOAD_INITIAL_SCROLL;
-    object->unrecoveredD2[0] = 0;
-    object->unrecoveredD2[1] = 0;
+    object->unrecoveredD2 = 0;
     if (record->reusable == PICKUP_LOAD_ENABLED) {
         object->variants = object->localVariants;
         object->localVariants[1] = TRACK_PICKUP_SEQUENCE_END;
@@ -61,9 +64,11 @@ s32 LoadTrackPickup(TrackPickupSceneRecord *record, ReusableTrackPickupPoolPrefi
         object->phase = TRACK_PICKUP_WAITING;
         object->reusable = 0;
     }
-    object->remainingFrames = g_nFinishDetectionDisabled ?
-                                  GenerateBoundedGameRandom(PICKUP_LOAD_RANDOM_DELAY) :
-                                  PICKUP_LOAD_DEFAULT_DELAY;
+    if (g_nFinishDetectionDisabled) {
+        object->remainingFrames = GenerateBoundedGameRandom(PICKUP_LOAD_RANDOM_DELAY);
+    } else {
+        object->remainingFrames = PICKUP_LOAD_DEFAULT_DELAY;
+    }
     object->upVector[0] = 0;
     object->upVector[2] = 0;
     object->upVector[1] = PICKUP_LOAD_INITIAL_UP;
@@ -97,9 +102,9 @@ s32 LoadTrackPickup(TrackPickupSceneRecord *record, ReusableTrackPickupPoolPrefi
     object->orientationTarget[2] =
         object->position[2] + object->upVector[2] * PICKUP_LOAD_ORIENTATION_OFFSET;
     object->trackSideOffset = path.sampleSideOffsets[path.activeSample];
-    object->ambient.l.col[0] = object->ambient.l.col[1] = object->ambient.l.col[2] =
+    object->ambient.l.col[2] = object->ambient.l.col[1] = object->ambient.l.col[0] =
         PICKUP_LOAD_AMBIENT;
-    object->ambient.l.colc[0] = object->ambient.l.colc[1] = object->ambient.l.colc[2] =
+    object->ambient.l.colc[2] = object->ambient.l.colc[1] = object->ambient.l.colc[0] =
         PICKUP_LOAD_AMBIENT_COPY;
     object->lights[0].l.col[0] = 0;
     object->lights[0].l.col[1] = PICKUP_LOAD_LIGHT_COLOR;
@@ -110,22 +115,32 @@ s32 LoadTrackPickup(TrackPickupSceneRecord *record, ReusableTrackPickupPoolPrefi
     object->lights[0].l.dir[0] = object->upVector[0] * PICKUP_LOAD_LIGHT_DIRECTION;
     object->lights[0].l.dir[1] = object->upVector[1] * PICKUP_LOAD_LIGHT_DIRECTION;
     object->lights[0].l.dir[2] = object->upVector[2] * PICKUP_LOAD_LIGHT_DIRECTION;
-    object->lights[1].l.col[0] = object->lights[1].l.col[1] = object->lights[1].l.col[2] =
+    object->lights[1].l.col[2] = object->lights[1].l.col[1] = object->lights[1].l.col[0] =
         PICKUP_LOAD_LIGHT_COLOR;
-    object->lights[1].l.colc[0] = object->lights[1].l.colc[1] = object->lights[1].l.colc[2] =
+    object->lights[1].l.colc[2] = object->lights[1].l.colc[1] = object->lights[1].l.colc[0] =
         PICKUP_LOAD_LIGHT_COPY;
     object->lights[1].l.dir[0] = object->upVector[0] * PICKUP_LOAD_OPPOSITE_LIGHT_DIRECTION;
     object->lights[1].l.dir[1] = object->upVector[1] * PICKUP_LOAD_OPPOSITE_LIGHT_DIRECTION;
     object->lights[1].l.dir[2] = object->upVector[2] * PICKUP_LOAD_OPPOSITE_LIGHT_DIRECTION;
     object->scale = 0;
-    for (i = TRACK_PICKUP_RACER_CAPACITY - 1; i >= 0; i--) {
-        object->racerCooldowns[i] = 0;
+    i = TRACK_PICKUP_RACER_CAPACITY - 1;
+    cooldownBase = (size_t)object + i;
+    while (i >= 0) {
+        *(u8 *)(cooldownBase + offsetof(TrackPickupCandidate, racerCooldowns)) = 0;
+        i--;
+        cooldownBase--;
     }
     object->cachedRenderTick = g_dwRaceHudRenderFrameCounter - 1;
     if (g_nFinishDetectionDisabled) {
+        s16 *variant;
+
         i = 0;
-        while (object->variants[i] != TRACK_PICKUP_SEQUENCE_END &&
-               object->variants[i] != TRACK_PICKUP_SEQUENCE_RESTART) {
+        variant = object->variants;
+        for (;;) {
+            s16 value = *variant++;
+            if (value == TRACK_PICKUP_SEQUENCE_END || value == TRACK_PICKUP_SEQUENCE_RESTART) {
+                break;
+            }
             i++;
         }
         object->variantCount = i;

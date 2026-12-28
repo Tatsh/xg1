@@ -1,7 +1,7 @@
 #ifndef XG1_N64_TRACKPICKUPSPAWN_H
 #define XG1_N64_TRACKPICKUPSPAWN_H
 
-#include "n64/drafts/trackpickupload.h"
+#include "n64/trackpickupload.h"
 
 /** Negative threshold used by the original asymmetric lateral clamp, in world units.
  * @ghidraAddress USA: 0x8009b9d8

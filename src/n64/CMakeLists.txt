@@ -109,6 +109,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(audiosnapshot.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
   set_source_files_properties(audiodmacache.c audiosubmit.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(framebufferprepare.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
+  set_source_files_properties(trackpickupload.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(collisiontrailupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(textentrycharacter.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(choicewidget.c textbutton.c PROPERTIES
@@ -331,6 +332,7 @@ xg1_add_sn64_sources(xg1_n64
   musicplayback.c
   expanding_flash_update.c
   expandingflashcreate.c
+  trackpickupload.c
   trackpickuppoolinit.c
   tournament_results_update.c
   locked_mode_password.c

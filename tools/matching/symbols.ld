@@ -1010,6 +1010,7 @@ PROVIDE(g_dWeaponHudZRotationFrequency = 0x8009c8f8);
 PROVIDE(g_dWeaponHudRotationAmplitude = 0x8009c900);
 PROVIDE(g_adTurnIndicatorModel = 0x80109488);
 PROVIDE(g_adTurnIndicatorSetup = 0x801095d0);
+PROVIDE(g_apTrackPickupVariantSets = 0x80106994);
 PROVIDE(g_adWeaponActivationConfigurations = 0x80106b04);
 PROVIDE(g_adArticulatedWeaponMountSides = 0x8009d8ac);
 PROVIDE(g_flArticulatedMountNegativeBaseX = 0x8009dbd8);

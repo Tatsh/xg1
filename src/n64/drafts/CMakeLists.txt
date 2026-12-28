@@ -55,7 +55,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(rearradar.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
   set_source_files_properties(textentryupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(textracehud.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-expensive-optimizations;-fno-cse-follow-jumps")
-  set_source_files_properties(trackpickupload.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
 endif()
 
 xg1_add_sn64_sources(xg1_n64_drafts selectionpanel.c FUNCTIONS
@@ -113,7 +112,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   trackcollisiongeometry.c
   trackpickup.c
   trackrecordpreview.c
-  trackpickupload.c
   textracehud.c
   textentryupdate.c
   tournamentresults.c

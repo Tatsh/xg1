@@ -1,7 +1,7 @@
 #include "common/memory.h"
-#include "n64/drafts/trackpickupload.h"
 #include "n64/scorepickup.h"
 #include "n64/scorepickupinit.h"
+#include "n64/trackpickupload.h"
 
 s32 CreateTrackScorePickup(const TrackPickupSceneRecord *record) {
     TrackPickupSceneRecord *source = (TrackPickupSceneRecord *)record;

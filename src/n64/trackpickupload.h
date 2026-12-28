@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_TRACKPICKUPLOAD_H
-#define XG1_N64_DRAFTS_TRACKPICKUPLOAD_H
+#ifndef XG1_N64_TRACKPICKUPLOAD_H
+#define XG1_N64_TRACKPICKUPLOAD_H
 
 #include "n64/drafts/raceconfiguration.h"
 #include "n64/drafts/racerreset.h"

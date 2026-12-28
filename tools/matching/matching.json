@@ -2705,6 +2705,9 @@
   "src/n64/trackpathprobeinit.c": {
     "InitializeTrackPathProbe": "0x8004ebf4"
   },
+  "src/n64/trackpickupload.c": {
+    "LoadTrackPickup": "0x8009fc50"
+  },
   "src/n64/trackpickuppoolinit.c": {
     "InitializeReusableTrackPickupPool": "0x800a0fb4"
   },
