@@ -1941,6 +1941,9 @@
   "src/n64/playlistrender.c": {
     "RenderScenePlaylistPresentation": "0x800d9f30"
   },
+  "src/n64/playlistsound.c": {
+    "UpdateScenePlaylistSpatialSoundParameters": "0x800da73c"
+  },
   "src/n64/playlistsoundchannel.c": {
     "HandleScenePlaylistSoundChannel": "0x800daef8"
   },

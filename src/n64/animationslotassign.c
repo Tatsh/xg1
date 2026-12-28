@@ -1,6 +1,6 @@
 #include "common/animationinit.h"
 #include "n64/animationbound.h"
-#include "n64/drafts/playlistsound.h"
+#include "n64/playlistsound.h"
 #include "n64/scenehooks.h"
 
 enum { SCENE_ANIMATION_SLOT_REUSE_DELAY = 9 };

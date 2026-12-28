@@ -2,7 +2,7 @@
 
 #include "common/animationposition.h"
 #include "common/sceneanimation.h"
-#include "n64/drafts/playlistsound.h"
+#include "n64/playlistsound.h"
 
 void AdvanceSceneAnimationState(SceneAnimationState *state, f32 frames) {
     SceneAnimationSlot *slot;

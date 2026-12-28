@@ -214,6 +214,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(raceinterface.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(vehicleselectioninit.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(playlistrender.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(playlistsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(playlistsoundchannel.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(tripwire.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(spinningeffectload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -621,6 +622,7 @@ xg1_add_sn64_sources(xg1_n64
   resultssaveprompt.c
   trackmotion.c
   playlistrender.c
+  playlistsound.c
   playlistsoundchannel.c
   transitionpattern.c
   collisiontrailcreate.c

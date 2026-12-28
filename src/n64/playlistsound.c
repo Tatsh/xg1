@@ -1,4 +1,4 @@
-#include "playlistsound.h"
+#include "n64/playlistsound.h"
 
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))
 #define MAX(a, b) ((a) <= (b) ? (b) : (a))
@@ -16,7 +16,6 @@ void UpdateScenePlaylistSpatialSoundParameters(ScenePlaylistAnimationPrefixCandi
     f32 direction[3];
     f32 relativeVelocity[3];
     SceneAnimationSlot *slot;
-    ScenePlaylistSoundChannel *channel;
     f32 speed;
     f32 pitch;
     f32 volume;
@@ -49,7 +48,7 @@ void UpdateScenePlaylistSpatialSoundParameters(ScenePlaylistAnimationPrefixCandi
             }
         }
         if (slotIndex < SCENE_PLAYLIST_SLOT_COUNT) {
-            channel = &channels[channelIndex];
+
             for (slotIndex = 0; slotIndex < SCENE_PLAYLIST_SLOT_COUNT; slotIndex++) {
                 slot = &animation->slots[slotIndex];
                 if (!slot->active ||
@@ -77,20 +76,22 @@ void UpdateScenePlaylistSpatialSoundParameters(ScenePlaylistAnimationPrefixCandi
                         volume = MAX(MIN(speed * PLAYLIST_SOUND_MOTION_VOLUME_SCALE,
                                          PLAYLIST_SOUND_VOLUME_MAXIMUM),
                                      0.0);
-                        channel->basePitchMultiplier =
+                        channels[channelIndex].basePitchMultiplier =
                             pitch * PLAYLIST_SOUND_FILTER_NEW_WEIGHT +
-                            channel->basePitchMultiplier * PLAYLIST_SOUND_FILTER_OLD_WEIGHT;
-                        channel->baseVolumeFixed16 =
+                            channels[channelIndex].basePitchMultiplier *
+                                PLAYLIST_SOUND_FILTER_OLD_WEIGHT;
+                        channels[channelIndex].baseVolumeFixed16 =
                             volume * PLAYLIST_SOUND_FILTER_NEW_WEIGHT +
-                            channel->baseVolumeFixed16 * PLAYLIST_SOUND_FILTER_OLD_WEIGHT;
+                            channels[channelIndex].baseVolumeFixed16 *
+                                PLAYLIST_SOUND_FILTER_OLD_WEIGHT;
                     } else {
-                        channel->basePitchMultiplier =
+                        channels[channelIndex].basePitchMultiplier =
                             MAX(MIN(((s32)animation->state.frame + animation->state.frameFraction) *
                                             PLAYLIST_SOUND_RAMP_PITCH_SCALE +
                                         PLAYLIST_SOUND_PITCH_UNITY,
                                     PLAYLIST_SOUND_PITCH_MAXIMUM),
                                 PLAYLIST_SOUND_RAMP_PITCH_MINIMUM);
-                        channel->baseVolumeFixed16 =
+                        channels[channelIndex].baseVolumeFixed16 =
                             MAX(MIN(((s32)animation->state.frame + animation->state.frameFraction) *
                                         PLAYLIST_SOUND_VOLUME_MAXIMUM_FLOAT *
                                         PLAYLIST_SOUND_RAMP_VOLUME_GAIN *
@@ -103,9 +104,10 @@ void UpdateScenePlaylistSpatialSoundParameters(ScenePlaylistAnimationPrefixCandi
                     direction[2] = position[2] - cameraPosition[2];
                     distance = sqrtf(direction[0] * direction[0] + direction[1] * direction[1] +
                                      direction[2] * direction[2]);
-                    channel->volumeFixed16 = channel->baseVolumeFixed16 *
-                                             MAX(0.0, PLAYLIST_SOUND_AUDIBLE_DISTANCE - distance) *
-                                             PLAYLIST_SOUND_DISTANCE_VOLUME_SCALE;
+                    channels[channelIndex].volumeFixed16 =
+                        channels[channelIndex].baseVolumeFixed16 *
+                        MAX(0.0, PLAYLIST_SOUND_AUDIBLE_DISTANCE - distance) *
+                        PLAYLIST_SOUND_DISTANCE_VOLUME_SCALE;
                     relativeVelocity[0] = cameraVelocity[0] - velocity[0];
                     relativeVelocity[1] = cameraVelocity[1] - velocity[1];
                     relativeVelocity[2] = cameraVelocity[2] - velocity[2];
@@ -115,18 +117,20 @@ void UpdateScenePlaylistSpatialSoundParameters(ScenePlaylistAnimationPrefixCandi
                         MAX(MIN(doppler * PLAYLIST_SOUND_DOPPLER_SCALE + PLAYLIST_SOUND_PITCH_UNITY,
                                 PLAYLIST_SOUND_DOPPLER_MAXIMUM),
                             PLAYLIST_SOUND_DOPPLER_MINIMUM);
-                    channel->dopplerMultiplier =
+                    channels[channelIndex].dopplerMultiplier =
                         doppler * PLAYLIST_SOUND_FILTER_NEW_WEIGHT +
-                        channel->dopplerMultiplier * PLAYLIST_SOUND_FILTER_OLD_WEIGHT;
-                    pitch = channel->basePitchMultiplier * channel->dopplerMultiplier;
-                    channel->pitchMultiplier = MAX(MIN(pitch, PLAYLIST_SOUND_PITCH_MAXIMUM),
-                                                   PLAYLIST_SOUND_MOTION_PITCH_MINIMUM);
+                        channels[channelIndex].dopplerMultiplier * PLAYLIST_SOUND_FILTER_OLD_WEIGHT;
+                    channels[channelIndex].pitchMultiplier =
+                        MAX(MIN(channels[channelIndex].basePitchMultiplier *
+                                    channels[channelIndex].dopplerMultiplier,
+                                PLAYLIST_SOUND_PITCH_MAXIMUM),
+                            PLAYLIST_SOUND_MOTION_PITCH_MINIMUM);
                     pan = DotProduct3(direction, cameraRight) * PLAYLIST_SOUND_PAN_CENTER;
-                    channel->pan =
+                    channels[channelIndex].pan =
                         MAX(MIN(PLAYLIST_SOUND_PAN_CENTER - pan, PLAYLIST_SOUND_PAN_MAXIMUM), 0.0f);
                 }
                 channelIndex++;
-                channel++;
+
                 if (channelIndex >= SCENE_PLAYLIST_SPATIAL_CHANNEL_COUNT) {
                     break;
                 }

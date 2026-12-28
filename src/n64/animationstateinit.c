@@ -1,5 +1,5 @@
 #include "common/animationinit.h"
-#include "n64/drafts/playlistsound.h"
+#include "n64/playlistsound.h"
 #include "n64/scheduledanimationload.h"
 
 enum {

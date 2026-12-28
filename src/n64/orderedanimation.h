@@ -4,9 +4,9 @@
 #include "n64/animationlighting.h"
 #include "n64/cheatlabel.h"
 #include "n64/drafts/animationcamera.h"
-#include "n64/drafts/playlistsound.h"
 #include "n64/layeredimage.h"
 #include "n64/multipartmodel.h"
+#include "n64/playlistsound.h"
 #include "n64/scrollingmesh.h"
 #include "n64/spinningmesh.h"
 

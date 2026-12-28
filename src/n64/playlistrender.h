@@ -4,7 +4,7 @@
 #include "font.h"
 #include "graphicsmemory.h"
 #include "localization.h"
-#include "n64/drafts/playlistsound.h"
+#include "n64/playlistsound.h"
 #include "presentation.h"
 
 enum {

@@ -365,6 +365,12 @@
       "size": 36
     }
   },
+  "src/n64/playlistsound.c": {
+    ".rdata": {
+      "address": "0x8009df98",
+      "size": 192
+    }
+  },
   "src/n64/playlistsoundchannel.c": {
     ".rdata": {
       "address": "0x8009e058",

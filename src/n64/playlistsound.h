@@ -1,7 +1,7 @@
-#ifndef XG1_PLAYLISTSOUND_DRAFT_H
-#define XG1_PLAYLISTSOUND_DRAFT_H
+#ifndef XG1_PLAYLISTSOUND_H
+#define XG1_PLAYLISTSOUND_H
 
-#include "animationorientation.h"
+#include "common/drafts/animationorientation.h"
 #include "sceneplaylist.h"
 
 enum {
@@ -69,7 +69,6 @@ typedef struct {
 
 /**
  * Callers pass a blend fraction in the unused third argument.
- * @stub Exact instruction matching remains unfinished.
  * @ghidraAddress USA: 0x800da73c
  */
 void UpdateScenePlaylistSpatialSoundParameters(ScenePlaylistAnimationPrefixCandidate *animation,

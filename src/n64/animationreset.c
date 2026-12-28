@@ -1,4 +1,4 @@
-#include "n64/drafts/playlistsound.h"
+#include "n64/playlistsound.h"
 #include "n64/scheduledanimationload.h"
 
 enum { SCENE_ANIMATION_UNASSIGNED_KIND = -1 };

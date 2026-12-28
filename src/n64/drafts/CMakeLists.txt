@@ -41,7 +41,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(
     followcamera.c
     areaexplosionupdate.c
-    playlistsound.c
     racerai.c
     racerphysics.c
     ballisticcreate.c
@@ -64,7 +63,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     racerlabels.c
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(playlistsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
   set_source_files_properties(postraceresults.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(preparedtext.c PROPERTIES COMPILE_OPTIONS "-fno-rerun-cse-after-loop")
   set_source_files_properties(raceviewport.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-rerun-cse-after-loop")
@@ -122,7 +120,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   pickupqueue.c
   pathresolve.c
   playlistentry.c
-  playlistsound.c
   pointlights.c
   preparedtext.c
   pooledshotupdate.c

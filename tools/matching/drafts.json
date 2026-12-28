@@ -189,11 +189,6 @@
     "function": "RenderScenePlaylistEntry",
     "rodata_address": "0x8009df5c"
   },
-  "src/n64/drafts/playlistsound.c": {
-    "address": "0x800da73c",
-    "function": "UpdateScenePlaylistSpatialSoundParameters",
-    "rodata_address": "0x8009df98"
-  },
   "src/n64/drafts/pointlights.c": {
     "address": "0x800a13e8",
     "function": "SelectStrongestLocalPointLights",
