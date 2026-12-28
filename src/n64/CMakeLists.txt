@@ -214,6 +214,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(playlistsoundchannel.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(tripwire.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(spinningeffectload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(shockwaverender.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(shotdispatch.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racerimpactframe.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(positiontargetframe.c PROPERTIES
@@ -348,6 +349,7 @@ xg1_add_sn64_sources(xg1_n64
   scheduledanimationrender.c
   scheduledanimationupdate.c
   shockwavecreate.c
+  shockwaverender.c
   shotdispatch.c
   trackflashupdate.c
   cartridgetransferinit.c

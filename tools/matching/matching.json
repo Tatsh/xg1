@@ -2380,6 +2380,9 @@
   "src/n64/shockwavecreate.c": {
     "CreateStaggeredShockwaveBurst": "0x800b7d6c"
   },
+  "src/n64/shockwaverender.c": {
+    "RenderStaggeredShockwaveBurst": "0x800b8424"
+  },
   "src/n64/shotdispatch.c": {
     "DispatchRacerShotOperation": "0x800c3d08"
   },

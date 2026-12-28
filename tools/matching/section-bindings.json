@@ -575,6 +575,12 @@
       "size": 20
     }
   },
+  "src/n64/shockwaverender.c": {
+    ".rdata": {
+      "address": "0x8009c838",
+      "size": 28
+    }
+  },
   "src/n64/shotdispatch.c": {
     ".rdata": {
       "address": "0x8009cc88",

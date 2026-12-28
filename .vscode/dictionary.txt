@@ -1003,6 +1003,7 @@ shndx
 shockwave
 shockwaveburst
 shockwavecreate
+shockwaverender
 shockwaveupdate
 shotdispatch
 sicreateaccessqueue

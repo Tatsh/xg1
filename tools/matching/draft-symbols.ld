@@ -355,7 +355,6 @@ PROVIDE(g_sTrackSelectionScreen = 0x8010cab8);
 PROVIDE(g_sTournamentRosterScreen = 0x8010d378);
 PROVIDE(g_dwCachedImmediateFontColor = 0x8015c8e0);
 PROVIDE(g_nFontDropShadowEnabled = 0x80168a90);
-PROVIDE(g_adShockwaveRingShell = 0x8013de90);
 PROVIDE(g_adProjectileModelMaterial = 0x80109bf0);
 PROVIDE(g_adProjectileTrailSetup = 0x80109c58);
 PROVIDE(g_adProjectileHaloQuad = 0x80109d08);
