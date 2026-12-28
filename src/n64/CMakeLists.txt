@@ -160,7 +160,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
 endif()
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set_source_files_properties(postracesave.c PROPERTIES COMPILE_OPTIONS "-fno-expensive-optimizations")
+  set_source_files_properties(postracesave.c rumbleupdate.c PROPERTIES
+    COMPILE_OPTIONS "-fno-expensive-optimizations")
   set_source_files_properties(
     hudweaponenergy.c
     PROPERTIES
@@ -273,6 +274,7 @@ xg1_add_sn64_sources(xg1_n64
   racerlapindicator.c
   racerlaptext.c
   racerrumblerequest.c
+  rumbleupdate.c
   gameoptionsinit.c
   presentationtextline.c
   trackplane.c

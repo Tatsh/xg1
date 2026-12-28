@@ -2312,6 +2312,9 @@
   "src/n64/rotatingbeamupdate.c": {
     "UpdateRotatingCollisionBeam": "0x800fc14c"
   },
+  "src/n64/rumbleupdate.c": {
+    "UpdateControllerRumbleMotors": "0x80074c44"
+  },
   "src/n64/savedpathframe.c": {
     "RefreshTrackProbeFrameAtSavedFraction": "0x800a5e60"
   },

@@ -1,10 +1,11 @@
-#ifndef XG1_N64_DRAFTS_RUMBLEUPDATE_H
-#define XG1_N64_DRAFTS_RUMBLEUPDATE_H
+#ifndef XG1_N64_RUMBLEUPDATE_H
+#define XG1_N64_RUMBLEUPDATE_H
 
 #include "controllerpak.h"
 #include "menuworker.h"
 #include "n64/drafts/raceworker.h"
 #include "n64/libultra/include/motor.h"
+#include "n64/pakport.h"
 #include "random.h"
 
 /** Rumble suppression and recovery parameters. */
@@ -32,28 +33,6 @@ extern u32 g_dwSerialInterruptMessage;
  * @ghidraAddress USA: 0x8016ed48
  */
 extern OSPfs g_adControllerAccessoryPfs[CONTROLLER_PORT_COUNT];
-/** Per-port motor-on indications. Successful identification also stores one before a later stop.
- * @ghidraAddress USA: 0x8016eef8
- */
-extern s32 g_anRumbleMotorRunning[CONTROLLER_PORT_COUNT];
-/** Per-port reidentification requests set after motor command errors.
- * @ghidraAddress USA: 0x8016ef08
- */
-extern s32 g_anRumbleMotorNeedsInitialization[CONTROLLER_PORT_COUNT];
-/** Remaining effect updates; decrement only during eligible, unpaused, unsuppressed requests.
- * @ghidraAddress USA: 0x8016ef18
- */
-extern s32 g_anRumbleFramesRemaining[CONTROLLER_PORT_COUNT];
-/** Positive values select a one-in-N motor activation chance; nonpositive values use decay.
- * @ghidraAddress USA: 0x8016ef28
- */
-extern s32 g_anRumbleRandomActivationPeriod[CONTROLLER_PORT_COUNT];
-/** Remaining-frame threshold below which decay uses a one-in-(threshold minus remaining) chance.
- * Requests initialise the threshold to three quarters of their duration, truncated towards zero.
- * @ghidraAddress USA: 0x8016ef38
- */
-extern s32 g_anRumbleDecayFrameThreshold[CONTROLLER_PORT_COUNT];
-
 /** Three adjacent per-controller request arrays, with a 48-byte N64 extent. */
 typedef struct {
     s32 framesRemaining[CONTROLLER_PORT_COUNT]; /*!< Remaining effect updates for each port. */

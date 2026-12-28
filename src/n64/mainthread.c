@@ -2,8 +2,8 @@
 
 #include "n64/bootstrap.h"
 #include "n64/drafts/gamescheduler.h"
-#include "n64/drafts/rumbleupdate.h"
 #include "n64/hooks.h"
+#include "n64/rumbleupdate.h"
 
 void RunMainGameStateThread(void *argument) {
     void *heap;

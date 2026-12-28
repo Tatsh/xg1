@@ -16,8 +16,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     COMPILE_OPTIONS "-fno-force-addr;-fno-rerun-cse-after-loop")
   set_source_files_properties(fixedorientation.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(rumbleupdate.c PROPERTIES
-    COMPILE_OPTIONS "-fno-expensive-optimizations")
   set_source_files_properties(
     lensflarerender.c
     sweptcollision.c
@@ -122,7 +120,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   soundeffectupdate.c
   menufade.c
   defaultsettings.c
-  rumbleupdate.c
   segmentcollision.c
   swayproprender.c
   sweptcollision.c

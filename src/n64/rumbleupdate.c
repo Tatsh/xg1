@@ -1,4 +1,4 @@
-#include "n64/drafts/rumbleupdate.h"
+#include "n64/rumbleupdate.h"
 
 void UpdateControllerRumbleMotors(s32 blackout) {
     s32 queried = 0;
@@ -11,39 +11,47 @@ void UpdateControllerRumbleMotors(s32 blackout) {
     for (port = 0; port < CONTROLLER_PORT_COUNT; ++port) {
         s32 active;
 
-        if (g_anControllerAccessoryTypes[port] != CONTROLLER_RUMBLE_PAK_READY) {
+        if (g_sControllerPorts.accessoryTypes[port] != CONTROLLER_RUMBLE_PAK_READY) {
             continue;
         }
         if (g_nRumbleSuppressed) {
             s32 attempt;
 
             if (g_nRumblePreviousSuppression == 0) {
-                g_anRumbleMotorNeedsInitialization[port] =
-                    osMotorInit(
-                        &g_adPakSerialEventQueue, &g_adControllerAccessoryPfs[port], port) != 0;
-                g_anRumbleMotorRunning[port] = RUMBLE_ACTIVE;
+                if (osMotorInit(
+                        &g_adPakSerialEventQueue, &g_adControllerAccessoryPfs[port], port) == 0) {
+                    g_sControllerPorts.effects.needsInitialization[port] = 0;
+                } else {
+                    g_sControllerPorts.effects.needsInitialization[port] =
+                        RUMBLE_NEEDS_INITIALIZATION;
+                }
+                g_sControllerPorts.effects.motorRunning[port] = RUMBLE_ACTIVE;
             }
             for (attempt = 0; attempt < RUMBLE_STOP_REPETITIONS; ++attempt) {
                 osMotorStop(&g_adControllerAccessoryPfs[port]);
             }
             continue;
         }
-        if (((g_anRumbleFramesRemaining[port] > 0) & (blackout == 0)) && g_nRacePaused == 0) {
-            if (g_anRumbleRandomActivationPeriod[port] > 0) {
-                active =
-                    NextMixed64RandomValue() % (u32)g_anRumbleRandomActivationPeriod[port] == 0;
-            } else if (g_anRumbleFramesRemaining[port] < g_anRumbleDecayFrameThreshold[port]) {
-                active = NextMixed64RandomValue() % (u32)(g_anRumbleDecayFrameThreshold[port] -
-                                                          g_anRumbleFramesRemaining[port]) ==
+        if (((g_sControllerPorts.effects.framesRemaining[port] > 0) & (blackout == 0)) &&
+            g_nRacePaused == 0) {
+            if (g_sControllerPorts.effects.randomActivationPeriod[port] > 0) {
+                active = NextMixed64RandomValue() %
+                             (u32)g_sControllerPorts.effects.randomActivationPeriod[port] ==
+                         0;
+            } else if (g_sControllerPorts.effects.framesRemaining[port] <
+                       g_sControllerPorts.effects.decayFrameThreshold[port]) {
+                active = NextMixed64RandomValue() %
+                             (u32)(g_sControllerPorts.effects.decayFrameThreshold[port] -
+                                   g_sControllerPorts.effects.framesRemaining[port]) ==
                          0;
             } else {
                 active = RUMBLE_ACTIVE;
             }
-            --g_anRumbleFramesRemaining[port];
+            --g_sControllerPorts.effects.framesRemaining[port];
         } else {
             active = 0;
         }
-        if (g_anRumbleMotorNeedsInitialization[port]) {
+        if (g_sControllerPorts.effects.needsInitialization[port]) {
             if (g_nRumbleControllerStatusPollCounter >= RUMBLE_STATUS_POLL_LIMIT) {
                 if (!queried) {
                     osWritebackDCache(g_adRumbleControllerQueryStatus,
@@ -59,23 +67,24 @@ void UpdateControllerRumbleMotors(s32 blackout) {
                     if (osMotorInit(&g_adPakSerialEventQueue,
                                     &g_adControllerAccessoryPfs[port],
                                     port) == 0) {
-                        g_anRumbleMotorNeedsInitialization[port] = 0;
-                        g_anRumbleMotorRunning[port] = RUMBLE_ACTIVE;
+                        g_sControllerPorts.effects.needsInitialization[port] = 0;
+                        g_sControllerPorts.effects.motorRunning[port] = RUMBLE_ACTIVE;
                     }
                 }
             }
         } else if (active) {
-            if (g_anRumbleMotorRunning[port] == 0) {
+            if (g_sControllerPorts.effects.motorRunning[port] == 0) {
                 if (osMotorStart(&g_adControllerAccessoryPfs[port]) != 0) {
-                    g_anRumbleMotorNeedsInitialization[port] = RUMBLE_NEEDS_INITIALIZATION;
+                    g_sControllerPorts.effects.needsInitialization[port] =
+                        RUMBLE_NEEDS_INITIALIZATION;
                 }
-                g_anRumbleMotorRunning[port] = RUMBLE_ACTIVE;
+                g_sControllerPorts.effects.motorRunning[port] = RUMBLE_ACTIVE;
             }
-        } else if (g_anRumbleMotorRunning[port]) {
-            if (osMotorStop(&g_adControllerAccessoryPfs[port]) != 0) {
-                g_anRumbleMotorNeedsInitialization[port] = RUMBLE_NEEDS_INITIALIZATION;
+        } else if (g_sControllerPorts.effects.motorRunning[port]) {
+            if (osMotorStop(&g_adControllerAccessoryPfs[port]) == 0) {
+                g_sControllerPorts.effects.motorRunning[port] = 0;
             } else {
-                g_anRumbleMotorRunning[port] = 0;
+                g_sControllerPorts.effects.needsInitialization[port] = RUMBLE_NEEDS_INITIALIZATION;
             }
         }
     }

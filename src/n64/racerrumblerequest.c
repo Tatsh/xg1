@@ -1,5 +1,5 @@
 #include "n64/drafts/resultsinit.h"
-#include "n64/drafts/rumbleupdate.h"
+#include "n64/rumbleupdate.h"
 
 enum { RACER_RUMBLE_DECAY_NUMERATOR = 3, RACER_RUMBLE_DECAY_DENOMINATOR = 4 };
 

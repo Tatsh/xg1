@@ -2,10 +2,10 @@
 #define XG1_N64_PAKDISPATCHER_H
 
 #include "n64/controllerpak.h"
-#include "n64/drafts/rumbleupdate.h"
 #include "n64/pakdelete.h"
 #include "n64/pakread.h"
 #include "n64/pakscan.h"
+#include "n64/rumbleupdate.h"
 
 /** Request stack dimensions and minimum frontend input settling interval. */
 enum {

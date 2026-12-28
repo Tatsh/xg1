@@ -19,6 +19,17 @@ typedef struct {
  */
 extern ControllerRumbleEffectState g_adControllerRumbleEffects;
 
+/** Each accessory array has one entry per controller, indexed by port. */
+typedef struct {
+    s32 accessoryTypes[CONTROLLER_PORT_COUNT]; /*!< Accessory classification for each port. */
+    ControllerRumbleEffectState effects;       /*!< Motor flags and current requests. */
+} ControllerPortState;
+
+/** Accessory types at 0x8016eee8 precede the rumble effects at 0x8016eef8.
+ * @ghidraAddress USA: 0x8016eee8
+ */
+extern ControllerPortState g_sControllerPorts;
+
 /** Accessory states and verified USA resource-seven dialog identifiers. */
 enum {
     PAK_PORT_UNIDENTIFIED = 0, /*!< Accessory has not yet been classified. */

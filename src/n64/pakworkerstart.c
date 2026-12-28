@@ -1,8 +1,8 @@
 #include "n64/controllerpak.h"
 #include "n64/controllerpakworker.h"
 #include "n64/drafts/gamescheduler.h"
-#include "n64/drafts/rumbleupdate.h"
 #include "n64/pakdispatcher.h"
+#include "n64/rumbleupdate.h"
 
 enum {
     PAK_WORKER_SERIAL_MESSAGE_CAPACITY = 8,
