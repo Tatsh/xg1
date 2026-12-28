@@ -1671,6 +1671,9 @@
   "src/n64/menuquadtexture.c": {
     "SetMenuQuadTexture": "0x8005c7b0"
   },
+  "src/n64/menuquaduv.c": {
+    "QueueMenuTexturedQuadWithUv": "0x8005cd68"
+  },
   "src/n64/menuquadxy.c": {
     "QueueMenuTexturedQuadXY": "0x8005c858"
   },

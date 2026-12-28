@@ -139,11 +139,6 @@
     "function": "AnimateMenuPanelTransformAndFade",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/menuquaduv.c": {
-    "address": "0x8005cd68",
-    "function": "QueueMenuTexturedQuadWithUv",
-    "rodata_address": "0x8004b400"
-  },
   "src/n64/drafts/modecategory.c": {
     "address": "0x800de0c0",
     "function": "RenderModeCategoryPanel",

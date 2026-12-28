@@ -1,12 +1,12 @@
-#include "graphicsmemory.h"
-#include "menuquad.h"
+#include "n64/graphicsmemory.h"
+#include "n64/menuquad.h"
 
 void QueueMenuTexturedQuadWithUv(Gfx **displayList,
                                  s32 x,
                                  s32 y,
                                  s32 width,
                                  s32 height,
-                                 u16 depth,
+                                 s32 depth,
                                  s32 textureLeft,
                                  s32 textureTop,
                                  s32 textureRight,
@@ -17,6 +17,10 @@ void QueueMenuTexturedQuadWithUv(Gfx **displayList,
                                  u32 bottomLeft,
                                  s32 rotateVertices) {
     Vtx *vertices;
+    s16 left = x;
+    s16 top = y;
+    u16 vertexDepth = depth;
+    s32 right;
 
     if (g_pMenuQuadBatchVertices == 0) {
         g_dwMenuQuadBatchVertexCount = 0;
@@ -24,11 +28,12 @@ void QueueMenuTexturedQuadWithUv(Gfx **displayList,
             &g_pMenuGraphicsFrame->vertices[g_pMenuGraphicsFrame->vertexCount];
     }
 
+    right = x + width;
     if (rotateVertices) {
         vertices = &g_pMenuQuadBatchVertices[g_dwMenuQuadBatchVertexCount];
-        vertices[3].v.ob[0] = x;
-        vertices[3].v.ob[1] = y;
-        vertices[3].v.ob[2] = depth;
+        vertices[3].v.ob[0] = left;
+        vertices[3].v.ob[1] = top;
+        vertices[3].v.ob[2] = vertexDepth;
         vertices[3].v.flag = 0;
         vertices[3].v.tc[0] = textureLeft;
         vertices[3].v.tc[1] = textureTop;
@@ -37,9 +42,9 @@ void QueueMenuTexturedQuadWithUv(Gfx **displayList,
         vertices[3].v.cn[2] = topLeft >> 16;
         vertices[3].v.cn[3] = topLeft >> 24;
         vertices = &g_pMenuQuadBatchVertices[g_dwMenuQuadBatchVertexCount];
-        vertices[0].v.ob[0] = x + width;
-        vertices[0].v.ob[1] = y;
-        vertices[0].v.ob[2] = depth;
+        vertices[0].v.ob[0] = right;
+        vertices[0].v.ob[1] = top;
+        vertices[0].v.ob[2] = vertexDepth;
         vertices[0].v.flag = 0;
         vertices[0].v.tc[0] = textureRight;
         vertices[0].v.tc[1] = textureTop;
@@ -48,9 +53,9 @@ void QueueMenuTexturedQuadWithUv(Gfx **displayList,
         vertices[0].v.cn[2] = topRight >> 16;
         vertices[0].v.cn[3] = topRight >> 24;
         vertices = &g_pMenuQuadBatchVertices[g_dwMenuQuadBatchVertexCount];
-        vertices[1].v.ob[0] = x + width;
+        vertices[1].v.ob[0] = right;
         vertices[1].v.ob[1] = y + height;
-        vertices[1].v.ob[2] = depth;
+        vertices[1].v.ob[2] = vertexDepth;
         vertices[1].v.flag = 0;
         vertices[1].v.tc[0] = textureRight;
         vertices[1].v.tc[1] = textureBottom;
@@ -59,9 +64,9 @@ void QueueMenuTexturedQuadWithUv(Gfx **displayList,
         vertices[1].v.cn[2] = bottomRight >> 16;
         vertices[1].v.cn[3] = bottomRight >> 24;
         vertices = &g_pMenuQuadBatchVertices[g_dwMenuQuadBatchVertexCount];
-        vertices[2].v.ob[0] = x;
+        vertices[2].v.ob[0] = left;
         vertices[2].v.ob[1] = y + height;
-        vertices[2].v.ob[2] = depth;
+        vertices[2].v.ob[2] = vertexDepth;
         vertices[2].v.flag = 0;
         vertices[2].v.tc[0] = textureLeft;
         vertices[2].v.tc[1] = textureBottom;
@@ -71,9 +76,9 @@ void QueueMenuTexturedQuadWithUv(Gfx **displayList,
         vertices[2].v.cn[3] = bottomLeft >> 24;
     } else {
         vertices = &g_pMenuQuadBatchVertices[g_dwMenuQuadBatchVertexCount];
-        vertices[0].v.ob[0] = x;
-        vertices[0].v.ob[1] = y;
-        vertices[0].v.ob[2] = depth;
+        vertices[0].v.ob[0] = left;
+        vertices[0].v.ob[1] = top;
+        vertices[0].v.ob[2] = vertexDepth;
         vertices[0].v.flag = 0;
         vertices[0].v.tc[0] = textureLeft;
         vertices[0].v.tc[1] = textureTop;
@@ -82,9 +87,9 @@ void QueueMenuTexturedQuadWithUv(Gfx **displayList,
         vertices[0].v.cn[2] = topLeft >> 16;
         vertices[0].v.cn[3] = topLeft >> 24;
         vertices = &g_pMenuQuadBatchVertices[g_dwMenuQuadBatchVertexCount];
-        vertices[1].v.ob[0] = x + width;
-        vertices[1].v.ob[1] = y;
-        vertices[1].v.ob[2] = depth;
+        vertices[1].v.ob[0] = right;
+        vertices[1].v.ob[1] = top;
+        vertices[1].v.ob[2] = vertexDepth;
         vertices[1].v.flag = 0;
         vertices[1].v.tc[0] = textureRight;
         vertices[1].v.tc[1] = textureTop;
@@ -93,9 +98,9 @@ void QueueMenuTexturedQuadWithUv(Gfx **displayList,
         vertices[1].v.cn[2] = topRight >> 16;
         vertices[1].v.cn[3] = topRight >> 24;
         vertices = &g_pMenuQuadBatchVertices[g_dwMenuQuadBatchVertexCount];
-        vertices[2].v.ob[0] = x + width;
+        vertices[2].v.ob[0] = right;
         vertices[2].v.ob[1] = y + height;
-        vertices[2].v.ob[2] = depth;
+        vertices[2].v.ob[2] = vertexDepth;
         vertices[2].v.flag = 0;
         vertices[2].v.tc[0] = textureRight;
         vertices[2].v.tc[1] = textureBottom;
@@ -104,9 +109,9 @@ void QueueMenuTexturedQuadWithUv(Gfx **displayList,
         vertices[2].v.cn[2] = bottomRight >> 16;
         vertices[2].v.cn[3] = bottomRight >> 24;
         vertices = &g_pMenuQuadBatchVertices[g_dwMenuQuadBatchVertexCount];
-        vertices[3].v.ob[0] = x;
+        vertices[3].v.ob[0] = left;
         vertices[3].v.ob[1] = y + height;
-        vertices[3].v.ob[2] = depth;
+        vertices[3].v.ob[2] = vertexDepth;
         vertices[3].v.flag = 0;
         vertices[3].v.tc[0] = textureLeft;
         vertices[3].v.tc[1] = textureBottom;

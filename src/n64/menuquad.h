@@ -169,7 +169,7 @@ void QueueMenuTexturedQuadXZ(Gfx **displayList,
  * @param y Top edge in vertex coordinate units.
  * @param width Horizontal vertex extent.
  * @param height Vertical vertex extent.
- * @param depth Z coordinate, read as an unsigned halfword and stored in signed vertex storage.
+ * @param depth Only the low 16 bits of the Z coordinate enter vertex storage.
  * @param textureLeft Left S coordinate with five fractional bits.
  * @param textureTop Top T coordinate with five fractional bits.
  * @param textureRight Right S coordinate with five fractional bits.
@@ -186,7 +186,7 @@ void QueueMenuTexturedQuadWithUv(Gfx **displayList,
                                  s32 y,
                                  s32 width,
                                  s32 height,
-                                 u16 depth,
+                                 s32 depth,
                                  s32 textureLeft,
                                  s32 textureTop,
                                  s32 textureRight,
