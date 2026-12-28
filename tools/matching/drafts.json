@@ -463,11 +463,6 @@
     "function": "QueryTwoSidedCrossingsInTrackGrid",
     "rodata_address": "0x8004b400"
   },
-  "src/n64/drafts/wavingoscillators.c": {
-    "address": "0x800fcb88",
-    "function": "UpdateWavingPanelOscillators",
-    "rodata_address": "0x8009ee98"
-  },
   "src/n64/drafts/wavingpanelmesh.c": {
     "address": "0x800fcf8c",
     "function": "RenderWavingPanelMesh",

@@ -8,11 +8,15 @@ void UpdateWavingPanelOscillators(WavingArtworkPanel *panel) {
     f32 secondPhase;
     f32 firstWave;
     f32 secondWave;
+    f32 *sample;
+    f64 firstWeight = 0.25;
+    f64 secondWeight = 0.75;
 
     for (channel = 0; channel < WAVING_ARTWORK_WAVE_CHANNEL_COUNT; channel++) {
         for (age = WAVING_ARTWORK_HISTORY_COUNT - 1; age > 0; age--) {
             panel->displacementHistory[age][channel] = panel->displacementHistory[age - 1][channel];
         }
+        sample = &panel->displacementHistory[0][channel];
         switch (channel) {
         case 0:
             firstPhase = secondPhase = panel->componentPhases[0];
@@ -32,12 +36,13 @@ void UpdateWavingPanelOscillators(WavingArtworkPanel *panel) {
             firstPhase = secondPhase = panel->componentPhases[2];
             break;
         default:
-            panel->displacementHistory[0][channel] = 0.0f;
+            *sample = 0.0f;
             continue;
         }
         firstWave = sinf(panel->wavePhase + sinf(firstPhase));
         secondWave = sinf(panel->wavePhase + sinf(secondPhase));
-        panel->displacementHistory[0][channel] = firstWave * 0.25 + secondWave * 0.75;
+        panel->displacementHistory[0][channel] =
+            firstWave * firstWeight + secondWave * secondWeight;
     }
     panel->wavePhase += panel->phaseRate * 0.1;
     panel->wavePhase += (sinf(panel->variationPhase) * panel->phaseRate) * 0.125;

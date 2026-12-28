@@ -400,6 +400,7 @@ xg1_add_sn64_sources(xg1_n64
   menuresources.c
   screenwaving.c
   screenshot.c
+  wavingoscillators.c
   wavingpanelinit.c
   wavingpanelrelease.c
   wavingpanelsilhouette.c

@@ -2692,6 +2692,9 @@
   "src/n64/visiblescene.c": {
     "RenderVisibleSceneObjects": "0x8009f690"
   },
+  "src/n64/wavingoscillators.c": {
+    "UpdateWavingPanelOscillators": "0x800fcb88"
+  },
   "src/n64/wavingpanelinit.c": {
     "InitializeWavingArtworkPanel": "0x800fc9f8"
   },
