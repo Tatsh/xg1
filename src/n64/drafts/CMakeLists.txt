@@ -45,7 +45,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     racerreset.c
     soundeffectupdate.c
     raceviewport.c
-    collisiontrailupdate.c
     weaponprojectile.c
     beamemitter.c
     pointlights.c
@@ -87,7 +86,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   driversaveread.c
   racerpathplacement.c
   collisiontrail.c
-  collisiontrailupdate.c
   fixedorientation.c
   followcamera.c
   framebuffertiles.c

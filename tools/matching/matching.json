@@ -362,6 +362,9 @@
   "src/n64/collisiontrailcreate.c": {
     "CreateRacerCollisionTrail": "0x800f4f30"
   },
+  "src/n64/collisiontrailupdate.c": {
+    "UpdateRacerCollisionTrail": "0x800f5090"
+  },
   "src/n64/combat_effect_list_update.c": {
     "UpdateActiveCombatEffects": "0x800b4b60"
   },
