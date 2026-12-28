@@ -2279,6 +2279,9 @@
   "src/n64/scaledsprite.c": {
     "RenderScaledTiledSpriteFrame": "0x80064c94"
   },
+  "src/n64/scatteredtile.c": {
+    "RenderScatteredFramebufferTile": "0x800f0260"
+  },
   "src/n64/scatterprepare.c": {
     "PrepareFramebufferScatterFade": "0x800f00d8"
   },

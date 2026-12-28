@@ -309,11 +309,6 @@
     "function": "DrawScaledFontGlyph",
     "rodata_address": "0x0"
   },
-  "src/n64/drafts/scatteredtile.c": {
-    "address": "0x800f0260",
-    "function": "RenderScatteredFramebufferTile",
-    "rodata_address": "0x8009e930"
-  },
   "src/n64/drafts/segmentcollision.c": {
     "address": "0x800afb14",
     "function": "ResolveSegmentAgainstTrackTriangleList",

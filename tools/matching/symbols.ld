@@ -53,6 +53,7 @@ g_abProceduralHeatIntensityNibbles = 0x80107158;
 PROVIDE(g_szProgressPasswordAlphabet = 0x80096804);
 PROVIDE(g_szHudAsciiTextFormat = 0x8009cb70);
 PROVIDE(g_szHudScoreFormat = 0x8009CB68);
+PROVIDE(g_flFramebufferScatterMatrixScale = 0x8009e930);
 PROVIDE(g_flTextHudSpeedScale = 0x8009cb7c);
 PROVIDE(g_flRadialFlashDistanceLimit = 0x8009ea50);
 PROVIDE(g_flRadialFlashFullIntensity = 0x8009ea54);

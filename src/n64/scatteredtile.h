@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_SCATTEREDTILE_H
-#define XG1_N64_DRAFTS_SCATTEREDTILE_H
+#ifndef XG1_N64_SCATTEREDTILE_H
+#define XG1_N64_SCATTEREDTILE_H
 
 #include "n64/framebuffertransition.h"
 #include "n64/graphicsmemory.h"

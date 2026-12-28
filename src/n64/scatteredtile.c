@@ -1,4 +1,4 @@
-#include "n64/drafts/scatteredtile.h"
+#include "n64/scatteredtile.h"
 
 #include "common/random.h"
 #include "n64/libultra/include/gu.h"
@@ -30,12 +30,22 @@ enum {
 
 void RenderScatteredFramebufferTile(s32 progress, s32 column, s32 row, Vtx *vertices) {
     Mtx *matrix;
-    s32 quadratic, depth, roll, pitch, yaw, angle, facing, opacity, frontAlpha, backAlpha, i;
+    s32 quadratic;
+    s32 depth;
+    s32 roll;
+    s32 pitch;
+    s32 yaw;
+    s32 angle;
+    s32 facing;
+    s32 opacity;
+    s32 frontAlpha;
+    s32 backAlpha;
+    s32 i;
 
     matrix = &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][g_nViewportMatrixBank];
-    SeedMixed64RandomGenerator(g_qwFramebufferScatterSeed *
-                               ((column * SCATTER_COLUMN_HASH_MULTIPLIER) ^
-                                ((row * SCATTER_ROW_HASH_MULTIPLIER) >> SCATTER_ROW_HASH_SHIFT)));
+    SeedMixed64RandomGenerator(((column * SCATTER_COLUMN_HASH_MULTIPLIER) ^
+                                ((row * SCATTER_ROW_HASH_MULTIPLIER) >> SCATTER_ROW_HASH_SHIFT)) *
+                               g_qwFramebufferScatterSeed);
     progress =
         SCATTER_MAX(0, SCATTER_MIN(progress / SCATTER_PROGRESS_DIVISOR, SCATTER_ALPHA_MAXIMUM));
     quadratic = progress * progress;
@@ -51,8 +61,8 @@ void RenderScatteredFramebufferTile(s32 progress, s32 column, s32 row, Vtx *vert
     yaw =
         ((s32)(NextMixed64RandomValue() & SCATTER_ANGLE_RANDOM_MASK) - SCATTER_ANGLE_RANDOM_BIAS) *
         progress / SCATTER_PROGRESS_DIVISOR;
-    angle = SCATTER_ABS(roll);
-    angle %= SCATTER_HALF_TURN;
+    /* Expanding the remainder preserves the compiler's register choices for both faces. */
+    angle = SCATTER_ABS(roll) - SCATTER_ABS(roll) / SCATTER_HALF_TURN * SCATTER_HALF_TURN;
     facing = SCATTER_QUARTER_TURN - angle;
     opacity = SCATTER_ALPHA_MAXIMUM - progress;
     frontAlpha =
@@ -61,18 +71,38 @@ void RenderScatteredFramebufferTile(s32 progress, s32 column, s32 row, Vtx *vert
                  SCATTER_ALPHA_BASE) *
                 opacity;
     for (i = 0; i < SCATTER_TILE_VERTICES; i++) {
-        s32 horizontal, vertical, alpha;
+        s32 horizontal;
+        s32 vertical;
+        u8 alpha;
+        u8 *alphaChannel;
 
-        horizontal = i == 1 || i == 2 ? SCATTER_TILE_WIDTH / 2 : -SCATTER_TILE_WIDTH / 2;
+        /* Halving each signed extent in its branch preserves the original delay slots. */
+        if (i != 1 && i != 2) {
+            horizontal = -SCATTER_TILE_WIDTH;
+            horizontal /= 2;
+        } else {
+            horizontal = SCATTER_TILE_WIDTH;
+            horizontal /= 2;
+        }
         vertices[i].v.ob[0] = horizontal;
-        vertical = i & 2 ? SCATTER_TILE_HEIGHT / 2 : -SCATTER_TILE_HEIGHT / 2;
-        vertices[i].v.ob[1] = vertical;
+
+        if (!(i & 2)) {
+            vertical = -SCATTER_TILE_HEIGHT;
+            vertical /= 2;
+            vertices[i].v.ob[1] = vertical;
+        } else {
+            vertical = SCATTER_TILE_HEIGHT;
+            vertical /= 2;
+            vertices[i].v.ob[1] = vertical;
+        }
+
         vertices[i].v.ob[2] = 0;
+        alphaChannel = &vertices[i].v.cn[3];
         alpha = SCATTER_MAX(0,
                             SCATTER_MIN(facing >= 0 ? frontAlpha / SCATTER_PROGRESS_DIVISOR :
                                                       backAlpha / SCATTER_PROGRESS_DIVISOR,
                                         SCATTER_ALPHA_MAXIMUM));
-        vertices[i].v.cn[3] = alpha;
+        *alphaChannel = alpha;
     }
     guPosition((u32 *)matrix,
                roll,

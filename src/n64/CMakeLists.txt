@@ -663,6 +663,7 @@ xg1_add_sn64_sources(xg1_n64
   trackportalload.c
   menutransitionbegin.c
   bottomrightwipe.c
+  scatteredtile.c
   scatterwipe.c
   weaponcontrols.c
   projectilecreate.c
