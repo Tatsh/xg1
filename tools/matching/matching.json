@@ -2521,6 +2521,9 @@
   "src/n64/topbottomwipe.c": {
     "RenderTopBottomScreenWipe": "0x80051aa4"
   },
+  "src/n64/topleftwipe.c": {
+    "DrawTopLeftDiagonalScreenWipe": "0x800d8040"
+  },
   "src/n64/tournament_results_update.c": {
     "UpdateTournamentResultsScreen": "0x800eeddc"
   },

@@ -2,7 +2,7 @@
 #define XG1_FRAMEBUFFERTRANSITION_H
 
 #include "gbi.h"
-#include "n64/drafts/topleftwipe.h"
+#include "n64/topleftwipe.h"
 
 /** @ghidraAddress USA: 0x8017a938 */
 extern s32 g_nScreenTransitionPattern;

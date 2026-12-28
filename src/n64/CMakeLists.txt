@@ -498,6 +498,7 @@ xg1_add_sn64_sources(xg1_n64
   scheduledanimationload.c
   teleportpair.c
   topbottomwipe.c
+  topleftwipe.c
   trackflashrender.c
   trackfog.c
   trackinfluencelink.c

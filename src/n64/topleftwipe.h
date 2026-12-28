@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_TOPLEFTWIPE_H
-#define XG1_N64_DRAFTS_TOPLEFTWIPE_H
+#ifndef XG1_N64_TOPLEFTWIPE_H
+#define XG1_N64_TOPLEFTWIPE_H
 
 #include "common/libultra/include/ultratypes.h"
 
