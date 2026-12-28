@@ -21,11 +21,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     sweptcollision.c
     PROPERTIES
       COMPILE_OPTIONS "-fno-expensive-optimizations")
-  set_source_files_properties(
-    portalnormals.c
-    modecategory.c
-    PROPERTIES
-      COMPILE_OPTIONS "-fno-strength-reduce")
+  set_source_files_properties(modecategory.c PROPERTIES COMPILE_OPTIONS "-fno-strength-reduce")
   set_source_files_properties(
     segmentcollision.c
     PROPERTIES
@@ -72,7 +68,6 @@ xg1_add_sn64_sources(xg1_n64_drafts selectionpanel.c FUNCTIONS
   RenderVehicleSelectionModelPreview)
 xg1_add_sn64_sources(xg1_n64_drafts
   heatstyle.c
-  portalnormals.c
   animationcamera.c
   areaexplosionupdate.c
   artworkpanel.c

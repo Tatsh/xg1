@@ -125,6 +125,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
                               PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(animationstateadvance.c PROPERTIES
     COMPILE_OPTIONS "-fno-strength-reduce;-fno-force-addr")
+  set_source_files_properties(portalnormals.c PROPERTIES COMPILE_OPTIONS "-fno-strength-reduce")
   set_source_files_properties(pakpoll.c PROPERTIES
     COMPILE_OPTIONS "-fno-force-addr;-fno-strength-reduce")
   set_source_files_properties(soundeffectcallbackqueue.c soundeffectqueue.c
@@ -485,6 +486,7 @@ xg1_add_sn64_sources(xg1_n64
   portalrendertrack.c
   portalgrid.c
   portalmembrane.c
+  portalnormals.c
   portal_membrane_create.c
   countdownsprite.c
   multipartmodel.c

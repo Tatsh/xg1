@@ -1,6 +1,6 @@
 #include "common/memory.h"
-#include "n64/drafts/portalnormals.h"
 #include "n64/portalgrid.h"
+#include "n64/portalnormals.h"
 #include "n64/presentation.h"
 #include "n64/recoveryportal.h"
 #include "n64/sceneallocation.h"

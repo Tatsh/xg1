@@ -1995,6 +1995,9 @@
   "src/n64/portalmembrane.c": {
     "RenderPortalMembrane": "0x800d6918"
   },
+  "src/n64/portalnormals.c": {
+    "UpdatePortalMembraneVertexNormals": "0x800d7494"
+  },
   "src/n64/portalrenderracer.c": {
     "RenderRacerPortalEndpoint": "0x800d68c4"
   },

@@ -48,7 +48,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderScenePlaylistEntry](src/n64/drafts/playlistentry.c)                       | `0x800d982c` | 92.03%              | 1796           | 1796           | No          |
 | [SelectStrongestLocalPointLights](src/n64/drafts/pointlights.c)                  | `0x800a13e8` | 93.74%              | 2252           | 2240           | No          |
 | [UpdatePooledRacerShots](src/n64/drafts/pooledshotupdate.c)                      | `0x800c2618` | 91.76%              | 2504           | 2512           | No          |
-| [UpdatePortalMembraneVertexNormals](src/n64/drafts/portalnormals.c)              | `0x800d7494` | 91.54%              | 820            | 804            | No          |
 | [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                       | `0x800d5b00` | 91.86%              | 3440           | 3484           | No          |
 | [RenderPostRaceResultsScreen](src/n64/drafts/postraceresults.c)                  | `0x800ec31c` | 95.21%              | 7888           | 7824           | No          |
 | [RenderPreparedTextLine](src/n64/drafts/preparedtext.c)                          | `0x80063820` | 91.66%              | 1624           | 1648           | No          |

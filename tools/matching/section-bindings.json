@@ -425,6 +425,12 @@
       "size": 36
     }
   },
+  "src/n64/portalnormals.c": {
+    ".rdata": {
+      "address": "0x8009df18",
+      "size": 16
+    }
+  },
   "src/n64/portalwaves.c": {
     ".rdata": {
       "address": "0x8009deec",

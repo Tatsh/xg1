@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_PORTALNORMALS_H
-#define XG1_N64_DRAFTS_PORTALNORMALS_H
+#ifndef XG1_N64_PORTALNORMALS_H
+#define XG1_N64_PORTALNORMALS_H
 
 #include "n64/portalwaves.h"
 

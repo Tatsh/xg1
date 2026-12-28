@@ -154,11 +154,6 @@
     "function": "UpdatePooledRacerShots",
     "rodata_address": "0x8009cc10"
   },
-  "src/n64/drafts/portalnormals.c": {
-    "address": "0x800d7494",
-    "function": "UpdatePortalMembraneVertexNormals",
-    "rodata_address": "0x8009df18"
-  },
   "src/n64/drafts/portaltransit.c": {
     "address": "0x800d5b00",
     "function": "UpdatePortalTransitState",
