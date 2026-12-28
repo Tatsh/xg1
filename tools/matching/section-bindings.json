@@ -749,6 +749,12 @@
       "size": 4
     }
   },
+  "src/n64/tallracehud.c": {
+    ".rdata": {
+      "address": "0x8009cb30",
+      "size": 56
+    }
+  },
   "src/n64/teleportpair.c": {
     ".rdata": {
       "address": "0x8009dde8",

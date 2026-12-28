@@ -2570,6 +2570,9 @@
   "src/n64/swaypropupdate.c": {
     "UpdateSwayingTrackProp": "0x801036d8"
   },
+  "src/n64/tallracehud.c": {
+    "RenderTallSplitRaceHud": "0x800c0e14"
+  },
   "src/n64/taskthread.c": {
     "StartMenuTaskThread": "0x8005c714",
     "StartRaceSimulationThread": "0x800538dc"
