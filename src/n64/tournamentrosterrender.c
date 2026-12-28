@@ -1,4 +1,6 @@
-#include "n64/drafts/tournamentresults.h"
+#include "n64/bracketbackground.h"
+#include "n64/drafts/postraceresults.h"
+#include "n64/menubackground.h"
 #include "n64/tournamentroster.h"
 
 enum {
@@ -35,49 +37,48 @@ enum {
 #define ROSTER_BORDER_LIGHT 0x80ffffffU
 #define ROSTER_BORDER_DARK 0x80000000U
 
-void RenderTournamentRosterScreen(void *context) {
-    s32 brightness, blue, red, green;
-    s32 visibility;
-    s32 opacity;
+static __inline__ void DrawRosterEntries(MenuEntry *entries, s32 visibility, void *context) {
+    if (entries == g_adTournamentRosterMenuEntries) {
+        s32 brightness;
+        s32 blue;
 
-    DrawAnimatedMenuBackground(0, 0, 0, ROSTER_CHANNEL_MAX);
-    RenderTournamentBracketBackgroundModel();
-    visibility = g_nTournamentRosterMainVisibility;
-    brightness = ROSTER_TEXT_BASE_BRIGHTNESS + visibility / 4;
-    if (brightness > ROSTER_CHANNEL_MAX) {
-        brightness = ROSTER_CHANNEL_MAX;
-    }
-    blue = ROSTER_TEXT_BASE_BRIGHTNESS - visibility * 3 / 4;
-    g_dwMenuWidgetDefaultTextColorRgb = ROSTER_TEXT_GRAY;
-    g_dwMenuWidgetSecondaryTextColorRgb =
-        brightness | (brightness << 8) | (blue << 16) | FONT_OPAQUE_ALPHA;
-    g_nMenuWidgetFontPixelHeight = ROSTER_FONT_HEIGHT;
-    g_nMenuWidgetTextOpacity = ROSTER_TEXT_BASE_OPACITY + visibility * 2 / 3;
-    RenderMenuEntryLayers(g_adTournamentRosterMenuEntries, context);
-
-    visibility = g_nTournamentRosterListVisibility;
-    if (g_adTournamentRosterEntrantEntries == g_adTournamentRosterMenuEntries) {
         brightness = ROSTER_TEXT_BASE_BRIGHTNESS + visibility / 4;
         if (brightness > ROSTER_CHANNEL_MAX) {
             brightness = ROSTER_CHANNEL_MAX;
         }
         blue = ROSTER_TEXT_BASE_BRIGHTNESS - visibility * 3 / 4;
+
         g_dwMenuWidgetDefaultTextColorRgb = ROSTER_TEXT_GRAY;
         g_dwMenuWidgetSecondaryTextColorRgb =
             brightness | (brightness << 8) | (blue << 16) | FONT_OPAQUE_ALPHA;
     } else {
+        s32 red;
+        s32 green;
+        s32 blue;
+
         red = ROSTER_LIST_RED + visibility * (ROSTER_CHANNEL_MAX - ROSTER_LIST_RED) /
                                     TOURNAMENT_ROSTER_VISIBILITY_FULL;
         green = ROSTER_LIST_GREEN + visibility * (ROSTER_CHANNEL_MAX - ROSTER_LIST_GREEN) /
                                         TOURNAMENT_ROSTER_VISIBILITY_FULL;
         blue =
             ROSTER_LIST_BLUE - visibility * ROSTER_CHANNEL_MAX / TOURNAMENT_ROSTER_VISIBILITY_FULL;
-        g_dwMenuWidgetSecondaryTextColorRgb = red | (green << 8) | (blue << 16) | FONT_OPAQUE_ALPHA;
+
         g_dwMenuWidgetDefaultTextColorRgb = ROSTER_LIST_COLOR;
+        g_dwMenuWidgetSecondaryTextColorRgb = red | (green << 8) | (blue << 16) | FONT_OPAQUE_ALPHA;
     }
     g_nMenuWidgetFontPixelHeight = ROSTER_FONT_HEIGHT;
     g_nMenuWidgetTextOpacity = ROSTER_TEXT_BASE_OPACITY + visibility * 2 / 3;
-    RenderMenuEntryLayers(g_adTournamentRosterEntrantEntries, context);
+    RenderMenuEntryLayers(entries, context);
+}
+
+void RenderTournamentRosterScreen(void *context) {
+    s32 opacity;
+
+    DrawAnimatedMenuBackground(0, 0, 0, ROSTER_CHANNEL_MAX);
+    RenderTournamentBracketBackgroundModel();
+    DrawRosterEntries(g_adTournamentRosterMenuEntries, g_nTournamentRosterMainVisibility, context);
+    DrawRosterEntries(
+        g_adTournamentRosterEntrantEntries, g_nTournamentRosterListVisibility, context);
 
     BeginFontRendering(&g_pGraphicsCommandWriteCursor);
     RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,

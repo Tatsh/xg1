@@ -2694,6 +2694,9 @@
   "src/n64/tournamentrosterrelease.c": {
     "ReleaseTournamentRosterScreen": "0x800f26e8"
   },
+  "src/n64/tournamentrosterrender.c": {
+    "RenderTournamentRosterScreen": "0x800f2dcc"
+  },
   "src/n64/trackcategory.c": {
     "HandleTrackCategoryMenuItem": "0x800e1654"
   },

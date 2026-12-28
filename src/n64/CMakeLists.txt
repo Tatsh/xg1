@@ -531,6 +531,7 @@ xg1_add_sn64_sources(xg1_n64
   tournamentroster.c
   tournamentrosterinit.c
   tournamentrosterrelease.c
+  tournamentrosterrender.c
   animateddirectionalquad.c
   contacteffect.c
   contactorientation.c
