@@ -1,7 +1,7 @@
 #ifndef XG1_N64_DRAFTS_TEXTBUTTON_H
 #define XG1_N64_DRAFTS_TEXTBUTTON_H
 
-#include "n64/drafts/choicewidget.h"
+#include "n64/choicewidget.h"
 
 /** One-third opacity retained by a disabled text button. */
 #define MENU_TEXT_BUTTON_DIM_ALPHA (CHOICE_WIDGET_OPACITY_MAX / CHOICE_WIDGET_DISABLED_DIVISOR)

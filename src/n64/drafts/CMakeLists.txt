@@ -83,7 +83,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   beamemitter.c
   bracketsubtree.c
   chaseformation.c
-  choicewidget.c
   diagonalbarwipe.c
   driversaveread.c
   racerpathplacement.c

@@ -350,6 +350,9 @@
   "src/n64/cheatlabel.c": {
     "RenderAnimatedCheatCodeLabel": "0x800f99f8"
   },
+  "src/n64/choicewidget.c": {
+    "HandleMenuCyclingChoiceEvent": "0x8006fe70"
+  },
   "src/n64/closestpathnode.c": {
     "FindClosestTrackPathNode": "0x8004eaec"
   },

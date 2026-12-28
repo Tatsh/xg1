@@ -1,4 +1,4 @@
-#include "n64/drafts/choicewidget.h"
+#include "n64/choicewidget.h"
 
 s32 HandleMenuCyclingChoiceEvent(
     MenuEntry *entries, s32 index, s32 event, u32 buttons, void *context) {
@@ -7,10 +7,17 @@ s32 HandleMenuCyclingChoiceEvent(
     s32 y;
     s32 width;
     s32 height;
-    s32 opacity;
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+    register s32 quarterHeight __asm__("$3");
+#else
     s32 quarterHeight;
+#endif
+    u32 fadeOrFlags;
+    s32 opacity;
     u32 color;
-    u32 flags;
+    const s32 *fontHeight;
+    const u32 *choice;
+    u16 *result;
 
     (void)context;
     switch ((u32)event) {
@@ -29,26 +36,36 @@ s32 HandleMenuCyclingChoiceEvent(
         }
         break;
     case CHOICE_WIDGET_TEXT:
-        text = ResolveLocalizedMenuText(
-            entries[index].content.choiceTextIds[entries[index].value.index]);
-        opacity = CHOICE_WIDGET_OPACITY_MAX - entries[index].fade.choiceFade;
+        choice = &entries[index].content.choiceTextIds[entries[index].value.index];
+        result = ResolveLocalizedMenuText(*choice);
+        fadeOrFlags = entries[index].fade.choiceFade;
+        {
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+            register s32 maximum __asm__("$3") = CHOICE_WIDGET_OPACITY_MAX;
+#else
+            s32 maximum = CHOICE_WIDGET_OPACITY_MAX;
+#endif
+            text = result;
+            opacity = maximum - fadeOrFlags;
+        }
         x = entries[index].x;
         y = entries[index].y;
         width = entries[index].width;
-        flags = entries[index].flags;
+        fadeOrFlags = entries[index].flags;
         height = entries[index].height;
-        if (flags & MENU_ENTRY_DISABLED) {
+        if (fadeOrFlags & MENU_ENTRY_DISABLED) {
             opacity /= CHOICE_WIDGET_DISABLED_DIVISOR;
         }
-        color = flags & MENU_ENTRY_SELECTED ? g_dwMenuWidgetSecondaryTextColorRgb :
-                                              g_dwMenuWidgetDefaultTextColorRgb;
+        color = fadeOrFlags & MENU_ENTRY_SELECTED ? g_dwMenuWidgetSecondaryTextColorRgb :
+                                                    g_dwMenuWidgetDefaultTextColorRgb;
+        fontHeight = &g_nMenuWidgetFontPixelHeight;
         quarterHeight = g_nMenuWidgetFontPixelHeight / CHOICE_WIDGET_HEIGHT_DIVISOR;
         RenderFormattedStyledText(
             &g_pGraphicsCommandWriteCursor,
             g_szMenuCyclingChoiceTextFormat,
-            g_nMenuWidgetFontPixelHeight,
-            g_nMenuWidgetFontPixelHeight + quarterHeight,
-            flags & CHOICE_WIDGET_LEFT_ALIGNED ? FONT_ALIGN_LEFT : FONT_ALIGN_CENTER,
+            *fontHeight,
+            *fontHeight + quarterHeight,
+            fadeOrFlags & CHOICE_WIDGET_LEFT_ALIGNED ? FONT_ALIGN_LEFT : FONT_ALIGN_CENTER,
             color,
             g_nMenuWidgetTextOpacity * opacity / CHOICE_WIDGET_OPACITY_DIVISOR,
             x,
@@ -57,26 +74,28 @@ s32 HandleMenuCyclingChoiceEvent(
             height,
             text);
         if (entries[index].fade.choiceFade) {
-            text = ResolveLocalizedMenuText(
-                entries[index].content.choiceTextIds[entries[index].transition.pendingChoice]);
+            choice = &entries[index].content.choiceTextIds[entries[index].transition.pendingChoice];
+            result = ResolveLocalizedMenuText(*choice);
             opacity = entries[index].fade.choiceFade;
+            text = result;
             x = entries[index].x;
             y = entries[index].y;
             width = entries[index].width;
             height = entries[index].height;
-            flags = entries[index].flags;
-            if (flags & MENU_ENTRY_DISABLED) {
+            fadeOrFlags = entries[index].flags;
+            if (fadeOrFlags & MENU_ENTRY_DISABLED) {
                 opacity /= CHOICE_WIDGET_DISABLED_DIVISOR;
             }
-            color = flags & MENU_ENTRY_SELECTED ? g_dwMenuWidgetSecondaryTextColorRgb :
-                                                  g_dwMenuWidgetDefaultTextColorRgb;
+            color = fadeOrFlags & MENU_ENTRY_SELECTED ? g_dwMenuWidgetSecondaryTextColorRgb :
+                                                        g_dwMenuWidgetDefaultTextColorRgb;
+            fontHeight = &g_nMenuWidgetFontPixelHeight;
             quarterHeight = g_nMenuWidgetFontPixelHeight / CHOICE_WIDGET_HEIGHT_DIVISOR;
             RenderFormattedStyledText(
                 &g_pGraphicsCommandWriteCursor,
                 g_szMenuCyclingChoiceTextFormat,
-                g_nMenuWidgetFontPixelHeight,
-                g_nMenuWidgetFontPixelHeight + quarterHeight,
-                flags & CHOICE_WIDGET_LEFT_ALIGNED ? FONT_ALIGN_LEFT : FONT_ALIGN_CENTER,
+                *fontHeight,
+                *fontHeight + quarterHeight,
+                fadeOrFlags & CHOICE_WIDGET_LEFT_ALIGNED ? FONT_ALIGN_LEFT : FONT_ALIGN_CENTER,
                 color,
                 g_nMenuWidgetTextOpacity * opacity / CHOICE_WIDGET_OPACITY_DIVISOR,
                 x,

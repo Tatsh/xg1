@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_CHOICEWIDGET_H
-#define XG1_N64_DRAFTS_CHOICEWIDGET_H
+#ifndef XG1_N64_CHOICEWIDGET_H
+#define XG1_N64_CHOICEWIDGET_H
 
 #include "n64/drafts/postraceresults.h"
 #include "n64/libultra/include/io.h"
