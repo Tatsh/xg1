@@ -1,9 +1,9 @@
 #include "n64/drafts/levelresources.h"
 #include "n64/drafts/racerphysics.h"
-#include "n64/drafts/segmentgrid.h"
 #include "n64/drafts/trackcollisiongeometry.h"
 #include "n64/drafts/twosidedgrid.h"
 #include "n64/drafts/weaponupdate.h"
+#include "n64/segmentgrid.h"
 
 void RunActiveTrackMovementProbe(f32 *previous,
                                  f32 *position,

@@ -233,6 +233,7 @@ xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c racer_st
 xg1_add_sn64_sources(xg1_n64 ASSEMBLER_RELEASE 2.56 portalwaves.c screenflashdecay.c)
 
 xg1_add_sn64_sources(xg1_n64
+  segmentgrid.c
   textbutton.c
   animationslotassign.c
   animationstateadvance.c

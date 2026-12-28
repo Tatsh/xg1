@@ -2368,6 +2368,9 @@
   "src/n64/scrollingtrackeffect.c": {
     "RenderScrollingTrackEffect": "0x801059b0"
   },
+  "src/n64/segmentgrid.c": {
+    "ResolveSegmentThroughTrackCollisionGrid": "0x800b054c"
+  },
   "src/n64/selectionpanellayout.c": {
     "ArrangeVehicleSelectionPanels": "0x800e21f0"
   },

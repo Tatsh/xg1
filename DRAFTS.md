@@ -90,7 +90,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderScatteredFramebufferTile](src/n64/drafts/scatteredtile.c)                 | `0x800f0260` | 94.17%              | 1180           | 1176           | No          |
 | [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                     | `0x80104b48` | 97.48%              | 1892           | 1892           | No          |
 | [ResolveSegmentAgainstTrackTriangleList](src/n64/drafts/segmentcollision.c)      | `0x800afb14` | 96.06%              | 2616           | 2640           | No          |
-| [ResolveSegmentThroughTrackCollisionGrid](src/n64/drafts/segmentgrid.c)          | `0x800b054c` | 95.27%              | 960            | 952            | No          |
 | [HandleVehicleSelectionPreviewSound](src/n64/drafts/selectionpanel.c)            | `0x800e2608` | 100.00%             | 660            | 660            | Yes         |
 | [RenderVehicleSelectionModelPreview](src/n64/drafts/selectionpanel.c)            | `0x800e3b48` | 65.42%              | 8736           | 8720           | No          |
 | [UpdateVehicleSelectionPanel](src/n64/drafts/selectionpanel.c)                   | `0x800e289c` | 100.00%             | 4780           | 4780           | Yes         |

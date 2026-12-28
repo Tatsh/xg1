@@ -163,7 +163,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   defaultsettings.c
   rumbleupdate.c
   segmentcollision.c
-  segmentgrid.c
   scorepickupupdate.c
   swayproprender.c
   sweptcollision.c

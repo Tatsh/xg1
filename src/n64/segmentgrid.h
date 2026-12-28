@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_SEGMENTGRID_H
-#define XG1_N64_DRAFTS_SEGMENTGRID_H
+#ifndef XG1_N64_SEGMENTGRID_H
+#define XG1_N64_SEGMENTGRID_H
 
 #include "n64/drafts/sweptcollision.h"
 

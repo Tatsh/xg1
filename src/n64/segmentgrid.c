@@ -1,4 +1,4 @@
-#include "n64/drafts/segmentgrid.h"
+#include "n64/segmentgrid.h"
 
 #include "n64/drafts/segmentcollision.h"
 
@@ -6,21 +6,23 @@ s32 ResolveSegmentThroughTrackCollisionGrid(LevelDataRootPrefixCandidate *dataRo
                                             f32 *end,
                                             f32 *position,
                                             f32 *normalSum) {
+    const volatile LevelRuntimeCandidate *runtime = g_pLevelRuntime;
     s32 originY = dataRoot->spatialOrigin[1];
     s32 originZ = dataRoot->spatialOrigin[2];
     LevelSpatialCellCandidate **cells = dataRoot->spatialCells;
     s32 countX = dataRoot->spatialCellsX;
     s32 countZ = dataRoot->spatialCellsZ;
-    LevelVertexBatchCandidate *vertexBatches = g_pLevelRuntime->dataRoot->vertexBatches;
+    LevelVertexBatchCandidate *vertexBatches = runtime->dataRoot->vertexBatches;
     TrackCollisionTriangleCandidate *triangles =
-        ((TrackCollisionResourceRootPrefix *)g_pLevelRuntime->dataRoot)->triangles;
+        ((TrackCollisionResourceRootPrefix *)runtime->dataRoot)->triangles;
     TrackCollisionNormalCandidate *normals =
-        ((TrackCollisionResourceRootPrefix *)g_pLevelRuntime->dataRoot)->normals;
+        ((TrackCollisionResourceRootPrefix *)runtime->dataRoot)->normals;
     s32 originX = dataRoot->spatialOrigin[0];
     s32 size = dataRoot->spatialCellSize;
     s32 firstX, firstY, firstZ, lastX, lastY, lastZ;
     s32 x, z, temporary;
     s32 hit;
+    LevelSpatialCellCandidate *firstCell;
     LevelSpatialCellCandidate *cell;
 
     normalSum[0] = 0;
@@ -65,20 +67,27 @@ s32 ResolveSegmentThroughTrackCollisionGrid(LevelDataRootPrefixCandidate *dataRo
     }
     for (x = firstX; x <= lastX; x++) {
         for (z = firstZ; z <= lastZ; z++) {
-            cell = &cells[x][z * countX];
-            if (cell != 0) {
-                for (; cell->payload.data != 0; cell++) {
-                    if (cell->minimumY + 1 < firstY || lastY < cell->minimumY) {
-                        continue;
-                    }
-                    if (cell->countAndFlags != 0) {
-                        u16 *stream = cell->payload.data;
+            firstCell = (cells + x)[z * countX];
+            if (firstCell == 0) {
+                continue;
+            }
+            for (cell = firstCell; cell->payload.data != 0; cell++) {
+                s32 countAndFlags;
+                s32 pointLights;
+                u16 *stream;
 
-                        if (!(cell->countAndFlags & LEVEL_CELL_POINT_LIGHTS)) {
-                            hit |= ResolveSegmentAgainstTrackTriangleList(
-                                stream, position, end, cell->countAndFlags, normalSum);
-                        }
-                    }
+                if (cell->minimumY + 1 < firstY || lastY < cell->minimumY) {
+                    continue;
+                }
+                countAndFlags = cell->countAndFlags;
+                pointLights = countAndFlags & LEVEL_CELL_POINT_LIGHTS;
+                if (countAndFlags == 0) {
+                    continue;
+                }
+                stream = cell->payload.data;
+                if (!pointLights) {
+                    hit |= ResolveSegmentAgainstTrackTriangleList(
+                        stream, position, end, countAndFlags, normalSum);
                 }
             }
         }
