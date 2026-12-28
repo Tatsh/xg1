@@ -1,4 +1,4 @@
-#include "n64/drafts/racershadow.h"
+#include "n64/racershadow.h"
 #include "n64/sceneallocation.h"
 
 s32 CreateRacerProjectedShadow(RacerPhysicsStateCandidate *racer) {

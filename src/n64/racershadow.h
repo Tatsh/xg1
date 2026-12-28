@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_RACERSHADOW_H
-#define XG1_N64_DRAFTS_RACERSHADOW_H
+#ifndef XG1_N64_RACERSHADOW_H
+#define XG1_N64_RACERSHADOW_H
 
 #include "n64/drafts/raceviewport.h"
 #include "n64/drafts/weaponupdate.h"
@@ -95,8 +95,7 @@ s32 CreateRacerProjectedShadow(RacerPhysicsStateCandidate *racer);
 void UpdateRacerShadowTracking(SceneObject *object, SceneObject *previous);
 
 /**
- * @stub
- * Exact instruction matching and inherited scene storage remain unfinished.
+ * Draw the projected shadow once per viewport, updating its geometry once per frame.
  * @param camera Active viewport camera.
  * @param object Shadow object to draw.
  * @param bufferIndex Matrix buffer slot for this viewport.

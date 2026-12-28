@@ -2132,6 +2132,9 @@
   "src/n64/racerscoretext.c": {
     "DrawRacerScoreText": "0x800c153c"
   },
+  "src/n64/racershadow.c": {
+    "RenderRacerProjectedShadow": "0x800d4174"
+  },
   "src/n64/racershadowcreate.c": {
     "CreateRacerProjectedShadow": "0x800d3ff0"
   },

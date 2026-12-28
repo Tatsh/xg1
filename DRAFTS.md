@@ -71,7 +71,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [InitializeRacerAheadAlongTrackPath](src/n64/drafts/racerpathplacement.c)        | `0x800a6dc0` | 90.54%              | 996            | 1012           | No          |
 | [UpdateRacerPhysicsAndControl](src/n64/drafts/racerphysics.c)                    | `0x800a71a4` | 96.41%              | 15888          | 15840          | No          |
 | [InitializeRacerRaceState](src/n64/drafts/racerreset.c)                          | `0x8004ee58` | 91.35%              | 1600           | 1580           | No          |
-| [RenderRacerProjectedShadow](src/n64/drafts/racershadow.c)                       | `0x800d4174` | 97.01%              | 2036           | 2016           | No          |
 | [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                         | `0x8006b1ac` | 97.08%              | 9848           | 9848           | No          |
 | [RunRaceSimulationWorkerThread](src/n64/drafts/raceworker.c)                     | `0x800524e8` | 92.68%              | 5108           | 5060           | No          |
 | [DrawRearRacerRadar](src/n64/drafts/rearradar.c)                                 | `0x800bde7c` | 90.35%              | 1696           | 1688           | No          |

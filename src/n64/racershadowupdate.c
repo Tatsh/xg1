@@ -1,4 +1,4 @@
-#include "n64/drafts/racershadow.h"
+#include "n64/racershadow.h"
 
 void UpdateRacerShadowTracking(SceneObject *object, SceneObject *previous) {
     RacerProjectedShadow *shadow = (RacerProjectedShadow *)object;

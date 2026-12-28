@@ -1,4 +1,4 @@
-#include "racershadow.h"
+#include "n64/racershadow.h"
 
 void RenderRacerProjectedShadow(RaceViewportCameraCandidate *camera,
                                 SceneObject *sceneObject,
@@ -6,6 +6,7 @@ void RenderRacerProjectedShadow(RaceViewportCameraCandidate *camera,
     RacerProjectedShadow *object = (RacerProjectedShadow *)sceneObject;
     f32 world[4][4];
     RacerShadowVector separation;
+    RacerShadowVector probeEnd;
     RacerShadowVector gravity;
     RacerShadowVector lateral;
     RacerPhysicsStateCandidate *racer;
@@ -47,11 +48,13 @@ void RenderRacerProjectedShadow(RaceViewportCameraCandidate *camera,
             separation.values[1] = racer->position[1];
             separation.values[2] = racer->position[2];
             object->position.values[0] =
-                separation.values[0] + gravity.values[0] * RACER_SHADOW_PROBE_DISTANCE;
+                gravity.values[0] * RACER_SHADOW_PROBE_DISTANCE + separation.values[0];
             object->position.values[1] =
-                separation.values[1] + gravity.values[1] * RACER_SHADOW_PROBE_DISTANCE;
+                gravity.values[1] * RACER_SHADOW_PROBE_DISTANCE + separation.values[1];
             object->position.values[2] =
-                separation.values[2] + gravity.values[2] * RACER_SHADOW_PROBE_DISTANCE;
+                gravity.values[2] * RACER_SHADOW_PROBE_DISTANCE + separation.values[2];
+            /* The original saves the probe endpoint before collision resolution overwrites it. */
+            probeEnd = object->position;
             ResolveCurrentTrackSegmentCollision(
                 separation.values, object->position.values, object->normal.values);
             separation.values[0] -= object->position.values[0];
@@ -122,11 +125,14 @@ void RenderRacerProjectedShadow(RaceViewportCameraCandidate *camera,
                                            object->normal.values[0],
                                            object->normal.values[1],
                                            object->normal.values[2]);
+        limit = (s32)((u32)camera->farClipDistance + RACER_SHADOW_CULL_MARGIN);
         separation.values[0] = camera->view.eyePosition[0] - object->position.values[0];
         separation.values[1] = camera->view.eyePosition[1] - object->position.values[1];
         separation.values[2] = camera->view.eyePosition[2] - object->position.values[2];
-        limit = (s32)((u32)camera->farClipDistance + RACER_SHADOW_CULL_MARGIN);
-        culled = separation.values[0] > limit || separation.values[0] < -limit;
+        culled = 0;
+        if (separation.values[0] > limit || separation.values[0] < -limit) {
+            culled = 1;
+        }
         if (separation.values[1] > limit || separation.values[1] < -limit) {
             culled = 1;
         }

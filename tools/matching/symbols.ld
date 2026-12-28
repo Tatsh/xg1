@@ -508,6 +508,7 @@ g_adScrollingTrackEffectSetup = 0x80110D50;
 PROVIDE(g_apScrollingTrackEffectGeometry = 0x80110e24);
 PROVIDE(g_asScrollingTrackEffectColors = 0x80110e40);
 g_adRacerImpactVehicleParameters = 0x801075B0;
+g_adRacerShadowSetup = 0x8010ACC8;
 g_apRacerShadowTextures = 0x8010AD58;
 g_apfnPakOperationCallbacks = 0x8009759C;
 PROVIDE(g_nControllerPakRestartOperationScan = 0x800975b0);

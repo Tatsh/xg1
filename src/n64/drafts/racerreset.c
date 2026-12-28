@@ -1,8 +1,8 @@
 #include "racerreset.h"
 
 #include "common/libultra/include/memory.h"
+#include "n64/racershadow.h"
 #include "raceconfiguration.h"
-#include "racershadow.h"
 
 enum {
     RACER_RESET_MISSING = -1,

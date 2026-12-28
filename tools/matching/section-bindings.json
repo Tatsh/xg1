@@ -491,6 +491,12 @@
       "size": 16
     }
   },
+  "src/n64/racershadow.c": {
+    ".rdata": {
+      "address": "0x8009dd18",
+      "size": 52
+    }
+  },
   "src/n64/racershadowcreate.c": {
     ".rdata": {
       "address": "0x8009dd10",

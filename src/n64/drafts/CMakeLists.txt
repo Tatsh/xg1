@@ -57,7 +57,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     racerpathplacement.c
     trackpickup.c
     trackrecordpreview.c
-    racershadow.c
     diagonalbarwipe.c
     speedsiphon.c
     racerlabels.c
@@ -129,7 +128,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   raceconfiguration.c
   raceinit.c
   projectilerender.c
-  racershadow.c
   raceprogressstrip.c
   racerlabels.c
   racerimpactrender.c
