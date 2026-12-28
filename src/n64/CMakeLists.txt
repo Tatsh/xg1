@@ -134,7 +134,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(musicplayback.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(lensflareproject.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racerimpact.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(radialflash.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
+  set_source_files_properties(radialflash.c speedsiphon.c PROPERTIES
+    COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
   set_source_files_properties(pathprobeahead.c pathselect.c racerpathplacement.c
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(proceduralquadload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -325,6 +326,7 @@ xg1_add_sn64_sources(xg1_n64
   pickupcounttext.c
   racerboostreserve.c
   racercamerainit.c
+  speedsiphon.c
   speedsiphoncreate.c
   speedsiphonrender.c
   spreadvolley.c

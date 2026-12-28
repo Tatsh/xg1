@@ -1,8 +1,8 @@
 #ifndef XG1_N64_SPEEDSIPHONRENDER_H
 #define XG1_N64_SPEEDSIPHONRENDER_H
 
-#include "n64/drafts/speedsiphon.h"
 #include "n64/graphicsmemory.h"
+#include "n64/speedsiphon.h"
 
 /** Fixed display-list dimensions and texture-coordinate ranges. */
 enum {

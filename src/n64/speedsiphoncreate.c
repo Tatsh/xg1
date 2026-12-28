@@ -1,5 +1,5 @@
-#include "n64/drafts/speedsiphon.h"
 #include "n64/recoveryportal.h"
+#include "n64/speedsiphon.h"
 #include "n64/speedsiphonrender.h"
 
 enum {

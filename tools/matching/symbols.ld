@@ -704,6 +704,7 @@ PROVIDE(g_nScenePlaylistTransitionStepFixed16 = 0x8017a904);
 PROVIDE(g_nScenePlaylistUpdateCount = 0x8017a910);
 PROVIDE(g_nClearFramebufferBeforeMenuDraw = 0x80095f40);
 PROVIDE(g_flSpeedSiphonInitialScale = 0x8009ef60);
+PROVIDE(g_flSpeedSiphonMaximumRange = 0x8009ef64);
 PROVIDE(g_adSpeedSiphonMuzzleOffset = 0x8009efac);
 PROVIDE(g_dSpeedSiphonTextureWeightScale = 0x8009efb8);
 PROVIDE(g_flSpeedSiphonTextureStart = 0x8009efc0);

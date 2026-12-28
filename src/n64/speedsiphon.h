@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_SPEEDSIPHON_H
-#define XG1_N64_DRAFTS_SPEEDSIPHON_H
+#ifndef XG1_N64_SPEEDSIPHON_H
+#define XG1_N64_SPEEDSIPHON_H
 
 #include "n64/drafts/weaponupdate.h"
 
@@ -63,8 +63,12 @@ extern const f32 g_flSpeedSiphonInitialScale;
  */
 void UpdateRacerSpeedSiphonBeam(RacerSpeedSiphonBeamPrefix *beam, void *previous);
 
-/** Maximum target distance in world units. */
-#define SPEED_SIPHON_MAXIMUM_RANGE 4096.0f
+/**
+ * Exclusive target range in world units.
+ * @ghidraAddress USA: 0x8009ef64
+ */
+extern const f32 g_flSpeedSiphonMaximumRange;
+
 /** Upper gravity-relative dot-product limit. */
 #define SPEED_SIPHON_MAXIMUM_GRAVITY_DOT 0.174
 /** Lower gravity-relative dot-product limit. */

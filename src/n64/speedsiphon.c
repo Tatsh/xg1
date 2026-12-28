@@ -1,4 +1,4 @@
-#include "n64/drafts/speedsiphon.h"
+#include "n64/speedsiphon.h"
 
 #include "common/libultra/include/memory.h"
 #include "n64/combateffect.h"
@@ -13,13 +13,13 @@ void UpdateRacerSpeedSiphonBeam(RacerSpeedSiphonBeamPrefix *beam, void *previous
     RacerPhysicsStateCandidate *racer = beam->racer;
     WeaponUpdateControllerCandidate *controller =
         (WeaponUpdateControllerCandidate *)racer->weaponController;
+    RacerPhysicsStateCandidate *racers;
     RacerPhysicsStateCandidate *target;
     s32 index;
     s32 nearestIndex;
     f32 nearestDistance;
     f32 distance;
-    f32 projection;
-    f64 gravityDot;
+    f32 gravityDot;
 
     (void)previous;
     if (--beam->remainingFrames == 0) {
@@ -34,19 +34,19 @@ void UpdateRacerSpeedSiphonBeam(RacerSpeedSiphonBeamPrefix *beam, void *previous
     beam->origin[0] = controller->addedOffset[0] + racer->position[0];
     beam->origin[1] = controller->addedOffset[1] + racer->position[1];
     beam->origin[2] = controller->addedOffset[2] + racer->position[2];
-    nearestDistance = SPEED_SIPHON_MAXIMUM_RANGE;
+    nearestDistance = g_flSpeedSiphonMaximumRange;
     gravity[0] = racer->gravity.acceleration[0];
     gravity[1] = racer->gravity.acceleration[1];
     gravity[2] = racer->gravity.acceleration[2];
     nearestIndex = SPEED_SIPHON_NO_TARGET;
+    racers = g_adRacerPhysicsStates;
     for (index = 0; index < g_nCollisionRacerLimit; index++) {
-        if (&g_adRacerPhysicsStates[index] == beam->racer ||
-            g_adRacerPhysicsStates[index].transparency) {
+        if (&racers[index] == beam->racer || racers[index].transparency) {
             continue;
         }
-        direction[0] = g_adRacerPhysicsStates[index].position[0] - racer->position[0];
-        direction[1] = g_adRacerPhysicsStates[index].position[1] - racer->position[1];
-        direction[2] = g_adRacerPhysicsStates[index].position[2] - racer->position[2];
+        direction[0] = racers[index].position[0] - racer->position[0];
+        direction[1] = racers[index].position[1] - racer->position[1];
+        direction[2] = racers[index].position[2] - racer->position[2];
         distance = __builtin_sqrtf(direction[0] * direction[0] + direction[1] * direction[1] +
                                    direction[2] * direction[2]);
         if (distance < nearestDistance && (f64)distance > 0.0) {
@@ -55,8 +55,10 @@ void UpdateRacerSpeedSiphonBeam(RacerSpeedSiphonBeamPrefix *beam, void *previous
                 continue;
             }
             gravityDot = DotProduct3(direction, gravity);
-            if (gravityDot > SPEED_SIPHON_MAXIMUM_GRAVITY_DOT ||
-                gravityDot < SPEED_SIPHON_MINIMUM_GRAVITY_DOT) {
+            if (gravityDot > SPEED_SIPHON_MAXIMUM_GRAVITY_DOT) {
+                continue;
+            }
+            if (gravityDot < SPEED_SIPHON_MINIMUM_GRAVITY_DOT) {
                 continue;
             }
             nearestIndex = index;
@@ -64,21 +66,23 @@ void UpdateRacerSpeedSiphonBeam(RacerSpeedSiphonBeamPrefix *beam, void *previous
         }
     }
     if (nearestIndex == SPEED_SIPHON_NO_TARGET || beam->phase == SPEED_SIPHON_FADING) {
-        if (beam->phase == SPEED_SIPHON_FADING) {
+        switch (beam->phase) {
+        case SPEED_SIPHON_FADING:
             beam->length =
                 InterpolateFloatWith4096Weight(beam->length, 0.0f, SPEED_SIPHON_FADE_WEIGHT);
             beam->width = InterpolateFloatWith4096Weight(
                 beam->width, SPEED_SIPHON_FADE_WIDTH, SPEED_SIPHON_FADE_WEIGHT);
-        } else {
-            if (beam->phase == SPEED_SIPHON_SEARCHING) {
-                if (beam->acquisitionGraceFrames == 0 ||
-                    beam->remainingFrames == SPEED_SIPHON_FADE_FRAMES) {
-                    beam->phase = SPEED_SIPHON_FADING;
-                    beam->remainingFrames = SPEED_SIPHON_FADE_FRAMES;
-                } else {
-                    beam->acquisitionGraceFrames--;
-                }
+            break;
+        case SPEED_SIPHON_SEARCHING:
+            if (beam->acquisitionGraceFrames == 0 ||
+                beam->remainingFrames == SPEED_SIPHON_FADE_FRAMES) {
+                beam->phase = SPEED_SIPHON_FADING;
+                beam->remainingFrames = SPEED_SIPHON_FADE_FRAMES;
+            } else {
+                beam->acquisitionGraceFrames--;
             }
+            /* Fall through. Retraction starts on the next update. */
+        default:
             beam->length = InterpolateFloatWith4096Weight(
                 beam->length, SPEED_SIPHON_SEARCH_LENGTH, SPEED_SIPHON_SEARCH_WEIGHT);
             beam->width = InterpolateFloatWith4096Weight(
@@ -97,10 +101,10 @@ void UpdateRacerSpeedSiphonBeam(RacerSpeedSiphonBeamPrefix *beam, void *previous
         direction[0] = target->position[0] - racer->position[0];
         direction[1] = target->position[1] - racer->position[1];
         direction[2] = target->position[2] - racer->position[2];
-        projection = DotProduct3(controller->upVector, direction);
-        controller->effect.aimed.direction[0] = direction[0] - controller->upVector[0] * projection;
-        controller->effect.aimed.direction[1] = direction[1] - controller->upVector[1] * projection;
-        controller->effect.aimed.direction[2] = direction[2] - controller->upVector[2] * projection;
+        distance = DotProduct3(controller->upVector, direction);
+        controller->effect.aimed.direction[0] = direction[0] - controller->upVector[0] * distance;
+        controller->effect.aimed.direction[1] = direction[1] - controller->upVector[1] * distance;
+        controller->effect.aimed.direction[2] = direction[2] - controller->upVector[2] * distance;
         memcpy(velocity, target->frameDisplacement, sizeof(velocity));
         if ((f64)__builtin_sqrtf(velocity[0] * velocity[0] + velocity[1] * velocity[1] +
                                  velocity[2] * velocity[2]) > 0.0) {

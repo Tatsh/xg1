@@ -2523,6 +2523,9 @@
   "src/n64/speedometer.c": {
     "DrawRacerSpeedometer": "0x800bb93c"
   },
+  "src/n64/speedsiphon.c": {
+    "UpdateRacerSpeedSiphonBeam": "0x800fd950"
+  },
   "src/n64/speedsiphoncreate.c": {
     "CreateRacerSpeedSiphonBeam": "0x800fd888"
   },
