@@ -2380,6 +2380,9 @@
   "src/n64/selectionpanelrender.c": {
     "RenderVehicleSelectionPanel": "0x800e6a08"
   },
+  "src/n64/selectionstats.c": {
+    "DrawVehicleSelectionStatistics": "0x800e5d68"
+  },
   "src/n64/serialevent.c": {
     "RunSerialEventRelayThread": "0x8004ddfc"
   },

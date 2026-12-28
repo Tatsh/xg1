@@ -1,4 +1,4 @@
-#include "n64/drafts/selectionstats.h"
+#include "n64/selectionstats.h"
 
 #include "n64/localization.h"
 #include "n64/spatialsound.h"
@@ -19,9 +19,8 @@ void DrawVehicleSelectionStatistics(s32 vehicle,
                     SELECTION_STATS_INSET_DIVISOR +
                 SELECTION_STATS_LEFT_OFFSET;
     s32 nameY = bottom * g_dSelectionStatisticsBottomScale - g_dSelectionStatisticsNameOffset;
-    s32 index, x;
+    s32 index;
     s16 spriteY;
-    const s32 *statistic;
     const SpriteFrame *frames;
 
     (void)vehicle;
@@ -41,7 +40,7 @@ void DrawVehicleSelectionStatistics(s32 vehicle,
         ResolveLocalizedMenuText(SELECTION_STATS_CLASS_TEXT_BASE +
                                  g_anSelectionStatisticsClassTextOffsets[selectedVehicle]));
     if (g_nVehicleSelectionPlayerCount == SELECTION_STATS_SINGLE_PLAYER &&
-        g_nVehicleSelectionMinimumPlayers == g_nVehicleSelectionPlayerCount) {
+        g_nVehicleSelectionMinimumPlayers == SELECTION_STATS_SINGLE_PLAYER) {
         RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                   g_szSelectionStatisticsNameFormat,
                                   FONT_ALIGN_LEFT,
@@ -64,26 +63,27 @@ void DrawVehicleSelectionStatistics(s32 vehicle,
                     SELECTION_STATS_WHITE_COMPONENT,
                     opacity);
     spriteY = y * SELECTION_STATS_PIXEL_SCALE;
-    for (index = 0, x = startX, statistic = statistics; index < SELECTION_STATISTIC_COUNT;
-         index++, x += SELECTION_STATS_COLUMN_STEP, statistic++) {
+    for (index = 0; index < SELECTION_STATISTIC_COUNT; index++) {
         frames = GetResourceHandlePointer(g_wVehicleSelectionStatsSpriteHandle);
         RenderSpriteWithUniformScale(
             &g_pGraphicsCommandWriteCursor,
             frames,
-            SPATIAL_SOUND_MAX(SPATIAL_SOUND_MIN(*statistic / SELECTION_STATS_VALUE_SCALE,
+            SPATIAL_SOUND_MAX(SPATIAL_SOUND_MIN(statistics[index] / SELECTION_STATS_VALUE_SCALE,
                                                 SELECTION_STATS_MAXIMUM_LEVEL),
                               0) +
                 SELECTION_STATS_FIRST_LEVEL_FRAME,
-            (s16)((x - SELECTION_STATS_LEVEL_X_OFFSET) * SELECTION_STATS_PIXEL_SCALE),
+            (s16)((startX + index * SELECTION_STATS_COLUMN_STEP - SELECTION_STATS_LEVEL_X_OFFSET) *
+                  SELECTION_STATS_PIXEL_SCALE),
             spriteY,
             SELECTION_STATS_UNITY_SCALE);
         frames = GetResourceHandlePointer(g_wVehicleSelectionStatsSpriteHandle);
-        RenderSpriteWithUniformScale(&g_pGraphicsCommandWriteCursor,
-                                     frames,
-                                     g_abSelectionStatisticsLabelFrames[index],
-                                     (s16)(x * SELECTION_STATS_PIXEL_SCALE),
-                                     spriteY,
-                                     SELECTION_STATS_UNITY_SCALE);
+        RenderSpriteWithUniformScale(
+            &g_pGraphicsCommandWriteCursor,
+            frames,
+            g_abSelectionStatisticsLabelFrames[index],
+            (s16)((startX + index * SELECTION_STATS_COLUMN_STEP) * SELECTION_STATS_PIXEL_SCALE),
+            spriteY,
+            SELECTION_STATS_UNITY_SCALE);
     }
     EndSpriteRendering(&g_pGraphicsCommandWriteCursor);
 }

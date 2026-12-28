@@ -92,7 +92,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [HandleVehicleSelectionPreviewSound](src/n64/drafts/selectionpanel.c)            | `0x800e2608` | 100.00%             | 660            | 660            | Yes         |
 | [RenderVehicleSelectionModelPreview](src/n64/drafts/selectionpanel.c)            | `0x800e3b48` | 65.42%              | 8736           | 8720           | No          |
 | [UpdateVehicleSelectionPanel](src/n64/drafts/selectionpanel.c)                   | `0x800e289c` | 100.00%             | 4780           | 4780           | Yes         |
-| [DrawVehicleSelectionStatistics](src/n64/drafts/selectionstats.c)                | `0x800e5d68` | 94.24%              | 788            | 788            | No          |
 | [UpdateStaggeredShockwaveBurst](src/n64/drafts/shockwaveburst.c)                 | `0x800b7f18` | 95.20%              | 1292           | 1280           | No          |
 | [UpdateSoundEffectSlots](src/n64/drafts/soundeffectupdate.c)                     | `0x80059898` | 91.68%              | 1952           | 1956           | No          |
 | [UpdateRacerSpeedSiphonBeam](src/n64/drafts/speedsiphon.c)                       | `0x800fd950` | 95.88%              | 1640           | 1656           | No          |

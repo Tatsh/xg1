@@ -8,7 +8,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(selectionpanel.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(lensflareproject.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-fno-expensive-optimizations")
-  set_source_files_properties(selectionstats.c PROPERTIES COMPILE_OPTIONS "-fno-strength-reduce")
   set_source_files_properties(
     wideracehud.c
     tallracehud.c
@@ -88,7 +87,6 @@ xg1_add_sn64_sources(xg1_n64_drafts selectionpanel.c FUNCTIONS
   RenderVehicleSelectionModelPreview)
 xg1_add_sn64_sources(xg1_n64_drafts
   heatstyle.c
-  selectionstats.c
   shockwaveburst.c
   fontlookup.c
   portalnormals.c

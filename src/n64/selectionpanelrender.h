@@ -3,7 +3,7 @@
 
 #include "controllersettings.h"
 #include "menubackground.h"
-#include "n64/drafts/selectionstats.h"
+#include "n64/selectionstats.h"
 #include "racehud.h"
 #include "vehiclepreview.h"
 

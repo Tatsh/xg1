@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_SELECTIONSTATS_H
-#define XG1_N64_DRAFTS_SELECTIONSTATS_H
+#ifndef XG1_N64_SELECTIONSTATS_H
+#define XG1_N64_SELECTIONSTATS_H
 
 #include "n64/drafts/selectionpanel.h"
 #include "n64/font.h"
@@ -47,7 +47,7 @@ extern const u8 g_abSelectionStatisticsLabelFrames[SELECTION_STATISTIC_COUNT];
 /** Terminated ASCII names indexed by selected vehicle, zero through nine.
  * @ghidraAddress USA: 0x8010d188
  */
-extern const char *const g_apSelectionStatisticsVehicleNames[SELECTION_VEHICLE_CAPACITY];
+extern const char *g_apSelectionStatisticsVehicleNames[SELECTION_VEHICLE_CAPACITY];
 /** Shadow-enabled right-aligned class-label format with height, colour, opacity, and region.
  * @ghidraAddress USA: 0x8009e560
  */
