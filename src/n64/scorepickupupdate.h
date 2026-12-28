@@ -1,5 +1,5 @@
-#ifndef XG1_SCOREPICKUPUPDATE_DRAFT_H
-#define XG1_SCOREPICKUPUPDATE_DRAFT_H
+#ifndef XG1_SCOREPICKUPUPDATE_H
+#define XG1_SCOREPICKUPUPDATE_H
 
 #include "combateffect.h"
 #include "gu.h"

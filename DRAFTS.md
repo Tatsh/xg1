@@ -84,7 +84,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateControllerRumbleMotors](src/n64/drafts/rumbleupdate.c)                    | `0x80074c44` | 88.18%              | 968            | 928            | No          |
 | [DrawScaledFontGlyph](src/n64/drafts/scaledglyph.c)                              | `0x8006202c` | 92.27%              | 2324           | 2360           | No          |
 | [RenderScatteredFramebufferTile](src/n64/drafts/scatteredtile.c)                 | `0x800f0260` | 94.17%              | 1180           | 1176           | No          |
-| [UpdateScorePickupState](src/n64/drafts/scorepickupupdate.c)                     | `0x80104b48` | 97.48%              | 1892           | 1892           | No          |
 | [ResolveSegmentAgainstTrackTriangleList](src/n64/drafts/segmentcollision.c)      | `0x800afb14` | 96.06%              | 2616           | 2640           | No          |
 | [HandleVehicleSelectionPreviewSound](src/n64/drafts/selectionpanel.c)            | `0x800e2608` | 100.00%             | 660            | 660            | Yes         |
 | [RenderVehicleSelectionModelPreview](src/n64/drafts/selectionpanel.c)            | `0x800e3b48` | 65.42%              | 8736           | 8720           | No          |

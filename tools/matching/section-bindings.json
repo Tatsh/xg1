@@ -557,6 +557,12 @@
       "size": 4
     }
   },
+  "src/n64/scorepickupupdate.c": {
+    ".rdata": {
+      "address": "0x8009f288",
+      "size": 80
+    }
+  },
   "src/n64/screenflash.c": {
     ".rdata": {
       "address": "0x8009ea68",

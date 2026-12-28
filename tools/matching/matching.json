@@ -2345,6 +2345,9 @@
   "src/n64/scorepickuprender.c": {
     "RenderScorePickupArtwork": "0x801052ac"
   },
+  "src/n64/scorepickupupdate.c": {
+    "UpdateScorePickupState": "0x80104b48"
+  },
   "src/n64/scorerecord.c": {
     "InsertRaceHighScoreAndPromptName": "0x800e8604"
   },
