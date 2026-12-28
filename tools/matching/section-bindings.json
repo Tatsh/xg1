@@ -107,6 +107,12 @@
       "size": 28
     }
   },
+  "src/n64/ballisticrender.c": {
+    ".rdata": {
+      "address": "0x8009dc64",
+      "size": 20
+    }
+  },
   "src/n64/ballisticupdate.c": {
     ".rdata": {
       "address": "0x8009dc48",

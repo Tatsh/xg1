@@ -1,7 +1,7 @@
 #ifndef XG1_N64_BALLISTICUPDATE_H
 #define XG1_N64_BALLISTICUPDATE_H
 
-#include "n64/drafts/ballisticrender.h"
+#include "n64/ballisticrender.h"
 
 /** Ballistic movement and trail update controls. */
 enum {

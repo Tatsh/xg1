@@ -1,4 +1,10 @@
 /* Addresses recovered from the USA ROM disassembly. */
+PROVIDE(g_adWeaponLauncherSlot = 0x8011a0f0);
+PROVIDE(g_adProjectileTrailBatchTriangles = 0x8010da80);
+PROVIDE(g_adProjectileTrailFinalTriangles = 0x8010db30);
+PROVIDE(g_adBallisticProjectileModelSetup = 0x8010aa40);
+PROVIDE(g_adBallisticProjectileTrailSetup = 0x8010aa98);
+PROVIDE(g_adBallisticProjectileTrailTextures = 0x8010ab00);
 PROVIDE(g_dwPendingInterfaceStringTableSelection = 0x800961a8);
 PROVIDE(CreateSceneAnimationBoundObject = 0x800f8770);
 PROVIDE(g_adBeamEmitterFieldSetup = 0x80107850);

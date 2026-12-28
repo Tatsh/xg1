@@ -292,6 +292,9 @@
   "src/n64/audiosubmit.c": {
     "SubmitAudioFrameAndRecycleDma": "0x80058d7c"
   },
+  "src/n64/ballisticrender.c": {
+    "RenderBallisticRacerProjectile": "0x800d25ec"
+  },
   "src/n64/ballisticupdate.c": {
     "UpdateBallisticRacerProjectile": "0x800d2080"
   },

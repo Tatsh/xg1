@@ -1,7 +1,7 @@
-#include "n64/drafts/ballisticrender.h"
+#include "n64/ballisticrender.h"
 
 void RenderBallisticRacerProjectile(RacerCameraState *camera,
-                                    BallisticProjectilePrefix *object,
+                                    BallisticProjectilePrefix *projectile,
                                     s32 bufferIndex) {
     f32 orientation[4][4];
     f32 world[4][4];
@@ -9,10 +9,11 @@ void RenderBallisticRacerProjectile(RacerCameraState *camera,
                                                                    PROJECTILE_TRAIL_EDGE_T,
                                                                    PROJECTILE_TRAIL_EDGE_T,
                                                                    PROJECTILE_TRAIL_EDGE_T};
-    s32 point, trailIndex, side, textureS;
+    s32 trailIndex, oldestPoint, point, side, textureS;
     f32 radius, radiusStep;
     Vtx *vertices = 0;
     Vtx *center;
+    BallisticProjectilePrefix *object = projectile;
 
     if (object->phase == BALLISTIC_PROJECTILE_TERMINAL) {
         object->displayList = g_pAlternateDisplayListCursor;
@@ -37,9 +38,9 @@ void RenderBallisticRacerProjectile(RacerCameraState *camera,
     MultiplyMatrices4x4AliasSafe(world, orientation, world);
     CopyMatrixWithAddedTranslation(world,
                                    orientation,
-                                   object->position.values[0] - camera->eyePosition[0],
-                                   object->position.values[1] - camera->eyePosition[1],
-                                   object->position.values[2] - camera->eyePosition[2]);
+                                   projectile->position.values[0] - camera->eyePosition[0],
+                                   projectile->position.values[1] - camera->eyePosition[1],
+                                   projectile->position.values[2] - camera->eyePosition[2]);
     PackFloatMatrixToRspFixed(orientation, &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
     gSPMatrix(g_pGraphicsCommandWriteCursor++,
               &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
@@ -49,20 +50,23 @@ void RenderBallisticRacerProjectile(RacerCameraState *camera,
     if (object->cachedTrailBufferIndex != bufferIndex) {
         radius = PROJECTILE_TRAIL_INITIAL_RADIUS;
         radiusStep = object->trailRadiusStep;
-        trailIndex = object->trailWriteIndex + 1;
+        trailIndex = object->trailWriteIndex;
+        oldestPoint = trailIndex + 1;
         object->cachedTrailBufferIndex = bufferIndex;
         object->cachedTrailVertices = vertices;
-        if (trailIndex >= object->trailPointCount) {
-            trailIndex = 0;
+        if (oldestPoint >= object->trailPointCount) {
+            oldestPoint = 0;
         }
-        center = vertices;
+        trailIndex = oldestPoint;
         for (point = 0; point < object->trailPointCount; point++) {
-            if (point == 0) {
-                textureS = PROJECTILE_TRAIL_FIRST_S;
-            } else if (point == PROJECTILE_TRAIL_POINT_CAPACITY - 1) {
+            center = &vertices[point * PROJECTILE_TRAIL_VERTICES_PER_POINT];
+            textureS = PROJECTILE_TRAIL_FIRST_S;
+            if (point != 0) {
                 textureS = PROJECTILE_TRAIL_LAST_S;
-            } else {
-                textureS = (PROJECTILE_TRAIL_POINT_CAPACITY - 1 - point) * PROJECTILE_TRAIL_S_STEP;
+                if (point != PROJECTILE_TRAIL_POINT_CAPACITY - 1) {
+                    textureS =
+                        (PROJECTILE_TRAIL_POINT_CAPACITY - 1 - point) * PROJECTILE_TRAIL_S_STEP;
+                }
             }
             center->v.ob[0] = object->trailPositions[trailIndex].values[0];
             center->v.ob[1] = object->trailPositions[trailIndex].values[1];
@@ -91,7 +95,6 @@ void RenderBallisticRacerProjectile(RacerCameraState *camera,
                 radiusStep = object->trailRadiusRestart;
             }
             trailIndex++;
-            center += PROJECTILE_TRAIL_VERTICES_PER_POINT;
             if (trailIndex >= object->trailPointCount) {
                 trailIndex = 0;
             }
@@ -100,9 +103,9 @@ void RenderBallisticRacerProjectile(RacerCameraState *camera,
     gSPDisplayList(g_pAlternateDisplayListCursor++, g_adBallisticProjectileTrailSetup);
     gSPDisplayList(g_pAlternateDisplayListCursor++, g_adBallisticProjectileTrailTextures);
     BuildTranslationMatrixF(orientation,
-                            object->position.values[0] - camera->eyePosition[0],
-                            object->position.values[1] - camera->eyePosition[1],
-                            object->position.values[2] - camera->eyePosition[2]);
+                            projectile->position.values[0] - camera->eyePosition[0],
+                            projectile->position.values[1] - camera->eyePosition[1],
+                            projectile->position.values[2] - camera->eyePosition[2]);
     PackFloatMatrixToRspFixed(orientation, &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
     gSPMatrix(g_pAlternateDisplayListCursor++,
               &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],

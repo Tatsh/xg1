@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_BALLISTICRENDER_H
-#define XG1_N64_DRAFTS_BALLISTICRENDER_H
+#ifndef XG1_N64_BALLISTICRENDER_H
+#define XG1_N64_BALLISTICRENDER_H
 
 #include "n64/drafts/projectilerender.h"
 #include "n64/drafts/weaponrender.h"
@@ -79,7 +79,7 @@ extern Gfx g_adBallisticProjectileTrailTextures[16];
  * Reuse trail vertices when the buffer index equals the cached index. Terminal phase one
  * emits only an empty alternate list and does not reserve a matrix or write main commands.
  * @param camera Initialised camera providing world-space eye coordinates.
- * @param object Writable ballistic effect prefix with valid direction and trail history.
+ * @param projectile Writable ballistic effect prefix with valid direction and trail history.
  * @param bufferIndex Matrix bank, zero or one; also identifies the cached trail allocation.
  * @pre Active point count is at most 16. A positive count requires an in-range write index.
  * Alternate storage has room for 64 vertices and ten commands when rebuilding the trail.
@@ -88,7 +88,7 @@ extern Gfx g_adBallisticProjectileTrailTextures[16];
  * @ghidraAddress USA: 0x800d25ec
  */
 void RenderBallisticRacerProjectile(RacerCameraState *camera,
-                                    BallisticProjectilePrefix *object,
+                                    BallisticProjectilePrefix *projectile,
                                     s32 bufferIndex);
 
 #endif

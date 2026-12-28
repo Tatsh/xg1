@@ -647,6 +647,7 @@ xg1_add_sn64_sources(xg1_n64
   pakwrite.c
   beamemittercreate.c
   pakread.c
+  ballisticrender.c
   ballisticupdate.c
   proceduralbackground.c
   audiodmacache.c
