@@ -76,7 +76,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   lzhufdecode.c
   lzhufbyte.c
   modecategory.c
-  menupanel.c
   opponentmarkers.c
   pickupqueue.c
   playlistentry.c

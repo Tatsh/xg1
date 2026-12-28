@@ -1692,6 +1692,9 @@
   "src/n64/menuoverlay.c": {
     "DrawMenuBackgroundOverlayTexture": "0x800f1af8"
   },
+  "src/n64/menupanel.c": {
+    "AnimateMenuPanelTransformAndFade": "0x800e0734"
+  },
   "src/n64/menuquadbatch.c": {
     "FlushMenuQuadBatch": "0x8005d12c"
   },

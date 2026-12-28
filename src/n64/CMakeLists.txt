@@ -438,6 +438,7 @@ xg1_add_sn64_sources(xg1_n64
   wavingpanelsilhouette.c
   wavingpaneltexture.c
   menuoverlay.c
+  menupanel.c
   menuedgegradient.c
   playlistoverlay.c
   animationtransform.c

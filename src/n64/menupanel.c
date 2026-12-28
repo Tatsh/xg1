@@ -4,10 +4,14 @@
 #define SMOOTH_PANEL_VALUE(type, value, target)                                                    \
     {                                                                                              \
         type next = ((value) * MENU_PANEL_SMOOTH_WEIGHT + (target)) / MENU_PANEL_SMOOTH_DIVISOR;   \
-        if (PANEL_ABS((value) - (target)) < MENU_PANEL_VALUE_SNAP_DISTANCE || (value) == next) {   \
-            (value) = (target);                                                                    \
+        if (PANEL_ABS((value) - (target)) >= MENU_PANEL_VALUE_SNAP_DISTANCE) {                     \
+            if ((value) == next) {                                                                 \
+                (value) = (target);                                                                \
+            } else {                                                                               \
+                (value) = next;                                                                    \
+            }                                                                                      \
         } else {                                                                                   \
-            (value) = next;                                                                        \
+            (value) = (target);                                                                    \
         }                                                                                          \
     }
 
@@ -43,19 +47,17 @@ void AnimateMenuPanelTransformAndFade(
         SMOOTH_PANEL_VALUE(s32, panel->display.opacity, opacity);
         if (selected) {
             if (panel->transition.highlightOpacity < MENU_PANEL_HIGHLIGHT_MAX) {
-                if (MENU_PANEL_HIGHLIGHT_MAX - panel->transition.highlightOpacity <
-                    MENU_PANEL_HIGHLIGHT_STEP) {
-                    panel->transition.highlightOpacity = MENU_PANEL_HIGHLIGHT_MAX;
-                } else {
-                    panel->transition.highlightOpacity += MENU_PANEL_HIGHLIGHT_STEP;
-                }
+                panel->transition.highlightOpacity =
+                    (MENU_PANEL_HIGHLIGHT_MAX - panel->transition.highlightOpacity <
+                     MENU_PANEL_HIGHLIGHT_STEP) ?
+                        MENU_PANEL_HIGHLIGHT_MAX :
+                        panel->transition.highlightOpacity + MENU_PANEL_HIGHLIGHT_STEP;
             }
         } else if (panel->transition.highlightOpacity) {
-            if (panel->transition.highlightOpacity < MENU_PANEL_HIGHLIGHT_STEP) {
-                panel->transition.highlightOpacity = 0;
-            } else {
-                panel->transition.highlightOpacity -= MENU_PANEL_HIGHLIGHT_STEP;
-            }
+            panel->transition.highlightOpacity =
+                panel->transition.highlightOpacity < MENU_PANEL_HIGHLIGHT_STEP ?
+                    0 :
+                    panel->transition.highlightOpacity - MENU_PANEL_HIGHLIGHT_STEP;
         }
     }
 }
