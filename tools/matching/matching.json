@@ -2036,6 +2036,9 @@
   "src/n64/projectileformation.c": {
     "UpdateTrackGuidedProjectileFormation": "0x800c49e0"
   },
+  "src/n64/projectilerender.c": {
+    "RenderRacerWeaponProjectile": "0x800c5f9c"
+  },
   "src/n64/racecountdown.c": {
     "DrawRaceStartCountdown": "0x800bcd5c"
   },

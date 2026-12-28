@@ -437,6 +437,12 @@
       "size": 48
     }
   },
+  "src/n64/projectilerender.c": {
+    ".rdata": {
+      "address": "0x8009ce40",
+      "size": 24
+    }
+  },
   "src/n64/raceentrantroster.c": {
     ".rdata": {
       "address": "0x8004c328",

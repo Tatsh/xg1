@@ -1,7 +1,7 @@
-#include "projectilerender.h"
+#include "n64/projectilerender.h"
 
 void RenderRacerWeaponProjectile(RacerCameraState *camera,
-                                 RacerWeaponProjectileCandidate *object,
+                                 RacerWeaponProjectileCandidate *projectile,
                                  s32 bufferIndex) {
     f32 orientation[4][4];
     f32 world[4][4];
@@ -13,6 +13,7 @@ void RenderRacerWeaponProjectile(RacerCameraState *camera,
                                                                    PROJECTILE_TRAIL_EDGE_T,
                                                                    PROJECTILE_TRAIL_EDGE_T,
                                                                    PROJECTILE_TRAIL_EDGE_T};
+    RacerWeaponProjectileCandidate *object;
     s32 point;
     s32 oldestPoint;
     s32 trailIndex;
@@ -23,6 +24,7 @@ void RenderRacerWeaponProjectile(RacerCameraState *camera,
     Vtx *vertices = 0;
     Vtx *center;
 
+    object = projectile;
     if (object->cachedTrailBufferIndex != bufferIndex) {
         vertices = (Vtx *)g_pAlternateDisplayListCursor;
         g_pAlternateDisplayListCursor += PROJECTILE_TRAIL_VERTEX_COUNT * sizeof(Vtx) / sizeof(Gfx);
@@ -117,14 +119,15 @@ void RenderRacerWeaponProjectile(RacerCameraState *camera,
     if (object->cachedTrailBufferIndex != bufferIndex) {
         object->cachedTrailBufferIndex = bufferIndex;
         object->cachedTrailVertices = vertices;
-        center = vertices;
         for (point = 0; point < object->trailPointCount; point++) {
-            if (point == 0) {
-                textureS = PROJECTILE_TRAIL_FIRST_S;
-            } else if (point == PROJECTILE_TRAIL_POINT_CAPACITY - 1) {
+            center = &vertices[point * PROJECTILE_TRAIL_VERTICES_PER_POINT];
+            textureS = PROJECTILE_TRAIL_FIRST_S;
+            if (point != 0) {
                 textureS = PROJECTILE_TRAIL_LAST_S;
-            } else {
-                textureS = (PROJECTILE_TRAIL_POINT_CAPACITY - 1 - point) * PROJECTILE_TRAIL_S_STEP;
+                if (point != PROJECTILE_TRAIL_POINT_CAPACITY - 1) {
+                    textureS =
+                        (PROJECTILE_TRAIL_POINT_CAPACITY - 1 - point) * PROJECTILE_TRAIL_S_STEP;
+                }
             }
             direction[0] = object->trailPositions[trailIndex].values[0] -
                            object->trailPositions[oldestPoint].values[0];
@@ -156,7 +159,6 @@ void RenderRacerWeaponProjectile(RacerCameraState *camera,
                 radiusStep = object->trailRadiusRestart;
             }
             trailIndex++;
-            center += PROJECTILE_TRAIL_VERTICES_PER_POINT;
             if (trailIndex >= object->trailPointCount) {
                 trailIndex = 0;
             }

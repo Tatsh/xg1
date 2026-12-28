@@ -1,8 +1,8 @@
 #ifndef XG1_N64_BALLISTICRENDER_H
 #define XG1_N64_BALLISTICRENDER_H
 
-#include "n64/drafts/projectilerender.h"
 #include "n64/drafts/weaponrender.h"
+#include "n64/projectilerender.h"
 
 /** Ballistic projectile lifecycle values observed by rendering. */
 enum {

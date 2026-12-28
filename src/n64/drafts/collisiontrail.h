@@ -1,8 +1,8 @@
 #ifndef XG1_COLLISIONTRAIL_DRAFT_H
 #define XG1_COLLISIONTRAIL_DRAFT_H
 
+#include "n64/projectilerender.h"
 #include "pooledshots.h"
-#include "projectilerender.h"
 
 /** Minimum boost strength retained by an active trail. @ghidraAddress USA: 0x8009eaa8 */
 #define COLLISION_TRAIL_MINIMUM_BOOST 0.1

@@ -1,5 +1,5 @@
-#ifndef XG1_PROJECTILERENDER_DRAFT_H
-#define XG1_PROJECTILERENDER_DRAFT_H
+#ifndef XG1_PROJECTILERENDER_H
+#define XG1_PROJECTILERENDER_H
 
 #include "graphicsmemory.h"
 #include "matrix.h"
@@ -48,7 +48,7 @@ extern Gfx g_adProjectileTrailFinalTriangles[4];
  * @ghidraAddress USA: 0x800c5f9c
  */
 void RenderRacerWeaponProjectile(RacerCameraState *camera,
-                                 RacerWeaponProjectileCandidate *object,
+                                 RacerWeaponProjectileCandidate *projectile,
                                  s32 bufferIndex);
 
 #endif

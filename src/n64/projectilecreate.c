@@ -1,6 +1,6 @@
 #include "n64/projectilecreate.h"
 
-#include "n64/drafts/projectilerender.h"
+#include "n64/projectilerender.h"
 #include "n64/recoveryportal.h"
 #include "n64/visiblescene.h"
 

@@ -1533,3 +1533,7 @@ PROVIDE(g_dSpinningBlastImpulseBase = 0x8009c898);
 PROVIDE(g_dSpinningBlastMassOffset = 0x8009c8a0);
 PROVIDE(g_dSpinningBlastMassScale = 0x8009c8a8);
 PROVIDE(g_dSpinningBlastHealthDamping = 0x8009c8b0);
+PROVIDE(g_adProjectileModelMaterial = 0x80109bf0);
+PROVIDE(g_adProjectileTrailSetup = 0x80109c58);
+PROVIDE(g_adProjectileHaloQuad = 0x80109d08);
+PROVIDE(g_abProjectileHaloTexture = 0x801359e8);

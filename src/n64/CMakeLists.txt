@@ -672,6 +672,7 @@ xg1_add_sn64_sources(xg1_n64
   weaponcontrols.c
   projectilecreate.c
   selectionstats.c
+  projectilerender.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS
