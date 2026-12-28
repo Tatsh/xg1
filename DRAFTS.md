@@ -73,7 +73,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                | `0x800a01d8` | 91.29%              | 2244           | 2260           | No          |
 | [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                 | `0x800dfe94` | 87.61%              | 1332           | 1288           | No          |
 | [TestTwoSidedTrackTriangleCrossings](src/n64/drafts/twosidedcollision.c)         | `0x800b090c` | 93.35%              | 2528           | 2556           | No          |
-| [RenderWavingPanelMesh](src/n64/drafts/wavingpanelmesh.c)                        | `0x800fcf8c` | 94.41%              | 1792           | 1800           | No          |
 | [UpdateRacerWeaponProjectile](src/n64/drafts/weaponprojectile.c)                 | `0x800c5180` | 90.75%              | 3612           | 3572           | No          |
 | [RenderRacerWeaponController](src/n64/drafts/weaponrender.c)                     | `0x800c93a4` | 97.69%              | 32436          | 32404          | No          |
 | [UpdateRacerWeaponController](src/n64/drafts/weaponupdate.c)                     | `0x800c6978` | 92.91%              | 10796          | 10952          | No          |

@@ -112,5 +112,4 @@ xg1_add_sn64_sources(xg1_n64_drafts
   twosidedcollision.c
   weaponrender.c
   weaponupdate.c
-  wavingpanelmesh.c
   weaponprojectile.c)

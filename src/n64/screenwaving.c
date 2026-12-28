@@ -1,11 +1,11 @@
 #include "n64/screenwaving.h"
 
-#include "n64/drafts/wavingpanelmesh.h"
 #include "n64/graphicsmemory.h"
 #include "n64/matrix.h"
 #include "n64/raceviewport.h"
 #include "n64/scene.h"
 #include "n64/scorepickup.h"
+#include "n64/wavingpanelmesh.h"
 
 #define SCREEN_ARTWORK_X_SCALE 0.07f
 #define SCREEN_ARTWORK_Y_SCALE 0.06f

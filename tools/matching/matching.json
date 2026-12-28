@@ -2813,6 +2813,9 @@
   "src/n64/wavingpanelinit.c": {
     "InitializeWavingArtworkPanel": "0x800fc9f8"
   },
+  "src/n64/wavingpanelmesh.c": {
+    "RenderWavingPanelMesh": "0x800fcf8c"
+  },
   "src/n64/wavingpanelrelease.c": {
     "ReleaseWavingArtworkResources": "0x800fcb00"
   },

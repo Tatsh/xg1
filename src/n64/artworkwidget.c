@@ -3,8 +3,8 @@
 #include "gameoptions.h"
 #include "graphicsmemory.h"
 #include "n64/drafts/framebuffertiles.h"
-#include "n64/drafts/wavingpanelmesh.h"
 #include "n64/libultra/include/gu.h"
+#include "n64/wavingpanelmesh.h"
 #include "resource.h"
 
 s32 HandleWavingArtworkMenuWidget(

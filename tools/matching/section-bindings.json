@@ -905,6 +905,12 @@
       "size": 4
     }
   },
+  "src/n64/wavingpanelmesh.c": {
+    ".rdata": {
+      "address": "0x8009ef48",
+      "size": 20
+    }
+  },
   "src/n64/weaponcontrollercreate.c": {
     ".rdata": {
       "address": "0x8009ce58",

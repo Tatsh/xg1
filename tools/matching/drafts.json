@@ -273,11 +273,6 @@
     "function": "TestTwoSidedTrackTriangleCrossings",
     "rodata_address": "0x8009c1d8"
   },
-  "src/n64/drafts/wavingpanelmesh.c": {
-    "address": "0x800fcf8c",
-    "function": "RenderWavingPanelMesh",
-    "rodata_address": "0x8009ef48"
-  },
   "src/n64/drafts/weaponprojectile.c": {
     "address": "0x800c5180",
     "function": "UpdateRacerWeaponProjectile",

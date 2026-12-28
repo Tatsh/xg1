@@ -1,8 +1,8 @@
 #include "n64/scorepickuprender.h"
 
-#include "n64/drafts/wavingpanelmesh.h"
 #include "n64/graphicsmemory.h"
 #include "n64/matrix.h"
+#include "n64/wavingpanelmesh.h"
 
 void RenderScorePickupArtwork(const f32 cameraPosition[3],
                               ScorePickupState *state,
