@@ -1,11 +1,32 @@
-#include "n64/drafts/pathresolve.h"
+#include "n64/pathresolve.h"
 
-#include "n64/drafts/racerai.h"
+#include "n64/drafts/levelresources.h"
 #include "n64/pathselect.h"
 
 typedef struct {
     f32 values[3];
 } PathProbeVector;
+
+static __inline__ s32 NextPathNode(const TrackPathNodeCandidate *nodes, s32 current) {
+    if (nodes[current].branchLink == PATH_LINK_END) {
+        return PATH_PROBE_MISSING_NODE;
+    }
+    if (nodes[current + 1].branchLink == PATH_LINK_END) {
+        return current + 1;
+    }
+    return nodes[current + 1].branchLink & PATH_LINK_END ?
+               nodes[current + 1].branchLink & PATH_LINK_INDEX_MASK :
+               current + 1;
+}
+
+static __inline__ s32 PreviousPathNode(const TrackPathNodeCandidate *nodes, s32 current) {
+    if (nodes[current - 1].branchLink == PATH_LINK_END) {
+        return PATH_PROBE_MISSING_NODE;
+    }
+    return nodes[current - 1].branchLink & PATH_LINK_END ?
+               nodes[current - 1].branchLink & PATH_LINK_INDEX_MASK :
+               current - 1;
+}
 
 s32 ResolveTrackPathProbeBranches(TrackPathProbeCandidate *probe, f32 *position, f32 *upVector) {
     TrackPathNodeCandidate *nodes = g_pLevelRuntime->dataRoot->pathNodes;
@@ -42,28 +63,12 @@ s32 ResolveTrackPathProbeBranches(TrackPathProbeCandidate *probe, f32 *position,
             probe->nodeIndices[sample ^ 1] == PATH_PROBE_MISSING_NODE) {
             probe->nodeIndices[sample ^ 1] = nodes[current].branchLink;
         }
-        if (nodes[current].branchLink == PATH_LINK_END) {
-            next = PATH_PROBE_MISSING_NODE;
-        } else if (nodes[current + 1].branchLink == PATH_LINK_END) {
-            next = current + 1;
-        } else if (nodes[current + 1].branchLink & PATH_LINK_END) {
-            next = nodes[current + 1].branchLink & PATH_LINK_INDEX_MASK;
-        } else {
-            next = current + 1;
-        }
+        next = NextPathNode(nodes, current);
         if (next == PATH_PROBE_MISSING_NODE) {
             current = PATH_PROBE_MISSING_NODE;
             break;
         }
-        if (nodes[next].branchLink == PATH_LINK_END) {
-            following = PATH_PROBE_MISSING_NODE;
-        } else if (nodes[next + 1].branchLink == PATH_LINK_END) {
-            following = next + 1;
-        } else if (nodes[next + 1].branchLink & PATH_LINK_END) {
-            following = nodes[next + 1].branchLink & PATH_LINK_INDEX_MASK;
-        } else {
-            following = next + 1;
-        }
+        following = NextPathNode(nodes, next);
         if (following == PATH_PROBE_MISSING_NODE) {
             current = PATH_PROBE_MISSING_NODE;
             break;
@@ -80,13 +85,7 @@ s32 ResolveTrackPathProbeBranches(TrackPathProbeCandidate *probe, f32 *position,
             if (!nodes[current].progress) {
                 probe->progress -= PATH_PROBE_LAP_INCREMENT;
             }
-            if (nodes[current - 1].branchLink == PATH_LINK_END) {
-                current = PATH_PROBE_MISSING_NODE;
-            } else if (nodes[current - 1].branchLink & PATH_LINK_END) {
-                current = nodes[current - 1].branchLink & PATH_LINK_INDEX_MASK;
-            } else {
-                current--;
-            }
+            current = PreviousPathNode(nodes, current);
         }
         if (classification > 0) {
             current = next;
@@ -109,28 +108,12 @@ s32 ResolveTrackPathProbeBranches(TrackPathProbeCandidate *probe, f32 *position,
     current = probe->nodeIndices[sample ^ 1];
     if (current != PATH_PROBE_MISSING_NODE) {
         do {
-            if (nodes[current].branchLink == PATH_LINK_END) {
-                next = PATH_PROBE_MISSING_NODE;
-            } else if (nodes[current + 1].branchLink == PATH_LINK_END) {
-                next = current + 1;
-            } else if (nodes[current + 1].branchLink & PATH_LINK_END) {
-                next = nodes[current + 1].branchLink & PATH_LINK_INDEX_MASK;
-            } else {
-                next = current + 1;
-            }
+            next = NextPathNode(nodes, current);
             if (next == PATH_PROBE_MISSING_NODE) {
                 current = PATH_PROBE_MISSING_NODE;
                 break;
             }
-            if (nodes[next].branchLink == PATH_LINK_END) {
-                following = PATH_PROBE_MISSING_NODE;
-            } else if (nodes[next + 1].branchLink == PATH_LINK_END) {
-                following = next + 1;
-            } else if (nodes[next + 1].branchLink & PATH_LINK_END) {
-                following = nodes[next + 1].branchLink & PATH_LINK_INDEX_MASK;
-            } else {
-                following = next + 1;
-            }
+            following = NextPathNode(nodes, next);
             if (following == PATH_PROBE_MISSING_NODE) {
                 current = PATH_PROBE_MISSING_NODE;
                 break;
@@ -142,13 +125,7 @@ s32 ResolveTrackPathProbeBranches(TrackPathProbeCandidate *probe, f32 *position,
                     probe->progress -= PATH_PROBE_LAP_INCREMENT;
                     lapChange = -1;
                 }
-                if (nodes[current - 1].branchLink == PATH_LINK_END) {
-                    current = PATH_PROBE_MISSING_NODE;
-                } else if (nodes[current - 1].branchLink & PATH_LINK_END) {
-                    current = nodes[current - 1].branchLink & PATH_LINK_INDEX_MASK;
-                } else {
-                    current--;
-                }
+                current = PreviousPathNode(nodes, current);
             }
             if (classification > 0) {
                 current = next;

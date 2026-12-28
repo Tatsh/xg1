@@ -1,6 +1,6 @@
 #include "n64/proceduralquadload.h"
 
-#include "n64/drafts/pathresolve.h"
+#include "n64/pathresolve.h"
 #include "n64/sceneallocation.h"
 #include "n64/scenehooks.h"
 #include "n64/visiblescene.h"

@@ -3,8 +3,8 @@
 
 #include "math.h"
 #include "matrix.h"
-#include "n64/drafts/pathresolve.h"
 #include "n64/finishranking.h"
+#include "n64/pathresolve.h"
 #include "n64/racerrankings.h"
 #include "n64/spatialsound.h"
 #include "racer.h"

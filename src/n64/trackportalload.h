@@ -1,7 +1,7 @@
 #ifndef XG1_N64_TRACKPORTALLOAD_H
 #define XG1_N64_TRACKPORTALLOAD_H
 
-#include "n64/drafts/pathresolve.h"
+#include "n64/pathresolve.h"
 #include "n64/portal.h"
 #include "n64/presentation.h"
 #include "n64/recoveryportal.h"

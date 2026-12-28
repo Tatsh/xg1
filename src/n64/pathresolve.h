@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_PATHRESOLVE_H
-#define XG1_N64_DRAFTS_PATHRESOLVE_H
+#ifndef XG1_N64_PATHRESOLVE_H
+#define XG1_N64_PATHRESOLVE_H
 
 #include "n64/pathclassify.h"
 #include "n64/pathframe.h"

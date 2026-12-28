@@ -1928,6 +1928,9 @@
   "src/n64/pathprobeahead.c": {
     "InitializePathProbeAheadOfRacer": "0x800aafb4"
   },
+  "src/n64/pathresolve.c": {
+    "ResolveTrackPathProbeBranches": "0x800a63cc"
+  },
   "src/n64/pathselect.c": {
     "SelectNearestTrackProbeBranch": "0x800a6228"
   },

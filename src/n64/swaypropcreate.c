@@ -1,8 +1,8 @@
 #include "n64/swaypropcreate.h"
 
 #include "common/vector.h"
-#include "n64/drafts/pathresolve.h"
 #include "n64/drafts/racerreset.h"
+#include "n64/pathresolve.h"
 #include "n64/sceneallocation.h"
 #include "n64/sceneobjectload.h"
 #include "n64/swaypropupdate.h"

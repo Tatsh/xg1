@@ -144,11 +144,6 @@
     "function": "DrawOffscreenOpponentMarkers",
     "rodata_address": "0x8009ca28"
   },
-  "src/n64/drafts/pathresolve.c": {
-    "address": "0x800a63cc",
-    "function": "ResolveTrackPathProbeBranches",
-    "rodata_address": "0x8009bb7c"
-  },
   "src/n64/drafts/pickupqueue.c": {
     "address": "0x800ba4f8",
     "function": "DrawRacerPickupQueue",

@@ -371,6 +371,12 @@
       "size": 4
     }
   },
+  "src/n64/pathresolve.c": {
+    ".rdata": {
+      "address": "0x8009bb7c",
+      "size": 12
+    }
+  },
   "src/n64/pathweightcompare.c": {
     ".rdata": {
       "address": "0x8009bf44",

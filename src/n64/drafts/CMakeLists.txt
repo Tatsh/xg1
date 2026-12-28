@@ -104,7 +104,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   menupanel.c
   opponentmarkers.c
   pickupqueue.c
-  pathresolve.c
   playlistentry.c
   pointlights.c
   preparedtext.c
