@@ -1,6 +1,11 @@
-#include "n64/drafts/fullracehud.h"
+#include "n64/fullracehud.h"
 
-void DrawRacerPositionIndicator(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
+#ifndef XG1_RACER_POSITION_INDICATOR_DEFINITION
+#define XG1_RACER_POSITION_INDICATOR_DEFINITION
+#endif
+
+XG1_RACER_POSITION_INDICATOR_DEFINITION void
+DrawRacerPositionIndicator(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
     s32 position;
     s32 suffix;
 

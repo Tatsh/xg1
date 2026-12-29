@@ -37,14 +37,6 @@ extern const f32 g_flHudWideSplitScale;
 /** @ghidraAddress USA: 0x8004c4a0 */
 extern const f32 g_flHudTallSplitScale;
 
-/**
- * @stub
- * @ghidraAddress USA: 0x800bfea0
- */
-void RenderFullViewportRaceHud(RacerPhysicsStateCandidate *racer,
-                               RaceViewportRectangleCandidate *viewport,
-                               RaceViewportCameraCandidate *camera,
-                               f32 scale);
 /** @ghidraAddress USA: 0x800c06e4 */
 void RenderWideSplitRaceHud(RacerPhysicsStateCandidate *racer,
                             RaceViewportRectangleCandidate *viewport,

@@ -66,7 +66,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   followcamera.c
   framebuffertiles.c
   rearradar.c
-  fullracehud.c
   gamescheduler.c
   levelresources.c
   lensflarerender.c

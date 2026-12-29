@@ -1,6 +1,11 @@
 #include "n64/drafts/textracehud.h"
 
-void DrawFadingRacerNotification(RacerPhysicsStateCandidate *racer, s32 x, s32 y, s32 fontHeight) {
+#ifndef XG1_FADING_RACER_NOTIFICATION_DEFINITION
+#define XG1_FADING_RACER_NOTIFICATION_DEFINITION
+#endif
+
+XG1_FADING_RACER_NOTIFICATION_DEFINITION void
+DrawFadingRacerNotification(RacerPhysicsStateCandidate *racer, s32 x, s32 y, s32 fontHeight) {
     s32 opacity;
 
     if (racer->recordNotificationFrames) {

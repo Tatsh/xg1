@@ -1,6 +1,6 @@
 #include "n64/elapsedlaptime.h"
 
-#include "n64/drafts/fullracehud.h"
+#include "n64/fullracehud.h"
 
 void DrawRacerElapsedLapTime(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
     s32 ticks;

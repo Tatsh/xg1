@@ -1,15 +1,15 @@
-#ifndef XG1_FULLRACEHUD_DRAFT_H
-#define XG1_FULLRACEHUD_DRAFT_H
+#ifndef XG1_FULLRACEHUD_H
+#define XG1_FULLRACEHUD_H
 
+#include "n64/drafts/raceprogressstrip.h"
+#include "n64/drafts/textracehud.h"
 #include "n64/elapsedlaptime.h"
 #include "n64/energygauge.h"
 #include "n64/healthgauge.h"
+#include "n64/raceconfiguration.h"
 #include "n64/racegraphicsbegin.h"
+#include "n64/speedometer.h"
 #include "n64/turnindicator.h"
-#include "raceconfiguration.h"
-#include "raceprogressstrip.h"
-#include "speedometer.h"
-#include "textracehud.h"
 
 enum {
     FULL_HUD_FRAMEBUFFER_WIDTH = 320,
@@ -107,5 +107,20 @@ void DrawRacerPickupQueue(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
  * @ghidraAddress USA: 0x800bb310
  */
 void DrawRacerScoreDigits(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
+
+/** Clear the depth buffer for a full-screen viewport and draw the single-player race HUD.
+ * Steering disruption shakes every HUD element by a random offset scaled from its strength.
+ * Score modes draw score digits instead of the lap clock and omit the record notification.
+ * @param racer Racer whose state the HUD reports; its record notification counter decrements.
+ * @param viewport Screen rectangle of the viewport in pixels.
+ * @param camera Camera that supplies the far clip distance for the HUD projection.
+ * @param scale Multiplier applied to the camera far clip distance.
+ * @pre The display-list cursor, depth and colour buffers, and HUD textures are initialised.
+ * @ghidraAddress USA: 0x800bfea0
+ */
+void RenderFullViewportRaceHud(RacerPhysicsStateCandidate *racer,
+                               RaceViewportRectangleCandidate *viewport,
+                               RaceViewportCameraCandidate *camera,
+                               f32 scale);
 
 #endif

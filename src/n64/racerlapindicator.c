@@ -1,8 +1,13 @@
-#include "n64/drafts/fullracehud.h"
 #include "n64/drafts/raceprogressstrip.h"
 #include "n64/finishranking.h"
+#include "n64/fullracehud.h"
 
-void DrawRacerLapIndicator(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
+#ifndef XG1_RACER_LAP_INDICATOR_DEFINITION
+#define XG1_RACER_LAP_INDICATOR_DEFINITION
+#endif
+
+XG1_RACER_LAP_INDICATOR_DEFINITION void
+DrawRacerLapIndicator(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
     s32 lap;
 
     if (g_nFinishDetectionDisabled) {

@@ -565,6 +565,9 @@
   "src/n64/frontendstartupupdate.c": {
     "UpdateFrontendStartupStages": "0x80060ea0"
   },
+  "src/n64/fullracehud.c": {
+    "RenderFullViewportRaceHud": "0x800bfea0"
+  },
   "src/n64/fullscreenoverlay.c": {
     "DrawFullScreenColorOverlay": "0x8005fa28"
   },

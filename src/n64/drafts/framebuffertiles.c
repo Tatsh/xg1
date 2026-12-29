@@ -1,8 +1,8 @@
 #include "n64/drafts/framebuffertiles.h"
 
 #include "gu.h"
-#include "n64/drafts/fullracehud.h"
 #include "n64/drafts/raceviewport.h"
+#include "n64/fullracehud.h"
 #include "os.h"
 
 void RenderFramebufferTileTransition(void) {

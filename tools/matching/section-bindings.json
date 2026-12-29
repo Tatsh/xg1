@@ -245,6 +245,12 @@
       "size": 24
     }
   },
+  "src/n64/fullracehud.c": {
+    ".rdata": {
+      "address": "0x8009cac0",
+      "size": 56
+    }
+  },
   "src/n64/guidedformationcreate.c": {
     ".rdata": {
       "address": "0x8009cd08",

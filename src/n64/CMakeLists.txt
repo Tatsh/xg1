@@ -723,6 +723,7 @@ xg1_add_sn64_sources(xg1_n64
   raceinit.c
   bracketsubtree.c
   textentryupdate.c
+  fullracehud.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

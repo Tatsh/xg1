@@ -1,8 +1,8 @@
 #include "n64/playlistoverlay.h"
 
 #include "common/sceneanimation.h"
-#include "n64/drafts/fullracehud.h"
 #include "n64/framebuffertransition.h"
+#include "n64/fullracehud.h"
 #include "n64/graphicsmemory.h"
 #include "n64/resource.h"
 #include "n64/sceneplaylist.h"

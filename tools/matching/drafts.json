@@ -49,11 +49,6 @@
     "function": "RenderFramebufferTileTransition",
     "rodata_address": "0x8009e8e0"
   },
-  "src/n64/drafts/fullracehud.c": {
-    "address": "0x800bfea0",
-    "function": "RenderFullViewportRaceHud",
-    "rodata_address": "0x8009cac0"
-  },
   "src/n64/drafts/gamescheduler.c": {
     "address": "0x80053978",
     "function": "RunGameTaskScheduler",

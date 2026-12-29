@@ -1,4 +1,4 @@
-#include "n64/drafts/fullracehud.h"
+#include "n64/fullracehud.h"
 #include "n64/screenwaving.h"
 
 enum {

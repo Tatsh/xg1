@@ -1,7 +1,7 @@
 #ifndef XG1_TALLRACEHUD_H
 #define XG1_TALLRACEHUD_H
 
-#include "n64/drafts/fullracehud.h"
+#include "n64/fullracehud.h"
 
 enum {
     TALL_HUD_PICKUP_X = 32,

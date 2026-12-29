@@ -1,5 +1,7 @@
 #include "n64/drafts/racehud.h"
 
+#include "n64/fullracehud.h"
+
 enum { HUD_WIDTH = 320, HUD_HEIGHT = 240 };
 
 static __inline__ void DrawHudDivider(s32 left, s32 top, s32 right, s32 bottom) {

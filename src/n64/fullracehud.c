@@ -1,4 +1,16 @@
-#include "fullracehud.h"
+#include "n64/fullracehud.h"
+
+#define XG1_FADING_RACER_NOTIFICATION_DEFINITION extern __inline__
+#include "n64/fading_racer_notification.c"
+#undef XG1_FADING_RACER_NOTIFICATION_DEFINITION
+
+#define XG1_RACER_LAP_INDICATOR_DEFINITION extern __inline__
+#include "n64/racerlapindicator.c"
+#undef XG1_RACER_LAP_INDICATOR_DEFINITION
+
+#define XG1_RACER_POSITION_INDICATOR_DEFINITION extern __inline__
+#include "n64/positionindicator.c"
+#undef XG1_RACER_POSITION_INDICATOR_DEFINITION
 
 void RenderFullViewportRaceHud(RacerPhysicsStateCandidate *racer,
                                RaceViewportRectangleCandidate *viewport,
@@ -127,83 +139,11 @@ void RenderFullViewportRaceHud(RacerPhysicsStateCandidate *racer,
         y = shakeY + FULL_HUD_CLOCK_Y;
         DrawRacerElapsedLapTime(racer, viewport->left + x, viewport->top + y);
     }
-    {
-        s32 x, y;
-
-        x = shakeX + viewport->left;
-        x += FULL_HUD_LAP_X;
-        y = shakeY + viewport->top;
-        y += FULL_HUD_LAP_Y;
-        if (!g_nFinishDetectionDisabled) {
-            s32 lap;
-
-            gSPDisplayList(g_pGraphicsCommandWriteCursor, g_adRaceHudTextureSetup);
-            g_pGraphicsCommandWriteCursor++;
-            gDPSetPrimColor(g_pGraphicsCommandWriteCursor,
-                            0,
-                            0,
-                            FULL_HUD_COLOR_MAXIMUM,
-                            FULL_HUD_COLOR_MAXIMUM,
-                            FULL_HUD_COLOR_MAXIMUM,
-                            FULL_HUD_COLOR_MAXIMUM);
-            g_pGraphicsCommandWriteCursor++;
-            lap = racer->trackProbe.path.progress >> GU_MTX_FRACTION_BITS;
-            lap -= lap != 0;
-            if (lap >= g_nRaceLapCount) {
-                lap = g_nRaceLapCount - 1;
-            }
-            DrawPalettedTextureRectangle(
-                &g_pRaceHudTextures[lap + FULL_HUD_LAP_TEXTURE_BASE], x, y);
-        }
-    }
-    {
-        s32 x, y;
-
-        x = shakeX + viewport->left;
-        x += FULL_HUD_POSITION_X;
-        y = shakeY + viewport->top;
-        y += FULL_HUD_POSITION_Y;
-        if ((u32)(g_sPhysicsRaceConfiguration.mode - RACE_CONFIGURATION_SOLO_LAPS) >=
-                FULL_HUD_MODE_PAIR_COUNT &&
-            !g_nFinishDetectionDisabled) {
-            s32 position;
-            s32 suffix;
-
-            gSPDisplayList(g_pGraphicsCommandWriteCursor, g_adRaceHudTextureSetup);
-            g_pGraphicsCommandWriteCursor++;
-            gDPSetPrimColor(g_pGraphicsCommandWriteCursor,
-                            0,
-                            0,
-                            FULL_HUD_COLOR_MAXIMUM,
-                            FULL_HUD_COLOR_MAXIMUM,
-                            FULL_HUD_COLOR_MAXIMUM,
-                            FULL_HUD_COLOR_MAXIMUM);
-            g_pGraphicsCommandWriteCursor++;
-            if (!racer->finishState) {
-                position = racer->trackProbe.racePosition;
-            } else {
-                position = racer->finishPosition;
-            }
-            DrawPalettedTextureRectangle(
-                &g_pRaceHudTextures[position + FULL_HUD_POSITION_TEXTURE_BASE], x, y);
-            switch (position) {
-            case 1:
-                suffix = FULL_HUD_FIRST_SUFFIX_TEXTURE;
-                break;
-            case 2:
-                suffix = FULL_HUD_SECOND_SUFFIX_TEXTURE;
-                break;
-            case 3:
-                suffix = FULL_HUD_THIRD_SUFFIX_TEXTURE;
-                break;
-            default:
-                suffix = FULL_HUD_OTHER_SUFFIX_TEXTURE;
-                break;
-            }
-            DrawPalettedTextureRectangle(
-                &g_pRaceHudTextures[suffix], x + FULL_HUD_SUFFIX_X, y + FULL_HUD_SUFFIX_Y);
-        }
-    }
+    DrawRacerLapIndicator(
+        racer, shakeX + viewport->left + FULL_HUD_LAP_X, shakeY + viewport->top + FULL_HUD_LAP_Y);
+    DrawRacerPositionIndicator(racer,
+                               shakeX + viewport->left + FULL_HUD_POSITION_X,
+                               shakeY + viewport->top + FULL_HUD_POSITION_Y);
     {
         s32 x, y;
 
@@ -244,24 +184,7 @@ void RenderFullViewportRaceHud(RacerPhysicsStateCandidate *racer,
         x += FULL_HUD_RECORD_X;
         y = shakeY + viewport->top;
         y += FULL_HUD_RECORD_Y;
-        if (racer->recordNotificationFrames) {
-            BeginFontRendering(&g_pGraphicsCommandWriteCursor);
-            SetFontBatchingEnabled(0);
-            RenderFormattedStyledText(
-                &g_pGraphicsCommandWriteCursor,
-                g_szHudRecordTextFormat,
-                FONT_ALIGN_CENTER,
-                FULL_HUD_FONT_HEIGHT,
-                TEXT_HUD_POSITION_COLOR,
-                (s32)(racer->recordNotificationFrames * TEXT_HUD_RECORD_FADE_SCALE),
-                x - TEXT_HUD_RECORD_X_OFFSET,
-                y,
-                TEXT_HUD_RECORD_REGION_SIZE,
-                TEXT_HUD_RECORD_REGION_SIZE,
-                g_awHudLapRecordText);
-            EndFontRendering(&g_pGraphicsCommandWriteCursor);
-            racer->recordNotificationFrames = (u32)racer->recordNotificationFrames - 1U;
-        }
+        DrawFadingRacerNotification(racer, x, y, FULL_HUD_FONT_HEIGHT);
         {
             s32 x, y;
 

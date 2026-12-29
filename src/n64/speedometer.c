@@ -1,6 +1,6 @@
 #include "speedometer.h"
 
-#include "fullracehud.h"
+#include "n64/fullracehud.h"
 #include "racehud.h"
 #include "raceworker.h"
 
