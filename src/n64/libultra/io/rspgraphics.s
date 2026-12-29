@@ -218,13 +218,35 @@ g_abRspGraphicsMoveWord:
     sw         $24, 0($5)
     .size g_abRspGraphicsMoveWord, . - g_abRspGraphicsMoveWord
 
+/* A shared clip plane across all vertices culls the display list. The first
+ * stack load in EndDisplayList also fills the final branch delay slot.
+ */
+    .equ VERTEX_BYTES, 40
+    .equ VERTEX_CLIP_FLAGS, 0x24
+    .equ CLIP_PLANE_MASK, 0x7030
+    .equ RspGraphicsCullDisplayList, 0x04001310
+    .equ CULL_DISPATCH_OFFSET, RspGraphicsDispatch - RspGraphicsCullDisplayList
+    .section .rspgraphics.end_display_list, "a"
+    .balign 4
+    .globl g_abRspGraphicsCullDisplayList
+    .type g_abRspGraphicsCullDisplayList, @object
+g_abRspGraphicsCullDisplayList:
+    lhu        $25, VERTEX_TABLE($25)
+    lhu        $24, VERTEX_TABLE($24)
+    ori        $2, $zero, CLIP_PLANE_MASK
+.L_check_vertex:
+    lh         $3, VERTEX_CLIP_FLAGS($25)
+    and        $2, $2, $3
+    bne        $25, $24, .L_check_vertex
+    addi       $25, $25, VERTEX_BYTES
+    beqz       $2, g_abRspGraphicsCullDisplayList + CULL_DISPATCH_OFFSET
+    .size g_abRspGraphicsCullDisplayList, . - g_abRspGraphicsCullDisplayList
+
 /* An empty return stack ends the task. A restored cursor needs a fresh command batch. */
     .equ DISPLAY_LIST_STACK_BYTES, 0x38
     .equ DISPLAY_LIST_STACK, 0x398
     .equ RspGraphicsEndTask, 0x040010bc
     .equ RspGraphicsEndDisplayList, 0x04001330
-    .section .rspgraphics.end_display_list, "a"
-    .balign 4
     .globl g_abRspGraphicsEndDisplayList
     .type g_abRspGraphicsEndDisplayList, @object
 g_abRspGraphicsEndDisplayList:
