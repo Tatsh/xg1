@@ -6,11 +6,13 @@
 
 void UpdatePooledRacerShots(void) {
     f32 normal[3];
+    f32 unusedVector[3];
     f32 start[3];
     f32 end[3];
     f32 direction[3];
     f32 offset[3];
-    f32 relative[3];
+    f32 unusedSecondVector[3];
+    f32 relativeX, relativeY, relativeZ;
     f32 alignment;
     f32 distance;
     f32 projection;
@@ -69,11 +71,11 @@ void UpdatePooledRacerShots(void) {
             g_sRacerBeamPool.directions[slot][1] = direction[1];
             g_sRacerBeamPool.directions[slot][2] = direction[2];
             direction[0] =
-                (g_sRacerBeamPool.lengths[slot] * RACER_BEAM_WORLD_LENGTH_SCALE) * direction[0];
+                direction[0] * RACER_BEAM_WORLD_LENGTH_SCALE * g_sRacerBeamPool.lengths[slot];
             direction[1] =
-                (g_sRacerBeamPool.lengths[slot] * RACER_BEAM_WORLD_LENGTH_SCALE) * direction[1];
+                direction[1] * RACER_BEAM_WORLD_LENGTH_SCALE * g_sRacerBeamPool.lengths[slot];
             direction[2] =
-                (g_sRacerBeamPool.lengths[slot] * RACER_BEAM_WORLD_LENGTH_SCALE) * direction[2];
+                direction[2] * RACER_BEAM_WORLD_LENGTH_SCALE * g_sRacerBeamPool.lengths[slot];
             memcpy(start, owner->chassisEndpoints[0], sizeof(start));
             end[0] = start[0] + direction[0];
             end[1] = start[1] + direction[1];
@@ -118,14 +120,14 @@ void UpdatePooledRacerShots(void) {
                     if (clippedLength <= 0.0) {
                         g_sRacerBeamPool.lengths[slot] = RACER_BEAM_MINIMUM_LENGTH;
                     }
-                    end[0] = start[0] + direction[0] * (g_sRacerBeamPool.lengths[slot] *
-                                                        RACER_BEAM_WORLD_LENGTH_SCALE);
-                    end[1] = start[1] + direction[1] * (g_sRacerBeamPool.lengths[slot] *
-                                                        RACER_BEAM_WORLD_LENGTH_SCALE);
-                    end[2] = start[2] + direction[2] * (g_sRacerBeamPool.lengths[slot] *
-                                                        RACER_BEAM_WORLD_LENGTH_SCALE);
-                    hit = 1;
+                    end[0] = start[0] + direction[0] * RACER_BEAM_WORLD_LENGTH_SCALE *
+                                            g_sRacerBeamPool.lengths[slot];
+                    end[1] = start[1] + direction[1] * RACER_BEAM_WORLD_LENGTH_SCALE *
+                                            g_sRacerBeamPool.lengths[slot];
+                    end[2] = start[2] + direction[2] * RACER_BEAM_WORLD_LENGTH_SCALE *
+                                            g_sRacerBeamPool.lengths[slot];
                     DispatchRacerShotOperation(0, end, RACER_SHOT_OPERATION_IMPACT);
+                    hit = 1;
                     break;
                 }
             }
@@ -134,8 +136,8 @@ void UpdatePooledRacerShots(void) {
                 x = end[0] - start[0];
                 y = end[1] - start[1];
                 z = end[2] - start[2];
-                projection = __builtin_sqrtf(x * x + y * y + z * z);
-                g_sRacerBeamPool.lengths[slot] = projection * RACER_BEAM_LENGTH_FROM_DISTANCE;
+                alignment = __builtin_sqrtf(x * x + y * y + z * z);
+                g_sRacerBeamPool.lengths[slot] = alignment * RACER_BEAM_LENGTH_FROM_DISTANCE;
             }
         } else {
             g_sRacerBeamPool.states[slot] = 0;
@@ -170,24 +172,24 @@ void UpdatePooledRacerShots(void) {
                         if (!hit) {
                             for (index = 0; index < g_nCollisionRacerLimit; index++) {
                                 RacerPhysicsStateCandidate *racer = &g_adRacerPhysicsStates[index];
-                                relative[0] =
+                                relativeX =
                                     racer->position[0] - g_sRacerShotPool.positions[slot][0];
-                                relative[1] =
+                                relativeY =
                                     racer->position[1] - g_sRacerShotPool.positions[slot][1];
-                                relative[2] =
+                                relativeZ =
                                     racer->position[2] - g_sRacerShotPool.positions[slot][2];
-                                distance = __builtin_sqrtf(relative[0] * relative[0] +
-                                                           relative[1] * relative[1] +
-                                                           relative[2] * relative[2]);
+                                distance =
+                                    __builtin_sqrtf(relativeX * relativeX + relativeY * relativeY +
+                                                    relativeZ * relativeZ);
                                 if (distance < RACER_SHOT_HIT_RADIUS) {
                                     NormalizeVectorComponentsOrZero(
-                                        &relative[0], &relative[1], &relative[2]);
-                                    offset[0] = relative[0] * RACER_SHOT_IMPACT_IMPULSE;
-                                    offset[1] = relative[1] * RACER_SHOT_IMPACT_IMPULSE;
-                                    offset[2] = relative[2] * RACER_SHOT_IMPACT_IMPULSE;
-                                    relative[0] = offset[0];
-                                    relative[1] = offset[1];
-                                    relative[2] = offset[2];
+                                        &relativeX, &relativeY, &relativeZ);
+                                    offset[0] = relativeX * RACER_SHOT_IMPACT_IMPULSE;
+                                    offset[1] = relativeY * RACER_SHOT_IMPACT_IMPULSE;
+                                    offset[2] = relativeZ * RACER_SHOT_IMPACT_IMPULSE;
+                                    relativeX = offset[0];
+                                    relativeY = offset[1];
+                                    relativeZ = offset[2];
                                     ApplyRacerImpactDamage(
                                         racer, offset, g_sRacerShotPool.damage[slot]);
                                     speedScale = RACER_SHOT_HIT_SPEED_SCALE;
