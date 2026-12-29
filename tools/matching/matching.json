@@ -2493,6 +2493,9 @@
   "src/n64/scrollingtrackeffect.c": {
     "RenderScrollingTrackEffect": "0x801059b0"
   },
+  "src/n64/segmentcollision.c": {
+    "ResolveSegmentAgainstTrackTriangleList": "0x800afb14"
+  },
   "src/n64/segmentgrid.c": {
     "ResolveSegmentThroughTrackCollisionGrid": "0x800b054c"
   },

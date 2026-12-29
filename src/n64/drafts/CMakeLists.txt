@@ -19,10 +19,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
       COMPILE_OPTIONS "-fno-expensive-optimizations")
   set_source_files_properties(modecategory.c PROPERTIES COMPILE_OPTIONS "-fno-strength-reduce")
   set_source_files_properties(
-    segmentcollision.c
-    PROPERTIES
-      COMPILE_OPTIONS "-fno-cse-skip-blocks")
-  set_source_files_properties(
     gamescheduler.c
     PROPERTIES
       COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
@@ -82,7 +78,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   raceworker.c
   resultscell.c
   scaledglyph.c
-  segmentcollision.c
   sweptcollision.c
   styledtext.c
   trackcollisiongeometry.c

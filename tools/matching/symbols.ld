@@ -1606,3 +1606,5 @@ PROVIDE(g_dBallisticTrailRestartFraction = 0x8009dc38);
 PROVIDE(g_flBallisticInitialRadiusStep = 0x8009dc40);
 PROVIDE(g_anTournamentBracketChildOffsets = 0x8010d894);
 PROVIDE(g_awSoundEffectSampleRates = 0x80095d86);
+PROVIDE(g_nTrackCollisionProjectedTriangles = 0x80106ee8);
+PROVIDE(g_nTrackSegmentTriangleListCalls = 0x80106ef4);

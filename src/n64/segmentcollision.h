@@ -1,7 +1,7 @@
-#ifndef XG1_SEGMENTCOLLISION_DRAFT_H
-#define XG1_SEGMENTCOLLISION_DRAFT_H
+#ifndef XG1_N64_SEGMENTCOLLISION_H
+#define XG1_N64_SEGMENTCOLLISION_H
 
-#include "trackcollisiongeometry.h"
+#include "n64/drafts/trackcollisiongeometry.h"
 #include "vector.h"
 
 /**

@@ -138,6 +138,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(lensflareproject.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racerimpact.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racerreset.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(segmentcollision.c PROPERTIES COMPILE_OPTIONS "-fno-cse-skip-blocks")
   set_source_files_properties(radialflash.c speedsiphon.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
   set_source_files_properties(pathprobeahead.c pathselect.c racerpathplacement.c
@@ -726,6 +727,7 @@ xg1_add_sn64_sources(xg1_n64
   fullracehud.c
   tournamentresults.c
   racerreset.c
+  segmentcollision.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 areaexplosioncreate.c FUNCTIONS

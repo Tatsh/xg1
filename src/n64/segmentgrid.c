@@ -1,6 +1,6 @@
 #include "n64/segmentgrid.h"
 
-#include "n64/drafts/segmentcollision.h"
+#include "n64/segmentcollision.h"
 
 s32 ResolveSegmentThroughTrackCollisionGrid(LevelDataRootPrefixCandidate *dataRoot,
                                             f32 *end,
