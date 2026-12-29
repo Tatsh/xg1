@@ -104,6 +104,10 @@
       "address": "0x80077990",
       "size": 28
     },
+    "g_abRspGraphicsSetGeometryMode": {
+      "address": "0x80077bd0",
+      "size": 16
+    },
     "g_abRspGraphicsWaitForDma": {
       "address": "0x800779ac",
       "size": 20
