@@ -3,7 +3,6 @@
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define ABS(a) ((a) < 0 ? -(a) : (a))
 
-/* @stub Exact instruction matching remains unfinished. */
 void RenderAnimatedMenuArtworkPanel(MenuEntry *panel,
                                     s32 width,
                                     s32 height,
@@ -22,12 +21,10 @@ void RenderAnimatedMenuArtworkPanel(MenuEntry *panel,
     s32 y;
     s32 scaledWidth;
     s32 scaledHeight;
-    s32 textX;
-    s32 textY;
     s32 cursor;
-    s32 fade;
+    s32 falloff;
     const u16 *text;
-    const u16 *scan;
+    s32 i;
     u16 character[2];
 
     frame = g_pMenuGraphicsFrame;
@@ -43,9 +40,11 @@ void RenderAnimatedMenuArtworkPanel(MenuEntry *panel,
     gSPMatrix(
         g_pGraphicsCommandWriteCursor++, transform, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
     if (drawBackground && panel->display.opacity > ARTWORK_BACKGROUND_FADE_START) {
-        opacity = ((panel->display.opacity - ARTWORK_BACKGROUND_FADE_START) * 2 +
-                   panel->transition.highlightOpacity) /
-                  3;
+        u32 alpha;
+
+        alpha = ((panel->display.opacity - ARTWORK_BACKGROUND_FADE_START) * 2 +
+                 panel->transition.highlightOpacity) /
+                3;
         gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
         gDPSetCombineMode(g_pGraphicsCommandWriteCursor++, G_CC_SHADE, G_CC_SHADE);
         QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
@@ -56,25 +55,22 @@ void RenderAnimatedMenuArtworkPanel(MenuEntry *panel,
                                 0,
                                 0,
                                 0,
-                                ((u32)opacity << 24) | ARTWORK_GRADIENT_TOP_LEFT,
-                                ((u32)opacity << 24) | ARTWORK_GRADIENT_TOP_RIGHT,
-                                ((u32)opacity << 24) | ARTWORK_GRADIENT_BOTTOM_RIGHT,
-                                ((u32)opacity << 24) | ARTWORK_GRADIENT_BOTTOM_LEFT);
+                                (alpha << 24) | ARTWORK_GRADIENT_TOP_LEFT,
+                                (alpha << 24) | ARTWORK_GRADIENT_TOP_RIGHT,
+                                (alpha << 24) | ARTWORK_GRADIENT_BOTTOM_RIGHT,
+                                (alpha << 24) | ARTWORK_GRADIENT_BOTTOM_LEFT);
         FlushMenuQuadBatch(&g_pGraphicsCommandWriteCursor);
     }
     if (panel->option.spriteIndex >= 0) {
-        brightness = (u16)(panel->transition.highlightOpacity / 3) + ARTWORK_SPRITE_BASE_BRIGHTNESS;
+        s32 shade;
+
+        shade = (u16)(panel->transition.highlightOpacity / 3) + ARTWORK_SPRITE_BASE_BRIGHTNESS;
         BeginSpriteRendering(&g_pGraphicsCommandWriteCursor);
         EnableBatchedSpriteQuadDrawing(&g_pGraphicsCommandWriteCursor, 0);
         gDPSetCombineMode(
             g_pGraphicsCommandWriteCursor++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
-        gDPSetPrimColor(g_pGraphicsCommandWriteCursor++,
-                        0,
-                        0,
-                        brightness,
-                        brightness,
-                        brightness,
-                        panel->display.opacity);
+        gDPSetPrimColor(
+            g_pGraphicsCommandWriteCursor++, 0, 0, shade, shade, shade, panel->display.opacity);
         RenderSpriteWithUniformScale(&g_pGraphicsCommandWriteCursor,
                                      GetResourceHandlePointer(artworkHandle),
                                      panel->option.spriteIndex,
@@ -88,7 +84,6 @@ void RenderAnimatedMenuArtworkPanel(MenuEntry *panel,
         red = ARTWORK_TEXT_BASE_RED - panel->transition.highlightOpacity * 3 / 4;
         BeginFontRendering(&g_pGraphicsCommandWriteCursor);
         SetFontQuadRenderMode(&g_pGraphicsCommandWriteCursor, 0);
-        text = ResolveLocalizedMenuText(panel->fade.panelTextId);
         RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                   "/mrzcls",
                                   FONT_ALIGN_CENTER,
@@ -100,11 +95,13 @@ void RenderAnimatedMenuArtworkPanel(MenuEntry *panel,
                                   (brightness | (brightness << 8)) | (red << 16) |
                                       FONT_OPAQUE_ALPHA,
                                   panel->display.opacity,
-                                  text);
+                                  ResolveLocalizedMenuText(panel->fade.panelTextId));
         EndFontRendering(&g_pGraphicsCommandWriteCursor);
     }
     if (!(panel->flags & MENU_ENTRY_DISABLED)) {
-        brightness = panel->transition.highlightOpacity;
+        s32 highlight;
+
+        highlight = panel->transition.highlightOpacity;
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
         gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
         gDPSetCombineMode(g_pGraphicsCommandWriteCursor++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
@@ -130,7 +127,7 @@ void RenderAnimatedMenuArtworkPanel(MenuEntry *panel,
                                 x + scaledWidth + ARTWORK_SHADOW_OFFSET,
                                 y + ARTWORK_SHADOW_OFFSET,
                                 x + scaledWidth + ARTWORK_SHADOW_EXTENT,
-                                y + (scaledHeight + ARTWORK_SHADOW_EXTENT),
+                                y + ARTWORK_SHADOW_EXTENT + scaledHeight,
                                 0,
                                 0,
                                 0,
@@ -139,7 +136,7 @@ void RenderAnimatedMenuArtworkPanel(MenuEntry *panel,
             gSPTextureRectangle(g_pGraphicsCommandWriteCursor++,
                                 x + ARTWORK_SHADOW_OFFSET,
                                 y + scaledHeight + ARTWORK_SHADOW_OFFSET,
-                                x + (scaledWidth + ARTWORK_SHADOW_OFFSET),
+                                x + ARTWORK_SHADOW_OFFSET + scaledWidth,
                                 y + scaledHeight + ARTWORK_SHADOW_EXTENT,
                                 0,
                                 0,
@@ -151,9 +148,9 @@ void RenderAnimatedMenuArtworkPanel(MenuEntry *panel,
         gDPSetPrimColor(g_pGraphicsCommandWriteCursor++,
                         0,
                         0,
-                        brightness,
-                        brightness,
-                        brightness * ARTWORK_BORDER_BLUE_NUMERATOR / ARTWORK_BORDER_BLUE_DIVISOR,
+                        highlight,
+                        highlight,
+                        highlight * ARTWORK_BORDER_BLUE_NUMERATOR / ARTWORK_BORDER_BLUE_DIVISOR,
                         panel->display.opacity);
         gSPTextureRectangle(g_pGraphicsCommandWriteCursor++,
                             x,
@@ -189,7 +186,7 @@ void RenderAnimatedMenuArtworkPanel(MenuEntry *panel,
                             x + scaledWidth,
                             y,
                             x + scaledWidth + ARTWORK_BORDER_THICKNESS,
-                            (y + ARTWORK_BORDER_THICKNESS) + scaledHeight,
+                            y + (scaledHeight + ARTWORK_BORDER_THICKNESS),
                             0,
                             0,
                             0,
@@ -220,12 +217,12 @@ void RenderAnimatedMenuArtworkPanel(MenuEntry *panel,
         if (drawMarquee && panel->transition.highlightOpacity) {
             text = ResolveLocalizedMenuText(ARTWORK_MARQUEE_TEXT);
             BeginFontRendering(&g_pGraphicsCommandWriteCursor);
-            textX = 0;
+            x = 0;
             if (panel->content.scale == ARTWORK_SCALE_ONE) {
-                textX = (s32)((f32)panel->animatedX * ARTWORK_FIXED_TO_FLOAT);
-                textY = (s32)((f32)panel->animatedY * ARTWORK_FIXED_TO_FLOAT + (f64)ARTWORK_TEXT_Y);
+                x = (s32)((f32)panel->animatedX * ARTWORK_FIXED_TO_FLOAT);
+                y = (s32)((f32)panel->animatedY * ARTWORK_FIXED_TO_FLOAT + (f64)ARTWORK_TEXT_Y);
             } else {
-                textY = ARTWORK_TEXT_Y;
+                y = ARTWORK_TEXT_Y;
                 SetFontQuadRenderMode(&g_pGraphicsCommandWriteCursor, 0);
             }
             RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
@@ -234,19 +231,20 @@ void RenderAnimatedMenuArtworkPanel(MenuEntry *panel,
                                       ARTWORK_MARQUEE_HEIGHT,
                                       0xffffffffU);
             cursor = width / 2 - scrollPosition % (width + (u16)CalculateFontTextWidth(text));
-            for (scan = text; *scan; scan++) {
-                character[0] = *scan;
+            for (i = 0; text[i]; i++) {
+                character[0] = text[i];
                 character[1] = 0;
-                fade = ARTWORK_MARQUEE_FADE_CENTER - ABS(cursor) * ARTWORK_MARQUEE_FADE_STEP;
-                opacity = MIN(fade, ARTWORK_OPACITY_MAX) > 0 ?
+                falloff = ABS(cursor) * ARTWORK_MARQUEE_FADE_STEP;
+                opacity = MIN(ARTWORK_MARQUEE_FADE_CENTER - falloff, ARTWORK_OPACITY_MAX) > 0 ?
                               panel->display.opacity * panel->transition.highlightOpacity *
-                                  MIN(fade, ARTWORK_OPACITY_MAX) / ARTWORK_MARQUEE_ALPHA_DIVISOR :
+                                  MIN(ARTWORK_MARQUEE_FADE_CENTER - falloff, ARTWORK_OPACITY_MAX) /
+                                  ARTWORK_MARQUEE_ALPHA_DIVISOR :
                               0;
                 if (opacity > 0) {
                     RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                               "rls",
-                                              textX + cursor,
-                                              textY,
+                                              x + cursor,
+                                              y,
                                               ARTWORK_TEXT_REGION_SIZE,
                                               ARTWORK_TEXT_REGION_SIZE,
                                               opacity,
