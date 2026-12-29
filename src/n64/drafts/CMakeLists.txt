@@ -6,7 +6,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(driversaveread.c PROPERTIES COMPILE_OPTIONS "-fno-cse-follow-jumps")
   set_source_files_properties(selectionpanel.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(opponentmarkers.c PROPERTIES
-    COMPILE_OPTIONS "-fno-force-addr;-fno-rerun-cse-after-loop")
+    COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(
     lensflarerender.c
     sweptcollision.c
@@ -33,7 +33,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(postraceresults.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(raceviewport.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-rerun-cse-after-loop")
+  set_source_files_properties(raceviewport.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(rearradar.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(textracehud.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-cse-follow-jumps")
 endif()
@@ -41,6 +41,7 @@ endif()
 xg1_add_sn64_sources(xg1_n64_drafts selectionpanel.c FUNCTIONS
   HandleVehicleSelectionPreviewSound UpdateVehicleSelectionPanel
   RenderVehicleSelectionModelPreview)
+xg1_add_sn64_sources(xg1_n64_drafts ASSEMBLER_RELEASE 2.56 opponentmarkers.c)
 xg1_add_sn64_sources(xg1_n64_drafts
   heatstyle.c
   animationcamera.c
@@ -55,7 +56,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   levelresources.c
   lensflarerender.c
   modecategory.c
-  opponentmarkers.c
   pickupqueue.c
   playlistentry.c
   pointlights.c

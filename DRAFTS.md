@@ -30,7 +30,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                 | `0x800ff98c` | 91.14%              | 2812           | 2720           | No          |
 | [LoadLevelResources](src/n64/drafts/levelresources.c)                            | `0x8004f954` | 92.51%              | 8272           | 8220           | No          |
 | [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                         | `0x800de0c0` | 94.04%              | 2928           | 2916           | No          |
-| [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                 | `0x800be51c` | 84.48%              | 1536           | 1548           | No          |
+| [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                 | `0x800be51c` | 100.00%             | 1536           | 1536           | Yes         |
 | [DrawRacerPickupQueue](src/n64/drafts/pickupqueue.c)                             | `0x800ba4f8` | 100.00%             | 1256           | 1256           | Yes         |
 | [RenderScenePlaylistEntry](src/n64/drafts/playlistentry.c)                       | `0x800d982c` | 100.00%             | 1796           | 1796           | Yes         |
 | [SelectStrongestLocalPointLights](src/n64/drafts/pointlights.c)                  | `0x800a13e8` | 100.00%             | 2252           | 2252           | Yes         |
@@ -40,7 +40,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawRaceProgressStrip](src/n64/drafts/raceprogressstrip.c)                      | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
 | [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                 | `0x800acca4` | 93.02%              | 6472           | 6536           | No          |
 | [UpdateRacerPhysicsAndControl](src/n64/drafts/racerphysics.c)                    | `0x800a71a4` | 96.41%              | 15888          | 15840          | No          |
-| [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                         | `0x8006b1ac` | 97.08%              | 9848           | 9848           | No          |
+| [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                         | `0x8006b1ac` | 97.22%              | 9848           | 9852           | No          |
 | [RunRaceSimulationWorkerThread](src/n64/drafts/raceworker.c)                     | `0x800524e8` | 92.68%              | 5108           | 5060           | No          |
 | [DrawRearRacerRadar](src/n64/drafts/rearradar.c)                                 | `0x800bde7c` | 100.00%             | 1696           | 1696           | Yes         |
 | [DrawAnimatedResultsCell](src/n64/drafts/resultscell.c)                          | `0x800eb0e0` | 93.18%              | 2112           | 2072           | No          |

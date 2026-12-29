@@ -67,7 +67,7 @@
   "src/n64/drafts/opponentmarkers.c": {
     "address": "0x800be51c",
     "function": "DrawOffscreenOpponentMarkers",
-    "rodata_address": "0x8009ca28"
+    "rodata_address": "0x8009ca2c"
   },
   "src/n64/drafts/pickupqueue.c": {
     "address": "0x800ba4f8",
