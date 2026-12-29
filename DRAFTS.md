@@ -35,7 +35,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderScenePlaylistEntry](src/n64/drafts/playlistentry.c)                       | `0x800d982c` | 100.00%             | 1796           | 1796           | Yes         |
 | [SelectStrongestLocalPointLights](src/n64/drafts/pointlights.c)                  | `0x800a13e8` | 100.00%             | 2252           | 2252           | Yes         |
 | [UpdatePooledRacerShots](src/n64/drafts/pooledshotupdate.c)                      | `0x800c2618` | 100.00%             | 2504           | 2504           | Yes         |
-| [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                       | `0x800d5b00` | 91.86%              | 3440           | 3484           | No          |
+| [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                       | `0x800d5b00` | 100.00%             | 3440           | 3440           | Yes         |
 | [RenderPostRaceResultsScreen](src/n64/drafts/postraceresults.c)                  | `0x800ec31c` | 95.21%              | 7888           | 7824           | No          |
 | [DrawRaceProgressStrip](src/n64/drafts/raceprogressstrip.c)                      | `0x800beb40` | 100.00%             | 3788           | 3788           | Yes         |
 | [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                 | `0x800acca4` | 93.02%              | 6472           | 6536           | No          |

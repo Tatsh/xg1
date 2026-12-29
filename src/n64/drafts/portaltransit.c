@@ -9,6 +9,8 @@ void UpdatePortalTransitState(PortalTransitState *state,
     f32 *side, *up, *center, *forward;
     RacerPhysicsStateCandidate *owner;
     RacerPhysicsStateCandidate *racer;
+    RacerState *racerState;
+    RacerWeaponProjectileCandidate *effect;
     RacerWeaponProjectileCandidate *projectile;
     f32 halfWidth, halfHeight;
     f32 lateralOffset, verticalOffset;
@@ -40,10 +42,10 @@ void UpdatePortalTransitState(PortalTransitState *state,
                 --state->remainingTicks;
             }
             if (owner->storedPortalProgress != PORTAL_RETURN_DISABLED || !state->remainingTicks) {
-                if (state->remainingTicks) {
-                    owner->storedPortalProgress = PORTAL_RETURN_DISABLED;
-                } else {
+                if (!state->remainingTicks) {
                     owner->storedPortalProgress = PORTAL_RETURN_EXPIRED;
+                } else {
+                    owner->storedPortalProgress = PORTAL_RETURN_DISABLED;
                 }
                 state->phase = PORTAL_READY;
                 state->remainingTicks = PORTAL_LIFETIME_TICKS;
@@ -101,11 +103,11 @@ void UpdatePortalTransitState(PortalTransitState *state,
             }
             for (index = 0; index < g_nCollisionRacerLimit; ++index) {
                 racer = &g_adRacerPhysicsStates[index];
-                if (state->kind == PORTAL_RECOVERY_SOURCE) {
-                    if (state->racer != racer) {
+                if (state->kind != PORTAL_RECOVERY_SOURCE) {
+                    if (state->racer == racer) {
                         continue;
                     }
-                } else if (state->racer == racer) {
+                } else if (state->racer != racer) {
                     continue;
                 }
                 if (racer->finishMotionFlag) {
@@ -115,21 +117,24 @@ void UpdatePortalTransitState(PortalTransitState *state,
                 delta[1] = racer->position[1] - center[1];
                 delta[2] = racer->position[2] - center[2];
                 lateralOffset = DotProduct3(delta, side);
-                if (!((lateralOffset > -halfWidth) & (lateralOffset < halfWidth))) {
+                if (((lateralOffset > -halfWidth) & (lateralOffset < halfWidth)) == 0) {
                     continue;
                 }
                 verticalOffset = DotProduct3(delta, up);
-                if (verticalOffset > halfHeight || !(-halfHeight < verticalOffset)) {
+                if (!(verticalOffset <= halfHeight && verticalOffset > -halfHeight)) {
                     continue;
                 }
-                delta[0] = side[0] * lateralOffset + up[0] * verticalOffset + center[0];
-                delta[1] = side[1] * lateralOffset + up[1] * verticalOffset + center[1];
-                delta[2] = side[2] * lateralOffset + up[2] * verticalOffset + center[2];
+                delta[0] = lateralOffset * side[0] + verticalOffset * up[0] + center[0];
+                delta[1] = lateralOffset * side[1] + verticalOffset * up[1] + center[1];
+                delta[2] = lateralOffset * side[2] + verticalOffset * up[2] + center[2];
                 delta[0] = racer->position[0] - delta[0];
                 delta[1] = racer->position[1] - delta[1];
                 delta[2] = racer->position[2] - delta[2];
                 planeDistance = DotProduct3(delta, forward);
-                if (!(planeDistance >= 0.0 && planeDistance < PORTAL_RACER_ENTRY_DEPTH)) {
+                if (!(planeDistance >= 0.0)) {
+                    continue;
+                }
+                if (!(planeDistance < PORTAL_RACER_ENTRY_DEPTH)) {
                     continue;
                 }
                 PlayRacerSpatialSound(racer, PORTAL_TRANSIT_SOUND);
@@ -145,20 +150,16 @@ void UpdatePortalTransitState(PortalTransitState *state,
                                   racer->frameDisplacement[2] * racer->frameDisplacement[2]);
                 }
                 racer->lighting = paired->lighting;
-                memcpy(racer->gravity.unrecoveredLightingTail,
-                       paired->gravity.unrecoveredLightingTail,
-                       sizeof(racer->gravity.unrecoveredLightingTail));
-                memcpy(racer->gravity.acceleration,
-                       paired->gravity.acceleration,
-                       sizeof(racer->gravity.acceleration));
+                racer->gravity = paired->gravity;
                 oldProgress = racer->trackProbe.path.progress;
                 racer->trackProbe.path = paired->path;
                 if (state->phase == PORTAL_READY) {
                     racer->trackProbe.path.progress =
                         oldProgress - (state->path.progress - paired->path.progress);
                 } else {
-                    racer->trackProbe.path.progress = (oldProgress & PORTAL_PROGRESS_HIGH_MASK) |
-                                                      (u16)racer->trackProbe.path.progress;
+                    oldProgress &= PORTAL_PROGRESS_HIGH_MASK;
+                    racer->trackProbe.path.progress =
+                        (u16)racer->trackProbe.path.progress | oldProgress;
                 }
                 up = paired->path.sampleUpVectors[paired->path.activeSample];
                 center = paired->path.samplePositions[paired->path.activeSample];
@@ -221,14 +222,15 @@ void UpdatePortalTransitState(PortalTransitState *state,
                 if (racer->camera) {
                     UpdateRacerFollowCamera(racer->camera, 1);
                 }
+                racerState = (RacerState *)racer;
                 if (state->kind == PORTAL_TRACK_DESTINATION) {
-                    SetRacerScreenFlash((RacerState *)racer, 1.0f, 1.0f, PORTAL_FLASH_TRACK);
+                    SetRacerScreenFlash(racerState, 1.0f, 1.0f, PORTAL_FLASH_TRACK);
                     break;
                 }
                 if (state->kind == PORTAL_RECOVERY_SOURCE) {
-                    SetRacerScreenFlash((RacerState *)racer, 1.0f, 1.0f, PORTAL_FLASH_RECOVERY);
+                    SetRacerScreenFlash(racerState, 1.0f, 1.0f, PORTAL_FLASH_RECOVERY);
                 } else {
-                    SetRacerScreenFlash((RacerState *)racer, 1.0f, 1.0f, PORTAL_FLASH_TELEPORT);
+                    SetRacerScreenFlash(racerState, 1.0f, 1.0f, PORTAL_FLASH_TELEPORT);
                 }
                 state->phase = PORTAL_CLOSING;
                 state->remainingTicks = PORTAL_CLOSE_TICKS;
@@ -237,91 +239,84 @@ void UpdatePortalTransitState(PortalTransitState *state,
                 break;
             }
             if (state->remainingTicks && state->kind != PORTAL_RECOVERY_SOURCE) {
-                projectile = g_pActiveCombatEffects;
                 side = state->path.sampleLateralDirections[state->path.activeSample];
                 up = state->path.sampleUpVectors[state->path.activeSample];
                 center = state->path.samplePositions[state->path.activeSample];
-                while (projectile) {
-                    if (projectile->poolKind >= PROJECTILE_STRAIGHT_FIRST &&
-                        projectile->poolKind <= PROJECTILE_TRACK_IMPACT_LAST) {
-                        delta[0] = projectile->position.values[0] - center[0];
-                        delta[1] = projectile->position.values[1] - center[1];
-                        delta[2] = projectile->position.values[2] - center[2];
-                        lateralOffset = DotProduct3(delta, side);
-                        if ((lateralOffset > -halfWidth) & (lateralOffset < halfWidth)) {
-                            verticalOffset = DotProduct3(delta, up);
-                            if (verticalOffset <= halfHeight && verticalOffset > -halfHeight) {
-                                delta[0] =
-                                    side[0] * lateralOffset + up[0] * verticalOffset + center[0];
-                                delta[1] =
-                                    side[1] * lateralOffset + up[1] * verticalOffset + center[1];
-                                delta[2] =
-                                    side[2] * lateralOffset + up[2] * verticalOffset + center[2];
-                                delta[0] = projectile->position.values[0] - delta[0];
-                                delta[1] = projectile->position.values[1] - delta[1];
-                                delta[2] = projectile->position.values[2] - delta[2];
-                                planeDistance = DotProduct3(delta, forward);
-                                if (planeDistance >= 0.0 &&
-                                    planeDistance < PORTAL_PROJECTILE_ENTRY_DEPTH) {
-                                    projectile->activePathSample = paired->path.activeSample;
-                                    projectile->pathNodes[0] = paired->path.nodeIndices[0];
-                                    projectile->pathNodes[1] = paired->path.nodeIndices[1];
-                                    lateralOffset /= state->widthScale;
-                                    lateralOffset *= paired->widthScale;
-                                    up = paired->path.sampleUpVectors[paired->path.activeSample];
-                                    center =
-                                        paired->path.samplePositions[paired->path.activeSample];
-                                    forward =
-                                        paired->path.sampleDirections[paired->path.activeSample];
-                                    side = paired->path
-                                               .sampleLateralDirections[paired->path.activeSample];
-                                    delta[0] = up[0];
-                                    delta[1] = up[1];
-                                    delta[2] = up[2];
-                                    NormalizeVectorComponentsUnchecked(
-                                        &delta[0], &delta[1], &delta[2]);
-                                    projectile->position.values[0] =
-                                        center[0] - delta[0] * PORTAL_PROJECTILE_EXIT_UP_OFFSET +
-                                        side[0] * lateralOffset;
-                                    projectile->position.values[1] =
-                                        center[1] - delta[1] * PORTAL_PROJECTILE_EXIT_UP_OFFSET +
-                                        side[1] * lateralOffset;
-                                    projectile->position.values[2] =
-                                        center[2] - delta[2] * PORTAL_PROJECTILE_EXIT_UP_OFFSET +
-                                        side[2] * lateralOffset;
-                                    projectile->velocity.values[0] =
-                                        forward[0] * PORTAL_PROJECTILE_EXIT_SPEED;
-                                    projectile->velocity.values[1] =
-                                        forward[1] * PORTAL_PROJECTILE_EXIT_SPEED;
-                                    projectile->velocity.values[2] =
-                                        forward[2] * PORTAL_PROJECTILE_EXIT_SPEED;
-                                    for (index = 0; index < PROJECTILE_TRAIL_POINT_CAPACITY;
-                                         ++index) {
-                                        projectile->trailPositions[index].values[0] = center[0];
-                                        projectile->trailPositions[index].values[1] = center[1];
-                                        projectile->trailPositions[index].values[2] = center[2];
-                                        for (trailSide = 0; trailSide < PROJECTILE_TRAIL_SIDES;
-                                             ++trailSide) {
-                                            projectile->trailNormals[trailSide][index][0] = 0;
-                                            projectile->trailNormals[trailSide][index][1] = 0;
-                                            projectile->trailNormals[trailSide][index][2] = 0;
-                                        }
-                                    }
-                                    if (state->phase == PORTAL_READY) {
-                                        state->phase = PORTAL_CLOSING;
-                                        state->remainingTicks = PORTAL_CLOSE_TICKS;
-                                        paired->phase = PORTAL_CLOSING;
-                                        paired->remainingTicks = PORTAL_CLOSE_TICKS;
-                                    } else {
-                                        side =
-                                            state->path
-                                                .sampleLateralDirections[state->path.activeSample];
-                                    }
-                                }
-                            }
+                for (effect = g_pActiveCombatEffects; effect; effect = effect->next) {
+                    if (effect->poolKind > PROJECTILE_TRACK_IMPACT_LAST) {
+                        continue;
+                    }
+                    if (effect->poolKind < PROJECTILE_STRAIGHT_FIRST) {
+                        continue;
+                    }
+                    projectile = effect;
+                    delta[0] = projectile->position.values[0] - center[0];
+                    delta[1] = projectile->position.values[1] - center[1];
+                    delta[2] = projectile->position.values[2] - center[2];
+                    lateralOffset = DotProduct3(delta, side);
+                    if (((lateralOffset > -halfWidth) & (lateralOffset < halfWidth)) == 0) {
+                        continue;
+                    }
+                    verticalOffset = DotProduct3(delta, up);
+                    if (!(verticalOffset <= halfHeight && verticalOffset > -halfHeight)) {
+                        continue;
+                    }
+                    delta[0] = lateralOffset * side[0] + verticalOffset * up[0] + center[0];
+                    delta[1] = lateralOffset * side[1] + verticalOffset * up[1] + center[1];
+                    delta[2] = lateralOffset * side[2] + verticalOffset * up[2] + center[2];
+                    delta[0] = projectile->position.values[0] - delta[0];
+                    delta[1] = projectile->position.values[1] - delta[1];
+                    delta[2] = projectile->position.values[2] - delta[2];
+                    planeDistance = DotProduct3(delta, forward);
+                    if (!(planeDistance >= 0.0)) {
+                        continue;
+                    }
+                    if (!(planeDistance < PORTAL_PROJECTILE_ENTRY_DEPTH)) {
+                        continue;
+                    }
+                    projectile->activePathSample = paired->path.activeSample;
+                    projectile->pathNodes[0] = paired->path.nodeIndices[0];
+                    projectile->pathNodes[1] = paired->path.nodeIndices[1];
+                    lateralOffset /= state->widthScale;
+                    lateralOffset *= paired->widthScale;
+                    up = paired->path.sampleUpVectors[paired->path.activeSample];
+                    center = paired->path.samplePositions[paired->path.activeSample];
+                    forward = paired->path.sampleDirections[paired->path.activeSample];
+                    side = paired->path.sampleLateralDirections[paired->path.activeSample];
+                    delta[0] = up[0];
+                    delta[1] = up[1];
+                    delta[2] = up[2];
+                    NormalizeVectorComponentsUnchecked(&delta[0], &delta[1], &delta[2]);
+                    projectile->position.values[0] = center[0] -
+                                                     delta[0] * PORTAL_PROJECTILE_EXIT_UP_OFFSET +
+                                                     side[0] * lateralOffset;
+                    projectile->position.values[1] = center[1] -
+                                                     delta[1] * PORTAL_PROJECTILE_EXIT_UP_OFFSET +
+                                                     side[1] * lateralOffset;
+                    projectile->position.values[2] = center[2] -
+                                                     delta[2] * PORTAL_PROJECTILE_EXIT_UP_OFFSET +
+                                                     side[2] * lateralOffset;
+                    projectile->velocity.values[0] = forward[0] * PORTAL_PROJECTILE_EXIT_SPEED;
+                    projectile->velocity.values[1] = forward[1] * PORTAL_PROJECTILE_EXIT_SPEED;
+                    projectile->velocity.values[2] = forward[2] * PORTAL_PROJECTILE_EXIT_SPEED;
+                    for (index = 0; index < PROJECTILE_TRAIL_POINT_CAPACITY; ++index) {
+                        projectile->trailPositions[index].values[0] = center[0];
+                        projectile->trailPositions[index].values[1] = center[1];
+                        projectile->trailPositions[index].values[2] = center[2];
+                        for (trailSide = 0; trailSide < PROJECTILE_TRAIL_SIDES; ++trailSide) {
+                            projectile->trailNormals[trailSide][index][0] = 0;
+                            projectile->trailNormals[trailSide][index][1] = 0;
+                            projectile->trailNormals[trailSide][index][2] = 0;
                         }
                     }
-                    projectile = projectile->next;
+                    if (state->phase == PORTAL_READY) {
+                        state->phase = PORTAL_CLOSING;
+                        state->remainingTicks = PORTAL_CLOSE_TICKS;
+                        paired->phase = PORTAL_CLOSING;
+                        paired->remainingTicks = PORTAL_CLOSE_TICKS;
+                    } else {
+                        side = state->path.sampleLateralDirections[state->path.activeSample];
+                    }
                 }
             }
             if (state->phase == PORTAL_READY) {
