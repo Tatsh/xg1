@@ -901,10 +901,6 @@
   "src/n64/libultra/audio/mapvoice.c": {
     "__mapVoice": "0x80082c80"
   },
-  "src/n64/libultra/audio/noophooks.c": {
-    "SkipSequenceDeltaHook": "0x80082778",
-    "SkipStandardVoiceEventHook": "0x80083604"
-  },
   "src/n64/libultra/audio/physicalvoice.c": {
     "SelectPhysicalSynthVoiceForPriority": "0x80093ea0"
   },
@@ -1065,9 +1061,6 @@
   },
   "src/n64/libultra/audio/unmapvoice.c": {
     "__unmapVoice": "0x80082a00"
-  },
-  "src/n64/libultra/audio/voiceeventdelay.c": {
-    "__vsDelta": "0x80082780"
   },
   "src/n64/libultra/audio/voiceneedsnotekill.c": {
     "__voiceNeedsNoteKill": "0x80082958"

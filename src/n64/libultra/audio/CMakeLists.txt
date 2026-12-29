@@ -1,8 +1,7 @@
 add_library(xg1_n64_libultra_audio STATIC
   sequence.c
   physicalvoice.c
-  synallocvoice.c
-  noophooks.c)
+  synallocvoice.c)
 target_link_libraries(xg1_n64_libultra_audio PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_audio)
 
@@ -91,7 +90,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     synstartvoice.c
     unlink.c
     unmapvoice.c
-    voiceeventdelay.c
     voicepan.c
     voicequeue.c
     voicevolume.c
@@ -247,7 +245,6 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   synsetvol.c
   unlink.c
   unmapvoice.c
-  voiceeventdelay.c
   voicepan.c
   voicequeue.c
   voicevolume.c

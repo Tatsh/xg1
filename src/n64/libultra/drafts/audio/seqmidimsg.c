@@ -10,7 +10,7 @@ enum {
 /** Apply a MIDI tempo meta-event to the sequence player's tick duration.
  * @ghidraAddress USA: 0x80082b4c
  */
-static void __handleMetaMsg(ALAudioEvent *event, ALSeqPlayer *player) {
+static void __handleMetaMsg(ALSeqPlayer *player, ALAudioEvent *event) {
     ALSequenceTempoPayload *meta;
     s32 tempo;
     f32 microsecondsPerQuarterNote;
@@ -266,42 +266,67 @@ static void HandleStandardSequenceMidiMessage(ALSeqPlayer *player, ALAudioEvent 
     }
 }
 
+s32 __vsDelta(ALSequenceVoice *voice, s32 currentMicroseconds) {
+    s32 delay = (s32)((u32)voice->envelopeEndMicroseconds - (u32)currentMicroseconds);
+
+    if (delay >= 0) {
+        return delay;
+    }
+    return SEQP_MINIMUM_ENVELOPE_RAMP_MICROSECONDS;
+}
+
+/** Process the next event of the bound sequence. IDO inlines this routine into the voice
+ * handler and retains an empty procedure at its original address.
+ * @ghidraAddress USA: 0x80083604
+ */
+static void __handleNextSeqEvent(ALSeqPlayer *player) {
+    ALAudioEvent event;
+
+    if (!player->sequence) {
+        return;
+    }
+    alSeqNextEvent(player->sequence, &event);
+    switch (event.type) {
+    case AL_SEQ_MIDI_EVT:
+        HandleStandardSequenceMidiMessage(player, &event);
+        __postNextSeqEvent(player);
+        break;
+    case AL_TEMPO_EVT:
+        __handleMetaMsg(player, &event);
+        __postNextSeqEvent(player);
+        break;
+    case AL_SEQ_END_EVT:
+        player->state = AL_STOPPING;
+        event.type = AL_SEQP_STOP_EVT;
+        alEvtqPostEvent(&player->eventQueue, &event, SEQP_STOP_EVENT_DELAY);
+        break;
+    }
+}
+
+/** Derive the tick duration from a tempo in microseconds per quarter note. IDO inlines this
+ * routine into the voice handler and retains an empty procedure at its original address.
+ * @ghidraAddress USA: 0x80082778
+ */
+static void __setUsptFromTempo(ALSeqPlayer *player, f32 tempo) {
+    player->microsecondsPerTick = player->sequence ?
+                                      (s32)((f32)tempo * player->sequence->quarterNotesPerTick) :
+                                      SEQP_DEFAULT_MICROSECONDS_PER_TICK;
+}
+
 s32 HandleStandardSequencePlayerEvents(void *clientData) {
     ALSeqPlayer *player = clientData;
-    ALAudioEvent event;
     ALAudioEvent nextEvent;
     ALVoice *voice;
     ALSequenceVoice *state;
     void *oscillatorState;
+    s32 delta;
     f32 oscillatorValue;
-    f32 pitch;
-    s32 delay;
-    s32 ramp;
-    s16 volume;
     u8 channel;
 
     do {
         switch (player->nextEvent.type) {
         case AL_SEQ_REF_EVT:
-            if (!player->sequence) {
-                break;
-            }
-            alSeqNextEvent(player->sequence, &event);
-            switch (event.type) {
-            case AL_SEQ_MIDI_EVT:
-                HandleStandardSequenceMidiMessage(player, &event);
-                __postNextSeqEvent(player);
-                break;
-            case AL_TEMPO_EVT:
-                __handleMetaMsg(&event, player);
-                __postNextSeqEvent(player);
-                break;
-            case AL_SEQ_END_EVT:
-                player->state = AL_STOPPING;
-                event.type = AL_SEQP_STOP_EVT;
-                alEvtqPostEvent(&player->eventQueue, &event, SEQP_STOP_EVENT_DELAY);
-                break;
-            }
+            __handleNextSeqEvent(player);
             break;
         case AL_SEQP_API_EVT:
             nextEvent.type = AL_SEQP_API_EVT;
@@ -323,47 +348,46 @@ s32 HandleStandardSequencePlayerEvents(void *clientData) {
             if (state->envelopePhase == SEQP_PHASE_ATTACK) {
                 state->envelopePhase = SEQP_PHASE_DECAY;
             }
-            ramp = player->nextEvent.payload.voiceRamp.rampMicroseconds;
-            state->envelopeEndMicroseconds = player->currentMicroseconds + ramp;
+            delta = player->nextEvent.payload.voiceRamp.rampMicroseconds;
             state->envelopeGain = player->nextEvent.payload.voiceRamp.volume;
-            volume = __vsVol(state, player);
-            alSynSetVol(player->synthesizer, voice, volume, ramp);
+            state->envelopeEndMicroseconds = player->currentMicroseconds + delta;
+            alSynSetVol(player->synthesizer, voice, __vsVol(state, player), delta);
             break;
         case AL_TREM_OSC_EVT:
             oscillatorState = player->nextEvent.payload.oscillator.state;
             state = player->nextEvent.payload.oscillator.voice;
-            delay = player->updateOscillator(oscillatorState, &oscillatorValue);
+            delta = player->updateOscillator(oscillatorState, &oscillatorValue);
             state->tremoloVolume = (u32)oscillatorValue;
-            volume = __vsVol(state, player);
-            ramp = (s32)((u32)state->envelopeEndMicroseconds - (u32)player->currentMicroseconds);
-            if (ramp < 0) {
-                ramp = SEQP_MINIMUM_ENVELOPE_RAMP_MICROSECONDS;
-            }
-            alSynSetVol(player->synthesizer, &state->voice, volume, ramp);
+            alSynSetVol(player->synthesizer,
+                        &state->voice,
+                        __vsVol(state, player),
+                        __vsDelta(state, player->currentMicroseconds));
             nextEvent.type = AL_TREM_OSC_EVT;
             nextEvent.payload.oscillator.voice = state;
             nextEvent.payload.oscillator.state = oscillatorState;
-            alEvtqPostEvent(&player->eventQueue, &nextEvent, delay);
+            alEvtqPostEvent(&player->eventQueue, &nextEvent, delta);
             break;
         case AL_VIB_OSC_EVT:
             oscillatorState = player->nextEvent.payload.oscillator.state;
             state = player->nextEvent.payload.oscillator.voice;
             channel = player->nextEvent.payload.oscillator.channel;
-            delay = player->updateOscillator(oscillatorState, &oscillatorValue);
+            delta = player->updateOscillator(oscillatorState, &oscillatorValue);
             state->vibratoRatio = oscillatorValue;
-            pitch = player->channels[channel].pitchBend * (state->basePitch * state->vibratoRatio);
-            alSynSetPitch(player->synthesizer, &state->voice, pitch);
+            alSynSetPitch(player->synthesizer,
+                          &state->voice,
+                          state->basePitch * state->vibratoRatio *
+                              player->channels[channel].pitchBend);
             nextEvent.type = AL_VIB_OSC_EVT;
             nextEvent.payload.oscillator.voice = state;
             nextEvent.payload.oscillator.state = oscillatorState;
             nextEvent.payload.oscillator.channel = channel;
-            alEvtqPostEvent(&player->eventQueue, &nextEvent, delay);
+            alEvtqPostEvent(&player->eventQueue, &nextEvent, delta);
             break;
         case AL_SEQP_MIDI_EVT:
             HandleStandardSequenceMidiMessage(player, &player->nextEvent);
             break;
         case AL_SEQP_META_EVT:
-            __handleMetaMsg(&player->nextEvent, player);
+            __handleMetaMsg(player, &player->nextEvent);
             break;
         case AL_SEQP_PLAY_EVT:
             if (player->state != AL_PLAYING) {
@@ -404,13 +428,10 @@ s32 HandleStandardSequencePlayerEvents(void *clientData) {
         case AL_SEQP_VOL_EVT:
             player->volume = player->nextEvent.payload.volume;
             for (state = player->activeVoiceHead; state; state = state->next) {
-                volume = __vsVol(state, player);
-                ramp =
-                    (s32)((u32)state->envelopeEndMicroseconds - (u32)player->currentMicroseconds);
-                if (ramp < 0) {
-                    ramp = SEQP_MINIMUM_ENVELOPE_RAMP_MICROSECONDS;
-                }
-                alSynSetVol(player->synthesizer, &state->voice, volume, ramp);
+                alSynSetVol(player->synthesizer,
+                            &state->voice,
+                            __vsVol(state, player),
+                            __vsDelta(state, player->currentMicroseconds));
             }
             break;
         case AL_SEQP_LOOP_EVT:
@@ -424,12 +445,7 @@ s32 HandleStandardSequencePlayerEvents(void *clientData) {
             break;
         case AL_SEQP_SEQ_EVT:
             player->sequence = player->nextEvent.payload.standardSequence;
-            if (player->sequence) {
-                player->microsecondsPerTick = SEQP_DEFAULT_MICROSECONDS_PER_QUARTER_NOTE *
-                                              player->sequence->quarterNotesPerTick;
-            } else {
-                player->microsecondsPerTick = SEQP_DEFAULT_MICROSECONDS_PER_TICK;
-            }
+            __setUsptFromTempo(player, SEQP_DEFAULT_MICROSECONDS_PER_QUARTER_NOTE);
             if (player->bank) {
                 __initFromBank(player, player->bank);
             }

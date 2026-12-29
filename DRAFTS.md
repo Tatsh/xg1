@@ -70,8 +70,11 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [ScaleEnvelopeGainForSamples](src/n64/libultra/drafts/audio/envmixer.c)          | `0x8008713c` | 100.00%             | 176            | 176            | Yes         |
 | [alEnvmixerPull](src/n64/libultra/drafts/audio/envmixer.c)                       | `0x800871ec` | 99.91%              | 1352           | 1352           | No          |
 | [HandleStandardSequenceMidiMessage](src/n64/libultra/drafts/audio/seqmidimsg.c)  | `0x80082dec` | 92.49%              | 2072           | 2032           | No          |
-| [HandleStandardSequencePlayerEvents](src/n64/libultra/drafts/audio/seqmidimsg.c) | `0x8008360c` | 91.98%              | 1572           | 1556           | No          |
+| [HandleStandardSequencePlayerEvents](src/n64/libultra/drafts/audio/seqmidimsg.c) | `0x8008360c` | 99.95%              | 1572           | 1572           | No          |
 | [__handleMetaMsg](src/n64/libultra/drafts/audio/seqmidimsg.c)                    | `0x80082b4c` | 100.00%             | 120            | 120            | Yes         |
+| [__handleNextSeqEvent](src/n64/libultra/drafts/audio/seqmidimsg.c)               | `0x80083604` | 100.00%             | 8              | 8              | Yes         |
+| [__setUsptFromTempo](src/n64/libultra/drafts/audio/seqmidimsg.c)                 | `0x80082778` | 100.00%             | 8              | 8              | Yes         |
+| [__vsDelta](src/n64/libultra/drafts/audio/seqmidimsg.c)                          | `0x80082780` | 100.00%             | 36             | 36             | Yes         |
 
 Regenerate with `.sbclaude-venv/bin/python .wiswa-ci/draft-score.py`.
 Detailed scores, linked objects, and assembly diffs are under `.wiswa-ci/drafts/`.

@@ -60,7 +60,6 @@ audiodmacacheinit
 audiodmarecycle
 audioframe
 audioframetask
-audiohooks
 audioinit
 audiolistenerrange
 audiosnapshot
@@ -622,7 +621,6 @@ nonoverlapping
 nonpositive
 nonterminal
 noone
-noophooks
 noreorder
 noteoff
 nullptr
@@ -1211,6 +1209,7 @@ unmodelled
 unnormalised
 unrecovered
 unstarted
+uspt
 vectorcross
 vectorcrossfallback
 vectordouble
@@ -1243,7 +1242,6 @@ visety
 visiblescene
 viswapbuf
 viswapcontext
-voiceeventdelay
 voiceneedsnotekill
 voicepan
 voicequeue

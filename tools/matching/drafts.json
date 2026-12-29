@@ -238,9 +238,12 @@
     "functions": {
       "HandleStandardSequenceMidiMessage": "0x80082dec",
       "HandleStandardSequencePlayerEvents": "0x8008360c",
-      "__handleMetaMsg": "0x80082b4c"
+      "__handleMetaMsg": "0x80082b4c",
+      "__handleNextSeqEvent": "0x80083604",
+      "__setUsptFromTempo": "0x80082778",
+      "__vsDelta": "0x80082780"
     },
     "rodata_address": "0x8004cc08",
-    "text_address": "0x80082b4c"
+    "text_address": "0x80082778"
   }
 }

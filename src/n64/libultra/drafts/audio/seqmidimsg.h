@@ -22,9 +22,7 @@ enum {
     SEQP_CENTS_PER_SEMITONE = 100
 };
 
-/**
- * @stub
- * The private MIDI handler and original unit layout remain unfinished.
+/** Dispatch the sequence player's queued events until the next event is due.
  * @ghidraAddress USA: 0x8008360c
  */
 s32 HandleStandardSequencePlayerEvents(void *clientData);
