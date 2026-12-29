@@ -40,6 +40,7 @@ enum {
 };
 
 #define PLAYLIST_ENTRY_MAX(a, b) ((a) > (b) ? (a) : (b))
+#define PLAYLIST_ENTRY_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define PLAYLIST_ENTRY_TRANSLUCENT_RENDER_MODE                                                     \
     (Z_CMP | IM_RD | CVG_DST_FULL | ZMODE_XLU | FORCE_BL |                                         \
      GBL_c1(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA) |                                      \
