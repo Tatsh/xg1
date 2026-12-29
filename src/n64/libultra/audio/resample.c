@@ -24,7 +24,7 @@ Acmd *alResamplePull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd
     }
     if (resampler->unityPitch) {
         next = source->pullHandler(source, &input, count, sampleOffset, next);
-        aDMEMMove(next++, input, *output & 0xffff, count << RESAMPLE_SAMPLE_SHIFT);
+        aDMEMMove(next++, input, *output, count << RESAMPLE_SAMPLE_SHIFT);
     } else {
         if (resampler->ratio > RESAMPLE_MAX_RATIO) {
             resampler->ratio = RESAMPLE_MAX_RATIO;

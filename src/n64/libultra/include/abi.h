@@ -96,7 +96,7 @@ typedef union Acmd {
     {                                                                                              \
         Acmd *_a = (packet);                                                                       \
         _a->words.w0 = (A_DMEMMOVE << 24) | ((source) & 0xffffff);                                 \
-        _a->words.w1 = ((u32)(destination) << 16) | ((count) & 65535);                             \
+        _a->words.w1 = (((u32)(destination) & 65535) << 16) | ((count) & 65535);                   \
     }
 
 /**

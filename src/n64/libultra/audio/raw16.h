@@ -1,5 +1,5 @@
-#ifndef XG1_N64_LIBULTRA_DRAFTS_AUDIO_RAW16_H
-#define XG1_N64_LIBULTRA_DRAFTS_AUDIO_RAW16_H
+#ifndef XG1_N64_LIBULTRA_AUDIO_RAW16_H
+#define XG1_N64_LIBULTRA_AUDIO_RAW16_H
 
 #include "n64/libultra/include/wavetable.h"
 

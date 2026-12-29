@@ -904,6 +904,9 @@
   "src/n64/libultra/audio/physicalvoice.c": {
     "SelectPhysicalSynthVoiceForPriority": "0x80093ea0"
   },
+  "src/n64/libultra/audio/raw16.c": {
+    "alRaw16Pull": "0x80086054"
+  },
   "src/n64/libultra/audio/resample.c": {
     "alResamplePull": "0x8008799c"
   },

@@ -133,7 +133,7 @@ Acmd *alAdpcmPull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *c
                 next, filter, decodeCount, bytes, scratch, 0, filter->first | ADPCM_LOOP_FLAG);
             aDMEMMove(next++,
                       scratch + filter->lastSample * ADPCM_SAMPLE_BYTES,
-                      (u16)destination,
+                      destination,
                       samples * ADPCM_SAMPLE_BYTES);
         }
         filter->lastSample = (filter->lastSample + count) & (ADPCM_FRAME_SAMPLES - 1);

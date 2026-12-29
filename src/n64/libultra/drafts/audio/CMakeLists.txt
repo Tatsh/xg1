@@ -6,7 +6,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(
     audioframe.c
     envmixer.c
-    raw16.c
     seqmidimsg.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O3")
@@ -16,5 +15,4 @@ endif()
 xg1_add_ido_sources(xg1_n64_libultra_drafts_audio
   audioframe.c
   envmixer.c
-  raw16.c
   seqmidimsg.c)

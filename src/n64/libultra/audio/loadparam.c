@@ -1,6 +1,6 @@
 #include "n64/libultra/audio/loadparam.h"
 
-#include "n64/libultra/drafts/audio/raw16.h"
+#include "n64/libultra/audio/raw16.h"
 
 enum { LOAD_ADPCM_FRAME_BYTES = 9, LOAD_ADPCM_BOOK_SHIFT = 4 };
 
