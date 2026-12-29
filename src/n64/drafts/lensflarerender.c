@@ -1,6 +1,5 @@
 #include "lensflarerender.h"
 
-/* @stub Exact instruction matching and scene-header recovery remain unfinished. */
 void RenderLensFlareSourceForView(LensFlareSource *source, s32 viewIndex, s32 *initialized) {
     f32 orientation[4][4];
     f32 transform[4][4];
@@ -9,8 +8,12 @@ void RenderLensFlareSourceForView(LensFlareSource *source, s32 viewIndex, s32 *i
     f32 x;
     f32 y;
     f32 radialDistance;
+    f32 magnitudeX;
+    f32 magnitudeY;
     s32 opacity;
+    LensFlareGhostAtlasPrefix *atlas;
 
+    atlas = &g_sLensFlareGhostAtlas;
     view = &source->views[viewIndex];
     if (view->projectedVisible) {
         if (!*initialized) {
@@ -18,7 +21,7 @@ void RenderLensFlareSourceForView(LensFlareSource *source, s32 viewIndex, s32 *i
             gDPSetCycleType(g_pGraphicsCommandWriteCursor++, G_CYC_1CYCLE);
             gDPSetTextureLUT(g_pGraphicsCommandWriteCursor++, G_TT_RGBA16);
             gDPSetTexturePersp(g_pGraphicsCommandWriteCursor++, G_TP_NONE);
-            gDPLoadTLUT_pal16(g_pGraphicsCommandWriteCursor++, 0, g_sLensFlareGhostAtlas.palette);
+            gDPLoadTLUT_pal16(g_pGraphicsCommandWriteCursor++, 0, atlas->palette);
             gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_CLD_SURF, G_RM_CLD_SURF2);
             gDPSetCombineMode(
                 g_pGraphicsCommandWriteCursor++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
@@ -74,7 +77,8 @@ void RenderLensFlareSourceForView(LensFlareSource *source, s32 viewIndex, s32 *i
                     gDPSetCombineMode(g_pGraphicsCommandWriteCursor++,
                                       LENS_FLARE_CC_PLAIN_HALO,
                                       LENS_FLARE_CC_PLAIN_HALO);
-                    pixels = g_abLensFlareHaloTextures[source->kind - 1];
+                    pixels =
+                        g_abLensFlareHaloTextures[0] + (source->kind - 1) * LENS_FLARE_HALO_BYTES;
                 }
                 gDPLoadTextureBlock_4b(g_pGraphicsCommandWriteCursor++,
                                        pixels,
@@ -120,15 +124,26 @@ void RenderLensFlareSourceForView(LensFlareSource *source, s32 viewIndex, s32 *i
             }
         }
         if (source->kind < LENS_FLARE_HALO_ONLY && view->visibility > 0) {
+            magnitudeX = view->projected[0];
+            magnitudeX = LENS_FLARE_ABS(magnitudeX);
+            magnitudeY = view->projected[1];
+            magnitudeY = LENS_FLARE_ABS(magnitudeY);
+            radialDistance = LENS_FLARE_RADIAL_DISTANCE(magnitudeX, magnitudeY);
             opacity = 0;
-            radialDistance = LENS_FLARE_RADIAL_DISTANCE(view);
             if ((f32)LENS_FLARE_ALPHA_MAX - radialDistance * LENS_FLARE_GHOST_FALLOFF >= 0) {
+                f32 ghostDistance;
+
+                magnitudeX = view->projected[0];
+                magnitudeX = LENS_FLARE_ABS(magnitudeX);
+                magnitudeY = view->projected[1];
+                magnitudeY = LENS_FLARE_ABS(magnitudeY);
+                ghostDistance = LENS_FLARE_RADIAL_DISTANCE(magnitudeX, magnitudeY);
                 opacity =
-                    (s32)(LENS_FLARE_RADIAL_ALPHA(view, LENS_FLARE_GHOST_FALLOFF) *
+                    (s32)(((f32)LENS_FLARE_ALPHA_MAX - ghostDistance * LENS_FLARE_GHOST_FALLOFF) *
                           view->visibility * view->distanceFade * LENS_FLARE_VISIBILITY_SCALE);
             }
             RenderLensFlareGhostSprite(LENS_FLARE_FIRST_GHOST_AXIS,
-                                       g_sLensFlareGhostAtlas.wideGhost,
+                                       atlas->wideGhost,
                                        view->projected[0],
                                        view->projected[1],
                                        opacity,
@@ -136,7 +151,7 @@ void RenderLensFlareSourceForView(LensFlareSource *source, s32 viewIndex, s32 *i
                                        LENS_FLARE_WIDE_GHOST_HEIGHT,
                                        viewIndex);
             RenderLensFlareGhostSprite(LENS_FLARE_SECOND_GHOST_AXIS,
-                                       g_sLensFlareGhostAtlas.smallGhost,
+                                       atlas->smallGhost,
                                        view->projected[0],
                                        view->projected[1],
                                        opacity,
@@ -144,7 +159,7 @@ void RenderLensFlareSourceForView(LensFlareSource *source, s32 viewIndex, s32 *i
                                        LENS_FLARE_SMALL_GHOST_HEIGHT,
                                        viewIndex);
             RenderLensFlareGhostSprite(LENS_FLARE_THIRD_GHOST_AXIS,
-                                       g_sLensFlareGhostAtlas.tallGhost,
+                                       atlas->tallGhost,
                                        view->projected[0],
                                        view->projected[1],
                                        opacity,
@@ -152,7 +167,7 @@ void RenderLensFlareSourceForView(LensFlareSource *source, s32 viewIndex, s32 *i
                                        LENS_FLARE_TALL_GHOST_HEIGHT,
                                        viewIndex);
             RenderLensFlareGhostSprite(LENS_FLARE_FOURTH_GHOST_AXIS,
-                                       g_sLensFlareGhostAtlas.largeGhost,
+                                       atlas->largeGhost,
                                        view->projected[0],
                                        view->projected[1],
                                        opacity,
@@ -160,7 +175,7 @@ void RenderLensFlareSourceForView(LensFlareSource *source, s32 viewIndex, s32 *i
                                        LENS_FLARE_LARGE_GHOST_HEIGHT,
                                        viewIndex);
             RenderLensFlareGhostSprite(LENS_FLARE_FIFTH_GHOST_AXIS,
-                                       g_sLensFlareGhostAtlas.wideGhost,
+                                       atlas->wideGhost,
                                        view->projected[0],
                                        view->projected[1],
                                        opacity,
@@ -168,7 +183,7 @@ void RenderLensFlareSourceForView(LensFlareSource *source, s32 viewIndex, s32 *i
                                        LENS_FLARE_WIDE_GHOST_HEIGHT,
                                        viewIndex);
             RenderLensFlareGhostSprite(LENS_FLARE_SIXTH_GHOST_AXIS,
-                                       g_sLensFlareGhostAtlas.smallGhost,
+                                       atlas->smallGhost,
                                        view->projected[0],
                                        view->projected[1],
                                        opacity,
@@ -176,11 +191,23 @@ void RenderLensFlareSourceForView(LensFlareSource *source, s32 viewIndex, s32 *i
                                        LENS_FLARE_SMALL_GHOST_HEIGHT,
                                        viewIndex);
             if (source->kind == LENS_FLARE_HALO_WITH_GHOSTS) {
+                magnitudeX = view->projected[0];
+                magnitudeX = LENS_FLARE_ABS(magnitudeX);
+                magnitudeY = view->projected[1];
+                magnitudeY = LENS_FLARE_ABS(magnitudeY);
+                radialDistance = LENS_FLARE_RADIAL_DISTANCE(magnitudeX, magnitudeY);
                 opacity = 0;
-                radialDistance = LENS_FLARE_RADIAL_DISTANCE(view);
                 if ((f32)LENS_FLARE_ALPHA_MAX - radialDistance * LENS_FLARE_FLASH_FALLOFF >= 0) {
+                    f32 flashDistance;
+
+                    magnitudeX = view->projected[0];
+                    magnitudeX = LENS_FLARE_ABS(magnitudeX);
+                    magnitudeY = view->projected[1];
+                    magnitudeY = LENS_FLARE_ABS(magnitudeY);
+                    flashDistance = LENS_FLARE_RADIAL_DISTANCE(magnitudeX, magnitudeY);
                     opacity =
-                        (s32)(LENS_FLARE_RADIAL_ALPHA(view, LENS_FLARE_FLASH_FALLOFF) *
+                        (s32)(((f32)LENS_FLARE_ALPHA_MAX -
+                               flashDistance * LENS_FLARE_FLASH_FALLOFF) *
                               view->visibility * view->distanceFade * LENS_FLARE_VISIBILITY_SCALE);
                 }
                 SetCameraViewOverlayColor((source->color[0] >> LENS_FLARE_FLASH_COLOR_SHIFT) +

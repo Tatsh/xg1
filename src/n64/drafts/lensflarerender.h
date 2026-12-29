@@ -71,12 +71,8 @@ typedef struct {
 #define LENS_FLARE_FOURTH_GHOST_AXIS 0.9f
 #define LENS_FLARE_FIFTH_GHOST_AXIS 1.2f
 #define LENS_FLARE_SIXTH_GHOST_AXIS 1.6f
-#define LENS_FLARE_RADIAL_DISTANCE(view)                                                           \
-    (LENS_FLARE_ABS((view)->projected[1]) < LENS_FLARE_ABS((view)->projected[0]) ?                 \
-         LENS_FLARE_ABS((view)->projected[0]) + LENS_FLARE_ABS((view)->projected[1]) * 0.5f :      \
-         LENS_FLARE_ABS((view)->projected[1]) + LENS_FLARE_ABS((view)->projected[0]) * 0.5f)
-#define LENS_FLARE_RADIAL_ALPHA(view, falloff)                                                     \
-    ((f32)LENS_FLARE_ALPHA_MAX - LENS_FLARE_RADIAL_DISTANCE(view) * (falloff))
+/** Approximate distance from two magnitudes, with full weight on the larger axis. */
+#define LENS_FLARE_RADIAL_DISTANCE(x, y) ((x) > (y) ? (x) + (y) * 0.5f : (y) + (x) * 0.5f)
 #define LENS_FLARE_CC_COLORED_HALO                                                                 \
     ENVIRONMENT, PRIMITIVE, TEXEL0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0
 #define LENS_FLARE_CC_PLAIN_HALO 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0
