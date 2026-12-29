@@ -208,7 +208,9 @@ The checker also measures every routine in a draft source. Original compilation-
 are unknown, so such a routine counts when its own bytes equal the original at its original
 address. Its compiled extent must equal the original size. Calls to other procedures of the same
 draft resolve to their original addresses, and the unit's constants are placed at its recorded
-read-only address. Totals report these routines separately from routines in exact sources.
+read-only address. A draft unit with a recorded `data_address` also has its initialised data
+placed there, and every linked data byte must equal the reference image. Totals report these
+routines separately from routines in exact sources.
 
 Private IDO procedures use compiler ECOFF records from the original CMake object. Their manifest
 must describe every procedure and preserve the compilation unit's original layout. Verification

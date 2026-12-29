@@ -18,13 +18,21 @@
         entry->words.w1 = osVirtualToPhysical(state);                                              \
     }
 
+f64 ScaleDoubleByIntegerPowerOfTwo(f64 value, s32 exponent) {
+    s32 multiplier;
+
+    if (exponent != 0) {
+        multiplier = 1 << exponent;
+        value *= (f64)multiplier;
+    }
+    return value;
+}
+
 static s16 CalculateEnvelopeRateFixed16(f64 initial, f64 target, s32 count, u16 *fraction) {
-    f64 mantissa, logarithm, step, power, rate;
-    s32 steps = count;
-    s32 exponent;
-    f64 scale = ENVMIX_ROOT_SCALE;
-    s32 bins = ENVMIX_LOG_SCALE;
     s16 integral;
+    f64 reciprocal = 1.0 / count, logarithm, power, squared, mantissa;
+    s32 steps, exponent, index;
+
     if (count == 0) {
         if (initial <= target) {
             *fraction = ENVMIX_FRACTION_MAXIMUM;
@@ -42,26 +50,28 @@ static s16 CalculateEnvelopeRateFixed16(f64 initial, f64 target, s32 count, u16 
     {
         f64 logarithms[ENVMIX_LOG_BINS] = {
             -0.912537, -0.752072, -0.607683, -0.476438, -0.356144, -0.245112, -0.142019, -0.045804};
-        steps = (1.0 / steps) * scale;
+        f64 rate;
+        f64 fourthPower;
+
+        steps = (s32)ScaleDoubleByIntegerPowerOfTwo(reciprocal, ENVMIX_ROOT_FRACTION_BITS);
         mantissa = ExtractDoubleMantissaExponent(target / initial, &exponent);
-        logarithm = (logarithms[(s32)(mantissa * (f32)bins) - ENVMIX_LOG_BINS] + exponent) *
-                    0.6931471805599453;
-        step = logarithm / (1.0f * scale);
-        power = 1.0 + step;
-        rate = 1.0;
-        for (; steps; steps >>= 1) {
+        index = (s32)ScaleDoubleByIntegerPowerOfTwo(mantissa, ENVMIX_LOG_INDEX_BITS);
+        logarithm = (logarithms[index - ENVMIX_LOG_BINS] + exponent) * 0.6931471805599453;
+        logarithm = logarithm / ScaleDoubleByIntegerPowerOfTwo(1.0f, ENVMIX_ROOT_FRACTION_BITS);
+        power = 1.0 + logarithm;
+        for (rate = 1.0; steps; steps >>= 1) {
             if (steps & 1) {
                 rate *= power;
             }
             power *= power;
         }
-        power = rate * rate;
-        step = power * power;
-        rate = step * step;
+        squared = rate * rate;
+        fourthPower = squared * squared;
+        rate = fourthPower * fourthPower;
         integral = (s32)rate;
         *fraction = (s32)((rate - (f32)integral) * ENVMIX_FRACTION_MAXIMUM);
-        return integral;
     }
+    return integral;
 }
 
 static Acmd *AppendEnvelopeMixCommands(ALEnvMixer *mixer,

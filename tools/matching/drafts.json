@@ -258,14 +258,16 @@
     "text_address": "0x80085140"
   },
   "src/n64/libultra/drafts/audio/envmixer.c": {
+    "data_address": "0x8009a8c8",
     "functions": {
       "AppendEnvelopeMixCommands": "0x80086ea4",
       "CalculateEnvelopeRateFixed16": "0x80086cd4",
+      "ScaleDoubleByIntegerPowerOfTwo": "0x80086ae0",
       "ScaleEnvelopeGainForSamples": "0x8008713c",
       "alEnvmixerPull": "0x800871ec"
     },
     "rodata_address": "0x8004cec8",
-    "text_address": "0x80086cd4"
+    "text_address": "0x80086ae0"
   },
   "src/n64/libultra/drafts/audio/raw16.c": {
     "address": "0x80086054",

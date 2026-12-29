@@ -21,10 +21,3 @@ f64 ExtractDoubleMantissaExponent(f64 value, s32 *exponent) {
     }
     return value > 0.0 ? magnitude : -magnitude;
 }
-
-f64 ScaleDoubleByIntegerPowerOfTwo(f64 value, s32 exponent) {
-    if (exponent != 0) {
-        value *= (f64)(1 << exponent);
-    }
-    return value;
-}

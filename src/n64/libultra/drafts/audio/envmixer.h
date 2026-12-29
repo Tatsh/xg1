@@ -23,8 +23,8 @@ enum {
     ENVMIX_LEFT = 2,                 /*!< Left-channel volume flag. */
     ENVMIX_CURRENT_VOLUME = 4,       /*!< Current-volume command flag. */
     ENVMIX_LOG_BINS = 8,             /*!< Mantissa bins in the logarithm approximation. */
-    ENVMIX_LOG_SCALE = 16,           /*!< Mantissa-to-bin multiplier. */
-    ENVMIX_ROOT_SCALE = 0x40000000   /*!< Scale for the reciprocal sample count. */
+    ENVMIX_LOG_INDEX_BITS = 4,       /*!< Mantissa-to-bin multiplier as a power of two. */
+    ENVMIX_ROOT_FRACTION_BITS = 30   /*!< Fractional bits of the reciprocal sample count. */
 };
 
 /** Source-filter parameter for replacing the wave table. */

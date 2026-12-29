@@ -892,8 +892,7 @@
     "alMainBusPull": "0x80087790"
   },
   "src/n64/libultra/audio/mantissa_exponent.c": {
-    "ExtractDoubleMantissaExponent": "0x80086b08",
-    "ScaleDoubleByIntegerPowerOfTwo": "0x80086ae0"
+    "ExtractDoubleMantissaExponent": "0x80086b08"
   },
   "src/n64/libultra/audio/mapvoice.c": {
     "__mapVoice": "0x80082c80"
