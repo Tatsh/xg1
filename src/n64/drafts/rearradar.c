@@ -1,5 +1,9 @@
 #include "rearradar.h"
 
+#define XG1_PALETTED_TEXTURE_ORIENTED_QUAD_DEFINITION extern __inline__
+#include "n64/texturequad.c"
+#undef XG1_PALETTED_TEXTURE_ORIENTED_QUAD_DEFINITION
+
 void DrawRearRacerRadar(RacerPhysicsStateCandidate *racer,
                         RaceViewportRectangleCandidate *viewport,
                         RaceViewportCameraCandidate *camera,
@@ -12,6 +16,7 @@ void DrawRearRacerRadar(RacerPhysicsStateCandidate *racer,
     f32 projected[3];
     RacerPhysicsStateCandidate *other;
     s32 i;
+    s32 index;
     f32 visibility;
     f32 depth;
     f32 distance;
@@ -62,12 +67,12 @@ void DrawRearRacerRadar(RacerPhysicsStateCandidate *racer,
     i = g_nCollisionRacerLimit;
     do {
         i--;
-        other = &g_adRacerPhysicsStates
-                    [g_anLapProgressRacerOrder[(racer->trackProbe.lapProgressOrderIndex + i) %
-                                               g_nCollisionRacerLimit]];
-        if (other->transparency != 0) {
+        index = g_anLapProgressRacerOrder[(racer->trackProbe.lapProgressOrderIndex + i) %
+                                          g_nCollisionRacerLimit];
+        if (g_adRacerPhysicsStates[index].transparency != 0) {
             continue;
         }
+        other = &g_adRacerPhysicsStates[index];
         guMtxXFMF(view,
                   other->position[0],
                   other->position[1],
@@ -107,7 +112,8 @@ void DrawRearRacerRadar(RacerPhysicsStateCandidate *racer,
             }
             horizontal = halfWidth;
         }
-        alpha = (f64)(REAR_RADAR_RANGE - distance) * REAR_RADAR_DISTANCE_ALPHA_SCALE;
+        alpha = REAR_RADAR_RANGE - distance;
+        alpha = (f64)alpha * REAR_RADAR_DISTANCE_ALPHA_SCALE;
         red = alpha + alpha - REAR_RADAR_COLOR_MAXIMUM;
         if (red < 0.0f) {
             red = 0.0f;
@@ -120,23 +126,19 @@ void DrawRearRacerRadar(RacerPhysicsStateCandidate *racer,
                 REAR_RADAR_LAUNCH_MAXIMUM -
                 (f32)(g_nSimulationTick - other->lastProjectileLaunchTick) * REAR_RADAR_LAUNCH_FADE;
             alpha += (REAR_RADAR_COLOR_MAXIMUM - alpha) * launchFade;
-            blue = green * launchFade;
-            red += blue;
+            red += green * launchFade;
             green += (REAR_RADAR_COLOR_MAXIMUM - green) * launchFade;
             blue = launchFade * REAR_RADAR_COLOR_MAXIMUM;
         }
         alpha *= visibility;
         gDPSetPrimColor(g_pGraphicsCommandWriteCursor++, 0, 0, red, green, blue, alpha);
-        gDPLoadTLUT_pal256(g_pGraphicsCommandWriteCursor++,
-                           g_pRaceHudTextures[textureIndex].data +
-                               g_pRaceHudTextures[textureIndex].paletteOffset);
-        DrawCi8TextureOrientedQuad(&g_pRaceHudTextures[textureIndex],
-                                   (s32)(horizontal + x),
-                                   (s32)(y - REAR_RADAR_TEXTURE_ORIGIN_FLOAT),
-                                   -angle,
-                                   0,
-                                   REAR_RADAR_TEXTURE_ORIGIN,
-                                   REAR_RADAR_DEFAULT_EXTENT,
-                                   REAR_RADAR_DEFAULT_EXTENT);
+        DrawPalettedTextureOrientedQuad(&g_pRaceHudTextures[textureIndex],
+                                        (s32)(horizontal + x),
+                                        (s32)(y - REAR_RADAR_TEXTURE_ORIGIN_FLOAT),
+                                        -angle,
+                                        0,
+                                        REAR_RADAR_TEXTURE_ORIGIN,
+                                        REAR_RADAR_DEFAULT_EXTENT,
+                                        REAR_RADAR_DEFAULT_EXTENT);
     } while (i > 0);
 }
