@@ -1,5 +1,5 @@
+#include "n64/areaexplosionupdate.h"
 #include "n64/combateffect.h"
-#include "n64/drafts/areaexplosionupdate.h"
 #include "n64/recoveryportal.h"
 #include "n64/sound.h"
 #include "n64/spinningblast.h"

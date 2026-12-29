@@ -1,6 +1,6 @@
 #include "common/vector.h"
+#include "n64/areaexplosionupdate.h"
 #include "n64/combateffect.h"
-#include "n64/drafts/areaexplosionupdate.h"
 #include "n64/drafts/racerphysics.h"
 #include "n64/drafts/weaponupdate.h"
 #include "n64/expandingflash.h"

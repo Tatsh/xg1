@@ -1,7 +1,7 @@
 #ifndef XG1_N64_SPINNINGBLASTUPDATE_H
 #define XG1_N64_SPINNINGBLASTUPDATE_H
 
-#include "n64/drafts/areaexplosionupdate.h"
+#include "n64/areaexplosionupdate.h"
 
 /** Per-update increment of the 4096-based shell interpolation weight.
  * @ghidraAddress USA: 0x8009c864

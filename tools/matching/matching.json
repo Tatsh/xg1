@@ -260,7 +260,8 @@
     "RenderAreaExplosionWithDebris": "0x800b7300"
   },
   "src/n64/areaexplosioncreate.c": {
-    "CreateAreaExplosionWithDebris": "0x800b6a90"
+    "CreateAreaExplosionWithDebris": "0x800b6a90",
+    "UpdateAreaExplosionWithDebris": "0x800b6de8"
   },
   "src/n64/articulatedmounts.c": {
     "UpdateArticulatedWeaponMounts": "0x800d1474"

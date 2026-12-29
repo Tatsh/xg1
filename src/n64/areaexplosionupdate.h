@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_AREAEXPLOSIONUPDATE_H
-#define XG1_N64_DRAFTS_AREAEXPLOSIONUPDATE_H
+#ifndef XG1_N64_AREAEXPLOSIONUPDATE_H
+#define XG1_N64_AREAEXPLOSIONUPDATE_H
 
 #include "n64/areaexplosion.h"
 #include "n64/combateffect.h"
@@ -64,7 +64,7 @@ extern const f32 g_flRadialFlashFalloffStart;
  * Each component is multiplied by ten before addition to the corresponding angle.
  * @ghidraAddress USA: 0x80108f50
  */
-extern const f32 g_adAreaExplosionDebrisSpin[AREA_EXPLOSION_DEBRIS_COUNT][3];
+extern f32 g_adAreaExplosionDebrisSpin[AREA_EXPLOSION_DEBRIS_COUNT][3];
 
 /**
  * Update shell expansion, the initial damage pulse, and all active debris.

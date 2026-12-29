@@ -104,7 +104,7 @@
   "src/n64/areaexplosioncreate.c": {
     ".rdata": {
       "address": "0x8009c520",
-      "size": 564
+      "size": 660
     }
   },
   "src/n64/artworkwidget.c": {

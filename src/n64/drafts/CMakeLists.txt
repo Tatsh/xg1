@@ -28,7 +28,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
       COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
   set_source_files_properties(
     followcamera.c
-    areaexplosionupdate.c
     racerai.c
     racerphysics.c
     raceviewport.c
@@ -55,7 +54,6 @@ xg1_add_sn64_sources(xg1_n64_drafts selectionpanel.c FUNCTIONS
 xg1_add_sn64_sources(xg1_n64_drafts
   heatstyle.c
   animationcamera.c
-  areaexplosionupdate.c
   artworkpanel.c
   beamemitter.c
   chaseformation.c

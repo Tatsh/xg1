@@ -103,6 +103,7 @@ endif()
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(areaexplosion.c PROPERTIES COMPILE_OPTIONS "-fno-cse-follow-jumps")
+  set_source_files_properties(areaexplosioncreate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(ballisticcreate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(projectilecreate.c PROPERTIES COMPILE_OPTIONS "-ffloat-store")
   set_source_files_properties(guidedprojectileupdate.c PROPERTIES
@@ -261,7 +262,6 @@ xg1_add_sn64_sources(xg1_n64 ASSEMBLER_RELEASE 2.56
 
 xg1_add_sn64_sources(xg1_n64
   areaexplosion.c
-  areaexplosioncreate.c
   segmentgrid.c
   twosidedgrid.c
   textbutton.c
@@ -728,6 +728,8 @@ xg1_add_sn64_sources(xg1_n64
   racerreset.c
   savedpathframe.c)
 
+xg1_add_sn64_sources(xg1_n64 areaexplosioncreate.c FUNCTIONS
+  CreateAreaExplosionWithDebris UpdateAreaExplosionWithDebris)
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS
   InsertMenuScreen GetMenuScreenAtIndex)
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS
