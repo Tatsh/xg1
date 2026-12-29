@@ -61,11 +61,13 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [__nextSampleTime](src/n64/libultra/drafts/audio/audioframe.c)                   | `0x80085000` | 100.00%             | 8              | 8              | Yes         |
 | [_timeToSamplesNoRound](src/n64/libultra/drafts/audio/audioframe.c)              | `0x80085140` | 100.00%             | 8              | 8              | Yes         |
 | [alAudioFrame](src/n64/libultra/drafts/audio/audioframe.c)                       | `0x80085148` | 100.00%             | 664            | 664            | Yes         |
-| [AppendEnvelopeMixCommands](src/n64/libultra/drafts/audio/envmixer.c)            | `0x80086ea4` | 99.94%              | 664            | 664            | No          |
+| [AppendEnvelopeMixCommands](src/n64/libultra/drafts/audio/envmixer.c)            | `0x80086ea4` | 100.00%             | 664            | 664            | Yes         |
 | [CalculateEnvelopeRateFixed16](src/n64/libultra/drafts/audio/envmixer.c)         | `0x80086cd4` | 100.00%             | 464            | 464            | Yes         |
+| [ExtractDoubleMantissaExponent](src/n64/libultra/drafts/audio/envmixer.c)        | `0x80086b08` | 100.00%             | 236            | 236            | Yes         |
 | [ScaleDoubleByIntegerPowerOfTwo](src/n64/libultra/drafts/audio/envmixer.c)       | `0x80086ae0` | 100.00%             | 40             | 40             | Yes         |
 | [ScaleEnvelopeGainForSamples](src/n64/libultra/drafts/audio/envmixer.c)          | `0x8008713c` | 100.00%             | 176            | 176            | Yes         |
-| [alEnvmixerPull](src/n64/libultra/drafts/audio/envmixer.c)                       | `0x800871ec` | 99.91%              | 1352           | 1352           | No          |
+| [alEnvmixerParam](src/n64/libultra/drafts/audio/envmixer.c)                      | `0x80086bf4` | 100.00%             | 224            | 224            | Yes         |
+| [alEnvmixerPull](src/n64/libultra/drafts/audio/envmixer.c)                       | `0x800871ec` | 100.00%             | 1352           | 1352           | Yes         |
 | [HandleStandardSequenceMidiMessage](src/n64/libultra/drafts/audio/seqmidimsg.c)  | `0x80082dec` | 100.00%             | 2072           | 2072           | Yes         |
 | [HandleStandardSequencePlayerEvents](src/n64/libultra/drafts/audio/seqmidimsg.c) | `0x8008360c` | 99.95%              | 1572           | 1572           | No          |
 | [__handleMetaMsg](src/n64/libultra/drafts/audio/seqmidimsg.c)                    | `0x80082b4c` | 100.00%             | 120            | 120            | Yes         |

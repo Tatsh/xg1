@@ -18,133 +18,14 @@
         entry->words.w1 = osVirtualToPhysical(state);                                              \
     }
 
-f64 ScaleDoubleByIntegerPowerOfTwo(f64 value, s32 exponent) {
-    s32 multiplier;
-
-    if (exponent != 0) {
-        multiplier = 1 << exponent;
-        value *= (f64)multiplier;
-    }
-    return value;
-}
-
-static s16 CalculateEnvelopeRateFixed16(f64 initial, f64 target, s32 count, u16 *fraction) {
-    s16 integral;
-    f64 reciprocal = 1.0 / count, logarithm, power, squared, mantissa;
-    s32 steps, exponent, index;
-
-    if (count == 0) {
-        if (initial <= target) {
-            *fraction = ENVMIX_FRACTION_MAXIMUM;
-            return ENVMIX_GAIN_MAXIMUM;
-        }
-        *fraction = 0;
-        return 0;
-    }
-    if (target < 1.0) {
-        target = 1.0;
-    }
-    if (initial <= 0.0) {
-        initial = 1.0f;
-    }
-    {
-        f64 logarithms[ENVMIX_LOG_BINS] = {
-            -0.912537, -0.752072, -0.607683, -0.476438, -0.356144, -0.245112, -0.142019, -0.045804};
-        f64 rate;
-        f64 fourthPower;
-
-        steps = (s32)ScaleDoubleByIntegerPowerOfTwo(reciprocal, ENVMIX_ROOT_FRACTION_BITS);
-        mantissa = ExtractDoubleMantissaExponent(target / initial, &exponent);
-        index = (s32)ScaleDoubleByIntegerPowerOfTwo(mantissa, ENVMIX_LOG_INDEX_BITS);
-        logarithm = (logarithms[index - ENVMIX_LOG_BINS] + exponent) * 0.6931471805599453;
-        logarithm = logarithm / ScaleDoubleByIntegerPowerOfTwo(1.0f, ENVMIX_ROOT_FRACTION_BITS);
-        power = 1.0 + logarithm;
-        for (rate = 1.0; steps; steps >>= 1) {
-            if (steps & 1) {
-                rate *= power;
-            }
-            power *= power;
-        }
-        squared = rate * rate;
-        fourthPower = squared * squared;
-        rate = fourthPower * fourthPower;
-        integral = (s32)rate;
-        *fraction = (s32)((rate - (f32)integral) * ENVMIX_FRACTION_MAXIMUM);
-    }
-    return integral;
-}
-
+static s16 CalculateEnvelopeRateFixed16(f64 initial, f64 target, s32 count, u16 *fraction);
 static Acmd *AppendEnvelopeMixCommands(ALEnvMixer *mixer,
                                        s16 *inputOffset,
                                        s16 *outputOffset,
                                        s32 count,
                                        s32 sampleOffset,
-                                       Acmd *commands) {
-    Acmd *next = commands;
-    ALFilter *source = mixer->filter.source;
-    s32 bytes;
-
-    if (mixer->motion != AL_PLAYING || count == 0) {
-        return next;
-    }
-    next = source->pullHandler(source, inputOffset, count, sampleOffset, next);
-    bytes = count * sizeof(s16);
-    aSetBuffer(next++, A_MAIN, *inputOffset, ENVMIX_DMEM_LEFT + *outputOffset, bytes);
-    aSetBuffer(next++,
-               ENVMIX_AUX,
-               ENVMIX_DMEM_RIGHT + *outputOffset,
-               ENVMIX_DMEM_AUX_LEFT + *outputOffset,
-               ENVMIX_DMEM_AUX_RIGHT + *outputOffset);
-    if (mixer->first) {
-        mixer->first = A_CONTINUE;
-        mixer->leftTarget =
-            (g_asAudioEqualPowerTable[mixer->pan] * mixer->volume) >> ENVMIX_GAIN_BITS;
-        mixer->leftRateHigh = CalculateEnvelopeRateFixed16(
-            mixer->currentVolumeLeft, mixer->leftTarget, mixer->segmentEnd, &mixer->leftRateLow);
-        mixer->rightTarget =
-            (g_asAudioEqualPowerTable[AL_PAN_RIGHT - mixer->pan] * mixer->volume) >>
-            ENVMIX_GAIN_BITS;
-        mixer->rightRateHigh = CalculateEnvelopeRateFixed16(
-            mixer->currentVolumeRight, mixer->rightTarget, mixer->segmentEnd, &mixer->rightRateLow);
-        ENVMIX_SET_VOLUME(
-            next++, ENVMIX_CURRENT_VOLUME | ENVMIX_LEFT, mixer->currentVolumeLeft, 0, 0);
-        ENVMIX_SET_VOLUME(next++, ENVMIX_CURRENT_VOLUME, mixer->currentVolumeRight, 0, 0);
-        ENVMIX_SET_VOLUME(
-            next++, ENVMIX_LEFT, mixer->leftTarget, mixer->leftRateHigh, mixer->leftRateLow);
-        ENVMIX_SET_VOLUME(
-            next++, A_MAIN, mixer->rightTarget, mixer->rightRateHigh, mixer->rightRateLow);
-        ENVMIX_SET_VOLUME(next++, ENVMIX_AUX, mixer->dryAmount, 0, mixer->wetAmount);
-        ENVMIX_RUN(next++, A_INIT | ENVMIX_AUX, mixer->state);
-    } else {
-        ENVMIX_RUN(next++, ENVMIX_AUX, mixer->state);
-    }
-    *inputOffset += bytes;
-    mixer->delta += count;
-    return next;
-}
-
-static f32 ScaleEnvelopeGainForSamples(f32 gain, s32 count, s16 integral, u16 fraction) {
-    f32 rate, power;
-    s32 i;
-
-    count >>= ENVMIX_RATE_BLOCK_SHIFT;
-    if (count == 0) {
-        return gain;
-    }
-    rate = ((f32)(integral << ENVMIX_FRACTION_BITS) + (u32)fraction) / 65536.0f;
-    power = 1.0f;
-    for (i = 0; i < ENVMIX_RATE_STEPS; i++) {
-        if (count & 1) {
-            power *= rate;
-        }
-        count >>= 1;
-        if (count == 0) {
-            break;
-        }
-        rate *= rate;
-    }
-    return gain * power;
-}
+                                       Acmd *commands);
+static f32 ScaleEnvelopeGainForSamples(f32 gain, s32 count, s16 integral, u16 fraction);
 
 Acmd *alEnvmixerPull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acmd *commands) {
     Acmd *next = commands;
@@ -297,4 +178,192 @@ Acmd *alEnvmixerPull(void *filter, s16 *output, s32 count, s32 sampleOffset, Acm
         mixer->delta = mixer->segmentEnd;
     }
     return next;
+}
+
+s32 alEnvmixerParam(void *state, s32 parameter, void *value) {
+    ALEnvMixer *mixer = state;
+
+    switch (parameter) {
+    case AL_FILTER_ADD_UPDATE:
+        if (mixer->controlTail) {
+            mixer->controlTail->next = value;
+        } else {
+            mixer->controlList = value;
+        }
+        mixer->controlTail = value;
+        break;
+    case AL_FILTER_RESET:
+        mixer->first = A_INIT;
+        mixer->motion = AL_STOPPED;
+        mixer->volume = 1;
+        if (mixer->filter.source) {
+            mixer->filter.source->parameterHandler(mixer->filter.source, AL_FILTER_RESET, value);
+        }
+        break;
+    case AL_FILTER_START:
+        mixer->motion = AL_PLAYING;
+        if (mixer->filter.source) {
+            mixer->filter.source->parameterHandler(mixer->filter.source, AL_FILTER_START, value);
+        }
+        break;
+    case AL_FILTER_SET_SOURCE:
+        mixer->filter.source = value;
+        break;
+    default:
+        if (mixer->filter.source) {
+            mixer->filter.source->parameterHandler(mixer->filter.source, parameter, value);
+        }
+        break;
+    }
+    return 0;
+}
+
+static Acmd *AppendEnvelopeMixCommands(ALEnvMixer *mixer,
+                                       s16 *inputOffset,
+                                       s16 *outputOffset,
+                                       s32 count,
+                                       s32 sampleOffset,
+                                       Acmd *commands) {
+    Acmd *next = commands;
+    ALFilter *source = mixer->filter.source;
+    s32 bytes;
+
+    if (mixer->motion != AL_PLAYING || count == 0) {
+        return next;
+    }
+    next = source->pullHandler(source, inputOffset, count, sampleOffset, next);
+    bytes = count * sizeof(s16);
+    aSetBuffer(next++, A_MAIN, *inputOffset, ENVMIX_DMEM_LEFT + *outputOffset, bytes);
+    aSetBuffer(next++,
+               ENVMIX_AUX,
+               ENVMIX_DMEM_RIGHT + *outputOffset,
+               ENVMIX_DMEM_AUX_LEFT + *outputOffset,
+               ENVMIX_DMEM_AUX_RIGHT + *outputOffset);
+    if (mixer->first) {
+        mixer->first = A_CONTINUE;
+        mixer->leftTarget =
+            (g_asAudioEqualPowerTable[mixer->pan] * mixer->volume) >> ENVMIX_GAIN_BITS;
+        mixer->leftRateHigh = CalculateEnvelopeRateFixed16(
+            mixer->currentVolumeLeft, mixer->leftTarget, mixer->segmentEnd, &mixer->leftRateLow);
+        mixer->rightTarget =
+            (g_asAudioEqualPowerTable[AL_PAN_RIGHT - mixer->pan] * mixer->volume) >>
+            ENVMIX_GAIN_BITS;
+        mixer->rightRateHigh = CalculateEnvelopeRateFixed16(
+            mixer->currentVolumeRight, mixer->rightTarget, mixer->segmentEnd, &mixer->rightRateLow);
+        ENVMIX_SET_VOLUME(
+            next++, ENVMIX_CURRENT_VOLUME | ENVMIX_LEFT, mixer->currentVolumeLeft, 0, 0);
+        ENVMIX_SET_VOLUME(next++, ENVMIX_CURRENT_VOLUME, mixer->currentVolumeRight, 0, 0);
+        ENVMIX_SET_VOLUME(
+            next++, ENVMIX_LEFT, mixer->leftTarget, mixer->leftRateHigh, mixer->leftRateLow);
+        ENVMIX_SET_VOLUME(
+            next++, A_MAIN, mixer->rightTarget, mixer->rightRateHigh, mixer->rightRateLow);
+        ENVMIX_SET_VOLUME(next++, ENVMIX_AUX, mixer->dryAmount, 0, mixer->wetAmount);
+        ENVMIX_RUN(next++, A_INIT | ENVMIX_AUX, mixer->state);
+    } else {
+        ENVMIX_RUN(next++, ENVMIX_AUX, mixer->state);
+    }
+    *inputOffset += bytes;
+    mixer->delta += count;
+    return next;
+}
+
+f64 ExtractDoubleMantissaExponent(f64 value, s32 *exponent) {
+    f64 magnitude;
+
+    *exponent = 0;
+    if (value == 0.0) {
+        return value;
+    }
+
+    magnitude = value > 0.0 ? value : -value;
+    if (magnitude >= 1.0) {
+        do {
+            magnitude *= 0.5;
+            ++*exponent;
+        } while (magnitude >= 1.0);
+    }
+    while (magnitude < 0.5) {
+        magnitude *= 2.0;
+        --*exponent;
+    }
+    return value > 0.0 ? magnitude : -magnitude;
+}
+
+f64 ScaleDoubleByIntegerPowerOfTwo(f64 value, s32 exponent) {
+    s32 multiplier;
+
+    if (exponent != 0) {
+        multiplier = 1 << exponent;
+        value *= (f64)multiplier;
+    }
+    return value;
+}
+
+static s16 CalculateEnvelopeRateFixed16(f64 initial, f64 target, s32 count, u16 *fraction) {
+    s16 integral;
+    f64 reciprocal = 1.0 / count, logarithm, power, squared, mantissa;
+    s32 steps, exponent, index;
+
+    if (count == 0) {
+        if (initial <= target) {
+            *fraction = ENVMIX_FRACTION_MAXIMUM;
+            return ENVMIX_GAIN_MAXIMUM;
+        }
+        *fraction = 0;
+        return 0;
+    }
+    if (target < 1.0) {
+        target = 1.0;
+    }
+    if (initial <= 0.0) {
+        initial = 1.0f;
+    }
+    {
+        f64 logarithms[ENVMIX_LOG_BINS] = {
+            -0.912537, -0.752072, -0.607683, -0.476438, -0.356144, -0.245112, -0.142019, -0.045804};
+        f64 rate;
+        f64 fourthPower;
+
+        steps = (s32)ScaleDoubleByIntegerPowerOfTwo(reciprocal, ENVMIX_ROOT_FRACTION_BITS);
+        mantissa = ExtractDoubleMantissaExponent(target / initial, &exponent);
+        index = (s32)ScaleDoubleByIntegerPowerOfTwo(mantissa, ENVMIX_LOG_INDEX_BITS);
+        logarithm = (logarithms[index - ENVMIX_LOG_BINS] + exponent) * 0.6931471805599453;
+        logarithm = logarithm / ScaleDoubleByIntegerPowerOfTwo(1.0f, ENVMIX_ROOT_FRACTION_BITS);
+        power = 1.0 + logarithm;
+        for (rate = 1.0; steps; steps >>= 1) {
+            if (steps & 1) {
+                rate *= power;
+            }
+            power *= power;
+        }
+        squared = rate * rate;
+        fourthPower = squared * squared;
+        rate = fourthPower * fourthPower;
+        integral = (s32)rate;
+        *fraction = (s32)((rate - (f32)integral) * ENVMIX_FRACTION_MAXIMUM);
+    }
+    return integral;
+}
+
+static f32 ScaleEnvelopeGainForSamples(f32 gain, s32 count, s16 integral, u16 fraction) {
+    f32 rate, power;
+    s32 i;
+
+    count >>= ENVMIX_RATE_BLOCK_SHIFT;
+    if (count == 0) {
+        return gain;
+    }
+    rate = ((f32)(integral << ENVMIX_FRACTION_BITS) + (u32)fraction) / 65536.0f;
+    power = 1.0f;
+    for (i = 0; i < ENVMIX_RATE_STEPS; i++) {
+        if (count & 1) {
+            power *= rate;
+        }
+        count >>= 1;
+        if (count == 0) {
+            break;
+        }
+        rate *= rate;
+    }
+    return gain * power;
 }

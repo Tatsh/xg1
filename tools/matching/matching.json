@@ -810,9 +810,6 @@
   "src/n64/libultra/audio/envmixernew.c": {
     "alEnvmixerNew": "0x800858fc"
   },
-  "src/n64/libultra/audio/envmixerparam.c": {
-    "alEnvmixerParam": "0x80086bf4"
-  },
   "src/n64/libultra/audio/evtqflush.c": {
     "alEvtqFlush": "0x80080f0c",
     "alEvtqFlushType": "0x80080e60"
@@ -897,9 +894,6 @@
   },
   "src/n64/libultra/audio/mainbuspull.c": {
     "alMainBusPull": "0x80087790"
-  },
-  "src/n64/libultra/audio/mantissa_exponent.c": {
-    "ExtractDoubleMantissaExponent": "0x80086b08"
   },
   "src/n64/libultra/audio/mapvoice.c": {
     "__mapVoice": "0x80082c80"

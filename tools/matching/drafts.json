@@ -212,8 +212,10 @@
     "functions": {
       "AppendEnvelopeMixCommands": "0x80086ea4",
       "CalculateEnvelopeRateFixed16": "0x80086cd4",
+      "ExtractDoubleMantissaExponent": "0x80086b08",
       "ScaleDoubleByIntegerPowerOfTwo": "0x80086ae0",
       "ScaleEnvelopeGainForSamples": "0x8008713c",
+      "alEnvmixerParam": "0x80086bf4",
       "alEnvmixerPull": "0x800871ec"
     },
     "rodata_address": "0x8004cec8",
