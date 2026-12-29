@@ -710,6 +710,10 @@
   "src/n64/levelrelocate.c": {
     "RelocateLevelPointers": "0x8004f498"
   },
+  "src/n64/libultra/audio/adpcm.c": {
+    "AppendAdpcmDecodeCommands": "0x80086400",
+    "alAdpcmPull": "0x8008652c"
+  },
   "src/n64/libultra/audio/allocparam.c": {
     "__allocParam": "0x80085110"
   },

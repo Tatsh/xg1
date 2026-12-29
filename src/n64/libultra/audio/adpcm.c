@@ -9,12 +9,9 @@ enum {
     ADPCM_DMEM_ALIGNMENT = 32,
     ADPCM_LOOP_FLAG = 2,
     ADPCM_LOAD_COMMAND = 4,
-    ADPCM_MOVE_COMMAND = 10,
     ADPCM_LOOP_COMMAND = 15,
     ADPCM_DECODE_COMMAND = 1,
-    ADPCM_PHYSICAL_MASK = 0x1fffffff,
-    ADPCM_COMMAND_ADDRESS_MASK = 0xffffff,
-    ADPCM_COMMAND_HALF_MASK = 0xffff
+    ADPCM_PHYSICAL_MASK = 0x1fffffff
 };
 
 #define ADPCM_PHYSICAL(address) ((u32)(address) & ADPCM_PHYSICAL_MASK)
@@ -36,20 +33,14 @@ enum {
         entry->words.w0 = (ADPCM_DECODE_COMMAND << 24) | (((flags) & 255) << 16);                  \
         entry->words.w1 = (u32)(address);                                                          \
     }
-#define ADPCM_MOVE(packet, source, destination, bytes)                                             \
-    {                                                                                              \
-        Acmd *entry = (packet);                                                                    \
-        entry->words.w0 = (ADPCM_MOVE_COMMAND << 24) | ((source) & ADPCM_COMMAND_ADDRESS_MASK);    \
-        entry->words.w1 = ((destination) << 16) | ((bytes) & ADPCM_COMMAND_HALF_MASK);             \
-    }
 
 static Acmd *AppendAdpcmDecodeCommands(Acmd *commands,
-                                       s32 byteCount,
                                        ALLoadFilter *filter,
-                                       s32 flags,
+                                       s32 sampleCount,
+                                       s32 byteCount,
                                        s16 output,
                                        s16 input,
-                                       s32 sampleCount) {
+                                       s32 flags) {
     s32 address, offset;
 
     if (byteCount > 0) {
@@ -75,14 +66,21 @@ static Acmd *AppendAdpcmDecodeCommands(Acmd *commands,
 }
 
 Acmd *alAdpcmPull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *commands) {
-    s32 remaining, overrun, extra, availableBytes, clearOffset;
     ALLoadFilter *filter = state;
     Acmd *next = commands;
     s32 cached;
-    s32 decodeCount, frames, bytes;
-    s32 destination, scratch;
-    s32 looping, samples;
+    s32 decodeCount;
+    s32 frames;
+    s32 bytes;
+    s32 overrun;
+    s32 extra;
+    s32 samples;
+    s32 scratch;
+    s32 looping;
+    s32 destination;
     s32 restarted = 0;
+    s32 nextDestination;
+    s32 clearOffset;
 
     if (count == 0) {
         return next;
@@ -90,21 +88,18 @@ Acmd *alAdpcmPull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *c
     aLoadADPCM(next++,
                filter->bookSize,
                ADPCM_PHYSICAL(filter->waveTable->waveInfo.adpcm.book->coefficients));
-    cached = 0;
     looping = filter->loop.end < (u32)(filter->sample + count) && filter->loop.count != 0;
     samples = looping ? filter->loop.end - filter->sample : count;
-    if (filter->lastSample) {
-        cached = ADPCM_FRAME_SAMPLES - filter->lastSample;
-    }
+    cached = filter->lastSample ? ADPCM_FRAME_SAMPLES - filter->lastSample : 0;
     decodeCount = samples - cached;
     if (decodeCount < 0) {
         decodeCount = 0;
     }
+    frames = (decodeCount + ADPCM_FRAME_SAMPLES - 1) >> ADPCM_FRAME_SHIFT;
+    bytes = frames * ADPCM_FRAME_BYTES;
     if (looping) {
-        frames = (decodeCount + ADPCM_FRAME_SAMPLES - 1) >> ADPCM_FRAME_SHIFT;
-        bytes = frames * ADPCM_FRAME_BYTES;
         next =
-            AppendAdpcmDecodeCommands(next, bytes, filter, filter->first, *output, 0, decodeCount);
+            AppendAdpcmDecodeCommands(next, filter, decodeCount, bytes, *output, 0, filter->first);
         if (filter->lastSample) {
             *output += filter->lastSample * ADPCM_SAMPLE_BYTES;
         } else {
@@ -117,73 +112,67 @@ Acmd *alAdpcmPull(void *state, s16 *output, s32 count, s32 sampleOffset, Acmd *c
         filter->sample = filter->loop.start;
         destination = *output;
         while (samples < count) {
-            scratch = (destination + (frames + 1) * ADPCM_FRAME_SAMPLES * ADPCM_SAMPLE_BYTES) &
-                      ~(ADPCM_DMEM_ALIGNMENT - 1);
             count -= samples;
-            destination += samples * ADPCM_SAMPLE_BYTES;
+            nextDestination = destination + (u32)samples * ADPCM_SAMPLE_BYTES;
+            scratch = (destination + ((frames + 1) << (ADPCM_FRAME_SHIFT + 1))) &
+                      ~(ADPCM_DMEM_ALIGNMENT - 1);
+            destination = nextDestination;
             if (filter->loop.count != (u32)AL_LOOP_FOREVER && filter->loop.count != 0) {
                 filter->loop.count--;
             }
             samples = (u32)count < filter->loop.end - filter->loop.start ?
                           count :
                           filter->loop.end - filter->loop.start;
-            decodeCount = samples + filter->lastSample - ADPCM_FRAME_SAMPLES;
+            decodeCount = samples - (ADPCM_FRAME_SAMPLES - filter->lastSample);
             if (decodeCount < 0) {
                 decodeCount = 0;
             }
             frames = (decodeCount + ADPCM_FRAME_SAMPLES - 1) >> ADPCM_FRAME_SHIFT;
             bytes = frames * ADPCM_FRAME_BYTES;
             next = AppendAdpcmDecodeCommands(
-                next, bytes, filter, filter->first | ADPCM_LOOP_FLAG, scratch, 0, decodeCount);
-            ADPCM_MOVE(next++,
-                       scratch + filter->lastSample * ADPCM_SAMPLE_BYTES,
-                       destination,
-                       samples * ADPCM_SAMPLE_BYTES);
+                next, filter, decodeCount, bytes, scratch, 0, filter->first | ADPCM_LOOP_FLAG);
+            aDMEMMove(next++,
+                      scratch + filter->lastSample * ADPCM_SAMPLE_BYTES,
+                      (u16)destination,
+                      samples * ADPCM_SAMPLE_BYTES);
         }
         filter->lastSample = (filter->lastSample + count) & (ADPCM_FRAME_SAMPLES - 1);
         filter->sample += count;
         filter->inputMemory += bytes;
-    } else {
-        frames = (decodeCount + ADPCM_FRAME_SAMPLES - 1) >> ADPCM_FRAME_SHIFT;
-        bytes = frames * ADPCM_FRAME_BYTES;
-        remaining = filter->inputMemory + bytes;
-        overrun = remaining - (s32)filter->waveTable->base - filter->waveTable->length;
-        if (overrun < 0) {
-            overrun = 0;
-        }
-        extra = overrun / ADPCM_FRAME_BYTES * ADPCM_FRAME_SAMPLES;
-        if (frames * ADPCM_FRAME_SAMPLES + cached < extra) {
-            extra = frames * ADPCM_FRAME_SAMPLES + cached;
-        }
-        availableBytes = bytes - overrun;
-        if (extra - (extra & (ADPCM_FRAME_SAMPLES - 1)) < count) {
-            restarted = 1;
-            next = AppendAdpcmDecodeCommands(next,
-                                             availableBytes,
-                                             filter,
-                                             filter->first,
-                                             *output,
-                                             0,
-                                             frames * ADPCM_FRAME_SAMPLES - extra);
-            if (filter->lastSample) {
-                *output += filter->lastSample * ADPCM_SAMPLE_BYTES;
-            } else {
-                *output += ADPCM_FRAME_SAMPLES * ADPCM_SAMPLE_BYTES;
-            }
-            filter->lastSample = (filter->lastSample + count) & (ADPCM_FRAME_SAMPLES - 1);
-            filter->sample += count;
-            filter->inputMemory += bytes;
+        return next;
+    }
+
+    overrun =
+        filter->inputMemory + bytes - (s32)filter->waveTable->base - filter->waveTable->length;
+    if (overrun < 0) {
+        overrun = 0;
+    }
+    extra = overrun / ADPCM_FRAME_BYTES * ADPCM_FRAME_SAMPLES;
+    if (frames * ADPCM_FRAME_SAMPLES + cached < extra) {
+        extra = frames * ADPCM_FRAME_SAMPLES + cached;
+    }
+    bytes -= overrun;
+    if (extra - (extra & (ADPCM_FRAME_SAMPLES - 1)) < count) {
+        restarted = 1;
+        next = AppendAdpcmDecodeCommands(
+            next, filter, frames * ADPCM_FRAME_SAMPLES - extra, bytes, *output, 0, filter->first);
+        if (filter->lastSample) {
+            *output += filter->lastSample * ADPCM_SAMPLE_BYTES;
         } else {
-            filter->lastSample = 0;
-            filter->inputMemory = remaining;
+            *output += ADPCM_FRAME_SAMPLES * ADPCM_SAMPLE_BYTES;
         }
-        if (extra) {
-            filter->lastSample = 0;
-            clearOffset = restarted ?
-                              (frames * ADPCM_FRAME_SAMPLES + cached - extra) * ADPCM_SAMPLE_BYTES :
-                              0;
-            aClearBuffer(next++, *output + clearOffset, extra * ADPCM_SAMPLE_BYTES);
-        }
+        filter->lastSample = (filter->lastSample + count) & (ADPCM_FRAME_SAMPLES - 1);
+        filter->sample += count;
+        filter->inputMemory += frames * ADPCM_FRAME_BYTES;
+    } else {
+        filter->lastSample = 0;
+        filter->inputMemory += frames * ADPCM_FRAME_BYTES;
+    }
+    if (extra) {
+        filter->lastSample = 0;
+        clearOffset =
+            restarted ? (frames * ADPCM_FRAME_SAMPLES + cached - extra) * ADPCM_SAMPLE_BYTES : 0;
+        aClearBuffer(next++, *output + clearOffset, extra * ADPCM_SAMPLE_BYTES);
     }
     return next;
 }
