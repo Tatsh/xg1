@@ -24,6 +24,10 @@ enum {
     PICKUP_QUEUE_ANGLE_PER_TICK = 16, /*!< Degrees per tick of an active charge's timer. */
     PICKUP_QUEUE_COMPONENT_STEP = 8,  /*!< Eight-bit RGB values per RGBA5551 component step. */
     PICKUP_QUEUE_COMPONENT_MASK = 31, /*!< Five-bit colour component mask. */
+    PICKUP_QUEUE_RED_SHIFT = 11,      /*!< RGBA5551 bit position of the red component. */
+    PICKUP_QUEUE_GREEN_SHIFT = 6,     /*!< RGBA5551 bit position of the green component. */
+    PICKUP_QUEUE_BLUE_SHIFT = 1,      /*!< RGBA5551 bit position of the blue component. */
+    PICKUP_QUEUE_OPAQUE_BIT = 1,      /*!< RGBA5551 coverage bit set on every generated colour. */
     PICKUP_QUEUE_NO_TARGET = -1 /*!< Apply the angle instead of orienting towards a target point. */
 };
 

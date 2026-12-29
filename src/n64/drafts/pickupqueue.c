@@ -10,11 +10,9 @@ void DrawRacerPickupQueue(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
     s32 green;
     s32 blue;
     s32 alpha;
-    s32 position;
     const u8 *sourceColor;
-    u32 packedColor;
+    u16 packedColor;
 
-    position = x;
     frame = (g_nSimulationTick / PICKUP_QUEUE_TICKS_PER_FRAME) & (PICKUP_QUEUE_FRAME_COUNT - 1);
     gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adRaceHudTextureSetup);
     gDPLoadTLUT_pal256(g_pGraphicsCommandWriteCursor++,
@@ -32,39 +30,40 @@ void DrawRacerPickupQueue(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
                             PICKUP_QUEUE_COLOR_MAX,
                             PICKUP_QUEUE_COLOR_MAX);
             DrawCi8TextureOrientedQuad(&g_pRaceHudTextures[PICKUP_QUEUE_ICON_TEXTURE],
-                                       position + PICKUP_QUEUE_ICON_CENTER,
+                                       x + index * PICKUP_QUEUE_ICON_SPACING +
+                                           PICKUP_QUEUE_ICON_CENTER,
                                        y + PICKUP_QUEUE_ICON_CENTER,
                                        g_nSimulationTick,
                                        0,
                                        0,
                                        PICKUP_QUEUE_NO_TARGET,
                                        PICKUP_QUEUE_NO_TARGET);
-            DrawCi8TextureScreenRectangle(
-                &g_pRaceHudTextures[PICKUP_QUEUE_FRAME_TEXTURE + frame], position, y);
+            DrawCi8TextureScreenRectangle(&g_pRaceHudTextures[PICKUP_QUEUE_FRAME_TEXTURE + frame],
+                                          x + index * PICKUP_QUEUE_ICON_SPACING,
+                                          y);
         } else {
             weight = (f64)racer->boostTimers[index] * g_dPickupQueueCountdownWeightScale;
             colorWeight = weight * 2;
             if (weight > PICKUP_QUEUE_WEIGHT_ONE / 2) {
                 colorWeight = PICKUP_QUEUE_WEIGHT_ONE;
             }
-            sourceColor = g_aabPickupQueuePaletteColors[0];
             for (color = 0; color < PICKUP_QUEUE_PALETTE_COLORS; color++) {
+                sourceColor = g_aabPickupQueuePaletteColors[color];
                 red = (InterpolateIntegersFixed12(
-                           PICKUP_QUEUE_COLOR_MAX, *sourceColor++, colorWeight) /
+                           PICKUP_QUEUE_COLOR_MAX, sourceColor[0], colorWeight) /
                        PICKUP_QUEUE_COMPONENT_STEP) &
                       PICKUP_QUEUE_COMPONENT_MASK;
                 green = (InterpolateIntegersFixed12(
-                             PICKUP_QUEUE_COLOR_MAX, *sourceColor++, colorWeight) /
+                             PICKUP_QUEUE_COLOR_MAX, sourceColor[1], colorWeight) /
                          PICKUP_QUEUE_COMPONENT_STEP) &
                         PICKUP_QUEUE_COMPONENT_MASK;
-                blue = InterpolateIntegersFixed12(
-                           PICKUP_QUEUE_COLOR_MAX, *sourceColor++, colorWeight) /
-                       PICKUP_QUEUE_COMPONENT_STEP;
-                sourceColor++;
-                packedColor = GPACK_RGBA5551(red * PICKUP_QUEUE_COMPONENT_STEP,
-                                             green * PICKUP_QUEUE_COMPONENT_STEP,
-                                             blue * PICKUP_QUEUE_COMPONENT_STEP,
-                                             1);
+                blue = (InterpolateIntegersFixed12(
+                            PICKUP_QUEUE_COLOR_MAX, sourceColor[2], colorWeight) /
+                        PICKUP_QUEUE_COMPONENT_STEP) &
+                       PICKUP_QUEUE_COMPONENT_MASK;
+                packedColor = (red << PICKUP_QUEUE_RED_SHIFT) |
+                              (green << PICKUP_QUEUE_GREEN_SHIFT) |
+                              (blue << PICKUP_QUEUE_BLUE_SHIFT) | PICKUP_QUEUE_OPAQUE_BIT;
                 g_aawPickupQueuePaletteBuffers[g_nHudViewportIndex][g_nViewportMatrixBank][color] =
                     packedColor;
             }
@@ -86,7 +85,7 @@ void DrawRacerPickupQueue(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
                 g_aawPickupQueuePaletteBuffers[g_nHudViewportIndex][g_nViewportMatrixBank]);
             DrawCi8TextureOrientedQuad(
                 &g_pRaceHudTextures[PICKUP_QUEUE_ICON_TEXTURE],
-                position + PICKUP_QUEUE_ICON_CENTER,
+                x + index * PICKUP_QUEUE_ICON_SPACING + PICKUP_QUEUE_ICON_CENTER,
                 y + PICKUP_QUEUE_ICON_CENTER,
                 (f32)(racer->boostTimers[index] * PICKUP_QUEUE_ANGLE_PER_TICK),
                 0,
@@ -95,7 +94,7 @@ void DrawRacerPickupQueue(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
                 PICKUP_QUEUE_NO_TARGET);
             DrawCi8TextureOrientedQuad(
                 &g_pRaceHudTextures[PICKUP_QUEUE_FRAME_TEXTURE + frame],
-                position + PICKUP_QUEUE_ICON_CENTER,
+                x + index * PICKUP_QUEUE_ICON_SPACING + PICKUP_QUEUE_ICON_CENTER,
                 y + PICKUP_QUEUE_ICON_CENTER,
                 (f32)(racer->boostTimers[index] * PICKUP_QUEUE_ANGLE_PER_TICK),
                 0,
@@ -103,6 +102,5 @@ void DrawRacerPickupQueue(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
                 PICKUP_QUEUE_NO_TARGET,
                 PICKUP_QUEUE_NO_TARGET);
         }
-        position += PICKUP_QUEUE_ICON_SPACING;
     }
 }
