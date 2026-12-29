@@ -1,20 +1,49 @@
-#include "textentryupdate.h"
+#include "n64/textentryupdate.h"
+
+static __inline__ MenuControllerInput *SelectedTextEntryInput(MenuControllerInput *input) {
+    return input + g_nFrontendActiveControllerPort;
+}
+
+static __inline__ u16 CycleTextEntryCharacterVariant(u16 value, u32 forward) {
+    const u16 *group;
+    const u16 *character;
+
+    for (group = g_awTextEntryCharacterVariants; *group; group = character + 1) {
+        for (character = group; *character; character++) {
+            if (*character == value) {
+                if (forward) {
+                    character++;
+                    if (!*character) {
+                        character = group;
+                    }
+                } else {
+                    character--;
+                    if (character < group) {
+                        do {
+                            character++;
+                        } while (character[1]);
+                    }
+                }
+                return *character;
+            }
+        }
+    }
+    return value;
+}
 
 void UpdateTextEntryDialog(MenuControllerInput *input, s32 active) {
     s32 update = 0;
     s32 i;
-    const u16 *group;
-    const u16 *character;
     u32 forward;
-    u8 value;
+    MenuControllerInput *selectedInput;
+    MenuControllerInput *consumedInput;
+    MenuControllerInput *directionInput;
 
     switch (g_nTextEntryDialogState) {
     case TEXT_ENTRY_OPENING:
-        if (g_nTextEntryFullScreenLayout) {
-            g_dTextEntryOpenAmount += TEXT_ENTRY_OPEN_FULL_SCREEN_STEP;
-        } else {
-            g_dTextEntryOpenAmount += TEXT_ENTRY_OPEN_WINDOW_STEP;
-        }
+        g_dTextEntryOpenAmount = g_nTextEntryFullScreenLayout ?
+                                     g_dTextEntryOpenAmount + TEXT_ENTRY_OPEN_FULL_SCREEN_STEP :
+                                     g_dTextEntryOpenAmount + TEXT_ENTRY_OPEN_WINDOW_STEP;
         if (g_dTextEntryOpenAmount >= TEXT_ENTRY_OPEN_AMOUNT) {
             g_dTextEntryOpenAmount = TEXT_ENTRY_OPEN_AMOUNT;
             g_nTextEntryDialogState = TEXT_ENTRY_EDITING;
@@ -24,7 +53,7 @@ void UpdateTextEntryDialog(MenuControllerInput *input, s32 active) {
         if (!active) {
             break;
         }
-        if (input[g_nFrontendActiveControllerPort].pressedButtons & CONT_START) {
+        if (SelectedTextEntryInput(input)->pressedButtons & CONT_START) {
             if (!g_nTextEntryFullScreenLayout && ToggleCheatFromEnteredText()) {
                 g_nTextEntryDialogState = TEXT_ENTRY_CLOSING;
                 if (g_pTextEntryCompletionCallback) {
@@ -48,7 +77,7 @@ void UpdateTextEntryDialog(MenuControllerInput *input, s32 active) {
                 }
             }
         }
-        if (input[g_nFrontendActiveControllerPort].pressedButtons & CONT_G) {
+        if (SelectedTextEntryInput(input)->pressedButtons & CONT_G) {
             QueueSoundEffectWithControls(SOUND_EFFECT_MENU_ACCEPT,
                                          1.0f,
                                          TEXT_ENTRY_SOUND_VOLUME,
@@ -59,7 +88,7 @@ void UpdateTextEntryDialog(MenuControllerInput *input, s32 active) {
                 g_pTextEntryCompletionCallback(0, g_pTextEntryCompletionContext);
             }
         }
-        if (input[g_nFrontendActiveControllerPort].repeatedButtons & CONT_L) {
+        if (SelectedTextEntryInput(input)->repeatedButtons & CONT_L) {
             QueueSoundEffectWithControls(SOUND_EFFECT_MENU_ACCEPT,
                                          1.0f,
                                          TEXT_ENTRY_SOUND_VOLUME,
@@ -70,7 +99,7 @@ void UpdateTextEntryDialog(MenuControllerInput *input, s32 active) {
             }
             RefreshTextEntryCharacterKeys();
         }
-        if (input[g_nFrontendActiveControllerPort].repeatedButtons & CONT_R) {
+        if (SelectedTextEntryInput(input)->repeatedButtons & CONT_R) {
             QueueSoundEffectWithControls(SOUND_EFFECT_MENU_ACCEPT,
                                          1.0f,
                                          TEXT_ENTRY_SOUND_VOLUME,
@@ -81,8 +110,7 @@ void UpdateTextEntryDialog(MenuControllerInput *input, s32 active) {
             }
             RefreshTextEntryCharacterKeys();
         }
-        if ((input[g_nFrontendActiveControllerPort].repeatedButtons & CONT_B) &&
-            TEXT_ENTRY_CURSOR) {
+        if ((SelectedTextEntryInput(input)->repeatedButtons & CONT_B) && TEXT_ENTRY_CURSOR) {
             QueueSoundEffectWithControls(SOUND_EFFECT_MENU_ACCEPT,
                                          1.0f,
                                          TEXT_ENTRY_SOUND_VOLUME,
@@ -94,8 +122,8 @@ void UpdateTextEntryDialog(MenuControllerInput *input, s32 active) {
             g_nTextEntryLength--;
             TEXT_ENTRY_CURSOR--;
         }
-        if ((input[g_nFrontendActiveControllerPort].repeatedButtons & CONT_E) ||
-            (input[g_nFrontendActiveControllerPort].repeatedButtons & CONT_D)) {
+        if (((selectedInput = input + g_nFrontendActiveControllerPort)->repeatedButtons & CONT_E) ||
+            (selectedInput->repeatedButtons & CONT_D)) {
             i = TEXT_ENTRY_CURSOR;
             i -= i >= g_nTextEntryLength;
             if (i >= 0) {
@@ -104,36 +132,14 @@ void UpdateTextEntryDialog(MenuControllerInput *input, s32 active) {
                                              TEXT_ENTRY_SOUND_VOLUME,
                                              TEXT_ENTRY_SOUND_PAN_CENTER,
                                              0);
-                forward = input[g_nFrontendActiveControllerPort].repeatedButtons & CONT_E;
-                value = g_szTextEntryBuffer[i];
-                for (group = g_awTextEntryCharacterVariants; *group; group = character + 1) {
-                    for (character = group; *character; character++) {
-                        if (*character == value) {
-                            if (forward) {
-                                character++;
-                                if (!*character) {
-                                    character = group;
-                                }
-                            } else {
-                                character--;
-                                if (character < group) {
-                                    character++;
-                                    while (character[1]) {
-                                        character++;
-                                    }
-                                }
-                            }
-                            value = *character;
-                            goto substituted;
-                        }
-                    }
-                }
-            substituted:
-                g_szTextEntryBuffer[i] = value;
+                forward =
+                    (directionInput = input + g_nFrontendActiveControllerPort)->repeatedButtons &
+                    CONT_E;
+                g_szTextEntryBuffer[i] =
+                    CycleTextEntryCharacterVariant(g_szTextEntryBuffer[i], forward);
             }
         }
-        if ((input[g_nFrontendActiveControllerPort].repeatedButtons & CONT_C) &&
-            TEXT_ENTRY_CURSOR) {
+        if ((SelectedTextEntryInput(input)->repeatedButtons & CONT_C) && TEXT_ENTRY_CURSOR) {
             QueueSoundEffectWithControls(SOUND_EFFECT_MENU_NAVIGATE,
                                          1.0f,
                                          TEXT_ENTRY_SOUND_VOLUME,
@@ -141,7 +147,7 @@ void UpdateTextEntryDialog(MenuControllerInput *input, s32 active) {
                                          0);
             TEXT_ENTRY_CURSOR--;
         }
-        if ((input[g_nFrontendActiveControllerPort].repeatedButtons & CONT_F) &&
+        if ((SelectedTextEntryInput(input)->repeatedButtons & CONT_F) &&
             (u32)TEXT_ENTRY_CURSOR < (u32)g_nTextEntryLength) {
             QueueSoundEffectWithControls(SOUND_EFFECT_MENU_NAVIGATE,
                                          1.0f,
@@ -150,8 +156,9 @@ void UpdateTextEntryDialog(MenuControllerInput *input, s32 active) {
                                          0);
             TEXT_ENTRY_CURSOR++;
         }
-        input[g_nFrontendActiveControllerPort].pressedButtons &= ~TEXT_ENTRY_CONSUMED_BUTTONS;
-        input[g_nFrontendActiveControllerPort].repeatedButtons &= ~TEXT_ENTRY_CONSUMED_BUTTONS;
+        consumedInput = SelectedTextEntryInput(input);
+        consumedInput->pressedButtons &= ~TEXT_ENTRY_CONSUMED_BUTTONS;
+        consumedInput->repeatedButtons &= ~TEXT_ENTRY_CONSUMED_BUTTONS;
         update = 1;
         break;
     case TEXT_ENTRY_CLOSING:

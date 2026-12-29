@@ -198,11 +198,6 @@
     "function": "QuerySweptTrackCollision",
     "rodata_address": "0x8009bf18"
   },
-  "src/n64/drafts/textentryupdate.c": {
-    "address": "0x800db480",
-    "function": "UpdateTextEntryDialog",
-    "rodata_address": "0x8009e0e8"
-  },
   "src/n64/drafts/textracehud.c": {
     "address": "0x800c1c14",
     "function": "DrawTextRaceHudAndOverlays",

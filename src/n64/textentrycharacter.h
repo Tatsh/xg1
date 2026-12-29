@@ -1,10 +1,10 @@
 #ifndef XG1_N64_TEXTENTRYCHARACTER_H
 #define XG1_N64_TEXTENTRYCHARACTER_H
 
-#include "n64/drafts/textentryupdate.h"
 #include "n64/font.h"
 #include "n64/graphicsmemory.h"
 #include "n64/menuquad.h"
+#include "n64/textentryupdate.h"
 
 /** Character-key callback events, layout dimensions, and input result. */
 enum {

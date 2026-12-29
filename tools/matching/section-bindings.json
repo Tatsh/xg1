@@ -827,6 +827,12 @@
       "size": 68
     }
   },
+  "src/n64/textentryupdate.c": {
+    ".rdata": {
+      "address": "0x8009e0e8",
+      "size": 48
+    }
+  },
   "src/n64/textentrywidget.c": {
     ".rdata": {
       "address": "0x8009e180",

@@ -1,6 +1,6 @@
 #include "n64/cheatlabel.h"
-#include "n64/drafts/textentryupdate.h"
 #include "n64/resultsmodel.h"
+#include "n64/textentryupdate.h"
 
 #define XG1_STRING_COMPARE_DEFINITION extern __inline__
 #include "common/stringcompare.c"

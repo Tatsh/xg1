@@ -2656,6 +2656,9 @@
   "src/n64/textentryrender.c": {
     "RenderTextEntryDialog": "0x800dbb88"
   },
+  "src/n64/textentryupdate.c": {
+    "UpdateTextEntryDialog": "0x800db480"
+  },
   "src/n64/textentrywidget.c": {
     "HandleTextEntryFieldWidget": "0x800dc724"
   },

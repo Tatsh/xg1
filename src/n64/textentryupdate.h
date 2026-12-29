@@ -1,14 +1,18 @@
-#ifndef XG1_TEXTENTRYUPDATE_DRAFT_H
-#define XG1_TEXTENTRYUPDATE_DRAFT_H
+#ifndef XG1_N64_TEXTENTRYUPDATE_H
+#define XG1_N64_TEXTENTRYUPDATE_H
 
 #include "io.h"
 #include "sound.h"
 #include "textentry.h"
 
+/** Dialog phases; the update dispatch compares the stored word as an unsigned enumeration. */
+typedef enum {
+    TEXT_ENTRY_OPENING = 0, /*!< The dialog opens until the open amount reaches one. */
+    TEXT_ENTRY_EDITING = 1, /*!< Controller input edits the text and selects keys. */
+    TEXT_ENTRY_CLOSING = 2  /*!< The dialog closes until the open amount falls to zero. */
+} TextEntryDialogState;
+
 enum {
-    TEXT_ENTRY_OPENING = 0,
-    TEXT_ENTRY_EDITING = 1,
-    TEXT_ENTRY_CLOSING = 2,
     TEXT_ENTRY_FIELD_INDEX = TEXT_ENTRY_CHARACTER_KEYS_PER_PAGE,
     TEXT_ENTRY_BUFFER_CAPACITY = 64,
     TEXT_ENTRY_CHARACTER_VARIANTS = 90,
@@ -34,7 +38,7 @@ extern TextEntryCompletionCallback g_pTextEntryCompletionCallback;
 /** @ghidraAddress USA: 0x8017a994 */
 extern void *g_pTextEntryCompletionContext;
 /** @ghidraAddress USA: 0x8017a99c */
-extern s32 g_nTextEntryDialogState;
+extern TextEntryDialogState g_nTextEntryDialogState;
 /** @ghidraAddress USA: 0x8017a9a8 */
 extern f64 g_dTextEntryOpenAmount;
 /** @ghidraAddress USA: 0x8017a9bc */
@@ -54,7 +58,14 @@ extern const u16 g_awTextEntryCharacterVariants[TEXT_ENTRY_CHARACTER_VARIANTS];
 s32 ToggleCheatFromEnteredText(void);
 
 /**
- * @stub
+ * Advance the text entry dialog by one frame.
+ * Opening and closing phases step the open amount. While editing and active, the selected
+ * controller commits, cancels, or toggles a cheat, changes the key page, deletes, cycles the
+ * character variant at the cursor, and moves the cursor. Handled buttons are then cleared from
+ * the controller input. The dialog opacity follows the open amount, and the keyboard entries
+ * receive input only while editing.
+ * @param input Frontend controller input, indexed by the active controller port.
+ * @param active Nonzero when the dialog accepts editing input this frame.
  * @ghidraAddress USA: 0x800db480
  */
 void UpdateTextEntryDialog(MenuControllerInput *input, s32 active);
