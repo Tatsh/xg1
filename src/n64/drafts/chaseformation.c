@@ -12,14 +12,14 @@ static __inline__ s32 NextChasePathNode(const TrackPathNodeCandidate *nodes, s32
                index + 1;
 }
 
-/* @stub Exact instruction matching and control storage remain unfinished. */
 void UpdateSixRacerChaseFormation(SixRacerChaseFormationState *state) {
     f32 delta[3];
     f32 up[3];
+    f32 unusedVector[3];
     TrackPathNodeCandidate *nodes;
-    TrackPathProbeCandidate *leaderPath;
+    TrackPathProbeCandidate *path;
+    RacerPhysicsStateCandidate *leader;
     RacerPhysicsStateCandidate *racer;
-    s32 targetProgress;
     s32 activeSample;
     s32 currentNode;
     s32 nextNode;
@@ -28,52 +28,63 @@ void UpdateSixRacerChaseFormation(SixRacerChaseFormationState *state) {
     s32 wrap;
     s32 foundBranch;
     s32 i;
+    s32 member;
+    s32 otherSample;
     s32 nextProgress;
+    s32 currentProgress;
     f32 gap;
     f32 sideOffset;
 
     if (g_nRacerMovementMode) {
-        racer = state->leader;
+        leader = state->leader;
         nodes = g_pLevelRuntime->dataRoot->pathNodes;
-        targetProgress = (u16)state->path.progress;
-        activeSample = racer->trackProbe.path.activeSample;
-        leaderPath = &racer->trackProbe.path;
-        if (targetProgress < (u16)leaderPath->progress) {
-            targetProgress += CHASE_PROGRESS_PERIOD;
+        i = (u16)state->path.progress;
+        path = &leader->trackProbe.path;
+        activeSample = leader->trackProbe.path.activeSample;
+        if (i < (u16)path->progress) {
+            i += CHASE_PROGRESS_PERIOD;
         }
         wrap = 0;
         branch = (s16)state->path.branchAttributes[state->path.activeSample];
-        currentNode = leaderPath->nodeIndices[activeSample];
-        targetProgress += CHASE_LOOKAHEAD_PROGRESS;
+        currentNode = path->nodeIndices[activeSample];
+        i += CHASE_LOOKAHEAD_PROGRESS;
         nextNode = NextChasePathNode(nodes, currentNode);
         followingNode = NextChasePathNode(nodes, nextNode);
         foundBranch = 0;
         do {
             if (nodes[nextNode].branchLink == PATH_LINK_END) {
                 nextNode = nodes[currentNode].branchLink;
-                nextNode = NextChasePathNode(nodes, nextNode);
+                if (nodes[nextNode].branchLink == PATH_LINK_END) {
+                    nextNode = -1;
+                } else if (nodes[nextNode + 1].branchLink == PATH_LINK_END) {
+                    nextNode++;
+                } else if (nodes[nextNode + 1].branchLink & PATH_LINK_END) {
+                    nextNode = nodes[nextNode + 1].branchLink & PATH_LINK_INDEX_MASK;
+                } else {
+                    nextNode++;
+                }
                 followingNode = NextChasePathNode(nodes, nextNode);
             }
             currentNode = nextNode;
             nextNode = followingNode;
             followingNode = NextChasePathNode(nodes, nextNode);
-            if ((nodes[nextNode].branchAttributes >> CHASE_BRANCH_SHIFT) == branch) {
+            if (branch == (nodes[nextNode].branchAttributes >> CHASE_BRANCH_SHIFT)) {
                 foundBranch = 1;
                 break;
             }
             if (nodes[currentNode].branchLink != currentNode &&
-                (nodes[nodes[currentNode].branchLink].branchAttributes >> CHASE_BRANCH_SHIFT) ==
-                    branch) {
+                branch ==
+                    (nodes[nodes[currentNode].branchLink].branchAttributes >> CHASE_BRANCH_SHIFT)) {
                 foundBranch = 1;
                 break;
             }
             if (!nodes[currentNode].progress) {
                 wrap = CHASE_PROGRESS_PERIOD;
             }
-        } while (nodes[currentNode].progress + wrap < targetProgress);
+        } while (nodes[currentNode].progress + wrap < i);
         if (!foundBranch) {
-            for (i = 0; i < state->memberCount; i++) {
-                OffsetRacerAwayFromTrackSurface(state->members[i].racer);
+            for (member = 0; member < state->memberCount; member++) {
+                OffsetRacerAwayFromTrackSurface(state->members[member].racer);
             }
         }
         for (i = 0; i < state->memberCount; i++) {
@@ -88,30 +99,32 @@ void UpdateSixRacerChaseFormation(SixRacerChaseFormationState *state) {
                 g_adRacerPhysicsStates[0].score += CHASE_COMPLETION_SCORE;
             }
         }
-        racer = state->leader;
+        leader = state->leader;
         activeSample = state->path.activeSample;
+        path = &state->path;
         if ((s16)state->path.branchAttributes[activeSample] !=
-            (s16)racer->trackProbe.path.branchAttributes[racer->trackProbe.path.activeSample]) {
-            i = activeSample ^ 1;
-            if (state->path.nodeIndices[i] != -1 &&
-                (s16)state->path.branchAttributes[i] ==
-                    (s16)racer->trackProbe.path
-                        .branchAttributes[racer->trackProbe.path.activeSample ^ 1]) {
-                activeSample = i;
+            (s16)leader->trackProbe.path.branchAttributes[leader->trackProbe.path.activeSample]) {
+            otherSample = activeSample ^ 1;
+            if (state->path.nodeIndices[otherSample] != -1 &&
+                (s16)state->path.branchAttributes[otherSample] ==
+                    (s16)leader->trackProbe.path
+                        .branchAttributes[leader->trackProbe.path.activeSample ^ 1]) {
+                activeSample = otherSample;
             }
         }
-        gap = state->path.progress - racer->trackProbe.path.progress;
-        currentNode = state->path.nodeIndices[activeSample];
+        gap = path->progress - leader->trackProbe.path.progress;
+        currentNode = path->nodeIndices[activeSample];
         nextNode = NextChasePathNode(nodes, currentNode);
         nextProgress = nodes[nextNode].progress;
+        currentProgress = nodes[currentNode].progress;
         if (!nextProgress) {
             nextProgress = CHASE_PROGRESS_PERIOD;
         }
         delta[0] = nodes[nextNode].position[0] - nodes[currentNode].position[0];
         delta[1] = nodes[nextNode].position[1] - nodes[currentNode].position[1];
         delta[2] = nodes[nextNode].position[2] - nodes[currentNode].position[2];
-        gap = gap / (nextProgress - nodes[currentNode].progress) *
-              __builtin_sqrtf(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
+        gap /= nextProgress - currentProgress;
+        gap *= __builtin_sqrtf(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
         state->speed *= CHASE_SPEED_MEMORY;
         state->speed += (state->targetGap - gap) * CHASE_GAP_RESPONSE;
         switch (state->phase) {
@@ -145,22 +158,22 @@ void UpdateSixRacerChaseFormation(SixRacerChaseFormationState *state) {
                               CHASE_CAMERA_DISTANCE_SCALE) {
                     state->speed = CHASE_DETACH_SPEED;
                 } else {
-                    for (i = 0; i < state->memberCount; i++) {
-                        OffsetRacerAwayFromTrackSurface(state->members[i].racer);
+                    for (member = 0; member < state->memberCount; member++) {
+                        OffsetRacerAwayFromTrackSurface(state->members[member].racer);
                     }
                 }
             }
             break;
         }
-        delta[0] = state->path.samplePositions[activeSample][0] +
-                   state->path.sampleDirections[activeSample][0] * state->speed;
-        delta[1] = state->path.samplePositions[activeSample][1] +
-                   state->path.sampleDirections[activeSample][1] * state->speed;
-        delta[2] = state->path.samplePositions[activeSample][2] +
-                   state->path.sampleDirections[activeSample][2] * state->speed;
-        ResolveTrackPathProbeBranches(&state->path, delta, up);
-        activeSample = state->path.activeSample;
-        state->currentBranch = (s16)state->path.branchAttributes[activeSample];
+        delta[0] = path->samplePositions[activeSample][0] +
+                   path->sampleDirections[activeSample][0] * state->speed;
+        delta[1] = path->samplePositions[activeSample][1] +
+                   path->sampleDirections[activeSample][1] * state->speed;
+        delta[2] = path->samplePositions[activeSample][2] +
+                   path->sampleDirections[activeSample][2] * state->speed;
+        ResolveTrackPathProbeBranches(path, delta, up);
+        activeSample = path->activeSample;
+        state->currentBranch = (s16)path->branchAttributes[activeSample];
         for (i = 0; i < state->memberCount; i++) {
             racer = state->members[i].racer;
             state->members[i].lateralOffset =
@@ -169,18 +182,19 @@ void UpdateSixRacerChaseFormation(SixRacerChaseFormationState *state) {
             state->members[i].longitudinalOscillation =
                 sinf(state->members[i].longitudinalPhase) * state->members[i].longitudinalAmplitude;
             state->members[i].longitudinalPhase += state->members[i].longitudinalPhaseStep;
-            currentNode = state->path.nodeIndices[activeSample];
-            gap = state->path.progress - racer->trackProbe.path.progress;
+            currentNode = path->nodeIndices[activeSample];
+            gap = path->progress - racer->trackProbe.path.progress;
             nextNode = NextChasePathNode(nodes, currentNode);
             nextProgress = nodes[nextNode].progress;
+            currentProgress = nodes[currentNode].progress;
             if (!nextProgress) {
                 nextProgress = CHASE_PROGRESS_PERIOD;
             }
             delta[0] = nodes[nextNode].position[0] - nodes[currentNode].position[0];
             delta[1] = nodes[nextNode].position[1] - nodes[currentNode].position[1];
             delta[2] = nodes[nextNode].position[2] - nodes[currentNode].position[2];
-            gap = gap / (nextProgress - nodes[currentNode].progress) *
-                  __builtin_sqrtf(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
+            gap /= nextProgress - currentProgress;
+            gap *= __builtin_sqrtf(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
             racer->chaseLongitudinalCorrection = (state->members[i].longitudinalOscillation +
                                                   state->members[i].longitudinalOffset + gap) *
                                                  CHASE_LONGITUDINAL_RESPONSE;
