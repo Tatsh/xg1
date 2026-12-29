@@ -279,3 +279,15 @@ g_abRspGraphicsTexture:
     j          RspGraphicsDispatch
     sh         $2, GEOMETRY_MODE + 2($29)
     .size g_abRspGraphicsTexture, . - g_abRspGraphicsTexture
+
+/* RDPHALF_2 reloads the first word from the slot below the task state. */
+    .equ RspGraphicsNextCommand, 0x040010ac
+    .equ RDP_HALF_WORD, -4
+    .section .rspgraphics.rdp_half_one, "a"
+    .balign 4
+    .globl g_abRspGraphicsRdpHalfOne
+    .type g_abRspGraphicsRdpHalfOne, @object
+g_abRspGraphicsRdpHalfOne:
+    j          RspGraphicsNextCommand
+    sw         $24, RDP_HALF_WORD($29)
+    .size g_abRspGraphicsRdpHalfOne, . - g_abRspGraphicsRdpHalfOne
