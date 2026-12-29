@@ -332,3 +332,17 @@ g_abRspGraphicsRdpCommand:
     j          RspGraphicsNextCommand
     andi       $2, $2, 0x1fe
     .size g_abRspGraphicsRdpCommand, . - g_abRspGraphicsRdpCommand
+
+/* The jump delay slot replaces the handler address with the upper nine command bits. */
+    .equ COMMAND_HANDLER, 0xbc
+    .section .rspgraphics.command_dma, "a"
+    .balign 4
+    .globl g_abRspGraphicsQueueCommandDma
+    .type g_abRspGraphicsQueueCommandDma, @object
+g_abRspGraphicsQueueCommandDma:
+    jal        RspGraphicsReadDma
+    add        $20, $zero, $22
+    lh         $2, COMMAND_HANDLER($1)
+    jr         $2
+    srl        $2, $25, 23
+    .size g_abRspGraphicsQueueCommandDma, . - g_abRspGraphicsQueueCommandDma
