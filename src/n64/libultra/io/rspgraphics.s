@@ -220,7 +220,7 @@ g_abRspGraphicsMoveWord:
 
 /* The command payload selects which geometry flags to enable. */
     .equ GEOMETRY_MODE, 4
-    .section .rspgraphics.set_geometry_mode, "a"
+    .section .rspgraphics.geometry_mode, "a"
     .balign 4
     .globl g_abRspGraphicsSetGeometryMode
     .type g_abRspGraphicsSetGeometryMode, @object
@@ -230,3 +230,14 @@ g_abRspGraphicsSetGeometryMode:
     j          RspGraphicsDispatch
     sw         $2, GEOMETRY_MODE($29)
     .size g_abRspGraphicsSetGeometryMode, . - g_abRspGraphicsSetGeometryMode
+
+/* The command payload selects which geometry flags to disable. */
+    .globl g_abRspGraphicsClearGeometryMode
+    .type g_abRspGraphicsClearGeometryMode, @object
+g_abRspGraphicsClearGeometryMode:
+    lw         $2, GEOMETRY_MODE($29)
+    nor        $3, $24, $zero
+    and        $2, $2, $3
+    j          RspGraphicsDispatch
+    sw         $2, GEOMETRY_MODE($29)
+    .size g_abRspGraphicsClearGeometryMode, . - g_abRspGraphicsClearGeometryMode
