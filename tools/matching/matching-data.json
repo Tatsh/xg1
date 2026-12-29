@@ -68,6 +68,10 @@
     }
   },
   "src/n64/libultra/io/rspgraphics.s": {
+    "g_abRspGraphicsDma": {
+      "address": "0x800779c0",
+      "size": 40
+    },
     "g_abRspGraphicsLoadDisplayList": {
       "address": "0x80077948",
       "size": 36

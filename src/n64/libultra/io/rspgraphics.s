@@ -47,8 +47,6 @@ g_abRspGraphicsLoadOverlay:
 /* $19 supplies the segmented address and receives the RDRAM address.
  * $11 masks off the segment byte. Each DMEM table entry spans four bytes.
  */
-    .section .rspgraphics.segment, "a"
-    .balign 4
     .globl g_abRspGraphicsResolveSegmentAddress
     .type g_abRspGraphicsResolveSegmentAddress, @object
 g_abRspGraphicsResolveSegmentAddress:
@@ -69,5 +67,31 @@ g_abRspGraphicsWaitForDma:
     bnez       $11, g_abRspGraphicsWaitForDma
     nop
     jr         $ra
+RspGraphicsReadDmaEntry:
     add        $17, $zero, $zero
     .size g_abRspGraphicsWaitForDma, . - g_abRspGraphicsWaitForDma
+
+    .equ DMA_READ_OFFSET, RspGraphicsReadDma - RspGraphicsWaitForDma
+    .if DMA_READ_OFFSET - (RspGraphicsReadDmaEntry - g_abRspGraphicsWaitForDma)
+    .error "The graphics DMA read entry moved in IMEM."
+    .endif
+
+/* Reads start in the delay slot above. Writers enter at the queue check
+ * with $17 positive. Each return delay slot starts the transfer by writing
+ * the length to SP_RD_LEN or SP_WR_LEN.
+ */
+    .globl g_abRspGraphicsDma
+    .type g_abRspGraphicsDma, @object
+g_abRspGraphicsDma:
+    mfc0       $11, $5
+    bnez       $11, g_abRspGraphicsDma
+    nop
+    mtc0       $20, $0
+    bgtz       $17, .L_write
+    mtc0       $19, $1
+    jr         $ra
+    mtc0       $18, $2
+.L_write:
+    jr         $ra
+    mtc0       $18, $3
+    .size g_abRspGraphicsDma, . - g_abRspGraphicsDma
