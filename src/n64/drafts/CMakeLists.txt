@@ -87,7 +87,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   racerreset.c
   raceviewport.c
   raceprogressstrip.c
-  racerimpactrender.c
   raceworker.c
   resultscell.c
   scaledglyph.c

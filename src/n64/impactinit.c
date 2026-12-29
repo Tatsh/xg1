@@ -1,7 +1,7 @@
 #include "n64/impactinit.h"
 
-#include "n64/drafts/racerimpactrender.h"
 #include "n64/presentation.h"
+#include "n64/racerimpactrender.h"
 #include "n64/sceneallocation.h"
 
 s32 CreateRacerImpactEffect(RacerPhysicsStateCandidate *racer) {

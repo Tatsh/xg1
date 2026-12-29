@@ -672,6 +672,7 @@ xg1_add_sn64_sources(xg1_n64
   fontbatchqueue.c
   racerlabels.c
   racerimpactframe.c
+  racerimpactrender.c
   tripwire.c
   tripwirecreate.c
   tripwirerender.c

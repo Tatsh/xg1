@@ -545,6 +545,12 @@
       "size": 8
     }
   },
+  "src/n64/racerimpactrender.c": {
+    ".rdata": {
+      "address": "0x8009c2c0",
+      "size": 8
+    }
+  },
   "src/n64/racerlabels.c": {
     ".rdata": {
       "address": "0x8004c3b0",

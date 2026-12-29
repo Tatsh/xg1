@@ -10,14 +10,46 @@ void RenderRacerImpactAndAreaField(RacerCameraState *camera,
     RacerPhysicsStateCandidate *racer;
     u8 *color;
     u8 red;
+    /* Empty constraints preserve SN64 load order and the reflection origin in F2. */
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+    register u8 green __asm__("$6");
+#else
     u8 green;
+#endif
     u8 blue;
+    s32 colorOffset;
 
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+    register RacerImpactEffectCandidate *argument __asm__("$5") = effect;
+    Gfx *cursor = g_pAlternateDisplayListCursor;
+    __asm__("" : "=r"(argument) : "0"(argument), "r"(cursor));
+    effect = argument;
+#else
+    Gfx *cursor = g_pAlternateDisplayListCursor;
+#endif
     racer = effect->racer;
-    effect->renderable.displayListStart = g_pAlternateDisplayListCursor;
-    if (effect->phase != RACER_IMPACT_IDLE) {
-        if (effect->lastRenderFrame != g_dwRaceHudRenderFrameCounter) {
-            effect->lastRenderFrame = g_dwRaceHudRenderFrameCounter;
+    effect->renderable.displayListStart = cursor;
+    if (effect->phase == RACER_IMPACT_IDLE) {
+        gSPEndDisplayList(g_pAlternateDisplayListCursor++);
+        return;
+    }
+
+    {
+        s32 previous = effect->lastRenderFrame;
+        u32 frame;
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+        __asm__("" : : "r"(previous) : "memory");
+#endif
+        frame = g_dwRaceHudRenderFrameCounter;
+        if (previous != frame) {
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+            register f64 origin __asm__("$f2") = 0.0;
+            __asm__("" : "=r"(frame) : "0"(frame), "f"(origin) : "memory");
+#endif
+            effect->lastRenderFrame = frame;
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+            __asm__("" : : "r"(frame) : "memory");
+#endif
             if (effect->facingDirection.values[0] == effect->upVector.values[0] &&
                 effect->facingDirection.values[1] == effect->upVector.values[1] &&
                 effect->facingDirection.values[2] == effect->upVector.values[2]) {
@@ -88,8 +120,12 @@ void RenderRacerImpactAndAreaField(RacerCameraState *camera,
                                        RACER_IMPACT_TEXTURE_MASK,
                                        0,
                                        0);
-                color = g_aabRacerImpactHealthColors[(s32)racer->health];
+                colorOffset = (s32)racer->health * sizeof(g_aabRacerImpactHealthColors[0]);
+                color = (u8 *)g_aabRacerImpactHealthColors + colorOffset;
                 red = color[0];
+#if defined(__mips__) && !defined(XG1_LIBDRAGON_BUILD)
+                __asm__("" : "=r"(color) : "0"(color), "r"(red));
+#endif
                 green = color[1];
                 blue = color[2];
                 gDPSetTileSize(g_pAlternateDisplayListCursor++,

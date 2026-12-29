@@ -1,10 +1,10 @@
-#ifndef XG1_N64_DRAFTS_RACERIMPACTRENDER_H
-#define XG1_N64_DRAFTS_RACERIMPACTRENDER_H
+#ifndef XG1_N64_RACERIMPACTRENDER_H
+#define XG1_N64_RACERIMPACTRENDER_H
 
 #include "graphicsmemory.h"
 #include "matrix.h"
+#include "n64/drafts/racerimpact.h"
 #include "presentation.h"
-#include "racerimpact.h"
 
 /** Width and height, in texels, of the four-bit intensity impact texture. */
 #define RACER_IMPACT_TEXTURE_SIZE 32
