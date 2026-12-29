@@ -240,6 +240,7 @@ enddl
 endforeach
 endfunction
 endm
+endr
 energygauge
 enginecallback
 entrylo

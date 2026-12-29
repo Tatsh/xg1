@@ -230,3 +230,33 @@ g_abRspAudioSetVolume:
     j          RspAudioDispatch
     sh         $25, 26($24)
     .size g_abRspAudioSetVolume, . - g_abRspAudioSetVolume
+
+    .equ RspAudioInterleave, 0x0400138c
+    .equ LQV, (0x32 << 26) | (4 << 11)
+    .equ SSV, (0x3a << 26) | (1 << 11)
+    .globl g_abRspAudioInterleave
+    .type g_abRspAudioInterleave, @object
+g_abRspAudioInterleave:
+    lhu        $1, AUDIO_COUNT($24)
+    lhu        $4, AUDIO_OUTPUT($24)
+    beqz       $1, g_abRspAudioInterleave + (RspAudioDispatch - RspAudioInterleave)
+    andi       $3, $25, 0xffff
+    addi       $3, $3, AUDIO_SAMPLE_BASE
+    srl        $2, $25, 16
+    addi       $2, $2, AUDIO_SAMPLE_BASE
+.L_interleave:
+    .word      LQV | (2 << 21) | (1 << 16)
+    .word      LQV | (3 << 21) | (2 << 16)
+    /* Vector elements count bytes. SSV displacements count halfwords. */
+    .irp offset, 0, 2, 4, 6, 8, 10, 12, 14
+    .word      SSV | (4 << 21) | (1 << 16) | (\offset << 7) | \offset
+    .word      SSV | (4 << 21) | (2 << 16) | (\offset << 7) | (\offset + 1)
+    .endr
+    addi       $1, $1, -16
+    addi       $2, $2, 16
+    addi       $3, $3, 16
+    bgtz       $1, .L_interleave
+    addi       $4, $4, 32
+    j          RspAudioDispatch
+    nop
+    .size g_abRspAudioInterleave, . - g_abRspAudioInterleave

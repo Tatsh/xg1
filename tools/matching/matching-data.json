@@ -4,6 +4,10 @@
       "address": "0x80076b6c",
       "size": 56
     },
+    "g_abRspAudioInterleave": {
+      "address": "0x80076d1c",
+      "size": 128
+    },
     "g_abRspAudioLoadAdpcm": {
       "address": "0x80076c24",
       "size": 60
