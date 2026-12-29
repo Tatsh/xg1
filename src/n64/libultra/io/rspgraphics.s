@@ -95,3 +95,53 @@ g_abRspGraphicsDma:
     jr         $ra
     mtc0       $18, $3
     .size g_abRspGraphicsDma, . - g_abRspGraphicsDma
+
+    .equ OUTPUT_CURSOR, 0x18
+    .equ OUTPUT_START, 0x40
+    .equ OUTPUT_END, 0x44
+    .equ COMMAND_BUFFER, 0xce0
+    .equ DPC_DMA_BUSY, 0x400
+
+/* $23 points past the last buffered command. Wait until the display processor
+ * has consumed the destination range before the DMA write to RDRAM.
+ */
+    .globl g_abRspGraphicsFlushCommands
+    .type g_abRspGraphicsFlushCommands, @object
+g_abRspGraphicsFlushCommands:
+    add        $21, $zero, $ra
+    lw         $19, OUTPUT_CURSOR($29)
+    addi       $18, $23, -COMMAND_BUFFER
+    lw         $23, OUTPUT_END($29)
+    blez       $18, .L_return
+    add        $6, $19, $18
+    sub        $6, $23, $6
+    bgez       $6, .L_check_cursor
+.L_wait_wrap:
+    mfc0       $6, $11
+    andi       $6, $6, DPC_DMA_BUSY
+    bnez       $6, .L_wait_wrap
+.L_read_cursor:
+    mfc0       $23, $10
+    lw         $19, OUTPUT_START($29)
+    beq        $23, $19, .L_read_cursor
+    nop
+    mtc0       $19, $8
+.L_check_cursor:
+    mfc0       $23, $10
+    sub        $6, $19, $23
+    bgez       $6, .L_flush
+    add        $6, $19, $18
+    sub        $6, $6, $23
+    bgez       $6, .L_check_cursor
+    nop
+.L_flush:
+    add        $23, $19, $18
+    addi       $18, $18, -1
+    addi       $20, $zero, COMMAND_BUFFER
+    jal        RspGraphicsReadDma + 4
+    addi       $17, $zero, 1
+    sw         $23, OUTPUT_CURSOR($29)
+.L_return:
+    jr         $21
+    addi       $23, $zero, COMMAND_BUFFER
+    .size g_abRspGraphicsFlushCommands, . - g_abRspGraphicsFlushCommands
