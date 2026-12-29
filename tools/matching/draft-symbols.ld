@@ -10,7 +10,6 @@ PROVIDE(g_aabPickupQueuePaletteColors = 0x80109100);
 PROVIDE(g_aawPickupQueuePaletteBuffers = 0x801801d0);
 PROVIDE(g_dPickupQueueCountdownWeightScale = 0x8009c8d0);
 PROVIDE(osWritebackDCacheAll = 0x8007e4f0);
-PROVIDE(g_awSoundEffectSampleRates = 0x80095d86);
 PROVIDE(g_aflTrackCollisionDisplacement = 0x8017ed00);
 PROVIDE(g_sTrackCollisionContext = 0x8017ed10);
 PROVIDE(g_nTrackCollisionCulledWords = 0x80106ee4);

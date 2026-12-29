@@ -1,9 +1,8 @@
-#include "soundeffectupdate.h"
+#include "n64/soundeffectupdate.h"
 
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))
 #define MAX(a, b) ((a) <= (b) ? (b) : (a))
 
-/* @stub Exact instruction matching remains unfinished. */
 void UpdateSoundEffectSlots(void) {
     u8 changes[SOUND_EFFECT_SLOT_COUNT];
     SoundEffectSlot *slot;
@@ -14,10 +13,11 @@ void UpdateSoundEffectSlots(void) {
     s32 pan;
     s32 effectsMix;
     s32 priority;
-    s16 soundId;
-    u8 changed;
+    s32 soundId;
+
     s32 index;
-    s32 freeIndex;
+    /* The last pass reuses the free slot index for the change mask. */
+    s32 slotValue;
 
     for (index = 0; index < SOUND_EFFECT_SLOT_COUNT; index++) {
         changes[index] = g_nSoundEffectVolumeRefreshRequested ? SOUND_EFFECT_CHANGE_VOLUME : 0;
@@ -47,15 +47,20 @@ void UpdateSoundEffectSlots(void) {
             continue;
         }
         available = 0;
-        for (freeIndex = 0; freeIndex < SOUND_EFFECT_SLOT_COUNT; freeIndex++) {
-            if (g_adActiveSoundEffectSlots[freeIndex].state == SOUND_EFFECT_SLOT_FREE) {
-                available = &g_adActiveSoundEffectSlots[freeIndex];
+        for (slotValue = 0; slotValue < SOUND_EFFECT_SLOT_COUNT; slotValue++) {
+            if (g_adActiveSoundEffectSlots[slotValue].state == SOUND_EFFECT_SLOT_FREE) {
+                available = &g_adActiveSoundEffectSlots[slotValue];
                 break;
             }
         }
-        if (available &&
+        if (!available ||
             (soundId = alSndpAllocate(g_pSoundEffectsPlayer,
-                                      g_pSoundEffectInstrument->sounds[pending->sample])) >= 0) {
+                                      g_pSoundEffectInstrument->sounds[pending->sample])) < 0) {
+            if (pending->callback) {
+                pending->callback(
+                    SOUND_EFFECT_CALLBACK_RELEASE, pending, pending->userData1, pending->userData2);
+            }
+        } else {
             *available = *pending;
             available->state = SOUND_EFFECT_SLOT_PLAYING;
             available->soundId = soundId;
@@ -65,10 +70,7 @@ void UpdateSoundEffectSlots(void) {
                                     available->userData1,
                                     available->userData2);
             }
-            changes[freeIndex] = SOUND_EFFECT_CHANGE_ALL;
-        } else if (pending->callback) {
-            pending->callback(
-                SOUND_EFFECT_CALLBACK_RELEASE, pending, pending->userData1, pending->userData2);
+            changes[slotValue] = SOUND_EFFECT_CHANGE_ALL;
         }
         pending->state = SOUND_EFFECT_SLOT_FREE;
     }
@@ -92,7 +94,7 @@ void UpdateSoundEffectSlots(void) {
                 alSndpStop(g_pSoundEffectsPlayer);
                 slot->state = SOUND_EFFECT_SLOT_STOPPING;
             } else {
-                if (__builtin_fabs(pitch - slot->pitchMultiplier) >
+                if (__builtin_fabsf(pitch - slot->pitchMultiplier) >
                     SOUND_EFFECT_PITCH_CHANGE_THRESHOLD) {
                     changes[index] |= SOUND_EFFECT_CHANGE_PITCH;
                     if (pitch < slot->pitchMultiplier) {
@@ -107,10 +109,10 @@ void UpdateSoundEffectSlots(void) {
                     changes[index] |= SOUND_EFFECT_CHANGE_VOLUME;
                     if (volume < slot->volumeFixed16) {
                         slot->volumeFixed16 =
-                            volume + MIN(slot->volumeFixed16 - volume, SOUND_EFFECT_VOLUME_STEP);
+                            volume + MIN(SOUND_EFFECT_VOLUME_STEP, slot->volumeFixed16 - volume);
                     } else {
                         slot->volumeFixed16 =
-                            volume - MIN(volume - slot->volumeFixed16, SOUND_EFFECT_VOLUME_STEP);
+                            volume - MIN(SOUND_EFFECT_VOLUME_STEP, volume - slot->volumeFixed16);
                     }
                 }
                 if (pan != slot->pan) {
@@ -127,51 +129,50 @@ void UpdateSoundEffectSlots(void) {
     }
     for (index = 0; index < SOUND_EFFECT_SLOT_COUNT; index++) {
         slot = &g_adActiveSoundEffectSlots[index];
-        changed = changes[index];
-        if (slot->state != SOUND_EFFECT_SLOT_PLAYING || !changed) {
-            continue;
-        }
-        alSndpSetSound(g_pSoundEffectsPlayer, slot->soundId);
-        if (changed & SOUND_EFFECT_CHANGE_PITCH) {
-            f32 outputPitch = slot->pitchMultiplier * g_awSoundEffectSampleRates[slot->sample] *
-                              SOUND_EFFECT_SAMPLE_RATE_SCALE;
-            alSndpSetPitch(
-                g_pSoundEffectsPlayer,
-                MAX(MIN(outputPitch, SOUND_EFFECT_PITCH_MAXIMUM), SOUND_EFFECT_PITCH_MINIMUM));
-        }
-        if (changed & SOUND_EFFECT_CHANGE_VOLUME) {
-            if (slot->sample == SOUND_EFFECT_MENU_NAVIGATE ||
-                slot->sample == SOUND_EFFECT_MENU_ACCEPT) {
-                alSndpSetVol(
+        slotValue = changes[index];
+        if (slot->state == SOUND_EFFECT_SLOT_PLAYING && slotValue) {
+            alSndpSetSound(g_pSoundEffectsPlayer, slot->soundId);
+            if (slotValue & SOUND_EFFECT_CHANGE_PITCH) {
+                f32 outputPitch = slot->pitchMultiplier * g_awSoundEffectSampleRates[slot->sample] *
+                                  SOUND_EFFECT_SAMPLE_RATE_SCALE;
+                alSndpSetPitch(
                     g_pSoundEffectsPlayer,
-                    MAX(MIN((slot->volumeFixed16 * SOUND_EFFECT_VOLUME_GAIN) *
-                                g_nConfiguredSoundEffectVolume * SOUND_EFFECT_VOLUME_CONVERSION,
-                            SOUND_EFFECT_VOLUME_MAXIMUM),
-                        0.0));
-            } else {
-                alSndpSetVol(
-                    g_pSoundEffectsPlayer,
-                    MAX(MIN((slot->volumeFixed16 * SOUND_EFFECT_VOLUME_GAIN) *
-                                g_nGeneralSoundEffectVolumeScale * SOUND_EFFECT_VOLUME_CONVERSION,
-                            SOUND_EFFECT_VOLUME_MAXIMUM),
-                        0.0));
+                    MAX(MIN(outputPitch, SOUND_EFFECT_PITCH_MAXIMUM), SOUND_EFFECT_PITCH_MINIMUM));
             }
-        }
-        if (changed & SOUND_EFFECT_CHANGE_PAN) {
-            alSndpSetPan(g_pSoundEffectsPlayer,
-                         MAX(MIN(slot->pan, SOUND_EFFECT_CONTROL_MAXIMUM), 0));
-        }
-        if (changed & SOUND_EFFECT_CHANGE_MIX) {
-            alSndpSetFXMix(g_pSoundEffectsPlayer,
-                           MAX(MIN(slot->effectsMix, SOUND_EFFECT_CONTROL_MAXIMUM), 0));
-        }
-        if (changed & SOUND_EFFECT_CHANGE_PRIORITY) {
-            alSndpSetPriority(g_pSoundEffectsPlayer,
-                              slot->soundId,
-                              MAX(MIN(slot->priority, SOUND_EFFECT_CONTROL_MAXIMUM), 0));
-        }
-        if (changed & SOUND_EFFECT_CHANGE_PLAY) {
-            alSndpPlay(g_pSoundEffectsPlayer);
+            if (slotValue & SOUND_EFFECT_CHANGE_VOLUME) {
+                if (slot->sample == SOUND_EFFECT_MENU_NAVIGATE ||
+                    slot->sample == SOUND_EFFECT_MENU_ACCEPT) {
+                    alSndpSetVol(
+                        g_pSoundEffectsPlayer,
+                        MAX(MIN((g_nConfiguredSoundEffectVolume * SOUND_EFFECT_VOLUME_GAIN) *
+                                    slot->volumeFixed16 * SOUND_EFFECT_VOLUME_CONVERSION,
+                                SOUND_EFFECT_VOLUME_MAXIMUM),
+                            0.0));
+                } else {
+                    alSndpSetVol(
+                        g_pSoundEffectsPlayer,
+                        MAX(MIN((g_nGeneralSoundEffectVolumeScale * SOUND_EFFECT_VOLUME_GAIN) *
+                                    slot->volumeFixed16 * SOUND_EFFECT_VOLUME_CONVERSION,
+                                SOUND_EFFECT_VOLUME_MAXIMUM),
+                            0.0));
+                }
+            }
+            if (slotValue & SOUND_EFFECT_CHANGE_PAN) {
+                alSndpSetPan(g_pSoundEffectsPlayer,
+                             MAX(MIN(slot->pan, SOUND_EFFECT_CONTROL_MAXIMUM), 0));
+            }
+            if (slotValue & SOUND_EFFECT_CHANGE_MIX) {
+                alSndpSetFXMix(g_pSoundEffectsPlayer,
+                               MAX(MIN(slot->effectsMix, SOUND_EFFECT_CONTROL_MAXIMUM), 0));
+            }
+            if (slotValue & SOUND_EFFECT_CHANGE_PRIORITY) {
+                alSndpSetPriority(g_pSoundEffectsPlayer,
+                                  slot->soundId,
+                                  MAX(MIN(slot->priority, SOUND_EFFECT_CONTROL_MAXIMUM), 0));
+            }
+            if (slotValue & SOUND_EFFECT_CHANGE_PLAY) {
+                alSndpPlay(g_pSoundEffectsPlayer);
+            }
         }
     }
     g_nStopAllSoundEffects = 0;

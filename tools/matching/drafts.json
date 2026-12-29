@@ -193,11 +193,6 @@
     "rodata_address": "0x8009e328",
     "text_address": "0x800e2608"
   },
-  "src/n64/drafts/soundeffectupdate.c": {
-    "address": "0x80059898",
-    "function": "UpdateSoundEffectSlots",
-    "rodata_address": "0x8004bd28"
-  },
   "src/n64/drafts/styledtext.c": {
     "address": "0x80064404",
     "function": "RenderFormattedStyledText",

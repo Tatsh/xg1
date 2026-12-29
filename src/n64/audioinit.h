@@ -1,9 +1,9 @@
 #ifndef XG1_N64_AUDIOINIT_H
 #define XG1_N64_AUDIOINIT_H
 
-#include "n64/drafts/soundeffectupdate.h"
 #include "n64/libultra/include/audioinit.h"
 #include "n64/libultra/include/io.h"
+#include "n64/soundeffectupdate.h"
 
 /** Resources allocated once by the game audio initialiser. */
 enum {

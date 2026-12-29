@@ -1,5 +1,5 @@
-#ifndef XG1_SOUNDEFFECTUPDATE_DRAFT_H
-#define XG1_SOUNDEFFECTUPDATE_DRAFT_H
+#ifndef XG1_SOUNDEFFECTUPDATE_H
+#define XG1_SOUNDEFFECTUPDATE_H
 
 #include "audio.h"
 #include "n64/sound.h"

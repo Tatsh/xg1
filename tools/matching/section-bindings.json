@@ -719,6 +719,12 @@
       "size": 4
     }
   },
+  "src/n64/soundeffectupdate.c": {
+    ".rdata": {
+      "address": "0x8004bd28",
+      "size": 68
+    }
+  },
   "src/n64/spatialsoundlifecycle.c": {
     ".rdata": {
       "address": "0x8004bdcc",
