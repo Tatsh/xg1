@@ -1,4 +1,10 @@
 {
+  "src/n64/libultra/audio/rspcommands.s": {
+    "g_abRspAudioLoadCommands": {
+      "address": "0x80076ae0",
+      "size": 52
+    }
+  },
   "src/n64/libultra/io/rspboot.s": {
     "g_adRspBootMicrocode": {
       "address": "0x80077830",

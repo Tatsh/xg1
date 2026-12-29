@@ -34,6 +34,8 @@ SECTIONS
         */data_800706CC.data.s.obj(.data)
         */data_80076A0C.data.s.obj(.data)
         */raw_80076A10.data.s.obj(.data)
+        KEEP(*(.rspcommands))
+        */raw_80076A10.data.s.obj(.data.rspaudio)
         KEEP(*(.rspboot))
         */raw_80076A10.data.s.obj(.data.rspgraphics)
         */data_8007C608.data.s.obj(.data)

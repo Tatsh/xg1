@@ -222,7 +222,8 @@ against the reference image as well as every function byte.
 `tools/matching/matching-data.json` records addresses and sizes for reconstructed initialised data objects.
 The same checker links their CMake objects without changing internal section layout and compares
 every object byte, including resolved pointers. Data results go into `data-report.json` separately
-from CPU routine totals. The RSP boot routine matches all 208 bytes as a microcode object.
+from CPU routine totals. The RSP boot routine matches all 208 bytes. The audio command loader
+matches all 52 bytes at `0x80076ae0`.
 Racer model descriptors and preview scan geometry match all 536 bytes.
 The preview draft generates a mixed float and double pool with a matching 144-byte prefix.
 Remaining pool bytes and routine instructions are unfinished.

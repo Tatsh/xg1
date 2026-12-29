@@ -910,7 +910,9 @@ rsdelta
 rsgain
 rshift
 rsinc
+rspaudio
 rspboot
+rspcommands
 rspgraphics
 rsval
 rumbleupdate
