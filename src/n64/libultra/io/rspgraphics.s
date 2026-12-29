@@ -218,6 +218,26 @@ g_abRspGraphicsMoveWord:
     sw         $24, 0($5)
     .size g_abRspGraphicsMoveWord, . - g_abRspGraphicsMoveWord
 
+/* An empty return stack ends the task. A restored cursor needs a fresh command batch. */
+    .equ DISPLAY_LIST_STACK_BYTES, 0x38
+    .equ DISPLAY_LIST_STACK, 0x398
+    .equ RspGraphicsEndTask, 0x040010bc
+    .equ RspGraphicsEndDisplayList, 0x04001330
+    .section .rspgraphics.end_display_list, "a"
+    .balign 4
+    .globl g_abRspGraphicsEndDisplayList
+    .type g_abRspGraphicsEndDisplayList, @object
+g_abRspGraphicsEndDisplayList:
+    lb         $2, DISPLAY_LIST_STACK_BYTES($29)
+    addi       $2, $2, -4
+    bltz       $2, g_abRspGraphicsEndDisplayList + (RspGraphicsEndTask - RspGraphicsEndDisplayList)
+    addi       $3, $2, DISPLAY_LIST_STACK
+    lw         $26, 0($3)
+    sb         $2, DISPLAY_LIST_STACK_BYTES($29)
+    j          RspGraphicsDispatch
+    addi       $28, $27, 0
+    .size g_abRspGraphicsEndDisplayList, . - g_abRspGraphicsEndDisplayList
+
 /* The command payload selects which geometry flags to enable. */
     .equ GEOMETRY_MODE, 4
     .section .rspgraphics.geometry_mode, "a"

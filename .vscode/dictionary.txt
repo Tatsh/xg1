@@ -90,6 +90,7 @@ bgez
 bgtz
 binutils
 blez
+bltz
 bnel
 bnez
 bnkf

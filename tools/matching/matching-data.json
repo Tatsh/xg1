@@ -76,6 +76,10 @@
       "address": "0x800779c0",
       "size": 40
     },
+    "g_abRspGraphicsEndDisplayList": {
+      "address": "0x80077bb0",
+      "size": 32
+    },
     "g_abRspGraphicsFlushCommands": {
       "address": "0x800779e8",
       "size": 124
