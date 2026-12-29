@@ -2,8 +2,11 @@
 
 #include <stdarg.h>
 
-#define STYLED_TEXT_MIN(a, b) ((a) < (b) ? (a) : (b))
+#define STYLED_TEXT_MIN(a, b) ((a) > (b) ? (b) : (a))
 #define STYLED_TEXT_MAX(a, b) ((a) > (b) ? (a) : (b))
+
+/* SN64 hoists reads through a const pointer above stores to font state. */
+#define STYLED_TEXT_BYTE(pointer) (*(char *)(pointer))
 
 /* Original arguments advance in words, including doubles at unaligned word boundaries. */
 #if defined(__mips__) && defined(__GNUC__) && __GNUC__ == 2
@@ -16,30 +19,35 @@
 #endif
 
 s32 RenderFormattedStyledText(Gfx **displayList, const char *format, ...) {
-    char *formatData = (char *)format;
     va_list arguments;
     u16 text[STYLED_TEXT_BUFFER_LENGTH];
     s32 initialX;
     s32 value;
+    s32 number;
+    s32 twoDigitNumber;
     s32 negative;
     u32 count;
     u32 index;
-    u16 digit;
+    u16 *digits;
+    u16 *hexDigits;
+    u32 primaryColor;
+    s32 digit;
+    s32 hexDigit;
     u32 color;
-    const u8 *bytes;
+    u8 *bytes;
 
-    va_start(arguments, formatData);
+    va_start(arguments, format);
 #if defined(__mips__) && defined(__GNUC__) && __GNUC__ == 2
-    arguments = (char *)(&formatData + 1);
+    arguments = (char *)(&format + 1);
 #endif
     g_wPreparedFontGlyphCount = 0;
     initialX = g_nFontCursorX;
-    for (; *formatData; formatData++) {
-        switch (*formatData) {
+    while (STYLED_TEXT_BYTE(format)) {
+        switch (STYLED_TEXT_BYTE(format)) {
         case 'r':
             RenderPreparedTextLine(displayList, g_adPreparedFontGlyphs, 0);
-            g_nFontCursorX = g_nFontRegionX = (u16)STYLED_TEXT_ARG(arguments, int);
-            g_nFontCursorY = g_nFontRegionY = (u16)STYLED_TEXT_ARG(arguments, int);
+            g_nFontRegionX = g_nFontCursorX = (u16)STYLED_TEXT_ARG(arguments, int);
+            g_nFontRegionY = g_nFontCursorY = (u16)STYLED_TEXT_ARG(arguments, int);
             g_nFontRegionWidth = STYLED_TEXT_ARG(arguments, int);
             g_nFontRegionHeight = STYLED_TEXT_ARG(arguments, int);
             break;
@@ -86,13 +94,14 @@ s32 RenderFormattedStyledText(Gfx **displayList, const char *format, ...) {
                 RenderPreparedTextLine(displayList, g_adPreparedFontGlyphs, 0);
                 FlushFontGlyphBatch(displayList);
             }
+            primaryColor = STYLED_TEXT_ARG(arguments, u32) | FONT_OPAQUE_ALPHA;
             g_dwFontSecondaryColor = STYLED_TEXT_SECONDARY_DISABLED;
-            g_dwFontPrimaryColor = STYLED_TEXT_ARG(arguments, u32) | FONT_OPAQUE_ALPHA;
+            g_dwFontPrimaryColor = primaryColor;
             break;
         case 'C':
-            color = STYLED_TEXT_ARG(arguments, u32);
+            value = STYLED_TEXT_ARG(arguments, u32);
             g_dwFontPrimaryColor =
-                (g_dwFontPrimaryColor & FONT_OPAQUE_ALPHA) | (color & STYLED_TEXT_RGB_MASK);
+                (g_dwFontPrimaryColor & FONT_OPAQUE_ALPHA) | (value & STYLED_TEXT_RGB_MASK);
             break;
         case 'g':
             RenderPreparedTextLine(displayList, g_adPreparedFontGlyphs, 0);
@@ -114,12 +123,11 @@ s32 RenderFormattedStyledText(Gfx **displayList, const char *format, ...) {
                 displayList, g_adPreparedFontGlyphs, STYLED_TEXT_ARG(arguments, const u16 *));
             break;
         case 'a':
-            bytes = STYLED_TEXT_ARG(arguments, const u8 *);
-            count = 0;
-            while (*bytes) {
-                text[count++] = *bytes++;
+            bytes = STYLED_TEXT_ARG(arguments, u8 *);
+            for (value = 0; bytes[value]; value++) {
+                text[value] = bytes[value];
             }
-            text[count] = 0;
+            text[value] = 0;
             AppendWideTextToLayout(displayList, g_adPreparedFontGlyphs, text);
             break;
         case 'b':
@@ -128,34 +136,36 @@ s32 RenderFormattedStyledText(Gfx **displayList, const char *format, ...) {
             AppendWideTextToLayout(displayList, g_adPreparedFontGlyphs, text);
             break;
         case 'd':
-            value = STYLED_TEXT_ARG(arguments, int);
+            number = STYLED_TEXT_ARG(arguments, int);
             count = 0;
-            if (value < 0) {
-                value = -value;
+            digits = text;
+            if (number < 0) {
+                number = -number;
                 negative = 1;
             } else {
                 negative = 0;
             }
             do {
-                text[count++] = value % 10 + '0';
-                value /= 10;
-            } while (value);
+                digit = number % 10;
+                number /= 10;
+                digits[count++] = digit + '0';
+            } while (number != 0);
             if (negative) {
-                text[count++] = '-';
+                digits[count++] = '-';
             }
-            text[count] = 0;
+            digits[count] = 0;
             for (index = 0; index < count / 2; index++) {
-                digit = text[index];
-                text[index] = text[count - index - 1];
-                text[count - index - 1] = digit;
+                digit = digits[index];
+                digits[index] = digits[count - index - 1];
+                digits[count - index - 1] = digit;
             }
             AppendWideTextToLayout(displayList, g_adPreparedFontGlyphs, text);
             break;
         case 'i':
-            value = STYLED_TEXT_ARG(arguments, int);
+            twoDigitNumber = STYLED_TEXT_ARG(arguments, int);
             text[2] = 0;
-            text[0] = value / 10 + '0';
-            text[1] = value % 10 + '0';
+            text[0] = twoDigitNumber / 10 + '0';
+            text[1] = twoDigitNumber % 10 + '0';
             AppendWideTextToLayout(displayList, g_adPreparedFontGlyphs, text);
             break;
         case '#':
@@ -163,15 +173,16 @@ s32 RenderFormattedStyledText(Gfx **displayList, const char *format, ...) {
             color = STYLED_TEXT_ARG(arguments, u32);
             count = 0;
             text[0] = '$';
+            hexDigits = text + 1;
             do {
-                text[1 + count++] = g_abUppercaseHexDigits[color & 15];
+                hexDigits[count++] = g_abUppercaseHexDigits[color & 15];
                 color >>= 4;
             } while (color);
-            text[count + 1] = 0;
+            hexDigits[count] = 0;
             for (index = 0; index < count / 2; index++) {
-                digit = text[1 + index];
-                text[1 + index] = text[count - index];
-                text[count - index] = digit;
+                hexDigit = hexDigits[index];
+                hexDigits[index] = hexDigits[count - index - 1];
+                hexDigits[count - index - 1] = hexDigit;
             }
             AppendWideTextToLayout(displayList, g_adPreparedFontGlyphs, text);
             break;
@@ -185,6 +196,7 @@ s32 RenderFormattedStyledText(Gfx **displayList, const char *format, ...) {
             AppendWideTextToLayout(displayList, g_adPreparedFontGlyphs, text);
             break;
         }
+        format++;
         if (g_wPreparedFontGlyphCount >= STYLED_TEXT_FLUSH_THRESHOLD) {
             RenderPreparedTextLine(displayList, g_adPreparedFontGlyphs, 0);
         }
