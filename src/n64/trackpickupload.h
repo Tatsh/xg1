@@ -1,11 +1,11 @@
 #ifndef XG1_N64_TRACKPICKUPLOAD_H
 #define XG1_N64_TRACKPICKUPLOAD_H
 
-#include "n64/drafts/racerreset.h"
 #include "n64/drafts/trackpickup.h"
 #include "n64/gameoptions.h"
 #include "n64/presentation.h"
 #include "n64/raceconfiguration.h"
+#include "n64/racerreset.h"
 #include "n64/sceneallocation.h"
 
 /** Scene record length, boost sequence, initial animation, lighting, and reusable-slot values. */

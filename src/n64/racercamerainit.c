@@ -1,7 +1,7 @@
 #include "common/libultra/include/memory.h"
-#include "n64/drafts/racerreset.h"
 #include "n64/pathresolve.h"
 #include "n64/raceinit.h"
+#include "n64/racerreset.h"
 
 void InitializeRacerCamera(RaceViewportCameraCandidate *camera, RacerPhysicsStateCandidate *racer) {
     s32 index;

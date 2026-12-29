@@ -2207,6 +2207,9 @@
   "src/n64/racerreposition.c": {
     "RepositionRacerAtNextFlaggedPathNode": "0x800a695c"
   },
+  "src/n64/racerreset.c": {
+    "InitializeRacerRaceState": "0x8004ee58"
+  },
   "src/n64/racerrumblerequest.c": {
     "RequestRacerControllerRumble": "0x8007500c"
   },

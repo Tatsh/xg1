@@ -1,6 +1,6 @@
 #include "n64/chaseformationinit.h"
 #include "n64/drafts/racerai.h"
-#include "n64/drafts/racerreset.h"
+#include "n64/racerreset.h"
 
 #define RACER_PATH_PLACEMENT_UP_SCALE 0.01220703125f
 

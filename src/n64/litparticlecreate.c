@@ -1,8 +1,8 @@
 #include "n64/litparticlecreate.h"
 
-#include "n64/drafts/racerreset.h"
 #include "n64/litparticlerender.h"
 #include "n64/pathresolve.h"
+#include "n64/racerreset.h"
 #include "n64/sceneallocation.h"
 #include "n64/visiblescene.h"
 

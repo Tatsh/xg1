@@ -1,8 +1,8 @@
-#include "n64/drafts/racerreset.h"
 #include "n64/drafts/weaponrender.h"
 #include "n64/drafts/weaponrender_types.h"
 #include "n64/drafts/weaponupdate.h"
 #include "n64/lighting.h"
+#include "n64/racerreset.h"
 #include "n64/sceneallocation.h"
 #include "n64/visiblescene.h"
 

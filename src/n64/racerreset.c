@@ -1,4 +1,4 @@
-#include "racerreset.h"
+#include "n64/racerreset.h"
 
 #include "common/libultra/include/memory.h"
 #include "n64/racershadow.h"
@@ -26,16 +26,14 @@ void InitializeRacerRaceState(RacerPhysicsStateCandidate *racer,
                               s32 findClosestNode) {
     u32 rotation[16];
     f32 gravity[3];
-    f32 offset[3];
-    f32 deltaX;
-    f32 deltaY;
-    f32 deltaZ;
+    f32 offsetX;
+    f32 offsetY;
+    f32 offsetZ;
     f32 length;
     RacerPhysicsModelCandidate *model;
     TrackPathProbeCandidate *path;
     f32 *rearPosition;
     s32 firstNode;
-    s32 boosts;
     s32 i;
 
     model = racer->pModelRoot;
@@ -45,51 +43,54 @@ void InitializeRacerRaceState(RacerPhysicsStateCandidate *racer,
                   model->chassisOrigins[0][0],
                   model->chassisOrigins[0][1],
                   model->chassisOrigins[0][2],
-                  &offset[0],
-                  &offset[1],
-                  &offset[2]);
-        racer->chassisEndpoints[0][0] = position[0] + offset[0];
-        racer->chassisEndpoints[0][1] = position[1] + offset[1];
-        racer->chassisEndpoints[0][2] = position[2] + offset[2];
+                  &offsetX,
+                  &offsetY,
+                  &offsetZ);
+        racer->chassisEndpoints[0][0] = position[0] + offsetX;
+        racer->chassisEndpoints[0][1] = position[1] + offsetY;
+        racer->chassisEndpoints[0][2] = position[2] + offsetZ;
         guMtxXFML(rotation,
                   model->chassisOrigins[1][0],
                   model->chassisOrigins[1][1],
                   model->chassisOrigins[1][2],
-                  &offset[0],
-                  &offset[1],
-                  &offset[2]);
-        racer->chassisEndpoints[1][0] = position[0] + offset[0];
-        racer->chassisEndpoints[1][1] = position[1] + offset[1];
-        racer->chassisEndpoints[1][2] = position[2] + offset[2];
-        deltaX = racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0];
-        deltaY = racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1];
-        deltaZ = racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2];
-        length = __builtin_sqrtf(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ);
-        racer->forwardDirection[0] = deltaX;
-        racer->forwardDirection[1] = deltaY;
-        racer->forwardDirection[2] = deltaZ;
-        racer->collisionExtent = length;
-        racer->forwardDirection[0] /= racer->collisionExtent;
-        racer->forwardDirection[1] /= racer->collisionExtent;
-        racer->forwardDirection[2] /= racer->collisionExtent;
+                  &offsetX,
+                  &offsetY,
+                  &offsetZ);
+        racer->chassisEndpoints[1][0] = position[0] + offsetX;
+        racer->chassisEndpoints[1][1] = position[1] + offsetY;
+        racer->chassisEndpoints[1][2] = position[2] + offsetZ;
         racer->upVector[0] = 0.0f;
         racer->upVector[2] = 0.0f;
         racer->upVectorOffset[0] = 0.0f;
         racer->upVectorOffset[1] = 0.0f;
         racer->upVectorOffset[2] = 0.0f;
         racer->upVector[1] = RACER_RESET_UP_Y;
+        offsetX = racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0];
+        offsetY = racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1];
+        offsetZ = racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2];
+        racer->forwardDirection[0] = offsetX;
+        racer->forwardDirection[1] = offsetY;
+        racer->forwardDirection[2] = offsetZ;
+        length = __builtin_sqrtf(offsetX * offsetX + offsetY * offsetY + offsetZ * offsetZ);
+        racer->collisionExtent = length;
+        racer->forwardDirection[0] /= racer->collisionExtent;
+        racer->forwardDirection[1] /= racer->collisionExtent;
+        racer->forwardDirection[2] /= racer->collisionExtent;
+        racer->velocity[0] = 0.0f;
         racer->velocity[1] = 0.0f;
         racer->velocity[2] = 0.0f;
-        racer->velocity[0] = 0.0f;
+        racer->previousVelocity[0] = 0.0f;
         racer->previousVelocity[1] = 0.0f;
         racer->previousVelocity[2] = 0.0f;
-        racer->previousVelocity[0] = 0.0f;
-        memcpy(racer->secondaryChassisPoints[0], racer->chassisEndpoints[0], sizeof(offset));
-        memcpy(racer->secondaryChassisPoints[1], racer->chassisEndpoints[1], sizeof(offset));
-        memcpy(racer->secondaryPointVelocities[0], racer->velocity, sizeof(offset));
-        memcpy(racer->secondaryPointVelocities[1], racer->previousVelocity, sizeof(offset));
-        memcpy(racer->lastFrontProbePosition, racer->chassisEndpoints[0], sizeof(offset));
-        memcpy(racer->lastRearProbePosition, racer->chassisEndpoints[1], sizeof(offset));
+        memcpy(
+            racer->secondaryChassisPoints[0], racer->chassisEndpoints[0], sizeof(racer->velocity));
+        memcpy(
+            racer->secondaryChassisPoints[1], racer->chassisEndpoints[1], sizeof(racer->velocity));
+        memcpy(racer->secondaryPointVelocities[0], racer->velocity, sizeof(racer->velocity));
+        memcpy(
+            racer->secondaryPointVelocities[1], racer->previousVelocity, sizeof(racer->velocity));
+        memcpy(racer->lastFrontProbePosition, racer->chassisEndpoints[0], sizeof(racer->velocity));
+        memcpy(racer->lastRearProbePosition, racer->chassisEndpoints[1], sizeof(racer->velocity));
         racer->position[0] = racer->chassisEndpoints[1][0] +
                              (racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0]) *
                                  RACER_RESET_MIDPOINT_WEIGHT;
@@ -120,8 +121,8 @@ void InitializeRacerRaceState(RacerPhysicsStateCandidate *racer,
         racer->gravity.acceleration[0] = 0;
         racer->gravity.acceleration[1] = RACER_RESET_GRAVITY_Y;
         racer->gravity.acceleration[2] = 0;
-        path = &racer->trackProbe.path;
         rearPosition = racer->chassisEndpoints[1];
+        path = &racer->trackProbe.path;
         if (findClosestNode) {
             firstNode = FindClosestTrackPathNode(rearPosition[0], rearPosition[1], rearPosition[2]);
         } else {
@@ -129,7 +130,7 @@ void InitializeRacerRaceState(RacerPhysicsStateCandidate *racer,
         }
         path->nodeIndices[0] = firstNode;
         path->nodeIndices[1] = RACER_RESET_MISSING;
-        memcpy(path->initialPosition, rearPosition, sizeof(offset));
+        memcpy(path->initialPosition, rearPosition, sizeof(racer->velocity));
         path->activeSample = 0;
         path->progress = 0;
         path->transitionNodeIndex = RACER_RESET_MISSING;
@@ -139,7 +140,7 @@ void InitializeRacerRaceState(RacerPhysicsStateCandidate *racer,
         path->sampleLateralDirections[0][2] = 0;
         path->sampleDirections[0][2] = RACER_RESET_PATH_FORWARD_Z;
         path->sampleLateralDirections[0][0] = RACER_RESET_PATH_SIDE_X;
-        ResolveTrackPathProbeBranches(path, racer->chassisEndpoints[1], gravity);
+        ResolveTrackPathProbeBranches(&racer->trackProbe.path, racer->chassisEndpoints[1], gravity);
         racer->finishState = 0;
         racer->finishLapTicks = RACER_RESET_MISSING;
         racer->inputEffectFrames = 0;
@@ -150,36 +151,36 @@ void InitializeRacerRaceState(RacerPhysicsStateCandidate *racer,
                                                racer);
         racer->boostStrength = 0;
         if (racer->controlMode == RACER_CONTROL_AI) {
-            boosts = RACER_RESET_AI_BOOSTS;
+            racer->availableBoostCharges = RACER_RESET_AI_BOOSTS;
+            racer->boostTimerCount = RACER_RESET_AI_BOOSTS;
         } else {
-            boosts = RACER_RESET_HUMAN_BOOSTS;
+            racer->availableBoostCharges = RACER_RESET_HUMAN_BOOSTS;
+            racer->boostTimerCount = RACER_RESET_HUMAN_BOOSTS;
         }
-        racer->boostTimerCount = boosts;
-        racer->availableBoostCharges = boosts;
         for (i = 0; i < racer->boostTimerCount; i++) {
             racer->boostTimers[i] = RACER_RESET_MISSING;
         }
         racer->lastLapStartTick = RACER_RESET_MISSING;
         racer->lapCrossingBalance = 0;
         racer->lastLapTicks = RACER_RESET_MISSING;
-        for (i = RACER_RESET_LAP_TIMES - 1; i >= 0; i--) {
+        for (i = 0; i < RACER_RESET_LAP_TIMES; i++) {
             racer->lapTicks[i] = RACER_RESET_MISSING;
         }
-        racer->lastScoreDropTick = 0;
+        racer->score = 0;
         racer->raceEventFlags = 0;
-        racer->weaponFireEvent = 0;
+        racer->lastScoreDropTick = 0;
         racer->overtakeCount = 0;
-        racer->weaponAimDirection[0] = 0;
+        racer->primaryWeaponType = racer->vehicleParameters->primaryWeaponType;
+        racer->weaponEnergy = RACER_RESET_FULL_RESOURCE;
+        racer->primaryWeaponBarrelSide = 0;
+        racer->weaponFireEvent = 0;
+        racer->nPendingWeapon = RACER_RESET_MISSING;
         racer->nWeaponCode = RACER_WEAPON_UNEQUIPPED;
         racer->health = RACER_RESET_FULL_RESOURCE;
-        racer->weaponEnergy = RACER_RESET_FULL_RESOURCE;
         racer->activeFieldMode = 0;
-        racer->primaryWeaponBarrelSide = 0;
-        racer->score = 0;
-        racer->nPendingWeapon = RACER_RESET_MISSING;
+        racer->weaponAimDirection[0] = 0;
         racer->weaponAimDirection[1] = 0;
         racer->weaponAimDirection[2] = RACER_RESET_AIM_Z;
-        racer->primaryWeaponType = racer->vehicleParameters->primaryWeaponType;
         racer->trackProbe.unrecoveredTrackState[1] =
             racer->vehicleParameters->unrecoveredGripParameters[0];
         racer->storedPortalProgress = RACER_RESET_MISSING;
@@ -211,6 +212,7 @@ void InitializeRacerRaceState(RacerPhysicsStateCandidate *racer,
         racer->frontTrackContact.velocityCorrection[0] = 0;
         racer->frontTrackContact.velocityCorrection[1] = 0;
         racer->frontTrackContact.velocityCorrection[2] = 0;
+        racer->frontTrackContact.surfaceCorrection[0] = 0;
         racer->frontTrackContact.surfaceCorrection[1] = 0;
         racer->frontTrackContact.surfaceCorrection[2] = 0;
         racer->frontTrackContact.kind = RACER_RESET_MISSING;
@@ -249,7 +251,6 @@ void InitializeRacerRaceState(RacerPhysicsStateCandidate *racer,
         racer->finishMotionFlag = 0;
         racer->steeringDisruption = 0;
         racer->lastProjectileLaunchTick = RACER_RESET_MISSING;
-        racer->frontTrackContact.surfaceCorrection[0] = 0;
         racer->lastHitTick = RACER_RESET_MISSING;
         racer->weaponActiveFrames = 0;
         racer->weaponActivityFrames = 0;

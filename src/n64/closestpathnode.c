@@ -1,6 +1,6 @@
 #include "n64/drafts/levelresources.h"
 #include "n64/drafts/racerai.h"
-#include "n64/drafts/racerreset.h"
+#include "n64/racerreset.h"
 
 enum { FIRST_TRACK_PATH_NODE = 1 };
 

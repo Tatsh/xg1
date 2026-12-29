@@ -1,4 +1,4 @@
-#include "n64/drafts/racerreset.h"
+#include "n64/racerreset.h"
 #include "n64/trackpath.h"
 
 enum { TRACK_PATH_PROBE_ABSENT_NODE = -1 };

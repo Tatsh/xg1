@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_RACERRESET_H
-#define XG1_N64_DRAFTS_RACERRESET_H
+#ifndef XG1_N64_RACERRESET_H
+#define XG1_N64_RACERRESET_H
 
 #include "n64/impactinit.h"
 #include "n64/triangleparticles.h"

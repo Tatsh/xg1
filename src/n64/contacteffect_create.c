@@ -1,5 +1,5 @@
 #include "n64/contacteffect.h"
-#include "n64/drafts/racerreset.h"
+#include "n64/racerreset.h"
 #include "n64/sceneallocation.h"
 
 enum {

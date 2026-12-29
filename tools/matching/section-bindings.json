@@ -581,6 +581,12 @@
       "size": 16
     }
   },
+  "src/n64/racerreset.c": {
+    ".rdata": {
+      "address": "0x8004ba78",
+      "size": 28
+    }
+  },
   "src/n64/racershadow.c": {
     ".rdata": {
       "address": "0x8009dd18",
