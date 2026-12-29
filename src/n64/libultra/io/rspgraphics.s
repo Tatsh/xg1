@@ -166,3 +166,22 @@ g_abRspGraphicsLookupTriangleVertices:
     jr         $ra
     addi       $4, $1, 0
     .size g_abRspGraphicsLookupTriangleVertices, . - g_abRspGraphicsLookupTriangleVertices
+
+/* Process the first three indices, then reuse the lookup for the second
+ * triangle with its last two vertices in reverse order.
+ */
+    .equ RspGraphicsLookupTriangleVertices, 0x040011f8
+    .equ RspGraphicsLookupVertexPointers, RspGraphicsLookupTriangleVertices + 16
+    .equ TRIANGLE_PARAMETER, 0xbe
+    .globl g_abRspGraphicsLookupTrianglePair
+    .type g_abRspGraphicsLookupTrianglePair, @object
+g_abRspGraphicsLookupTrianglePair:
+    jal        RspGraphicsLookupTriangleVertices
+    addi       $24, $ra, 0
+    lbu        $1, -7($27)
+    lbu        $2, -6($27)
+    lbu        $3, -5($27)
+    lh         $ra, TRIANGLE_HANDLER($zero)
+    j          RspGraphicsLookupVertexPointers
+    lh         $24, TRIANGLE_PARAMETER($zero)
+    .size g_abRspGraphicsLookupTrianglePair, . - g_abRspGraphicsLookupTrianglePair
