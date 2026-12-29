@@ -12,66 +12,79 @@ static __inline__ s32 ProjectedCompactTrackTriangleContainsPoint(s16 (*vertices)
     f32 firstU, secondU, thirdU;
     f32 firstV, secondV, thirdV;
     f32 slope, side;
+    f32 startSide, endSide;
 
     ++g_nTrackCollisionProjectedTriangles;
-    first = vertices[firstIndex];
-    second = vertices[secondIndex];
-    third = vertices[thirdIndex];
-    if (projection & TRACK_COLLISION_PROJECT_FIRST_Y) {
-        firstU = first[1] - point[1];
-        secondU = second[1] - point[1];
-        thirdU = third[1] - point[1];
-    } else {
-        firstU = first[0] - point[0];
-        secondU = second[0] - point[0];
-        thirdU = third[0] - point[0];
-    }
-    if (projection & TRACK_COLLISION_PROJECT_SECOND_Y) {
-        firstV = first[1] - point[1];
-        secondV = second[1] - point[1];
-        thirdV = third[1] - point[1];
-    } else {
-        firstV = first[2] - point[2];
-        secondV = second[2] - point[2];
-        thirdV = third[2] - point[2];
-    }
-    if (((firstU > 0.0f) & (secondU > 0.0f)) && thirdU > 0.0f) {
-        return 0;
-    }
-    if (((firstU < 0.0f) & (secondU < 0.0f)) && thirdU < 0.0f) {
-        return 0;
-    }
-    if (((firstV > 0.0f) & (secondV > 0.0f)) && thirdV > 0.0f) {
-        return 0;
-    }
-    if (((firstV < 0.0f) & (secondV < 0.0f)) && thirdV < 0.0f) {
-        return 0;
-    }
-    if (firstV != secondV) {
-        slope = (secondU - firstU) / (secondV - firstV);
-        side = (firstU + -firstV * slope) * (thirdU + -thirdV * slope);
-    } else {
-        side = firstV * thirdV;
-    }
-    if (side > 0.0f) {
-        return 0;
-    }
-    if (secondV != thirdV) {
-        slope = (thirdU - secondU) / (thirdV - secondV);
-        side = (secondU + -secondV * slope) * (firstU + -firstV * slope);
-    } else {
-        side = secondV * firstV;
-    }
-    if (side > 0.0f) {
-        return 0;
-    }
-    if (thirdV != firstV) {
-        slope = (firstU - thirdU) / (firstV - thirdV);
-        side = (thirdU + -thirdV * slope) * (secondU + -secondV * slope);
-    } else {
-        side = thirdV * secondV;
-    }
-    return !(side > 0.0f);
+    do {
+        first = (s16 *)((u32)firstIndex * sizeof(*vertices) + (u32)vertices);
+        second = (s16 *)((u32)secondIndex * sizeof(*vertices) + (u32)vertices);
+        third = (s16 *)((u32)thirdIndex * sizeof(*vertices) + (u32)vertices);
+        if (projection & TRACK_COLLISION_PROJECT_FIRST_Y) {
+            firstU = first[1] - point[1];
+            secondU = second[1] - point[1];
+            thirdU = third[1] - point[1];
+        } else {
+            firstU = first[0] - point[0];
+            secondU = second[0] - point[0];
+            thirdU = third[0] - point[0];
+        }
+        if (projection & TRACK_COLLISION_PROJECT_SECOND_Y) {
+            firstV = first[1] - point[1];
+            secondV = second[1] - point[1];
+            thirdV = third[1] - point[1];
+        } else {
+            firstV = first[2] - point[2];
+            secondV = second[2] - point[2];
+            thirdV = third[2] - point[2];
+        }
+        if (((firstU > 0.0f) & (secondU > 0.0f)) && thirdU > 0.0f) {
+            break;
+        }
+        if (((firstU < 0.0f) & (secondU < 0.0f)) && thirdU < 0.0f) {
+            break;
+        }
+        if (((firstV > 0.0f) & (secondV > 0.0f)) && thirdV > 0.0f) {
+            break;
+        }
+        if (((firstV < 0.0f) & (secondV < 0.0f)) && thirdV < 0.0f) {
+            break;
+        }
+        if (firstV != secondV) {
+            slope = (secondU - firstU) / (secondV - firstV);
+            startSide = firstU + -firstV * slope;
+            endSide = thirdU + -thirdV * slope;
+            side = startSide * endSide;
+        } else {
+            side = firstV * thirdV;
+        }
+        if (side > 0.0f) {
+            break;
+        }
+        if (secondV != thirdV) {
+            slope = (thirdU - secondU) / (thirdV - secondV);
+            startSide = secondU + -secondV * slope;
+            endSide = firstU + -firstV * slope;
+            side = startSide * endSide;
+        } else {
+            side = secondV * firstV;
+        }
+        if (side > 0.0f) {
+            break;
+        }
+        if (thirdV != firstV) {
+            slope = (firstU - thirdU) / (firstV - thirdV);
+            startSide = thirdU + -thirdV * slope;
+            endSide = secondU + -secondV * slope;
+            side = startSide * endSide;
+        } else {
+            side = thirdV * secondV;
+        }
+        if (side > 0.0f) {
+            break;
+        }
+        return 1;
+    } while (0);
+    return 0;
 }
 
 static __inline__ s32 ProjectedTrackVertexTriangleContainsPoint(
@@ -80,72 +93,81 @@ static __inline__ s32 ProjectedTrackVertexTriangleContainsPoint(
     f32 firstU, secondU, thirdU;
     f32 firstV, secondV, thirdV;
     f32 slope, side;
+    f32 startSide, endSide;
 
     ++g_nTrackCollisionProjectedTriangles;
-    first = &vertices[firstIndex];
-    second = &vertices[secondIndex];
-    third = &vertices[thirdIndex];
-    if (projection & TRACK_COLLISION_PROJECT_FIRST_Y) {
-        firstU = first->v.ob[1] - point[1];
-        secondU = second->v.ob[1] - point[1];
-        thirdU = third->v.ob[1] - point[1];
-    } else {
-        firstU = first->v.ob[0] - point[0];
-        secondU = second->v.ob[0] - point[0];
-        thirdU = third->v.ob[0] - point[0];
-    }
-    if (projection & TRACK_COLLISION_PROJECT_SECOND_Y) {
-        firstV = first->v.ob[1] - point[1];
-        secondV = second->v.ob[1] - point[1];
-        thirdV = third->v.ob[1] - point[1];
-    } else {
-        firstV = first->v.ob[2] - point[2];
-        secondV = second->v.ob[2] - point[2];
-        thirdV = third->v.ob[2] - point[2];
-    }
-    if (((firstU > 0.0f) & (secondU > 0.0f)) && thirdU > 0.0f) {
+    do {
+        first = (Vtx *)((u32)firstIndex * sizeof(*vertices) + (u32)vertices);
+        second = (Vtx *)((u32)secondIndex * sizeof(*vertices) + (u32)vertices);
+        third = (Vtx *)((u32)thirdIndex * sizeof(*vertices) + (u32)vertices);
+        if (projection & TRACK_COLLISION_PROJECT_FIRST_Y) {
+            firstU = first->v.ob[1] - point[1];
+            secondU = second->v.ob[1] - point[1];
+            thirdU = third->v.ob[1] - point[1];
+        } else {
+            firstU = first->v.ob[0] - point[0];
+            secondU = second->v.ob[0] - point[0];
+            thirdU = third->v.ob[0] - point[0];
+        }
+        if (projection & TRACK_COLLISION_PROJECT_SECOND_Y) {
+            firstV = first->v.ob[1] - point[1];
+            secondV = second->v.ob[1] - point[1];
+            thirdV = third->v.ob[1] - point[1];
+        } else {
+            firstV = first->v.ob[2] - point[2];
+            secondV = second->v.ob[2] - point[2];
+            thirdV = third->v.ob[2] - point[2];
+        }
+        if (((firstU > 0.0f) & (secondU > 0.0f)) && thirdU > 0.0f) {
+            break;
+        }
+        if (((firstU < 0.0f) & (secondU < 0.0f)) && thirdU < 0.0f) {
+            break;
+        }
+        if (((firstV > 0.0f) & (secondV > 0.0f)) && thirdV > 0.0f) {
+            break;
+        }
+        if (((firstV < 0.0f) & (secondV < 0.0f)) && thirdV < 0.0f) {
+            break;
+        }
+        if (firstV != secondV) {
+            slope = (secondU - firstU) / (secondV - firstV);
+            startSide = firstU + -firstV * slope;
+            endSide = thirdU + -thirdV * slope;
+            side = startSide * endSide;
+        } else {
+            side = firstV * thirdV;
+        }
+        if (side > 0.0f) {
+            break;
+        }
+        if (secondV != thirdV) {
+            slope = (thirdU - secondU) / (thirdV - secondV);
+            startSide = secondU + -secondV * slope;
+            endSide = firstU + -firstV * slope;
+            side = startSide * endSide;
+        } else {
+            side = secondV * firstV;
+        }
+        if (side > 0.0f) {
+            break;
+        }
+        if (thirdV != firstV) {
+            slope = (firstU - thirdU) / (firstV - thirdV);
+            startSide = thirdU + -thirdV * slope;
+            endSide = secondU + -secondV * slope;
+            side = startSide * endSide;
+        } else {
+            side = thirdV * secondV;
+        }
+        if (!(side > 0.0f)) {
+            return 1;
+        }
         return 0;
-    }
-    if (((firstU < 0.0f) & (secondU < 0.0f)) && thirdU < 0.0f) {
-        return 0;
-    }
-    if (((firstV > 0.0f) & (secondV > 0.0f)) && thirdV > 0.0f) {
-        return 0;
-    }
-    if (((firstV < 0.0f) & (secondV < 0.0f)) && thirdV < 0.0f) {
-        return 0;
-    }
-    if (firstV != secondV) {
-        slope = (secondU - firstU) / (secondV - firstV);
-        side = (firstU + -firstV * slope) * (thirdU + -thirdV * slope);
-    } else {
-        side = firstV * thirdV;
-    }
-    if (side > 0.0f) {
-        return 0;
-    }
-    if (secondV != thirdV) {
-        slope = (thirdU - secondU) / (thirdV - secondV);
-        side = (secondU + -secondV * slope) * (firstU + -firstV * slope);
-    } else {
-        side = secondV * firstV;
-    }
-    if (side > 0.0f) {
-        return 0;
-    }
-    if (thirdV != firstV) {
-        slope = (firstU - thirdU) / (firstV - thirdV);
-        side = (thirdU + -thirdV * slope) * (secondU + -secondV * slope);
-    } else {
-        side = thirdV * secondV;
-    }
-    if (side > 0.0f) {
-        return 0;
-    }
-    return 1;
+    } while (0);
+    return 0;
 }
 
-/* @stub Exact instruction matching remains unfinished. */
 s32 TestTwoSidedTrackTriangleCrossings(
     u16 *stream, f32 position[3], f32 end[3], s32 wordCount, f32 normalSum[3]) {
     f32 intersection[3];
@@ -156,15 +178,14 @@ s32 TestTwoSidedTrackTriangleCrossings(
     s32 translationX, translationY, translationZ;
     u32 compact;
     u32 vertexAddress;
-    s16 *vertices;
-    s16 *first;
     f32 *normal;
     s32 kind;
     s32 firstIndex, secondIndex, thirdIndex;
-    s32 vertexOffset;
+    s16 *vertices;
     s32 remaining;
     s32 inside;
     f32 endDistance, startDistance, denominator;
+    f32 startX, startY, startZ, endX, endY, endZ;
     s32 hit;
 
     direction[0] = end[0] - position[0];
@@ -188,12 +209,12 @@ s32 TestTwoSidedTrackTriangleCrossings(
         translationX = g_pTrackCollisionVertexBatches[triangle->groupIndex].origin[0];
         translationY = g_pTrackCollisionVertexBatches[triangle->groupIndex].origin[1];
         translationZ = g_pTrackCollisionVertexBatches[triangle->groupIndex].origin[2];
-        localPosition[0] = position[0] - translationX;
-        localPosition[1] = position[1] - translationY;
-        localPosition[2] = position[2] - translationZ;
-        localEnd[0] = end[0] - translationX;
-        localEnd[1] = end[1] - translationY;
-        localEnd[2] = end[2] - translationZ;
+        localPosition[0] = startX = position[0] - translationX;
+        localPosition[1] = startY = position[1] - translationY;
+        localPosition[2] = startZ = position[2] - translationZ;
+        localEnd[0] = endX = end[0] - translationX;
+        localEnd[1] = endY = end[1] - translationY;
+        localEnd[2] = endZ = end[2] - translationZ;
         compact = vertexAddress & TRACK_COLLISION_COMPACT_VERTICES;
         vertexAddress |= TRACK_COLLISION_COMPACT_VERTICES;
         vertices = (s16 *)(unsigned long)vertexAddress;
@@ -205,21 +226,35 @@ s32 TestTwoSidedTrackTriangleCrossings(
         kind = triangle->projectionAndKind & TRACK_COLLISION_KIND_MASK;
         normal = g_pTrackCollisionNormals[triangle->normalIndex];
         if (compact) {
-            vertexOffset = firstIndex * 3 * sizeof(s16);
+            s16 *first;
+
+            first = (s16 *)(unsigned long)(firstIndex * 3 * sizeof(s16) + vertexAddress);
+            intersection[0] = endX - first[0];
+            intersection[1] = endY - first[1];
+            intersection[2] = endZ - first[2];
+            endDistance = intersection[0] * normal[0] + intersection[1] * normal[1] +
+                          intersection[2] * normal[2];
+            intersection[0] = startX - first[0];
+            intersection[1] = startY - first[1];
+            intersection[2] = startZ - first[2];
+            startDistance = intersection[0] * normal[0] + intersection[1] * normal[1] +
+                            intersection[2] * normal[2];
         } else {
-            vertexOffset = firstIndex * TRACK_COLLISION_VERTEX_BYTES;
+            s16 *first;
+
+            first =
+                (s16 *)(unsigned long)(firstIndex * TRACK_COLLISION_VERTEX_BYTES + vertexAddress);
+            intersection[0] = endX - first[0];
+            intersection[1] = endY - first[1];
+            intersection[2] = endZ - first[2];
+            endDistance = intersection[0] * normal[0] + intersection[1] * normal[1] +
+                          intersection[2] * normal[2];
+            intersection[0] = startX - first[0];
+            intersection[1] = startY - first[1];
+            intersection[2] = startZ - first[2];
+            startDistance = intersection[0] * normal[0] + intersection[1] * normal[1] +
+                            intersection[2] * normal[2];
         }
-        first = (s16 *)(unsigned long)(vertexAddress + vertexOffset);
-        intersection[0] = localEnd[0] - first[0];
-        intersection[1] = localEnd[1] - first[1];
-        intersection[2] = localEnd[2] - first[2];
-        endDistance =
-            intersection[0] * normal[0] + intersection[1] * normal[1] + intersection[2] * normal[2];
-        intersection[0] = localPosition[0] - first[0];
-        intersection[1] = localPosition[1] - first[1];
-        intersection[2] = localPosition[2] - first[2];
-        startDistance =
-            intersection[0] * normal[0] + intersection[1] * normal[1] + intersection[2] * normal[2];
         if (startDistance * endDistance < 0.0f) {
             denominator =
                 normal[0] * direction[0] + normal[1] * direction[1] + normal[2] * direction[2];
@@ -234,12 +269,13 @@ s32 TestTwoSidedTrackTriangleCrossings(
                                                                     triangle->projectionAndKind,
                                                                     intersection);
             } else {
-                inside = ProjectedTrackVertexTriangleContainsPoint((Vtx *)vertices,
-                                                                   firstIndex,
-                                                                   secondIndex,
-                                                                   thirdIndex,
-                                                                   triangle->projectionAndKind,
-                                                                   intersection);
+                inside =
+                    ProjectedTrackVertexTriangleContainsPoint((Vtx *)(unsigned long)vertexAddress,
+                                                              firstIndex,
+                                                              secondIndex,
+                                                              thirdIndex,
+                                                              triangle->projectionAndKind,
+                                                              intersection);
             }
             if (inside) {
                 hit = 1;

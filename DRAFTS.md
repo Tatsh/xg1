@@ -54,7 +54,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [TraverseTrackCollisionGeometry](src/n64/drafts/trackcollisiongeometry.c)        | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
 | [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                | `0x800a01d8` | 100.00%             | 2244           | 2244           | Yes         |
 | [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                 | `0x800dfe94` | 100.00%             | 1332           | 1332           | Yes         |
-| [TestTwoSidedTrackTriangleCrossings](src/n64/drafts/twosidedcollision.c)         | `0x800b090c` | 93.35%              | 2528           | 2556           | No          |
+| [TestTwoSidedTrackTriangleCrossings](src/n64/drafts/twosidedcollision.c)         | `0x800b090c` | 100.00%             | 2528           | 2528           | Yes         |
 | [UpdateRacerWeaponProjectile](src/n64/drafts/weaponprojectile.c)                 | `0x800c5180` | 90.75%              | 3612           | 3572           | No          |
 | [RenderRacerWeaponController](src/n64/drafts/weaponrender.c)                     | `0x800c93a4` | 97.69%              | 32436          | 32404          | No          |
 | [UpdateRacerWeaponController](src/n64/drafts/weaponupdate.c)                     | `0x800c6978` | 92.91%              | 10796          | 10952          | No          |
