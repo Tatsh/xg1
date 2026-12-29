@@ -218,76 +218,9 @@ g_abRspGraphicsMoveWord:
     sw         $24, 0($5)
     .size g_abRspGraphicsMoveWord, . - g_abRspGraphicsMoveWord
 
-/* A shared clip plane across all vertices culls the display list. The first
- * stack load in EndDisplayList also fills the final branch delay slot.
- */
-    .equ VERTEX_BYTES, 40
-    .equ VERTEX_CLIP_FLAGS, 0x24
-    .equ CLIP_PLANE_MASK, 0x7030
-    .equ RspGraphicsCullDisplayList, 0x04001310
-    .equ CULL_DISPATCH_OFFSET, RspGraphicsDispatch - RspGraphicsCullDisplayList
-    .section .rspgraphics.end_display_list, "a"
-    .balign 4
-    .globl g_abRspGraphicsCullDisplayList
-    .type g_abRspGraphicsCullDisplayList, @object
-g_abRspGraphicsCullDisplayList:
-    lhu        $25, VERTEX_TABLE($25)
-    lhu        $24, VERTEX_TABLE($24)
-    ori        $2, $zero, CLIP_PLANE_MASK
-.L_check_vertex:
-    lh         $3, VERTEX_CLIP_FLAGS($25)
-    and        $2, $2, $3
-    bne        $25, $24, .L_check_vertex
-    addi       $25, $25, VERTEX_BYTES
-    beqz       $2, g_abRspGraphicsCullDisplayList + CULL_DISPATCH_OFFSET
-    .size g_abRspGraphicsCullDisplayList, . - g_abRspGraphicsCullDisplayList
-
-/* An empty return stack ends the task. A restored cursor needs a fresh command batch. */
-    .equ DISPLAY_LIST_STACK_BYTES, 0x38
-    .equ DISPLAY_LIST_STACK, 0x398
-    .equ RspGraphicsEndTask, 0x040010bc
-    .equ RspGraphicsEndDisplayList, 0x04001330
-    .globl g_abRspGraphicsEndDisplayList
-    .type g_abRspGraphicsEndDisplayList, @object
-g_abRspGraphicsEndDisplayList:
-    lb         $2, DISPLAY_LIST_STACK_BYTES($29)
-    addi       $2, $2, -4
-    bltz       $2, g_abRspGraphicsEndDisplayList + (RspGraphicsEndTask - RspGraphicsEndDisplayList)
-    addi       $3, $2, DISPLAY_LIST_STACK
-    lw         $26, 0($3)
-    sb         $2, DISPLAY_LIST_STACK_BYTES($29)
-    j          RspGraphicsDispatch
-    addi       $28, $27, 0
-    .size g_abRspGraphicsEndDisplayList, . - g_abRspGraphicsEndDisplayList
-
-/* The command payload selects which geometry flags to enable. */
     .equ GEOMETRY_MODE, 4
-    .section .rspgraphics.geometry_mode, "a"
-    .balign 4
-    .globl g_abRspGraphicsSetGeometryMode
-    .type g_abRspGraphicsSetGeometryMode, @object
-g_abRspGraphicsSetGeometryMode:
-    lw         $2, GEOMETRY_MODE($29)
-    or         $2, $2, $24
-    j          RspGraphicsDispatch
-    sw         $2, GEOMETRY_MODE($29)
-    .size g_abRspGraphicsSetGeometryMode, . - g_abRspGraphicsSetGeometryMode
-
-/* The command payload selects which geometry flags to disable. */
-    .globl g_abRspGraphicsClearGeometryMode
-    .type g_abRspGraphicsClearGeometryMode, @object
-g_abRspGraphicsClearGeometryMode:
-    lw         $2, GEOMETRY_MODE($29)
-    nor        $3, $24, $zero
-    and        $2, $2, $3
-    j          RspGraphicsDispatch
-    sw         $2, GEOMETRY_MODE($29)
-    .size g_abRspGraphicsClearGeometryMode, . - g_abRspGraphicsClearGeometryMode
-
 /* The texture enable bit occupies bit 1 in the geometry mode and bit 0 in the command. */
     .equ TEXTURE_COMMAND, 0x10
-    .section .rspgraphics.texture, "a"
-    .balign 4
     .globl g_abRspGraphicsTexture
     .type g_abRspGraphicsTexture, @object
 g_abRspGraphicsTexture:
@@ -331,11 +264,81 @@ g_abRspGraphicsSetOtherMode:
     lw         $24, OTHER_MODE_LOW($29)
     .size g_abRspGraphicsSetOtherMode, . - g_abRspGraphicsSetOtherMode
 
+/* A shared clip plane across all vertices culls the display list. The first
+ * stack load in EndDisplayList also fills the final branch delay slot.
+ */
+    .equ VERTEX_BYTES, 40
+    .equ VERTEX_CLIP_FLAGS, 0x24
+    .equ CLIP_PLANE_MASK, 0x7030
+    .equ RspGraphicsCullDisplayList, 0x04001310
+    .equ CULL_DISPATCH_OFFSET, RspGraphicsDispatch - RspGraphicsCullDisplayList
+    .globl g_abRspGraphicsCullDisplayList
+    .type g_abRspGraphicsCullDisplayList, @object
+g_abRspGraphicsCullDisplayList:
+    lhu        $25, VERTEX_TABLE($25)
+    lhu        $24, VERTEX_TABLE($24)
+    ori        $2, $zero, CLIP_PLANE_MASK
+.L_check_vertex:
+    lh         $3, VERTEX_CLIP_FLAGS($25)
+    and        $2, $2, $3
+    bne        $25, $24, .L_check_vertex
+    addi       $25, $25, VERTEX_BYTES
+    beqz       $2, g_abRspGraphicsCullDisplayList + CULL_DISPATCH_OFFSET
+    .size g_abRspGraphicsCullDisplayList, . - g_abRspGraphicsCullDisplayList
+
+/* An empty return stack ends the task. A restored cursor needs a fresh command batch. */
+    .equ DISPLAY_LIST_STACK_BYTES, 0x38
+    .equ DISPLAY_LIST_STACK, 0x398
+    .equ RspGraphicsEndTask, 0x040010bc
+    .equ RspGraphicsEndDisplayList, 0x04001330
+    .globl g_abRspGraphicsEndDisplayList
+    .type g_abRspGraphicsEndDisplayList, @object
+g_abRspGraphicsEndDisplayList:
+    lb         $2, DISPLAY_LIST_STACK_BYTES($29)
+    addi       $2, $2, -4
+    bltz       $2, g_abRspGraphicsEndDisplayList + (RspGraphicsEndTask - RspGraphicsEndDisplayList)
+    addi       $3, $2, DISPLAY_LIST_STACK
+    lw         $26, 0($3)
+    sb         $2, DISPLAY_LIST_STACK_BYTES($29)
+    j          RspGraphicsDispatch
+    addi       $28, $27, 0
+    .size g_abRspGraphicsEndDisplayList, . - g_abRspGraphicsEndDisplayList
+
+/* The command payload selects which geometry flags to enable. */
+    .globl g_abRspGraphicsSetGeometryMode
+    .type g_abRspGraphicsSetGeometryMode, @object
+g_abRspGraphicsSetGeometryMode:
+    lw         $2, GEOMETRY_MODE($29)
+    or         $2, $2, $24
+    j          RspGraphicsDispatch
+    sw         $2, GEOMETRY_MODE($29)
+    .size g_abRspGraphicsSetGeometryMode, . - g_abRspGraphicsSetGeometryMode
+
+/* The command payload selects which geometry flags to disable. */
+    .globl g_abRspGraphicsClearGeometryMode
+    .type g_abRspGraphicsClearGeometryMode, @object
+g_abRspGraphicsClearGeometryMode:
+    lw         $2, GEOMETRY_MODE($29)
+    nor        $3, $24, $zero
+    and        $2, $2, $3
+    j          RspGraphicsDispatch
+    sw         $2, GEOMETRY_MODE($29)
+    .size g_abRspGraphicsClearGeometryMode, . - g_abRspGraphicsClearGeometryMode
+
+/* The command supplies a byte offset within the transformed vertex. */
+    .globl g_abRspGraphicsModifyVertex
+    .type g_abRspGraphicsModifyVertex, @object
+g_abRspGraphicsModifyVertex:
+    lbu        $2, -7($27)
+    lhu        $3, VERTEX_TABLE($25)
+    add        $3, $3, $2
+    j          RspGraphicsDispatch
+    sw         $24, 0($3)
+    .size g_abRspGraphicsModifyVertex, . - g_abRspGraphicsModifyVertex
+
 /* RDPHALF_2 reloads the first word from the slot below the task state. */
     .equ RspGraphicsNextCommand, 0x040010ac
     .equ RDP_HALF_WORD, -4
-    .section .rspgraphics.rdp_half_one, "a"
-    .balign 4
     .globl g_abRspGraphicsRdpHalfOne
     .type g_abRspGraphicsRdpHalfOne, @object
 g_abRspGraphicsRdpHalfOne:

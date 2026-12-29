@@ -112,6 +112,10 @@
       "address": "0x80077a78",
       "size": 36
     },
+    "g_abRspGraphicsModifyVertex": {
+      "address": "0x80077bf4",
+      "size": 20
+    },
     "g_abRspGraphicsMoveWord": {
       "address": "0x80077b10",
       "size": 24
