@@ -10,8 +10,10 @@
     .equ RspAudioWriteDma, 0x040011b0
     .equ RspAudioDispatch, 0x04001118
     .equ RspAudioLoadBuffer, 0x04001214
+    .equ RspAudioSaveBuffer, 0x04001254
     .equ AUDIO_SEGMENTS, 0x320
     .equ AUDIO_INPUT, 0
+    .equ AUDIO_OUTPUT, 2
     .equ AUDIO_COUNT, 4
 
     .section .rspcommands, "a"
@@ -83,25 +85,30 @@ g_abRspAudioWriteDma:
     .section .rspcommands.input, "a"
     nop                            /* The buffer clear handler returns to dispatch with a nop. */
 
-/* The handler uses the input address and byte count set by the buffer command. */
-    .globl g_abRspAudioLoadBuffer
-    .type g_abRspAudioLoadBuffer, @object
-g_abRspAudioLoadBuffer:
+/* Both handlers use the address and byte count set by the buffer command. */
+    .macro audio_transfer symbol, entry, buffer, dma
+    .globl \symbol
+    .type \symbol, @object
+\symbol:
     lhu        $3, AUDIO_COUNT($24)
-    beqz       $3, g_abRspAudioLoadBuffer + (RspAudioDispatch - RspAudioLoadBuffer)
+    beqz       $3, \symbol + (RspAudioDispatch - \entry)
     sll        $2, $25, 8
     srl        $2, $2, 8           /* The low 24 bits hold the segment offset. */
     srl        $4, $25, 24
     sll        $4, $4, 2
     lw         $5, AUDIO_SEGMENTS($4)
     add        $2, $2, $5
-    lhu        $1, AUDIO_INPUT($24)
-    jal        RspAudioReadDma
+    lhu        $1, \buffer($24)
+    jal        \dma
     addi       $3, $3, -1
-.L_load_wait:
+1:
     mfc0       $1, $6
-    bnez       $1, .L_load_wait
+    bnez       $1, 1b
     nop
     j          RspAudioDispatch
     mtc0       $zero, $7           /* Release the semaphore after DMA completes. */
-    .size g_abRspAudioLoadBuffer, . - g_abRspAudioLoadBuffer
+    .size \symbol, . - \symbol
+    .endm
+
+    audio_transfer g_abRspAudioLoadBuffer, RspAudioLoadBuffer, AUDIO_INPUT, RspAudioReadDma
+    audio_transfer g_abRspAudioSaveBuffer, RspAudioSaveBuffer, AUDIO_OUTPUT, RspAudioWriteDma

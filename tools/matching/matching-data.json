@@ -12,6 +12,10 @@
       "address": "0x80076b14",
       "size": 44
     },
+    "g_abRspAudioSaveBuffer": {
+      "address": "0x80076be4",
+      "size": 64
+    },
     "g_abRspAudioWriteDma": {
       "address": "0x80076b40",
       "size": 44
