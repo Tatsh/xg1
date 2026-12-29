@@ -16,6 +16,7 @@
     .equ AUDIO_INPUT, 0
     .equ AUDIO_OUTPUT, 2
     .equ AUDIO_COUNT, 4
+    .equ AUDIO_SAMPLE_BASE, 0x5c0
 
     .section .rspcommands, "a"
     .balign 16
@@ -83,8 +84,32 @@ g_abRspAudioWriteDma:
     .error "The audio DMA write entry moved in IMEM."
     .endif
 
-    .section .rspcommands.input, "a"
-    nop                            /* The buffer clear handler returns to dispatch with a nop. */
+    .equ RspAudioClearBuffer, 0x040011dc
+    /* The CPU assembler lacks RSP vector mnemonics. SDV offsets count doublewords. */
+    .equ VECTOR_XOR, (0x12 << 26) | (16 << 21) | 0x2c
+    .equ SDV, (0x3a << 26) | (3 << 11)
+    .if RspAudioClearBuffer - RspAudioLoadCommands - (. - g_abRspAudioLoadCommands)
+    .error "The audio buffer clear entry moved in IMEM."
+    .endif
+    .globl g_abRspAudioClearBuffer
+    .type g_abRspAudioClearBuffer, @object
+g_abRspAudioClearBuffer:
+    andi       $3, $25, 0xffff
+    beqz       $3, g_abRspAudioLoadCommands + (RspAudioDispatch - RspAudioLoadCommands)
+    addi       $4, $zero, AUDIO_SAMPLE_BASE
+    andi       $2, $26, 0xffff
+    add        $2, $2, $4
+    .word      VECTOR_XOR | (1 << 16) | (1 << 11) | (1 << 6)  /* v1 = v1 XOR v1. */
+    addi       $3, $3, -16
+.L_clear:
+    .word      SDV | (2 << 21) | (1 << 16) | 0  /* Store v1[0..7] at $2. */
+    .word      SDV | (2 << 21) | (1 << 16) | 1  /* Store v1[0..7] at $2 + 8. */
+    addi       $2, $2, 16
+    bgtz       $3, .L_clear
+    addi       $3, $3, -16
+    j          RspAudioDispatch
+    nop
+    .size g_abRspAudioClearBuffer, . - g_abRspAudioClearBuffer
 
 /* Both handlers use the address and byte count set by the buffer command. */
     .macro audio_transfer symbol, entry, buffer, dma
@@ -147,7 +172,6 @@ g_abRspAudioSetSegment:
     sw         $3, AUDIO_SEGMENTS($4)
     .size g_abRspAudioSetSegment, . - g_abRspAudioSetSegment
 
-    .equ AUDIO_SAMPLE_BASE, 0x5c0
     .equ AUDIO_AUX_FLAG, 8
     .globl g_abRspAudioSetBuffer
     .type g_abRspAudioSetBuffer, @object
