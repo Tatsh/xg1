@@ -6,8 +6,9 @@
 
 void DrawTrackHighScorePreview(s32 trackIndex, s32 opacity, s32 stationary) {
     u16 time[TRACK_PREVIEW_TIME_BUFFER];
-    s32 baseline, tipY, alpha, inverseOpacity;
-    s32 row, offset, ticks, x, y;
+    s32 baseline, tipY, alpha;
+    s32 row, offset, ticks, rowUnits, rowTop;
+    s32 valueX;
     f32 fraction;
     Vtx *vertices;
 
@@ -70,20 +71,25 @@ void DrawTrackHighScorePreview(s32 trackIndex, s32 opacity, s32 stationary) {
                               TRACK_PREVIEW_TITLE_HEIGHT,
                               TRACK_PREVIEW_TEXT_RGB,
                               alpha);
-    inverseOpacity = TRACK_PREVIEW_OPACITY_ONE - opacity;
+    valueX = TRACK_PREVIEW_VALUE_X;
     for (row = 0; row < TRACK_RECORD_RANKS; row++) {
+        rowUnits = row * TRACK_PREVIEW_ROW_UNITS;
         ticks = g_sLiveGameSave.tracks[trackIndex].lapRecords[row].ticks;
         offset = 0;
         if (!stationary) {
-            fraction = (f32)inverseOpacity * TRACK_PREVIEW_FRACTION_SCALE;
-            fraction = (TRACK_RECORD_RANKS - 1 - row) * TRACK_PREVIEW_RANK_DELAY -
-                       (f32)(fraction * fraction * fraction * TRACK_PREVIEW_CUBIC_SCALE);
+            fraction = (f32)(TRACK_PREVIEW_OPACITY_ONE - opacity) * TRACK_PREVIEW_FRACTION_SCALE;
+            fraction = fraction * fraction * fraction * TRACK_PREVIEW_CUBIC_SCALE;
+            fraction = (TRACK_RECORD_RANKS - 1 - row) * TRACK_PREVIEW_RANK_DELAY - fraction;
             fraction = TRACK_PREVIEW_MIN(fraction, 0.0f);
             offset = fraction;
         }
         if (g_sLiveGameSave.selectedRaceMode == TRACK_PREVIEW_POINTS_MODE) {
-            x = TRACK_PREVIEW_VALUE_X + offset;
-            y = baseline + row * TRACK_PREVIEW_ROW_HEIGHT;
+            s32 x;
+            s32 y;
+
+            rowTop = rowUnits * TRACK_PREVIEW_ROW_UNIT_HEIGHT;
+            x = valueX + offset;
+            y = baseline + rowTop;
             RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                       g_szTrackPreviewScoreFormat,
                                       TRACK_PREVIEW_VALUE_LAYOUT,
@@ -101,6 +107,10 @@ void DrawTrackHighScorePreview(s32 trackIndex, s32 opacity, s32 stationary) {
                                       TRACK_PREVIEW_TEXT_SCALE,
                                       g_sLiveGameSave.tracks[trackIndex].scoreRecords[row].name);
         } else {
+            s32 x;
+            s32 y;
+
+            rowTop = rowUnits * TRACK_PREVIEW_ROW_UNIT_HEIGHT;
             FormatWideTextFromByteFormatString(
                 time,
                 g_szTrackPreviewTimeFormat,
@@ -108,8 +118,8 @@ void DrawTrackHighScorePreview(s32 trackIndex, s32 opacity, s32 stationary) {
                 (ticks / TRACK_PREVIEW_TICKS_PER_SECOND) % TRACK_PREVIEW_SECONDS_PER_MINUTE,
                 ((ticks % TRACK_PREVIEW_TICKS_PER_SECOND) * TRACK_PREVIEW_HUNDREDTHS) /
                     TRACK_PREVIEW_TICKS_PER_SECOND);
-            x = TRACK_PREVIEW_VALUE_X + offset;
-            y = baseline + row * TRACK_PREVIEW_ROW_HEIGHT;
+            x = valueX + offset;
+            y = baseline + rowTop;
             RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                       g_szTrackPreviewWideTimeFormat,
                                       TRACK_PREVIEW_VALUE_LAYOUT,

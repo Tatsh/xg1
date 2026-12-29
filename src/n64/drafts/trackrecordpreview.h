@@ -27,7 +27,8 @@ enum {
     TRACK_PREVIEW_RANK_DELAY = 8,        /*!< Horizontal animation stagger per rank. */
     TRACK_PREVIEW_VALUE_X = 38,          /*!< Record value's horizontal origin. */
     TRACK_PREVIEW_NAME_OFFSET = 62,      /*!< Name origin relative to the record value. */
-    TRACK_PREVIEW_ROW_HEIGHT = 28,       /*!< Vertical separation between record rows. */
+    TRACK_PREVIEW_ROW_UNITS = 7,         /*!< Record row separation in layout units. */
+    TRACK_PREVIEW_ROW_UNIT_HEIGHT = 4,   /*!< Pixels per record row layout unit. */
     TRACK_PREVIEW_VALUE_WIDTH = 44,      /*!< Numeric score region width. */
     TRACK_PREVIEW_TIME_WIDTH = 50,       /*!< Formatted lap-time region width. */
     TRACK_PREVIEW_VALUE_LAYOUT = 4,      /*!< Text layout flags for values. */
