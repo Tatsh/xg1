@@ -5,6 +5,7 @@
     .set noat
     .equ AUDIO_COMMAND_BUFFER, 0x380
     .equ AUDIO_BATCH_BYTES, 40 * 8
+    .equ RspAudioLoadCommands, 0x04001150
     .equ RspAudioReadDma, 0x04001184
 
     .section .rspcommands, "a"
@@ -27,3 +28,26 @@ g_abRspAudioLoadCommands:
     jr         $5
     nop
     .size g_abRspAudioLoadCommands, . - g_abRspAudioLoadCommands
+
+/* The caller releases the semaphore after the transfer finishes. */
+    .globl g_abRspAudioReadDma
+    .type g_abRspAudioReadDma, @object
+g_abRspAudioReadDma:
+.L_acquire:
+    mfc0       $4, $7              /* Reading the semaphore also sets it. */
+    bnez       $4, .L_acquire
+    nop
+.L_wait_slot:
+    mfc0       $4, $5              /* Wait for space in the DMA queue. */
+    bnez       $4, .L_wait_slot
+    nop
+    mtc0       $1, $0              /* DMEM destination. */
+    mtc0       $2, $1              /* RDRAM source. */
+    mtc0       $3, $2              /* Writing the length starts the read. */
+    jr         $ra
+    nop
+    .size g_abRspAudioReadDma, . - g_abRspAudioReadDma
+
+    .if RspAudioReadDma - RspAudioLoadCommands - (g_abRspAudioReadDma - g_abRspAudioLoadCommands)
+    .error "The audio DMA entry moved in IMEM."
+    .endif

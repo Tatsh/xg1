@@ -3,6 +3,10 @@
     "g_abRspAudioLoadCommands": {
       "address": "0x80076ae0",
       "size": 52
+    },
+    "g_abRspAudioReadDma": {
+      "address": "0x80076b14",
+      "size": 44
     }
   },
   "src/n64/libultra/io/rspboot.s": {
