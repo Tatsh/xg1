@@ -346,3 +346,30 @@ g_abRspGraphicsQueueCommandDma:
     jr         $2
     srl        $2, $25, 23
     .size g_abRspGraphicsQueueCommandDma, . - g_abRspGraphicsQueueCommandDma
+
+/* Commands that already checked for a yield enter at RspGraphicsNextCommand.
+ * The buffer cursor and limit coincide when the next batch is due.
+ */
+    .equ SP_STATUS_SIGNAL_0, 0x80
+    .equ YIELD_OVERLAY_ENTRY, 0x26
+    .equ COMMAND_RETURN, 0x104
+    .equ RspGraphicsLoadDisplayList, 0x040010c8
+    .equ RspGraphicsYieldTask, 0x040010c0
+    .equ RspGraphicsDispatchDma, 0x04001064
+    .globl g_abRspGraphicsDispatch
+    .type g_abRspGraphicsDispatch, @object
+g_abRspGraphicsDispatch:
+    mfc0       $2, $4
+    andi       $2, $2, SP_STATUS_SIGNAL_0
+    bnez       $2, g_abRspGraphicsDispatch + (RspGraphicsYieldTask - RspGraphicsDispatch)
+    lh         $21, YIELD_OVERLAY_ENTRY($zero)
+.L_next_command:
+    bne        $28, $27, g_abRspGraphicsDispatch + (RspGraphicsDispatchDma - RspGraphicsDispatch)
+    lw         $25, 0($27)
+    j          RspGraphicsLoadDisplayList
+    lh         $ra, COMMAND_RETURN($zero)
+    .size g_abRspGraphicsDispatch, . - g_abRspGraphicsDispatch
+
+    .if (.L_next_command - g_abRspGraphicsDispatch) - (RspGraphicsNextCommand - RspGraphicsDispatch)
+    .error "The next command entry moved in IMEM."
+    .endif
