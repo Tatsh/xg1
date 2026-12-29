@@ -36,6 +36,10 @@
       "address": "0x80076c7c",
       "size": 60
     },
+    "g_abRspAudioSetLoop": {
+      "address": "0x80076ddc",
+      "size": 36
+    },
     "g_abRspAudioSetSegment": {
       "address": "0x80076c60",
       "size": 28

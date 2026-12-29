@@ -285,3 +285,18 @@ g_abRspAudioMoveBuffer:
     j          RspAudioDispatch
     nop
     .size g_abRspAudioMoveBuffer, . - g_abRspAudioMoveBuffer
+
+    .equ AUDIO_LOOP_ADDRESS, 16
+    .globl g_abRspAudioSetLoop
+    .type g_abRspAudioSetLoop, @object
+g_abRspAudioSetLoop:
+    sll        $1, $25, 8
+    srl        $1, $1, 8
+    srl        $3, $25, 24
+    sll        $3, $3, 2
+    lw         $2, AUDIO_SEGMENTS($3)
+    add        $1, $1, $2
+    sw         $1, AUDIO_LOOP_ADDRESS($24)
+    j          RspAudioDispatch
+    nop
+    .size g_abRspAudioSetLoop, . - g_abRspAudioSetLoop
