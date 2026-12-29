@@ -18,6 +18,9 @@ void SelectStrongestLocalPointLights(PairedLightingState *lighting, f32 x, f32 y
     f32 attenuation;
     Lights7 *lights;
     LevelDataRootPrefixCandidate *root;
+    LevelSpatialCellCandidate **cells;
+    s32 countX;
+    s32 countZ;
     LevelSpatialCellCandidate *cell;
     LevelPointLightPrefixCandidate **candidates;
     LevelPointLightPrefixCandidate *light;
@@ -33,14 +36,16 @@ void SelectStrongestLocalPointLights(PairedLightingState *lighting, f32 x, f32 y
     cellX = (s32)(x - root->spatialOrigin[0]) / root->spatialCellSize;
     cellY = (s32)(y - root->spatialOrigin[1]) / root->spatialCellSize;
     cellZ = (s32)(z - root->spatialOrigin[2]) / root->spatialCellSize;
-    if (cellX < 0 || cellX >= root->spatialCellsX || cellZ < 0 || cellZ >= root->spatialCellsZ) {
+    cells = root->spatialCells;
+    countX = root->spatialCellsX;
+    countZ = root->spatialCellsZ;
+    if ((cellX >= countX || cellX < 0) || (cellZ >= countZ || cellZ < 0)) {
         return;
     }
     previousCount = lighting->lightCounts[g_nViewportMatrixBank];
     g_nSelectedPointLightCount = 0;
-    cell = root->spatialCells[cellZ * root->spatialCellsX + cellX];
-    if (cell) {
-        for (; cell->payload.data; cell++) {
+    if (*(cells + cellX + cellZ * countX)) {
+        for (cell = *(cells + cellX + cellZ * countX); cell->payload.data; cell++) {
             if (!(cell->countAndFlags & LEVEL_CELL_POINT_LIGHTS) || cellY < cell->minimumY ||
                 cellY > cell->maximumY) {
                 continue;
@@ -80,7 +85,8 @@ void SelectStrongestLocalPointLights(PairedLightingState *lighting, f32 x, f32 y
                         directionY * POINT_LIGHT_DIRECTION_SCALE;
                     lights->l[g_nSelectedPointLightCount].l.dir[2] =
                         directionZ * POINT_LIGHT_DIRECTION_SCALE;
-                    intensities[g_nSelectedPointLightCount++] = intensity;
+                    intensities[g_nSelectedPointLightCount] = intensity;
+                    g_nSelectedPointLightCount++;
                 } else {
                     weakestIntensity = intensities[0];
                     weakest = 0;
