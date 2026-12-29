@@ -108,6 +108,10 @@
       "address": "0x80077b10",
       "size": 24
     },
+    "g_abRspGraphicsRdpCommand": {
+      "address": "0x80077c18",
+      "size": 84
+    },
     "g_abRspGraphicsRdpHalfOne": {
       "address": "0x80077c08",
       "size": 8

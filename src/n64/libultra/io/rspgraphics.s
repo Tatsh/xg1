@@ -299,3 +299,36 @@ g_abRspGraphicsRdpHalfTwo:
     j          RspGraphicsEmitCommand
     lw         $25, RDP_HALF_WORD($29)
     .size g_abRspGraphicsRdpHalfTwo, . - g_abRspGraphicsRdpHalfTwo
+
+/* RDPHALF_2 enters after address resolution. Publish the output cursor to
+ * DPC_END after each DMA write completes.
+ */
+    .equ RspGraphicsFlushCommands, 0x04001168
+    .equ RspGraphicsResolveSegmentAddress, 0x0400110c
+    .equ RspGraphicsRdpCommand, 0x04001398
+    .globl g_abRspGraphicsRdpCommand
+    .type g_abRspGraphicsRdpCommand, @object
+g_abRspGraphicsRdpCommand:
+    sra        $2, $25, 24
+    addi       $2, $2, 3
+    bltz       $2, .L_emit_command
+    addi       $2, $2, 24
+    jal        RspGraphicsResolveSegmentAddress
+    add        $19, $24, $zero
+    add        $24, $19, $zero
+.L_emit_command:
+    jal        RspGraphicsWaitForDma
+    lw         $21, OUTPUT_CURSOR($29)
+    mtc0       $21, $9
+    sw         $25, 0($23)
+    sw         $24, 4($23)
+    jal        RspGraphicsFlushCommands
+    addi       $23, $23, 8
+    jal        RspGraphicsWaitForDma
+    lw         $21, OUTPUT_CURSOR($29)
+    mtc0       $21, $9
+    bgtz       $2, g_abRspGraphicsRdpCommand + (RspGraphicsDispatch - RspGraphicsRdpCommand)
+    nop
+    j          RspGraphicsNextCommand
+    andi       $2, $2, 0x1fe
+    .size g_abRspGraphicsRdpCommand, . - g_abRspGraphicsRdpCommand
