@@ -260,3 +260,28 @@ g_abRspAudioInterleave:
     j          RspAudioDispatch
     nop
     .size g_abRspAudioInterleave, . - g_abRspAudioInterleave
+
+    .equ RspAudioMoveBuffer, 0x0400140c
+    .equ LDV, (0x32 << 26) | (3 << 11)
+    .globl g_abRspAudioMoveBuffer
+    .type g_abRspAudioMoveBuffer, @object
+g_abRspAudioMoveBuffer:
+    andi       $1, $25, 0xffff
+    beqz       $1, g_abRspAudioMoveBuffer + (RspAudioDispatch - RspAudioMoveBuffer)
+    andi       $2, $26, 0xffff
+    addi       $2, $2, AUDIO_SAMPLE_BASE
+    srl        $3, $25, 16
+    addi       $3, $3, AUDIO_SAMPLE_BASE
+.L_move_buffer:
+    /* Read both halves before writing because the sample ranges can overlap. */
+    .word      LDV | (2 << 21) | (1 << 16)
+    .word      LDV | (2 << 21) | (2 << 16) | 1
+    addi       $1, $1, -16
+    addi       $2, $2, 16
+    .word      SDV | (3 << 21) | (1 << 16)
+    .word      SDV | (3 << 21) | (2 << 16) | 1
+    bgtz       $1, .L_move_buffer
+    addi       $3, $3, 16
+    j          RspAudioDispatch
+    nop
+    .size g_abRspAudioMoveBuffer, . - g_abRspAudioMoveBuffer

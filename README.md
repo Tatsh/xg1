@@ -232,6 +232,7 @@ The buffer setup handler matches all 60 bytes at `0x80076c7c`.
 The buffer clear handler matches all 56 bytes at `0x80076b6c`.
 The volume handler matches all 100 bytes at `0x80076cb8`.
 The stereo interleave handler matches all 128 bytes at `0x80076d1c`.
+The DMEM move handler matches all 64 bytes at `0x80076d9c`.
 Racer model descriptors and preview scan geometry match all 536 bytes.
 The preview draft generates a mixed float and double pool with a matching 144-byte prefix.
 Remaining pool bytes and routine instructions are unfinished.
