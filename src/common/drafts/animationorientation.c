@@ -18,7 +18,6 @@ static __inline__ s32 TryBuildAnimationUpVector(f64 referenceX,
     return 1;
 }
 
-/* @stub Exact instruction matching remains unfinished. */
 void UpdateSceneAnimationSlotOrientation(SceneAnimationSlot *slot,
                                          SceneAnimationSlot *target,
                                          s32 firstFrame,
@@ -29,13 +28,18 @@ void UpdateSceneAnimationSlotOrientation(SceneAnimationSlot *slot,
     SceneAnimationBezierPoints secondPoints;
     f64 firstPosition[3];
     f64 secondPosition[3];
-    f32 transformed[3];
+    f32 valueX;
+    f32 valueY;
+    f32 valueZ;
     f32 secondStartRoll;
     f32 secondEndRoll;
-    s32 *firstCoordinates;
-    s32 *secondCoordinates;
+    SceneAnimationMotionKey *firstMotion;
+    SceneAnimationMotionKey *secondMotion;
     SceneAnimationFrameKey *firstFrameKey;
     SceneAnimationFrameKey *secondFrameKey;
+    SceneAnimationFrameKey *firstTargetKey;
+    SceneAnimationFrameKey *secondTargetKey;
+    SceneAnimationScalarKey *keys;
     SceneAnimationScalarKey *firstKey;
     SceneAnimationScalarKey *secondKey;
     SceneAnimationScalarKey *firstNext;
@@ -50,11 +54,12 @@ void UpdateSceneAnimationSlotOrientation(SceneAnimationSlot *slot,
 
     firstFrameKey = slot->frameKeys ? &slot->frameKeys[firstFrame] : 0;
     secondFrameKey = slot->frameKeys ? &slot->frameKeys[secondFrame] : 0;
-    firstKey = slot->scalarKeys;
-    secondKey = firstKey;
+    keys = slot->scalarKeys;
+    firstKey = keys;
     if (firstFrameKey) {
         firstKey += firstFrameKey->keyIndex;
     }
+    secondKey = keys;
     if (secondFrameKey) {
         secondKey += secondFrameKey->keyIndex;
     }
@@ -72,17 +77,17 @@ void UpdateSceneAnimationSlotOrientation(SceneAnimationSlot *slot,
                           ANIMATION_OBJECT_SCALE * fraction;
         if (target) {
             if (target->frameKeys) {
-                firstParameter =
-                    target->frameKeys[firstFrame].positionFraction * ANIMATION_KEY_FRACTION_SCALE;
-                secondParameter =
-                    target->frameKeys[secondFrame].positionFraction * ANIMATION_KEY_FRACTION_SCALE;
-                firstCoordinates =
-                    target->motionKeys[target->frameKeys[firstFrame].keyIndex].curved.position;
-                secondCoordinates =
-                    target->motionKeys[target->frameKeys[secondFrame].keyIndex].curved.position;
+                firstTargetKey = &target->frameKeys[firstFrame];
+                secondTargetKey = &target->frameKeys[secondFrame];
+                firstParameter = firstTargetKey->positionFraction * ANIMATION_KEY_FRACTION_SCALE;
+                secondParameter = secondTargetKey->positionFraction * ANIMATION_KEY_FRACTION_SCALE;
+                firstMotion = &target->motionKeys[firstTargetKey->keyIndex];
+                secondMotion = &target->motionKeys[secondTargetKey->keyIndex];
                 for (i = 0; i < ANIMATION_BEZIER_COORDINATES; i++) {
-                    firstPoints.coordinates[i] = firstCoordinates[i] * ANIMATION_POSITION_SCALE;
-                    secondPoints.coordinates[i] = secondCoordinates[i] * ANIMATION_POSITION_SCALE;
+                    firstPoints.coordinates[i] =
+                        firstMotion->curved.position[i] * ANIMATION_POSITION_SCALE;
+                    secondPoints.coordinates[i] =
+                        secondMotion->curved.position[i] * ANIMATION_POSITION_SCALE;
                 }
                 EvaluateCubicBezierPosition(firstPoints.points, firstParameter, firstPosition);
                 EvaluateCubicBezierPosition(secondPoints.points, secondParameter, secondPosition);
@@ -93,9 +98,9 @@ void UpdateSceneAnimationSlotOrientation(SceneAnimationSlot *slot,
                 firstPosition[2] =
                     firstPosition[2] * (1.0 - fraction) + secondPosition[2] * fraction;
             } else {
+                firstMotion = target->motionKeys;
                 for (i = 0; i < 3; i++) {
-                    firstPosition[i] =
-                        target->motionKeys->fixed.position[i] * ANIMATION_POSITION_SCALE;
+                    firstPosition[i] = firstMotion->fixed.position[i] * ANIMATION_POSITION_SCALE;
                 }
             }
             x = firstPosition[0] - slot->position[0];
@@ -104,12 +109,14 @@ void UpdateSceneAnimationSlotOrientation(SceneAnimationSlot *slot,
         } else {
             if (slot->frameKeys) {
                 firstParameter = firstFrameKey->directionFraction * ANIMATION_KEY_FRACTION_SCALE;
+                firstMotion = &slot->motionKeys[firstFrameKey->keyIndex];
                 secondParameter = secondFrameKey->directionFraction * ANIMATION_KEY_FRACTION_SCALE;
-                firstCoordinates = slot->motionKeys[firstFrameKey->keyIndex].curved.direction;
-                secondCoordinates = slot->motionKeys[secondFrameKey->keyIndex].curved.direction;
+                secondMotion = &slot->motionKeys[secondFrameKey->keyIndex];
                 for (i = 0; i < ANIMATION_BEZIER_COORDINATES; i++) {
-                    firstPoints.coordinates[i] = firstCoordinates[i] * ANIMATION_POSITION_SCALE;
-                    secondPoints.coordinates[i] = secondCoordinates[i] * ANIMATION_POSITION_SCALE;
+                    firstPoints.coordinates[i] =
+                        firstMotion->curved.direction[i] * ANIMATION_POSITION_SCALE;
+                    secondPoints.coordinates[i] =
+                        secondMotion->curved.direction[i] * ANIMATION_POSITION_SCALE;
                 }
                 EvaluateCubicBezierPosition(firstPoints.points, firstParameter, firstPosition);
                 EvaluateCubicBezierPosition(secondPoints.points, secondParameter, secondPosition);
@@ -120,9 +127,9 @@ void UpdateSceneAnimationSlotOrientation(SceneAnimationSlot *slot,
                 firstPosition[2] =
                     firstPosition[2] * (1.0 - fraction) + secondPosition[2] * fraction;
             } else {
+                firstMotion = slot->motionKeys;
                 for (i = 0; i < 3; i++) {
-                    firstPosition[i] =
-                        slot->motionKeys->fixed.direction[i] * ANIMATION_POSITION_SCALE;
+                    firstPosition[i] = firstMotion->fixed.direction[i] * ANIMATION_POSITION_SCALE;
                 }
             }
             x = firstPosition[0];
@@ -143,15 +150,15 @@ void UpdateSceneAnimationSlotOrientation(SceneAnimationSlot *slot,
             TryBuildAnimationUpVector(
                 0.0, 1.0, 0.0, slot->forward[0], slot->forward[1], slot->forward[2], slot->up);
         }
-        transformed[0] = firstKey->roll * ANIMATION_ROLL_SCALE;
-        transformed[1] = firstNext->roll * ANIMATION_ROLL_SCALE;
+        valueX = firstKey->roll * ANIMATION_ROLL_SCALE;
+        valueY = firstNext->roll * ANIMATION_ROLL_SCALE;
         secondStartRoll = secondKey->roll * ANIMATION_ROLL_SCALE;
         secondEndRoll = secondNext->roll * ANIMATION_ROLL_SCALE;
-        while (transformed[0] - transformed[1] > ANIMATION_ROLL_HALF_TURN) {
-            transformed[0] -= ANIMATION_ROLL_FULL_TURN;
+        while (valueX - valueY > ANIMATION_ROLL_HALF_TURN) {
+            valueX -= ANIMATION_ROLL_FULL_TURN;
         }
-        while (transformed[1] - transformed[0] > ANIMATION_ROLL_HALF_TURN) {
-            transformed[1] -= ANIMATION_ROLL_FULL_TURN;
+        while (valueY - valueX > ANIMATION_ROLL_HALF_TURN) {
+            valueY -= ANIMATION_ROLL_FULL_TURN;
         }
         while (secondStartRoll - secondEndRoll > ANIMATION_ROLL_HALF_TURN) {
             secondStartRoll -= ANIMATION_ROLL_FULL_TURN;
@@ -159,19 +166,13 @@ void UpdateSceneAnimationSlotOrientation(SceneAnimationSlot *slot,
         while (secondEndRoll - secondStartRoll > ANIMATION_ROLL_HALF_TURN) {
             secondEndRoll -= ANIMATION_ROLL_FULL_TURN;
         }
-        roll = (transformed[0] * (1.0 - firstWeight) + transformed[1] * firstWeight) *
-                   (1.0 - fraction) +
+        roll = valueX * (1.0 - firstWeight) + valueY * firstWeight;
+        roll = roll * (1.0 - fraction) +
                (secondStartRoll * (1.0 - secondWeight) + secondEndRoll * secondWeight) * fraction;
         guRotateF(rotation, -roll, slot->forward[0], slot->forward[1], slot->forward[2]);
-        guMtxXFMF(rotation,
-                  slot->up[0],
-                  slot->up[1],
-                  slot->up[2],
-                  &transformed[0],
-                  &transformed[1],
-                  &transformed[2]);
-        slot->up[0] = transformed[0];
-        slot->up[1] = transformed[1];
-        slot->up[2] = transformed[2];
+        guMtxXFMF(rotation, slot->up[0], slot->up[1], slot->up[2], &valueX, &valueY, &valueZ);
+        slot->up[0] = valueX;
+        slot->up[1] = valueY;
+        slot->up[2] = valueZ;
     }
 }
