@@ -9,6 +9,9 @@
     .equ SEGMENT_INDEX_SHIFT, 24 - 2
     .equ SEGMENT_OFFSET_MASK, 15 * 4
     .equ RspGraphicsReadDma, 0x0400113c
+    .equ RspGraphicsWaitForDma, 0x0400112c
+    .equ OVERLAY_TABLE, 0
+    .equ SEGMENT_ADDRESS_MASK, 0xb8
 
     .section .rspgraphics, "a"
     .balign 4
@@ -25,6 +28,21 @@ g_abRspGraphicsLoadDisplayList:
     jr         $21
     addi       $27, $zero, DISPLAY_LIST_BUFFER
     .size g_abRspGraphicsLoadDisplayList, . - g_abRspGraphicsLoadDisplayList
+
+/* $30 selects an overlay descriptor in DMEM. Both DMA helpers overwrite $ra. */
+    .globl g_abRspGraphicsLoadOverlay
+    .type g_abRspGraphicsLoadOverlay, @object
+g_abRspGraphicsLoadOverlay:
+    add        $21, $zero, $ra
+    lw         $19, OVERLAY_TABLE($30)
+    lh         $18, OVERLAY_TABLE + 4($30)
+    jal        RspGraphicsReadDma
+    lh         $20, OVERLAY_TABLE + 6($30)
+    jal        RspGraphicsWaitForDma
+    nop
+    jr         $21
+    lw         $11, SEGMENT_ADDRESS_MASK($zero)
+    .size g_abRspGraphicsLoadOverlay, . - g_abRspGraphicsLoadOverlay
 
 /* $19 supplies the segmented address and receives the RDRAM address.
  * $11 masks off the segment byte. Each DMEM table entry spans four bytes.

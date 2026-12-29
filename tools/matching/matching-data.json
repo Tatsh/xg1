@@ -72,6 +72,10 @@
       "address": "0x80077948",
       "size": 36
     },
+    "g_abRspGraphicsLoadOverlay": {
+      "address": "0x8007796c",
+      "size": 36
+    },
     "g_abRspGraphicsResolveSegmentAddress": {
       "address": "0x80077990",
       "size": 28
