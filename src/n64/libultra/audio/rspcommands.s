@@ -7,6 +7,7 @@
     .equ AUDIO_BATCH_BYTES, 40 * 8
     .equ RspAudioLoadCommands, 0x04001150
     .equ RspAudioReadDma, 0x04001184
+    .equ RspAudioWriteDma, 0x040011b0
 
     .section .rspcommands, "a"
     .balign 16
@@ -50,4 +51,26 @@ g_abRspAudioReadDma:
 
     .if RspAudioReadDma - RspAudioLoadCommands - (g_abRspAudioReadDma - g_abRspAudioLoadCommands)
     .error "The audio DMA entry moved in IMEM."
+    .endif
+
+    .globl g_abRspAudioWriteDma
+    .type g_abRspAudioWriteDma, @object
+g_abRspAudioWriteDma:
+.L_write_acquire:
+    mfc0       $4, $7
+    bnez       $4, .L_write_acquire
+    nop
+.L_write_wait_slot:
+    mfc0       $4, $5
+    bnez       $4, .L_write_wait_slot
+    nop
+    mtc0       $1, $0              /* DMEM source. */
+    mtc0       $2, $1              /* RDRAM destination. */
+    mtc0       $3, $3              /* Writing the length starts the write. */
+    jr         $ra
+    nop
+    .size g_abRspAudioWriteDma, . - g_abRspAudioWriteDma
+
+    .if RspAudioWriteDma - RspAudioReadDma - (g_abRspAudioWriteDma - g_abRspAudioReadDma)
+    .error "The audio DMA write entry moved in IMEM."
     .endif
