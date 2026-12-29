@@ -2258,31 +2258,31 @@ dlabel g_nSceneAnimationLightingApplied
 dlabel g_pDeferredSceneAnimationModel
     .space 0x04
 
-dlabel g_adSceneAnimationReflectionEye
+dlabel g_flSceneAnimationReflectionEyeX
     .space 0x04
 
-dlabel D_8017AEA4
+dlabel g_flSceneAnimationReflectionEyeY
     .space 0x04
 
-dlabel D_8017AEA8
+dlabel g_flSceneAnimationReflectionEyeZ
     .space 0x04
 
-dlabel g_adSceneAnimationReflectionUp
+dlabel g_flSceneAnimationReflectionUpX
     .space 0x04
 
-dlabel D_8017AEB0
+dlabel g_flSceneAnimationReflectionUpY
     .space 0x04
 
-dlabel D_8017AEB4
+dlabel g_flSceneAnimationReflectionUpZ
     .space 0x04
 
-dlabel g_adSceneAnimationReflectionTarget
+dlabel g_flSceneAnimationReflectionTargetX
     .space 0x04
 
-dlabel D_8017AEBC
+dlabel g_flSceneAnimationReflectionTargetY
     .space 0x04
 
-dlabel D_8017AEC0
+dlabel g_flSceneAnimationReflectionTargetZ
     .space 0x08
 
 dlabel g_apScheduledSceneAnimationStates

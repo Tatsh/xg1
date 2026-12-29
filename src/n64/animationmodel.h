@@ -63,12 +63,24 @@ extern SceneAnimationModelResource g_adSceneAnimationModelResources[SCENE_MODEL_
 extern s32 g_nSceneAnimationRenderFrame;
 /** @ghidraAddress USA: 0x8017ae38 */
 extern RacerCameraState *g_pSceneAnimationViewContext;
-/** @ghidraAddress USA: 0x8017aea0 */
-extern f32 g_adSceneAnimationReflectionEye[3];
-/** @ghidraAddress USA: 0x8017aeac */
-extern f32 g_adSceneAnimationReflectionUp[3];
-/** @ghidraAddress USA: 0x8017aeb8 */
-extern f32 g_adSceneAnimationReflectionTarget[3];
+/** Reflection eye X coordinate. @ghidraAddress USA: 0x8017aea0 */
+extern f32 g_flSceneAnimationReflectionEyeX;
+/** Reflection eye Y coordinate. @ghidraAddress USA: 0x8017aea4 */
+extern f32 g_flSceneAnimationReflectionEyeY;
+/** Reflection eye Z coordinate. @ghidraAddress USA: 0x8017aea8 */
+extern f32 g_flSceneAnimationReflectionEyeZ;
+/** Reflection up-vector X component. @ghidraAddress USA: 0x8017aeac */
+extern f32 g_flSceneAnimationReflectionUpX;
+/** Reflection up-vector Y component. @ghidraAddress USA: 0x8017aeb0 */
+extern f32 g_flSceneAnimationReflectionUpY;
+/** Reflection up-vector Z component. @ghidraAddress USA: 0x8017aeb4 */
+extern f32 g_flSceneAnimationReflectionUpZ;
+/** Reflection target X coordinate. @ghidraAddress USA: 0x8017aeb8 */
+extern f32 g_flSceneAnimationReflectionTargetX;
+/** Reflection target Y coordinate. @ghidraAddress USA: 0x8017aebc */
+extern f32 g_flSceneAnimationReflectionTargetY;
+/** Reflection target Z coordinate. @ghidraAddress USA: 0x8017aec0 */
+extern f32 g_flSceneAnimationReflectionTargetZ;
 
 /**
  * Renders the model and any attached billboard for the active animation slot.

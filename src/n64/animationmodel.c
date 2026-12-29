@@ -103,33 +103,32 @@ void RenderSceneAnimationResourceModel(SceneAnimationSlot *slot) {
         g_pGraphicsCommandWriteCursor++, SCENE_MODEL_CC_LIT_TEXTURE, SCENE_MODEL_CC_PASS);
     if (slot->kind == SCENE_MODEL_REFLECTION_KIND) {
         reflection = &g_adViewportReflections[g_nViewportReflectionCount++][g_nViewportMatrixBank];
-        if (slot->position[0] == g_adSceneAnimationReflectionEye[0] &&
-            slot->position[1] == g_adSceneAnimationReflectionEye[1] &&
-            slot->position[2] == g_adSceneAnimationReflectionEye[2]) {
-            guLookAtReflect(
-                &reflectionMatrix,
-                reflection,
-                g_adSceneAnimationReflectionEye[0] - g_adSceneAnimationReflectionTarget[0],
-                g_adSceneAnimationReflectionEye[1] - g_adSceneAnimationReflectionTarget[1],
-                g_adSceneAnimationReflectionEye[2] - g_adSceneAnimationReflectionTarget[2],
-                slot->position[0],
-                slot->position[1],
-                slot->position[2],
-                g_adSceneAnimationReflectionUp[0],
-                g_adSceneAnimationReflectionUp[1],
-                g_adSceneAnimationReflectionUp[2]);
-        } else {
+        if (slot->position[0] == g_flSceneAnimationReflectionEyeX &&
+            slot->position[1] == g_flSceneAnimationReflectionEyeY &&
+            slot->position[2] == g_flSceneAnimationReflectionEyeZ) {
             guLookAtReflect(&reflectionMatrix,
                             reflection,
-                            g_adSceneAnimationReflectionEye[0],
-                            g_adSceneAnimationReflectionEye[1],
-                            g_adSceneAnimationReflectionEye[2],
+                            g_flSceneAnimationReflectionEyeX - g_flSceneAnimationReflectionTargetX,
+                            g_flSceneAnimationReflectionEyeY - g_flSceneAnimationReflectionTargetY,
+                            g_flSceneAnimationReflectionEyeZ - g_flSceneAnimationReflectionTargetZ,
                             slot->position[0],
                             slot->position[1],
                             slot->position[2],
-                            g_adSceneAnimationReflectionUp[0],
-                            g_adSceneAnimationReflectionUp[1],
-                            g_adSceneAnimationReflectionUp[2]);
+                            g_flSceneAnimationReflectionUpX,
+                            g_flSceneAnimationReflectionUpY,
+                            g_flSceneAnimationReflectionUpZ);
+        } else {
+            guLookAtReflect(&reflectionMatrix,
+                            reflection,
+                            g_flSceneAnimationReflectionEyeX,
+                            g_flSceneAnimationReflectionEyeY,
+                            g_flSceneAnimationReflectionEyeZ,
+                            slot->position[0],
+                            slot->position[1],
+                            slot->position[2],
+                            g_flSceneAnimationReflectionUpX,
+                            g_flSceneAnimationReflectionUpY,
+                            g_flSceneAnimationReflectionUpZ);
         }
         gSPLookAt(g_pGraphicsCommandWriteCursor++, reflection);
         gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, SCENE_MODEL_RENDER_MODE(G_BL_A_MEM), 0);

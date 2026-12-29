@@ -16,24 +16,24 @@ void ApplySceneAnimationCamera(SceneAnimationSlot *slot) {
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
         gDPSetCycleType(g_pGraphicsCommandWriteCursor++, G_CYC_2CYCLE);
     }
-    g_adSceneAnimationReflectionEye[0] = slot->position[0];
-    g_adSceneAnimationReflectionEye[1] = slot->position[1];
-    g_adSceneAnimationReflectionEye[2] = slot->position[2];
-    g_adSceneAnimationReflectionUp[0] = slot->up[0];
-    g_adSceneAnimationReflectionUp[1] = slot->up[1];
-    g_adSceneAnimationReflectionUp[2] = slot->up[2];
-    g_adSceneAnimationReflectionTarget[0] = slot->position[0] + slot->forward[0];
-    g_adSceneAnimationReflectionTarget[1] = slot->position[1] + slot->forward[1];
-    g_adSceneAnimationReflectionTarget[2] = slot->position[2] + slot->forward[2];
-    g_sSceneAnimationCamera.view.eyePosition[0] = -g_adSceneAnimationReflectionEye[0];
-    g_sSceneAnimationCamera.view.eyePosition[1] = -g_adSceneAnimationReflectionEye[2];
-    g_sSceneAnimationCamera.view.eyePosition[2] = -g_adSceneAnimationReflectionEye[1];
-    g_sSceneAnimationCamera.view.targetPosition[0] = -g_adSceneAnimationReflectionTarget[0];
-    g_sSceneAnimationCamera.view.targetPosition[1] = -g_adSceneAnimationReflectionTarget[2];
-    g_sSceneAnimationCamera.view.targetPosition[2] = -g_adSceneAnimationReflectionTarget[1];
-    g_sSceneAnimationCamera.view.upVector[0] = g_adSceneAnimationReflectionUp[0];
-    g_sSceneAnimationCamera.view.upVector[1] = g_adSceneAnimationReflectionUp[2];
-    g_sSceneAnimationCamera.view.upVector[2] = g_adSceneAnimationReflectionUp[1];
+    g_flSceneAnimationReflectionEyeX = slot->position[0];
+    g_flSceneAnimationReflectionEyeY = slot->position[1];
+    g_flSceneAnimationReflectionEyeZ = slot->position[2];
+    g_flSceneAnimationReflectionUpX = slot->up[0];
+    g_flSceneAnimationReflectionUpY = slot->up[1];
+    g_flSceneAnimationReflectionUpZ = slot->up[2];
+    g_flSceneAnimationReflectionTargetX = slot->position[0] + slot->forward[0];
+    g_flSceneAnimationReflectionTargetY = slot->position[1] + slot->forward[1];
+    g_flSceneAnimationReflectionTargetZ = slot->position[2] + slot->forward[2];
+    g_sSceneAnimationCamera.view.eyePosition[0] = -g_flSceneAnimationReflectionEyeX;
+    g_sSceneAnimationCamera.view.eyePosition[1] = -g_flSceneAnimationReflectionEyeZ;
+    g_sSceneAnimationCamera.view.eyePosition[2] = -g_flSceneAnimationReflectionEyeY;
+    g_sSceneAnimationCamera.view.targetPosition[0] = -g_flSceneAnimationReflectionTargetX;
+    g_sSceneAnimationCamera.view.targetPosition[1] = -g_flSceneAnimationReflectionTargetZ;
+    g_sSceneAnimationCamera.view.targetPosition[2] = -g_flSceneAnimationReflectionTargetY;
+    g_sSceneAnimationCamera.view.upVector[0] = g_flSceneAnimationReflectionUpX;
+    g_sSceneAnimationCamera.view.upVector[1] = g_flSceneAnimationReflectionUpZ;
+    g_sSceneAnimationCamera.view.upVector[2] = g_flSceneAnimationReflectionUpY;
     g_sSceneAnimationCamera.farClipDistance = ANIMATION_CAMERA_FAR_CLIP;
     g_sSceneAnimationCamera.racer = 0;
     g_pSceneAnimationViewContext = &g_sSceneAnimationCamera.view;
@@ -45,15 +45,15 @@ void ApplySceneAnimationCamera(SceneAnimationSlot *slot) {
                   ANIMATION_CAMERA_FAR,
                   ANIMATION_CAMERA_PROJECTION_SCALE);
     guLookAt((u32 *)&view,
-             -g_adSceneAnimationReflectionEye[0],
-             g_adSceneAnimationReflectionEye[1],
-             -g_adSceneAnimationReflectionEye[2],
-             -g_adSceneAnimationReflectionTarget[0],
-             g_adSceneAnimationReflectionTarget[1],
-             -g_adSceneAnimationReflectionTarget[2],
-             g_adSceneAnimationReflectionUp[0],
-             -g_adSceneAnimationReflectionUp[1],
-             g_adSceneAnimationReflectionUp[2]);
+             -g_flSceneAnimationReflectionEyeX,
+             g_flSceneAnimationReflectionEyeY,
+             -g_flSceneAnimationReflectionEyeZ,
+             -g_flSceneAnimationReflectionTargetX,
+             g_flSceneAnimationReflectionTargetY,
+             -g_flSceneAnimationReflectionTargetZ,
+             g_flSceneAnimationReflectionUpX,
+             -g_flSceneAnimationReflectionUpY,
+             g_flSceneAnimationReflectionUpZ);
     g_pSceneAnimationViewProjection =
         &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][g_nViewportMatrixBank];
     guMtxCatL((u32 *)&view, (u32 *)&projection, (u32 *)g_pSceneAnimationViewProjection);
@@ -64,14 +64,14 @@ void ApplySceneAnimationCamera(SceneAnimationSlot *slot) {
              -slot->forward[0],
              -slot->forward[2],
              -slot->forward[1],
-             g_adSceneAnimationReflectionUp[0],
-             g_adSceneAnimationReflectionUp[2],
-             g_adSceneAnimationReflectionUp[1]);
+             g_flSceneAnimationReflectionUpX,
+             g_flSceneAnimationReflectionUpZ,
+             g_flSceneAnimationReflectionUpY);
     g_pSceneAnimationOriginProjection =
         &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][g_nViewportMatrixBank];
     guMtxCatL((u32 *)&view, (u32 *)&projection, (u32 *)g_pSceneAnimationOriginProjection);
-    g_sSceneAnimationCamera.projectedView[g_nViewportMatrixBank] =
-        *g_pSceneAnimationOriginProjection;
+    ((RaceViewportCameraCandidate *)g_pSceneAnimationViewContext)
+        ->projectedView[g_nViewportMatrixBank] = *g_pSceneAnimationOriginProjection;
     gSPPerspNormalize(g_pGraphicsCommandWriteCursor++, normalization);
     gSPMatrix(g_pGraphicsCommandWriteCursor++,
               g_pSceneAnimationViewProjection,
