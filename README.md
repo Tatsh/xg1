@@ -229,6 +229,7 @@ at `0x80076ba4` and `0x80076be4`, respectively.
 The ADPCM book loader matches all 60 bytes at `0x80076c24`.
 The segment handler matches all 28 bytes at `0x80076c60`.
 The buffer setup handler matches all 60 bytes at `0x80076c7c`.
+The volume handler matches all 100 bytes at `0x80076cb8`.
 Racer model descriptors and preview scan geometry match all 536 bytes.
 The preview draft generates a mixed float and double pool with a matching 144-byte prefix.
 Remaining pool bytes and routine instructions are unfinished.

@@ -169,3 +169,40 @@ g_abRspAudioSetBuffer:
     j          RspAudioDispatch
     sh         $2, 12($24)
     .size g_abRspAudioSetBuffer, . - g_abRspAudioSetBuffer
+
+    .equ AUDIO_MIX_FLAG, 8
+    .equ AUDIO_VOLUME_FLAG, 4
+    .equ AUDIO_LEFT_FLAG, 2
+    .globl g_abRspAudioSetVolume
+    .type g_abRspAudioSetVolume, @object
+g_abRspAudioSetVolume:
+    srl        $2, $26, 16
+    andi       $1, $2, AUDIO_MIX_FLAG
+    beqz       $1, .L_channel
+    andi       $1, $2, AUDIO_VOLUME_FLAG
+    sh         $26, 28($24)        /* Dry and wet gains apply to both channels. */
+    j          RspAudioDispatch
+    sh         $25, 30($24)
+.L_channel:
+    beqz       $1, .L_ramp
+    andi       $1, $2, AUDIO_LEFT_FLAG
+    beqz       $1, .L_right_volume
+    nop
+    j          RspAudioDispatch
+    sh         $26, 6($24)
+.L_right_volume:
+    j          RspAudioDispatch
+    sh         $26, 8($24)
+.L_ramp:
+    beqz       $1, .L_right_ramp
+    srl        $1, $25, 16
+    sh         $26, 16($24)        /* Each target precedes the two halves of its ramp rate. */
+    sh         $1, 18($24)
+    j          RspAudioDispatch
+    sh         $25, 20($24)
+.L_right_ramp:
+    sh         $26, 22($24)
+    sh         $1, 24($24)
+    j          RspAudioDispatch
+    sh         $25, 26($24)
+    .size g_abRspAudioSetVolume, . - g_abRspAudioSetVolume
