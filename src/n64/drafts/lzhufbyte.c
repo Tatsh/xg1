@@ -1,6 +1,6 @@
 #include "lzhufbyte.h"
 
-#include "lzhufbits.h"
+#include "n64/lzhufbits.h"
 
 s16 DecodeNextLzhufByte(void) {
     s16 character = 0;
@@ -14,6 +14,7 @@ s16 DecodeNextLzhufByte(void) {
     u16 prefix;
     u16 remainingBits;
     s32 highDistance;
+    u32 inputByte;
 
     if (g_nLzhufMatchBytesEmitted == g_nLzhufMatchLength) {
         node = g_awLzhufNodeChildren[LZHUF_ROOT];

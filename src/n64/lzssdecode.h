@@ -1,7 +1,7 @@
 #ifndef XG1_N64_LZSSDECODE_H
 #define XG1_N64_LZSSDECODE_H
 
-#include "n64/drafts/lzhufdecode.h"
+#include "n64/lzhufdecode.h"
 
 /** LZSS history layout and packed token parameters. */
 enum {

@@ -1583,6 +1583,9 @@
   "src/n64/lzhuf.c": {
     "DecompressLzhufRomStream": "0x80058574"
   },
+  "src/n64/lzhufdecode.c": {
+    "DecodeLzhufStream": "0x80057698"
+  },
   "src/n64/lzhufinit.c": {
     "InitializeLzhufByteStream": "0x80057de0"
   },

@@ -1,7 +1,7 @@
 #ifndef XG1_N64_DRAFTS_LZHUF_BYTE_H
 #define XG1_N64_DRAFTS_LZHUF_BYTE_H
 
-#include "lzhufdecode.h"
+#include "n64/lzhufdecode.h"
 
 /** Pending match source index in the 4,096-byte dictionary. @ghidraAddress USA: 0x80158b60 */
 extern s16 g_nLzhufMatchSourceIndex;

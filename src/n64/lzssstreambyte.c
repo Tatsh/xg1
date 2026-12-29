@@ -1,4 +1,4 @@
-#include "n64/drafts/lzhufdecode.h"
+#include "n64/lzhufdecode.h"
 #include "n64/romdmabuffered.h"
 
 s32 ReadLzssStreamByte(ResourceStreamState *stream) {

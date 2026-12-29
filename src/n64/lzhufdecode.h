@@ -55,11 +55,11 @@ extern OSIoMesg g_adResourceStreamIoMessage;
 /** Distance-prefix values indexed by the next eight compressed bits.
  * @ghidraAddress USA: 0x80095af8
  */
-extern const u8 g_abLzhufPositionCodes[LZHUF_LITERAL_COUNT];
+extern u8 g_abLzhufPositionCodes[LZHUF_LITERAL_COUNT];
 /** Encoded distance-prefix lengths indexed by the next eight compressed bits.
  * @ghidraAddress USA: 0x80095bf8
  */
-extern const u8 g_abLzhufPositionLengths[LZHUF_LITERAL_COUNT];
+extern u8 g_abLzhufPositionLengths[LZHUF_LITERAL_COUNT];
 /** Switch to the prefetched ROM bank and return its first byte, scheduling another transfer.
  * Wait for a pending transfer, swap banks, reset the cursor, and update logical byte counts.
  * Transfers round up to eight bytes; logical extents retain the unrounded counts.

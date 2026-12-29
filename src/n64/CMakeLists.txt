@@ -149,6 +149,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     COMPILE_OPTIONS "-ffast-math;-mmips-as")
   set_source_files_properties(monitorcommands.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(monitortransfer.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
+  set_source_files_properties(lzhufdecode.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(lzhufinit.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(lzhufresourceload.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
   set_source_files_properties(lzssdecode.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
@@ -728,6 +729,7 @@ xg1_add_sn64_sources(xg1_n64
   tournamentresults.c
   racerreset.c
   segmentcollision.c
+  lzhufdecode.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 areaexplosioncreate.c FUNCTIONS

@@ -1,7 +1,7 @@
 #include "n64/romdmabuffered.h"
 
 #include "common/memory.h"
-#include "n64/drafts/lzhufdecode.h"
+#include "n64/lzhufdecode.h"
 
 void ReadRomWithDoubleBufferedDma(u32 romAddress, u32 size, void *destination) {
     ResourceStreamState stream;
