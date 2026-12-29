@@ -8,6 +8,11 @@
     .equ RspAudioLoadCommands, 0x04001150
     .equ RspAudioReadDma, 0x04001184
     .equ RspAudioWriteDma, 0x040011b0
+    .equ RspAudioDispatch, 0x04001118
+    .equ RspAudioLoadBuffer, 0x04001214
+    .equ AUDIO_SEGMENTS, 0x320
+    .equ AUDIO_INPUT, 0
+    .equ AUDIO_COUNT, 4
 
     .section .rspcommands, "a"
     .balign 16
@@ -74,3 +79,29 @@ g_abRspAudioWriteDma:
     .if RspAudioWriteDma - RspAudioReadDma - (g_abRspAudioWriteDma - g_abRspAudioReadDma)
     .error "The audio DMA write entry moved in IMEM."
     .endif
+
+    .section .rspcommands.input, "a"
+    nop                            /* The buffer clear handler returns to dispatch with a nop. */
+
+/* The handler uses the input address and byte count set by the buffer command. */
+    .globl g_abRspAudioLoadBuffer
+    .type g_abRspAudioLoadBuffer, @object
+g_abRspAudioLoadBuffer:
+    lhu        $3, AUDIO_COUNT($24)
+    beqz       $3, g_abRspAudioLoadBuffer + (RspAudioDispatch - RspAudioLoadBuffer)
+    sll        $2, $25, 8
+    srl        $2, $2, 8           /* The low 24 bits hold the segment offset. */
+    srl        $4, $25, 24
+    sll        $4, $4, 2
+    lw         $5, AUDIO_SEGMENTS($4)
+    add        $2, $2, $5
+    lhu        $1, AUDIO_INPUT($24)
+    jal        RspAudioReadDma
+    addi       $3, $3, -1
+.L_load_wait:
+    mfc0       $1, $6
+    bnez       $1, .L_load_wait
+    nop
+    j          RspAudioDispatch
+    mtc0       $zero, $7           /* Release the semaphore after DMA completes. */
+    .size g_abRspAudioLoadBuffer, . - g_abRspAudioLoadBuffer

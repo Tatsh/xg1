@@ -1,5 +1,9 @@
 {
   "src/n64/libultra/audio/rspcommands.s": {
+    "g_abRspAudioLoadBuffer": {
+      "address": "0x80076ba4",
+      "size": 64
+    },
     "g_abRspAudioLoadCommands": {
       "address": "0x80076ae0",
       "size": 52
