@@ -44,7 +44,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RunRaceSimulationWorkerThread](src/n64/drafts/raceworker.c)                     | `0x800524e8` | 92.68%              | 5108           | 5060           | No          |
 | [DrawRearRacerRadar](src/n64/drafts/rearradar.c)                                 | `0x800bde7c` | 100.00%             | 1696           | 1696           | Yes         |
 | [DrawAnimatedResultsCell](src/n64/drafts/resultscell.c)                          | `0x800eb0e0` | 100.00%             | 2112           | 2112           | Yes         |
-| [DrawScaledFontGlyph](src/n64/drafts/scaledglyph.c)                              | `0x8006202c` | 92.27%              | 2324           | 2360           | No          |
+| [DrawScaledFontGlyph](src/n64/drafts/scaledglyph.c)                              | `0x8006202c` | 100.00%             | 2324           | 2324           | Yes         |
 | [HandleVehicleSelectionPreviewSound](src/n64/drafts/selectionpanel.c)            | `0x800e2608` | 100.00%             | 660            | 660            | Yes         |
 | [RenderVehicleSelectionModelPreview](src/n64/drafts/selectionpanel.c)            | `0x800e3b48` | 65.42%              | 8736           | 8720           | No          |
 | [UpdateVehicleSelectionPanel](src/n64/drafts/selectionpanel.c)                   | `0x800e289c` | 100.00%             | 4780           | 4780           | Yes         |

@@ -95,7 +95,6 @@ extern s32 g_nFontDropShadowEnabled;
  * @param[in] y Vertical drawing coordinate in pixels.
  * @param[in] color Packed ARGB colour for the glyph.
  * @return Horizontal glyph advance in pixels.
- * @stub
  * @ghidraAddress USA: 0x8006202c
  */
 u16 DrawScaledFontGlyph(

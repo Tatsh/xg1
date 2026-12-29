@@ -26,7 +26,7 @@ enum {
 #define FONT_GLYPH_SHADOW_COLOR 0x80000000U
 #define FONT_GLYPH_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define FONT_GLYPH_MIN(a, b) ((a) < (b) ? (a) : (b))
-#define FONT_GLYPH_QUARTER(value) ((value) * (1 << G_TEXTURE_IMAGE_FRAC))
+#define FONT_GLYPH_QUARTER(value) ((value) << G_TEXTURE_IMAGE_FRAC)
 #define FONT_GLYPH_CLAMP_QUARTER(value) FONT_GLYPH_MAX((s16)FONT_GLYPH_QUARTER(value), 0)
 #define FONT_GLYPH_CLIPPED_TEXTURE(value, step)                                                    \
     ((s16)(step) < 0 ?                                                                             \

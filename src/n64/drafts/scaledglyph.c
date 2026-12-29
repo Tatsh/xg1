@@ -5,12 +5,12 @@ u16 DrawScaledFontGlyph(
     u16 width;
     u16 height;
     u16 baseline;
-    u16 step;
-    s32 palette;
+    u32 step;
+    u8 palette;
 
     width = (glyph->width * scaleFixed16) >> FONT_GLYPH_FIXED_SHIFT;
-    baseline = (glyph->baselineOffset * scaleFixed16) >> FONT_GLYPH_FIXED_SHIFT;
     height = (glyph->height * scaleFixed16) >> FONT_GLYPH_FIXED_SHIFT;
+    baseline = (glyph->baselineOffset * scaleFixed16) >> FONT_GLYPH_FIXED_SHIFT;
     step = FONT_GLYPH_TEXTURE_RECIPROCAL / scaleFixed16;
     palette = color >> FONT_GLYPH_PALETTE_SHIFT;
 
@@ -20,9 +20,11 @@ u16 DrawScaledFontGlyph(
     }
     if (g_nFontQuadRenderingEnabled) {
         u32 top = color | FONT_OPAQUE_ALPHA;
-        u32 bottom = top;
+        u32 bottom;
         if (g_dwFontSecondaryColor != FONT_GLYPH_SECONDARY_UNSET) {
             bottom = g_dwFontSecondaryColor | FONT_OPAQUE_ALPHA;
+        } else {
+            bottom = top;
         }
         if (g_pCachedFontGlyph != glyph || g_nCachedFontGlyphPalette != palette) {
             SetMenuQuadTexture(displayList,
@@ -32,7 +34,7 @@ u16 DrawScaledFontGlyph(
                                (glyph->width + FONT_GLYPH_TEXTURE_ALIGNMENT - 1) &
                                    FONT_GLYPH_QUAD_TEXTURE_ALIGNMENT_MASK,
                                glyph->height,
-                               (u8)palette);
+                               palette);
             g_pCachedFontGlyph = glyph;
             g_nCachedFontGlyphPalette = palette;
         }
