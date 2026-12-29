@@ -2,6 +2,10 @@ add_library(xg1_n64_libultra_io STATIC)
 target_link_libraries(xg1_n64_libultra_io PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_libultra_io)
 
+if(CMAKE_CROSSCOMPILING)
+  target_sources(xg1_n64_libultra_io PRIVATE rspboot.s)
+endif()
+
 xg1_add_ido_sources(xg1_n64_libultra_io
   contramread.c
   contramwrite.c

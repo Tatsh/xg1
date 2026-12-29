@@ -87,6 +87,7 @@ bezierevaluate
 beziersample
 beziertangent
 bgez
+bgtz
 binutils
 blez
 bnel
@@ -215,6 +216,7 @@ divremi
 dmaproc
 dmaread
 dmawrite
+dmem
 docstrings
 doubleword
 doublewords
@@ -366,6 +368,7 @@ hudvertex
 hudweaponenergy
 idchecksum
 ifdef
+imem
 impactdamage
 impactinit
 indexedobjectcache
@@ -907,6 +910,8 @@ rsdelta
 rsgain
 rshift
 rsinc
+rspboot
+rspgraphics
 rsval
 rumbleupdate
 rxsize

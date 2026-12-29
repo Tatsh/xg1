@@ -1,4 +1,10 @@
 {
+  "src/n64/libultra/io/rspboot.s": {
+    "g_adRspBootMicrocode": {
+      "address": "0x80077830",
+      "size": 208
+    }
+  },
   "src/n64/monitorvectortemplates.s": {
     "g_awGeneralExceptionMonitorVectorTemplate": {
       "address": "0x80076188",

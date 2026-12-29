@@ -6,9 +6,8 @@
 dlabel g_adRspAudioTextMicrocode
 dlabel g_adRspAudioTextMicrocode
     .incbin "xg1-us-image.bin", 0x2B610, 0xE20
-dlabel g_adRspBootMicrocode
-dlabel g_adRspBootMicrocode
-    .incbin "xg1-us-image.bin", 0x2C430, 0xD0
+.section .data.rspgraphics, "wa"
+.balign 16
 dlabel g_adRspDefaultGraphicsTextMicrocode
 dlabel g_adRspDefaultGraphicsTextMicrocode
     .incbin "xg1-us-image.bin", 0x2C500, 0x3B80
