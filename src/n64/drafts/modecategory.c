@@ -2,10 +2,10 @@
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-/* @stub Exact instruction matching remains unfinished. */
 void RenderModeCategoryPanel(MenuEntry *panel, s32 category) {
     ModeCategoryDecoration *decoration;
     MenuGraphicsFrame *frame;
+    MenuGraphicsFrame *spriteFrame;
     Mtx *transform;
     s32 x;
     s32 y;
@@ -14,47 +14,49 @@ void RenderModeCategoryPanel(MenuEntry *panel, s32 category) {
     s32 centerX;
     s32 centerY;
     s32 level;
+    s32 scaledWidth;
     s32 scaledHeight;
     s32 opacity;
     s32 red;
+    s32 brightness;
     s32 textY;
     const u16 *text;
-    const u16 *scan;
+    s32 i;
 
     frame = g_pMenuGraphicsFrame;
     decoration = g_apModeCategoryDecorations[category];
     transform = &frame->matrices[frame->matrixCount++];
     centerX = (s32)(panel->animatedX * MODE_PANEL_SUBPIXELS * MODE_PANEL_FIXED_TO_FLOAT);
     centerY = (s32)(panel->animatedY * MODE_PANEL_SUBPIXELS * MODE_PANEL_FIXED_TO_FLOAT);
-    level = (s32)(panel->content.scale * (f32)MODE_PANEL_WIDTH * MODE_PANEL_FIXED_TO_FLOAT);
+    scaledWidth = (s32)(panel->content.scale * (f32)MODE_PANEL_WIDTH * MODE_PANEL_FIXED_TO_FLOAT);
     scaledHeight = (s32)(panel->content.scale * (f32)MODE_PANEL_HEIGHT * MODE_PANEL_FIXED_TO_FLOAT);
-    centerX -= level / 2;
+    centerX -= scaledWidth / 2;
     centerY -= scaledHeight / 2;
     x = (centerX + 1) & MODE_PANEL_QUARTER_PIXEL_MASK;
     y = (centerY + 1) & MODE_PANEL_QUARTER_PIXEL_MASK;
-    width = (level + 1) & MODE_PANEL_QUARTER_PIXEL_MASK;
+    width = (scaledWidth + 1) & MODE_PANEL_QUARTER_PIXEL_MASK;
     height = (scaledHeight + 1) & MODE_PANEL_QUARTER_PIXEL_MASK;
     if (panel->display.opacity > MODE_PANEL_BACKGROUND_FADE_START) {
-        opacity = ((panel->display.opacity - MODE_PANEL_BACKGROUND_FADE_START) * 2 +
-                   panel->transition.highlightOpacity) /
-                  3;
+        level = ((panel->display.opacity - MODE_PANEL_BACKGROUND_FADE_START) * 2 +
+                 panel->transition.highlightOpacity) /
+                3;
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
                   &g_sMenuIdentityMatrix,
                   G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
         gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
         gDPSetCombineMode(g_pGraphicsCommandWriteCursor++, G_CC_SHADE, G_CC_SHADE);
         QueueMenuTexturedQuadXY(&g_pGraphicsCommandWriteCursor,
-                                x / 4,
-                                y / 4,
-                                width / 4,
-                                height / 4,
+                                (s16)(x / 4),
+                                (s16)(y / 4),
+                                (s16)(width / 4),
+                                (s16)(height / 4),
                                 0,
                                 0,
                                 0,
-                                ((u32)opacity << 24) | MODE_PANEL_GRADIENT_TOP_LEFT,
-                                ((u32)opacity << 24) | MODE_PANEL_GRADIENT_TOP_RIGHT,
-                                ((u32)opacity << 24) | MODE_PANEL_GRADIENT_BOTTOM_RIGHT,
-                                ((u32)opacity << 24) | MODE_PANEL_GRADIENT_BOTTOM_LEFT);
+                                ((u32)level << 24) | MODE_PANEL_GRADIENT_TOP_LEFT,
+                                ((u32)level << 24) | MODE_PANEL_GRADIENT_TOP_RIGHT,
+                                ((u32)level << 24) | MODE_PANEL_GRADIENT_BOTTOM_RIGHT,
+                                ((u32)level << 24) | MODE_PANEL_GRADIENT_BOTTOM_LEFT);
         FlushMenuQuadBatch(&g_pGraphicsCommandWriteCursor);
     }
     guPosition((u32 *)transform,
@@ -90,8 +92,8 @@ void RenderModeCategoryPanel(MenuEntry *panel, s32 category) {
                               (x + width) / 4,
                               (y + height) / 4);
             }
-            frame = g_pMenuGraphicsFrame;
-            transform = &frame->matrices[frame->matrixCount++];
+            spriteFrame = g_pMenuGraphicsFrame;
+            transform = &spriteFrame->matrices[spriteFrame->matrixCount++];
             guPosition(
                 (u32 *)transform, 0, 0, 0, decoration->scale, decoration->x, decoration->y, 0);
             gSPMatrix(g_pGraphicsCommandWriteCursor++,
@@ -120,12 +122,12 @@ void RenderModeCategoryPanel(MenuEntry *panel, s32 category) {
     opacity = opacity * (MIN((panel->display.opacity - MODE_PANEL_TEXT_FADE_START) * 2,
                              MODE_PANEL_FULL_OPACITY) > 0);
     if ((panel->fade.panelTextId > 0) & (opacity >= MODE_PANEL_MIN_TEXT_OPACITY)) {
-        level = panel->transition.highlightOpacity / 4 + MODE_PANEL_TEXT_BASE_BRIGHTNESS;
+        brightness = panel->transition.highlightOpacity / 4 + MODE_PANEL_TEXT_BASE_BRIGHTNESS;
         red = MODE_PANEL_TEXT_BASE_RED - panel->transition.highlightOpacity * 3 / 4;
         text = ResolveLocalizedMenuText(panel->fade.panelTextId);
         textY = MODE_PANEL_TEXT_SINGLE_LINE_Y;
-        for (scan = text; *scan; scan++) {
-            if (*scan == '\r' || *scan == '\n') {
+        for (i = 0; text[i]; i++) {
+            if (text[i] == '\r' || text[i] == '\n') {
                 textY = MODE_PANEL_TEXT_MULTILINE_Y;
                 break;
             }
@@ -142,7 +144,7 @@ void RenderModeCategoryPanel(MenuEntry *panel, s32 category) {
                                   MODE_PANEL_TEXT_HEIGHT,
                                   FONT_DEFAULT_CHARACTER_SPACING,
                                   MODE_PANEL_TEXT_LINE_SPACING,
-                                  (level | (level << 8)) | (red << 16) | 0xff000000U,
+                                  (brightness | (brightness << 8)) | (red << 16) | 0xff000000U,
                                   opacity,
                                   text);
         EndFontRendering(&g_pGraphicsCommandWriteCursor);
@@ -166,7 +168,7 @@ void RenderModeCategoryPanel(MenuEntry *panel, s32 category) {
                                 x + width + MODE_PANEL_SHADOW_OFFSET,
                                 y + MODE_PANEL_SHADOW_OFFSET,
                                 x + width + MODE_PANEL_SHADOW_EXTENT,
-                                y + (height + MODE_PANEL_SHADOW_EXTENT),
+                                y + MODE_PANEL_SHADOW_EXTENT + height,
                                 0,
                                 0,
                                 0,
@@ -175,7 +177,7 @@ void RenderModeCategoryPanel(MenuEntry *panel, s32 category) {
             gSPTextureRectangle(g_pGraphicsCommandWriteCursor++,
                                 x + MODE_PANEL_SHADOW_OFFSET,
                                 y + height + MODE_PANEL_SHADOW_OFFSET,
-                                x + (width + MODE_PANEL_SHADOW_OFFSET),
+                                x + MODE_PANEL_SHADOW_OFFSET + width,
                                 y + height + MODE_PANEL_SHADOW_EXTENT,
                                 0,
                                 0,
@@ -225,7 +227,7 @@ void RenderModeCategoryPanel(MenuEntry *panel, s32 category) {
                             x + width,
                             y,
                             x + width + MODE_PANEL_BORDER_THICKNESS,
-                            (y + MODE_PANEL_BORDER_THICKNESS) + height,
+                            y + (height + MODE_PANEL_BORDER_THICKNESS),
                             0,
                             0,
                             0,

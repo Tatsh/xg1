@@ -9,7 +9,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(lensflarerender.c PROPERTIES
     COMPILE_OPTIONS "-fno-expensive-optimizations")
-  set_source_files_properties(modecategory.c PROPERTIES COMPILE_OPTIONS "-fno-strength-reduce")
   set_source_files_properties(
     gamescheduler.c
     PROPERTIES
