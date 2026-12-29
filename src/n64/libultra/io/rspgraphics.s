@@ -199,3 +199,21 @@ g_abRspGraphicsLookupSharedEdgeTriangles:
     j          RspGraphicsLookupVertexPointers
     lh         $24, TRIANGLE_PARAMETER($zero)
     .size g_abRspGraphicsLookupSharedEdgeTriangles, . - g_abRspGraphicsLookupSharedEdgeTriangles
+
+/* MoveWord selects a DMEM base with the low command byte. The next two
+ * bytes supply the unsigned offset from that base.
+ */
+    .equ MOVE_WORD_BASE_TABLE, 0x30e
+    .equ RspGraphicsDispatch, 0x0400109c
+    .section .rspgraphics.move_word, "a"
+    .balign 4
+    .globl g_abRspGraphicsMoveWord
+    .type g_abRspGraphicsMoveWord, @object
+g_abRspGraphicsMoveWord:
+    lbu        $1, -5($27)
+    lhu        $2, -7($27)
+    lh         $5, MOVE_WORD_BASE_TABLE($1)
+    add        $5, $5, $2
+    j          RspGraphicsDispatch
+    sw         $24, 0($5)
+    .size g_abRspGraphicsMoveWord, . - g_abRspGraphicsMoveWord
