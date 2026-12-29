@@ -32,28 +32,40 @@ static void __handleMetaMsg(ALSeqPlayer *player, ALAudioEvent *event) {
     }
 }
 
-/** @stub @ghidraAddress USA: 0x80082dec */
+/** Apply a MIDI channel message to the sequence player's channels and voices.
+ * @ghidraAddress USA: 0x80082dec
+ */
 static void HandleStandardSequenceMidiMessage(ALSeqPlayer *player, ALAudioEvent *event) {
-    u8 status = event->payload.midiEvent.status;
-    u8 key = event->payload.midiEvent.data1;
-    u8 velocity = event->payload.midiEvent.data2;
-    s32 command = status & AL_MIDI_StatusMask;
+    /* IDO reserves a frame slot for every declared local. The unused locals account for the
+     * retail slot layout. */
+    ALVoice *synthesizerVoice;
     ALSequenceVoice *voice;
-    ALSound *sound;
-    ALInstrument *instrument;
-    ALVoiceConfig configuration;
-    ALAudioEvent nextEvent;
-    void *oscillatorState;
-    f32 oscillatorValue;
-    f32 pitch;
-    s32 delay;
-    s32 attackTime;
+    s32 command;
+    u8 status;
+    u8 key;
+    u8 velocity;
+    u8 data1;
+    u8 data2;
+    ALSequenceMidiPayload *midi = &event->payload.midiEvent;
     s16 volume;
-    s16 cents;
+    ALAudioEvent nextEvent;
+    s32 delay;
+    ALSequenceVoice *state;
     u8 pan;
+    ALFxRef effect;
+    ALVoiceConfig configuration;
+    ALSound *sound;
+    s16 cents;
+    f32 pitch;
+    f32 oscillatorValue;
     u8 effectMix;
+    void *oscillatorState;
+    ALInstrument *instrument;
 
-    status &= AL_MIDI_ChannelMask;
+    command = midi->status & AL_MIDI_StatusMask;
+    status = midi->status & AL_MIDI_ChannelMask;
+    data1 = key = midi->data1;
+    data2 = velocity = midi->data2;
     switch (command) {
     case AL_MIDI_NoteOn:
         if (velocity != 0) {
@@ -124,7 +136,7 @@ static void HandleStandardSequenceMidiMessage(ALSeqPlayer *player, ALAudioEvent 
             effectMix = player->channels[status].effectMix;
             pan = __vsPan(voice, player);
             volume = __vsVol(voice, player);
-            attackTime = sound->envelope->attackTime;
+            delay = sound->envelope->attackTime;
             alSynStartVoiceParams(player->synthesizer,
                                   &voice->voice,
                                   sound->waveTable,
@@ -132,12 +144,13 @@ static void HandleStandardSequenceMidiMessage(ALSeqPlayer *player, ALAudioEvent 
                                   volume,
                                   pan,
                                   effectMix,
-                                  attackTime);
+                                  delay);
             nextEvent.type = AL_SEQP_ENV_EVT;
             nextEvent.payload.voiceRamp.voice = &voice->voice;
             nextEvent.payload.voiceRamp.volume = sound->envelope->decayVolume;
             nextEvent.payload.voiceRamp.rampMicroseconds = sound->envelope->decayTime;
-            alEvtqPostEvent(&player->eventQueue, &nextEvent, sound->envelope->attackTime);
+            delay = sound->envelope->attackTime;
+            alEvtqPostEvent(&player->eventQueue, &nextEvent, delay);
             break;
         }
         /* Fall through. */
@@ -156,25 +169,20 @@ static void HandleStandardSequenceMidiMessage(ALSeqPlayer *player, ALAudioEvent 
         voice = __lookupVoice(player, key, status);
         if (voice) {
             voice->velocity = velocity;
-            volume = __vsVol(voice, player);
-            delay = (s32)((u32)voice->envelopeEndMicroseconds - (u32)player->currentMicroseconds);
-            if (delay < 0) {
-                delay = SEQP_MINIMUM_ENVELOPE_RAMP_MICROSECONDS;
-            }
-            alSynSetVol(player->synthesizer, &voice->voice, volume, delay);
+            alSynSetVol(player->synthesizer,
+                        &voice->voice,
+                        __vsVol(voice, player),
+                        __vsDelta(voice, player->currentMicroseconds));
         }
         break;
     case AL_MIDI_ChannelPressure:
         for (voice = player->activeVoiceHead; voice; voice = voice->next) {
             if (voice->channel == status) {
                 voice->velocity = key;
-                volume = __vsVol(voice, player);
-                delay =
-                    (s32)((u32)voice->envelopeEndMicroseconds - (u32)player->currentMicroseconds);
-                if (delay < 0) {
-                    delay = SEQP_MINIMUM_ENVELOPE_RAMP_MICROSECONDS;
-                }
-                alSynSetVol(player->synthesizer, &voice->voice, volume, delay);
+                alSynSetVol(player->synthesizer,
+                            &voice->voice,
+                            __vsVol(voice, player),
+                            __vsDelta(voice, player->currentMicroseconds));
             }
         }
         break;
@@ -193,13 +201,10 @@ static void HandleStandardSequenceMidiMessage(ALSeqPlayer *player, ALAudioEvent 
             player->channels[status].volume = velocity;
             for (voice = player->activeVoiceHead; voice; voice = voice->next) {
                 if (voice->channel == status && voice->envelopePhase != SEQP_PHASE_RELEASE) {
-                    volume = __vsVol(voice, player);
-                    delay = (s32)((u32)voice->envelopeEndMicroseconds -
-                                  (u32)player->currentMicroseconds);
-                    if (delay < 0) {
-                        delay = SEQP_MINIMUM_ENVELOPE_RAMP_MICROSECONDS;
-                    }
-                    alSynSetVol(player->synthesizer, &voice->voice, volume, delay);
+                    alSynSetVol(player->synthesizer,
+                                &voice->voice,
+                                __vsVol(voice, player),
+                                __vsDelta(voice, player->currentMicroseconds));
                 }
             }
             break;
@@ -249,20 +254,25 @@ static void HandleStandardSequenceMidiMessage(ALSeqPlayer *player, ALAudioEvent 
             __setInstChanState(player, player->bank->instruments[key], status);
         }
         break;
-    case AL_MIDI_PitchBendChange:
-        pitch =
-            alCents2Ratio(player->channels[status].pitchBendRange *
-                          ((velocity << SEQP_PITCH_BEND_MSB_SHIFT) + key - SEQP_PITCH_BEND_CENTER) /
-                          SEQP_PITCH_BEND_CENTER);
-        player->channels[status].pitchBend = pitch;
+    case AL_MIDI_PitchBendChange: {
+        s32 bendValue;
+        f32 bendRatio;
+        s32 bendCents;
+        f32 bentPitch;
+
+        bendValue = (velocity << SEQP_PITCH_BEND_MSB_SHIFT) + key - SEQP_PITCH_BEND_CENTER;
+        bendCents = bendValue * player->channels[status].pitchBendRange / SEQP_PITCH_BEND_CENTER;
+        bendRatio = alCents2Ratio(bendCents);
+        player->channels[status].pitchBend = bendRatio;
         for (voice = player->activeVoiceHead; voice; voice = voice->next) {
             if (voice->channel == status) {
                 alSynSetPitch(player->synthesizer,
                               &voice->voice,
-                              voice->basePitch * pitch * voice->vibratoRatio);
+                              voice->basePitch * bendRatio * voice->vibratoRatio);
             }
         }
         break;
+    }
     }
 }
 
