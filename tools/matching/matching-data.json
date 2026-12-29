@@ -67,6 +67,12 @@
       "size": 208
     }
   },
+  "src/n64/libultra/io/rspgraphics.s": {
+    "g_abRspGraphicsLoadDisplayList": {
+      "address": "0x80077948",
+      "size": 36
+    }
+  },
   "src/n64/monitorvectortemplates.s": {
     "g_awGeneralExceptionMonitorVectorTemplate": {
       "address": "0x80076188",
