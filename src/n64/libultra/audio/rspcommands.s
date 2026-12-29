@@ -146,3 +146,26 @@ g_abRspAudioSetSegment:
     j          RspAudioDispatch
     sw         $3, AUDIO_SEGMENTS($4)
     .size g_abRspAudioSetSegment, . - g_abRspAudioSetSegment
+
+    .equ AUDIO_SAMPLE_BASE, 0x5c0
+    .equ AUDIO_AUX_FLAG, 8
+    .globl g_abRspAudioSetBuffer
+    .type g_abRspAudioSetBuffer, @object
+g_abRspAudioSetBuffer:
+    addi       $1, $26, AUDIO_SAMPLE_BASE
+    srl        $2, $25, 16
+    addi       $2, $2, AUDIO_SAMPLE_BASE
+    srl        $4, $26, 16
+    andi       $4, $4, AUDIO_AUX_FLAG
+    bgtz       $4, .L_aux
+    addi       $3, $25, AUDIO_SAMPLE_BASE
+    sh         $1, AUDIO_INPUT($24)
+    sh         $2, AUDIO_OUTPUT($24)
+    j          RspAudioDispatch
+    sh         $25, AUDIO_COUNT($24)
+.L_aux:
+    sh         $3, 14($24)         /* The auxiliary command supplies three buffer addresses. */
+    sh         $1, 10($24)
+    j          RspAudioDispatch
+    sh         $2, 12($24)
+    .size g_abRspAudioSetBuffer, . - g_abRspAudioSetBuffer
