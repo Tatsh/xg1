@@ -218,7 +218,7 @@
   "src/n64/fadeoverlay.c": {
     ".rdata": {
       "address": "0x8004bf90",
-      "size": 28
+      "size": 88
     }
   },
   "src/n64/fading_racer_notification.c": {

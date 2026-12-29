@@ -22,7 +22,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderAnimatedMenuArtworkPanel](src/n64/drafts/artworkpanel.c)                  | `0x800e0b3c` | 92.54%              | 2840           | 2824           | No          |
 | [UpdateDeployableBeamEmitter](src/n64/drafts/beamemitter.c)                      | `0x800b4ca4` | 100.00%             | 2476           | 2476           | Yes         |
 | [UpdateSixRacerChaseFormation](src/n64/drafts/chaseformation.c)                  | `0x800ab8fc` | 94.09%              | 2704           | 2700           | No          |
-| [DrawDiagonalRotatingBarWipe](src/n64/drafts/diagonalbarwipe.c)                  | `0x8005fba8` | 90.69%              | 1648           | 1636           | No          |
 | [DeserializeDriverSaveRecord](src/n64/drafts/driversaveread.c)                   | `0x80067318` | 100.00%             | 1016           | 1016           | Yes         |
 | [UpdateRacerFollowCamera](src/n64/drafts/followcamera.c)                         | `0x800a2e38` | 96.82%              | 8956           | 8960           | No          |
 | [RenderFramebufferTileTransition](src/n64/drafts/framebuffertiles.c)             | `0x800ef808` | 90.34%              | 1648           | 1632           | No          |

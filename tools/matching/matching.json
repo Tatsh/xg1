@@ -475,7 +475,13 @@
     "CreateExpandingRacerFlashEffect": "0x800f4c1c"
   },
   "src/n64/fadeoverlay.c": {
-    "RenderMenuScreenFadeOverlay": "0x8005f528"
+    "BeginFrontendScreenTransition": "0x8005f6bc",
+    "DrawDiagonalRotatingBarWipe": "0x8005fba8",
+    "DrawFullScreenColorOverlay": "0x8005fa28",
+    "RenderMenuScreenFadeOverlay": "0x8005f528",
+    "RequestMenuScreenTransition": "0x8005f854",
+    "SetMenuTransitionParameters": "0x8005f9f4",
+    "TransitionUsingFrontendScreenFactory": "0x8005f924"
   },
   "src/n64/fading_racer_notification.c": {
     "DrawFadingRacerNotification": "0x800bfa0c"
@@ -568,9 +574,6 @@
   },
   "src/n64/fullracehud.c": {
     "RenderFullViewportRaceHud": "0x800bfea0"
-  },
-  "src/n64/fullscreenoverlay.c": {
-    "DrawFullScreenColorOverlay": "0x8005fa28"
   },
   "src/n64/gameoptions.c": {
     "ReleaseGameOptionsMenu": "0x80069854"
@@ -1638,8 +1641,7 @@
     "GetMenuLocalizationIdentifier": "0x8005d830",
     "GetMenuScreenCount": "0x8005e80c",
     "InitializeMenuFadeTransition": "0x8005f114",
-    "IsFrontendScreenClosing": "0x8005e7a4",
-    "SetMenuTransitionParameters": "0x8005f9f4"
+    "IsFrontendScreenClosing": "0x8005e7a4"
   },
   "src/n64/menubackground.c": {
     "DrawAnimatedMenuBackground": "0x800f1d70",
@@ -1676,9 +1678,6 @@
   },
   "src/n64/menuentryupdate.c": {
     "UpdateMenuEntryInput": "0x8006f8c0"
-  },
-  "src/n64/menufactoryrequest.c": {
-    "TransitionUsingFrontendScreenFactory": "0x8005f924"
   },
   "src/n64/menufade.c": {
     "UpdateMenuScreenFadeTransition": "0x8005f154"
@@ -1744,9 +1743,6 @@
   "src/n64/menuscreenpresent.c": {
     "IsMenuScreenPresent": "0x8005e754"
   },
-  "src/n64/menuscreenrequest.c": {
-    "RequestMenuScreenTransition": "0x8005f854"
-  },
   "src/n64/menuselected.c": {
     "GetSelectedMenuEntryIndex": "0x8006f1f8"
   },
@@ -1758,9 +1754,6 @@
   },
   "src/n64/menutransition.c": {
     "RenderMenuTransitionFrame": "0x8005c0a8"
-  },
-  "src/n64/menutransitionbegin.c": {
-    "BeginFrontendScreenTransition": "0x8005f6bc"
   },
   "src/n64/menuworker.c": {
     "MenuTaskThreadMain": "0x8005c2e4"

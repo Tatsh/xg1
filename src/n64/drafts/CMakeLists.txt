@@ -30,7 +30,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     chaseformation.c
     trackpickup.c
     trackrecordpreview.c
-    diagonalbarwipe.c
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(postraceresults.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -48,7 +47,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   artworkpanel.c
   beamemitter.c
   chaseformation.c
-  diagonalbarwipe.c
   driversaveread.c
   followcamera.c
   framebuffertiles.c

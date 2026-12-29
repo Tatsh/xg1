@@ -247,6 +247,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(scatterwipe.c PROPERTIES
     COMPILE_OPTIONS "-fno-rerun-cse-after-loop")
   set_source_files_properties(textentryupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(fadeoverlay.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
 endif()
 
 xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c racer_start_load.c
@@ -400,7 +401,6 @@ xg1_add_sn64_sources(xg1_n64
   racerdetach.c
   framebufferfold.c
   framebufferprepare.c
-  fullscreenoverlay.c
   pakfilemanagerinit.c
   pakfilemanager.c
   pakfilemanagerrender.c
@@ -582,7 +582,6 @@ xg1_add_sn64_sources(xg1_n64
   raceentrantroster.c
   animationframe.c
   animationframeseek.c
-  fadeoverlay.c
   fading_racer_notification.c
   animationstateinit.c
   monitorstreamread.c
@@ -623,8 +622,6 @@ xg1_add_sn64_sources(xg1_n64
   localizedbanner.c
   localizedbannerstart.c
   localizedbannerupdate.c
-  menuscreenrequest.c
-  menufactoryrequest.c
   closestpathnode.c
   graphicstaskframe.c
   trackpickuprecycle.c
@@ -702,7 +699,6 @@ xg1_add_sn64_sources(xg1_n64
   heattextureconvert.c
   trackpickupspawn.c
   trackportalload.c
-  menutransitionbegin.c
   bottomrightwipe.c
   scatteredtile.c
   scatterwipe.c
@@ -739,6 +735,10 @@ xg1_add_sn64_sources(xg1_n64 compoundmount.c FUNCTIONS
   UpdateHalfScaleWeaponMount UpdateCompoundScaleWeaponMount UpdateVerticallySeparatedWeaponMounts)
 xg1_add_sn64_sources(xg1_n64 textwrap.c FUNCTIONS
   RenderPreparedTextLine WrapPreparedTextLine)
+xg1_add_sn64_sources(xg1_n64 fadeoverlay.c FUNCTIONS
+  RenderMenuScreenFadeOverlay BeginFrontendScreenTransition RequestMenuScreenTransition
+  TransitionUsingFrontendScreenFactory SetMenuTransitionParameters DrawFullScreenColorOverlay
+  DrawDiagonalRotatingBarWipe)
 
 add_subdirectory(drafts)
 

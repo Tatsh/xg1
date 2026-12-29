@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_DIAGONALBARWIPE_H
-#define XG1_N64_DRAFTS_DIAGONALBARWIPE_H
+#ifndef XG1_N64_DIAGONALBARWIPE_H
+#define XG1_N64_DIAGONALBARWIPE_H
 
 #include "graphicsmemory.h"
 #include "gu.h"

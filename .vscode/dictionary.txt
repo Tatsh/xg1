@@ -131,6 +131,7 @@ collisioncontact
 collisiontrail
 collisiontrailcreate
 collisiontrailupdate
+color
 colored
 combateffect
 combateffectallocate
@@ -309,7 +310,6 @@ frontendstartupmessage
 frontendstartupupdate
 ftofrac
 fullracehud
-fullscreenoverlay
 fwrapv
 fxamt
 fxloadbuffer
@@ -517,7 +517,6 @@ menuentryinit
 menuentryinput
 menuentryrender
 menuentryupdate
-menufactoryrequest
 menufade
 menuhooks
 menuinput
@@ -538,12 +537,10 @@ menuscreenclose
 menuscreencurrent
 menuscreenindex
 menuscreenpresent
-menuscreenrequest
 menuselected
 menustack
 menustackrender
 menutransition
-menutransitionbegin
 menuworker
 mesg
 mfhi
