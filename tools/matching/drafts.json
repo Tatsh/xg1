@@ -119,11 +119,6 @@
     "function": "RenderPostRaceResultsScreen",
     "rodata_address": "0x8009e7a8"
   },
-  "src/n64/drafts/preparedtext.c": {
-    "address": "0x80063820",
-    "function": "RenderPreparedTextLine",
-    "rodata_address": "0x8004c098"
-  },
   "src/n64/drafts/raceprogressstrip.c": {
     "address": "0x800beb40",
     "function": "DrawRaceProgressStrip",

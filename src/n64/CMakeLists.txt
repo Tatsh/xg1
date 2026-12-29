@@ -517,7 +517,6 @@ xg1_add_sn64_sources(xg1_n64
   gamesavewrite.c
   matrixmultiply.c
   matrixpack.c
-  textwrap.c
   appendwidetext.c
   centeredviewportmessage.c
   pooledshots.c
@@ -735,6 +734,8 @@ xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS
   EncodeProgressUnlockPassword DecodeProgressUnlockPassword)
 xg1_add_sn64_sources(xg1_n64 compoundmount.c FUNCTIONS
   UpdateHalfScaleWeaponMount UpdateCompoundScaleWeaponMount UpdateVerticallySeparatedWeaponMounts)
+xg1_add_sn64_sources(xg1_n64 textwrap.c FUNCTIONS
+  RenderPreparedTextLine WrapPreparedTextLine)
 
 add_subdirectory(drafts)
 

@@ -2679,6 +2679,7 @@
     "GetTextureDimensionPowerOfTwoExponent": "0x8004f8a8"
   },
   "src/n64/textwrap.c": {
+    "RenderPreparedTextLine": "0x80063820",
     "WrapPreparedTextLine": "0x80063e78"
   },
   "src/n64/topbottomwipe.c": {

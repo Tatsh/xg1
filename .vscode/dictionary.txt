@@ -208,7 +208,6 @@ dequeuethread
 destroythread
 devmgr
 diagonalbarwipe
-dialog
 dialogs
 directionalquad
 disableint
@@ -761,7 +760,6 @@ postraceresults
 postracesave
 preapproved
 prenmi
-preparedtext
 presentationload
 presentationtextline
 probetlb
@@ -1235,7 +1233,6 @@ viewrotation
 vigetcontext
 viinit
 vimgr
-vimgrmain
 viregs
 virtualtophysical
 visetevent
