@@ -1,7 +1,7 @@
 #ifndef XG1_HUD_H
 #define XG1_HUD_H
 
-#include "racer.h"
+#include "n64/drafts/racerphysics.h"
 
 enum {
     HUD_ENERGY_COLOR_COUNT = 32,
@@ -11,8 +11,8 @@ enum {
     HUD_ENERGY_TEXT_CAPACITY = 8
 };
 
-/** @ghidraAddress USA: 0x8009cba0 */
-extern const f64 g_dWeaponEnergyPaletteScale;
+/** Palette entries per unit of weapon energy. */
+#define HUD_ENERGY_PALETTE_SCALE 0.32
 
 /** @ghidraAddress USA: 0x80109080 */
 extern u16 g_awHudHealthEnergyColors[HUD_ENERGY_COLOR_COUNT];
@@ -27,6 +27,6 @@ extern const char g_szHudEnergyTextFormat[];
 extern const char g_szHudEnergyLabel[];
 
 /** @ghidraAddress USA: 0x800c1a18 */
-void DrawRacerWeaponEnergyText(RacerState *racer, s32 x, s32 y);
+void DrawRacerWeaponEnergyText(RacerPhysicsStateCandidate *racer, s32 x, s32 y);
 
 #endif

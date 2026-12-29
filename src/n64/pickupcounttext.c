@@ -2,7 +2,12 @@
 #include "n64/font.h"
 #include "n64/graphicsmemory.h"
 
-void DrawRacerPickupCountText(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
+#ifndef XG1_RACER_PICKUP_COUNT_TEXT_DEFINITION
+#define XG1_RACER_PICKUP_COUNT_TEXT_DEFINITION
+#endif
+
+XG1_RACER_PICKUP_COUNT_TEXT_DEFINITION void
+DrawRacerPickupCountText(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
     RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                               g_szHudBoostTextFormat,
                               FONT_ALIGN_LEFT,

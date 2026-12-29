@@ -1,7 +1,12 @@
 #include "n64/drafts/textracehud.h"
 #include "n64/graphicsmemory.h"
 
-void DrawRacerSpeedText(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
+#ifndef XG1_RACER_SPEED_TEXT_DEFINITION
+#define XG1_RACER_SPEED_TEXT_DEFINITION
+#endif
+
+XG1_RACER_SPEED_TEXT_DEFINITION void
+DrawRacerSpeedText(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
     s32 speed;
     char text[TEXT_HUD_BUFFER_CAPACITY];
 
@@ -11,7 +16,7 @@ void DrawRacerSpeedText(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
         speed = __builtin_sqrtf(racer->frameDisplacement[0] * racer->frameDisplacement[0] +
                                 racer->frameDisplacement[1] * racer->frameDisplacement[1] +
                                 racer->frameDisplacement[2] * racer->frameDisplacement[2]) *
-                g_flTextHudSpeedScale;
+                TEXT_HUD_SPEED_SCALE;
         racer->cachedHudSpeed = speed;
     }
     sprintf(text, g_szHudIntegerFormat, speed);

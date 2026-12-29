@@ -20,7 +20,6 @@ add_library(xg1_n64 STATIC
   guidedprojectilesound.c
   hooks.c
   hudvertex.c
-  hudweaponenergy.c
   lensflare.c
   lensflarerelease.c
   lighting.c
@@ -175,10 +174,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(postracesave.c rumbleupdate.c PROPERTIES
     COMPILE_OPTIONS "-fno-expensive-optimizations")
   set_source_files_properties(
-    hudweaponenergy.c
-    PROPERTIES
-      COMPILE_OPTIONS "-B${XG1_R4300_BINUTILS}/;-Wa,-mcpu=4300,-mips2,-32")
-  set_source_files_properties(
     controller.c
     resourcehandleallocate.c
     resourceinit.c
@@ -329,6 +324,7 @@ xg1_add_sn64_sources(xg1_n64
   randomdriftinit.c
   pooledshotsreset.c
   racerspeedtext.c
+  hudweaponenergy.c
   racerscoretext.c
   pickupcounttext.c
   racerboostreserve.c

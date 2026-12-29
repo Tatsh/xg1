@@ -3,9 +3,14 @@
 #include "hud.h"
 #include "printf.h"
 
-void DrawRacerWeaponEnergyText(RacerState *racer, s32 x, s32 y) {
+#ifndef XG1_RACER_WEAPON_ENERGY_TEXT_DEFINITION
+#define XG1_RACER_WEAPON_ENERGY_TEXT_DEFINITION
+#endif
+
+XG1_RACER_WEAPON_ENERGY_TEXT_DEFINITION void
+DrawRacerWeaponEnergyText(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
     s32 energy = (s32)racer->weaponEnergy;
-    s32 index = energy * g_dWeaponEnergyPaletteScale;
+    s32 index = energy * HUD_ENERGY_PALETTE_SCALE;
     u16 packed;
     u32 red, blue, color;
     char text[HUD_ENERGY_TEXT_CAPACITY];

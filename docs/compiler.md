@@ -5,13 +5,11 @@ GCC 2.7.2 and IDO 5.3. The working hypothesis is GCC game objects linked with mi
 objects. Exact instruction matches support the selected compilers; original build files and
 precise vendor distributions remain unconfirmed. No recovered game routine currently requires IDO.
 
-[`DrawRacerWeaponEnergyText`](../src/n64/hudweaponenergy.c) matches all 256 bytes with GCC 2.7.2
-and binutils 2.9.5 using `-mcpu=4300 -mips2 -g -32` assembler options. The default binutils 2.6
-assembler inserts three floating-point transfer NOPs. Binutils 2.9.5 models R4300 coprocessor
-interlocks without these NOPs and preserves the original 32-bit move and address macros.
-CMake selects the alternate assembler for this source only. Both variants compile the same C;
-the reference comparison includes every instruction. The matching tool combination does not
-identify the original assembler distribution.
+[`DrawRacerWeaponEnergyText`](../src/n64/hudweaponenergy.c) matches all 256 bytes with SN GCC
+build `0001` and ASN64 2.72, including its eight-byte palette-scale literal at `0x8009cba0`. The
+default binutils 2.6 assembler inserts three floating-point transfer NOPs. Binutils 2.9.5 with
+`-mcpu=4300 -mips2 -g -32` also matches the instructions, but pads the literal section to 16
+bytes, and the bytes after the literal in the original image belong to other routines.
 
 IDO 5.3 at `-non_shared -G0 -mips2 -O1` reproduces both twelve-byte SP status accessors.
 The same volatile register expressions compiled with GCC 2.7.2 at the current `-O2` options

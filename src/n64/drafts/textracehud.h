@@ -65,7 +65,6 @@ enum {
 #define TEXT_HUD_MINIMUM_SHAKE_FLOAT 4.0f
 #define TEXT_HUD_HALF_SHAKE 0.5
 #define TEXT_HUD_SPEED_SCALE 3.0f
-#define TEXT_HUD_ENERGY_PALETTE_SCALE 0.32
 #define TEXT_HUD_RECORD_FADE_SCALE 4.25
 #define TEXT_HUD_WEAPON_SCALE 0.2f
 #define TEXT_HUD_POSITION_COLOR 0xff00ffffU
@@ -73,11 +72,6 @@ enum {
 #define TEXT_HUD_LAP_COLOR 0xffff00ffU
 #define TEXT_HUD_SCORE_COLOR 0xffffffffU
 #define TEXT_HUD_SPEED_COLOR 0xffffff00U
-
-/** Display-speed multiplier used by the standalone racer speed text; value is 3.0f.
- * @ghidraAddress USA: 0x8009cb7c
- */
-extern const f32 g_flTextHudSpeedScale;
 
 /** @ghidraAddress USA: 0x80109158 */
 extern Gfx g_adTextRaceHudRenderState[TEXT_HUD_RENDER_STATE_COMMANDS];

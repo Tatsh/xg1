@@ -36,7 +36,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(postraceresults.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(raceviewport.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-rerun-cse-after-loop")
   set_source_files_properties(rearradar.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(textracehud.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-expensive-optimizations;-fno-cse-follow-jumps")
+  set_source_files_properties(textracehud.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-cse-follow-jumps")
 endif()
 
 xg1_add_sn64_sources(xg1_n64_drafts selectionpanel.c FUNCTIONS

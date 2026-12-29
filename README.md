@@ -78,8 +78,9 @@ After changing compiler paths, run `C/C++: Reset IntelliSense Database` and relo
 
 ## Nintendo 64 compiler
 
-GCC 2.7.2 reproduces recovered XG1 game routines exactly. The default assembler is binutils 2.6;
-selected R4300 units use binutils 2.9.5. The installer provides both under `.wiswa-ci/toolchains/`.
+GCC 2.7.2 reproduces recovered XG1 game routines exactly. GCC units use the binutils 2.6
+assembler; hand-written assembly sources use binutils 2.9.5. The installer provides both under
+`.wiswa-ci/toolchains/`.
 See [compiler identification](docs/compiler.md) for evidence, flags, pinned downloads, and limitations.
 See the [assembly audit](docs/assembly.md) for each retained assembly source and its reason.
 

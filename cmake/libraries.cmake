@@ -19,13 +19,6 @@ target_include_directories(xg1_sn64_options INTERFACE
   "${PROJECT_SOURCE_DIR}/src/n64/libultra/include"
   "${PROJECT_SOURCE_DIR}/src/common/libultra/include")
 
-if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  find_program(XG1_R4300_AS NAMES as
-    PATHS "${PROJECT_SOURCE_DIR}/.wiswa-ci/toolchains/binutils-2.9.5"
-    NO_DEFAULT_PATH REQUIRED)
-  get_filename_component(XG1_R4300_BINUTILS "${XG1_R4300_AS}" DIRECTORY)
-endif()
-
 include("${PROJECT_SOURCE_DIR}/cmake/ido.cmake")
 
 function(xg1_add_sn64_sources target)

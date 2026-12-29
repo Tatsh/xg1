@@ -263,6 +263,12 @@
       "size": 40
     }
   },
+  "src/n64/hudweaponenergy.c": {
+    ".rdata": {
+      "address": "0x8009cba0",
+      "size": 8
+    }
+  },
   "src/n64/impactinit.c": {
     ".rdata": {
       "address": "0x8009c238",
@@ -602,6 +608,12 @@
   "src/n64/racerspatialsoundplay.c": {
     ".rdata": {
       "address": "0x8004bdc8",
+      "size": 4
+    }
+  },
+  "src/n64/racerspeedtext.c": {
+    ".rdata": {
+      "address": "0x8009cb7c",
       "size": 4
     }
   },

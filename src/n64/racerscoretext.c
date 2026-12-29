@@ -2,7 +2,12 @@
 #include "n64/font.h"
 #include "n64/graphicsmemory.h"
 
-void DrawRacerScoreText(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
+#ifndef XG1_RACER_SCORE_TEXT_DEFINITION
+#define XG1_RACER_SCORE_TEXT_DEFINITION
+#endif
+
+XG1_RACER_SCORE_TEXT_DEFINITION void
+DrawRacerScoreText(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
     char text[TEXT_HUD_BUFFER_CAPACITY];
 
     if (g_nFinishDetectionDisabled) {
