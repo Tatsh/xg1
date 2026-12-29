@@ -5,6 +5,9 @@
     .set noat
     .equ DISPLAY_LIST_BUFFER, 0x9a0
     .equ DISPLAY_LIST_BATCH_BYTES, 40 * 8
+    .equ SEGMENT_TABLE, 0x160
+    .equ SEGMENT_INDEX_SHIFT, 24 - 2
+    .equ SEGMENT_OFFSET_MASK, 15 * 4
     .equ RspGraphicsReadDma, 0x0400113c
 
     .section .rspgraphics, "a"
@@ -22,3 +25,20 @@ g_abRspGraphicsLoadDisplayList:
     jr         $21
     addi       $27, $zero, DISPLAY_LIST_BUFFER
     .size g_abRspGraphicsLoadDisplayList, . - g_abRspGraphicsLoadDisplayList
+
+/* $19 supplies the segmented address and receives the RDRAM address.
+ * $11 masks off the segment byte. Each DMEM table entry spans four bytes.
+ */
+    .section .rspgraphics.segment, "a"
+    .balign 4
+    .globl g_abRspGraphicsResolveSegmentAddress
+    .type g_abRspGraphicsResolveSegmentAddress, @object
+g_abRspGraphicsResolveSegmentAddress:
+    srl        $12, $19, SEGMENT_INDEX_SHIFT
+    andi       $12, $12, SEGMENT_OFFSET_MASK
+    and        $19, $19, $11
+    add        $13, $zero, $12
+    lw         $12, SEGMENT_TABLE($13)
+    jr         $ra
+    add        $19, $19, $12
+    .size g_abRspGraphicsResolveSegmentAddress, . - g_abRspGraphicsResolveSegmentAddress
