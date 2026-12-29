@@ -370,3 +370,51 @@ g_abRspAudioSetLoop:
     j          RspAudioDispatch
     nop
     .size g_abRspAudioSetLoop, . - g_abRspAudioSetLoop
+
+    .section .rspcommands.mix, "a"
+    .balign 8
+    /* The pole filter releases the DMA semaphore in the dispatch jump's delay slot. */
+    mtc0       $zero, $7
+    .equ SQV, (0x3a << 26) | (4 << 11)
+    .equ MTC2, (0x12 << 26) | (4 << 21)
+    .equ VECTOR_MULTIPLY_FRACTION, (0x12 << 26) | (1 << 25)
+    .equ VECTOR_ACCUMULATE_FRACTION, VECTOR_MULTIPLY_FRACTION | 8
+    .equ MIX_UNITY, (8 + 6) << 21  /* Element 6 of v31 holds the maximum positive gain. */
+    .equ MIX_GAIN, 8 << 21         /* Broadcast element 0 of v30. */
+    .globl g_abRspAudioMix
+    .type g_abRspAudioMix, @object
+g_abRspAudioMix:
+    .word      LQV | (31 << 16)
+    lhu        $18, AUDIO_COUNT($24)
+    beqz       $18, .L_mix_done
+    nop
+    andi       $19, $25, 0xffff
+    addi       $19, $19, AUDIO_SAMPLE_BASE
+    srl        $20, $25, 16
+    addi       $20, $20, AUDIO_SAMPLE_BASE
+    andi       $17, $26, 0xffff
+    .word      MTC2 | (17 << 16) | (30 << 11)
+    .word      LQV | (19 << 21) | (27 << 16)
+    .word      LQV | (20 << 21) | (29 << 16)
+    .word      LQV | (19 << 21) | (26 << 16) | 1
+    .word      LQV | (20 << 21) | (28 << 16) | 1
+.L_mix:
+    /* Each pair of fractional operations saturates after adding the scaled input. */
+    .word      VECTOR_MULTIPLY_FRACTION | MIX_UNITY | (31 << 16) | (27 << 11) | (27 << 6)
+    addi       $18, $18, -32
+    .word      VECTOR_ACCUMULATE_FRACTION | MIX_GAIN | (30 << 16) | (29 << 11) | (27 << 6)
+    addi       $20, $20, 32
+    .word      SQV | (19 << 21) | (27 << 16)
+    .word      VECTOR_MULTIPLY_FRACTION | MIX_UNITY | (31 << 16) | (26 << 11) | (26 << 6)
+    .word      LQV | (20 << 21) | (29 << 16)
+    .word      VECTOR_ACCUMULATE_FRACTION | MIX_GAIN | (30 << 16) | (28 << 11) | (26 << 6)
+    .word      LQV | (20 << 21) | (28 << 16) | 1
+    .word      SQV | (19 << 21) | (26 << 16) | 1
+    addi       $19, $19, 32
+    .word      LQV | (19 << 21) | (27 << 16)
+    bgtz       $18, .L_mix
+    .word      LQV | (19 << 21) | (26 << 16) | 1
+.L_mix_done:
+    j          RspAudioDispatch
+    nop
+    .size g_abRspAudioMix, . - g_abRspAudioMix
