@@ -145,3 +145,24 @@ g_abRspGraphicsFlushCommands:
     jr         $21
     addi       $23, $zero, COMMAND_BUFFER
     .size g_abRspGraphicsFlushCommands, . - g_abRspGraphicsFlushCommands
+
+/* The two callers also jump directly to the lookup with offsets in $1
+ * through $3 and the triangle handler in $31 for the return jump.
+ */
+    .equ TRIANGLE_HANDLER, 0x396
+    .equ VERTEX_TABLE, 0x31e
+    .section .rspgraphics.triangle, "a"
+    .balign 4
+    .globl g_abRspGraphicsLookupTriangleVertices
+    .type g_abRspGraphicsLookupTriangleVertices, @object
+g_abRspGraphicsLookupTriangleVertices:
+    lh         $ra, TRIANGLE_HANDLER($zero)
+    lbu        $1, -3($27)
+    lbu        $2, -2($27)
+    lbu        $3, -1($27)
+    lhu        $1, VERTEX_TABLE($1)
+    lhu        $2, VERTEX_TABLE($2)
+    lhu        $3, VERTEX_TABLE($3)
+    jr         $ra
+    addi       $4, $1, 0
+    .size g_abRspGraphicsLookupTriangleVertices, . - g_abRspGraphicsLookupTriangleVertices
