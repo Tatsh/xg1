@@ -20,6 +20,10 @@
       "address": "0x80076ae0",
       "size": 52
     },
+    "g_abRspAudioMain": {
+      "address": "0x80076a10",
+      "size": 208
+    },
     "g_abRspAudioMoveBuffer": {
       "address": "0x80076d9c",
       "size": 64

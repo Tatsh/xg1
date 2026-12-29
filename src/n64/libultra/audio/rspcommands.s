@@ -5,6 +5,7 @@
     .set noat
     .equ AUDIO_COMMAND_BUFFER, 0x380
     .equ AUDIO_BATCH_BYTES, 40 * 8
+    .equ RspAudioWaitCommands, 0x040010d4
     .equ RspAudioLoadCommands, 0x04001150
     .equ RspAudioReadDma, 0x04001184
     .equ RspAudioWriteDma, 0x040011b0
@@ -20,6 +21,75 @@
 
     .section .rspcommands, "a"
     .balign 16
+    .globl g_abRspAudioMain
+    .type g_abRspAudioMain, @object
+g_abRspAudioMain:
+    addi       $24, $zero, 0x360
+    addi       $23, $zero, 0xf90
+    lw         $28, 48($1)
+    lw         $27, 52($1)
+    mfc0       $5, $11             /* Wait for the DPC to finish reading commands from DMEM. */
+    andi       $4, $5, 1
+    beqz       $4, .L_start_audio
+    andi       $4, $5, 0x100
+    beqz       $4, .L_start_audio
+    nop
+.L_wait_dpc:
+    mfc0       $4, $11
+    andi       $4, $4, 0x100
+    bgtz       $4, .L_wait_dpc
+.L_start_audio:
+    nop
+    jal        RspAudioLoadCommands
+    nop
+    addi       $2, $zero, 15
+    addi       $1, $zero, AUDIO_SEGMENTS
+.L_clear_segments:
+    sw         $zero, 0($1)
+    bgtz       $2, .L_clear_segments
+    addi       $2, $2, -1
+.L_wait_commands:
+    mfc0       $2, $6
+    bnez       $2, .L_wait_commands
+    addi       $sp, $zero, AUDIO_COMMAND_BUFFER
+    mtc0       $zero, $7
+.L_next_command:
+    lw         $26, 0($sp)
+    lw         $25, 4($sp)
+    srl        $1, $26, 23         /* Each opcode selects a halfword in the jump table. */
+    andi       $1, $1, 0xfe
+    addi       $28, $28, 8
+    addi       $27, $27, -8
+    addi       $sp, $sp, 8
+    addi       $30, $30, -8
+    add        $2, $zero, $1
+    lh         $2, 16($2)
+    jr         $2
+    nop
+    break
+.L_dispatch:
+    bgtz       $30, .L_next_command
+    nop
+    blez       $27, .L_audio_done
+    nop
+    jal        RspAudioLoadCommands
+    nop
+    j          RspAudioWaitCommands
+    nop
+.L_audio_done:
+    ori        $1, $zero, 0x4000   /* Set SP signal 2 before halting. */
+    mtc0       $1, $4
+    break
+    nop
+.L_halt:
+    b          .L_halt
+    nop
+    .size g_abRspAudioMain, . - g_abRspAudioMain
+
+    .if RspAudioLoadCommands - RspAudioDispatch - (. - .L_dispatch)
+    .error "The audio dispatch entry moved in IMEM."
+    .endif
+
     .globl g_abRspAudioLoadCommands
     .type g_abRspAudioLoadCommands, @object
 g_abRspAudioLoadCommands:
