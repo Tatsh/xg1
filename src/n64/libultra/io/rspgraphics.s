@@ -302,6 +302,35 @@ g_abRspGraphicsTexture:
     sh         $2, GEOMETRY_MODE + 2($29)
     .size g_abRspGraphicsTexture, . - g_abRspGraphicsTexture
 
+/* SetOtherModeL skips the initial jump and its delay slot. The RDP receives both words
+ * even when the command updates a single field.
+ */
+    .equ OTHER_MODE_HIGH, 8
+    .equ OTHER_MODE_LOW, 12
+    .equ RspGraphicsUpdateOtherMode, 0x040012d8
+    .equ RspGraphicsEmitCommand, 0x040013b4
+    .globl g_abRspGraphicsSetOtherMode
+    .type g_abRspGraphicsSetOtherMode, @object
+g_abRspGraphicsSetOtherMode:
+    j          RspGraphicsUpdateOtherMode
+    addi       $7, $29, OTHER_MODE_HIGH
+    addi       $7, $29, OTHER_MODE_LOW
+    lw         $3, 0($7)
+    lbu        $5, -5($27)
+    lbu        $6, -6($27)
+    addi       $2, $zero, 1
+    sll        $2, $2, $5
+    addi       $2, $2, -1
+    sll        $2, $2, $6
+    nor        $2, $2, $zero
+    and        $2, $2, $3
+    or         $3, $2, $24
+    sw         $3, 0($7)
+    lw         $25, OTHER_MODE_HIGH($29)
+    j          RspGraphicsEmitCommand
+    lw         $24, OTHER_MODE_LOW($29)
+    .size g_abRspGraphicsSetOtherMode, . - g_abRspGraphicsSetOtherMode
+
 /* RDPHALF_2 reloads the first word from the slot below the task state. */
     .equ RspGraphicsNextCommand, 0x040010ac
     .equ RDP_HALF_WORD, -4
@@ -314,7 +343,6 @@ g_abRspGraphicsRdpHalfOne:
     sw         $24, RDP_HALF_WORD($29)
     .size g_abRspGraphicsRdpHalfOne, . - g_abRspGraphicsRdpHalfOne
 
-    .equ RspGraphicsEmitCommand, 0x040013b4
     .globl g_abRspGraphicsRdpHalfTwo
     .type g_abRspGraphicsRdpHalfTwo, @object
 g_abRspGraphicsRdpHalfTwo:

@@ -140,6 +140,10 @@
       "address": "0x80077bd0",
       "size": 16
     },
+    "g_abRspGraphicsSetOtherMode": {
+      "address": "0x80077b4c",
+      "size": 68
+    },
     "g_abRspGraphicsTexture": {
       "address": "0x80077b28",
       "size": 36
