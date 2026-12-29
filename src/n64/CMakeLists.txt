@@ -724,6 +724,7 @@ xg1_add_sn64_sources(xg1_n64
   bracketsubtree.c
   textentryupdate.c
   fullracehud.c
+  tournamentresults.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS

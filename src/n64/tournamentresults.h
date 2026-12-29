@@ -1,5 +1,5 @@
-#ifndef XG1_TOURNAMENTRESULTS_DRAFT_H
-#define XG1_TOURNAMENTRESULTS_DRAFT_H
+#ifndef XG1_N64_TOURNAMENTRESULTS_H
+#define XG1_N64_TOURNAMENTRESULTS_H
 
 #include "gamesavestate.h"
 #include "menubackground.h"

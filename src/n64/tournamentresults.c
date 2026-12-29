@@ -1,4 +1,24 @@
-#include "tournamentresults.h"
+#include "n64/tournamentresults.h"
+
+enum {
+    RESULTS_PANEL_ROW_LIMIT = 8,
+    RESULTS_PANEL_OFFSET_DIVISOR = 3,
+    RESULTS_PANEL_ROW_SPAN = 27,
+    TOURNAMENT_HISTORY_PANEL_LEFT = 20,
+    TOURNAMENT_HISTORY_PANEL_TOP = 68,
+    TOURNAMENT_HISTORY_PANEL_WIDTH = 280
+};
+
+/* Fewer rows move the panel down quadratically and make each row taller. */
+static __inline__ void LayoutResultsPanel(s32 rows, s32 left, s32 top, s32 width) {
+    g_nPostRaceResultsY = top + (RESULTS_PANEL_ROW_LIMIT - rows) *
+                                    (RESULTS_PANEL_ROW_LIMIT - rows) / RESULTS_PANEL_OFFSET_DIVISOR;
+    g_nPostRaceResultsX = left;
+    g_nPostRaceResultsWidth = width;
+    g_nPostRaceResultsHeight = (RESULTS_PANEL_ROW_SPAN - rows) * rows;
+    g_nPostRaceResultsRowHeight = RESULTS_PANEL_ROW_SPAN - rows;
+    gSPClearGeometryMode(g_pGraphicsCommandWriteCursor++, G_CULL_FRONT | G_CULL_BACK);
+}
 
 void RenderTournamentResultsScreen(void) {
     s32 leftEntrants[8];
@@ -14,20 +34,15 @@ void RenderTournamentResultsScreen(void) {
     s32 opponent;
     s32 i;
     s32 row;
-    s32 rowHeight;
     u8 *source;
     u16 *text;
 
     DrawAnimatedMenuBackground(0, 0, 0, 255);
     RenderTournamentBracketBackgroundModel();
-    row = g_nTournamentHistoryRoundCount + 1;
-    g_nPostRaceResultsX = 20;
-    g_nPostRaceResultsY = 68 + (8 - row) * (8 - row) / 3;
-    g_nPostRaceResultsWidth = 280;
-    rowHeight = 27 - row;
-    g_nPostRaceResultsHeight = rowHeight * row;
-    g_nPostRaceResultsRowHeight = rowHeight;
-    gSPClearGeometryMode(g_pGraphicsCommandWriteCursor++, G_CULL_FRONT | G_CULL_BACK);
+    LayoutResultsPanel(g_nTournamentHistoryRoundCount + 1,
+                       TOURNAMENT_HISTORY_PANEL_LEFT,
+                       TOURNAMENT_HISTORY_PANEL_TOP,
+                       TOURNAMENT_HISTORY_PANEL_WIDTH);
     if (BeginAnimatedResultsRow(0, -1, -1, 0, 0xffffff)) {
         if (DrawAnimatedResultsCell(
                 -1,
@@ -39,16 +54,18 @@ void RenderTournamentResultsScreen(void) {
                 0)) {
             source =
                 (u8 *)g_sLiveGameSave.customRacers[g_adPostRaceResultRowStyles[0]].identity.name;
-            for (i = 0; *source; i++) {
-                name[i] = *source++;
+            for (i = 0; source[i]; i++) {
+                name[i] = source[i];
             }
             name[i] = 0;
-            i = TOURNAMENT_HISTORY_NAME_TEXT;
-            if (g_sLiveGameSave.tournamentStageIndex <
-                g_sLiveGameSave.customRacers[g_adPostRaceResultRowStyles[0]].identity.points) {
-                i = TOURNAMENT_HISTORY_CHAMPION_TEXT;
+            if (g_sLiveGameSave.customRacers[g_adPostRaceResultRowStyles[0]].identity.points >
+                g_sLiveGameSave.tournamentStageIndex) {
+                text = SubstituteOneWideStringArgument(
+                    ResolveLocalizedMenuText(TOURNAMENT_HISTORY_CHAMPION_TEXT), name);
+            } else {
+                text = SubstituteOneWideStringArgument(
+                    ResolveLocalizedMenuText(TOURNAMENT_HISTORY_NAME_TEXT), name);
             }
-            text = SubstituteOneWideStringArgument(ResolveLocalizedMenuText(i), name);
             RenderFormattedStyledText(
                 &g_pGraphicsCommandWriteCursor, g_szTournamentHistoryWideFormat, text);
         }
@@ -60,12 +77,10 @@ void RenderTournamentResultsScreen(void) {
         }
         if (DrawAnimatedResultsCell(64, 0, 0, 0, 0, 0, 0)) {
             FormatWideSignedInteger(name, row + 1);
+            text = SubstituteOneWideStringArgument(
+                ResolveLocalizedMenuText(TOURNAMENT_HISTORY_ROUND_TEXT), name);
             RenderFormattedStyledText(
-                &g_pGraphicsCommandWriteCursor,
-                g_szTournamentHistoryRoundFormat,
-                0xc0c0c0,
-                SubstituteOneWideStringArgument(
-                    ResolveLocalizedMenuText(TOURNAMENT_HISTORY_ROUND_TEXT), name));
+                &g_pGraphicsCommandWriteCursor, g_szTournamentHistoryRoundFormat, 0xc0c0c0, text);
         }
         entrant = g_adPostRaceResultRowStyles[row + 1];
         match = g_sLiveGameSave.tournamentEntrantCount - 2;
@@ -103,19 +118,24 @@ void RenderTournamentResultsScreen(void) {
         if (match >= 0 && (leftEntrants[0] == entrant || rightEntrants[0] == entrant)) {
             opponent = leftEntrants[0] == entrant ? rightEntrants[0] : leftEntrants[0];
             source = (u8 *)g_sLiveGameSave.customRacers[opponent].identity.name;
-            for (i = 0; *source; i++) {
-                name[i] = *source++;
+            for (i = 0; source[i]; i++) {
+                name[i] = source[i];
             }
             name[i] = 0;
-            if (g_sLiveGameSave.customRacers[opponent].identity.points <
-                g_sLiveGameSave.customRacers[entrant].identity.points) {
-                i = TOURNAMENT_HISTORY_WIN_TEXT +
-                    g_sLiveGameSave.customRacers[opponent].identity.resultRating;
+            if (g_sLiveGameSave.customRacers[entrant].identity.points >
+                g_sLiveGameSave.customRacers[opponent].identity.points) {
+                text = SubstituteOneWideStringArgument(
+                    ResolveLocalizedMenuText(
+                        TOURNAMENT_HISTORY_WIN_TEXT +
+                        g_sLiveGameSave.customRacers[opponent].identity.resultRating),
+                    name);
             } else {
-                i = TOURNAMENT_HISTORY_LOSS_TEXT +
-                    g_sLiveGameSave.customRacers[entrant].identity.resultRating;
+                text = SubstituteOneWideStringArgument(
+                    ResolveLocalizedMenuText(
+                        TOURNAMENT_HISTORY_LOSS_TEXT +
+                        g_sLiveGameSave.customRacers[entrant].identity.resultRating),
+                    name);
             }
-            text = SubstituteOneWideStringArgument(ResolveLocalizedMenuText(i), name);
             if (DrawAnimatedResultsCell(
                     -1,
                     g_wResultsResourceHandle,

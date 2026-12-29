@@ -1,5 +1,5 @@
-#include "n64/drafts/tournamentresults.h"
 #include "n64/gamesavestate.h"
+#include "n64/tournamentresults.h"
 
 #ifndef XG1_TOURNAMENT_REMOVE_DEFINITION
 #define XG1_TOURNAMENT_REMOVE_DEFINITION

@@ -1,10 +1,10 @@
-#include "n64/drafts/tournamentresults.h"
 #include "n64/menubackground.h"
 #include "n64/presentation.h"
 #include "n64/resultsborder.h"
 #include "n64/resultscascade.h"
 #include "n64/resultsupdate.h"
 #include "n64/sound.h"
+#include "n64/tournamentresults.h"
 
 enum { TOURNAMENT_RESULTS_ROW_FLIP_STEP = 12 };
 

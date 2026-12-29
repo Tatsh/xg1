@@ -198,11 +198,6 @@
     "function": "DrawTextRaceHudAndOverlays",
     "rodata_address": "0x8009cbc0"
   },
-  "src/n64/drafts/tournamentresults.c": {
-    "address": "0x800eeebc",
-    "function": "RenderTournamentResultsScreen",
-    "rodata_address": "0x8009e8d4"
-  },
   "src/n64/drafts/trackcollisiongeometry.c": {
     "address": "0x800ae828",
     "function": "TraverseTrackCollisionGeometry",

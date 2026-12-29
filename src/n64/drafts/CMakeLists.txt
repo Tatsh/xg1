@@ -95,7 +95,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   trackpickup.c
   trackrecordpreview.c
   textracehud.c
-  tournamentresults.c
   twosidedcollision.c
   weaponrender.c
   weaponupdate.c

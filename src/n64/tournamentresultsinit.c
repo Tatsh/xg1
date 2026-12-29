@@ -1,7 +1,7 @@
 #include "common/memory.h"
-#include "n64/drafts/tournamentresults.h"
 #include "n64/resultsborder.h"
 #include "n64/resultsupdate.h"
+#include "n64/tournamentresults.h"
 
 void InitializeTournamentResultsScreen(void) {
     s32 selected = 0;
