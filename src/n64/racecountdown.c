@@ -1,11 +1,11 @@
 #include "n64/racecountdown.h"
 
 #include "n64/countdownsprite.h"
-#include "n64/drafts/raceconfiguration.h"
 #include "n64/drafts/raceprogressstrip.h"
 #include "n64/drafts/textracehud.h"
 #include "n64/font.h"
 #include "n64/graphicsmemory.h"
+#include "n64/raceconfiguration.h"
 #include "n64/scene.h"
 
 #define LIMIT_ALPHA(value)                                                                         \

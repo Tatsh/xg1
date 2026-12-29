@@ -491,6 +491,12 @@
       "size": 24
     }
   },
+  "src/n64/raceconfiguration.c": {
+    ".rdata": {
+      "address": "0x8004c298",
+      "size": 60
+    }
+  },
   "src/n64/raceentrantroster.c": {
     ".rdata": {
       "address": "0x8004c328",

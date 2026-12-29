@@ -43,7 +43,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                       | `0x800d5b00` | 91.86%              | 3440           | 3484           | No          |
 | [RenderPostRaceResultsScreen](src/n64/drafts/postraceresults.c)                  | `0x800ec31c` | 95.21%              | 7888           | 7824           | No          |
 | [RenderPreparedTextLine](src/n64/drafts/preparedtext.c)                          | `0x80063820` | 91.66%              | 1624           | 1648           | No          |
-| [ConfigureRaceModeAndEntrants](src/n64/drafts/raceconfiguration.c)               | `0x80068360` | 94.74%              | 2332           | 2312           | No          |
 | [DrawRaceProgressStrip](src/n64/drafts/raceprogressstrip.c)                      | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
 | [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                 | `0x800acca4` | 93.02%              | 6472           | 6536           | No          |
 | [RenderRacerImpactAndAreaField](src/n64/drafts/racerimpactrender.c)              | `0x800b43d8` | 97.00%              | 1704           | 1688           | No          |

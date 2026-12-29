@@ -1,10 +1,10 @@
 #include "racercheatbillboard.h"
 
-#include "n64/drafts/raceconfiguration.h"
 #include "n64/drafts/racerphysics.h"
 #include "n64/graphicsmemory.h"
 #include "n64/matrix.h"
 #include "n64/namecheatartwork.h"
+#include "n64/raceconfiguration.h"
 
 #define RACER_CHEAT_BILLBOARD_SCALE_X 0.3333f
 #define RACER_CHEAT_BILLBOARD_SCALE_Y 0.45f

@@ -1,9 +1,9 @@
 #include "n64/tournamentroster.h"
 
 #include "io.h"
-#include "n64/drafts/raceconfiguration.h"
 #include "n64/gamesavestate.h"
 #include "n64/menubackground.h"
+#include "n64/raceconfiguration.h"
 #include "presentation.h"
 #include "sound.h"
 #include "textentry.h"

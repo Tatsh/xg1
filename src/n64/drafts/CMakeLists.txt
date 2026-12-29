@@ -87,7 +87,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   racerphysics.c
   racerreset.c
   raceviewport.c
-  raceconfiguration.c
   raceprogressstrip.c
   racerimpactrender.c
   raceworker.c

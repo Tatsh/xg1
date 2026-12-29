@@ -2,8 +2,8 @@
 #define XG1_N64_TRACKCATEGORY_H
 
 #include "n64/drafts/artworkpanel.h"
-#include "n64/drafts/raceconfiguration.h"
 #include "n64/menupanel.h"
+#include "n64/raceconfiguration.h"
 
 /** Track-category callback events, layout, artwork, and selection results. */
 enum {

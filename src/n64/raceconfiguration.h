@@ -1,5 +1,5 @@
-#ifndef XG1_RACECONFIGURATION_DRAFT_H
-#define XG1_RACECONFIGURATION_DRAFT_H
+#ifndef XG1_RACECONFIGURATION_H
+#define XG1_RACECONFIGURATION_H
 
 #include "menu.h"
 #include "n64/gamesaveread.h"

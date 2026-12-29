@@ -129,11 +129,6 @@
     "function": "RenderPreparedTextLine",
     "rodata_address": "0x8004c098"
   },
-  "src/n64/drafts/raceconfiguration.c": {
-    "address": "0x80068360",
-    "function": "ConfigureRaceModeAndEntrants",
-    "rodata_address": "0x8004c298"
-  },
   "src/n64/drafts/raceprogressstrip.c": {
     "address": "0x800beb40",
     "function": "DrawRaceProgressStrip",
