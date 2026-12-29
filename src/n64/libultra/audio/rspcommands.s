@@ -12,6 +12,7 @@
     .equ RspAudioLoadBuffer, 0x04001214
     .equ RspAudioSaveBuffer, 0x04001254
     .equ AUDIO_SEGMENTS, 0x320
+    .equ AUDIO_ADPCM_BOOK, 0x4c0
     .equ AUDIO_INPUT, 0
     .equ AUDIO_OUTPUT, 2
     .equ AUDIO_COUNT, 4
@@ -112,3 +113,24 @@ g_abRspAudioWriteDma:
 
     audio_transfer g_abRspAudioLoadBuffer, RspAudioLoadBuffer, AUDIO_INPUT, RspAudioReadDma
     audio_transfer g_abRspAudioSaveBuffer, RspAudioSaveBuffer, AUDIO_OUTPUT, RspAudioWriteDma
+
+    .globl g_abRspAudioLoadAdpcm
+    .type g_abRspAudioLoadAdpcm, @object
+g_abRspAudioLoadAdpcm:
+    sll        $2, $25, 8
+    srl        $2, $2, 8
+    srl        $4, $25, 24
+    sll        $4, $4, 2
+    lw         $5, AUDIO_SEGMENTS($4)
+    add        $2, $2, $5
+    addi       $1, $zero, AUDIO_ADPCM_BOOK
+    andi       $3, $26, 0xffff     /* The command supplies its own coefficient byte count. */
+    jal        RspAudioReadDma
+    addi       $3, $3, -1
+.L_wait_book:
+    mfc0       $1, $6
+    bnez       $1, .L_wait_book
+    nop
+    j          RspAudioDispatch
+    mtc0       $zero, $7
+    .size g_abRspAudioLoadAdpcm, . - g_abRspAudioLoadAdpcm

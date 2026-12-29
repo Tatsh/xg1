@@ -226,6 +226,7 @@ from CPU routine totals. The RSP boot routine matches all 208 bytes. The audio c
 matches all 52 bytes at `0x80076ae0`. The DMA read and write routines each match all 44 bytes at
 `0x80076b14` and `0x80076b40`, respectively. The buffer load and save handlers each match all 64 bytes
 at `0x80076ba4` and `0x80076be4`, respectively.
+The ADPCM book loader matches all 60 bytes at `0x80076c24`.
 Racer model descriptors and preview scan geometry match all 536 bytes.
 The preview draft generates a mixed float and double pool with a matching 144-byte prefix.
 Remaining pool bytes and routine instructions are unfinished.
