@@ -116,6 +116,10 @@
       "address": "0x80077bd0",
       "size": 16
     },
+    "g_abRspGraphicsTexture": {
+      "address": "0x80077b28",
+      "size": 36
+    },
     "g_abRspGraphicsWaitForDma": {
       "address": "0x800779ac",
       "size": 20

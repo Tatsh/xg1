@@ -261,3 +261,21 @@ g_abRspGraphicsClearGeometryMode:
     j          RspGraphicsDispatch
     sw         $2, GEOMETRY_MODE($29)
     .size g_abRspGraphicsClearGeometryMode, . - g_abRspGraphicsClearGeometryMode
+
+/* The texture enable bit occupies bit 1 in the geometry mode and bit 0 in the command. */
+    .equ TEXTURE_COMMAND, 0x10
+    .section .rspgraphics.texture, "a"
+    .balign 4
+    .globl g_abRspGraphicsTexture
+    .type g_abRspGraphicsTexture, @object
+g_abRspGraphicsTexture:
+    sw         $25, TEXTURE_COMMAND($29)
+    sw         $24, TEXTURE_COMMAND + 4($29)
+    lh         $2, GEOMETRY_MODE + 2($29)
+    andi       $2, $2, 0xfffd
+    andi       $3, $25, 1
+    sll        $3, $3, 1
+    or         $2, $2, $3
+    j          RspGraphicsDispatch
+    sh         $2, GEOMETRY_MODE + 2($29)
+    .size g_abRspGraphicsTexture, . - g_abRspGraphicsTexture
