@@ -42,3 +42,14 @@ g_abRspGraphicsResolveSegmentAddress:
     jr         $ra
     add        $19, $19, $12
     .size g_abRspGraphicsResolveSegmentAddress, . - g_abRspGraphicsResolveSegmentAddress
+
+/* Clear the DMA direction flag in $17 for the next RDRAM read. */
+    .globl g_abRspGraphicsWaitForDma
+    .type g_abRspGraphicsWaitForDma, @object
+g_abRspGraphicsWaitForDma:
+    mfc0       $11, $6
+    bnez       $11, g_abRspGraphicsWaitForDma
+    nop
+    jr         $ra
+    add        $17, $zero, $zero
+    .size g_abRspGraphicsWaitForDma, . - g_abRspGraphicsWaitForDma

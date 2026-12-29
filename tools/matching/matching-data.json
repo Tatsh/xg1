@@ -75,6 +75,10 @@
     "g_abRspGraphicsResolveSegmentAddress": {
       "address": "0x80077990",
       "size": 28
+    },
+    "g_abRspGraphicsWaitForDma": {
+      "address": "0x800779ac",
+      "size": 20
     }
   },
   "src/n64/monitorvectortemplates.s": {
