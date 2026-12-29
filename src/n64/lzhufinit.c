@@ -1,4 +1,4 @@
-#include "n64/drafts/lzhufbyte.h"
+#include "n64/lzhufbyte.h"
 
 void InitializeLzhufByteStream(u32 romAddress) {
     u8 *dmaBanks = g_abResourceStreamDmaBuffers[0];

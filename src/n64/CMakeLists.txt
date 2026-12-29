@@ -730,6 +730,7 @@ xg1_add_sn64_sources(xg1_n64
   racerreset.c
   segmentcollision.c
   lzhufdecode.c
+  lzhufbyte.c
   savedpathframe.c)
 
 xg1_add_sn64_sources(xg1_n64 areaexplosioncreate.c FUNCTIONS

@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_LZHUF_BYTE_H
-#define XG1_N64_DRAFTS_LZHUF_BYTE_H
+#ifndef XG1_N64_LZHUF_BYTE_H
+#define XG1_N64_LZHUF_BYTE_H
 
 #include "n64/lzhufdecode.h"
 

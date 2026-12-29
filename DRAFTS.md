@@ -30,7 +30,6 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [AcquireProceduralTextureStyle](src/n64/drafts/heatstyle.c)                      | `0x800b2324` | 100.00%             | 484            | 484            | Yes         |
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                 | `0x800ff98c` | 91.14%              | 2812           | 2720           | No          |
 | [LoadLevelResources](src/n64/drafts/levelresources.c)                            | `0x8004f954` | 92.51%              | 8272           | 8220           | No          |
-| [DecodeNextLzhufByte](src/n64/drafts/lzhufbyte.c)                                | `0x80057f48` | 90.61%              | 1580           | 1592           | No          |
 | [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                         | `0x800de0c0` | 94.04%              | 2928           | 2916           | No          |
 | [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                 | `0x800be51c` | 84.48%              | 1536           | 1548           | No          |
 | [DrawRacerPickupQueue](src/n64/drafts/pickupqueue.c)                             | `0x800ba4f8` | 100.00%             | 1256           | 1256           | Yes         |

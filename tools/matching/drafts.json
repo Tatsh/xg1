@@ -64,11 +64,6 @@
     "function": "LoadLevelResources",
     "rodata_address": "0x8004ba98"
   },
-  "src/n64/drafts/lzhufbyte.c": {
-    "address": "0x80057f48",
-    "function": "DecodeNextLzhufByte",
-    "rodata_address": "0x80095af8"
-  },
   "src/n64/drafts/modecategory.c": {
     "address": "0x800de0c0",
     "function": "RenderModeCategoryPanel",
