@@ -291,3 +291,11 @@ g_abRspGraphicsRdpHalfOne:
     j          RspGraphicsNextCommand
     sw         $24, RDP_HALF_WORD($29)
     .size g_abRspGraphicsRdpHalfOne, . - g_abRspGraphicsRdpHalfOne
+
+    .equ RspGraphicsEmitCommand, 0x040013b4
+    .globl g_abRspGraphicsRdpHalfTwo
+    .type g_abRspGraphicsRdpHalfTwo, @object
+g_abRspGraphicsRdpHalfTwo:
+    j          RspGraphicsEmitCommand
+    lw         $25, RDP_HALF_WORD($29)
+    .size g_abRspGraphicsRdpHalfTwo, . - g_abRspGraphicsRdpHalfTwo
