@@ -17,6 +17,8 @@ void RenderFramebufferTileTransition(void) {
     s32 top;
     s32 loadWidth;
     s32 loadHeight;
+    s32 textureRight;
+    s32 textureBottom;
 
     gDPPipeSync(g_pGraphicsCommandWriteCursor++);
     gDPSetColorImage(g_pGraphicsCommandWriteCursor++,
@@ -87,7 +89,7 @@ void RenderFramebufferTileTransition(void) {
                        FRAMEBUFFER_TILE_ROWS;
             left =
                 ((textureS >> FRAMEBUFFER_TILE_TEXEL_SHIFT) - 1) & FRAMEBUFFER_TILE_LOAD_ALIGN_MASK;
-            top = FRAMEBUFFER_TILE_MAX(0, (textureT >> FRAMEBUFFER_TILE_TEXEL_SHIFT) - 1);
+            top = FRAMEBUFFER_TILE_MAX((textureT >> FRAMEBUFFER_TILE_TEXEL_SHIFT) - 1, 0);
             loadWidth =
                 FRAMEBUFFER_TILE_MAX(0,
                                      FRAMEBUFFER_TILE_MIN(FRAMEBUFFER_TILE_SCREEN_WIDTH - 1 - left,
@@ -96,6 +98,9 @@ void RenderFramebufferTileTransition(void) {
                 FRAMEBUFFER_TILE_MAX(0,
                                      FRAMEBUFFER_TILE_MIN(FRAMEBUFFER_TILE_SCREEN_HEIGHT - 1 - top,
                                                           FRAMEBUFFER_TILE_LOAD_HEIGHT_MAX));
+
+            textureRight = textureS + (FRAMEBUFFER_TILE_WIDTH << FRAMEBUFFER_TILE_TEXEL_SHIFT);
+            textureBottom = textureT + (FRAMEBUFFER_TILE_HEIGHT << FRAMEBUFFER_TILE_TEXEL_SHIFT);
 
             vertices[0].v.ob[0] = column * FRAMEBUFFER_TILE_WIDTH;
             vertices[0].v.ob[1] = row * FRAMEBUFFER_TILE_HEIGHT;
@@ -112,9 +117,7 @@ void RenderFramebufferTileTransition(void) {
             vertices[1].v.ob[1] = row * FRAMEBUFFER_TILE_HEIGHT;
             vertices[1].v.ob[2] = 0;
             vertices[1].v.flag = 0;
-            vertices[1].v.tc[0] = textureS +
-                                  (FRAMEBUFFER_TILE_WIDTH << FRAMEBUFFER_TILE_TEXEL_SHIFT) -
-                                  (left << FRAMEBUFFER_TILE_TEXEL_SHIFT);
+            vertices[1].v.tc[0] = textureRight - (left << FRAMEBUFFER_TILE_TEXEL_SHIFT);
             vertices[1].v.tc[1] = textureT - (top << FRAMEBUFFER_TILE_TEXEL_SHIFT);
             vertices[1].v.cn[0] = 0;
             vertices[1].v.cn[1] = 0;
@@ -125,12 +128,8 @@ void RenderFramebufferTileTransition(void) {
             vertices[2].v.ob[1] = row * FRAMEBUFFER_TILE_HEIGHT + FRAMEBUFFER_TILE_HEIGHT;
             vertices[2].v.ob[2] = 0;
             vertices[2].v.flag = 0;
-            vertices[2].v.tc[0] = textureS +
-                                  (FRAMEBUFFER_TILE_WIDTH << FRAMEBUFFER_TILE_TEXEL_SHIFT) -
-                                  (left << FRAMEBUFFER_TILE_TEXEL_SHIFT);
-            vertices[2].v.tc[1] = textureT +
-                                  (FRAMEBUFFER_TILE_HEIGHT << FRAMEBUFFER_TILE_TEXEL_SHIFT) -
-                                  (top << FRAMEBUFFER_TILE_TEXEL_SHIFT);
+            vertices[2].v.tc[0] = textureRight - (left << FRAMEBUFFER_TILE_TEXEL_SHIFT);
+            vertices[2].v.tc[1] = textureBottom - (top << FRAMEBUFFER_TILE_TEXEL_SHIFT);
             vertices[2].v.cn[0] = 0;
             vertices[2].v.cn[1] = 0;
             vertices[2].v.cn[2] = 0;
@@ -141,9 +140,7 @@ void RenderFramebufferTileTransition(void) {
             vertices[3].v.ob[2] = 0;
             vertices[3].v.flag = 0;
             vertices[3].v.tc[0] = textureS - (left << FRAMEBUFFER_TILE_TEXEL_SHIFT);
-            vertices[3].v.tc[1] = textureT +
-                                  (FRAMEBUFFER_TILE_HEIGHT << FRAMEBUFFER_TILE_TEXEL_SHIFT) -
-                                  (top << FRAMEBUFFER_TILE_TEXEL_SHIFT);
+            vertices[3].v.tc[1] = textureBottom - (top << FRAMEBUFFER_TILE_TEXEL_SHIFT);
             vertices[3].v.cn[0] = 0;
             vertices[3].v.cn[1] = 0;
             vertices[3].v.cn[2] = 0;
@@ -153,7 +150,7 @@ void RenderFramebufferTileTransition(void) {
                                G_IM_FMT_RGBA,
                                G_IM_SIZ_16b,
                                FRAMEBUFFER_TILE_SCREEN_WIDTH,
-                               &g_pRaceDepthBuffer[top * FRAMEBUFFER_TILE_SCREEN_WIDTH + left]);
+                               g_pRaceDepthBuffer + left + top * FRAMEBUFFER_TILE_SCREEN_WIDTH);
             gDPSetTile(g_pGraphicsCommandWriteCursor++,
                        G_IM_FMT_RGBA,
                        G_IM_SIZ_16b,
