@@ -134,3 +134,15 @@ g_abRspAudioLoadAdpcm:
     j          RspAudioDispatch
     mtc0       $zero, $7
     .size g_abRspAudioLoadAdpcm, . - g_abRspAudioLoadAdpcm
+
+    .globl g_abRspAudioSetSegment
+    .type g_abRspAudioSetSegment, @object
+g_abRspAudioSetSegment:
+    sll        $3, $25, 8
+    srl        $3, $3, 8
+    srl        $2, $25, 24
+    sll        $2, $2, 2
+    add        $4, $zero, $2
+    j          RspAudioDispatch
+    sw         $3, AUDIO_SEGMENTS($4)
+    .size g_abRspAudioSetSegment, . - g_abRspAudioSetSegment

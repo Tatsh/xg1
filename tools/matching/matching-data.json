@@ -20,6 +20,10 @@
       "address": "0x80076be4",
       "size": 64
     },
+    "g_abRspAudioSetSegment": {
+      "address": "0x80076c60",
+      "size": 28
+    },
     "g_abRspAudioWriteDma": {
       "address": "0x80076b40",
       "size": 44
