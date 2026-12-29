@@ -185,3 +185,17 @@ g_abRspGraphicsLookupTrianglePair:
     j          RspGraphicsLookupVertexPointers
     lh         $24, TRIANGLE_PARAMETER($zero)
     .size g_abRspGraphicsLookupTrianglePair, . - g_abRspGraphicsLookupTrianglePair
+
+/* Reuse the first and third vertices with the fourth to complete the quadrangle. */
+    .globl g_abRspGraphicsLookupSharedEdgeTriangles
+    .type g_abRspGraphicsLookupSharedEdgeTriangles, @object
+g_abRspGraphicsLookupSharedEdgeTriangles:
+    jal        RspGraphicsLookupTriangleVertices
+    addi       $24, $ra, 0
+    lbu        $1, -3($27)
+    lbu        $2, -1($27)
+    lbu        $3, -4($27)
+    lh         $ra, TRIANGLE_HANDLER($zero)
+    j          RspGraphicsLookupVertexPointers
+    lh         $24, TRIANGLE_PARAMETER($zero)
+    .size g_abRspGraphicsLookupSharedEdgeTriangles, . - g_abRspGraphicsLookupSharedEdgeTriangles

@@ -84,6 +84,10 @@
       "address": "0x8007796c",
       "size": 36
     },
+    "g_abRspGraphicsLookupSharedEdgeTriangles": {
+      "address": "0x80077abc",
+      "size": 32
+    },
     "g_abRspGraphicsLookupTrianglePair": {
       "address": "0x80077a9c",
       "size": 32
