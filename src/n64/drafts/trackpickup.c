@@ -6,11 +6,13 @@ void UpdateTrackPickup(TrackPickupCandidate *object, SceneObject *previous) {
     s32 replacement;
     s16 variant;
     f32 direction[3];
+    f32 offsetX;
+    f32 offsetY;
+    f32 offsetZ;
     f32 distance;
     f32 farthest;
     f32 amount;
     f32 speed;
-    RacerPhysicsStateCandidate *racer;
 
     switch (object->phase) {
     case TRACK_PICKUP_WAITING:
@@ -33,14 +35,16 @@ void UpdateTrackPickup(TrackPickupCandidate *object, SceneObject *previous) {
         object->model =
             g_adWeaponActivationConfigurations[object->variants[object->variantIndex]].displayList;
         variant = object->variants[object->variantIndex];
-        if (variant < TRACK_PICKUP_REPAIR_FIRST) {
-            object->category = TRACK_PICKUP_WEAPON;
-        } else if (variant <= TRACK_PICKUP_REPAIR_LAST) {
+        switch (variant) {
+        case TRACK_PICKUP_REPAIR_FIRST ... TRACK_PICKUP_REPAIR_LAST:
             object->category = TRACK_PICKUP_REPAIR;
-        } else if (variant == TRACK_PICKUP_BOOST_VARIANT) {
+            break;
+        case TRACK_PICKUP_BOOST_VARIANT:
             object->category = TRACK_PICKUP_BOOST;
-        } else {
+            break;
+        default:
             object->category = TRACK_PICKUP_WEAPON;
+            break;
         }
         break;
     case TRACK_PICKUP_GROWING:
@@ -79,8 +83,8 @@ void UpdateTrackPickup(TrackPickupCandidate *object, SceneObject *previous) {
                     break;
                 }
             } else {
-                object->scale -= TRACK_PICKUP_SCALE_STEP;
                 object->angles[2] += TRACK_PICKUP_SPIN_STEP;
+                object->scale -= TRACK_PICKUP_SCALE_STEP;
                 if (object->scale < 0.0) {
                     object->scale = 0;
                     object->remainingFrames = 1;
@@ -88,19 +92,21 @@ void UpdateTrackPickup(TrackPickupCandidate *object, SceneObject *previous) {
                 }
             }
         }
-        for (i = 0, racer = g_adRacerPhysicsStates; i < g_nCollisionRacerLimit; i++, racer++) {
-            if ((u32)racer->controlMode >= RACER_CONTROL_TRACK_MOTION) {
+        for (i = 0; i < g_nCollisionRacerLimit; i++) {
+            if ((u32)g_adRacerPhysicsStates[i].controlMode >= RACER_CONTROL_TRACK_MOTION) {
                 continue;
             }
             switch (object->category) {
             case TRACK_PICKUP_WEAPON:
-                if (racer->weaponController->phase != TRACK_PICKUP_CONTROLLER_IDLE &&
-                    racer->weaponController->phase != TRACK_PICKUP_CONTROLLER_RETRACTED) {
+                if (g_adRacerPhysicsStates[i].weaponController->phase !=
+                        TRACK_PICKUP_CONTROLLER_IDLE &&
+                    g_adRacerPhysicsStates[i].weaponController->phase !=
+                        TRACK_PICKUP_CONTROLLER_RETRACTED) {
                     continue;
                 }
                 break;
             case TRACK_PICKUP_REPAIR:
-                if (racer->health == TRACK_PICKUP_FULL_HEALTH) {
+                if (g_adRacerPhysicsStates[i].health == TRACK_PICKUP_FULL_HEALTH) {
                     continue;
                 }
                 break;
@@ -111,29 +117,36 @@ void UpdateTrackPickup(TrackPickupCandidate *object, SceneObject *previous) {
                 }
                 break;
             }
-            direction[0] = racer->position[0] - object->position[0];
-            direction[1] = racer->position[1] - object->position[1];
-            direction[2] = racer->position[2] - object->position[2];
-            distance = sqrtf(direction[0] * direction[0] + direction[1] * direction[1] +
-                             direction[2] * direction[2]);
-            if (distance < TRACK_PICKUP_NEARBY_DISTANCE &&
-                DotProduct3(direction, g_adRacerPhysicsStates[i].forwardDirection) < 0) {
-                if (racer->nearbyPickupCount < TRACK_PICKUP_NEARBY_CAPACITY) {
-                    racer->nearbyPickupDistances[racer->nearbyPickupCount] = distance;
-                    racer->nearbyPickups[racer->nearbyPickupCount] = object;
-                    racer->nearbyPickupCount++;
-                } else {
-                    replacement = TRACK_PICKUP_NO_REPLACEMENT;
-                    farthest = distance;
-                    for (j = 0; j < TRACK_PICKUP_NEARBY_CAPACITY; j++) {
-                        if (farthest < racer->nearbyPickupDistances[j]) {
-                            farthest = racer->nearbyPickupDistances[j];
-                            replacement = j;
+            offsetX = g_adRacerPhysicsStates[i].position[0] - object->position[0];
+            offsetY = g_adRacerPhysicsStates[i].position[1] - object->position[1];
+            offsetZ = g_adRacerPhysicsStates[i].position[2] - object->position[2];
+            distance = sqrtf(offsetX * offsetX + offsetY * offsetY + offsetZ * offsetZ);
+            if (distance < TRACK_PICKUP_NEARBY_DISTANCE) {
+                direction[0] = offsetX;
+                direction[1] = offsetY;
+                direction[2] = offsetZ;
+                if (DotProduct3(direction, g_adRacerPhysicsStates[i].forwardDirection) < 0) {
+                    if (g_adRacerPhysicsStates[i].nearbyPickupCount <
+                        TRACK_PICKUP_NEARBY_CAPACITY) {
+                        g_adRacerPhysicsStates[i]
+                            .nearbyPickupDistances[g_adRacerPhysicsStates[i].nearbyPickupCount] =
+                            distance;
+                        g_adRacerPhysicsStates[i]
+                            .nearbyPickups[g_adRacerPhysicsStates[i].nearbyPickupCount] = object;
+                        g_adRacerPhysicsStates[i].nearbyPickupCount++;
+                    } else {
+                        replacement = TRACK_PICKUP_NO_REPLACEMENT;
+                        farthest = distance;
+                        for (j = 0; j < TRACK_PICKUP_NEARBY_CAPACITY; j++) {
+                            if (farthest < g_adRacerPhysicsStates[i].nearbyPickupDistances[j]) {
+                                farthest = g_adRacerPhysicsStates[i].nearbyPickupDistances[j];
+                                replacement = j;
+                            }
                         }
-                    }
-                    if (replacement != TRACK_PICKUP_NO_REPLACEMENT) {
-                        racer->nearbyPickupDistances[replacement] = distance;
-                        racer->nearbyPickups[replacement] = object;
+                        if (replacement != TRACK_PICKUP_NO_REPLACEMENT) {
+                            g_adRacerPhysicsStates[i].nearbyPickupDistances[replacement] = distance;
+                            g_adRacerPhysicsStates[i].nearbyPickups[replacement] = object;
+                        }
                     }
                 }
             }
@@ -186,35 +199,45 @@ void UpdateTrackPickup(TrackPickupCandidate *object, SceneObject *previous) {
             case TRACK_PICKUP_REPAIR_10:
                 amount += TRACK_PICKUP_REPAIR_STEP;
             case TRACK_PICKUP_REPAIR_5:
-                racer->health += amount;
-                if (racer->health > TRACK_PICKUP_FULL_HEALTH) {
-                    racer->health = TRACK_PICKUP_FULL_HEALTH;
+                g_adRacerPhysicsStates[i].health += amount;
+                if (g_adRacerPhysicsStates[i].health > TRACK_PICKUP_FULL_HEALTH) {
+                    g_adRacerPhysicsStates[i].health = TRACK_PICKUP_FULL_HEALTH;
                 }
                 if (i < g_nActiveRaceViewportCount) {
-                    PlayRacerSpatialSound(racer, TRACK_PICKUP_REPAIR_SOUND);
+                    PlayRacerSpatialSound(&g_adRacerPhysicsStates[i], TRACK_PICKUP_REPAIR_SOUND);
                 }
-                racer->raceEventFlags |= TRACK_PICKUP_COLLECTED_EVENT;
+                g_adRacerPhysicsStates[i].raceEventFlags |= TRACK_PICKUP_COLLECTED_EVENT;
                 break;
             case TRACK_PICKUP_BOOST_VARIANT:
-                racer->boostStrength += TRACK_PICKUP_BOOST_STRENGTH;
+                g_adRacerPhysicsStates[i].boostStrength += TRACK_PICKUP_BOOST_STRENGTH;
                 object->racerCooldowns[i] = TRACK_PICKUP_BOOST_COOLDOWN;
-                speed = sqrtf(racer->frameDisplacement[0] * racer->frameDisplacement[0] +
-                              racer->frameDisplacement[1] * racer->frameDisplacement[1] +
-                              racer->frameDisplacement[2] * racer->frameDisplacement[2]) *
+                speed = sqrtf(g_adRacerPhysicsStates[i].frameDisplacement[0] *
+                                  g_adRacerPhysicsStates[i].frameDisplacement[0] +
+                              g_adRacerPhysicsStates[i].frameDisplacement[1] *
+                                  g_adRacerPhysicsStates[i].frameDisplacement[1] +
+                              g_adRacerPhysicsStates[i].frameDisplacement[2] *
+                                  g_adRacerPhysicsStates[i].frameDisplacement[2]) *
                         TRACK_PICKUP_BOOST_SPEED_SCALE;
-                racer->velocity[0] += racer->weaponAimDirection[0] * speed;
-                racer->velocity[1] += racer->weaponAimDirection[1] * speed;
-                racer->velocity[2] += racer->weaponAimDirection[2] * speed;
-                racer->previousVelocity[0] += racer->weaponAimDirection[0] * speed;
-                racer->previousVelocity[1] += racer->weaponAimDirection[1] * speed;
-                racer->previousVelocity[2] += racer->weaponAimDirection[2] * speed;
+                g_adRacerPhysicsStates[i].velocity[0] +=
+                    g_adRacerPhysicsStates[i].weaponAimDirection[0] * speed;
+                g_adRacerPhysicsStates[i].velocity[1] +=
+                    g_adRacerPhysicsStates[i].weaponAimDirection[1] * speed;
+                g_adRacerPhysicsStates[i].velocity[2] +=
+                    g_adRacerPhysicsStates[i].weaponAimDirection[2] * speed;
+                g_adRacerPhysicsStates[i].previousVelocity[0] +=
+                    g_adRacerPhysicsStates[i].weaponAimDirection[0] * speed;
+                g_adRacerPhysicsStates[i].previousVelocity[1] +=
+                    g_adRacerPhysicsStates[i].weaponAimDirection[1] * speed;
+                g_adRacerPhysicsStates[i].previousVelocity[2] +=
+                    g_adRacerPhysicsStates[i].weaponAimDirection[2] * speed;
                 break;
             default:
-                SetRacerPendingWeapon((RacerState *)racer, object->variants[object->variantIndex]);
+                SetRacerPendingWeapon((RacerState *)&g_adRacerPhysicsStates[i],
+                                      object->variants[object->variantIndex]);
                 if (i < g_nActiveRaceViewportCount) {
-                    PlayRacerSpatialSound(racer, TRACK_PICKUP_WEAPON_SOUND);
+                    PlayRacerSpatialSound(&g_adRacerPhysicsStates[i], TRACK_PICKUP_WEAPON_SOUND);
                 }
-                racer->raceEventFlags |= TRACK_PICKUP_COLLECTED_EVENT;
+                g_adRacerPhysicsStates[i].raceEventFlags |= TRACK_PICKUP_COLLECTED_EVENT;
                 break;
             }
             if (object->category != TRACK_PICKUP_BOOST) {
@@ -224,8 +247,8 @@ void UpdateTrackPickup(TrackPickupCandidate *object, SceneObject *previous) {
         }
         break;
     case TRACK_PICKUP_COLLECTED_SHRINK:
-        object->scale -= TRACK_PICKUP_SCALE_STEP;
         object->angles[2] += TRACK_PICKUP_SPIN_STEP;
+        object->scale -= TRACK_PICKUP_SCALE_STEP;
         if (object->scale < 0.0) {
             object->scale = 0;
             object->remainingFrames = 1;
