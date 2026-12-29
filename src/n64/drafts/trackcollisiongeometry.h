@@ -109,8 +109,8 @@ void TraverseTrackCollisionGeometry(TrackCollisionContextCandidate *context,
  * Position coordinates are truncated before radius expansion. Only X and Z cell bounds clamp.
  * Point-light payloads are excluded. The context word at 0x10 remains unchanged.
  * @param dataRoot Readable relocated LevelDataRootPrefixCandidate providing grid configuration.
- * @param previous Readable previous world position, three floats.
- * @param position Writable current world position, three floats.
+ * @param previous Readable previous world position.
+ * @param position Writable current world position. The context receives its component array.
  * @param radius Nonnegative integer padding and collision radius in world units.
  * @param contact Writable complete 32-byte correction and contact output, reset by this call.
  * @pre Cell size is positive. Coordinate truncations and padded integer arithmetic fit s32.
@@ -119,8 +119,8 @@ void TraverseTrackCollisionGeometry(TrackCollisionContextCandidate *context,
  * @ghidraAddress USA: 0x800af5a4
  */
 void QuerySweptTrackCollision(struct LevelDataRootPrefixCandidate *dataRoot,
-                              f32 *previous,
-                              f32 *position,
+                              TrackCollisionVectorCandidate *previous,
+                              TrackCollisionVectorCandidate *position,
                               s32 radius,
                               RacerMovementContactCandidate *contact);
 
