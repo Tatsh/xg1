@@ -41,24 +41,24 @@ void DrawRaceProgressStrip(RacerPhysicsStateCandidate *racer,
     gDPSetCombineMode(g_pGraphicsCommandWriteCursor++, PROGRESS_CC_STRIP, PROGRESS_CC_STRIP);
     vertices = (Vtx *)g_pAlternateDisplayListCursor;
     if (!vertical) {
+        s32 start;
+        s32 edge;
+
+        start = x - PROGRESS_STRIP_OUTER_HALF;
         scroll = (racer->trackProbe.path.progress / PROGRESS_TEXTURE_SCROLL_DIVISOR) &
                  PROGRESS_TEXTURE_PERIOD_MASK;
-        PROGRESS_VERTEX(vertices[0], x - PROGRESS_STRIP_OUTER_HALF, y, scroll, 0, 0);
+        PROGRESS_VERTEX(vertices[0], start, y, scroll, 0, 0);
         PROGRESS_VERTEX(vertices[1],
                         x - PROGRESS_STRIP_INNER_HALF,
                         y,
                         scroll + PROGRESS_TEXTURE_INNER_START,
                         0,
                         PROGRESS_STRIP_ALPHA);
-        PROGRESS_VERTEX(vertices[2],
-                        x - PROGRESS_STRIP_OUTER_HALF,
-                        y + PROGRESS_STRIP_THICKNESS,
-                        scroll,
-                        PROGRESS_TEXTURE_HEIGHT,
-                        0);
+        edge = y + PROGRESS_STRIP_THICKNESS;
+        PROGRESS_VERTEX(vertices[2], start, edge, scroll, PROGRESS_TEXTURE_HEIGHT, 0);
         PROGRESS_VERTEX(vertices[3],
                         x - PROGRESS_STRIP_INNER_HALF,
-                        y + PROGRESS_STRIP_THICKNESS,
+                        edge,
                         scroll + PROGRESS_TEXTURE_INNER_START,
                         PROGRESS_TEXTURE_HEIGHT,
                         PROGRESS_STRIP_ALPHA);
@@ -76,13 +76,13 @@ void DrawRaceProgressStrip(RacerPhysicsStateCandidate *racer,
                         PROGRESS_STRIP_ALPHA);
         PROGRESS_VERTEX(vertices[6],
                         x - PROGRESS_STRIP_INNER_HALF,
-                        y + PROGRESS_STRIP_THICKNESS,
+                        edge,
                         scroll + PROGRESS_TEXTURE_INNER_START,
                         PROGRESS_TEXTURE_HEIGHT,
                         PROGRESS_STRIP_ALPHA);
         PROGRESS_VERTEX(vertices[7],
                         x + PROGRESS_STRIP_INNER_HALF,
-                        y + PROGRESS_STRIP_THICKNESS,
+                        edge,
                         scroll + PROGRESS_TEXTURE_INNER_END,
                         PROGRESS_TEXTURE_HEIGHT,
                         PROGRESS_STRIP_ALPHA);
@@ -100,84 +100,86 @@ void DrawRaceProgressStrip(RacerPhysicsStateCandidate *racer,
                         0);
         PROGRESS_VERTEX(vertices[10],
                         x + PROGRESS_STRIP_INNER_HALF,
-                        y + PROGRESS_STRIP_THICKNESS,
+                        edge,
                         scroll + PROGRESS_TEXTURE_INNER_END,
                         PROGRESS_TEXTURE_HEIGHT,
                         PROGRESS_STRIP_ALPHA);
         PROGRESS_VERTEX(vertices[11],
                         x + PROGRESS_STRIP_OUTER_HALF,
-                        y + PROGRESS_STRIP_THICKNESS,
+                        edge,
                         scroll + PROGRESS_TEXTURE_OUTER_END,
                         PROGRESS_TEXTURE_HEIGHT,
                         0);
     } else {
-        scroll = -((racer->trackProbe.path.progress / PROGRESS_TEXTURE_SCROLL_DIVISOR) &
-                   PROGRESS_TEXTURE_PERIOD_MASK);
-        PROGRESS_VERTEX(vertices[0], x, y - PROGRESS_STRIP_OUTER_HALF, scroll, 0, 0);
+        s32 start;
+        s32 reverse;
+        s32 edge;
+
+        start = y - PROGRESS_STRIP_OUTER_HALF;
+        scroll = (racer->trackProbe.path.progress / PROGRESS_TEXTURE_SCROLL_DIVISOR) &
+                 PROGRESS_TEXTURE_PERIOD_MASK;
+        reverse = -scroll;
+        PROGRESS_VERTEX(vertices[0], x, start, reverse, 0, 0);
         PROGRESS_VERTEX(vertices[1],
                         x,
                         y - PROGRESS_STRIP_INNER_HALF,
-                        scroll + PROGRESS_TEXTURE_INNER_START,
+                        reverse + PROGRESS_TEXTURE_INNER_START,
                         0,
                         PROGRESS_STRIP_ALPHA);
-        PROGRESS_VERTEX(vertices[2],
-                        x + PROGRESS_STRIP_THICKNESS,
-                        y - PROGRESS_STRIP_OUTER_HALF,
-                        scroll,
-                        PROGRESS_TEXTURE_HEIGHT,
-                        0);
+        edge = x + PROGRESS_STRIP_THICKNESS;
+        PROGRESS_VERTEX(vertices[2], edge, start, reverse, PROGRESS_TEXTURE_HEIGHT, 0);
         PROGRESS_VERTEX(vertices[3],
-                        x + PROGRESS_STRIP_THICKNESS,
+                        edge,
                         y - PROGRESS_STRIP_INNER_HALF,
-                        scroll + PROGRESS_TEXTURE_INNER_START,
+                        reverse + PROGRESS_TEXTURE_INNER_START,
                         PROGRESS_TEXTURE_HEIGHT,
                         PROGRESS_STRIP_ALPHA);
         PROGRESS_VERTEX(vertices[4],
                         x,
                         y - PROGRESS_STRIP_INNER_HALF,
-                        scroll + PROGRESS_TEXTURE_INNER_START,
+                        reverse + PROGRESS_TEXTURE_INNER_START,
                         0,
                         PROGRESS_STRIP_ALPHA);
         PROGRESS_VERTEX(vertices[5],
                         x,
                         y + PROGRESS_STRIP_INNER_HALF,
-                        scroll + PROGRESS_TEXTURE_INNER_END,
+                        reverse + PROGRESS_TEXTURE_INNER_END,
                         0,
                         PROGRESS_STRIP_ALPHA);
         PROGRESS_VERTEX(vertices[6],
-                        x + PROGRESS_STRIP_THICKNESS,
+                        edge,
                         y - PROGRESS_STRIP_INNER_HALF,
-                        scroll + PROGRESS_TEXTURE_INNER_START,
+                        reverse + PROGRESS_TEXTURE_INNER_START,
                         PROGRESS_TEXTURE_HEIGHT,
                         PROGRESS_STRIP_ALPHA);
         PROGRESS_VERTEX(vertices[7],
-                        x + PROGRESS_STRIP_THICKNESS,
+                        edge,
                         y + PROGRESS_STRIP_INNER_HALF,
-                        scroll + PROGRESS_TEXTURE_INNER_END,
+                        reverse + PROGRESS_TEXTURE_INNER_END,
                         PROGRESS_TEXTURE_HEIGHT,
                         PROGRESS_STRIP_ALPHA);
         PROGRESS_VERTEX(vertices[8],
                         x,
                         y + PROGRESS_STRIP_INNER_HALF,
-                        scroll + PROGRESS_TEXTURE_INNER_END,
+                        reverse + PROGRESS_TEXTURE_INNER_END,
                         0,
                         PROGRESS_STRIP_ALPHA);
         PROGRESS_VERTEX(vertices[9],
                         x,
                         y + PROGRESS_STRIP_OUTER_HALF,
-                        scroll + PROGRESS_TEXTURE_OUTER_END,
+                        reverse + PROGRESS_TEXTURE_OUTER_END,
                         0,
                         0);
         PROGRESS_VERTEX(vertices[10],
-                        x + PROGRESS_STRIP_THICKNESS,
+                        edge,
                         y + PROGRESS_STRIP_INNER_HALF,
-                        scroll + PROGRESS_TEXTURE_INNER_END,
+                        reverse + PROGRESS_TEXTURE_INNER_END,
                         PROGRESS_TEXTURE_HEIGHT,
                         PROGRESS_STRIP_ALPHA);
         PROGRESS_VERTEX(vertices[11],
-                        x + PROGRESS_STRIP_THICKNESS,
+                        edge,
                         y + PROGRESS_STRIP_OUTER_HALF,
-                        scroll + PROGRESS_TEXTURE_OUTER_END,
+                        reverse + PROGRESS_TEXTURE_OUTER_END,
                         PROGRESS_TEXTURE_HEIGHT,
                         0);
     }
@@ -223,7 +225,10 @@ void DrawRaceProgressStrip(RacerPhysicsStateCandidate *racer,
         }
         relative *= PROGRESS_SCALE;
         relative = (s32)relative << G_TEXTURE_IMAGE_FRAC;
-        if (relative < -PROGRESS_VISIBLE_HALF || relative > PROGRESS_VISIBLE_HALF) {
+        if (relative < -PROGRESS_VISIBLE_HALF) {
+            continue;
+        }
+        if (relative > PROGRESS_VISIBLE_HALF) {
             continue;
         }
         edgeOpacity = 1.0f;
@@ -278,8 +283,9 @@ void DrawRaceProgressStrip(RacerPhysicsStateCandidate *racer,
                     ((y + PROGRESS_AI_MARKER_SIZE) << G_TEXTURE_IMAGE_FRAC),
                     G_TX_RENDERTILE,
                     g_adRacerPhysicsStates[i].vehicleParameters->vehicleIndex *
-                        PROGRESS_MARKER_TEXTURE_STRIDE,
-                    PROGRESS_AI_TEXTURE_ROW,
+                            PROGRESS_MARKER_TEXTURE_STRIDE +
+                        PROGRESS_AI_TEXTURE_COLUMN,
+                    0,
                     PROGRESS_TEXTURE_STEP,
                     PROGRESS_TEXTURE_STEP);
             }
@@ -307,8 +313,9 @@ void DrawRaceProgressStrip(RacerPhysicsStateCandidate *racer,
                     (u32)(((y + PROGRESS_AI_MARKER_SIZE) << G_TEXTURE_IMAGE_FRAC) - relative),
                     G_TX_RENDERTILE,
                     g_adRacerPhysicsStates[i].vehicleParameters->vehicleIndex *
-                        PROGRESS_MARKER_TEXTURE_STRIDE,
-                    PROGRESS_AI_TEXTURE_ROW,
+                            PROGRESS_MARKER_TEXTURE_STRIDE +
+                        PROGRESS_AI_TEXTURE_COLUMN,
+                    0,
                     PROGRESS_TEXTURE_STEP,
                     PROGRESS_TEXTURE_STEP);
             }

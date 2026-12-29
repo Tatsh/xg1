@@ -37,7 +37,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [UpdatePooledRacerShots](src/n64/drafts/pooledshotupdate.c)                      | `0x800c2618` | 100.00%             | 2504           | 2504           | Yes         |
 | [UpdatePortalTransitState](src/n64/drafts/portaltransit.c)                       | `0x800d5b00` | 91.86%              | 3440           | 3484           | No          |
 | [RenderPostRaceResultsScreen](src/n64/drafts/postraceresults.c)                  | `0x800ec31c` | 95.21%              | 7888           | 7824           | No          |
-| [DrawRaceProgressStrip](src/n64/drafts/raceprogressstrip.c)                      | `0x800beb40` | 94.91%              | 3788           | 3816           | No          |
+| [DrawRaceProgressStrip](src/n64/drafts/raceprogressstrip.c)                      | `0x800beb40` | 100.00%             | 3788           | 3788           | Yes         |
 | [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                 | `0x800acca4` | 93.02%              | 6472           | 6536           | No          |
 | [UpdateRacerPhysicsAndControl](src/n64/drafts/racerphysics.c)                    | `0x800a71a4` | 96.41%              | 15888          | 15840          | No          |
 | [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                         | `0x8006b1ac` | 97.22%              | 9848           | 9852           | No          |
