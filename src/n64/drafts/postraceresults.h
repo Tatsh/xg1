@@ -102,7 +102,7 @@ void EndAnimatedResultsRow(void);
 #define RESULTS_MAX(a, b) ((a) >= (b) ? (a) : (b))
 #define RESULTS_CLAMP(v) RESULTS_MAX(0, RESULTS_MIN((v), 255))
 #define RESULTS_COLOR(r, g, b)                                                                     \
-    (0xff000000U | RESULTS_CLAMP(r) | (RESULTS_CLAMP(g) << 8) | (RESULTS_CLAMP(b) << 16))
+    ((u32)RESULTS_CLAMP(r) | (RESULTS_CLAMP(g) << 8) | (RESULTS_CLAMP(b) << 16) | 0xff000000U)
 #define RESULTS_HEADER_OPACITY                                                                     \
     (RESULTS_MIN(g_nPostRaceResultsTick * 4, 255) *                                                \
      (180 - g_anPostRaceRowFlipAngles[0] >= 0 ? 90 - g_anPostRaceRowFlipAngles[0] :                \

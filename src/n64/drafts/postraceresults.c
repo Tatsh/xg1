@@ -2,19 +2,55 @@
 
 #include "n64/resultsmodel.h"
 
+enum {
+    RESULTS_PANEL_ROW_LIMIT = 8,
+    RESULTS_PANEL_OFFSET_DIVISOR = 3,
+    RESULTS_PANEL_ROW_SPAN = 27,
+    POST_RACE_RESULTS_PANEL_LEFT = 32,
+    POST_RACE_RESULTS_PANEL_TOP = 44,
+    POST_RACE_RESULTS_PANEL_WIDTH = 256
+};
+
+/* Fewer rows move the panel down quadratically and make each row taller. */
+static __inline__ void LayoutResultsPanel(s32 rows, s32 left, s32 top, s32 width) {
+    g_nPostRaceResultsY = top + (RESULTS_PANEL_ROW_LIMIT - rows) *
+                                    (RESULTS_PANEL_ROW_LIMIT - rows) / RESULTS_PANEL_OFFSET_DIVISOR;
+    g_nPostRaceResultsX = left;
+    g_nPostRaceResultsWidth = width;
+    g_nPostRaceResultsHeight = (RESULTS_PANEL_ROW_SPAN - rows) * rows;
+    g_nPostRaceResultsRowHeight = RESULTS_PANEL_ROW_SPAN - rows;
+    gSPClearGeometryMode(g_pGraphicsCommandWriteCursor++, G_CULL_FRONT | G_CULL_BACK);
+}
+
+static __inline__ void
+SetResultsTextColor(Gfx **displayList, const char *format, s32 red, s32 green, s32 blue) {
+    RenderFormattedStyledText(displayList, format, RESULTS_COLOR(red, green, blue));
+}
+
 void RenderPostRaceResultsScreen(void *context) {
     u16 number[8];
     u16 timeText[16];
     s32 row;
-    s32 lap;
+    s32 column;
     s32 ticks;
-    s32 portrait;
-    s32 opacity;
-    s32 x;
-    s32 colorFirst;
-    s32 colorThird;
+    s32 text;
+    s32 elapsed;
+    s32 targetBlue;
+    s32 whiteGreen;
+    s32 promptGreen;
+    s32 goldLevel;
+    s32 promptLevel;
+    s32 whiteLevel;
+    s32 goldBlue;
+    s32 channel;
+    s32 targetRed;
+    s32 targetGreen;
     u32 color;
-    f32 pulse;
+    u32 highlight;
+    f32 goldPulse;
+    f32 whitePulse;
+    f32 targetPulse;
+    f32 promptPulse;
 
     RenderStandaloneSceneAnimationPlayback();
     if (g_nPostRaceResultsTick > 0) {
@@ -62,19 +98,18 @@ void RenderPostRaceResultsScreen(void *context) {
                 FlushMenuQuadBatch(&g_pGraphicsCommandWriteCursor);
             }
         }
-        g_nPostRaceResultsY = 44 + (8 - g_nPostRaceResultCount) * (8 - g_nPostRaceResultCount) / 3;
-        g_nPostRaceResultsX = 32;
-        g_nPostRaceResultsWidth = 256;
-        g_nPostRaceResultsHeight = (27 - g_nPostRaceResultCount) * g_nPostRaceResultCount;
-        g_nPostRaceResultsRowHeight = 27 - g_nPostRaceResultCount;
-        gSPClearGeometryMode(g_pGraphicsCommandWriteCursor++, G_CULL_FRONT | G_CULL_BACK);
+        LayoutResultsPanel(g_nPostRaceResultCount,
+                           POST_RACE_RESULTS_PANEL_LEFT,
+                           POST_RACE_RESULTS_PANEL_TOP,
+                           POST_RACE_RESULTS_PANEL_WIDTH);
         for (row = 0; row < g_nPostRaceResultCount; row++) {
             if (g_nPostRaceResultCount >= 5) {
-                if (g_adPostRaceResultRowStyles[row] == POST_RACE_ROW_POINTS) {
-                    color =
-                        g_adRankedPostRaceResults[row]->profile->humanControlled ? 0xff40ffff : -1;
+                if (g_adPostRaceResultRowStyles[row] == POST_RACE_ROW_POINTS ?
+                        g_adRankedPostRaceResults[row]->profile->humanControlled :
+                        g_pPostRaceResults[row].profile->humanControlled) {
+                    color = 0xff40ffff;
                 } else {
-                    color = g_pPostRaceResults[row].profile->humanControlled ? 0xff40ffff : -1;
+                    color = -1;
                 }
             } else {
                 color = 0x00ffffff;
@@ -96,14 +131,14 @@ void RenderPostRaceResultsScreen(void *context) {
                 if (DrawAnimatedResultsCell(-1, 0, 0, 0, 0, 0, 0)) {
                     FormatWideSignedInteger(number, g_pPostRaceResults[row].racer->score);
                     if (g_sPhysicsRaceConfiguration.mode == 4) {
-                        ticks = g_pPostRaceResults[row].racer->score == 1 ? 0xb3 : 0xb4;
+                        text = g_pPostRaceResults[row].racer->score == 1 ? 0xb3 : 0xb4;
                     } else {
-                        ticks = g_pPostRaceResults[row].racer->score == 1 ? 0xb5 : 0xb6;
+                        text = g_pPostRaceResults[row].racer->score == 1 ? 0xb5 : 0xb6;
                     }
                     RenderFormattedStyledText(
                         &g_pGraphicsCommandWriteCursor,
                         "s",
-                        SubstituteOneWideStringArgument(ResolveLocalizedMenuText(ticks), number));
+                        SubstituteOneWideStringArgument(ResolveLocalizedMenuText(text), number));
                 }
             } else if (g_nFinishDetectionDisabled) {
                 if (!BeginAnimatedResultsRow(row, 1, 2, 0, color)) {
@@ -122,13 +157,13 @@ void RenderPostRaceResultsScreen(void *context) {
                                                   g_pPostRaceResults[row].profile->name);
                     }
                     if (DrawAnimatedResultsCell(88, 0, 0, 0, 0, 0, 0)) {
-                        ticks = g_pPostRaceResults[row].finishTicks;
-                        if (ticks >= 0) {
+                        elapsed = g_pPostRaceResults[row].finishTicks;
+                        if (elapsed >= 0) {
                             FormatWideTextFromByteFormatString(timeText,
                                                                g_szResultsFinishTimeFormat,
-                                                               ticks / 3600,
-                                                               (ticks / 60) % 60,
-                                                               ((ticks % 60) * 100) / 60);
+                                                               elapsed / 3600,
+                                                               (elapsed / 60) % 60,
+                                                               ((elapsed % 60) * 100) / 60);
                             RenderFormattedStyledText(
                                 &g_pGraphicsCommandWriteCursor, "s", timeText);
                         } else {
@@ -185,12 +220,16 @@ void RenderPostRaceResultsScreen(void *context) {
                         RenderFormattedStyledText(
                             &g_pGraphicsCommandWriteCursor, "Cd", 0x808080, row + 1);
                     }
-                    portrait = g_pPostRaceResults[row].profile->vehicleIndex;
-                    if (!g_pPostRaceResults[row].profile->humanControlled) {
-                        portrait += 10;
-                    }
-                    if (DrawAnimatedResultsCell(
-                            98, g_wResultsResourceHandle, portrait, 26, -8, 4, 0)) {
+                    if (DrawAnimatedResultsCell(98,
+                                                g_wResultsResourceHandle,
+                                                g_pPostRaceResults[row].profile->humanControlled ?
+                                                    g_pPostRaceResults[row].profile->vehicleIndex :
+                                                    g_pPostRaceResults[row].profile->vehicleIndex +
+                                                        10,
+                                                26,
+                                                -8,
+                                                4,
+                                                0)) {
                         RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                                   "a",
                                                   g_pPostRaceResults[row].profile->name);
@@ -241,10 +280,10 @@ void RenderPostRaceResultsScreen(void *context) {
                                                   "a",
                                                   g_pPostRaceResults[row].profile->name);
                     }
-                    for (lap = 0; lap < 3; lap++) {
-                        ticks = g_pPostRaceResults[row].racer->lapTicks[lap];
+                    for (column = 0; column < 3; column++) {
+                        ticks = g_pPostRaceResults[row].racer->lapTicks[column];
                         if (ticks > 0) {
-                            if (g_pPostRaceResults[row].highlightedLapIndex == lap) {
+                            if (g_pPostRaceResults[row].highlightedLapIndex == column) {
                                 if (g_nPostRaceLapHighlightStartTick < 0) {
                                     g_nPostRaceLapHighlightStartTick =
                                         g_nMenuWorkerFrameCounter + 7;
@@ -267,33 +306,45 @@ void RenderPostRaceResultsScreen(void *context) {
                                 }
                                 if (g_nPostRaceResultCount >= 5 &&
                                     g_pPostRaceResults[row].profile->humanControlled) {
-                                    pulse = (sinf((f32)((f64)(f32)g_nPostRaceResultsTick * 0.125)) +
-                                             1.0) *
-                                            0.5;
-                                    colorFirst =
-                                        (s32)((f64)(pulse * 255.0f) + (1.0 - (f64)pulse) * 192.0);
-                                    colorThird = (s32)((1.0 - (f64)pulse) * 192.0);
-                                    color = RESULTS_COLOR(colorFirst, colorFirst, colorThird);
+                                    goldPulse =
+                                        (sinf((f32)((f64)(f32)g_nPostRaceResultsTick * 0.125)) +
+                                         1.0) *
+                                        0.5;
+                                    goldLevel = (s32)((f64)(goldPulse * 255.0f) +
+                                                      (1.0 - (f64)goldPulse) * 192.0);
+                                    goldBlue = (s32)((1.0 - (f64)goldPulse) * 192.0);
+                                    channel = goldBlue;
+                                    highlight = RESULTS_COLOR(goldLevel, goldLevel, goldBlue);
                                 } else {
-                                    pulse = (sinf((f32)((f64)(f32)g_nPostRaceResultsTick * 0.125)) +
-                                             1.0) *
-                                            0.5;
-                                    colorFirst =
-                                        (s32)((f64)(pulse * 128.0f) + (1.0 - (f64)pulse) * 255.0);
-                                    color = RESULTS_COLOR(colorFirst, colorFirst, colorFirst);
+                                    whitePulse =
+                                        (sinf((f32)((f64)(f32)g_nPostRaceResultsTick * 0.125)) +
+                                         1.0) *
+                                        0.5;
+                                    whiteLevel = (s32)((f64)(whitePulse * 128.0f) +
+                                                       (1.0 - (f64)whitePulse) * 255.0);
+                                    whiteGreen = whiteLevel;
+                                    channel = whiteGreen;
+                                    highlight = RESULTS_COLOR(channel, whiteGreen, channel);
                                 }
-                                RenderFormattedStyledText(
-                                    &g_pGraphicsCommandWriteCursor, g_szResultsColorFormat, color);
-                            } else if (!DrawAnimatedResultsCell(60, 0, 0, 0, -4, 4, 0)) {
-                                continue;
+                                RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
+                                                          g_szResultsColorFormat,
+                                                          highlight);
+                                RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
+                                                          "dbibi",
+                                                          ticks / 3600,
+                                                          ':',
+                                                          (ticks / 60) % 60,
+                                                          '.',
+                                                          ((ticks % 60) * 100) / 60);
+                            } else if (DrawAnimatedResultsCell(60, 0, 0, 0, -4, 4, 0)) {
+                                RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
+                                                          "dbibi",
+                                                          ticks / 3600,
+                                                          ':',
+                                                          (ticks / 60) % 60,
+                                                          '.',
+                                                          ((ticks % 60) * 100) / 60);
                             }
-                            RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
-                                                      "dbibi",
-                                                      ticks / 3600,
-                                                      ':',
-                                                      (ticks / 60) % 60,
-                                                      '.',
-                                                      ((ticks % 60) * 100) / 60);
                         } else if (DrawAnimatedResultsCell(60, 0, 0, 0, 0, 0, 0)) {
                             RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor, "a", "---");
                         }
@@ -303,12 +354,16 @@ void RenderPostRaceResultsScreen(void *context) {
                         RenderFormattedStyledText(
                             &g_pGraphicsCommandWriteCursor, "Cd", 0x808080, row + 1);
                     }
-                    portrait = g_adRankedPostRaceResults[row]->profile->vehicleIndex;
-                    if (!g_adRankedPostRaceResults[row]->profile->humanControlled) {
-                        portrait += 10;
-                    }
                     if (DrawAnimatedResultsCell(
-                            144, g_wResultsResourceHandle, portrait, 40, -24, 4, 0)) {
+                            144,
+                            g_wResultsResourceHandle,
+                            g_adRankedPostRaceResults[row]->profile->humanControlled ?
+                                g_adRankedPostRaceResults[row]->profile->vehicleIndex :
+                                g_adRankedPostRaceResults[row]->profile->vehicleIndex + 10,
+                            40,
+                            -24,
+                            4,
+                            0)) {
                         RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                                   "a",
                                                   g_adRankedPostRaceResults[row]->profile->name);
@@ -343,51 +398,51 @@ void RenderPostRaceResultsScreen(void *context) {
         }
         DrawResultsPanelBorder();
         if (g_sPhysicsRaceConfiguration.mode != 4 && g_sPhysicsRaceConfiguration.mode != 2) {
-            opacity = RESULTS_CLAMP(RESULTS_HEADER_OPACITY);
-            if (opacity > 0) {
-                x = g_nPostRaceResultsX;
+            row = RESULTS_CLAMP(RESULTS_HEADER_OPACITY);
+            if (row > 0) {
+                column = g_nPostRaceResultsX;
                 BeginFontRendering(&g_pGraphicsCommandWriteCursor);
                 RenderFormattedStyledText(
-                    &g_pGraphicsCommandWriteCursor, "/mzcl", 0, 5, 0x808080, opacity);
+                    &g_pGraphicsCommandWriteCursor, "/mzcl", 0, 5, 0x808080, row);
                 if (g_nFinishDetectionDisabled) {
                     if (g_adPostRaceResultRowStyles[0] == POST_RACE_ROW_FINISH_TIMES) {
-                        x += 98;
+                        column += 98;
                         RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                                   "rs",
-                                                  x,
+                                                  column,
                                                   g_nPostRaceResultsY - 5,
                                                   88,
                                                   1,
                                                   ResolveLocalizedMenuText(0xa8));
                         RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                                   "rs",
-                                                  x + 88,
+                                                  column + 88,
                                                   g_nPostRaceResultsY - 5,
                                                   70,
                                                   1,
                                                   ResolveLocalizedMenuText(0xa7));
                     }
                 } else if (g_adPostRaceResultRowStyles[0] == POST_RACE_ROW_FINISH_TIMES) {
-                    x += 114;
+                    column += 114;
                     RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                               "rs",
-                                              x,
+                                              column,
                                               g_nPostRaceResultsY - 5,
                                               74,
                                               1,
                                               ResolveLocalizedMenuText(0xb2));
                     RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                               "rs",
-                                              x + 74,
+                                              column + 74,
                                               g_nPostRaceResultsY - 5,
                                               68,
                                               1,
                                               ResolveLocalizedMenuText(0xbd));
                 } else if (g_adPostRaceResultRowStyles[0] == POST_RACE_ROW_LAP_TIMES) {
-                    x += 76;
+                    column += 76;
                     RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                               "rsa",
-                                              x,
+                                              column,
                                               g_nPostRaceResultsY - 5,
                                               60,
                                               1,
@@ -395,7 +450,7 @@ void RenderPostRaceResultsScreen(void *context) {
                                               " 1");
                     RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                               "rsa",
-                                              x + 60,
+                                              column + 60,
                                               g_nPostRaceResultsY - 5,
                                               60,
                                               1,
@@ -403,38 +458,42 @@ void RenderPostRaceResultsScreen(void *context) {
                                               " 2");
                     RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                               "rsa",
-                                              x + 120,
+                                              column + 120,
                                               g_nPostRaceResultsY - 5,
                                               60,
                                               1,
                                               ResolveLocalizedMenuText(0xb7),
                                               " 3");
                 } else if (g_adPostRaceResultRowStyles[0] == POST_RACE_ROW_POINTS) {
-                    x += 160;
+                    column += 160;
                     RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                               "rs",
-                                              x,
+                                              column,
                                               g_nPostRaceResultsY - 5,
                                               48,
                                               1,
                                               ResolveLocalizedMenuText(0xb9));
                     RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                               "rs",
-                                              x + 48,
+                                              column + 48,
                                               g_nPostRaceResultsY - 5,
                                               48,
                                               1,
                                               ResolveLocalizedMenuText(0xbe));
                     if (g_nPostRaceTargetPoints > 0) {
                         if (!g_nPostRaceProgressionResult) {
-                            pulse =
+                            targetPulse =
                                 (sinf((f32)((f64)(f32)g_nPostRaceResultsTick * 0.125)) + 1.0) * 0.5;
-                            colorFirst = (s32)((f64)(pulse * 128.0f) + (1.0 - (f64)pulse) * 255.0);
-                            colorThird = (s32)((f64)(pulse * 128.0f) + (1.0 - (f64)pulse) * 64.0);
-                            RenderFormattedStyledText(
-                                &g_pGraphicsCommandWriteCursor,
-                                g_szResultsColorFormat,
-                                RESULTS_COLOR(colorFirst, colorThird, colorThird));
+                            targetRed = (s32)((f64)(targetPulse * 128.0f) +
+                                              (1.0 - (f64)targetPulse) * 255.0);
+                            targetGreen = (s32)((f64)(targetPulse * 128.0f) +
+                                                (1.0 - (f64)targetPulse) * 64.0);
+                            targetBlue = targetGreen;
+                            SetResultsTextColor(&g_pGraphicsCommandWriteCursor,
+                                                g_szResultsColorFormat,
+                                                targetRed,
+                                                targetGreen,
+                                                targetBlue);
                         } else {
                             RenderFormattedStyledText(
                                 &g_pGraphicsCommandWriteCursor, g_szResultsColorFormat, 0xc0c0c0);
@@ -460,11 +519,14 @@ void RenderPostRaceResultsScreen(void *context) {
         if (g_nRaceResultsSavePromptStage == 1 &&
             (g_nPostRaceSessionSavePending || g_nPostRaceTournamentSavePending ||
              g_nPostRaceProgressSavePending)) {
-            pulse = (sinf((f32)((f64)(f32)g_nPostRaceResultsTick * 0.125)) + 1.0) * 0.5;
-            colorFirst = (s32)((f64)(pulse * 128.0f) + (1.0 - (f64)pulse) * 255.0);
-            RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
-                                      g_szResultsColorFormat,
-                                      RESULTS_COLOR(colorFirst, colorFirst, colorFirst));
+            promptPulse = (sinf((f32)((f64)(f32)g_nPostRaceResultsTick * 0.125)) + 1.0) * 0.5;
+            promptLevel = (s32)((f64)(promptPulse * 128.0f) + (1.0 - (f64)promptPulse) * 255.0);
+            promptGreen = promptLevel;
+            SetResultsTextColor(&g_pGraphicsCommandWriteCursor,
+                                g_szResultsColorFormat,
+                                promptLevel,
+                                promptGreen,
+                                promptLevel);
             RenderFormattedStyledText(&g_pGraphicsCommandWriteCursor,
                                       "/rzls",
                                       g_nPostRaceResultsX,
