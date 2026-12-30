@@ -1,6 +1,7 @@
 #include "weaponprojectile.h"
 
-void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *previous) {
+void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *effect, void *previous) {
+    RacerWeaponProjectileCandidate *object;
     RacerMovementContactCandidate contact;
     f32 explosionDirection[4];
     TrackPathProbeCandidate probe;
@@ -9,21 +10,24 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
     ProjectileVector3 relative;
     RacerPhysicsStateCandidate *owner;
     RacerWeaponProjectileCandidate *sibling;
+    ProjectileFormationPrefixCandidate *formation;
     s32 skippedCollision;
     s32 i, j, index;
     s32 oldHandle;
-    s16 angle;
+    s32 angle;
+    f32 *up;
     f32 length, dot, bestDistance, sine, cosine, radius;
+    object = effect;
     object->updateTrail ^= 1;
     skippedCollision = 0;
     owner = object->owner;
     if (object->kind != PROJECTILE_EXPIRED) {
-        PROJECTILE_COPY(direction, object->position);
-        object->position.values[0] += object->velocity.values[0];
-        object->position.values[1] += object->velocity.values[1];
-        object->position.values[2] += object->velocity.values[2];
+        PROJECTILE_COPY(direction, effect->position);
+        effect->position.values[0] += object->velocity.values[0];
+        effect->position.values[1] += object->velocity.values[1];
+        effect->position.values[2] += object->velocity.values[2];
         RunActiveTrackMovementProbe(
-            &direction.values[0], &object->position.values[0], PROJECTILE_PROBE_RADIUS, &contact);
+            &direction.values[0], &effect->position.values[0], PROJECTILE_PROBE_RADIUS, &contact);
         direction.values[0] = object->velocity.values[0] + contact.velocityCorrection[0];
         direction.values[1] = object->velocity.values[1] + contact.velocityCorrection[1];
         direction.values[2] = object->velocity.values[2] + contact.velocityCorrection[2];
@@ -32,7 +36,7 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
         object->velocity.values[1] = direction.values[1] * PROJECTILE_SPEED;
         object->velocity.values[2] = direction.values[2] * PROJECTILE_SPEED;
     }
-    PROJECTILE_COPY(direction, object->position);
+    PROJECTILE_COPY(direction, effect->position);
     probe.activeSample = object->activePathSample;
     probe.nodeIndices[0] = object->pathNodes[0];
     probe.nodeIndices[1] = object->pathNodes[1];
@@ -44,12 +48,8 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
                                   probe.sampleLateralDirections[probe.activeSample],
                                   &side.values[0]);
     PROJECTILE_NORMALIZE(side);
-    length = sqrtf(probe.sampleUpVectors[probe.activeSample][0] *
-                       probe.sampleUpVectors[probe.activeSample][0] +
-                   probe.sampleUpVectors[probe.activeSample][1] *
-                       probe.sampleUpVectors[probe.activeSample][1] +
-                   probe.sampleUpVectors[probe.activeSample][2] *
-                       probe.sampleUpVectors[probe.activeSample][2]);
+    up = probe.sampleUpVectors[probe.activeSample];
+    length = sqrtf(up[0] * up[0] + up[1] * up[1] + up[2] * up[2]);
     side.values[0] *= length;
     side.values[1] *= length;
     side.values[2] *= length;
@@ -60,7 +60,7 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
     object->velocity.values[1] += side.values[1] * 2;
     object->velocity.values[2] += side.values[2] * 2;
     if (object->kind != PROJECTILE_EXPIRED) {
-        SetReusableLensFlarePosition(&object->position.values[0], object->lensFlareIndex);
+        SetReusableLensFlarePosition(&effect->position.values[0], object->lensFlareIndex);
     }
     switch (object->kind) {
     case PROJECTILE_TRACK_IMPACT_FIRST:
@@ -72,7 +72,7 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
             if (object->impactDelay) {
                 goto reduceDelay;
             }
-            CreateAreaExplosionWithDebris(&object->position.values[0],
+            CreateAreaExplosionWithDebris(&effect->position.values[0],
                                           explosionDirection,
                                           object->excludedRacerMask,
                                           object->kind);
@@ -88,21 +88,21 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
     case PROJECTILE_HOMING_FIRST + 3:
     case PROJECTILE_HOMING_LAST:
         if (object->target) {
-            direction.values[0] = object->target->position[0] - object->position.values[0];
-            direction.values[1] = object->target->position[1] - object->position.values[1];
-            direction.values[2] = object->target->position[2] - object->position.values[2];
+            direction.values[0] = object->target->position[0] - effect->position.values[0];
+            direction.values[1] = object->target->position[1] - effect->position.values[1];
+            direction.values[2] = object->target->position[2] - effect->position.values[2];
             NormalizeVectorComponentsOrZero(
                 &direction.values[0], &direction.values[1], &direction.values[2]);
             PROJECTILE_COPY(side, object->velocity);
             PROJECTILE_NORMALIZE(side);
-            dot = DotProduct3(&direction.values[0], &side.values[0]);
-            if (dot < PROJECTILE_LOCK_MIN_DOT) {
+            cosine = DotProduct3(&direction.values[0], &side.values[0]);
+            if (cosine < PROJECTILE_LOCK_MIN_DOT) {
                 object->target = 0;
                 break;
             }
-            direction.values[0] /= dot;
-            direction.values[1] /= dot;
-            direction.values[2] /= dot;
+            direction.values[0] /= cosine;
+            direction.values[1] /= cosine;
+            direction.values[2] /= cosine;
             direction.values[0] -= side.values[0];
             direction.values[1] -= side.values[1];
             direction.values[2] -= side.values[2];
@@ -118,9 +118,9 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
             if (object->trackingSoundTicks >= 0) {
                 object->trackingSoundTicks++;
                 if (object->trackingSoundTicks >= PROJECTILE_TRACKING_SOUND_INTERVAL) {
-                    PlaySpatialSoundWithParameters(object->position.values[0],
-                                                   object->position.values[1],
-                                                   object->position.values[2],
+                    PlaySpatialSoundWithParameters(effect->position.values[0],
+                                                   effect->position.values[1],
+                                                   effect->position.values[2],
                                                    object->velocity.values[0],
                                                    object->velocity.values[1],
                                                    object->velocity.values[2],
@@ -142,19 +142,21 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
                     continue;
                 }
                 relative.values[0] =
-                    g_adRacerPhysicsStates[i].position[0] - object->position.values[0];
+                    g_adRacerPhysicsStates[i].position[0] - effect->position.values[0];
                 relative.values[1] =
-                    g_adRacerPhysicsStates[i].position[1] - object->position.values[1];
+                    g_adRacerPhysicsStates[i].position[1] - effect->position.values[1];
                 relative.values[2] =
-                    g_adRacerPhysicsStates[i].position[2] - object->position.values[2];
+                    g_adRacerPhysicsStates[i].position[2] - effect->position.values[2];
                 dot = DotProduct3(&relative.values[0], &direction.values[0]);
-                if (dot < PROJECTILE_SEARCH_FORWARD_LIMIT && dot > 0.0 && dot < bestDistance) {
-                    PROJECTILE_NORMALIZE(relative);
-                    if (DotProduct3(&relative.values[0], &direction.values[0]) >
-                        PROJECTILE_SEARCH_MIN_DOT) {
-                        bestDistance = dot;
-                        object->target = &g_adRacerPhysicsStates[i];
-                        object->targetSearchTicks = PROJECTILE_TARGET_SEARCH_TICKS;
+                if (dot < PROJECTILE_SEARCH_FORWARD_LIMIT && dot > 0.0) {
+                    if (dot < bestDistance) {
+                        PROJECTILE_NORMALIZE(relative);
+                        if (DotProduct3(&relative.values[0], &direction.values[0]) >
+                            PROJECTILE_SEARCH_MIN_DOT) {
+                            bestDistance = dot;
+                            object->target = &g_adRacerPhysicsStates[i];
+                            object->targetSearchTicks = PROJECTILE_TARGET_SEARCH_TICKS;
+                        }
                     }
                 }
             }
@@ -162,7 +164,7 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
             if (object->impactDelay) {
                 goto reduceDelay;
             }
-            CreateAreaExplosionWithDebris(&object->position.values[0],
+            CreateAreaExplosionWithDebris(&effect->position.values[0],
                                           explosionDirection,
                                           object->excludedRacerMask,
                                           object->kind);
@@ -179,7 +181,7 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
             if (object->impactDelay) {
                 goto reduceDelay;
             }
-            CreateAreaExplosionWithDebris(&object->position.values[0],
+            CreateAreaExplosionWithDebris(&effect->position.values[0],
                                           explosionDirection,
                                           object->excludedRacerMask,
                                           object->kind);
@@ -198,7 +200,7 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
             if (object->impactDelay) {
                 goto reduceDelay;
             }
-            CreateAreaExplosionWithDebris(&object->position.values[0],
+            CreateAreaExplosionWithDebris(&effect->position.values[0],
                                           explosionDirection,
                                           object->excludedRacerMask,
                                           object->kind);
@@ -206,16 +208,19 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
             object->lifetime = object->trailPointCount;
             skippedCollision = 1;
             object->formation->projectiles[object->formationIndex] = 0;
-            if (object->soundHandle >= 0 && object->formation) {
-                for (i = 0; i < PROJECTILE_FORMATION_COUNT; i++) {
-                    sibling = object->formation->projectiles[i];
-                    if (sibling && sibling != object &&
-                        sibling->soundHandle == PROJECTILE_SOUND_NONE) {
+            formation = effect->formation;
+            if (effect->soundHandle >= 0 && formation) {
+                for (j = 0; j < PROJECTILE_FORMATION_COUNT; j++) {
+                    sibling = formation->projectiles[j];
+                    if (sibling && sibling != effect) {
                         oldHandle = sibling->soundHandle;
-                        SetSoundEffectUserData(object->soundHandle, (u32)(unsigned long)sibling, 0);
-                        sibling->soundHandle = object->soundHandle;
-                        object->soundHandle = oldHandle;
-                        break;
+                        if (oldHandle == PROJECTILE_SOUND_NONE) {
+                            SetSoundEffectUserData(
+                                effect->soundHandle, (u32)(unsigned long)sibling, 0);
+                            sibling->soundHandle = effect->soundHandle;
+                            effect->soundHandle = oldHandle;
+                            break;
+                        }
                     }
                 }
             }
@@ -240,11 +245,11 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
             if (&g_adRacerPhysicsStates[i] == object->owner) {
                 continue;
             }
-            relative.values[0] = g_adRacerPhysicsStates[i].position[0] - object->position.values[0];
-            relative.values[1] = g_adRacerPhysicsStates[i].position[1] - object->position.values[1];
-            relative.values[2] = g_adRacerPhysicsStates[i].position[2] - object->position.values[2];
+            relative.values[0] = g_adRacerPhysicsStates[i].position[0] - effect->position.values[0];
+            relative.values[1] = g_adRacerPhysicsStates[i].position[1] - effect->position.values[1];
+            relative.values[2] = g_adRacerPhysicsStates[i].position[2] - effect->position.values[2];
             if (PROJECTILE_LENGTH(relative) < radius) {
-                CreateAreaExplosionWithDebris(&object->position.values[0],
+                CreateAreaExplosionWithDebris(&effect->position.values[0],
                                               explosionDirection,
                                               object->excludedRacerMask | (1 << i),
                                               object->kind);
@@ -253,17 +258,19 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
                 ReleaseReusableLensFlare(object->lensFlareIndex);
                 if (object->formation) {
                     object->formation->projectiles[object->formationIndex] = 0;
-                    if (object->soundHandle >= 0 && object->formation) {
+                    formation = effect->formation;
+                    if (effect->soundHandle >= 0 && formation) {
                         for (j = 0; j < PROJECTILE_FORMATION_COUNT; j++) {
-                            sibling = object->formation->projectiles[j];
-                            if (sibling && sibling != object &&
-                                sibling->soundHandle == PROJECTILE_SOUND_NONE) {
+                            sibling = formation->projectiles[j];
+                            if (sibling && sibling != effect) {
                                 oldHandle = sibling->soundHandle;
-                                SetSoundEffectUserData(
-                                    object->soundHandle, (u32)(unsigned long)sibling, 0);
-                                sibling->soundHandle = object->soundHandle;
-                                object->soundHandle = oldHandle;
-                                break;
+                                if (oldHandle == PROJECTILE_SOUND_NONE) {
+                                    SetSoundEffectUserData(
+                                        effect->soundHandle, (u32)(unsigned long)sibling, 0);
+                                    sibling->soundHandle = effect->soundHandle;
+                                    effect->soundHandle = oldHandle;
+                                    break;
+                                }
                             }
                         }
                     }
@@ -275,13 +282,13 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
     if (object->lifetime) {
         object->lifetime--;
     } else if (object->kind == PROJECTILE_EXPIRED) {
-        if (object->soundHandle >= 0) {
-            ClearSoundEffectUserData(object->soundHandle);
-            object->soundHandle = PROJECTILE_SOUND_NONE;
+        if (effect->soundHandle >= 0) {
+            ClearSoundEffectUserData(effect->soundHandle);
+            effect->soundHandle = PROJECTILE_SOUND_NONE;
         }
         g_nCombatEffectRemovalRequested = 1;
     } else {
-        CreateAreaExplosionWithDebris(&object->position.values[0],
+        CreateAreaExplosionWithDebris(&effect->position.values[0],
                                       explosionDirection,
                                       object->excludedRacerMask,
                                       object->kind);
@@ -290,16 +297,19 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
         ReleaseReusableLensFlare(object->lensFlareIndex);
         if (object->formation) {
             object->formation->projectiles[object->formationIndex] = 0;
-            if (object->soundHandle >= 0 && object->formation) {
-                for (i = 0; i < PROJECTILE_FORMATION_COUNT; i++) {
-                    sibling = object->formation->projectiles[i];
-                    if (sibling && sibling != object &&
-                        sibling->soundHandle == PROJECTILE_SOUND_NONE) {
+            formation = effect->formation;
+            if (effect->soundHandle >= 0 && formation) {
+                for (j = 0; j < PROJECTILE_FORMATION_COUNT; j++) {
+                    sibling = formation->projectiles[j];
+                    if (sibling && sibling != effect) {
                         oldHandle = sibling->soundHandle;
-                        SetSoundEffectUserData(object->soundHandle, (u32)(unsigned long)sibling, 0);
-                        sibling->soundHandle = object->soundHandle;
-                        object->soundHandle = oldHandle;
-                        break;
+                        if (oldHandle == PROJECTILE_SOUND_NONE) {
+                            SetSoundEffectUserData(
+                                effect->soundHandle, (u32)(unsigned long)sibling, 0);
+                            sibling->soundHandle = effect->soundHandle;
+                            effect->soundHandle = oldHandle;
+                            break;
+                        }
                     }
                 }
             }
@@ -311,7 +321,9 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
             object->trailWriteIndex = 0;
         }
         index = object->trailWriteIndex;
-        PROJECTILE_COPY(object->trailPositions[index], object->position);
+        object->trailPositions[index].values[0] = effect->position.values[0];
+        object->trailPositions[index].values[1] = effect->position.values[1];
+        object->trailPositions[index].values[2] = effect->position.values[2];
         CrossProductWithXAxisFallback(
             &object->trailUp.values[0], &object->velocity.values[0], &side.values[0]);
         CrossProductWithXAxisFallback(
@@ -335,6 +347,7 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
             object->trailNormals[i][index][1] = direction.values[1] * PROJECTILE_NORMAL_SCALE;
             object->trailNormals[i][index][2] = direction.values[2] * PROJECTILE_NORMAL_SCALE;
             angle += PROJECTILE_ANGLE_THIRD_TURN;
+            angle &= PROJECTILE_ANGLE_MASK;
         }
         angle = GenerateBoundedGameRandom(PROJECTILE_RANDOM_DIRECTIONS)
                 << PROJECTILE_RANDOM_ANGLE_SHIFT;
@@ -348,7 +361,7 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *p
             side.values[2] * cosine * PROJECTILE_TRAIL_JITTER;
         object->trailAngle += object->trailAngleStep;
     }
-    if (!g_nCombatEffectRemovalRequested && object->soundHandle == PROJECTILE_SOUND_PENDING) {
-        UpdateObjectEngineSfx(object);
+    if (!g_nCombatEffectRemovalRequested && effect->soundHandle == PROJECTILE_SOUND_PENDING) {
+        UpdateObjectEngineSfx(effect);
     }
 }

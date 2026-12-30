@@ -100,6 +100,7 @@ enum {
     PROJECTILE_ENGINE_SOUND_REFRESH_TICKS = 5, /*!< Listener-range check interval. */
     PROJECTILE_INVISIBLE = 255,           /*!< Racer transparency value excluded from targeting. */
     PROJECTILE_ANGLE_THIRD_TURN = 0x5555, /*!< Binary-angle spacing between trail normals. */
+    PROJECTILE_ANGLE_MASK = 0xffff,       /*!< Binary-angle bits of one complete turn. */
     PROJECTILE_RANDOM_DIRECTIONS = 16,    /*!< Discrete trail jitter directions. */
     PROJECTILE_RANDOM_ANGLE_SHIFT = 12,   /*!< Convert a jitter choice to a binary angle. */
     PROJECTILE_RANDOM_ANGLE_MASK = 0xf000 /*!< Upper angle bits retained for trail jitter. */
@@ -151,12 +152,12 @@ enum {
  * Advance projectile flight, targeting, collision lifecycle, sound, and trail history.
  * Guided members also update their shared formation pointers when removed.
  * Terminal projectiles fade their remaining history before pool removal.
- * @param object Writable complete pool slot with the documented projectile view.
+ * @param effect Writable complete pool slot with the documented projectile view.
  * @param previous Unused predecessor supplied by combat-effect traversal.
  * @pre Geometry, racers, sound, random state, and reusable flare pools are initialised.
  * @pre Vector inputs to unchecked normalisation have finite, nonzero length.
  * @pre Trail counts and indices address valid history samples and formation members.
  * @ghidraAddress USA: 0x800c5180
  */
-void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *object, void *previous);
+void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *effect, void *previous);
 #endif
