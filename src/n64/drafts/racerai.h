@@ -50,7 +50,7 @@ f32 CompareTrackPathAttributeWeights(const TrackPathNodeCandidate *first,
  * @pre Level and race dependencies are initialised, path links resolve to valid nodes, and racer
  * indices and allocations are valid. Arithmetic and reconstruction assumptions require
  * verification.
- * @stub Exact instruction matching remains unfinished.
+ * @stub
  * @ghidraAddress USA: 0x800acca4
  */
 void GenerateRacerAiInput(RacerPhysicsInput *input,

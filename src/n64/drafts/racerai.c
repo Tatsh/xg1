@@ -11,7 +11,12 @@ static __inline__ s32 NextAiNode(const TrackPathNodeCandidate *nodes, s32 index)
     if (link == PATH_LINK_END) {
         return index + 1;
     }
-    return (link & PATH_LINK_END) ? link & PATH_LINK_INDEX_MASK : index + 1;
+    if (link & PATH_LINK_END) {
+        index = link & PATH_LINK_INDEX_MASK;
+    } else {
+        index++;
+    }
+    return index;
 }
 
 void GenerateRacerAiInput(RacerPhysicsInput *input,
@@ -24,6 +29,7 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
     f32 initialPosition[3];
     f32 targetDirection[3];
     s32 activeSample;
+    f32 speed;
     RacerWeaponControllerCandidate *controller;
     TrackPathNodeCandidate *nodes;
     RacerPhysicsStateCandidate *front;
@@ -32,7 +38,6 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
     s32 currentNode;
     s32 nextNode;
     s32 followingNode;
-    s32 pickupIndex;
     s32 nearestPickup;
     s32 index;
     s32 rearIndex;
@@ -43,7 +48,6 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
     s32 targetHuman;
     s32 difficulty;
     f32 sideOffset;
-    f32 speed;
     f32 alignment;
     f32 distance;
     f32 lookAhead;
@@ -52,8 +56,9 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
     f32 lowerSide;
     f32 dot;
     f32 nearestDistance;
-    f32 pickupSideOffset;
+    f32 targetSideOffset;
     f32 steering;
+    f32 centerOffset;
 
     nodes = g_pLevelRuntime->dataRoot->pathNodes;
     input->buttons = 0;
@@ -84,8 +89,8 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
     travelled = g_flAiLookAheadInitialDistance;
     do {
         if (nodes[nextNode].branchLink == PATH_LINK_END) {
-            currentNode = nodes[currentNode].branchLink;
-            nextNode = NextAiNode(nodes, currentNode);
+            /* The current node is not advanced through the link. */
+            nextNode = NextAiNode(nodes, nodes[currentNode].branchLink);
             followingNode = NextAiNode(nodes, nextNode);
         }
         if (nodes[followingNode].branchLink != followingNode &&
@@ -106,53 +111,47 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
         delta[0] = initialPosition[0] - probe.samplePositions[activeSample][0];
         delta[1] = initialPosition[1] - probe.samplePositions[activeSample][1];
         delta[2] = initialPosition[2] - probe.samplePositions[activeSample][2];
-        distance = __builtin_sqrtf(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
+        travelled +=
+            __builtin_sqrtf(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
         currentNode = nextNode;
         nextNode = followingNode;
-        travelled += distance;
         followingNode = NextAiNode(nodes, followingNode);
     } while (travelled < lookAhead);
     upperSide = probe.sideWidths[0] * 0.6;
     lowerSide = -probe.sideWidths[1] * 0.6;
     if (racer->nearbyPickupCount) {
-        nearestDistance = racer->nearbyPickupDistances[0];
         nearestPickup = 0;
-        for (pickupIndex = 1; pickupIndex < racer->nearbyPickupCount; pickupIndex++) {
-            if (racer->nearbyPickupDistances[pickupIndex] < nearestDistance) {
-                nearestPickup = pickupIndex;
-                nearestDistance = racer->nearbyPickupDistances[pickupIndex];
+        nearestDistance = racer->nearbyPickupDistances[0];
+        for (index = 1; index < racer->nearbyPickupCount; index++) {
+            if (racer->nearbyPickupDistances[index] < nearestDistance) {
+                nearestPickup = index;
+                nearestDistance = racer->nearbyPickupDistances[index];
             }
         }
-        pickupSideOffset = racer->nearbyPickups[nearestPickup]->trackSideOffset;
-        if (lowerSide < pickupSideOffset && pickupSideOffset < upperSide) {
-            upperSide = pickupSideOffset;
-            lowerSide = pickupSideOffset;
+        targetSideOffset = racer->nearbyPickups[nearestPickup]->trackSideOffset;
+        if (lowerSide < targetSideOffset) {
+            if (targetSideOffset < upperSide) {
+                upperSide = targetSideOffset;
+                lowerSide = targetSideOffset;
+            }
         }
     }
-    index = g_nCollisionRacerLimit - 1;
+    index = g_nCollisionRacerLimit;
     do {
+        index--;
         rearIndex = g_anLapProgressRacerOrder[(racer->trackProbe.lapProgressOrderIndex + index) %
                                               g_nCollisionRacerLimit];
         candidate = &g_adRacerPhysicsStates[rearIndex];
-        if (candidate->transparency && index > 0 && candidate->finishMotionFlag) {
-            index--;
-        } else {
-            break;
-        }
-    } while (1);
+    } while (candidate->transparency && index > 0 && candidate->finishMotionFlag);
     rear = index ? candidate : 0;
-    index = 1;
+    index = 0;
+    /* Forward skipping tests the rear candidate's finish flag. */
     do {
+        index++;
         frontIndex = g_anLapProgressRacerOrder[(racer->trackProbe.lapProgressOrderIndex + index) %
                                                g_nCollisionRacerLimit];
-        /* Forward skipping tests the rear candidate's finish flag in the original. */
-        if (g_adRacerPhysicsStates[frontIndex].transparency && index < g_nCollisionRacerLimit &&
-            candidate->finishMotionFlag) {
-            index++;
-        } else {
-            break;
-        }
-    } while (1);
+    } while (g_adRacerPhysicsStates[frontIndex].transparency && index < g_nCollisionRacerLimit &&
+             g_adRacerPhysicsStates[rearIndex].finishMotionFlag);
     rearHuman = rearIndex < g_nRaceLocalPlayerCount;
     frontHuman = frontIndex < g_nRaceLocalPlayerCount;
     if (index < g_nCollisionRacerLimit) {
@@ -173,33 +172,27 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
         case 2:
             if (--racer->aiPrimaryFireDecisionFrames == 0) {
                 racer->aiPrimaryFireDecisionFrames = GenerateBoundedGameRandom(120) + 60;
-                if (GenerateBoundedGameRandom(3)) {
-                    racer->aiPrimaryFireEnabled = 0;
-                } else {
+                if (!GenerateBoundedGameRandom(3)) {
                     racer->aiPrimaryFireEnabled = 1;
+                } else {
+                    racer->aiPrimaryFireEnabled = 0;
                 }
             }
             if (!racer->aiPrimaryFireEnabled) {
                 break;
             }
-            if (g_adRacerPhysicsStates[frontIndex].controlMode != 1) {
-                if (((dot < -0.99) & (distance < 2000.0f)) && distance > 200.0f &&
-                    racer->weaponEnergy > 0.0f) {
-                    input->buttons |= mapping->primaryFireMask;
-                }
+            if (g_adRacerPhysicsStates[frontIndex].controlMode == 1 &&
+                GenerateBoundedGameRandom(100) < 80) {
                 break;
             }
-            if (GenerateBoundedGameRandom(100) >= 80) {
-                goto checkPrimaryAim;
-            }
-            break;
+            goto checkPrimaryAim;
         case 1:
             if (--racer->aiPrimaryFireDecisionFrames == 0) {
                 racer->aiPrimaryFireDecisionFrames = GenerateBoundedGameRandom(120) + 60;
-                if (GenerateBoundedGameRandom(2)) {
-                    racer->aiPrimaryFireEnabled = 0;
-                } else {
+                if (!GenerateBoundedGameRandom(2)) {
                     racer->aiPrimaryFireEnabled = difficulty;
+                } else {
+                    racer->aiPrimaryFireEnabled = 0;
                 }
             }
             if (!racer->aiPrimaryFireEnabled || GenerateBoundedGameRandom(100) < 20) {
@@ -220,35 +213,34 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
             dot = 1.0f;
         }
         if (distance / dot < 250.0f) {
-            TrackPathProbeCandidate *frontPath =
-                &g_adRacerPhysicsStates[frontIndex].trackProbe.path;
-            f32 *frontSideOffset = &frontPath->sampleSideOffsets[frontPath->activeSample];
+            TrackPathProbeCandidate *frontPath;
+
+            frontPath = &g_adRacerPhysicsStates[frontIndex].trackProbe.path;
+            index = frontPath->activeSample;
             switch (racer->trackProbe.aiPassSide) {
-            case 0: {
-                f32 initialFrontSideOffset = *frontSideOffset;
-                if (initialFrontSideOffset < path->sampleSideOffsets[activeSample]) {
+            case 0:
+                if (frontPath->sampleSideOffsets[index] < path->sampleSideOffsets[activeSample]) {
+                    lowerSide = frontPath->sampleSideOffsets[index] + 150.0f;
                     racer->trackProbe.aiPassSide = -1;
-                    lowerSide = initialFrontSideOffset + 150.0f;
                 } else {
+                    upperSide = frontPath->sampleSideOffsets[index] - 150.0f;
                     racer->trackProbe.aiPassSide = 1;
-                    upperSide = initialFrontSideOffset - 150.0f;
                 }
                 break;
-            }
             case -1:
-                if (*frontSideOffset < upperSide * 0.5) {
-                    lowerSide = *frontSideOffset + 150.0f;
+                if (frontPath->sampleSideOffsets[index] < upperSide * 0.5) {
+                    lowerSide = frontPath->sampleSideOffsets[index] + 150.0f;
                 } else {
                     racer->trackProbe.aiPassSide = 1;
-                    upperSide = *frontSideOffset - 150.0f;
+                    upperSide = frontPath->sampleSideOffsets[index] - 150.0f;
                 }
                 break;
             case 1:
-                if (lowerSide * 0.5 < *frontSideOffset) {
-                    upperSide = *frontSideOffset - 150.0f;
+                if (lowerSide * 0.5 < frontPath->sampleSideOffsets[index]) {
+                    upperSide = frontPath->sampleSideOffsets[index] - 150.0f;
                 } else {
                     racer->trackProbe.aiPassSide = -1;
-                    lowerSide = *frontSideOffset + 150.0f;
+                    lowerSide = frontPath->sampleSideOffsets[index] + 150.0f;
                 }
                 break;
             }
@@ -335,9 +327,10 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
                 __builtin_sqrtf(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
             targetHuman = frontHuman;
             if ((distance < 2000.0f) & (distance > 500.0f)) {
-                if (DotProduct3(path->sampleDirections[path->activeSample],
-                                front->trackProbe.path.sampleDirections[path->activeSample]) >
-                    0.9) {
+                if (DotProduct3(racer->trackProbe.path
+                                    .sampleDirections[racer->trackProbe.path.activeSample],
+                                front->trackProbe.path
+                                    .sampleDirections[racer->trackProbe.path.activeSample]) > 0.9) {
                     fireWeapon = 1;
                 }
             }
@@ -356,8 +349,10 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
                 __builtin_sqrtf(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
             targetHuman = frontHuman;
             if ((distance < 1000.0f) & (distance > 500.0f)) {
-                if (DotProduct3(path->sampleDirections[path->activeSample],
-                                front->trackProbe.path.sampleDirections[path->activeSample]) >
+                if (DotProduct3(racer->trackProbe.path
+                                    .sampleDirections[racer->trackProbe.path.activeSample],
+                                front->trackProbe.path
+                                    .sampleDirections[racer->trackProbe.path.activeSample]) >
                     0.999) {
                     fireWeapon = 1;
                 }
@@ -507,52 +502,55 @@ void GenerateRacerAiInput(RacerPhysicsInput *input,
     }
     if (fireWeapon) {
         if (targetHuman) {
-            if (GenerateBoundedGameRandom(256) <
+            if (GenerateBoundedGameRandom(256) >=
                 g_pRacerNeighborResponse->aiFireSuppressionChance) {
-                racer->aiWeaponDelayFrames = g_pRacerNeighborResponse->aiFireDelayFrames;
-            } else {
                 input->buttons |= mapping->weaponFireMask;
+            } else {
+                racer->aiWeaponDelayFrames = g_pRacerNeighborResponse->aiFireDelayFrames;
             }
         } else {
             input->buttons |= mapping->weaponFireMask;
         }
     }
-    if ((controller->weaponType == 10) & (rear != 0)) {
-        dot = rear->trackProbe.path.sampleSideOffsets[rear->trackProbe.path.activeSample];
-        if (lowerSide < dot && dot < upperSide) {
-            upperSide = dot;
-            lowerSide = dot;
+    if ((controller->phase == 10) & (rear != 0)) {
+        index = rear->trackProbe.path.activeSample;
+        targetSideOffset = rear->trackProbe.path.sampleSideOffsets[index];
+        if (lowerSide < targetSideOffset) {
+            if (targetSideOffset < upperSide) {
+                upperSide = targetSideOffset;
+                lowerSide = targetSideOffset;
+            }
         }
     }
     dot = DotProduct3(forward, targetDirection);
     if (dot > -0.1) {
         if (dot < 0.1 && racer->trackProbe.racePosition != 1 && g_nRacerMovementMode) {
-            index = g_adRacerPhysicsStates
-                        [g_anLapProgressRacerOrder[(racer->trackProbe.lapProgressOrderIndex + 1) %
-                                                   g_nCollisionRacerLimit]]
-                            .trackProbe.path.progress &
-                    65535;
-            index -= path->progress & 65535;
-            if (index < 0) {
-                index += 65536;
+            s32 progressGap;
+
+            index = g_anLapProgressRacerOrder[(racer->trackProbe.lapProgressOrderIndex + 1) %
+                                              g_nCollisionRacerLimit];
+            progressGap = (g_adRacerPhysicsStates[index].trackProbe.path.progress & 65535) -
+                          (racer->trackProbe.path.progress & 65535);
+            if (progressGap < 0) {
+                progressGap += 65536;
             }
-            if (index > 2000 && racer->availableBoostCharges && racer->boostStrength < 0.1) {
+            if (progressGap > 2000 && racer->availableBoostCharges && racer->boostStrength < 0.1) {
                 input->buttons |= mapping->boostButtonMask;
             }
         }
     }
-    steering = sideOffset - (upperSide + lowerSide) * 0.5f;
+    centerOffset = (upperSide + lowerSide) * 0.5f;
     if ((sideOffset < lowerSide) | (upperSide < sideOffset)) {
-        steering = steering * 0.01f + dot * 10.0f;
+        steering = (sideOffset - centerOffset) * 0.01f + dot * 10.0f;
     } else {
-        steering = steering * 0.0002f + dot * 8.0f;
+        steering = (sideOffset - centerOffset) * 0.0002f + dot * 8.0f;
     }
     if (steering < -1.3 || steering > 1.3) {
         input->buttons |= mapping->secondaryActionMask;
     } else {
         input->buttons &= ~mapping->secondaryActionMask;
     }
-    if (!((steering > -3.0f) & (steering < 3.0f)) || speed < 50.0f) {
+    if (((steering > -3.0f) & (steering < 3.0f)) || speed < 50.0f) {
         if (g_nRacerMovementMode) {
             input->buttons |= mapping->speedControlMask;
         }
