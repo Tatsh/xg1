@@ -1,6 +1,6 @@
 # Assembly audit
 
-The N64 build has 29 checked-in assembly files. Twenty-five define 37 CPU routines, and four define
+The N64 build has 28 checked-in assembly files. Twenty-four define 35 CPU routines, and four define
 38 RSP microcode objects and two exception-vector templates. The matching manifests list every
 routine and data object for exact USA ROM byte comparison by `.wiswa-ci/match.py`. This audit
 covers source under `src/` outside the draft directories. Generated disassembly under `.wiswa-ci/`
@@ -45,11 +45,17 @@ no such source reproduces its bytes.
 | `src/n64/startgame.s`                  | `StartGameRuntime`                                                                                     | Replaces `$sp` before calling C and traps on return. GCC writes a frame before an `$sp` operand and folds the loops between identical symbols.                                  |
 | `src/n64/bootcache.s`                  | `osWritebackDCacheAll_8004B464`                                                                        | Computes the end line in three instructions through `$t2`. GCC folds the constant and branches on the incremented pointer.                                                      |
 | `src/n64/monitorcache.s`               | `WritebackInvalidateMonitorDataCache`, `InvalidateMonitorInstructionCache`                             | Derives the last line from `$t0` and compares registers with `bne`. GCC loads the constant with `lui` and `ori` and tests a materialised condition, even with pinned registers. |
-| `src/n64/monitorstatus.s`              | `__osGetSR_800762DC`, `__osSetSR_800762E8`                                                             | Monitor-resident copies of the SDK Status accessors, with the same instructions as `getsr.s` and the SDK `mtc0` sequence.                                                       |
 | `src/n64/monitorvectors.s`             | `InstallCartridgeMonitorExceptionVectors`                                                              | Uses an eight-byte frame adjusted with trapping `addi`. GCC allocates a 24-byte frame with `addiu`.                                                                             |
 | `src/n64/monitorvectorcontinuations.s` | `ContinueOriginalGeneralExceptionVector`, `ContinueOriginalTlbExceptionVector`                         | Each stub runs after 20 bytes of saved vector words in `.text` and jumps through `$k0` without a frame.                                                                         |
 | `src/n64/monitorexception.s`           | `HandleCartridgeMonitorException`, `RestoreOriginalExceptionVectors`, `SaveCartridgeMonitorCpuContext` | The handler returns with `eret`. The context save stores 64-bit registers. The vector copy loads into `$at` and adjusts pointers with `addi`.                                   |
 | `src/n64/monitorvectortemplates.s`     | Two exception-vector templates                                                                         | Data words with high and low relocations against a code address. A C initialiser cannot express the split relocation.                                                           |
+
+## Coprocessor access from C
+
+`src/n64/monitorstatus.c` defines the monitor Status accessors `__osGetSR_800762DC` and
+`__osSetSR_800762E8` with one `__asm__` operand each. The monitor C units around them build with
+SN, and ASN64 inserts no coprocessor hazard `nop`. The monitor `__osSetSR_800762E8` has no hazard
+`nop` and differs from the SDK `__osSetSR`. The source builds only for N64 targets.
 
 `src/n64/breakpoint.h` defines `N64_DEBUG_BREAK` and `N64_MONITOR_STATUS_BREAK` as inline `break`
 instructions. Host builds raise a trap signal.
