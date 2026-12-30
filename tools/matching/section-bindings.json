@@ -971,12 +971,6 @@
       "size": 20
     }
   },
-  "src/n64/weaponcontrollercreate.c": {
-    ".rdata": {
-      "address": "0x8009ce58",
-      "size": 4
-    }
-  },
   "src/n64/weaponcontrols.c": {
     ".rdata": {
       "address": "0x8009c3b0",

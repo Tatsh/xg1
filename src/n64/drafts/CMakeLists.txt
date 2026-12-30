@@ -20,6 +20,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     chaseformation.c
     trackpickup.c
     trackrecordpreview.c
+    weaponupdate.c
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(postraceresults.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -33,6 +34,8 @@ xg1_add_sn64_sources(xg1_n64_drafts selectionpanel.c FUNCTIONS
   RenderVehicleSelectionModelPreview)
 xg1_add_sn64_sources(xg1_n64_drafts racerphysics.c FUNCTIONS
   InitializeRacerAheadAlongTrackPath UpdateRacerPhysicsAndControl)
+xg1_add_sn64_sources(xg1_n64_drafts weaponupdate.c FUNCTIONS
+  CreateRacerWeaponController UpdateRacerWeaponController)
 xg1_add_sn64_sources(xg1_n64_drafts ASSEMBLER_RELEASE 2.56 opponentmarkers.c)
 xg1_add_sn64_sources(xg1_n64_drafts
   heatstyle.c
@@ -68,5 +71,4 @@ xg1_add_sn64_sources(xg1_n64_drafts
   textracehud.c
   twosidedcollision.c
   weaponrender.c
-  weaponupdate.c
   weaponprojectile.c)

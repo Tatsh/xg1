@@ -520,7 +520,6 @@ xg1_add_sn64_sources(xg1_n64
   centeredviewportmessage.c
   pooledshots.c
   weapondisplacement.c
-  weaponcontrollercreate.c
   weaponhud.c
   pathframe.c
   pathresolve.c

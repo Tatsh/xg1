@@ -1,17 +1,63 @@
 #include "weaponupdate.h"
 
+#include "n64/drafts/weaponrender.h"
+#include "n64/drafts/weaponrender_types.h"
+#include "n64/lighting.h"
+#include "n64/racerreset.h"
 #include "n64/rotatingbeamcreate.h"
+#include "n64/sceneallocation.h"
+#include "n64/visiblescene.h"
 #include "portal.h"
+
+RacerWeaponControllerCandidate *CreateRacerWeaponController(RacerPhysicsStateCandidate *racer) {
+    RacerWeaponControllerCandidate *controller;
+    s32 mount;
+
+    controller = AllocateSceneObject(sizeof(*controller));
+    if (!controller) {
+        return 0;
+    }
+    InitializePairedLightSets(&controller->lighting);
+    controller->renderable.scene.update = (SceneObjectUpdate *)UpdateRacerWeaponController;
+    controller->renderable.scene.render = (SceneObjectRender *)RenderRacerWeaponController;
+    controller->renderable.position[0] = 0.0f;
+    controller->renderable.position[1] = 0.0f;
+    controller->renderable.position[2] = 0.0f;
+    controller->deploymentOffset[0] = 0.0f;
+    controller->deploymentOffset[1] = 0.0f;
+    controller->deploymentOffset[2] = 0.0f;
+    controller->upVector[0] = 0.0f;
+    controller->upVector[2] = 0.0f;
+    controller->addedOffset[0] = 0.0f;
+    controller->addedOffset[1] = 0.0f;
+    controller->addedOffset[2] = 0.0f;
+    controller->phase = 0;
+    controller->transitionWeight = 0;
+    controller->racer = racer;
+    controller->baseHingeAngle = 0.0f;
+    controller->tipHingeAngle = 0.0f;
+    controller->updateHingeMatrices = 1;
+    controller->attachmentVerticalOffset = 0.0f;
+    controller->activeMountMask = 0;
+    controller->mountConfiguration = 0;
+    controller->renderable.flags |= VISIBLE_SCENE_DEFERRED;
+    controller->upVector[1] = 1.0f;
+    for (mount = 0; mount < RACER_WEAPON_MOUNT_COUNT; mount++) {
+        racer->weaponMountPositions[mount][0] = 0.0f;
+        racer->weaponMountPositions[mount][1] = 0.0f;
+        racer->weaponMountPositions[mount][2] = 0.0f;
+    }
+    return controller;
+}
 
 /*
  * @ghidraAddress USA: 0x800c6978
  * @stub
- * Weapon identifiers, effect layouts, and instruction matching remain unfinished.
+ * Weapon identifiers and effect layouts remain unfinished.
  */
 void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                                  SceneObject *previous) {
     WeaponUpdateRacerCandidate *racer = controller->racer;
-    WeaponUpdateRacerCandidate *other;
     f32 impact[3];
     f32 direction[3];
     f32 origin[3];
@@ -20,19 +66,17 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
     s32 articulatedMasks[4] = {0, 1, 5, 21};
     s32 singleHingeMasks[5] = {0, 4, 12, 14, 30};
     s32 opposingMasks[6] = {0, 16, 20, 28, 30, 31};
-    f32 target[3];
-    f32 speed;
-    f32 amplitude;
-    f32 nextHeight;
+    f32 targetX;
+    f32 targetY;
+    f32 targetZ;
+    f32 scalar;
     f32 projectedDistance;
     f32 distance;
-    f32 velocityScale;
     s32 hit;
     s32 anyActive;
     s32 hingeLimit;
     f32 addedUp;
     f32 addedForward;
-    f32 addedWeight;
     s32 complete;
     s32 i;
 
@@ -179,23 +223,6 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
         if (controller->transitionWeight > WEAPON_UPDATE_DEPLOY_WEIGHT_MAXIMUM) {
             controller->transitionWeight = 0;
             switch (controller->weaponType) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 26:
-            case 29:
-            case 30:
-            case 31:
-            case 33:
-                racer->nWeaponCode = controller->weaponType;
-                racer->remainingWeaponShots =
-                    g_adWeaponActivationConfigurations[controller->weaponType].shotCount;
-                racer->unrecoveredWeaponParameter =
-                    (f32)g_adWeaponActivationConfigurations[controller->weaponType]
-                        .unrecoveredWeaponParameter;
-                controller->phase = WEAPON_UPDATE_READY;
-                break;
             case 4:
             case 5:
             case 6:
@@ -222,6 +249,23 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
             case 28:
                 controller->phase = WEAPON_UPDATE_RETRACTING;
                 break;
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 26:
+            case 29:
+            case 30:
+            case 31:
+            case 33:
+                racer->nWeaponCode = controller->weaponType;
+                racer->remainingWeaponShots =
+                    g_adWeaponActivationConfigurations[controller->weaponType].shotCount;
+                racer->unrecoveredWeaponParameter =
+                    (f32)g_adWeaponActivationConfigurations[controller->weaponType]
+                        .unrecoveredWeaponParameter;
+                controller->phase = WEAPON_UPDATE_READY;
+                break;
             }
         }
         switch (controller->weaponType) {
@@ -229,22 +273,13 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
             controller->baseHingeAngle =
                 (f32)((f64)controller->baseHingeAngle + AIMED_DEPLOY_YAW_STEP);
             break;
-        case 0:
-            break;
-        case 2:
+        case 31:
             controller->baseHingeAngle =
-                (f32)((f64)controller->baseHingeAngle + SIMPLE_MOUNT_YAW_STEP);
-            break;
-        case 3:
+                (f32)((f64)controller->baseHingeAngle + ROTATING_DEPLOY_YAW_STEP);
+            controller->tipHingeAngle =
+                (f32)((f64)controller->tipHingeAngle + ROTATING_DEPLOY_TIP_STEP);
             controller->secondaryTipHingeAngle =
-                (f32)((f64)controller->secondaryTipHingeAngle + RETRACTING_DEPLOY_SECONDARY_STEP);
-            break;
-        case 4:
-            controller->baseHingeAngle =
-                (f32)((f64)controller->baseHingeAngle + SPINNING_MOUNT_DEPLOY_YAW_STEP);
-            if (controller->baseHingeAngle >= SPINNING_MOUNT_YAW_PERIOD) {
-                controller->baseHingeAngle -= SPINNING_MOUNT_YAW_PERIOD;
-            }
+                (f32)((f64)controller->secondaryTipHingeAngle + ROTATING_DEPLOY_SECONDARY_STEP);
             break;
         case 26:
         case 27:
@@ -258,10 +293,9 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                 }
             }
             break;
-        case 28:
-            controller->effect.aimed.direction[0] = racer->weaponAimDirection[0];
-            controller->effect.aimed.direction[1] = racer->weaponAimDirection[1];
-            controller->effect.aimed.direction[2] = racer->weaponAimDirection[2];
+        case 3:
+            controller->secondaryTipHingeAngle =
+                (f32)((f64)controller->secondaryTipHingeAngle + RETRACTING_DEPLOY_SECONDARY_STEP);
             break;
         case 29:
             if (controller->phase != WEAPON_UPDATE_READY) {
@@ -275,16 +309,24 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                                                    (f32)(controller->transitionWeight >> 3));
             }
             break;
-        case 31:
+        case 4:
             controller->baseHingeAngle =
-                (f32)((f64)controller->baseHingeAngle + ROTATING_DEPLOY_YAW_STEP);
-            controller->tipHingeAngle =
-                (f32)((f64)controller->tipHingeAngle + ROTATING_DEPLOY_TIP_STEP);
-            controller->secondaryTipHingeAngle =
-                (f32)((f64)controller->secondaryTipHingeAngle + ROTATING_DEPLOY_SECONDARY_STEP);
+                (f32)((f64)controller->baseHingeAngle + SPINNING_MOUNT_DEPLOY_YAW_STEP);
+            if (controller->baseHingeAngle >= SPINNING_MOUNT_YAW_PERIOD) {
+                controller->baseHingeAngle -= SPINNING_MOUNT_YAW_PERIOD;
+            }
             break;
         case 33:
             controller->baseHingeAngle += controller->tipHingeAngle;
+            break;
+        case 2:
+            controller->baseHingeAngle =
+                (f32)((f64)controller->baseHingeAngle + SIMPLE_MOUNT_YAW_STEP);
+            break;
+        case 28:
+            controller->effect.aimed.direction[0] = racer->weaponAimDirection[0];
+            controller->effect.aimed.direction[1] = racer->weaponAimDirection[1];
+            controller->effect.aimed.direction[2] = racer->weaponAimDirection[2];
             break;
         }
         break;
@@ -301,9 +343,9 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
             controller->baseHingeAngle =
                 (f32)((f64)controller->baseHingeAngle + SERIAL_HINGE_RETRACTION_STEP);
             if ((f64)controller->baseHingeAngle > SERIAL_HINGE_RETRACTION_LIMIT_DOUBLE) {
+                controller->baseHingeAngle = SERIAL_HINGE_RETRACTION_LIMIT;
                 controller->tipHingeAngle =
                     (f32)((f64)controller->tipHingeAngle + SERIAL_TIP_RETRACTION_STEP);
-                controller->baseHingeAngle = SERIAL_HINGE_RETRACTION_LIMIT;
                 if ((f64)controller->tipHingeAngle > SERIAL_HINGE_RETRACTION_LIMIT_DOUBLE) {
                     complete = 1;
                 }
@@ -396,9 +438,9 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
         if ((f64)controller->unrecoveredAttachmentWeight < WEAPON_READY_UP_WEIGHT_MINIMUM_TEST) {
             controller->unrecoveredAttachmentWeight = WEAPON_READY_UP_WEIGHT_MINIMUM;
         }
-        speed = __builtin_sqrtf(racer->velocity[0] * racer->velocity[0] +
-                                racer->velocity[1] * racer->velocity[1] +
-                                racer->velocity[2] * racer->velocity[2]);
+        scalar = __builtin_sqrtf(racer->velocity[0] * racer->velocity[0] +
+                                 racer->velocity[1] * racer->velocity[1] +
+                                 racer->velocity[2] * racer->velocity[2]);
         if (racer->weaponFireEvent) {
             racer->weaponActivityFrames = WEAPON_UPDATE_ACTIVITY_FRAMES;
             if (racer->remainingWeaponShots) {
@@ -446,10 +488,10 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                 case 32:
                     controller->phase = WEAPON_UPDATE_ACTIVE;
                     controller->transitionWeight = 0;
-                    if (racer->storedPortalProgress != PORTAL_RETURN_DISABLED) {
-                        racer->storedPortalProgress = PORTAL_RETURN_DISABLED;
-                    } else {
+                    if (racer->storedPortalProgress == PORTAL_RETURN_DISABLED) {
                         racer->storedPortalProgress = racer->trackProbe.path.progress;
+                    } else {
+                        racer->storedPortalProgress = PORTAL_RETURN_DISABLED;
                     }
                     break;
                 case 1:
@@ -476,8 +518,8 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                                                  0);
                     break;
                 case 2:
-                    controller->phase = WEAPON_UPDATE_SPINNING;
                     controller->transitionWeight = WEAPON_UPDATE_SPIN_DURATION;
+                    controller->phase = WEAPON_UPDATE_SPINNING;
                     controller->soundEffectHandle =
                         QueueCallbackSoundEffect(WEAPON_SOUND_SPIN,
                                                  HandleTrackedSourceSpatialSound,
@@ -487,21 +529,19 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                 case 33:
                     controller->transitionWeight = WEAPON_UPDATE_CLOAK_DURATION;
                     controller->phase = WEAPON_UPDATE_CLOAKING;
-                    if (racer->soundRacerIndex < g_nRaceLocalPlayerCount) {
-                        controller->soundEffectHandle =
+                    controller->soundEffectHandle =
+                        racer->soundRacerIndex < g_nRaceLocalPlayerCount ?
                             QueueCallbackSoundEffect(WEAPON_SOUND_CLOAK,
                                                      HandleTrackedSourceSpatialSound,
                                                      (u32)(unsigned long)racer,
-                                                     0);
-                    } else {
-                        controller->soundEffectHandle = -1;
-                    }
+                                                     0) :
+                            -1;
                     break;
                 case 28:
                     CreateRacerSpeedSiphonBeam(racer);
                     controller->phase = WEAPON_UPDATE_SPEED_SIPHON;
-                    controller->transitionWeight = WEAPON_UPDATE_FULL_TRANSITION_WEIGHT;
                     controller->activeMountMask = 0;
+                    controller->transitionWeight = WEAPON_UPDATE_FULL_TRANSITION_WEIGHT;
                     controller->effect.aimed.targetDirection[0] = racer->weaponAimDirection[0];
                     controller->effect.aimed.targetDirection[1] = racer->weaponAimDirection[1];
                     controller->effect.aimed.targetDirection[2] = racer->weaponAimDirection[2];
@@ -521,17 +561,17 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                 racer->weaponFireEvent = 0;
             }
         }
-        if (speed > WEAPON_OSCILLATION_SPEED_LIMIT) {
-            speed = WEAPON_OSCILLATION_SPEED_LIMIT;
+        if (scalar > WEAPON_OSCILLATION_SPEED_LIMIT) {
+            scalar = WEAPON_OSCILLATION_SPEED_LIMIT;
         }
-        amplitude =
-            (f32)((f64)(WEAPON_OSCILLATION_SPEED_LIMIT - speed) * WEAPON_OSCILLATION_SPEED_SCALE);
+        scalar =
+            (f32)((f64)(WEAPON_OSCILLATION_SPEED_LIMIT - scalar) * WEAPON_OSCILLATION_SPEED_SCALE);
         memcpy(controller->renderable.position, racer->chassisEndpoints[1], sizeof(f32) * 3);
         controller->motionOscillationAngle =
             (controller->motionOscillationAngle + WEAPON_UPDATE_OSCILLATION_ANGLE_STEP) &
             WEAPON_UPDATE_ANGLE_MASK;
         controller->motionOscillation =
-            (f32)((f64)((f32)sins(controller->motionOscillationAngle) * amplitude) *
+            (f32)((f64)((f32)sins(controller->motionOscillationAngle) * scalar) *
                   WEAPON_OSCILLATION_SINE_SCALE);
         switch (controller->weaponType) {
         case 4:
@@ -542,10 +582,9 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
             }
             break;
         case 1:
-            nextHeight =
-                (f32)((f64)controller->attachmentVerticalOffset - RISING_READY_HEIGHT_STEP);
             controller->baseHingeAngle += controller->attachmentVerticalOffset;
-            controller->attachmentVerticalOffset = nextHeight;
+            controller->attachmentVerticalOffset =
+                (f32)((f64)controller->attachmentVerticalOffset - RISING_READY_HEIGHT_STEP);
             if ((f64)controller->attachmentVerticalOffset <= RISING_READY_HEIGHT_LIMIT_TEST) {
                 controller->attachmentVerticalOffset = RISING_READY_HEIGHT_RESET;
             }
@@ -612,16 +651,21 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                           (f64)direction[1] * FIRST_SWEEP_ORIGIN_OFFSET);
         origin[2] = (f32)((f64)(racer->position[2] + controller->addedOffset[2]) +
                           (f64)direction[2] * FIRST_SWEEP_ORIGIN_OFFSET);
-        endpoint[0] = (f32)((f64)origin[0] + (f64)direction[0] * FIRST_SWEEP_WORLD_LENGTH_SCALE *
-                                                 (f64)controller->effect.beam.lengthScale[0]);
-        endpoint[1] = (f32)((f64)origin[1] + (f64)direction[1] * FIRST_SWEEP_WORLD_LENGTH_SCALE *
-                                                 (f64)controller->effect.beam.lengthScale[0]);
-        endpoint[2] = (f32)((f64)origin[2] + (f64)direction[2] * FIRST_SWEEP_WORLD_LENGTH_SCALE *
-                                                 (f64)controller->effect.beam.lengthScale[0]);
+        endpoint[0] = (f32)((f64)origin[0] +
+                            (f64)direction[0] * ((f64)controller->effect.beam.lengthScale[0] *
+                                                 FIRST_SWEEP_WORLD_LENGTH_SCALE));
+        endpoint[1] = (f32)((f64)origin[1] +
+                            (f64)direction[1] * ((f64)controller->effect.beam.lengthScale[0] *
+                                                 FIRST_SWEEP_WORLD_LENGTH_SCALE));
+        endpoint[2] = (f32)((f64)origin[2] +
+                            (f64)direction[2] * ((f64)controller->effect.beam.lengthScale[0] *
+                                                 FIRST_SWEEP_WORLD_LENGTH_SCALE));
         hit = 0;
         controller->effect.beam.impactFlashState[0] = 0;
         for (i = 0; i < g_nCollisionRacerLimit; ++i) {
-            other = (WeaponUpdateRacerCandidate *)&g_adRacerPhysicsStates[i];
+            WeaponUpdateRacerCandidate *other =
+                (WeaponUpdateRacerCandidate *)&g_adRacerPhysicsStates[i];
+
             if (other == racer) {
                 continue;
             }
@@ -647,29 +691,25 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                     impact[2] = -direction[2];
                     ApplyRacerImpactDamage(
                         (RacerPhysicsStateCandidate *)other, impact, FIRST_SWEEP_IMPACT_DAMAGE);
-                    velocityScale =
-                        (f32)((f64)other->weaponEnergy * FIRST_SWEEP_ENERGY_VELOCITY_SCALE);
-                    other->velocity[0] *= velocityScale;
-                    other->velocity[1] *= velocityScale;
-                    other->velocity[2] *= velocityScale;
-                    other->previousVelocity[0] *= velocityScale;
-                    other->previousVelocity[1] *= velocityScale;
-                    other->previousVelocity[2] *= velocityScale;
+                    scalar = (f32)((f64)other->health * FIRST_SWEEP_ENERGY_VELOCITY_SCALE);
+                    other->velocity[0] *= scalar;
+                    other->velocity[1] *= scalar;
+                    other->velocity[2] *= scalar;
+                    other->previousVelocity[0] *= scalar;
+                    other->previousVelocity[1] *= scalar;
+                    other->previousVelocity[2] *= scalar;
                     controller->effect.beam.lengthScale[0] =
                         (f32)(((f64)projectedDistance - FIRST_SWEEP_IMPACT_LENGTH_INSET) *
                               FIRST_SWEEP_IMPACT_LENGTH_SCALE);
                     controller->effect.beam.endPositions[0][0] =
-                        (f32)((f64)origin[0] +
-                              (f64)direction[0] * ((f64)controller->effect.beam.lengthScale[0] *
-                                                   FIRST_SWEEP_IMPACT_WORLD_SCALE));
+                        (f32)((f64)origin[0] + (f64)direction[0] * FIRST_SWEEP_IMPACT_WORLD_SCALE *
+                                                   (f64)controller->effect.beam.lengthScale[0]);
                     controller->effect.beam.endPositions[0][1] =
-                        (f32)((f64)origin[1] +
-                              (f64)direction[1] * ((f64)controller->effect.beam.lengthScale[0] *
-                                                   FIRST_SWEEP_IMPACT_WORLD_SCALE));
+                        (f32)((f64)origin[1] + (f64)direction[1] * FIRST_SWEEP_IMPACT_WORLD_SCALE *
+                                                   (f64)controller->effect.beam.lengthScale[0]);
                     controller->effect.beam.endPositions[0][2] =
-                        (f32)((f64)origin[2] +
-                              (f64)direction[2] * ((f64)controller->effect.beam.lengthScale[0] *
-                                                   FIRST_SWEEP_IMPACT_WORLD_SCALE));
+                        (f32)((f64)origin[2] + (f64)direction[2] * FIRST_SWEEP_IMPACT_WORLD_SCALE *
+                                                   (f64)controller->effect.beam.lengthScale[0]);
                     controller->effect.beam.impactFlashState[0] = FIRST_SWEEP_IMPACT_DAMAGE;
                     hit = 1;
                     break;
@@ -677,15 +717,15 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
             }
         }
         if (!hit && ResolveCurrentTrackSegmentCollision(origin, endpoint, impact)) {
-            controller->effect.beam.impactFlashState[0] = FIRST_SWEEP_TRACK_IMPACT_FLASH;
             memcpy(controller->effect.beam.endPositions[0], endpoint, sizeof(f32) * 3);
+            controller->effect.beam.impactFlashState[0] = FIRST_SWEEP_TRACK_IMPACT_FLASH;
             endpoint[0] -= origin[0];
             endpoint[1] -= origin[1];
             endpoint[2] -= origin[2];
-            distance = __builtin_sqrtf(endpoint[0] * endpoint[0] + endpoint[1] * endpoint[1] +
-                                       endpoint[2] * endpoint[2]);
+            projectedDistance = __builtin_sqrtf(
+                endpoint[0] * endpoint[0] + endpoint[1] * endpoint[1] + endpoint[2] * endpoint[2]);
             controller->effect.beam.lengthScale[0] =
-                (f32)((f64)distance * FIRST_SWEEP_TRACK_LENGTH_SCALE);
+                (f32)((f64)projectedDistance * FIRST_SWEEP_TRACK_LENGTH_SCALE);
             hit = 1;
         }
         if (hit) {
@@ -705,16 +745,21 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
         origin[0] = (f32)((f64)origin[0] + (f64)direction[0] * SECOND_SWEEP_ORIGIN_OFFSET);
         origin[1] = (f32)((f64)origin[1] + (f64)direction[1] * SECOND_SWEEP_ORIGIN_OFFSET);
         origin[2] = (f32)((f64)origin[2] + (f64)direction[2] * SECOND_SWEEP_ORIGIN_OFFSET);
-        endpoint[0] = (f32)((f64)origin[0] + (f64)direction[0] * SECOND_SWEEP_WORLD_LENGTH_SCALE *
-                                                 (f64)controller->effect.beam.lengthScale[1]);
-        endpoint[1] = (f32)((f64)origin[1] + (f64)direction[1] * SECOND_SWEEP_WORLD_LENGTH_SCALE *
-                                                 (f64)controller->effect.beam.lengthScale[1]);
-        endpoint[2] = (f32)((f64)origin[2] + (f64)direction[2] * SECOND_SWEEP_WORLD_LENGTH_SCALE *
-                                                 (f64)controller->effect.beam.lengthScale[1]);
+        endpoint[0] = (f32)((f64)origin[0] +
+                            (f64)direction[0] * ((f64)controller->effect.beam.lengthScale[1] *
+                                                 SECOND_SWEEP_WORLD_LENGTH_SCALE));
+        endpoint[1] = (f32)((f64)origin[1] +
+                            (f64)direction[1] * ((f64)controller->effect.beam.lengthScale[1] *
+                                                 SECOND_SWEEP_WORLD_LENGTH_SCALE));
+        endpoint[2] = (f32)((f64)origin[2] +
+                            (f64)direction[2] * ((f64)controller->effect.beam.lengthScale[1] *
+                                                 SECOND_SWEEP_WORLD_LENGTH_SCALE));
         hit = 0;
         controller->effect.beam.impactFlashState[1] = 0;
         for (i = 0; i < g_nCollisionRacerLimit; ++i) {
-            other = (WeaponUpdateRacerCandidate *)&g_adRacerPhysicsStates[i];
+            WeaponUpdateRacerCandidate *other =
+                (WeaponUpdateRacerCandidate *)&g_adRacerPhysicsStates[i];
+
             if (other == racer) {
                 continue;
             }
@@ -740,29 +785,25 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                     impact[2] = -direction[2];
                     ApplyRacerImpactDamage(
                         (RacerPhysicsStateCandidate *)other, impact, SECOND_SWEEP_IMPACT_DAMAGE);
-                    velocityScale =
-                        (f32)((f64)other->weaponEnergy * SECOND_SWEEP_ENERGY_VELOCITY_SCALE);
-                    other->velocity[0] *= velocityScale;
-                    other->velocity[1] *= velocityScale;
-                    other->velocity[2] *= velocityScale;
-                    other->previousVelocity[0] *= velocityScale;
-                    other->previousVelocity[1] *= velocityScale;
-                    other->previousVelocity[2] *= velocityScale;
+                    scalar = (f32)((f64)other->health * SECOND_SWEEP_ENERGY_VELOCITY_SCALE);
+                    other->velocity[0] *= scalar;
+                    other->velocity[1] *= scalar;
+                    other->velocity[2] *= scalar;
+                    other->previousVelocity[0] *= scalar;
+                    other->previousVelocity[1] *= scalar;
+                    other->previousVelocity[2] *= scalar;
                     controller->effect.beam.lengthScale[1] =
                         (f32)(((f64)projectedDistance - SECOND_SWEEP_IMPACT_LENGTH_INSET) *
                               SECOND_SWEEP_IMPACT_LENGTH_SCALE);
                     controller->effect.beam.endPositions[1][0] =
-                        (f32)((f64)origin[0] +
-                              (f64)direction[0] * ((f64)controller->effect.beam.lengthScale[1] *
-                                                   SECOND_SWEEP_IMPACT_WORLD_SCALE));
+                        (f32)((f64)origin[0] + (f64)direction[0] * SECOND_SWEEP_IMPACT_WORLD_SCALE *
+                                                   (f64)controller->effect.beam.lengthScale[1]);
                     controller->effect.beam.endPositions[1][1] =
-                        (f32)((f64)origin[1] +
-                              (f64)direction[1] * ((f64)controller->effect.beam.lengthScale[1] *
-                                                   SECOND_SWEEP_IMPACT_WORLD_SCALE));
+                        (f32)((f64)origin[1] + (f64)direction[1] * SECOND_SWEEP_IMPACT_WORLD_SCALE *
+                                                   (f64)controller->effect.beam.lengthScale[1]);
                     controller->effect.beam.endPositions[1][2] =
-                        (f32)((f64)origin[2] +
-                              (f64)direction[2] * ((f64)controller->effect.beam.lengthScale[1] *
-                                                   SECOND_SWEEP_IMPACT_WORLD_SCALE));
+                        (f32)((f64)origin[2] + (f64)direction[2] * SECOND_SWEEP_IMPACT_WORLD_SCALE *
+                                                   (f64)controller->effect.beam.lengthScale[1]);
                     controller->effect.beam.impactFlashState[1] = SECOND_SWEEP_IMPACT_DAMAGE;
                     hit = 1;
                     break;
@@ -770,15 +811,15 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
             }
         }
         if (!hit && ResolveCurrentTrackSegmentCollision(origin, endpoint, impact)) {
-            controller->effect.beam.impactFlashState[1] = SECOND_SWEEP_TRACK_IMPACT_FLASH;
             memcpy(controller->effect.beam.endPositions[1], endpoint, sizeof(f32) * 3);
+            controller->effect.beam.impactFlashState[1] = SECOND_SWEEP_TRACK_IMPACT_FLASH;
             endpoint[0] -= origin[0];
             endpoint[1] -= origin[1];
             endpoint[2] -= origin[2];
-            distance = __builtin_sqrtf(endpoint[0] * endpoint[0] + endpoint[1] * endpoint[1] +
-                                       endpoint[2] * endpoint[2]);
+            projectedDistance = __builtin_sqrtf(
+                endpoint[0] * endpoint[0] + endpoint[1] * endpoint[1] + endpoint[2] * endpoint[2]);
             controller->effect.beam.lengthScale[1] =
-                (f32)((f64)distance * SECOND_SWEEP_TRACK_LENGTH_SCALE);
+                (f32)((f64)projectedDistance * SECOND_SWEEP_TRACK_LENGTH_SCALE);
             hit = 1;
         }
         if (hit) {
@@ -934,6 +975,8 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                     }
                 }
                 break;
+            case WEAPON_UPDATE_MOUNT_SLOT_INACTIVE:
+                break;
             }
             if (i & 1) {
                 hingeLimit += WEAPON_LAUNCHER_HINGE_LIMIT_STEP;
@@ -941,8 +984,8 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
         }
         if (!anyActive) {
             controller->phase = WEAPON_UPDATE_ACTIVE;
-            controller->transitionWeight = WEAPON_UPDATE_FULL_TRANSITION_WEIGHT;
             racer->weaponFireEvent = 0;
+            controller->transitionWeight = WEAPON_UPDATE_FULL_TRANSITION_WEIGHT;
         }
         break;
     case WEAPON_UPDATE_OPPOSING_PRIMARY:
@@ -954,8 +997,8 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                 controller->soundEffectHandle = -1;
             }
             controller->phase = WEAPON_UPDATE_ACTIVE;
-            controller->transitionWeight = WEAPON_UPDATE_FULL_TRANSITION_WEIGHT;
             racer->weaponFireEvent = 0;
+            controller->transitionWeight = WEAPON_UPDATE_FULL_TRANSITION_WEIGHT;
         }
         controller->tipHingeAngle =
             (f32)((f64)controller->tipHingeAngle + OPPOSING_ACTIVE_TIP_STEP);
@@ -977,8 +1020,8 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                 controller->soundEffectHandle = -1;
             }
             controller->phase = WEAPON_UPDATE_ACTIVE;
-            controller->transitionWeight = WEAPON_UPDATE_FULL_TRANSITION_WEIGHT;
             racer->weaponFireEvent = 0;
+            controller->transitionWeight = WEAPON_UPDATE_FULL_TRANSITION_WEIGHT;
         }
         break;
     case WEAPON_UPDATE_CLOAKING:
@@ -1234,12 +1277,10 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
             break;
         }
         if (controller->phase == WEAPON_UPDATE_DETACHED) {
-            controller->detachmentVelocity[0] =
-                racer->weaponAimDirection[0] * WEAPON_DETACHMENT_INITIAL_SPEED;
-            controller->detachmentVelocity[1] =
-                racer->weaponAimDirection[1] * WEAPON_DETACHMENT_INITIAL_SPEED;
-            controller->detachmentVelocity[2] =
-                racer->weaponAimDirection[2] * WEAPON_DETACHMENT_INITIAL_SPEED;
+            scalar = WEAPON_DETACHMENT_INITIAL_SPEED;
+            controller->detachmentVelocity[0] = racer->weaponAimDirection[0] * scalar;
+            controller->detachmentVelocity[1] = racer->weaponAimDirection[1] * scalar;
+            controller->detachmentVelocity[2] = racer->weaponAimDirection[2] * scalar;
             controller->deploymentOffset[0] = 0;
             controller->deploymentOffset[1] = 0;
             controller->deploymentOffset[2] = 0;
@@ -1331,24 +1372,24 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
             racer->gravity.acceleration[2] * WEAPON_DETACHED_GRAVITY_SCALE;
         break;
     }
-    target[0] = -racer->gravity.acceleration[0];
-    target[1] = -racer->gravity.acceleration[1];
-    target[2] = -racer->gravity.acceleration[2];
-    NormalizeVectorComponentsUnchecked(&target[0], &target[1], &target[2]);
-    target[0] = (f32)((f64)(target[0] - racer->upVector[0]) * WEAPON_UP_DIRECTION_BLEND +
-                      (f64)racer->upVector[0]);
-    target[1] = (f32)((f64)(target[1] - racer->upVector[1]) * WEAPON_UP_DIRECTION_BLEND +
-                      (f64)racer->upVector[1]);
-    target[2] = (f32)((f64)(target[2] - racer->upVector[2]) * WEAPON_UP_DIRECTION_BLEND +
-                      (f64)racer->upVector[2]);
+    targetX = -racer->gravity.acceleration[0];
+    targetY = -racer->gravity.acceleration[1];
+    targetZ = -racer->gravity.acceleration[2];
+    NormalizeVectorComponentsUnchecked(&targetX, &targetY, &targetZ);
+    targetX = (f32)((f64)(targetX - racer->upVector[0]) * WEAPON_UP_DIRECTION_BLEND +
+                    (f64)racer->upVector[0]);
+    targetY = (f32)((f64)(targetY - racer->upVector[1]) * WEAPON_UP_DIRECTION_BLEND +
+                    (f64)racer->upVector[1]);
+    targetZ = (f32)((f64)(targetZ - racer->upVector[2]) * WEAPON_UP_DIRECTION_BLEND +
+                    (f64)racer->upVector[2]);
     controller->upVector[0] = InterpolateFloatWith4096Weight(
-        controller->upVector[0], target[0], WEAPON_UP_INTERPOLATION_WEIGHT);
+        controller->upVector[0], targetX, WEAPON_UP_INTERPOLATION_WEIGHT);
     controller->upVector[1] = InterpolateFloatWith4096Weight(
-        controller->upVector[1], target[1], WEAPON_UP_INTERPOLATION_WEIGHT);
+        controller->upVector[1], targetY, WEAPON_UP_INTERPOLATION_WEIGHT);
     controller->upVector[2] = InterpolateFloatWith4096Weight(
-        controller->upVector[2], target[2], WEAPON_UP_INTERPOLATION_WEIGHT);
+        controller->upVector[2], targetZ, WEAPON_UP_INTERPOLATION_WEIGHT);
     if (controller->phase != WEAPON_UPDATE_IDLE) {
-        addedWeight = WEAPON_OFFSET_INTERPOLATION_WEIGHT;
+        scalar = WEAPON_OFFSET_INTERPOLATION_WEIGHT;
         addedForward = 0;
         switch (controller->weaponType) {
         case 0:
@@ -1404,18 +1445,18 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
             addedForward = ANIMATED_MOUNT_ADDED_FORWARD;
             break;
         default:
-            addedWeight = 0;
+            scalar = 0;
             addedUp = 0;
             break;
         }
-        target[0] = racer->upVector[0] * addedUp - racer->weaponAimDirection[0] * addedForward;
-        target[1] = racer->upVector[1] * addedUp - racer->weaponAimDirection[1] * addedForward;
-        target[2] = racer->upVector[2] * addedUp - racer->weaponAimDirection[2] * addedForward;
+        targetX = racer->upVector[0] * addedUp - racer->weaponAimDirection[0] * addedForward;
+        targetY = racer->upVector[1] * addedUp - racer->weaponAimDirection[1] * addedForward;
+        targetZ = racer->upVector[2] * addedUp - racer->weaponAimDirection[2] * addedForward;
         controller->addedOffset[0] =
-            InterpolateFloatWith4096Weight(controller->addedOffset[0], target[0], addedWeight);
+            InterpolateFloatWith4096Weight(controller->addedOffset[0], targetX, scalar);
         controller->addedOffset[1] =
-            InterpolateFloatWith4096Weight(controller->addedOffset[1], target[1], addedWeight);
+            InterpolateFloatWith4096Weight(controller->addedOffset[1], targetY, scalar);
         controller->addedOffset[2] =
-            InterpolateFloatWith4096Weight(controller->addedOffset[2], target[2], addedWeight);
+            InterpolateFloatWith4096Weight(controller->addedOffset[2], targetZ, scalar);
     }
 }

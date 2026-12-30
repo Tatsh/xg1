@@ -197,9 +197,12 @@
     "rodata_address": "0x8009d8ac"
   },
   "src/n64/drafts/weaponupdate.c": {
-    "address": "0x800c6978",
-    "function": "UpdateRacerWeaponController",
-    "rodata_address": "0x8009cecc"
+    "functions": {
+      "CreateRacerWeaponController": "0x800c6884",
+      "UpdateRacerWeaponController": "0x800c6978"
+    },
+    "rodata_address": "0x8009ce58",
+    "text_address": "0x800c6884"
   },
   "src/n64/libultra/drafts/audio/audioframe.c": {
     "functions": {
