@@ -28,7 +28,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                           | `0x80053978` | 100.00%             | 3308           | 3308           | Yes         |
 | [AcquireProceduralTextureStyle](src/n64/drafts/heatstyle.c)                      | `0x800b2324` | 100.00%             | 484            | 484            | Yes         |
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                 | `0x800ff98c` | 100.00%             | 2812           | 2812           | Yes         |
-| [LoadLevelResources](src/n64/drafts/levelresources.c)                            | `0x8004f954` | 92.51%              | 8272           | 8220           | No          |
+| [LoadLevelResources](src/n64/drafts/levelresources.c)                            | `0x8004f954` | 100.00%             | 8272           | 8272           | Yes         |
 | [RenderModeCategoryPanel](src/n64/drafts/modecategory.c)                         | `0x800de0c0` | 100.00%             | 2928           | 2928           | Yes         |
 | [DrawOffscreenOpponentMarkers](src/n64/drafts/opponentmarkers.c)                 | `0x800be51c` | 100.00%             | 1536           | 1536           | Yes         |
 | [DrawRacerPickupQueue](src/n64/drafts/pickupqueue.c)                             | `0x800ba4f8` | 100.00%             | 1256           | 1256           | Yes         |

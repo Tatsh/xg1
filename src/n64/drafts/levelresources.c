@@ -14,39 +14,43 @@
  */
 void *LoadLevelResources(s32 levelIndex) {
     LevelRomHeaderCandidate header;
-    LevelTextureCandidate *textures;
-    LevelDataRootPrefixCandidate *dataRoot;
-    LevelVertexBatchCandidate *vertexBatches;
-    LevelRuntimeCandidate *level;
-    RaceViewportTrackObjectCandidate *objects;
-    Vtx *vertices;
-    s16(*positionVertices)[3];
-    s16(*textureCoordinates)[2];
-    u8 *textureData;
-    u8 *levelData;
-    Gfx *renderState;
-    Gfx *cursor;
-    u32 romAddress;
-    u32 objectHeadersRomAddress;
-    s32 index;
-    u8 vertexIndex;
     LevelObjectRomHeaderCandidate objectHeader;
-    RaceViewportTrackObjectCandidate *object;
-    Gfx *displayLists;
     s16 xBounds[2];
     s16 yBounds[2];
     s16 zBounds[2];
+    s32 index;
+    LevelVertexBatchCandidate *vertexBatches;
+    Vtx *vertices;
+    RaceViewportTrackObjectCandidate *object;
+    u32 objectHeadersRomAddress;
+    Gfx *displayLists;
+    u8 *textureData;
+    u8 *levelData;
+    LevelRuntimeCandidate *level;
+    s16(*textureCoordinates)[2];
+    s16(*positionVertices)[3];
+    s32 primitiveCombiner;
+    LevelTextureCandidate *textures;
+    LevelDataRootPrefixCandidate *dataRoot;
+    RaceViewportTrackObjectCandidate *objects;
+    Gfx *renderState;
+    Gfx *cursor;
+    Gfx *stateCursor;
+    u32 romAddress;
+    s32 corner;
     s32 command;
-    u8 count;
-    u8 textureIndex;
-    s32 highByte;
-    s32 coordinateIndex;
+    u8 operand;
+    s32 vertexHighByte;
+    s32 triangleHighByte;
+    s32 firstHighByte;
+    s32 secondHighByte;
+    s32 positionHighByte;
+    u8 coordinateIndex;
     s16 triangleA;
     s16 triangleB;
-    s32 red;
-    s32 green;
-    s32 blue;
-    s32 primitiveCombiner;
+    u8 red;
+    u8 green;
+    u8 blue;
     u16 *cachedPalette;
 
     g_pSharedLevelResource = LoadLzhufResourceIntoHeap(g_dwSharedLevelResourceRomAddress);
@@ -57,11 +61,12 @@ void *LoadLevelResources(s32 levelIndex) {
     }
     romAddress = g_adLevelResourceRomAddresses[levelIndex];
     GetWorkHeapCursor();
-    renderState = GetWorkHeapCursor();
+    stateCursor = GetWorkHeapCursor();
+    renderState = stateCursor;
     g_pLevelInitialTextureState = renderState;
-    cursor = renderState;
-    gDPSetTextureImage(cursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, g_abLevelDefaultTexturePixels);
-    gDPSetTile(cursor++,
+    gDPSetTextureImage(
+        stateCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, g_abLevelDefaultTexturePixels);
+    gDPSetTile(stateCursor++,
                G_IM_FMT_RGBA,
                G_IM_SIZ_16b,
                0,
@@ -74,15 +79,15 @@ void *LoadLevelResources(s32 levelIndex) {
                G_TX_WRAP,
                LEVEL_DEFAULT_TEXTURE_MASK,
                0);
-    gDPLoadSync(cursor++);
-    gDPLoadBlock(cursor++,
+    gDPLoadSync(stateCursor++);
+    gDPLoadBlock(stateCursor++,
                  G_TX_LOADTILE,
                  0,
                  0,
                  LEVEL_DEFAULT_TEXTURE_WIDTH * LEVEL_DEFAULT_TEXTURE_HEIGHT / 4 - 1,
                  CALC_DXT_4b(LEVEL_DEFAULT_TEXTURE_WIDTH));
-    gDPPipeSync(cursor++);
-    gDPSetTile(cursor++,
+    gDPPipeSync(stateCursor++);
+    gDPSetTile(stateCursor++,
                G_IM_FMT_RGBA,
                G_IM_SIZ_4b,
                TXL2WORDS_4b(LEVEL_DEFAULT_TEXTURE_WIDTH),
@@ -95,22 +100,23 @@ void *LoadLevelResources(s32 levelIndex) {
                G_TX_WRAP,
                LEVEL_DEFAULT_TEXTURE_MASK,
                0);
-    gDPSetTileSize(cursor++,
+    gDPSetTileSize(stateCursor++,
                    LEVEL_DEFAULT_TEXTURE_TILE,
                    0,
                    0,
                    (LEVEL_DEFAULT_TEXTURE_WIDTH - 1) << G_TEXTURE_IMAGE_FRAC,
                    (LEVEL_DEFAULT_TEXTURE_HEIGHT - 1) << G_TEXTURE_IMAGE_FRAC);
-    gDPLoadTLUT_pal16(cursor++, LEVEL_DEFAULT_PALETTE, g_awLevelDefaultPalette);
-    gDPSetCombineMode(cursor++, LEVEL_CC_DUAL_TEXTURE, LEVEL_CC_SHADE);
-    g_pViewportFirstTextureTileCommand = cursor;
-    gDPSetTileSize(cursor++, G_TX_RENDERTILE, 0, 0, 0, 0);
-    gDPSetTileSize(cursor++, LEVEL_DEFAULT_TEXTURE_TILE, 0, 0, 0, 0);
-    gSPEndDisplayList(cursor++);
-    g_pViewportSecondTextureTileCommand = cursor;
-    gDPSetTileSize(cursor++, G_TX_RENDERTILE, 0, 0, 0, 0);
-    gSPEndDisplayList(cursor++);
-    AllocateMainResourceArena(((u8 *)cursor - (u8 *)renderState) * LEVEL_RENDER_STATE_BUFFER_COUNT);
+    gDPLoadTLUT_pal16(stateCursor++, LEVEL_DEFAULT_PALETTE, g_awLevelDefaultPalette);
+    gDPSetCombineMode(stateCursor++, LEVEL_CC_DUAL_TEXTURE, LEVEL_CC_SHADE);
+    g_pViewportFirstTextureTileCommand = stateCursor;
+    gDPSetTileSize(stateCursor++, G_TX_RENDERTILE, 0, 0, 0, 0);
+    gDPSetTileSize(stateCursor++, LEVEL_DEFAULT_TEXTURE_TILE, 0, 0, 0, 0);
+    gSPEndDisplayList(stateCursor++);
+    g_pViewportSecondTextureTileCommand = stateCursor;
+    gDPSetTileSize(stateCursor++, G_TX_RENDERTILE, 0, 0, 0, 0);
+    gSPEndDisplayList(stateCursor++);
+    AllocateMainResourceArena(((u8 *)stateCursor - (u8 *)renderState) *
+                              LEVEL_RENDER_STATE_BUFFER_COUNT);
 
     ReadUnalignedRomDmaBlocking(romAddress, &header, sizeof(header));
     textures = AllocateMainResourceArena(header.textureCount * sizeof(LevelTextureCandidate));
@@ -121,8 +127,9 @@ void *LoadLevelResources(s32 levelIndex) {
     DecompressLzhufRomStream(
         romAddress + header.textureDataOffset, textureData, header.textureDataSize);
     for (index = 0; index < header.textureCount; ++index) {
-        textures[index].pixels = textureData + (unsigned long)textures[index].pixels;
-        textures[index].palette = (u16 *)(textureData + (unsigned long)textures[index].palette);
+        textures[index].pixels += (unsigned long)textureData;
+        textures[index].palette =
+            (u16 *)((unsigned long)textures[index].palette + (unsigned long)textureData);
     }
     levelData = AllocateMainResourceArena(header.levelDataSize);
     DecompressLzhufRomStream(romAddress + header.levelDataOffset, levelData, header.levelDataSize);
@@ -132,10 +139,10 @@ void *LoadLevelResources(s32 levelIndex) {
         AllocateMainResourceArena(header.textureCoordinateCount * sizeof(*textureCoordinates));
     DecompressLzhufRomStream(romAddress + header.textureCoordinatesOffset,
                              textureCoordinates,
-                             header.textureCoordinateCount * sizeof(*textureCoordinates));
+                             header.textureCoordinateCount);
     vertexBatches = AllocateMainResourceArena(header.vertexBatchCount * sizeof(*vertexBatches));
     vertices = AllocateMainResourceArena(
-        (header.vertexCount + header.objectCount * LEVEL_BOUNDING_BOX_VERTEX_COUNT) * sizeof(Vtx));
+        (header.objectCount * LEVEL_BOUNDING_BOX_VERTEX_COUNT + header.vertexCount) * sizeof(Vtx));
     positionVertices =
         AllocateMainResourceArena(header.positionVertexCount * sizeof(*positionVertices));
     objects = AllocateMainResourceArena(header.objectCount * sizeof(*objects));
@@ -152,7 +159,6 @@ void *LoadLevelResources(s32 levelIndex) {
     cursor = displayLists;
     object = objects;
     for (index = 0; index < header.objectCount; ++index) {
-        cachedPalette = 0;
         DrainResourceStreamTransfers();
         ReadUnalignedRomDmaBlocking(objectHeadersRomAddress, &objectHeader, sizeof(objectHeader));
         objectHeadersRomAddress += sizeof(objectHeader);
@@ -166,6 +172,7 @@ void *LoadLevelResources(s32 levelIndex) {
         object->maximum[1] = objectHeader.maximum[1];
         object->maximum[2] = objectHeader.maximum[2];
         object->displayList = cursor;
+        cachedPalette = 0;
         xBounds[0] = objectHeader.minimum[0] - objectHeader.origin[0];
         xBounds[1] = objectHeader.maximum[0] - objectHeader.origin[0];
         yBounds[0] = objectHeader.minimum[1] - objectHeader.origin[1];
@@ -174,10 +181,10 @@ void *LoadLevelResources(s32 levelIndex) {
         zBounds[1] = objectHeader.maximum[2] - objectHeader.origin[2];
         gSPVertex(cursor++, vertices, LEVEL_BOUNDING_BOX_VERTEX_COUNT, 0);
         gSPCullDisplayList(cursor++, 0, LEVEL_BOUNDING_BOX_VERTEX_COUNT);
-        for (index = 0; index < LEVEL_BOUNDING_BOX_VERTEX_COUNT; ++index) {
-            vertices->v.ob[0] = xBounds[index & 1];
-            vertices->v.ob[1] = yBounds[(index >> 1) & 1];
-            vertices->v.ob[2] = zBounds[(index >> 2) & 1];
+        for (corner = 0; corner < LEVEL_BOUNDING_BOX_VERTEX_COUNT; ++corner) {
+            vertices->v.ob[0] = xBounds[corner & 1];
+            vertices->v.ob[1] = yBounds[(corner >> 1) & 1];
+            vertices->v.ob[2] = zBounds[(corner >> 2) & 1];
             vertices->v.flag = 0;
             vertices->v.tc[0] = 0;
             vertices->v.tc[1] = 0;
@@ -190,24 +197,27 @@ void *LoadLevelResources(s32 levelIndex) {
         while ((command = (u8)DecodeNextLzhufByte()) != LEVEL_COMMAND_END_OBJECT) {
             switch (command) {
             case LEVEL_COMMAND_VERTICES:
-                count = (u8)DecodeNextLzhufByte();
-                gSPVertex(cursor++, vertices, count, 0);
+                operand = DecodeNextLzhufByte();
+                gSPVertex(cursor++, vertices, operand, 0);
                 vertexBatches->vertexAddressAndFlags =
                     (u32)(unsigned long)vertices & ~LEVEL_POSITION_BATCH_FLAG;
                 vertexBatches->origin[0] = object->origin[0];
                 vertexBatches->origin[1] = object->origin[1];
                 vertexBatches->origin[2] = object->origin[2];
                 ++vertexBatches;
-                while (count != 0) {
-                    --count;
-                    highByte = (u8)DecodeNextLzhufByte() << 8;
-                    vertices->v.ob[0] = highByte | (u8)DecodeNextLzhufByte();
-                    highByte = (u8)DecodeNextLzhufByte() << 8;
-                    vertices->v.ob[1] = highByte | (u8)DecodeNextLzhufByte();
-                    highByte = (u8)DecodeNextLzhufByte() << 8;
-                    vertices->v.ob[2] = highByte | (u8)DecodeNextLzhufByte();
+                while (operand != 0) {
+                    --operand;
+                    vertexHighByte = (u8)DecodeNextLzhufByte();
+                    vertexHighByte <<= 8;
+                    vertices->v.ob[0] = vertexHighByte | (u8)DecodeNextLzhufByte();
+                    vertexHighByte = (u8)DecodeNextLzhufByte();
+                    vertexHighByte <<= 8;
+                    vertices->v.ob[1] = vertexHighByte | (u8)DecodeNextLzhufByte();
+                    vertexHighByte = (u8)DecodeNextLzhufByte();
+                    vertexHighByte <<= 8;
+                    vertices->v.ob[2] = vertexHighByte | (u8)DecodeNextLzhufByte();
                     vertices->v.flag = 0;
-                    coordinateIndex = (u8)DecodeNextLzhufByte();
+                    coordinateIndex = DecodeNextLzhufByte();
                     vertices->v.tc[0] = textureCoordinates[coordinateIndex][0];
                     vertices->v.tc[1] = textureCoordinates[coordinateIndex][1];
                     vertices->v.cn[0] = DecodeNextLzhufByte();
@@ -218,47 +228,47 @@ void *LoadLevelResources(s32 levelIndex) {
                 }
                 break;
             case LEVEL_COMMAND_TEXTURE:
-                textureIndex = (u8)DecodeNextLzhufByte();
-                if (cachedPalette != textures[textureIndex].palette) {
-                    cachedPalette = textures[textureIndex].palette;
-                    if (textures[textureIndex].texelSize == G_IM_SIZ_8b) {
+                operand = DecodeNextLzhufByte();
+                if (cachedPalette != textures[operand].palette) {
+                    cachedPalette = textures[operand].palette;
+                    if (textures[operand].texelSize == G_IM_SIZ_8b) {
                         gDPLoadTLUT_pal256(cursor++, cachedPalette);
                     } else {
                         gDPLoadTLUT_pal16(cursor++, 0, cachedPalette);
                     }
                 }
-                if (textures[textureIndex].texelSize == G_IM_SIZ_8b) {
-                    if (textures[textureIndex].width * textures[textureIndex].height <=
+                if (textures[operand].texelSize == G_IM_SIZ_8b) {
+                    if (textures[operand].width * textures[operand].height <=
                         LEVEL_TEXTURE_TMEM_BYTES) {
                         gDPLoadTextureBlock(
                             cursor++,
-                            textures[textureIndex].pixels,
+                            textures[operand].pixels,
                             G_IM_FMT_RGBA,
                             G_IM_SIZ_8b,
-                            textures[textureIndex].width,
-                            textures[textureIndex].height,
+                            textures[operand].width,
+                            textures[operand].height,
                             0,
                             G_TX_WRAP,
                             G_TX_WRAP,
-                            GetTextureDimensionPowerOfTwoExponent(textures[textureIndex].width),
-                            GetTextureDimensionPowerOfTwoExponent(textures[textureIndex].height),
+                            GetTextureDimensionPowerOfTwoExponent(textures[operand].width),
+                            GetTextureDimensionPowerOfTwoExponent(textures[operand].height),
                             0,
                             0);
                     }
                 } else {
-                    if (textures[textureIndex].width * textures[textureIndex].height <=
+                    if (textures[operand].width * textures[operand].height <=
                         LEVEL_TEXTURE_TMEM_BYTES * 2) {
                         gDPLoadTextureBlock_4b(
                             cursor++,
-                            textures[textureIndex].pixels,
+                            textures[operand].pixels,
                             G_IM_FMT_RGBA,
-                            textures[textureIndex].width,
-                            textures[textureIndex].height,
+                            textures[operand].width,
+                            textures[operand].height,
                             0,
                             G_TX_WRAP,
                             G_TX_WRAP,
-                            GetTextureDimensionPowerOfTwoExponent(textures[textureIndex].width),
-                            GetTextureDimensionPowerOfTwoExponent(textures[textureIndex].height),
+                            GetTextureDimensionPowerOfTwoExponent(textures[operand].width),
+                            GetTextureDimensionPowerOfTwoExponent(textures[operand].height),
                             0,
                             0);
                     }
@@ -266,13 +276,14 @@ void *LoadLevelResources(s32 levelIndex) {
                 break;
             case LEVEL_COMMAND_PRIMITIVE_COLOR:
                 red = DecodeNextLzhufByte();
-                green = (u8)DecodeNextLzhufByte();
-                blue = (u8)DecodeNextLzhufByte();
+                green = DecodeNextLzhufByte();
+                blue = DecodeNextLzhufByte();
                 gDPSetPrimColor(cursor++, 0, 0, red, green, blue, LEVEL_PRIMITIVE_ALPHA);
                 break;
             case LEVEL_COMMAND_TRIANGLE:
-                highByte = (u8)DecodeNextLzhufByte() << 8;
-                triangleA = highByte | (u8)DecodeNextLzhufByte();
+                triangleHighByte = (u8)DecodeNextLzhufByte();
+                triangleHighByte <<= 8;
+                triangleA = triangleHighByte | (u8)DecodeNextLzhufByte();
                 gSP1Triangle(
                     cursor++,
                     (triangleA >> LEVEL_TRIANGLE_FIRST_VERTEX_SHIFT) & LEVEL_TRIANGLE_VERTEX_MASK,
@@ -281,10 +292,12 @@ void *LoadLevelResources(s32 levelIndex) {
                     0);
                 break;
             case LEVEL_COMMAND_TRIANGLE_PAIR:
-                highByte = (u8)DecodeNextLzhufByte() << 8;
-                triangleA = highByte | (u8)DecodeNextLzhufByte();
-                highByte = (u8)DecodeNextLzhufByte() << 8;
-                triangleB = highByte | (u8)DecodeNextLzhufByte();
+                firstHighByte = (u8)DecodeNextLzhufByte();
+                firstHighByte <<= 8;
+                triangleA = firstHighByte | (u8)DecodeNextLzhufByte();
+                secondHighByte = (u8)DecodeNextLzhufByte();
+                secondHighByte <<= 8;
+                triangleB = secondHighByte | (u8)DecodeNextLzhufByte();
                 gSP2Triangles(
                     cursor++,
                     (triangleA >> LEVEL_TRIANGLE_FIRST_VERTEX_SHIFT) & LEVEL_TRIANGLE_VERTEX_MASK,
@@ -307,29 +320,32 @@ void *LoadLevelResources(s32 levelIndex) {
                 primitiveCombiner = 1;
                 break;
             case LEVEL_COMMAND_POSITION_VERTICES:
-                count = (u8)DecodeNextLzhufByte();
+                operand = DecodeNextLzhufByte();
                 vertexBatches->vertexAddressAndFlags =
                     (u32)(unsigned long)positionVertices | LEVEL_POSITION_BATCH_FLAG;
                 vertexBatches->origin[0] = object->origin[0];
                 vertexBatches->origin[1] = object->origin[1];
                 vertexBatches->origin[2] = object->origin[2];
                 ++vertexBatches;
-                while (count != 0) {
-                    --count;
-                    highByte = (u8)DecodeNextLzhufByte() << 8;
-                    (*positionVertices)[0] = highByte | (u8)DecodeNextLzhufByte();
-                    highByte = (u8)DecodeNextLzhufByte() << 8;
-                    (*positionVertices)[1] = highByte | (u8)DecodeNextLzhufByte();
-                    highByte = (u8)DecodeNextLzhufByte() << 8;
-                    (*positionVertices)[2] = highByte | (u8)DecodeNextLzhufByte();
+                while (operand != 0) {
+                    positionHighByte = (u8)DecodeNextLzhufByte();
+                    positionHighByte <<= 8;
+                    (*positionVertices)[0] = positionHighByte | (u8)DecodeNextLzhufByte();
+                    positionHighByte = (u8)DecodeNextLzhufByte();
+                    positionHighByte <<= 8;
+                    (*positionVertices)[1] = positionHighByte | (u8)DecodeNextLzhufByte();
+                    positionHighByte = (u8)DecodeNextLzhufByte();
+                    positionHighByte <<= 8;
+                    (*positionVertices)[2] = positionHighByte | (u8)DecodeNextLzhufByte();
                     ++positionVertices;
+                    --operand;
                 }
                 break;
             case LEVEL_COMMAND_TEXTURE_COORDINATES:
-                vertexIndex = (u8)DecodeNextLzhufByte();
-                coordinateIndex = (u8)DecodeNextLzhufByte();
+                operand = DecodeNextLzhufByte();
+                coordinateIndex = DecodeNextLzhufByte();
                 gSPModifyVertex(cursor++,
-                                vertexIndex,
+                                operand,
                                 G_MWO_POINT_ST,
                                 ((u32)(textureCoordinates[coordinateIndex][0] / 2) << 16) |
                                     (textureCoordinates[coordinateIndex][1] / 2));
@@ -345,61 +361,61 @@ void *LoadLevelResources(s32 levelIndex) {
                 }
                 break;
             case LEVEL_COMMAND_SHARED_TEXTURE:
-                textureIndex = (u8)DecodeNextLzhufByte();
-                if (cachedPalette !=
-                    (u16 *)((u8 *)g_pSharedLevelResource + g_pSharedLevelResource->paletteOffset)) {
-                    cachedPalette = (u16 *)((u8 *)g_pSharedLevelResource +
-                                            g_pSharedLevelResource->paletteOffset);
+                operand = DecodeNextLzhufByte();
+                if (cachedPalette != (u16 *)((u8 *)g_pSharedLevelResource->paletteOffset +
+                                             (unsigned long)g_pSharedLevelResource)) {
+                    cachedPalette = (u16 *)((u8 *)g_pSharedLevelResource->paletteOffset +
+                                            (unsigned long)g_pSharedLevelResource);
                     gDPLoadTLUT_pal256(cursor++, cachedPalette);
                 }
-                if (g_pSharedLevelResource->textures[textureIndex].width *
-                        g_pSharedLevelResource->textures[textureIndex].height <=
+                if ((g_pSharedLevelResource->textures + operand)->width *
+                        (g_pSharedLevelResource->textures + operand)->height <=
                     LEVEL_TEXTURE_TMEM_BYTES) {
                     gDPLoadTextureBlock(
                         cursor++,
-                        (u8 *)g_pSharedLevelResource +
-                            g_pSharedLevelResource->textures[textureIndex].pixelsOffset,
+                        (u8 *)(g_pSharedLevelResource->textures + operand)->pixelsOffset +
+                            (unsigned long)g_pSharedLevelResource,
                         G_IM_FMT_RGBA,
                         G_IM_SIZ_8b,
-                        g_pSharedLevelResource->textures[textureIndex].width,
-                        g_pSharedLevelResource->textures[textureIndex].height,
+                        (g_pSharedLevelResource->textures + operand)->width,
+                        (g_pSharedLevelResource->textures + operand)->height,
                         0,
                         G_TX_WRAP,
                         G_TX_WRAP,
                         GetTextureDimensionPowerOfTwoExponent(
-                            g_pSharedLevelResource->textures[textureIndex].width),
+                            (g_pSharedLevelResource->textures + operand)->width),
                         GetTextureDimensionPowerOfTwoExponent(
-                            g_pSharedLevelResource->textures[textureIndex].height),
+                            (g_pSharedLevelResource->textures + operand)->height),
                         0,
                         0);
                 }
                 break;
             case LEVEL_COMMAND_SECONDARY_TEXTURE:
-                textureIndex = (u8)DecodeNextLzhufByte();
-                if (cachedPalette != (u16 *)((u8 *)g_pLevelSecondaryResource +
-                                             g_pLevelSecondaryResource->paletteOffset)) {
-                    cachedPalette = (u16 *)((u8 *)g_pLevelSecondaryResource +
-                                            g_pLevelSecondaryResource->paletteOffset);
+                operand = DecodeNextLzhufByte();
+                if (cachedPalette != (u16 *)((u8 *)g_pLevelSecondaryResource->paletteOffset +
+                                             (unsigned long)g_pLevelSecondaryResource)) {
+                    cachedPalette = (u16 *)((u8 *)g_pLevelSecondaryResource->paletteOffset +
+                                            (unsigned long)g_pLevelSecondaryResource);
                     gDPLoadTLUT_pal256(cursor++, cachedPalette);
                 }
-                if (g_pLevelSecondaryResource->textures[textureIndex].width *
-                        g_pLevelSecondaryResource->textures[textureIndex].height <=
+                if ((g_pLevelSecondaryResource->textures + operand)->width *
+                        (g_pLevelSecondaryResource->textures + operand)->height <=
                     LEVEL_TEXTURE_TMEM_BYTES) {
                     gDPLoadTextureBlock(
                         cursor++,
-                        (u8 *)g_pLevelSecondaryResource +
-                            g_pLevelSecondaryResource->textures[textureIndex].pixelsOffset,
+                        (u8 *)(g_pLevelSecondaryResource->textures + operand)->pixelsOffset +
+                            (unsigned long)g_pLevelSecondaryResource,
                         G_IM_FMT_RGBA,
                         G_IM_SIZ_8b,
-                        g_pLevelSecondaryResource->textures[textureIndex].width,
-                        g_pLevelSecondaryResource->textures[textureIndex].height,
+                        (g_pLevelSecondaryResource->textures + operand)->width,
+                        (g_pLevelSecondaryResource->textures + operand)->height,
                         0,
                         G_TX_WRAP,
                         G_TX_WRAP,
                         GetTextureDimensionPowerOfTwoExponent(
-                            g_pLevelSecondaryResource->textures[textureIndex].width),
+                            (g_pLevelSecondaryResource->textures + operand)->width),
                         GetTextureDimensionPowerOfTwoExponent(
-                            g_pLevelSecondaryResource->textures[textureIndex].height),
+                            (g_pLevelSecondaryResource->textures + operand)->height),
                         0,
                         0);
                 }
