@@ -132,9 +132,17 @@ command, runs the original SN compiler and assembler, and converts the resulting
 The launcher now uses ASN64 2.72 with compiler build `0001`. Both exact helper matches remain
 unchanged. ASN64 2.72 aligns a double literal after a float on an eight-byte boundary;
 ASN64 2.56 uses four-byte alignment. With the preview's wave expressions as C literals,
-ASN64 2.72 reproduces the first 144 bytes of its original mixed float and double pool.
-Two extra rotation literals and the final float placement remain unfinished. The alignment
-comparison supports the assembler selection but does not establish the original vendor release.
+ASN64 2.72 reproduces its complete mixed float and double pool in the 484-byte read-only section
+of the [vehicle selection unit](../src/n64/drafts/selectionpanel.c). The alignment comparison
+supports the assembler selection but does not establish the original vendor release.
+
+The vehicle selection model preview matches all 8,736 bytes at `0x800e3b48` with build `0001`,
+ASN64 2.72, and `-ffast-math`. Each scan plane is drawn through a `static inline` helper.
+Integration substitutes its constant and frame-address arguments at every use, which reproduces
+the unmerged zero rotation arguments and repeated scratch-matrix addresses. Code outside the
+helper retains symbol addresses and the guPosition zero in registers, as the original does. The
+matrix pointers are initialised in their declarations, and two locals are reused for unrelated
+values. Those choices reproduce the original stack slots and register allocation.
 `UpdateRacerScreenFlashDecay` places its `0.01` double four bytes after `1.0f` at `0x8009ea60`.
 ASN64 2.56 reproduces that 12-byte pool and the routine byte for byte, and ASN64 2.72 places
 the double four bytes later. CMake selects 2.56 for that unit with `ASSEMBLER_RELEASE 2.56`.

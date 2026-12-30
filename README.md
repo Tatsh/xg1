@@ -240,8 +240,8 @@ The DMEM move handler matches all 64 bytes at `0x80076d9c`.
 The loop address handler matches all 36 bytes at `0x80076ddc`.
 The mixer matches all 120 bytes at `0x800777b4`.
 Racer model descriptors and preview scan geometry match all 536 bytes.
-The preview draft generates a mixed float and double pool with a matching 144-byte prefix.
-Remaining pool bytes and routine instructions are unfinished.
+The vehicle selection unit matches all 14,176 instruction bytes, including the 8,736-byte model
+preview, and its complete 484-byte mixed float and double pool.
 
 Routines are investigated from largest to smallest. Inventory entries remain pending until their
 boundaries and code are verified. Reconstructed C must be derived from disassembly only.

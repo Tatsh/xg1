@@ -552,8 +552,34 @@ updateAnimations:
 
 #define MIN(a, b) ((a) <= (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define ABS(value) __builtin_abs(value)
 #define CLAMP(value, minimum, maximum)                                                             \
     (MIN(value, maximum) <= (minimum) ? (minimum) : MIN(value, maximum))
+
+static inline void RenderVehicleSelectionScanPlane(Mtx *translation,
+                                                   Mtx *rotation,
+                                                   f32 depth,
+                                                   f32 roll,
+                                                   f32 pitch,
+                                                   f32 yaw,
+                                                   s32 red,
+                                                   s32 green,
+                                                   s32 blue,
+                                                   s32 alpha,
+                                                   Gfx *displayList) {
+    Mtx *scanMatrix;
+
+    scanMatrix = &g_pMenuGraphicsFrame->matrices[g_pMenuGraphicsFrame->matrixCount++];
+    guTranslate(translation, 0, 0, depth);
+    guRotateRPY((u32 *)rotation, roll, pitch, yaw);
+    guMtxCatL((u32 *)translation, (u32 *)rotation, (u32 *)scanMatrix);
+    gSPMatrix(
+        g_pGraphicsCommandWriteCursor++, scanMatrix, G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
+    gDPPipeSync(g_pGraphicsCommandWriteCursor++);
+    gDPSetPrimColor(g_pGraphicsCommandWriteCursor++, 0, 0, red, green, blue, alpha);
+    gSPDisplayList(g_pGraphicsCommandWriteCursor++, displayList);
+    gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
+}
 
 void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                                         Lights7 *lights,
@@ -580,25 +606,26 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
     Mtx yawMatrix;
     Mtx placement;
     u16 perspectiveNormalization;
-    MenuGraphicsFrame *pool;
-    Mtx *modelTransform;
-    Mtx *viewProjection;
-    Mtx *frontOrigin;
-    Mtx *rearOrigin;
-    Mtx *mirrorTransform;
+    MenuGraphicsFrame *pool = g_pMenuGraphicsFrame;
+    Mtx *modelTransform = &pool->matrices[pool->matrixCount++];
+    Mtx *viewProjection = &pool->matrices[pool->matrixCount++];
+    Mtx *frontOrigin = &pool->matrices[pool->matrixCount++];
+    Mtx *rearOrigin = &pool->matrices[pool->matrixCount++];
+    Mtx *mirrorTransform = &pool->matrices[pool->matrixCount++];
     s32 i;
-    s32 materialRed;
-    s32 materialGreen;
+    s32 shade;
     s32 materialBlue;
+    s32 fogNear;
+    Mtx *scanPlacement;
+    s32 transitionAlpha;
+    s32 firstScanPosition;
+    s32 secondScanPosition;
+    s32 firstTextureAlpha;
+    s32 secondTextureAlpha;
+    u8 *scanTexture;
 
-    pool = g_pMenuGraphicsFrame;
     x = (x * PREVIEW_SCREEN_SCALE + PREVIEW_SCREEN_CENTER_X) * PREVIEW_SCREEN_DIVISOR;
     y = (y * PREVIEW_SCREEN_SCALE + PREVIEW_SCREEN_CENTER_Y) * PREVIEW_SCREEN_DIVISOR;
-    modelTransform = &pool->matrices[pool->matrixCount++];
-    viewProjection = &pool->matrices[pool->matrixCount++];
-    frontOrigin = &pool->matrices[pool->matrixCount++];
-    rearOrigin = &pool->matrices[pool->matrixCount++];
-    mirrorTransform = &pool->matrices[pool->matrixCount++];
     guPerspective((u32 *)&projection,
                   &perspectiveNormalization,
                   PREVIEW_FIELD_OF_VIEW,
@@ -697,12 +724,12 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
         lights->l[i].l.dir[2] = 0;
     }
     gSPSetLights7(g_pGraphicsCommandWriteCursor++, *lights);
-    materialRed = (s32)((f64)sinf((f32)((f32)ticks * PREVIEW_MATERIAL_RED_PHASE_STEP)) *
-                            PREVIEW_MATERIAL_COLOR_RANGE +
-                        PREVIEW_MATERIAL_COLOR_CENTER);
-    materialGreen = (s32)((f64)sinf((f32)((f32)ticks * PREVIEW_MATERIAL_GREEN_PHASE_STEP)) *
-                              PREVIEW_MATERIAL_COLOR_RANGE +
-                          PREVIEW_MATERIAL_COLOR_CENTER);
+    i = (s32)((f64)sinf((f32)((f32)ticks * PREVIEW_MATERIAL_RED_PHASE_STEP)) *
+                  PREVIEW_MATERIAL_COLOR_RANGE +
+              PREVIEW_MATERIAL_COLOR_CENTER);
+    shade = (s32)((f64)sinf((f32)((f32)ticks * PREVIEW_MATERIAL_GREEN_PHASE_STEP)) *
+                      PREVIEW_MATERIAL_COLOR_RANGE +
+                  PREVIEW_MATERIAL_COLOR_CENTER);
     materialBlue = (s32)((f64)sinf((f32)((f32)ticks * PREVIEW_MATERIAL_BLUE_PHASE_STEP)) *
                              PREVIEW_MATERIAL_COLOR_RANGE +
                          PREVIEW_MATERIAL_COLOR_CENTER);
@@ -723,20 +750,16 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                     0,
                     0,
                     opacity / PREVIEW_REFLECTION_OPACITY_DIVISOR);
-    gDPSetEnvColor(g_pGraphicsCommandWriteCursor++,
-                   materialRed,
-                   materialGreen,
-                   materialBlue,
-                   PREVIEW_ENVIRONMENT_ALPHA);
+    gDPSetEnvColor(
+        g_pGraphicsCommandWriteCursor++, i, shade, materialBlue, PREVIEW_ENVIRONMENT_ALPHA);
     gSPClearGeometryMode(g_pGraphicsCommandWriteCursor++, G_CULL_BACK);
     gSPSetGeometryMode(g_pGraphicsCommandWriteCursor++, G_CULL_FRONT);
     gDPSetColorDither(g_pGraphicsCommandWriteCursor++, G_CD_NOISE);
     gDPSetAlphaDither(g_pGraphicsCommandWriteCursor++, G_AD_NOISE);
     gDPSetDepthSource(g_pGraphicsCommandWriteCursor++, G_ZS_PRIM);
     gDPSetPrimDepth(g_pGraphicsCommandWriteCursor++, PREVIEW_REFLECTION_DEPTH, 0);
-    gSPFogPosition(g_pGraphicsCommandWriteCursor++,
-                   PREVIEW_FOG_NEAR - opacity / PREVIEW_FOG_OPACITY_DIVISOR,
-                   PREVIEW_FOG_FAR);
+    fogNear = PREVIEW_FOG_NEAR - opacity / PREVIEW_FOG_OPACITY_DIVISOR;
+    gSPFogPosition(g_pGraphicsCommandWriteCursor++, fogNear, PREVIEW_FOG_FAR);
     gDPSetFogColor(g_pGraphicsCommandWriteCursor++, 0, 0, 0, PREVIEW_WHITE_LIGHT_COLOR);
     guLookAtReflect(&reflection,
                     &g_adViewportReflections[0][0],
@@ -883,22 +906,9 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
     gSPClearGeometryMode(g_pGraphicsCommandWriteCursor++, G_LIGHTING | G_FOG | G_CULL_BACK);
     if (scanMode != PREVIEW_SCAN_NONE) {
         Mtx scanRotation;
-        Mtx *scanMatrix;
-        Mtx *scanPlacement;
-        MenuGraphicsFrame *scanPool;
-        f32 scanRoll;
-        s32 scanAlpha;
-        s32 scanColor;
-        s32 transitionAlpha;
-        s32 firstTransitionAlpha;
-        s32 firstScanPosition;
-        s32 secondScanPosition;
-        s32 firstTextureAlpha;
-        s32 secondTextureAlpha;
-        u8 *scanTexture;
+        Mtx scanTranslation;
 
-        scanPool = g_pMenuGraphicsFrame;
-        scanPlacement = &scanPool->matrices[scanPool->matrixCount++];
+        scanPlacement = &g_pMenuGraphicsFrame->matrices[g_pMenuGraphicsFrame->matrixCount++];
         guPosition((u32 *)scanPlacement, 0, 0, 0, scale, x, y, z);
         gSPMatrix(g_pGraphicsCommandWriteCursor++,
                   scanPlacement,
@@ -914,13 +924,13 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                       MAX(top + PREVIEW_SCAN_INSET, 0),
                       MIN(right - 1, PREVIEW_SCREEN_WIDTH),
                       MIN(bottom - 1, PREVIEW_SCREEN_HEIGHT));
-        scanAlpha = CLAMP((f32)((PREVIEW_WHITE_LIGHT_COLOR - opacity) / PREVIEW_SCAN_FADE_DIVISOR +
-                                PREVIEW_SCAN_MINIMUM_ALPHA) /
-                              scale,
-                          0,
-                          PREVIEW_SCAN_ALPHA_MAXIMUM);
-        scanColor = (PREVIEW_WHITE_LIGHT_COLOR - opacity) * PREVIEW_SCAN_COLOR_SCALE /
-                    PREVIEW_SCAN_COLOR_DIVISOR;
+        i = CLAMP((f32)((PREVIEW_WHITE_LIGHT_COLOR - opacity) / PREVIEW_SCAN_FADE_DIVISOR +
+                        PREVIEW_SCAN_MINIMUM_ALPHA) /
+                      scale,
+                  0,
+                  PREVIEW_SCAN_ALPHA_MAXIMUM);
+        shade = (PREVIEW_WHITE_LIGHT_COLOR - opacity) * PREVIEW_SCAN_COLOR_SCALE /
+                PREVIEW_SCAN_COLOR_DIVISOR;
         transitionAlpha =
             CLAMP(PREVIEW_SCAN_TRANSITION_ALPHA_SCALE / scale, 0, PREVIEW_SCAN_ALPHA_MAXIMUM);
         firstScanPosition = (ticks % PREVIEW_SCAN_FIRST_PERIOD) * PREVIEW_SCAN_TRAVEL_STEP -
@@ -929,166 +939,111 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                              PREVIEW_SCAN_SECOND_OFFSET;
         switch ((u32)scanMode) {
         case PREVIEW_SCAN_REPEATING:
-            firstTransitionAlpha = transitionAlpha * 2 / 3;
-            scanMatrix = &g_pMenuGraphicsFrame->matrices[g_pMenuGraphicsFrame->matrixCount++];
-            guTranslate(&reflection,
-                        0,
-                        0,
-                        (ticks % PREVIEW_SCAN_THIRD_PERIOD) * PREVIEW_SCAN_THIRD_STEP -
-                            PREVIEW_SCAN_THIRD_OFFSET);
-            guRotateRPY((u32 *)&scanRotation, 0, 0, 0);
-            guMtxCatL((u32 *)&reflection, (u32 *)&scanRotation, (u32 *)scanMatrix);
-            gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                      scanMatrix,
-                      G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
-            gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-            gDPSetPrimColor(g_pGraphicsCommandWriteCursor++,
-                            0,
-                            0,
-                            PREVIEW_SCAN_REPEAT_RED,
-                            PREVIEW_SCAN_REPEAT_GREEN,
-                            PREVIEW_WHITE_LIGHT_COLOR,
-                            firstTransitionAlpha);
-            gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewScanPlanes);
-            gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
-            scanPool = g_pMenuGraphicsFrame;
-            scanMatrix = &scanPool->matrices[scanPool->matrixCount++];
-            guTranslate(&reflection, 0, 0, firstScanPosition);
-            guRotateRPY((u32 *)&scanRotation, -PREVIEW_SCAN_QUARTER_TURN, 0, 0);
-            guMtxCatL((u32 *)&reflection, (u32 *)&scanRotation, (u32 *)scanMatrix);
-            gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                      scanMatrix,
-                      G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
-            gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-            gDPSetPrimColor(g_pGraphicsCommandWriteCursor++,
-                            0,
-                            0,
-                            PREVIEW_SCAN_REPEAT_LIGHT,
-                            PREVIEW_WHITE_LIGHT_COLOR,
-                            PREVIEW_SCAN_REPEAT_LIGHT,
-                            transitionAlpha);
-            gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewScanPlanes);
-            gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
-            scanPool = g_pMenuGraphicsFrame;
-            scanMatrix = &scanPool->matrices[scanPool->matrixCount++];
-            guTranslate(&reflection, 0, 0, secondScanPosition);
-            guRotateRPY((u32 *)&scanRotation, 0, PREVIEW_SCAN_QUARTER_TURN, 0);
-            guMtxCatL((u32 *)&reflection, (u32 *)&scanRotation, (u32 *)scanMatrix);
-            gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                      scanMatrix,
-                      G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
-            gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-            gDPSetPrimColor(g_pGraphicsCommandWriteCursor++,
-                            0,
-                            0,
-                            PREVIEW_WHITE_LIGHT_COLOR,
-                            PREVIEW_WHITE_LIGHT_COLOR,
-                            PREVIEW_SCAN_REPEAT_LIGHT,
-                            transitionAlpha);
-            gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewScanPlanes);
-            gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
+            RenderVehicleSelectionScanPlane(&scanTranslation,
+                                            &scanRotation,
+                                            (ticks % PREVIEW_SCAN_THIRD_PERIOD) *
+                                                    PREVIEW_SCAN_THIRD_STEP -
+                                                PREVIEW_SCAN_THIRD_OFFSET,
+                                            0,
+                                            0,
+                                            0,
+                                            PREVIEW_SCAN_REPEAT_RED,
+                                            PREVIEW_SCAN_REPEAT_GREEN,
+                                            PREVIEW_WHITE_LIGHT_COLOR,
+                                            transitionAlpha * 2 / 3,
+                                            g_adVehiclePreviewScanPlanes);
+            RenderVehicleSelectionScanPlane(&scanTranslation,
+                                            &scanRotation,
+                                            firstScanPosition,
+                                            -PREVIEW_SCAN_QUARTER_TURN,
+                                            0,
+                                            0,
+                                            PREVIEW_SCAN_REPEAT_LIGHT,
+                                            PREVIEW_WHITE_LIGHT_COLOR,
+                                            PREVIEW_SCAN_REPEAT_LIGHT,
+                                            transitionAlpha,
+                                            g_adVehiclePreviewScanPlanes);
+            RenderVehicleSelectionScanPlane(&scanTranslation,
+                                            &scanRotation,
+                                            secondScanPosition,
+                                            0,
+                                            PREVIEW_SCAN_QUARTER_TURN,
+                                            0,
+                                            PREVIEW_WHITE_LIGHT_COLOR,
+                                            PREVIEW_WHITE_LIGHT_COLOR,
+                                            PREVIEW_SCAN_REPEAT_LIGHT,
+                                            transitionAlpha,
+                                            g_adVehiclePreviewScanPlanes);
             break;
         case PREVIEW_SCAN_NEGATIVE_ROTATION:
-            scanPool = g_pMenuGraphicsFrame;
-            scanMatrix = &scanPool->matrices[scanPool->matrixCount++];
-            guTranslate(&reflection, 0, 0, -opacity / 3);
-            guRotateRPY((u32 *)&scanRotation, 0, 0, 0);
-            guMtxCatL((u32 *)&reflection, (u32 *)&scanRotation, (u32 *)scanMatrix);
-            gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                      scanMatrix,
-                      G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
-            gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-            gDPSetPrimColor(g_pGraphicsCommandWriteCursor++,
-                            0,
-                            0,
-                            scanColor,
-                            scanColor,
-                            PREVIEW_WHITE_LIGHT_COLOR,
-                            scanAlpha);
-            gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewScanPlanes);
-            gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
-            scanAlpha /= 2;
-            scanPool = g_pMenuGraphicsFrame;
-            scanMatrix = &scanPool->matrices[scanPool->matrixCount++];
-            guTranslate(&reflection, 0, 0, opacity / 2);
-            guRotateRPY((u32 *)&scanRotation, 0, -PREVIEW_SCAN_QUARTER_TURN, 0);
-            guMtxCatL((u32 *)&reflection, (u32 *)&scanRotation, (u32 *)scanMatrix);
-            gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                      scanMatrix,
-                      G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
-            gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-            gDPSetPrimColor(g_pGraphicsCommandWriteCursor++,
-                            0,
-                            0,
-                            scanColor,
-                            PREVIEW_WHITE_LIGHT_COLOR,
-                            scanColor,
-                            scanAlpha);
-            gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewScanPlanes);
-            gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
-            guTranslate(&reflection, 0, 0, opacity / 2);
-            scanPool = g_pMenuGraphicsFrame;
-            scanMatrix = &scanPool->matrices[scanPool->matrixCount++];
-            scanRoll = -PREVIEW_SCAN_QUARTER_TURN;
-            goto drawLastTransitionScan;
+            RenderVehicleSelectionScanPlane(&scanTranslation,
+                                            &scanRotation,
+                                            -opacity / 3,
+                                            0,
+                                            0,
+                                            0,
+                                            shade,
+                                            shade,
+                                            PREVIEW_WHITE_LIGHT_COLOR,
+                                            i,
+                                            g_adVehiclePreviewScanPlanes);
+            RenderVehicleSelectionScanPlane(&scanTranslation,
+                                            &scanRotation,
+                                            opacity / 2,
+                                            0,
+                                            -PREVIEW_SCAN_QUARTER_TURN,
+                                            0,
+                                            shade,
+                                            PREVIEW_WHITE_LIGHT_COLOR,
+                                            shade,
+                                            i / 2,
+                                            g_adVehiclePreviewScanPlanes);
+            RenderVehicleSelectionScanPlane(&scanTranslation,
+                                            &scanRotation,
+                                            opacity / 2,
+                                            -PREVIEW_SCAN_QUARTER_TURN,
+                                            0,
+                                            0,
+                                            PREVIEW_WHITE_LIGHT_COLOR,
+                                            PREVIEW_WHITE_LIGHT_COLOR,
+                                            shade,
+                                            i / 2,
+                                            g_adVehiclePreviewScanPlanes);
+            break;
         case PREVIEW_SCAN_POSITIVE_ROTATION:
-            scanPool = g_pMenuGraphicsFrame;
-            scanMatrix = &scanPool->matrices[scanPool->matrixCount++];
-            guTranslate(&reflection, 0, 0, -opacity / 3);
-            guRotateRPY((u32 *)&scanRotation, 0, 0, 0);
-            guMtxCatL((u32 *)&reflection, (u32 *)&scanRotation, (u32 *)scanMatrix);
-            gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                      scanMatrix,
-                      G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
-            gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-            gDPSetPrimColor(g_pGraphicsCommandWriteCursor++,
-                            0,
-                            0,
-                            scanColor,
-                            scanColor,
-                            PREVIEW_WHITE_LIGHT_COLOR,
-                            scanAlpha);
-            gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewScanPlanes);
-            gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
-            scanAlpha /= 2;
-            scanPool = g_pMenuGraphicsFrame;
-            scanMatrix = &scanPool->matrices[scanPool->matrixCount++];
-            guTranslate(&reflection, 0, 0, opacity / 2);
-            guRotateRPY((u32 *)&scanRotation, 0, PREVIEW_SCAN_QUARTER_TURN, 0);
-            guMtxCatL((u32 *)&reflection, (u32 *)&scanRotation, (u32 *)scanMatrix);
-            gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                      scanMatrix,
-                      G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
-            gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-            gDPSetPrimColor(g_pGraphicsCommandWriteCursor++,
-                            0,
-                            0,
-                            scanColor,
-                            PREVIEW_WHITE_LIGHT_COLOR,
-                            scanColor,
-                            scanAlpha);
-            gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewScanPlanes);
-            gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
-            scanPool = g_pMenuGraphicsFrame;
-            scanMatrix = &scanPool->matrices[scanPool->matrixCount++];
-            guTranslate(&reflection, 0, 0, opacity / 2);
-            scanRoll = PREVIEW_SCAN_QUARTER_TURN;
-        drawLastTransitionScan:
-            guRotateRPY((u32 *)&scanRotation, scanRoll, 0, 0);
-            guMtxCatL((u32 *)&reflection, (u32 *)&scanRotation, (u32 *)scanMatrix);
-            gSPMatrix(g_pGraphicsCommandWriteCursor++,
-                      scanMatrix,
-                      G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
-            gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-            gDPSetPrimColor(g_pGraphicsCommandWriteCursor++,
-                            0,
-                            0,
-                            PREVIEW_WHITE_LIGHT_COLOR,
-                            PREVIEW_WHITE_LIGHT_COLOR,
-                            scanColor,
-                            scanAlpha);
-            gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewScanPlanes);
-            gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
+            RenderVehicleSelectionScanPlane(&scanTranslation,
+                                            &scanRotation,
+                                            -opacity / 3,
+                                            0,
+                                            0,
+                                            0,
+                                            shade,
+                                            shade,
+                                            PREVIEW_WHITE_LIGHT_COLOR,
+                                            i,
+                                            g_adVehiclePreviewScanPlanes);
+            RenderVehicleSelectionScanPlane(&scanTranslation,
+                                            &scanRotation,
+                                            opacity / 2,
+                                            0,
+                                            PREVIEW_SCAN_QUARTER_TURN,
+                                            0,
+                                            shade,
+                                            PREVIEW_WHITE_LIGHT_COLOR,
+                                            shade,
+                                            i / 2,
+                                            g_adVehiclePreviewScanPlanes);
+            RenderVehicleSelectionScanPlane(&scanTranslation,
+                                            &scanRotation,
+                                            opacity / 2,
+                                            PREVIEW_SCAN_QUARTER_TURN,
+                                            0,
+                                            0,
+                                            PREVIEW_WHITE_LIGHT_COLOR,
+                                            PREVIEW_WHITE_LIGHT_COLOR,
+                                            shade,
+                                            i / 2,
+                                            g_adVehiclePreviewScanPlanes);
             break;
         }
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
@@ -1099,18 +1054,6 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                           PREVIEW_CC_SCAN_TEXTURE,
                           PREVIEW_CC_SCAN_TEXTURE_ALPHA);
         scanTexture = GetResourceHandlePointer(g_wVehicleSelectionTextureHandle);
-        firstTextureAlpha = firstScanPosition * PREVIEW_SCAN_TEXTURE_ALPHA_STEP;
-        if (firstTextureAlpha < 0) {
-            firstTextureAlpha = -firstTextureAlpha;
-        }
-        firstTextureAlpha = MAX(PREVIEW_WHITE_LIGHT_COLOR - firstTextureAlpha, 0);
-        secondTextureAlpha = secondScanPosition * PREVIEW_SCAN_TEXTURE_ALPHA_STEP;
-        if (secondTextureAlpha < 0) {
-            secondTextureAlpha = -secondTextureAlpha;
-        }
-        secondTextureAlpha = MAX(PREVIEW_WHITE_LIGHT_COLOR - secondTextureAlpha, 0);
-        firstTextureAlpha = firstTextureAlpha * opacity / PREVIEW_WHITE_LIGHT_COLOR;
-        secondTextureAlpha = secondTextureAlpha * opacity / PREVIEW_WHITE_LIGHT_COLOR;
         gDPSetTextureImage(
             g_pGraphicsCommandWriteCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 1, scanTexture);
         gDPSetTile(g_pGraphicsCommandWriteCursor++,
@@ -1204,40 +1147,36 @@ void RenderVehicleSelectionModelPreview(RacerPhysicsModelCandidate *model,
                        ticks * PREVIEW_SCAN_SCROLL_RATE,
                        0,
                        0);
-        scanPool = g_pMenuGraphicsFrame;
-        scanMatrix = &scanPool->matrices[scanPool->matrixCount++];
-        guTranslate(&reflection, 0, 0, firstScanPosition);
-        guRotateRPY((u32 *)&scanRotation, -PREVIEW_SCAN_QUARTER_TURN, 0, 0);
-        guMtxCatL((u32 *)&reflection, (u32 *)&scanRotation, (u32 *)scanMatrix);
-        gSPMatrix(
-            g_pGraphicsCommandWriteCursor++, scanMatrix, G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
-        gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-        gDPSetPrimColor(g_pGraphicsCommandWriteCursor++,
-                        0,
-                        0,
-                        0,
-                        PREVIEW_WHITE_LIGHT_COLOR,
-                        0,
-                        firstTextureAlpha);
-        gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewTexturedScanPlane);
-        gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
-        scanPool = g_pMenuGraphicsFrame;
-        scanMatrix = &scanPool->matrices[scanPool->matrixCount++];
-        guTranslate(&reflection, 0, 0, secondScanPosition);
-        guRotateRPY((u32 *)&scanRotation, 0, PREVIEW_SCAN_QUARTER_TURN, 0);
-        guMtxCatL((u32 *)&reflection, (u32 *)&scanRotation, (u32 *)scanMatrix);
-        gSPMatrix(
-            g_pGraphicsCommandWriteCursor++, scanMatrix, G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
-        gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-        gDPSetPrimColor(g_pGraphicsCommandWriteCursor++,
-                        0,
-                        0,
-                        0,
-                        PREVIEW_WHITE_LIGHT_COLOR,
-                        0,
-                        secondTextureAlpha);
-        gSPDisplayList(g_pGraphicsCommandWriteCursor++, g_adVehiclePreviewTexturedScanPlane);
-        gSPPopMatrix(g_pGraphicsCommandWriteCursor++, G_MTX_MODELVIEW);
+        firstTextureAlpha = MAX(PREVIEW_WHITE_LIGHT_COLOR -
+                                    ABS(firstScanPosition * PREVIEW_SCAN_TEXTURE_ALPHA_STEP),
+                                0) *
+                            opacity / PREVIEW_WHITE_LIGHT_COLOR;
+        secondTextureAlpha = MAX(PREVIEW_WHITE_LIGHT_COLOR -
+                                     ABS(secondScanPosition * PREVIEW_SCAN_TEXTURE_ALPHA_STEP),
+                                 0) *
+                             opacity / PREVIEW_WHITE_LIGHT_COLOR;
+        RenderVehicleSelectionScanPlane(&scanTranslation,
+                                        &scanRotation,
+                                        firstScanPosition,
+                                        -PREVIEW_SCAN_QUARTER_TURN,
+                                        0,
+                                        0,
+                                        0,
+                                        PREVIEW_WHITE_LIGHT_COLOR,
+                                        0,
+                                        firstTextureAlpha,
+                                        g_adVehiclePreviewTexturedScanPlane);
+        RenderVehicleSelectionScanPlane(&scanTranslation,
+                                        &scanRotation,
+                                        secondScanPosition,
+                                        0,
+                                        PREVIEW_SCAN_QUARTER_TURN,
+                                        0,
+                                        0,
+                                        PREVIEW_WHITE_LIGHT_COLOR,
+                                        0,
+                                        secondTextureAlpha,
+                                        g_adVehiclePreviewTexturedScanPlane);
         gDPPipeSync(g_pGraphicsCommandWriteCursor++);
         gDPSetCycleType(g_pGraphicsCommandWriteCursor++, G_CYC_1CYCLE);
         gDPSetTextureLUT(g_pGraphicsCommandWriteCursor++, G_TT_RGBA16);
