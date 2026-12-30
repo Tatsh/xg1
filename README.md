@@ -241,6 +241,7 @@ The loop address handler matches all 36 bytes at `0x80076ddc`.
 The mixer matches all 120 bytes at `0x800777b4`.
 The graphics matrix multiply matches all 100 bytes at `0x80077f10`.
 The graphics viewport load matches all 40 bytes at `0x80077f74`.
+The graphics combined-matrix load matches all 72 bytes at `0x80077f9c`.
 Racer model descriptors and preview scan geometry match all 536 bytes.
 The vehicle selection unit matches all 14,176 instruction bytes, including the 8,736-byte model
 preview, and its complete 484-byte mixed float and double pool.

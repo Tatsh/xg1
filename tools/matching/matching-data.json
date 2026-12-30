@@ -92,6 +92,10 @@
       "address": "0x800779e8",
       "size": 124
     },
+    "g_abRspGraphicsLoadCombinedMatrix": {
+      "address": "0x80077f9c",
+      "size": 72
+    },
     "g_abRspGraphicsLoadDisplayList": {
       "address": "0x80077948",
       "size": 36

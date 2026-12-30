@@ -494,6 +494,32 @@ g_abRspGraphicsLoadViewport:
     .word      VECTOR_MULTIPLY_INTEGERS | (3 << 16) | (0 << 11) | (0 << 6)
     .size g_abRspGraphicsLoadViewport, . - g_abRspGraphicsLoadViewport
 
+/* LoadCombinedMatrix copies each row of the combined matrix at 0x460 into both halves of
+ * $v8 to $v15, integer rows first in $v8 to $v11 and fraction rows in $v12 to $v15.
+ */
+    .globl g_abRspGraphicsLoadCombinedMatrix
+    .type g_abRspGraphicsLoadCombinedMatrix, @object
+g_abRspGraphicsLoadCombinedMatrix:
+    addi       $8, $zero, COMBINED_MATRIX
+    .word      LDV | (8 << 21) | (11 << 16) | (0x18 / 8)
+    .word      LDV | (8 << 21) | (11 << 16) | HIGH_HALF | (0x18 / 8)
+    .word      LDV | (8 << 21) | (15 << 16) | (0x38 / 8)
+    .word      LDV | (8 << 21) | (15 << 16) | HIGH_HALF | (0x38 / 8)
+    .word      LDV | (8 << 21) | (8 << 16)
+    .word      LDV | (8 << 21) | (9 << 16) | (0x08 / 8)
+    .word      LDV | (8 << 21) | (10 << 16) | (0x10 / 8)
+    .word      LDV | (8 << 21) | (12 << 16) | (0x20 / 8)
+    .word      LDV | (8 << 21) | (13 << 16) | (0x28 / 8)
+    .word      LDV | (8 << 21) | (14 << 16) | (0x30 / 8)
+    .word      LDV | (8 << 21) | (8 << 16) | HIGH_HALF
+    .word      LDV | (8 << 21) | (9 << 16) | HIGH_HALF | (0x08 / 8)
+    .word      LDV | (8 << 21) | (10 << 16) | HIGH_HALF | (0x10 / 8)
+    .word      LDV | (8 << 21) | (12 << 16) | HIGH_HALF | (0x20 / 8)
+    .word      LDV | (8 << 21) | (13 << 16) | HIGH_HALF | (0x28 / 8)
+    jr         $ra
+    .word      LDV | (8 << 21) | (14 << 16) | HIGH_HALF | (0x30 / 8)
+    .size g_abRspGraphicsLoadCombinedMatrix, . - g_abRspGraphicsLoadCombinedMatrix
+
 /* The jump delay slot replaces the handler address with the upper nine command bits. */
     .equ COMMAND_HANDLER, 0xbc
     .section .rspgraphics.command_dma, "a"
