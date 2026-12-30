@@ -120,6 +120,10 @@
       "address": "0x80077b10",
       "size": 24
     },
+    "g_abRspGraphicsPopMatrix": {
+      "address": "0x80077adc",
+      "size": 52
+    },
     "g_abRspGraphicsQueueCommandDma": {
       "address": "0x80077908",
       "size": 20

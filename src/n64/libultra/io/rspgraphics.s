@@ -151,7 +151,7 @@ g_abRspGraphicsFlushCommands:
  */
     .equ TRIANGLE_HANDLER, 0x396
     .equ VERTEX_TABLE, 0x31e
-    .section .rspgraphics.triangle, "a"
+    .section .rspgraphics.commands, "a"
     .balign 4
     .globl g_abRspGraphicsLookupTriangleVertices
     .type g_abRspGraphicsLookupTriangleVertices, @object
@@ -200,13 +200,43 @@ g_abRspGraphicsLookupSharedEdgeTriangles:
     lh         $24, TRIANGLE_PARAMETER($zero)
     .size g_abRspGraphicsLookupSharedEdgeTriangles, . - g_abRspGraphicsLookupSharedEdgeTriangles
 
+/* PopMatrix does not change an empty stack. Otherwise it reloads the previous
+ * 64-byte modelview matrix and combines it with the projection matrix again.
+ * The matrix command stores the same v31 byte at MATRIX_CHANGED. A reader of
+ * the byte has not been identified.
+ */
+    .equ SBV, 0x3a << 26
+    .equ MATRIX_CHANGED, 0x1c
+    .equ MATRIX_STACK_CURSOR, 0x24
+    .equ TASK_DRAM_STACK, 0xfe0
+    .equ MATRIX_BYTES, 64
+    .equ MODELVIEW_MATRIX, 0x3e0
+    .equ COMBINED_MATRIX, 0x460
+    .equ RspGraphicsDispatch, 0x0400109c
+    .equ RspGraphicsPopMatrix, 0x0400125c
+    .equ RspGraphicsCombineMatrices, 0x04001650
+    .globl g_abRspGraphicsPopMatrix
+    .type g_abRspGraphicsPopMatrix, @object
+g_abRspGraphicsPopMatrix:
+    .word      SBV | (29 << 21) | (31 << 16) | (6 << 7) | MATRIX_CHANGED
+    lw         $19, MATRIX_STACK_CURSOR($29)
+    lw         $3, TASK_DRAM_STACK($zero)
+    addi       $20, $zero, MODELVIEW_MATRIX
+    sub        $3, $3, $19
+    bgez       $3, g_abRspGraphicsPopMatrix + (RspGraphicsDispatch - RspGraphicsPopMatrix)
+    addi       $19, $19, -MATRIX_BYTES
+    jal        RspGraphicsReadDma
+    addi       $18, $zero, MATRIX_BYTES - 1
+    jal        RspGraphicsWaitForDma
+    addi       $3, $zero, COMBINED_MATRIX
+    j          RspGraphicsCombineMatrices
+    sw         $19, MATRIX_STACK_CURSOR($29)
+    .size g_abRspGraphicsPopMatrix, . - g_abRspGraphicsPopMatrix
+
 /* MoveWord selects a DMEM base with the low command byte. The next two
  * bytes supply the unsigned offset from that base.
  */
     .equ MOVE_WORD_BASE_TABLE, 0x30e
-    .equ RspGraphicsDispatch, 0x0400109c
-    .section .rspgraphics.move_word, "a"
-    .balign 4
     .globl g_abRspGraphicsMoveWord
     .type g_abRspGraphicsMoveWord, @object
 g_abRspGraphicsMoveWord:
@@ -359,6 +389,8 @@ g_abRspGraphicsRdpHalfTwo:
     .equ RspGraphicsFlushCommands, 0x04001168
     .equ RspGraphicsResolveSegmentAddress, 0x0400110c
     .equ RspGraphicsRdpCommand, 0x04001398
+    .section .rspgraphics.rdp_command, "a"
+    .balign 4
     .globl g_abRspGraphicsRdpCommand
     .type g_abRspGraphicsRdpCommand, @object
 g_abRspGraphicsRdpCommand:
