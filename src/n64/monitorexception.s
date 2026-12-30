@@ -70,6 +70,9 @@ HandleCartridgeMonitorException:
     nop
 .L80076380:
     addiu      $at, $zero, MONITOR_BREAK_EXCEPTION
+    /* Records the exception code in $at, then enters the monitor command loop. */
+    .globl EnterCartridgeMonitorWithExceptionCode
+EnterCartridgeMonitorWithExceptionCode:
 .L80076384:
     sb         $at, 0x320($k0)
     sb         $zero, 0x322($k0)
@@ -294,7 +297,10 @@ RestoreOriginalExceptionVectors:
     nop
     .size RestoreOriginalExceptionVectors, . - RestoreOriginalExceptionVectors
 
-/* Exception-code dispatch branches here after the vector-restoration helper. */
+/* Break classes 0x406 to 0x408 complete here and resume after the break instruction. */
+    .globl CompleteCartridgeMonitorBreakRequest
+    .type CompleteCartridgeMonitorBreakRequest, @function
+CompleteCartridgeMonitorBreakRequest:
 .L800766B0:
     sw    $a0, 0x338($k0)
     j     .L800766E8
@@ -305,7 +311,7 @@ RestoreOriginalExceptionVectors:
     addiu $at, $at, 4
     mtc0  $at, $14
     addiu $at, $zero, 0
-    j     .L80076384
+    j     EnterCartridgeMonitorWithExceptionCode
     nop
 .L800766D8:
     lui   $v0, %hi(InitializeCartridgeHostMonitor)
@@ -321,6 +327,7 @@ RestoreOriginalExceptionVectors:
     ld    $v0, 0x330($k0)
     mfc0  $k0, $30
     eret
+    .size CompleteCartridgeMonitorBreakRequest, . - CompleteCartridgeMonitorBreakRequest
 
     .globl SaveCartridgeMonitorCpuContext
     .type SaveCartridgeMonitorCpuContext, @function

@@ -282,6 +282,7 @@ RenderRacerPortalEndpoint = 0x800D68C4; // type:func size:0x54
 ReleaseTournamentRosterScreen = 0x800F26E8; // type:func size:0x54
 SetReusableLensFlarePosition = 0x80100888; // type:func size:0x54
 DrainResourceStreamTransfers = 0x80056D1C; // type:func size:0x58
+CompleteCartridgeMonitorBreakRequest = 0x800766B0; // type:func size:0x58
 guMtxCatL = 0x8007D480; // type:func size:0x58
 guPerspective = 0x8007D960; // type:func size:0x58
 osMapTLBRdb = 0x8007F4F0; // type:func size:0x58

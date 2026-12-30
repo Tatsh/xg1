@@ -1779,6 +1779,7 @@
     "ProcessCartridgeMonitorCommands": "0x80075a8c"
   },
   "src/n64/monitorexception.s": {
+    "CompleteCartridgeMonitorBreakRequest": "0x800766b0",
     "HandleCartridgeMonitorException": "0x800762f4",
     "RestoreOriginalExceptionVectors": "0x80076644",
     "SaveCartridgeMonitorCpuContext": "0x80076708"
