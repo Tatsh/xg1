@@ -15,6 +15,7 @@
 #include "trackrecords.h"
 #include "vector.h"
 
+struct RaceViewportCameraCandidate;
 typedef struct RacerTriangleParticleEmitter RacerTriangleParticleEmitter;
 
 typedef struct {
@@ -156,13 +157,13 @@ typedef struct RacerPhysicsStateCandidate {
     u8 screenFlashColor[4];
     f32 steeringDisruption; /* +0x6b8 */
     s32 transparency;
-    s32 aiWeaponCooldownFrames;    /* +0x6c0 */
-    s32 soundRacerIndex;           /* +0x6c4 */
-    s32 velocityInitialized;       /* +0x6c8 */
-    RacerCameraState *camera;      /* +0x6cc */
-    s32 finishMovementFlag;        /* +0x6d0 */
-    s32 racerContactFlag;          /* +0x6d4 */
-    s32 recoveryPortalFlag;        /* +0x6d8 */
+    s32 aiWeaponCooldownFrames;                 /* +0x6c0 */
+    s32 soundRacerIndex;                        /* +0x6c4 */
+    s32 velocityInitialized;                    /* +0x6c8 */
+    struct RaceViewportCameraCandidate *camera; /* +0x6cc */
+    s32 finishMovementFlag;                     /* +0x6d0 */
+    s32 racerContactFlag;                       /* +0x6d4 */
+    s32 recoveryPortalFlag;                     /* +0x6d8 */
     s32 unrecoveredControlTail[1]; /*!< Reset-only word at 0x6dc; meaning unfinished. */
     f32 travelPhase;               /* +0x6e0 */
     f32 travelPhaseStep;           /* +0x6e4 */
@@ -503,7 +504,7 @@ enum {
  */
 void PlayRacerSpatialSound(RacerPhysicsStateCandidate *racer, s32 sample);
 /** @ghidraAddress USA: 0x800a2e38 */
-void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset);
+void UpdateRacerFollowCamera(struct RaceViewportCameraCandidate *camera, s32 reset);
 /**
  * Apply a directional hit to a racer unless a protective or area field is active.
  * Replace an all-zero direction with a small positive vector, then store the direction.

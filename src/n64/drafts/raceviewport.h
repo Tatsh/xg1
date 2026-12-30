@@ -15,7 +15,7 @@
 enum { RACER_CAMERA_LABEL_CAPACITY = 8 /*!< Maximum racers represented by label arrays. */ };
 
 /** Complete 0x1f0-byte camera extent with explicitly unfinished interior ranges. */
-typedef struct {
+typedef struct RaceViewportCameraCandidate {
     RacerCameraState view;    /*!< Eye, target, and up vectors in world coordinates. */
     f32 eyeVelocity[3];       /*!< Integrated chase-camera velocity at 0x24. */
     Mtx projectedView[2];     /*!< RSP view/projection matrices for the two graphics banks. */

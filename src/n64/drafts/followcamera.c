@@ -24,9 +24,8 @@
  * @stub
  * Layouts, camera state identities, and compilation-unit details remain incomplete.
  */
-void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
-    RaceViewportCameraCandidate *state = (RaceViewportCameraCandidate *)camera;
-    RacerPhysicsStateCandidate *racer = state->racer;
+void UpdateRacerFollowCamera(RaceViewportCameraCandidate *camera, s32 reset) {
+    RacerPhysicsStateCandidate *racer = camera->racer;
     f32 displacement[3];
     f32 oldEye[3];
     f32 desiredEye[3];
@@ -37,9 +36,8 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
     RacerMovementContactCandidate movementContact;
     f32 previousEye[3];
     f32 heightOffset[3];
-    s32 sample;
     f32 lookDistance;
-    f32 contactSpeed;
+    f32 vectorLength;
     s32 mode = racer->cameraMode;
     s32 racerIndex;
     s32 i;
@@ -57,36 +55,35 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
     f64 spring;
     s32 branchChanged = 0;
     s32 cameraBranch;
-    s32 racerBranch;
     s32 cameraAttribute;
     s32 racerAttribute;
     s32 alternateCameraAttribute;
     s32 alternateRacerAttribute;
 
     for (i = 0; i < g_nCollisionRacerLimit; ++i) {
-        if (state->racerLabelNear[i] ||
-            (state->racerLabelInView[i] && state->racerLabelVisibleTicks[i] > 0)) {
-            ++state->racerLabelVisibleTicks[i];
-            state->racerLabelHiddenTicks[i] = 0;
+        if (camera->racerLabelNear[i] ||
+            (camera->racerLabelInView[i] && camera->racerLabelVisibleTicks[i] > 0)) {
+            ++camera->racerLabelVisibleTicks[i];
+            camera->racerLabelHiddenTicks[i] = 0;
             if (g_nFinishDetectionDisabled) {
-                state->racerLabelOpacity[i] = CAMERA_LABEL_FADE_IN(state->racerLabelOpacity[i]);
-            } else if (state->racerLabelVisibleTicks[i] < CAMERA_LABEL_VISIBLE_TICK_LIMIT) {
-                state->racerLabelOpacity[i] = CAMERA_LABEL_FADE_IN(state->racerLabelOpacity[i]);
+                camera->racerLabelOpacity[i] = CAMERA_LABEL_FADE_IN(camera->racerLabelOpacity[i]);
+            } else if (camera->racerLabelVisibleTicks[i] < CAMERA_LABEL_VISIBLE_TICK_LIMIT) {
+                camera->racerLabelOpacity[i] = CAMERA_LABEL_FADE_IN(camera->racerLabelOpacity[i]);
             } else {
-                state->racerLabelOpacity[i] = CAMERA_LABEL_FADE_OUT(state->racerLabelOpacity[i]);
+                camera->racerLabelOpacity[i] = CAMERA_LABEL_FADE_OUT(camera->racerLabelOpacity[i]);
             }
         } else {
-            if (state->racerLabelHiddenTicks[i] < CAMERA_LABEL_HIDDEN_TICK_LIMIT) {
-                ++state->racerLabelHiddenTicks[i];
-                if ((u32)(state->racerLabelVisibleTicks[i] - 1) <
+            if (camera->racerLabelHiddenTicks[i] < CAMERA_LABEL_HIDDEN_TICK_LIMIT) {
+                ++camera->racerLabelHiddenTicks[i];
+                if ((u32)(camera->racerLabelVisibleTicks[i] - 1) <
                     CAMERA_LABEL_VISIBLE_TICK_LIMIT - 1) {
-                    --state->racerLabelVisibleTicks[i];
+                    --camera->racerLabelVisibleTicks[i];
                 }
-                state->racerLabelOpacity[i] = CAMERA_LABEL_FADE_OUT(state->racerLabelOpacity[i]);
+                camera->racerLabelOpacity[i] = CAMERA_LABEL_FADE_OUT(camera->racerLabelOpacity[i]);
             } else {
-                ++state->racerLabelHiddenTicks[i];
-                state->racerLabelVisibleTicks[i] = 0;
-                state->racerLabelOpacity[i] = 0;
+                ++camera->racerLabelHiddenTicks[i];
+                camera->racerLabelVisibleTicks[i] = 0;
+                camera->racerLabelOpacity[i] = 0;
             }
         }
     }
@@ -95,19 +92,19 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
         (g_adRacerControlInputs[racerIndex].button &
          g_adRacerInputMappings[racerIndex].racerLabelDisplayMask)) {
         for (i = 0; i < g_nCollisionRacerLimit; ++i) {
-            state->racerLabelVisibleTicks[i] = 1;
-            state->racerLabelHiddenTicks[i] = 0;
+            camera->racerLabelVisibleTicks[i] = 1;
+            camera->racerLabelHiddenTicks[i] = 0;
         }
     }
     if (racer->finishState) {
-        state->frameDisplacement[0] = 0;
-        state->frameDisplacement[1] = 0;
-        state->frameDisplacement[2] = 0;
+        camera->frameDisplacement[0] = 0;
+        camera->frameDisplacement[1] = 0;
+        camera->frameDisplacement[2] = 0;
         return;
     }
-    previousEye[0] = -state->view.eyePosition[0];
-    previousEye[1] = -state->view.eyePosition[1];
-    previousEye[2] = -state->view.eyePosition[2];
+    previousEye[0] = -camera->view.eyePosition[0];
+    previousEye[1] = -camera->view.eyePosition[1];
+    previousEye[2] = -camera->view.eyePosition[2];
     if (racer->recoveryPortalFlag) {
         mode = CAMERA_RECOVERY_PORTAL_MODE;
     }
@@ -120,9 +117,9 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
         } else {
             distanceScale = heightScale = CHASE_CAMERA_UNIT_SCALE;
         }
-        oldEye[0] = state->view.eyePosition[0];
-        oldEye[1] = state->view.eyePosition[1];
-        oldEye[2] = state->view.eyePosition[2];
+        oldEye[0] = camera->view.eyePosition[0];
+        oldEye[1] = camera->view.eyePosition[1];
+        oldEye[2] = camera->view.eyePosition[2];
         desiredTarget[0] = racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0];
         desiredTarget[1] = racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1];
         desiredTarget[2] = racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2];
@@ -130,44 +127,44 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
         desiredEye[1] = racer->upVector[1];
         desiredEye[2] = racer->upVector[2];
         CrossProductWithXAxisFallback(desiredTarget, desiredEye, eyeDelta);
-        desiredTarget[0] = state->view.targetPosition[0] - state->view.eyePosition[0];
-        desiredTarget[1] = state->view.targetPosition[1] - state->view.eyePosition[1];
-        desiredTarget[2] = state->view.targetPosition[2] - state->view.eyePosition[2];
+        desiredTarget[0] = camera->view.targetPosition[0] - camera->view.eyePosition[0];
+        desiredTarget[1] = camera->view.targetPosition[1] - camera->view.eyePosition[1];
+        desiredTarget[2] = camera->view.targetPosition[2] - camera->view.eyePosition[2];
         CrossProductWithXAxisFallback(eyeDelta, desiredTarget, desiredUp);
         NormalizeVectorComponentsUnchecked(&desiredUp[0], &desiredUp[1], &desiredUp[2]);
-        state->view.upVector[0] =
-            (f32)((f64)state->view.upVector[0] +
+        camera->view.upVector[0] =
+            (f32)((f64)camera->view.upVector[0] +
                   (f64)(desiredUp[0] - racer->gravity.acceleration[0] * CHASE_CAMERA_GRAVITY_SCALE -
-                        state->view.upVector[0]) *
+                        camera->view.upVector[0]) *
                       CHASE_CAMERA_UP_RESPONSE);
-        state->view.upVector[1] =
-            (f32)((f64)state->view.upVector[1] +
+        camera->view.upVector[1] =
+            (f32)((f64)camera->view.upVector[1] +
                   (f64)(desiredUp[1] - racer->gravity.acceleration[1] * CHASE_CAMERA_GRAVITY_SCALE -
-                        state->view.upVector[1]) *
+                        camera->view.upVector[1]) *
                       CHASE_CAMERA_UP_RESPONSE);
-        state->view.upVector[2] =
-            (f32)((f64)state->view.upVector[2] +
+        camera->view.upVector[2] =
+            (f32)((f64)camera->view.upVector[2] +
                   (f64)(desiredUp[2] - racer->gravity.acceleration[2] * CHASE_CAMERA_GRAVITY_SCALE -
-                        state->view.upVector[2]) *
+                        camera->view.upVector[2]) *
                       CHASE_CAMERA_UP_RESPONSE);
-        eyeDelta[0] = state->view.upVector[0];
-        eyeDelta[1] = state->view.upVector[1];
-        eyeDelta[2] = state->view.upVector[2];
+        eyeDelta[0] = camera->view.upVector[0];
+        eyeDelta[1] = camera->view.upVector[1];
+        eyeDelta[2] = camera->view.upVector[2];
         CrossProductWithXAxisFallback(desiredTarget, eyeDelta, direction);
         NormalizeVectorComponentsUnchecked(&eyeDelta[0], &eyeDelta[1], &eyeDelta[2]);
         NormalizeVectorComponentsUnchecked(&direction[0], &direction[1], &direction[2]);
         lookDistance = DotProduct3(direction, desiredUp);
-        state->view.targetPosition[0] =
+        camera->view.targetPosition[0] =
             (racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0]) *
                 CHASE_CAMERA_TARGET_CHASSIS_FRACTION +
             racer->chassisEndpoints[1][0] + eyeDelta[0] * CHASE_CAMERA_TARGET_HEIGHT -
             direction[0] * lookDistance * CHASE_CAMERA_TARGET_ROLL_SCALE;
-        state->view.targetPosition[1] =
+        camera->view.targetPosition[1] =
             (racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1]) *
                 CHASE_CAMERA_TARGET_CHASSIS_FRACTION +
             racer->chassisEndpoints[1][1] + eyeDelta[1] * CHASE_CAMERA_TARGET_HEIGHT -
             direction[1] * lookDistance * CHASE_CAMERA_TARGET_ROLL_SCALE;
-        state->view.targetPosition[2] =
+        camera->view.targetPosition[2] =
             (racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2]) *
                 CHASE_CAMERA_TARGET_CHASSIS_FRACTION +
             racer->chassisEndpoints[1][2] + eyeDelta[2] * CHASE_CAMERA_TARGET_HEIGHT -
@@ -201,9 +198,9 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
                                                 direction[0],
                                                 direction[1],
                                                 direction[2],
-                                                state->view.upVector[0],
-                                                state->view.upVector[1],
-                                                state->view.upVector[2]);
+                                                camera->view.upVector[0],
+                                                camera->view.upVector[1],
+                                                camera->view.upVector[2]);
         switch (g_abCameraViewportKinds[g_nSplitScreenLayout][racer->soundRacerIndex]) {
         case CAMERA_VIEWPORT_FULL:
             TRANSFORM_CHASE_OFFSET(CHASE_CAMERA_FULL_HEIGHT, CHASE_CAMERA_FULL_DISTANCE);
@@ -239,111 +236,158 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
             }
             break;
         }
-        displacement[0] = state->view.eyePosition[0];
-        displacement[1] = state->view.eyePosition[1];
-        displacement[2] = state->view.eyePosition[2];
-        desiredTarget[0] = state->view.targetPosition[0] - state->view.eyePosition[0];
-        desiredTarget[1] = state->view.targetPosition[1] - state->view.eyePosition[1];
-        desiredTarget[2] = state->view.targetPosition[2] - state->view.eyePosition[2];
+        displacement[0] = camera->view.eyePosition[0];
+        displacement[1] = camera->view.eyePosition[1];
+        displacement[2] = camera->view.eyePosition[2];
+        desiredTarget[0] = camera->view.targetPosition[0] - camera->view.eyePosition[0];
+        desiredTarget[1] = camera->view.targetPosition[1] - camera->view.eyePosition[1];
+        desiredTarget[2] = camera->view.targetPosition[2] - camera->view.eyePosition[2];
         NormalizeVectorComponentsUnchecked(&desiredTarget[0], &desiredTarget[1], &desiredTarget[2]);
-        desiredEye[0] = (state->view.targetPosition[0] + heightOffset[0]) - displacement[0];
-        desiredEye[1] = (state->view.targetPosition[1] + heightOffset[1]) - displacement[1];
-        desiredEye[2] = (state->view.targetPosition[2] + heightOffset[2]) - displacement[2];
+        desiredEye[0] =
+            (camera->view.targetPosition[0] + heightOffset[0]) - camera->view.eyePosition[0];
+        desiredEye[1] =
+            (camera->view.targetPosition[1] + heightOffset[1]) - camera->view.eyePosition[1];
+        desiredEye[2] =
+            (camera->view.targetPosition[2] + heightOffset[2]) - camera->view.eyePosition[2];
         DotProduct3(desiredEye, desiredTarget);
         if (!g_nFinishDetectionDisabled ||
             g_nLoadedRaceTrackIndex == RACER_ALTERNATE_MOVEMENT_SCENE) {
             displacement[0] =
-                (state->view.targetPosition[0] + heightOffset[0]) - state->view.eyePosition[0];
+                (camera->view.targetPosition[0] + heightOffset[0]) - camera->view.eyePosition[0];
             displacement[1] =
-                (state->view.targetPosition[1] + heightOffset[1]) - state->view.eyePosition[1];
+                (camera->view.targetPosition[1] + heightOffset[1]) - camera->view.eyePosition[1];
             displacement[2] =
-                (state->view.targetPosition[2] + heightOffset[2]) - state->view.eyePosition[2];
+                (camera->view.targetPosition[2] + heightOffset[2]) - camera->view.eyePosition[2];
             memcpy(eyeDelta, displacement, sizeof(displacement));
-            lookDistance = __builtin_sqrtf(displacement[0] * displacement[0] +
+            vectorLength = __builtin_sqrtf(displacement[0] * displacement[0] +
                                            displacement[1] * displacement[1] +
                                            displacement[2] * displacement[2]);
-            eyeDelta[0] /= lookDistance;
-            eyeDelta[1] /= lookDistance;
-            eyeDelta[2] /= lookDistance;
+            eyeDelta[0] /= vectorLength;
+            eyeDelta[1] /= vectorLength;
+            eyeDelta[2] /= vectorLength;
             spring = CHASE_CAMERA_RACE_SPRING;
+            camera->eyeVelocity[0] =
+                (f32)((f64)camera->eyeVelocity[0] + (f64)displacement[0] * spring);
+            camera->eyeVelocity[1] =
+                (f32)((f64)camera->eyeVelocity[1] + (f64)displacement[1] * spring);
+            camera->eyeVelocity[2] =
+                (f32)((f64)camera->eyeVelocity[2] + (f64)displacement[2] * spring);
+            camera->view.eyePosition[0] += camera->eyeVelocity[0];
+            camera->view.eyePosition[1] += camera->eyeVelocity[1];
+            camera->view.eyePosition[2] += camera->eyeVelocity[2];
+            camera->eyeVelocity[0] =
+                (f32)((f64)camera->eyeVelocity[0] * CHASE_CAMERA_VELOCITY_DAMPING);
+            camera->eyeVelocity[1] =
+                (f32)((f64)camera->eyeVelocity[1] * CHASE_CAMERA_VELOCITY_DAMPING);
+            camera->eyeVelocity[2] =
+                (f32)((f64)camera->eyeVelocity[2] * CHASE_CAMERA_VELOCITY_DAMPING);
+            camera->eyeVelocity[0] =
+                (f32)((f64)camera->eyeVelocity[0] +
+                      ((f64)camera->racer->velocity[0] -
+                       (f64)camera->eyeVelocity[0] * CHASE_CAMERA_VELOCITY_FOLLOW_SCALE) *
+                          CHASE_CAMERA_VELOCITY_FOLLOW_RESPONSE);
+            camera->eyeVelocity[1] =
+                (f32)((f64)camera->eyeVelocity[1] +
+                      ((f64)camera->racer->velocity[1] -
+                       (f64)camera->eyeVelocity[1] * CHASE_CAMERA_VELOCITY_FOLLOW_SCALE) *
+                          CHASE_CAMERA_VELOCITY_FOLLOW_RESPONSE);
+            camera->eyeVelocity[2] =
+                (f32)((f64)camera->eyeVelocity[2] +
+                      ((f64)camera->racer->velocity[2] -
+                       (f64)camera->eyeVelocity[2] * CHASE_CAMERA_VELOCITY_FOLLOW_SCALE) *
+                          CHASE_CAMERA_VELOCITY_FOLLOW_RESPONSE);
         } else {
             displacement[0] =
-                (state->view.targetPosition[0] + heightOffset[0]) - state->view.eyePosition[0];
+                (camera->view.targetPosition[0] + heightOffset[0]) - camera->view.eyePosition[0];
             displacement[1] =
-                (state->view.targetPosition[1] + heightOffset[1]) - state->view.eyePosition[1];
+                (camera->view.targetPosition[1] + heightOffset[1]) - camera->view.eyePosition[1];
             displacement[2] =
-                (state->view.targetPosition[2] + heightOffset[2]) - state->view.eyePosition[2];
+                (camera->view.targetPosition[2] + heightOffset[2]) - camera->view.eyePosition[2];
             memcpy(eyeDelta, displacement, sizeof(displacement));
-            lookDistance = __builtin_sqrtf(displacement[0] * displacement[0] +
+            vectorLength = __builtin_sqrtf(displacement[0] * displacement[0] +
                                            displacement[1] * displacement[1] +
                                            displacement[2] * displacement[2]);
-            eyeDelta[0] /= lookDistance;
-            eyeDelta[1] /= lookDistance;
-            eyeDelta[2] /= lookDistance;
+            eyeDelta[0] /= vectorLength;
+            eyeDelta[1] /= vectorLength;
+            eyeDelta[2] /= vectorLength;
             spring = CHASE_CAMERA_MENU_SPRING;
+            camera->eyeVelocity[0] =
+                (f32)((f64)camera->eyeVelocity[0] + (f64)displacement[0] * spring);
+            camera->eyeVelocity[1] =
+                (f32)((f64)camera->eyeVelocity[1] + (f64)displacement[1] * spring);
+            camera->eyeVelocity[2] =
+                (f32)((f64)camera->eyeVelocity[2] + (f64)displacement[2] * spring);
+            camera->view.eyePosition[0] += camera->eyeVelocity[0];
+            camera->view.eyePosition[1] += camera->eyeVelocity[1];
+            camera->view.eyePosition[2] += camera->eyeVelocity[2];
+            camera->eyeVelocity[0] =
+                (f32)((f64)camera->eyeVelocity[0] * CHASE_CAMERA_VELOCITY_DAMPING);
+            camera->eyeVelocity[1] =
+                (f32)((f64)camera->eyeVelocity[1] * CHASE_CAMERA_VELOCITY_DAMPING);
+            camera->eyeVelocity[2] =
+                (f32)((f64)camera->eyeVelocity[2] * CHASE_CAMERA_VELOCITY_DAMPING);
+            camera->eyeVelocity[0] =
+                (f32)((f64)camera->eyeVelocity[0] +
+                      ((f64)camera->racer->velocity[0] -
+                       (f64)camera->eyeVelocity[0] * CHASE_CAMERA_VELOCITY_FOLLOW_SCALE) *
+                          CHASE_CAMERA_VELOCITY_FOLLOW_RESPONSE);
+            camera->eyeVelocity[1] =
+                (f32)((f64)camera->eyeVelocity[1] +
+                      ((f64)camera->racer->velocity[1] -
+                       (f64)camera->eyeVelocity[1] * CHASE_CAMERA_VELOCITY_FOLLOW_SCALE) *
+                          CHASE_CAMERA_VELOCITY_FOLLOW_RESPONSE);
+            camera->eyeVelocity[2] =
+                (f32)((f64)camera->eyeVelocity[2] +
+                      ((f64)camera->racer->velocity[2] -
+                       (f64)camera->eyeVelocity[2] * CHASE_CAMERA_VELOCITY_FOLLOW_SCALE) *
+                          CHASE_CAMERA_VELOCITY_FOLLOW_RESPONSE);
         }
-        state->eyeVelocity[0] = (f32)((f64)state->eyeVelocity[0] + (f64)displacement[0] * spring);
-        state->eyeVelocity[1] = (f32)((f64)state->eyeVelocity[1] + (f64)displacement[1] * spring);
-        state->eyeVelocity[2] = (f32)((f64)state->eyeVelocity[2] + (f64)displacement[2] * spring);
-        state->view.eyePosition[0] += state->eyeVelocity[0];
-        state->view.eyePosition[1] += state->eyeVelocity[1];
-        state->view.eyePosition[2] += state->eyeVelocity[2];
-        state->eyeVelocity[0] = (f32)((f64)state->eyeVelocity[0] * CHASE_CAMERA_VELOCITY_DAMPING);
-        state->eyeVelocity[1] = (f32)((f64)state->eyeVelocity[1] * CHASE_CAMERA_VELOCITY_DAMPING);
-        state->eyeVelocity[2] = (f32)((f64)state->eyeVelocity[2] * CHASE_CAMERA_VELOCITY_DAMPING);
-        state->eyeVelocity[0] =
-            (f32)((f64)state->eyeVelocity[0] +
-                  ((f64)state->racer->velocity[0] -
-                   (f64)state->eyeVelocity[0] * CHASE_CAMERA_VELOCITY_FOLLOW_SCALE) *
-                      CHASE_CAMERA_VELOCITY_FOLLOW_RESPONSE);
-        state->eyeVelocity[1] =
-            (f32)((f64)state->eyeVelocity[1] +
-                  ((f64)state->racer->velocity[1] -
-                   (f64)state->eyeVelocity[1] * CHASE_CAMERA_VELOCITY_FOLLOW_SCALE) *
-                      CHASE_CAMERA_VELOCITY_FOLLOW_RESPONSE);
-        state->eyeVelocity[2] =
-            (f32)((f64)state->eyeVelocity[2] +
-                  ((f64)state->racer->velocity[2] -
-                   (f64)state->eyeVelocity[2] * CHASE_CAMERA_VELOCITY_FOLLOW_SCALE) *
-                      CHASE_CAMERA_VELOCITY_FOLLOW_RESPONSE);
         if (reset) {
-            state->view.eyePosition[0] = state->view.targetPosition[0] + heightOffset[0];
-            state->view.eyePosition[1] = state->view.targetPosition[1] + heightOffset[1];
-            state->view.eyePosition[2] = state->view.targetPosition[2] + heightOffset[2];
-            state->eyeVelocity[0] = 0;
-            state->eyeVelocity[1] = 0;
-            state->eyeVelocity[2] = 0;
+            f32 eyeX = camera->view.targetPosition[0] + heightOffset[0];
+            f32 eyeY = camera->view.targetPosition[1] + heightOffset[1];
+            f32 eyeZ = camera->view.targetPosition[2] + heightOffset[2];
+
+            camera->eyeVelocity[0] = 0;
+            camera->eyeVelocity[1] = 0;
+            camera->eyeVelocity[2] = 0;
+            camera->view.eyePosition[0] = eyeX;
+            camera->view.eyePosition[1] = eyeY;
+            camera->view.eyePosition[2] = eyeZ;
         }
-        desiredTarget[0] = state->view.eyePosition[0] - state->view.targetPosition[0];
-        desiredTarget[1] = state->view.eyePosition[1] - state->view.targetPosition[1];
-        desiredTarget[2] = state->view.eyePosition[2] - state->view.targetPosition[2];
+        desiredTarget[0] = camera->view.eyePosition[0] - camera->view.targetPosition[0];
+        desiredTarget[1] = camera->view.eyePosition[1] - camera->view.targetPosition[1];
+        desiredTarget[2] = camera->view.eyePosition[2] - camera->view.targetPosition[2];
         lookDistance = __builtin_sqrtf(desiredTarget[0] * desiredTarget[0] +
                                        desiredTarget[1] * desiredTarget[1] +
                                        desiredTarget[2] * desiredTarget[2]);
         NormalizeVectorComponentsUnchecked(&desiredTarget[0], &desiredTarget[1], &desiredTarget[2]);
         if (lookDistance < CHASE_CAMERA_MINIMUM_DISTANCE) {
-            state->view.eyePosition[0] =
-                state->view.targetPosition[0] + desiredTarget[0] * CHASE_CAMERA_MINIMUM_DISTANCE;
-            state->view.eyePosition[1] =
-                state->view.targetPosition[1] + desiredTarget[1] * CHASE_CAMERA_MINIMUM_DISTANCE;
-            state->view.eyePosition[2] =
-                state->view.targetPosition[2] + desiredTarget[2] * CHASE_CAMERA_MINIMUM_DISTANCE;
+            camera->view.eyePosition[0] =
+                camera->view.targetPosition[0] + desiredTarget[0] * CHASE_CAMERA_MINIMUM_DISTANCE;
+            camera->view.eyePosition[1] =
+                camera->view.targetPosition[1] + desiredTarget[1] * CHASE_CAMERA_MINIMUM_DISTANCE;
+            camera->view.eyePosition[2] =
+                camera->view.targetPosition[2] + desiredTarget[2] * CHASE_CAMERA_MINIMUM_DISTANCE;
         }
-        desiredEye[0] = state->view.eyePosition[0];
-        desiredEye[1] = state->view.eyePosition[1];
-        desiredEye[2] = state->view.eyePosition[2];
-        ResolveTrackPathProbeBranches(&state->pathTracking, desiredEye, desiredTarget);
-        cameraBranch = state->pathTracking.activeSample;
-        racerBranch = racer->trackProbe.path.activeSample;
-        cameraAttribute = (s16)state->pathTracking.branchAttributes[cameraBranch];
-        racerAttribute = (s16)racer->trackProbe.path.branchAttributes[racerBranch];
-        if (cameraAttribute != racerAttribute) {
-            alternateCameraAttribute = (s16)state->pathTracking.branchAttributes[cameraBranch ^ 1];
-            alternateRacerAttribute = (s16)racer->trackProbe.path.branchAttributes[racerBranch ^ 1];
-            if (state->pathTracking.nodeIndices[cameraBranch ^ 1] == CAMERA_MISSING_PATH_NODE) {
+        desiredEye[0] = camera->view.eyePosition[0];
+        desiredEye[1] = camera->view.eyePosition[1];
+        desiredEye[2] = camera->view.eyePosition[2];
+        ResolveTrackPathProbeBranches(&camera->pathTracking, desiredEye, desiredTarget);
+        cameraBranch = camera->pathTracking.activeSample;
+        if ((s16)camera->pathTracking.branchAttributes[cameraBranch] !=
+            (s16)racer->trackProbe.path.branchAttributes[racer->trackProbe.path.activeSample]) {
+            racerAttribute =
+                (s16)racer->trackProbe.path.branchAttributes[racer->trackProbe.path.activeSample];
+            cameraAttribute = (s16)camera->pathTracking.branchAttributes[cameraBranch];
+            alternateCameraAttribute = (s16)camera->pathTracking.branchAttributes[cameraBranch ^ 1];
+            alternateRacerAttribute =
+                (s16)racer->trackProbe.path
+                    .branchAttributes[racer->trackProbe.path.activeSample ^ 1];
+            if (camera->pathTracking.nodeIndices[cameraBranch ^ 1] == CAMERA_MISSING_PATH_NODE) {
                 alternateCameraAttribute = CAMERA_MISSING_BRANCH_ATTRIBUTE;
             }
-            if (racer->trackProbe.path.nodeIndices[racerBranch ^ 1] == CAMERA_MISSING_PATH_NODE) {
+            if (racer->trackProbe.path.nodeIndices[racer->trackProbe.path.activeSample ^ 1] ==
+                CAMERA_MISSING_PATH_NODE) {
                 alternateRacerAttribute = RACER_MISSING_BRANCH_ATTRIBUTE;
             }
             if (cameraAttribute == alternateRacerAttribute ||
@@ -351,46 +395,48 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
                 alternateCameraAttribute == alternateRacerAttribute) {
                 branchChanged = 0;
             } else {
+                f32 eyeX = camera->view.targetPosition[0] + heightOffset[0];
+                f32 eyeY = camera->view.targetPosition[1] + heightOffset[1];
+                f32 eyeZ = camera->view.targetPosition[2] + heightOffset[2];
+
                 branchChanged = 1;
-                state->view.eyePosition[0] = state->view.targetPosition[0] + heightOffset[0];
-                state->view.eyePosition[1] = state->view.targetPosition[1] + heightOffset[1];
-                state->view.eyePosition[2] = state->view.targetPosition[2] + heightOffset[2];
-                state->pathTracking = racer->trackProbe.path;
+                camera->view.eyePosition[0] = eyeX;
+                camera->view.eyePosition[1] = eyeY;
+                camera->view.eyePosition[2] = eyeZ;
+                camera->pathTracking = racer->trackProbe.path;
             }
         }
-        InterpolateTrackFogAtCamera(state);
-        desiredEye[0] = racer->position[0] - state->view.eyePosition[0];
-        desiredEye[1] = racer->position[1] - state->view.eyePosition[1];
-        desiredEye[2] = racer->position[2] - state->view.eyePosition[2];
+        InterpolateTrackFogAtCamera(camera);
+        desiredEye[0] = racer->position[0] - camera->view.eyePosition[0];
+        desiredEye[1] = racer->position[1] - camera->view.eyePosition[1];
+        desiredEye[2] = racer->position[2] - camera->view.eyePosition[2];
         lookDistance =
             __builtin_sqrtf(desiredEye[0] * desiredEye[0] + desiredEye[1] * desiredEye[1] +
                             desiredEye[2] * desiredEye[2]);
         if (!reset && !branchChanged && lookDistance < CHASE_CAMERA_COLLISION_RANGE) {
-            desiredEye[0] = state->view.eyePosition[0];
-            desiredEye[1] = state->view.eyePosition[1];
-            desiredEye[2] = state->view.eyePosition[2];
+            desiredEye[0] = camera->view.eyePosition[0];
+            desiredEye[1] = camera->view.eyePosition[1];
+            desiredEye[2] = camera->view.eyePosition[2];
             RunActiveTrackMovementProbe(
                 oldEye, desiredEye, CAMERA_MOVEMENT_PROBE_RADIUS, &movementContact);
-            desiredEye[0] = desiredEye[0] - state->view.eyePosition[0];
-            desiredEye[1] = desiredEye[1] - state->view.eyePosition[1];
-            desiredEye[2] = desiredEye[2] - state->view.eyePosition[2];
-            lookDistance =
-                __builtin_sqrtf(desiredEye[0] * desiredEye[0] + desiredEye[1] * desiredEye[1] +
-                                desiredEye[2] * desiredEye[2]);
-            if (lookDistance < CHASE_CAMERA_MAXIMUM_CORRECTION) {
-                state->eyeVelocity[0] += desiredEye[0];
-                state->eyeVelocity[1] += desiredEye[1];
-                state->eyeVelocity[2] += desiredEye[2];
-                state->view.eyePosition[0] += desiredEye[0];
-                state->view.eyePosition[1] += desiredEye[1];
-                state->view.eyePosition[2] += desiredEye[2];
+            desiredEye[0] = desiredEye[0] - camera->view.eyePosition[0];
+            desiredEye[1] = desiredEye[1] - camera->view.eyePosition[1];
+            desiredEye[2] = desiredEye[2] - camera->view.eyePosition[2];
+            if (__builtin_sqrtf(desiredEye[0] * desiredEye[0] + desiredEye[1] * desiredEye[1] +
+                                desiredEye[2] * desiredEye[2]) < CHASE_CAMERA_MAXIMUM_CORRECTION) {
+                camera->eyeVelocity[0] += desiredEye[0];
+                camera->eyeVelocity[1] += desiredEye[1];
+                camera->eyeVelocity[2] += desiredEye[2];
+                camera->view.eyePosition[0] += desiredEye[0];
+                camera->view.eyePosition[1] += desiredEye[1];
+                camera->view.eyePosition[2] += desiredEye[2];
             }
         }
         break;
     case CAMERA_ALTERNATE_CHASE_MODE:
-        oldEye[0] = state->view.eyePosition[0];
-        oldEye[1] = state->view.eyePosition[1];
-        oldEye[2] = state->view.eyePosition[2];
+        oldEye[0] = camera->view.eyePosition[0];
+        oldEye[1] = camera->view.eyePosition[1];
+        oldEye[2] = camera->view.eyePosition[2];
         desiredTarget[0] = racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0];
         desiredTarget[1] = racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1];
         desiredTarget[2] = racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2];
@@ -398,47 +444,47 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
         desiredEye[1] = racer->upVector[1];
         desiredEye[2] = racer->upVector[2];
         CrossProductWithXAxisFallback(desiredTarget, desiredEye, eyeDelta);
-        desiredTarget[0] = state->view.targetPosition[0] - state->view.eyePosition[0];
-        desiredTarget[1] = state->view.targetPosition[1] - state->view.eyePosition[1];
-        desiredTarget[2] = state->view.targetPosition[2] - state->view.eyePosition[2];
+        desiredTarget[0] = camera->view.targetPosition[0] - camera->view.eyePosition[0];
+        desiredTarget[1] = camera->view.targetPosition[1] - camera->view.eyePosition[1];
+        desiredTarget[2] = camera->view.targetPosition[2] - camera->view.eyePosition[2];
         CrossProductWithXAxisFallback(eyeDelta, desiredTarget, desiredUp);
         NormalizeVectorComponentsUnchecked(&desiredUp[0], &desiredUp[1], &desiredUp[2]);
-        state->view.upVector[0] =
-            (f32)((f64)state->view.upVector[0] +
+        camera->view.upVector[0] =
+            (f32)((f64)camera->view.upVector[0] +
                   (f64)(desiredUp[0] -
                         racer->gravity.acceleration[0] * ALTERNATE_CHASE_CAMERA_GRAVITY_SCALE -
-                        state->view.upVector[0]) *
+                        camera->view.upVector[0]) *
                       ALTERNATE_CHASE_CAMERA_UP_RESPONSE);
-        state->view.upVector[1] =
-            (f32)((f64)state->view.upVector[1] +
+        camera->view.upVector[1] =
+            (f32)((f64)camera->view.upVector[1] +
                   (f64)(desiredUp[1] -
                         racer->gravity.acceleration[1] * ALTERNATE_CHASE_CAMERA_GRAVITY_SCALE -
-                        state->view.upVector[1]) *
+                        camera->view.upVector[1]) *
                       ALTERNATE_CHASE_CAMERA_UP_RESPONSE);
-        state->view.upVector[2] =
-            (f32)((f64)state->view.upVector[2] +
+        camera->view.upVector[2] =
+            (f32)((f64)camera->view.upVector[2] +
                   (f64)(desiredUp[2] -
                         racer->gravity.acceleration[2] * ALTERNATE_CHASE_CAMERA_GRAVITY_SCALE -
-                        state->view.upVector[2]) *
+                        camera->view.upVector[2]) *
                       ALTERNATE_CHASE_CAMERA_UP_RESPONSE);
-        eyeDelta[0] = state->view.upVector[0];
-        eyeDelta[1] = state->view.upVector[1];
-        eyeDelta[2] = state->view.upVector[2];
+        eyeDelta[0] = camera->view.upVector[0];
+        eyeDelta[1] = camera->view.upVector[1];
+        eyeDelta[2] = camera->view.upVector[2];
         CrossProductWithXAxisFallback(desiredTarget, eyeDelta, direction);
         NormalizeVectorComponentsUnchecked(&eyeDelta[0], &eyeDelta[1], &eyeDelta[2]);
         NormalizeVectorComponentsUnchecked(&direction[0], &direction[1], &direction[2]);
         lookDistance = DotProduct3(direction, desiredUp);
-        state->view.targetPosition[0] =
+        camera->view.targetPosition[0] =
             (racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0]) *
                 ALTERNATE_CHASE_CAMERA_TARGET_CHASSIS_FRACTION +
             racer->chassisEndpoints[1][0] + eyeDelta[0] * ALTERNATE_CHASE_CAMERA_TARGET_HEIGHT -
             direction[0] * lookDistance * ALTERNATE_CHASE_CAMERA_TARGET_ROLL_SCALE;
-        state->view.targetPosition[1] =
+        camera->view.targetPosition[1] =
             (racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1]) *
                 ALTERNATE_CHASE_CAMERA_TARGET_CHASSIS_FRACTION +
             racer->chassisEndpoints[1][1] + eyeDelta[1] * ALTERNATE_CHASE_CAMERA_TARGET_HEIGHT -
             direction[1] * lookDistance * ALTERNATE_CHASE_CAMERA_TARGET_ROLL_SCALE;
-        state->view.targetPosition[2] =
+        camera->view.targetPosition[2] =
             (racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2]) *
                 ALTERNATE_CHASE_CAMERA_TARGET_CHASSIS_FRACTION +
             racer->chassisEndpoints[1][2] + eyeDelta[2] * ALTERNATE_CHASE_CAMERA_TARGET_HEIGHT -
@@ -472,9 +518,9 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
                                                 direction[0],
                                                 direction[1],
                                                 direction[2],
-                                                state->view.upVector[0],
-                                                state->view.upVector[1],
-                                                state->view.upVector[2]);
+                                                camera->view.upVector[0],
+                                                camera->view.upVector[1],
+                                                camera->view.upVector[2]);
         switch (g_abCameraViewportKinds[g_nSplitScreenLayout][racer->soundRacerIndex]) {
         case CAMERA_VIEWPORT_FULL:
             guMtxXFML((u32 *)&racer->cameraOrientation,
@@ -546,110 +592,120 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
             }
             break;
         }
-        displacement[0] = state->view.eyePosition[0];
-        displacement[1] = state->view.eyePosition[1];
-        displacement[2] = state->view.eyePosition[2];
-        desiredTarget[0] = state->view.targetPosition[0] - state->view.eyePosition[0];
-        desiredTarget[1] = state->view.targetPosition[1] - state->view.eyePosition[1];
-        desiredTarget[2] = state->view.targetPosition[2] - state->view.eyePosition[2];
+        displacement[0] = camera->view.eyePosition[0];
+        displacement[1] = camera->view.eyePosition[1];
+        displacement[2] = camera->view.eyePosition[2];
+        desiredTarget[0] = camera->view.targetPosition[0] - camera->view.eyePosition[0];
+        desiredTarget[1] = camera->view.targetPosition[1] - camera->view.eyePosition[1];
+        desiredTarget[2] = camera->view.targetPosition[2] - camera->view.eyePosition[2];
         NormalizeVectorComponentsUnchecked(&desiredTarget[0], &desiredTarget[1], &desiredTarget[2]);
-        desiredEye[0] = (state->view.targetPosition[0] + heightOffset[0]) - displacement[0];
-        desiredEye[1] = (state->view.targetPosition[1] + heightOffset[1]) - displacement[1];
-        desiredEye[2] = (state->view.targetPosition[2] + heightOffset[2]) - displacement[2];
+        desiredEye[0] =
+            (camera->view.targetPosition[0] + heightOffset[0]) - camera->view.eyePosition[0];
+        desiredEye[1] =
+            (camera->view.targetPosition[1] + heightOffset[1]) - camera->view.eyePosition[1];
+        desiredEye[2] =
+            (camera->view.targetPosition[2] + heightOffset[2]) - camera->view.eyePosition[2];
         DotProduct3(desiredEye, desiredTarget);
         displacement[0] =
-            (state->view.targetPosition[0] + heightOffset[0]) - state->view.eyePosition[0];
+            (camera->view.targetPosition[0] + heightOffset[0]) - camera->view.eyePosition[0];
         displacement[1] =
-            (state->view.targetPosition[1] + heightOffset[1]) - state->view.eyePosition[1];
+            (camera->view.targetPosition[1] + heightOffset[1]) - camera->view.eyePosition[1];
         displacement[2] =
-            (state->view.targetPosition[2] + heightOffset[2]) - state->view.eyePosition[2];
+            (camera->view.targetPosition[2] + heightOffset[2]) - camera->view.eyePosition[2];
         memcpy(eyeDelta, displacement, sizeof(displacement));
-        lookDistance =
+        vectorLength =
             __builtin_sqrtf(displacement[0] * displacement[0] + displacement[1] * displacement[1] +
                             displacement[2] * displacement[2]);
-        eyeDelta[0] /= lookDistance;
-        eyeDelta[1] /= lookDistance;
-        eyeDelta[2] /= lookDistance;
+        eyeDelta[0] /= vectorLength;
+        eyeDelta[1] /= vectorLength;
+        eyeDelta[2] /= vectorLength;
         spring = ALTERNATE_CHASE_CAMERA_SPRING;
-        state->eyeVelocity[0] = (f32)((f64)state->eyeVelocity[0] + (f64)displacement[0] * spring);
-        state->eyeVelocity[1] = (f32)((f64)state->eyeVelocity[1] + (f64)displacement[1] * spring);
-        state->eyeVelocity[2] = (f32)((f64)state->eyeVelocity[2] + (f64)displacement[2] * spring);
-        state->view.eyePosition[0] += state->eyeVelocity[0];
-        state->view.eyePosition[1] += state->eyeVelocity[1];
-        state->view.eyePosition[2] += state->eyeVelocity[2];
-        state->eyeVelocity[0] =
-            (f32)((f64)state->eyeVelocity[0] * ALTERNATE_CHASE_CAMERA_VELOCITY_DAMPING);
-        state->eyeVelocity[1] =
-            (f32)((f64)state->eyeVelocity[1] * ALTERNATE_CHASE_CAMERA_VELOCITY_DAMPING);
-        state->eyeVelocity[2] =
-            (f32)((f64)state->eyeVelocity[2] * ALTERNATE_CHASE_CAMERA_VELOCITY_DAMPING);
-        state->eyeVelocity[0] =
-            (f32)((f64)state->eyeVelocity[0] +
-                  ((f64)state->racer->velocity[0] -
-                   (f64)state->eyeVelocity[0] * ALTERNATE_CHASE_CAMERA_VELOCITY_FOLLOW_SCALE) *
+        camera->eyeVelocity[0] = (f32)((f64)camera->eyeVelocity[0] + (f64)displacement[0] * spring);
+        camera->eyeVelocity[1] = (f32)((f64)camera->eyeVelocity[1] + (f64)displacement[1] * spring);
+        camera->eyeVelocity[2] = (f32)((f64)camera->eyeVelocity[2] + (f64)displacement[2] * spring);
+        camera->view.eyePosition[0] += camera->eyeVelocity[0];
+        camera->view.eyePosition[1] += camera->eyeVelocity[1];
+        camera->view.eyePosition[2] += camera->eyeVelocity[2];
+        camera->eyeVelocity[0] =
+            (f32)((f64)camera->eyeVelocity[0] * ALTERNATE_CHASE_CAMERA_VELOCITY_DAMPING);
+        camera->eyeVelocity[1] =
+            (f32)((f64)camera->eyeVelocity[1] * ALTERNATE_CHASE_CAMERA_VELOCITY_DAMPING);
+        camera->eyeVelocity[2] =
+            (f32)((f64)camera->eyeVelocity[2] * ALTERNATE_CHASE_CAMERA_VELOCITY_DAMPING);
+        camera->eyeVelocity[0] =
+            (f32)((f64)camera->eyeVelocity[0] +
+                  ((f64)camera->racer->velocity[0] -
+                   (f64)camera->eyeVelocity[0] * ALTERNATE_CHASE_CAMERA_VELOCITY_FOLLOW_SCALE) *
                       ALTERNATE_CHASE_CAMERA_VELOCITY_FOLLOW_RESPONSE);
-        state->eyeVelocity[1] =
-            (f32)((f64)state->eyeVelocity[1] +
-                  ((f64)state->racer->velocity[1] -
-                   (f64)state->eyeVelocity[1] * ALTERNATE_CHASE_CAMERA_VELOCITY_FOLLOW_SCALE) *
+        camera->eyeVelocity[1] =
+            (f32)((f64)camera->eyeVelocity[1] +
+                  ((f64)camera->racer->velocity[1] -
+                   (f64)camera->eyeVelocity[1] * ALTERNATE_CHASE_CAMERA_VELOCITY_FOLLOW_SCALE) *
                       ALTERNATE_CHASE_CAMERA_VELOCITY_FOLLOW_RESPONSE);
-        state->eyeVelocity[2] =
-            (f32)((f64)state->eyeVelocity[2] +
-                  ((f64)state->racer->velocity[2] -
-                   (f64)state->eyeVelocity[2] * ALTERNATE_CHASE_CAMERA_VELOCITY_FOLLOW_SCALE) *
+        camera->eyeVelocity[2] =
+            (f32)((f64)camera->eyeVelocity[2] +
+                  ((f64)camera->racer->velocity[2] -
+                   (f64)camera->eyeVelocity[2] * ALTERNATE_CHASE_CAMERA_VELOCITY_FOLLOW_SCALE) *
                       ALTERNATE_CHASE_CAMERA_VELOCITY_FOLLOW_RESPONSE);
         if (reset) {
-            state->view.eyePosition[0] = state->view.targetPosition[0] + heightOffset[0];
-            state->view.eyePosition[1] = state->view.targetPosition[1] + heightOffset[1];
-            state->view.eyePosition[2] = state->view.targetPosition[2] + heightOffset[2];
-            state->eyeVelocity[0] = 0;
-            state->eyeVelocity[1] = 0;
-            state->eyeVelocity[2] = 0;
+            f32 eyeX = camera->view.targetPosition[0] + heightOffset[0];
+            f32 eyeY = camera->view.targetPosition[1] + heightOffset[1];
+            f32 eyeZ = camera->view.targetPosition[2] + heightOffset[2];
+
+            camera->eyeVelocity[0] = 0;
+            camera->eyeVelocity[1] = 0;
+            camera->eyeVelocity[2] = 0;
+            camera->view.eyePosition[0] = eyeX;
+            camera->view.eyePosition[1] = eyeY;
+            camera->view.eyePosition[2] = eyeZ;
         }
-        desiredTarget[0] = state->view.eyePosition[0] - state->view.targetPosition[0];
-        desiredTarget[1] = state->view.eyePosition[1] - state->view.targetPosition[1];
-        desiredTarget[2] = state->view.eyePosition[2] - state->view.targetPosition[2];
+        desiredTarget[0] = camera->view.eyePosition[0] - camera->view.targetPosition[0];
+        desiredTarget[1] = camera->view.eyePosition[1] - camera->view.targetPosition[1];
+        desiredTarget[2] = camera->view.eyePosition[2] - camera->view.targetPosition[2];
         lookDistance = __builtin_sqrtf(desiredTarget[0] * desiredTarget[0] +
                                        desiredTarget[1] * desiredTarget[1] +
                                        desiredTarget[2] * desiredTarget[2]);
         NormalizeVectorComponentsUnchecked(&desiredTarget[0], &desiredTarget[1], &desiredTarget[2]);
         if (lookDistance < ALTERNATE_CHASE_CAMERA_MINIMUM_DISTANCE) {
-            state->view.eyePosition[0] = state->view.targetPosition[0] +
-                                         desiredTarget[0] * ALTERNATE_CHASE_CAMERA_MINIMUM_DISTANCE;
-            state->view.eyePosition[1] = state->view.targetPosition[1] +
-                                         desiredTarget[1] * ALTERNATE_CHASE_CAMERA_MINIMUM_DISTANCE;
-            state->view.eyePosition[2] = state->view.targetPosition[2] +
-                                         desiredTarget[2] * ALTERNATE_CHASE_CAMERA_MINIMUM_DISTANCE;
+            camera->view.eyePosition[0] =
+                camera->view.targetPosition[0] +
+                desiredTarget[0] * ALTERNATE_CHASE_CAMERA_MINIMUM_DISTANCE;
+            camera->view.eyePosition[1] =
+                camera->view.targetPosition[1] +
+                desiredTarget[1] * ALTERNATE_CHASE_CAMERA_MINIMUM_DISTANCE;
+            camera->view.eyePosition[2] =
+                camera->view.targetPosition[2] +
+                desiredTarget[2] * ALTERNATE_CHASE_CAMERA_MINIMUM_DISTANCE;
         }
         if (g_nFinishDetectionDisabled &&
             g_nLoadedRaceTrackIndex != RACER_ALTERNATE_MOVEMENT_SCENE) {
             direction[0] = racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0];
             direction[1] = racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1];
             direction[2] = racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2];
-            state->view.targetPosition[0] = state->view.eyePosition[0] + direction[0];
-            state->view.targetPosition[1] = state->view.eyePosition[1] + direction[1];
-            state->view.targetPosition[2] = state->view.eyePosition[2] + direction[2];
+            camera->view.targetPosition[0] = camera->view.eyePosition[0] + direction[0];
+            camera->view.targetPosition[1] = camera->view.eyePosition[1] + direction[1];
+            camera->view.targetPosition[2] = camera->view.eyePosition[2] + direction[2];
         }
-        desiredEye[0] = state->view.eyePosition[0];
-        desiredEye[1] = state->view.eyePosition[1];
-        desiredEye[2] = state->view.eyePosition[2];
-        ResolveTrackPathProbeBranches(&state->pathTracking, desiredEye, desiredTarget);
-        InterpolateTrackFogAtCamera(state);
+        desiredEye[0] = camera->view.eyePosition[0];
+        desiredEye[1] = camera->view.eyePosition[1];
+        desiredEye[2] = camera->view.eyePosition[2];
+        ResolveTrackPathProbeBranches(&camera->pathTracking, desiredEye, desiredTarget);
+        InterpolateTrackFogAtCamera(camera);
         if (!reset) {
-            desiredEye[0] = state->view.eyePosition[0];
-            desiredEye[1] = state->view.eyePosition[1];
-            desiredEye[2] = state->view.eyePosition[2];
+            desiredEye[0] = camera->view.eyePosition[0];
+            desiredEye[1] = camera->view.eyePosition[1];
+            desiredEye[2] = camera->view.eyePosition[2];
             RunActiveTrackMovementProbe(
                 oldEye, desiredEye, CAMERA_MOVEMENT_PROBE_RADIUS, &movementContact);
-            desiredEye[0] = desiredEye[0] - state->view.eyePosition[0];
-            desiredEye[1] = desiredEye[1] - state->view.eyePosition[1];
-            desiredEye[2] = desiredEye[2] - state->view.eyePosition[2];
-            state->eyeVelocity[0] += desiredEye[0];
-            state->eyeVelocity[1] += desiredEye[1];
-            state->eyeVelocity[2] += desiredEye[2];
-            state->view.eyePosition[0] += desiredEye[0];
-            state->view.eyePosition[1] += desiredEye[1];
-            state->view.eyePosition[2] += desiredEye[2];
+            desiredEye[0] = desiredEye[0] - camera->view.eyePosition[0];
+            desiredEye[1] = desiredEye[1] - camera->view.eyePosition[1];
+            desiredEye[2] = desiredEye[2] - camera->view.eyePosition[2];
+            camera->eyeVelocity[0] += desiredEye[0];
+            camera->eyeVelocity[1] += desiredEye[1];
+            camera->eyeVelocity[2] += desiredEye[2];
+            camera->view.eyePosition[0] += desiredEye[0];
+            camera->view.eyePosition[1] += desiredEye[1];
+            camera->view.eyePosition[2] += desiredEye[2];
         }
         break;
     case CAMERA_FIRST_PERSON_MODE:
@@ -660,20 +716,20 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
         desiredEye[1] = racer->upVector[1];
         desiredEye[2] = racer->upVector[2];
         CrossProductWithXAxisFallback(desiredTarget, desiredEye, eyeDelta);
-        desiredTarget[0] = state->view.targetPosition[0] - state->view.eyePosition[0];
-        desiredTarget[1] = state->view.targetPosition[1] - state->view.eyePosition[1];
-        desiredTarget[2] = state->view.targetPosition[2] - state->view.eyePosition[2];
+        desiredTarget[0] = camera->view.targetPosition[0] - camera->view.eyePosition[0];
+        desiredTarget[1] = camera->view.targetPosition[1] - camera->view.eyePosition[1];
+        desiredTarget[2] = camera->view.targetPosition[2] - camera->view.eyePosition[2];
         CrossProductWithXAxisFallback(eyeDelta, desiredTarget, desiredUp);
         NormalizeVectorComponentsUnchecked(&desiredUp[0], &desiredUp[1], &desiredUp[2]);
-        state->view.upVector[0] =
-            (f32)((f64)state->view.upVector[0] +
-                  (f64)(desiredUp[0] - state->view.upVector[0]) * FIRST_PERSON_CAMERA_UP_RESPONSE);
-        state->view.upVector[1] =
-            (f32)((f64)state->view.upVector[1] +
-                  (f64)(desiredUp[1] - state->view.upVector[1]) * FIRST_PERSON_CAMERA_UP_RESPONSE);
-        state->view.upVector[2] =
-            (f32)((f64)state->view.upVector[2] +
-                  (f64)(desiredUp[2] - state->view.upVector[2]) * FIRST_PERSON_CAMERA_UP_RESPONSE);
+        camera->view.upVector[0] =
+            (f32)((f64)camera->view.upVector[0] +
+                  (f64)(desiredUp[0] - camera->view.upVector[0]) * FIRST_PERSON_CAMERA_UP_RESPONSE);
+        camera->view.upVector[1] =
+            (f32)((f64)camera->view.upVector[1] +
+                  (f64)(desiredUp[1] - camera->view.upVector[1]) * FIRST_PERSON_CAMERA_UP_RESPONSE);
+        camera->view.upVector[2] =
+            (f32)((f64)camera->view.upVector[2] +
+                  (f64)(desiredUp[2] - camera->view.upVector[2]) * FIRST_PERSON_CAMERA_UP_RESPONSE);
         desiredTarget[0] = racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0];
         desiredTarget[1] = racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1];
         desiredTarget[2] = racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2];
@@ -695,12 +751,12 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
                        racer->frontTrackContact.surfaceCorrection[1];
         direction[2] = racer->rearTrackContact.surfaceCorrection[2] +
                        racer->frontTrackContact.surfaceCorrection[2];
-        contactSpeed = __builtin_sqrtf(direction[0] * direction[0] + direction[1] * direction[1] +
+        vectorLength = __builtin_sqrtf(direction[0] * direction[0] + direction[1] * direction[1] +
                                        direction[2] * direction[2]);
-        eyeDelta[0] = desiredEye[0] - state->view.eyePosition[0];
-        eyeDelta[1] = desiredEye[1] - state->view.eyePosition[1];
-        eyeDelta[2] = desiredEye[2] - state->view.eyePosition[2];
-        if (contactSpeed > 0) {
+        eyeDelta[0] = desiredEye[0] - camera->view.eyePosition[0];
+        eyeDelta[1] = desiredEye[1] - camera->view.eyePosition[1];
+        eyeDelta[2] = desiredEye[2] - camera->view.eyePosition[2];
+        if (vectorLength > 0) {
             NormalizeVectorComponentsUnchecked(&direction[0], &direction[1], &direction[2]);
         } else {
             eyeDelta[0] = (f32)((f64)eyeDelta[0] -
@@ -717,13 +773,13 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
                                                    FIRST_PERSON_CAMERA_EYE_CONTACT_DAMPING);
         eyeDelta[2] = (f32)((f64)eyeDelta[2] - (f64)(direction[2] * lookDistance) *
                                                    FIRST_PERSON_CAMERA_EYE_CONTACT_DAMPING);
-        state->view.eyePosition[0] += eyeDelta[0];
-        state->view.eyePosition[1] += eyeDelta[1];
-        state->view.eyePosition[2] += eyeDelta[2];
-        eyeDelta[0] = desiredTarget[0] - state->view.targetPosition[0];
-        eyeDelta[1] = desiredTarget[1] - state->view.targetPosition[1];
-        eyeDelta[2] = desiredTarget[2] - state->view.targetPosition[2];
-        if (contactSpeed == 0) {
+        camera->view.eyePosition[0] += eyeDelta[0];
+        camera->view.eyePosition[1] += eyeDelta[1];
+        camera->view.eyePosition[2] += eyeDelta[2];
+        eyeDelta[0] = desiredTarget[0] - camera->view.targetPosition[0];
+        eyeDelta[1] = desiredTarget[1] - camera->view.targetPosition[1];
+        eyeDelta[2] = desiredTarget[2] - camera->view.targetPosition[2];
+        if (vectorLength == 0) {
             eyeDelta[0] = (f32)((f64)eyeDelta[0] -
                                 (f64)eyeDelta[0] * FIRST_PERSON_CAMERA_STATIONARY_TARGET_DAMPING);
             eyeDelta[1] = (f32)((f64)eyeDelta[1] -
@@ -738,54 +794,54 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
                                                    FIRST_PERSON_CAMERA_TARGET_CONTACT_DAMPING);
         eyeDelta[2] = (f32)((f64)eyeDelta[2] - (f64)(direction[2] * lookDistance) *
                                                    FIRST_PERSON_CAMERA_TARGET_CONTACT_DAMPING);
-        state->view.targetPosition[0] += eyeDelta[0];
-        state->view.targetPosition[1] += eyeDelta[1];
-        state->view.targetPosition[2] += eyeDelta[2];
+        camera->view.targetPosition[0] += eyeDelta[0];
+        camera->view.targetPosition[1] += eyeDelta[1];
+        camera->view.targetPosition[2] += eyeDelta[2];
         if (reset) {
-            state->view.eyePosition[0] = desiredEye[0];
-            state->view.eyePosition[1] = desiredEye[1];
-            state->view.eyePosition[2] = desiredEye[2];
-            state->view.targetPosition[0] = desiredTarget[0];
-            state->view.targetPosition[1] = desiredTarget[1];
-            state->view.targetPosition[2] = desiredTarget[2];
+            camera->view.eyePosition[0] = desiredEye[0];
+            camera->view.eyePosition[1] = desiredEye[1];
+            camera->view.eyePosition[2] = desiredEye[2];
+            camera->view.targetPosition[0] = desiredTarget[0];
+            camera->view.targetPosition[1] = desiredTarget[1];
+            camera->view.targetPosition[2] = desiredTarget[2];
         }
-        ResolveTrackPathProbeBranches(&state->pathTracking, desiredEye, desiredTarget);
-        InterpolateTrackFogAtCamera(state);
+        ResolveTrackPathProbeBranches(&camera->pathTracking, desiredEye, desiredTarget);
+        InterpolateTrackFogAtCamera(camera);
         break;
     case CAMERA_RECOVERY_PORTAL_MODE:
-        oldEye[0] = state->view.eyePosition[0];
-        oldEye[1] = state->view.eyePosition[1];
-        oldEye[2] = state->view.eyePosition[2];
-        sample = state->pathTracking.activeSample;
-        CrossProductWithXAxisFallback(state->pathTracking.sampleDirections[sample],
-                                      state->pathTracking.sampleLateralDirections[sample],
+        oldEye[0] = camera->view.eyePosition[0];
+        oldEye[1] = camera->view.eyePosition[1];
+        oldEye[2] = camera->view.eyePosition[2];
+        i = camera->pathTracking.activeSample;
+        CrossProductWithXAxisFallback(camera->pathTracking.sampleDirections[i],
+                                      camera->pathTracking.sampleLateralDirections[i],
                                       eyeDelta);
         NormalizeVectorComponentsUnchecked(&eyeDelta[0], &eyeDelta[1], &eyeDelta[2]);
-        desiredEye[0] = state->view.targetPosition[0] - state->view.eyePosition[0];
-        desiredEye[1] = state->view.targetPosition[1] - state->view.eyePosition[1];
-        desiredEye[2] = state->view.targetPosition[2] - state->view.eyePosition[2];
+        desiredEye[0] = camera->view.targetPosition[0] - camera->view.eyePosition[0];
+        desiredEye[1] = camera->view.targetPosition[1] - camera->view.eyePosition[1];
+        desiredEye[2] = camera->view.targetPosition[2] - camera->view.eyePosition[2];
         lookDistance =
             __builtin_sqrtf(desiredEye[0] * desiredEye[0] + desiredEye[1] * desiredEye[1] +
                             desiredEye[2] * desiredEye[2]);
-        memcpy(desiredEye, state->pathTracking.samplePositions[sample], sizeof(desiredEye));
-        memcpy(desiredTarget, state->pathTracking.samplePositions[sample], sizeof(desiredTarget));
-        desiredTarget[0] += state->pathTracking.sampleDirections[sample][0] * lookDistance;
-        desiredTarget[1] += state->pathTracking.sampleDirections[sample][1] * lookDistance;
-        desiredTarget[2] += state->pathTracking.sampleDirections[sample][2] * lookDistance;
+        memcpy(desiredEye, camera->pathTracking.samplePositions[i], sizeof(desiredEye));
+        memcpy(desiredTarget, camera->pathTracking.samplePositions[i], sizeof(desiredTarget));
+        desiredTarget[0] += camera->pathTracking.sampleDirections[i][0] * lookDistance;
+        desiredTarget[1] += camera->pathTracking.sampleDirections[i][1] * lookDistance;
+        desiredTarget[2] += camera->pathTracking.sampleDirections[i][2] * lookDistance;
         upOffsetX = eyeDelta[0] * RECOVERY_CAMERA_HEIGHT;
         upOffsetY = eyeDelta[1] * RECOVERY_CAMERA_HEIGHT;
         upOffsetZ = eyeDelta[2] * RECOVERY_CAMERA_HEIGHT;
-        desiredEye[0] -= state->view.eyePosition[0] + upOffsetX;
-        desiredEye[1] -= state->view.eyePosition[1] + upOffsetY;
-        desiredEye[2] -= state->view.eyePosition[2] + upOffsetZ;
+        desiredEye[0] -= camera->view.eyePosition[0] + upOffsetX;
+        desiredEye[1] -= camera->view.eyePosition[1] + upOffsetY;
+        desiredEye[2] -= camera->view.eyePosition[2] + upOffsetZ;
         eyeStepX = desiredEye[0] * RECOVERY_CAMERA_RESPONSE;
         eyeStepY = desiredEye[1] * RECOVERY_CAMERA_RESPONSE;
         eyeStepZ = desiredEye[2] * RECOVERY_CAMERA_RESPONSE;
         lookDistance =
             __builtin_sqrtf(eyeStepX * eyeStepX + eyeStepY * eyeStepY + eyeStepZ * eyeStepZ);
-        desiredTarget[0] = desiredTarget[0] - (state->view.targetPosition[0] + upOffsetX);
-        desiredTarget[1] = desiredTarget[1] - (state->view.targetPosition[1] + upOffsetY);
-        desiredTarget[2] = desiredTarget[2] - (state->view.targetPosition[2] + upOffsetZ);
+        desiredTarget[0] = desiredTarget[0] - (camera->view.targetPosition[0] + upOffsetX);
+        desiredTarget[1] = desiredTarget[1] - (camera->view.targetPosition[1] + upOffsetY);
+        desiredTarget[2] = desiredTarget[2] - (camera->view.targetPosition[2] + upOffsetZ);
         targetX = desiredTarget[0] * RECOVERY_CAMERA_RESPONSE;
         targetY = desiredTarget[1] * RECOVERY_CAMERA_RESPONSE;
         targetZ = desiredTarget[2] * RECOVERY_CAMERA_RESPONSE;
@@ -814,35 +870,35 @@ void UpdateRacerFollowCamera(RacerCameraState *camera, s32 reset) {
         desiredTarget[0] /= lookDistance;
         desiredTarget[1] /= lookDistance;
         desiredTarget[2] /= lookDistance;
-        state->view.eyePosition[0] += desiredEye[0];
-        state->view.eyePosition[1] += desiredEye[1];
-        state->view.eyePosition[2] += desiredEye[2];
-        state->view.targetPosition[0] += desiredTarget[0];
-        state->view.targetPosition[1] += desiredTarget[1];
-        state->view.targetPosition[2] += desiredTarget[2];
-        desiredEye[0] = state->view.eyePosition[0];
-        desiredEye[1] = state->view.eyePosition[1];
-        desiredEye[2] = state->view.eyePosition[2];
+        camera->view.eyePosition[0] += desiredEye[0];
+        camera->view.eyePosition[1] += desiredEye[1];
+        camera->view.eyePosition[2] += desiredEye[2];
+        camera->view.targetPosition[0] += desiredTarget[0];
+        camera->view.targetPosition[1] += desiredTarget[1];
+        camera->view.targetPosition[2] += desiredTarget[2];
+        desiredEye[0] = camera->view.eyePosition[0];
+        desiredEye[1] = camera->view.eyePosition[1];
+        desiredEye[2] = camera->view.eyePosition[2];
         RunActiveTrackMovementProbe(
             oldEye, desiredEye, CAMERA_MOVEMENT_PROBE_RADIUS, &movementContact);
-        state->view.eyePosition[0] = desiredEye[0];
-        state->view.eyePosition[1] = desiredEye[1];
-        state->view.eyePosition[2] = desiredEye[2];
+        camera->view.eyePosition[0] = desiredEye[0];
+        camera->view.eyePosition[1] = desiredEye[1];
+        camera->view.eyePosition[2] = desiredEye[2];
         break;
     }
-    state->frameDisplacement[0] = previousEye[0] + state->view.eyePosition[0];
-    state->frameDisplacement[1] = previousEye[1] + state->view.eyePosition[1];
-    state->frameDisplacement[2] = previousEye[2] + state->view.eyePosition[2];
-    eyeDelta[0] = state->view.targetPosition[0] - state->view.eyePosition[0];
-    eyeDelta[1] = state->view.targetPosition[1] - state->view.eyePosition[1];
-    eyeDelta[2] = state->view.targetPosition[2] - state->view.eyePosition[2];
+    camera->frameDisplacement[0] = previousEye[0] + camera->view.eyePosition[0];
+    camera->frameDisplacement[1] = previousEye[1] + camera->view.eyePosition[1];
+    camera->frameDisplacement[2] = previousEye[2] + camera->view.eyePosition[2];
+    eyeDelta[0] = camera->view.targetPosition[0] - camera->view.eyePosition[0];
+    eyeDelta[1] = camera->view.targetPosition[1] - camera->view.eyePosition[1];
+    eyeDelta[2] = camera->view.targetPosition[2] - camera->view.eyePosition[2];
     NormalizeVectorComponentsUnchecked(&eyeDelta[0], &eyeDelta[1], &eyeDelta[2]);
-    state->textureDepthOffset += DotProduct3(eyeDelta, state->frameDisplacement);
-    if ((f64)state->speedFieldOfViewScale <
+    camera->textureDepthOffset += DotProduct3(eyeDelta, camera->frameDisplacement);
+    if ((f64)camera->speedFieldOfViewScale <
         (f64)racer->boostStrength - CAMERA_BOOST_FIELD_OF_VIEW_RAMP_STEP) {
-        state->speedFieldOfViewScale =
-            (f32)((f64)state->speedFieldOfViewScale + CAMERA_BOOST_FIELD_OF_VIEW_RAMP_STEP);
+        camera->speedFieldOfViewScale =
+            (f32)((f64)camera->speedFieldOfViewScale + CAMERA_BOOST_FIELD_OF_VIEW_RAMP_STEP);
     } else {
-        state->speedFieldOfViewScale = racer->boostStrength;
+        camera->speedFieldOfViewScale = racer->boostStrength;
     }
 }

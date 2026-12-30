@@ -21,7 +21,7 @@ void InitializeRacerCamera(RaceViewportCameraCandidate *camera, RacerPhysicsStat
     camera->view.targetPosition[1] = g_flInitialRacerCameraTargetY;
     camera->view.targetPosition[2] = g_flInitialRacerCameraTargetZ;
     camera->view.upVector[1] = g_flInitialRacerCameraUpY;
-    racer->camera = &camera->view;
+    racer->camera = camera;
 
     for (index = 0; index < RACER_CAMERA_LABEL_CAPACITY; index++) {
         camera->racerLabelInView[index] = 0;
@@ -57,5 +57,5 @@ void InitializeRacerCamera(RaceViewportCameraCandidate *camera, RacerPhysicsStat
     camera->pathTracking.sampleDirections[0][2] = g_flInitialRacerCameraPathForwardZ;
     camera->pathTracking.sampleLateralDirections[0][0] = g_flInitialRacerCameraPathLateralX;
     ResolveTrackPathProbeBranches(&camera->pathTracking, position, up);
-    UpdateRacerFollowCamera(&camera->view, RACER_CAMERA_RESET_FOLLOW);
+    UpdateRacerFollowCamera(camera, RACER_CAMERA_RESET_FOLLOW);
 }
