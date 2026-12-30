@@ -1414,6 +1414,7 @@
     "__osException": "0x8007e6b0",
     "__osExceptionPreamble": "0x8007e6a0",
     "__osPopThread": "0x8007ee14",
+    "handle_CpU": "0x8007ec98",
     "send_mesg": "0x8007ebe4"
   },
   "src/n64/libultra/os/getcount.s": {

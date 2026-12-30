@@ -168,6 +168,7 @@ DotTrackCollisionVectors = 0x800AE7F8; // type:func size:0x30
 RenderDroppedRacerScorePickup = 0x80104B18; // type:func size:0x30
 GetCurrentMenuScreen = 0x8005E8DC; // type:func size:0x34
 SetMenuTransitionParameters = 0x8005F9F4; // type:func size:0x34
+handle_CpU = 0x8007EC98; // type:func size:0x34
 alInit = 0x800802EC; // type:func size:0x34
 alHeapInit = 0x80080320; // type:func size:0x34
 alCSPSetBank = 0x80081220; // type:func size:0x34

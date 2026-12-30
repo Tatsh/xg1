@@ -486,6 +486,11 @@ send_mesg:
     jr         $s2
     nop
     .size send_mesg, . - send_mesg
+
+/* A CP1 fault marks the running thread as using the FPU and requeues it. */
+    .globl handle_CpU
+    .type handle_CpU, @function
+handle_CpU:
 .Lhandle_CpU:
     lui        $at, (0x30000000 >> 16)
     and        $t1, $t0, $at
@@ -500,6 +505,8 @@ send_mesg:
     sw         $t1, 0x18($k0)
     b          .LenqueueRunning
     sw         $k1, 0x118($k0)
+    .size handle_CpU, . - handle_CpU
+
     .globl __osEnqueueAndYield
     .type __osEnqueueAndYield, @function
 __osEnqueueAndYield:
