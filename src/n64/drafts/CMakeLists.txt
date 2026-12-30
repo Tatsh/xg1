@@ -8,10 +8,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(opponentmarkers.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(
-    gamescheduler.c
-    PROPERTIES
-      COMPILE_OPTIONS "-fno-force-addr;-fno-expensive-optimizations")
-  set_source_files_properties(
     followcamera.c
     racerai.c
     racerphysics.c

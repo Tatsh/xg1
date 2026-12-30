@@ -1,8 +1,12 @@
-#include "framebuffer.h"
+#include "n64/framebuffer.h"
 
-#include "graphicsmemory.h"
+#include "n64/graphicsmemory.h"
 
-void ClearFramebufferToRgb(s32 red, s32 green, s32 blue) {
+#ifndef XG1_FRAMEBUFFER_CLEAR_DEFINITION
+#define XG1_FRAMEBUFFER_CLEAR_DEFINITION
+#endif
+
+XG1_FRAMEBUFFER_CLEAR_DEFINITION void ClearFramebufferToRgb(s32 red, s32 green, s32 blue) {
     u32 color;
 
     color = GPACK_RGBA5551(red, green, blue, 1);

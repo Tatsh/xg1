@@ -2242,6 +2242,9 @@
   "src/n64/racestage.c": {
     "AdvanceRaceModeStage": "0x80068c7c"
   },
+  "src/n64/racethreadstart.c": {
+    "StartRaceSimulationThread": "0x800538dc"
+  },
   "src/n64/radialflash.c": {
     "ApplyRadialRacerScreenFlash": "0x800f485c"
   },
@@ -2623,8 +2626,7 @@
     "RenderTallSplitRaceHud": "0x800c0e14"
   },
   "src/n64/taskthread.c": {
-    "StartMenuTaskThread": "0x8005c714",
-    "StartRaceSimulationThread": "0x800538dc"
+    "StartMenuTaskThread": "0x8005c714"
   },
   "src/n64/teleportpair.c": {
     "CreateRacerTeleportPortalPair": "0x800d4f8c"

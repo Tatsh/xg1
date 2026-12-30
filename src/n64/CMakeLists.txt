@@ -71,6 +71,7 @@ add_library(xg1_n64 STATIC
   spritebounds.c
   standaloneanimation.c
   taskthread.c
+  racethreadstart.c
   textentry.c
   textentryopen.c
   texturescroll.c

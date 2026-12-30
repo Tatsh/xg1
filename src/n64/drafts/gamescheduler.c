@@ -3,17 +3,24 @@
 #include "n64/gamesavestate.h"
 #include "n64/transitionpattern.h"
 
+#define XG1_FRAMEBUFFER_CLEAR_DEFINITION extern __inline__
+#include "n64/framebuffer.c"
+#undef XG1_FRAMEBUFFER_CLEAR_DEFINITION
+#define XG1_RACE_SIMULATION_THREAD_START_DEFINITION extern __inline__
+#include "n64/racethreadstart.c"
+#undef XG1_RACE_SIMULATION_THREAD_START_DEFINITION
+
 void RunGameTaskScheduler(void *argument) {
+    s32 menuState;
+    s32 rendering = 0;
     s32 graphicsYielded = 0;
     s32 audioFramePending = 0;
     s32 audioYieldRequested = 0;
-    RaceWorkerGraphicsFrameCandidate *pendingFrame = 0;
-    s32 raceState = SCHEDULER_WORKER_NEEDS_INITIALIZATION;
-    s32 menuState;
-    s32 pendingUpdates = 0;
-    s32 rendering = 0;
     s32 frameAvailable = 1;
     s32 pendingBytes = 0;
+    RaceWorkerGraphicsFrameCandidate *pendingFrame = 0;
+    s32 raceState = SCHEDULER_WORKER_NEEDS_INITIALIZATION;
+    s32 pendingUpdates = 0;
     s32 i;
 
     g_nSchedulerBlackoutRetraces = 0;
@@ -51,33 +58,11 @@ void RunGameTaskScheduler(void *argument) {
         g_bSchedulerControllerReadEnabled = 1;
     }
     g_nGraphicsTaskBufferIndex = 0;
-    menuState = SCHEDULER_WORKER_INITIALIZING;
     BeginRaceGraphicsFrame(g_pDoubleBufferedGraphicsTaskMemory, 0);
-    gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-    gDPSetFillColor(g_pGraphicsCommandWriteCursor++,
-                    GPACK_RGBA5551(0, 0, 0, 1) * SCHEDULER_FILL_COLOR_HALFWORD_REPEAT);
-    gDPSetCycleType(g_pGraphicsCommandWriteCursor++, G_CYC_FILL);
-    gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_NOOP, G_RM_NOOP2);
-    gDPFillRectangle(g_pGraphicsCommandWriteCursor++,
-                     0,
-                     0,
-                     SCHEDULER_SCREEN_WIDTH - 1,
-                     SCHEDULER_SCREEN_HEIGHT - 1);
-    gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-    gDPSetCycleType(g_pGraphicsCommandWriteCursor++, G_CYC_1CYCLE);
+    menuState = SCHEDULER_WORKER_INITIALIZING;
+    ClearFramebufferToRgb(0, 0, 0);
     FinishMenuDisplayList();
-    osCreateMesgQueue(&g_adRaceSimulationCommandQueue,
-                      g_apRaceSimulationCommandMessages,
-                      TASK_THREAD_MESSAGE_CAPACITY);
-    g_adRaceSimulationThreadContext.replyQueue = &g_adGameEventQueue;
-    g_adRaceSimulationThreadContext.commandQueue = &g_adRaceSimulationCommandQueue;
-    osCreateThread(&g_adRaceSimulationThread,
-                   RACE_SIMULATION_THREAD_ID,
-                   RunRaceSimulationWorkerThread,
-                   &g_adRaceSimulationThreadContext,
-                   g_abRaceSimulationThreadStackEnd,
-                   RACE_SIMULATION_THREAD_PRIORITY);
-    osStartThread(&g_adRaceSimulationThread);
+    StartRaceSimulationThread(&g_adGameEventQueue);
     StartMenuTaskThread(&g_adGameEventQueue);
     StartControllerPakWorkerThread(&g_adSerialEventQueue);
     osSendMesg(&g_adMenuTaskCommandQueue, &g_nInitializeSessionMessage, OS_MESG_NOBLOCK);
@@ -115,11 +100,12 @@ void RunGameTaskScheduler(void *argument) {
                 if (g_pCurrentRspGraphicsTask) {
                     audioYieldRequested = 1;
                     osSpTaskYield();
+                    audioFramePending = 1;
                 } else {
                     osSendMesg(&g_adGameEventQueue, &g_dwSpCompleteMessage, OS_MESG_NOBLOCK);
                     audioYieldRequested = 1;
+                    audioFramePending = 1;
                 }
-                audioFramePending = 1;
             }
             if (frameAvailable &&
                 ((g_nGraphicsDispatchTickCounter >= SCHEDULER_MIN_RENDER_RETRACES) & !rendering) &&
@@ -160,19 +146,7 @@ void RunGameTaskScheduler(void *argument) {
                     } else if (menuState & SCHEDULER_WORKER_RENDERING) {
                         osSendMesg(&g_adMenuTaskCommandQueue, &g_nRenderMessage, OS_MESG_NOBLOCK);
                     } else {
-                        gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-                        gDPSetFillColor(g_pGraphicsCommandWriteCursor++,
-                                        GPACK_RGBA5551(0, 0, 0, 1) *
-                                            SCHEDULER_FILL_COLOR_HALFWORD_REPEAT);
-                        gDPSetCycleType(g_pGraphicsCommandWriteCursor++, G_CYC_FILL);
-                        gDPSetRenderMode(g_pGraphicsCommandWriteCursor++, G_RM_NOOP, G_RM_NOOP2);
-                        gDPFillRectangle(g_pGraphicsCommandWriteCursor++,
-                                         0,
-                                         0,
-                                         SCHEDULER_SCREEN_WIDTH - 1,
-                                         SCHEDULER_SCREEN_HEIGHT - 1);
-                        gDPPipeSync(g_pGraphicsCommandWriteCursor++);
-                        gDPSetCycleType(g_pGraphicsCommandWriteCursor++, G_CYC_1CYCLE);
+                        ClearFramebufferToRgb(0, 0, 0);
                         osSendMesg(&g_adGameEventQueue, &g_nRenderCompleteMessage, OS_MESG_NOBLOCK);
                     }
                     rendering = 1;
@@ -180,14 +154,20 @@ void RunGameTaskScheduler(void *argument) {
                 }
             }
             ++g_nGraphicsDispatchTickCounter;
-            if (g_nScreenshotCapturePhase || pendingUpdates >= SCHEDULER_MAX_PENDING_UPDATES ||
-                (menuState & SCHEDULER_WORKER_UPDATING)) {
+            if (g_nScreenshotCapturePhase) {
+                break;
+            }
+            if (pendingUpdates >= SCHEDULER_MAX_PENDING_UPDATES) {
+                break;
+            }
+            if (menuState & SCHEDULER_WORKER_UPDATING) {
                 break;
             }
             if (!(raceState & SCHEDULER_WORKER_NEEDS_INITIALIZATION)) {
                 for (i = 0; i < g_sLiveGameSave.raceSetupLocalPlayerCount; ++i) {
                     g_adRacerControlInputs[i] =
-                        g_adControllerPadState[g_adActiveRaceEntrantProfiles[i]->controllerIndex];
+                        g_adControllerPadState[g_sLiveGameSave.activeEntrantProfiles[i]
+                                                   ->identity.controllerIndex];
                 }
                 for (; i < MAXCONTROLLERS; ++i) {
                     g_adRacerControlInputs[i].button = 0;
@@ -266,9 +246,9 @@ void RunGameTaskScheduler(void *argument) {
                 g_pCurrentRspGraphicsTask = 0;
             }
             if (audioFramePending) {
-                audioFramePending = 0;
                 BuildNextAudioFrameTask();
             }
+            audioFramePending = 0;
             break;
         case GAME_EVENT_CONTROLLER_BUS_AVAILABLE:
             g_bSchedulerControllerReadEnabled = 1;

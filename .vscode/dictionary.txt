@@ -248,7 +248,6 @@ entsize
 envmix
 envmixer
 envmixernew
-envmixerparam
 epirawdma
 epirawread
 epirawwrite
@@ -825,6 +824,7 @@ racertriangleemit
 racertriangleupdate
 racerweapon
 racestage
+racethreadstart
 raceviewport
 raceworker
 radialflash

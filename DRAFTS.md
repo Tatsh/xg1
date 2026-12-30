@@ -25,7 +25,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DeserializeDriverSaveRecord](src/n64/drafts/driversaveread.c)                   | `0x80067318` | 100.00%             | 1016           | 1016           | Yes         |
 | [UpdateRacerFollowCamera](src/n64/drafts/followcamera.c)                         | `0x800a2e38` | 96.82%              | 8956           | 8960           | No          |
 | [RenderFramebufferTileTransition](src/n64/drafts/framebuffertiles.c)             | `0x800ef808` | 100.00%             | 1648           | 1648           | Yes         |
-| [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                           | `0x80053978` | 91.87%              | 3308           | 3332           | No          |
+| [RunGameTaskScheduler](src/n64/drafts/gamescheduler.c)                           | `0x80053978` | 100.00%             | 3308           | 3308           | Yes         |
 | [AcquireProceduralTextureStyle](src/n64/drafts/heatstyle.c)                      | `0x800b2324` | 100.00%             | 484            | 484            | Yes         |
 | [RenderLensFlareSourceForView](src/n64/drafts/lensflarerender.c)                 | `0x800ff98c` | 100.00%             | 2812           | 2812           | Yes         |
 | [LoadLevelResources](src/n64/drafts/levelresources.c)                            | `0x8004f954` | 92.51%              | 8272           | 8220           | No          |
