@@ -1,13 +1,22 @@
 #include "weaponupdate.h"
 
+#include "n64/camera.h"
 #include "n64/drafts/weaponrender.h"
 #include "n64/drafts/weaponrender_types.h"
+#include "n64/graphicsmemory.h"
 #include "n64/lighting.h"
+#include "n64/matrix.h"
+#include "n64/racer.h"
 #include "n64/racerreset.h"
 #include "n64/rotatingbeamcreate.h"
+#include "n64/scene.h"
 #include "n64/sceneallocation.h"
 #include "n64/visiblescene.h"
+#include "n64/weaponcontroller.h"
+#include "n64/weaponmount.h"
 #include "portal.h"
+#include "random.h"
+#include "vector.h"
 
 RacerWeaponControllerCandidate *CreateRacerWeaponController(RacerPhysicsStateCandidate *racer) {
     RacerWeaponControllerCandidate *controller;
@@ -1459,4 +1468,2683 @@ void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
         controller->addedOffset[2] =
             InterpolateFloatWith4096Weight(controller->addedOffset[2], targetZ, scalar);
     }
+}
+
+/*
+ * @ghidraAddress USA: 0x800c93a4
+ * @stub
+ * Weapon identifiers, controller layouts, and phase constants remain unfinished.
+ */
+void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
+                                 RenderableSceneObjectCandidate *object,
+                                 s32 bufferIndex) {
+    RacerWeaponControllerCandidate *controller = (RacerWeaponControllerCandidate *)object;
+    RacerState *racer = controller->racer;
+    Gfx *cursor;
+    Gfx *effectCursor;
+    WeaponMountConfiguration *configuration;
+    f32 rotation[4][4];
+    f32 orientation[4][4];
+    f32 localMatrix[4][4];
+    f32 worldMatrix[4][4];
+    Mtx reflectionMatrix;
+    f32 delta[3];
+    f32 referenceOrigin[3];
+    f32 origin[3];
+    f32 transformed[3];
+    f32 sideSigns[5] = {0, -1, -1, 1, 1};
+    f32 glowPositions[5][3];
+    f32 localGlowOffsets[5][3] = {
+        {0, 0, 10}, {-8.5f, 0, 10}, {-22, 0, 10}, {8.5f, 0, 10}, {22, 0, 10}};
+    Gfx *burstModels[5] = {g_adWeaponBurstFirstModel,
+                           g_adWeaponBurstSecondModel,
+                           g_adWeaponBurstThirdModel,
+                           g_adWeaponBurstFourthModel,
+                           g_adWeaponBurstFifthModel};
+    u8 burstColors[4][4] = {{255, 0, 155, 0}, {232, 0, 255, 0}, {0, 120, 255, 0}, {107, 0, 255, 0}};
+    f32 glowScale;
+    f32 lateralOffset;
+    f32 positiveOffset;
+    f32 negativeOffset;
+    f32 rowAngle;
+    f64 step;
+    s32 culled;
+    s32 alpha;
+    s32 i;
+    u8 green;
+    u8 blue;
+    u8 red;
+    s32 textureFrame;
+    s32 tableIndex;
+
+    object->displayListStart = g_pAlternateDisplayListCursor;
+    lateralOffset = camera->farClipDistance + 500;
+    delta[0] = camera->view.eyePosition[0] - racer->chassisEndpoints[1][0];
+    delta[1] = camera->view.eyePosition[1] - racer->chassisEndpoints[1][1];
+    delta[2] = camera->view.eyePosition[2] - racer->chassisEndpoints[1][2];
+    culled = 0;
+    if (delta[0] > lateralOffset || delta[0] < -lateralOffset) {
+        culled = 1;
+    }
+    if (delta[1] > lateralOffset || delta[1] < -lateralOffset) {
+        culled = 1;
+    }
+    if (delta[2] > lateralOffset || delta[2] < -lateralOffset) {
+        culled = 1;
+    }
+    if (!culled && controller->phase != 0) {
+        s32 weaponType;
+        f32 aimX;
+        f32 aimY;
+        f32 aimZ;
+
+        InterpolateTrackAmbientColorAtPosition(&controller->lighting,
+                                               controller->renderable.position[0],
+                                               controller->renderable.position[1],
+                                               controller->renderable.position[2],
+                                               0);
+        SelectStrongestLocalPointLights(&controller->lighting,
+                                        controller->renderable.position[0],
+                                        controller->renderable.position[1],
+                                        controller->renderable.position[2]);
+        cursor = CalculateWeaponAttachmentDisplacement(&controller->renderable.scene);
+        aimX = racer->chassisEndpoints[0][0] - racer->chassisEndpoints[1][0];
+        aimY = racer->chassisEndpoints[0][1] - racer->chassisEndpoints[1][1];
+        aimZ = racer->chassisEndpoints[0][2] - racer->chassisEndpoints[1][2];
+        gSPSetLights7(cursor++, controller->lighting.lightSets[bufferIndex]);
+        weaponType = controller->weaponType;
+        configuration = controller->mountConfiguration;
+        switch (weaponType) {
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+        case 16:
+        case 17:
+        case 18:
+        case 19:
+        case 20:
+        case 21: {
+            controller->renderable.position[0] += racer->position[0];
+            controller->renderable.position[1] += racer->position[1];
+            controller->renderable.position[2] += racer->position[2];
+            BuildDirectionUpOrientationMatrixF(orientation,
+                                               aimX,
+                                               aimY,
+                                               aimZ,
+                                               controller->upVector[0],
+                                               controller->upVector[1],
+                                               controller->upVector[2]);
+            CopyMatrixWithAddedTranslation(
+                orientation,
+                controller->matrices[0],
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(controller->matrices[0],
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRenderSetup);
+            gDPSetCombineLERP(cursor++,
+                              SHADE,
+                              0,
+                              TEXEL0,
+                              0,
+                              TEXEL0,
+                              0,
+                              PRIMITIVE,
+                              0,
+                              0,
+                              0,
+                              0,
+                              COMBINED,
+                              0,
+                              0,
+                              0,
+                              COMBINED);
+            alpha = InterpolateIntegersFixed12(0, 255, controller->transitionWeight >> 3);
+            if (controller->phase != 1 && controller->phase != 5) {
+                gDPSetRenderMode(cursor++,
+                                 GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA),
+                                 AA_EN | Z_CMP | Z_UPD | CVG_X_ALPHA | ALPHA_CVG_SEL |
+                                     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM));
+                alpha = 255;
+            }
+            gDPSetPrimColor(cursor++, 0, 0, 255, 255, 255, alpha);
+            gSPDisplayList(cursor++, g_adWeaponArticulatedBody);
+            if (controller->phase != 3 || controller->updateHingeMatrices != 0) {
+                BuildZRotationMatrixDegrees(rotation, controller->baseHingeAngle);
+                CopyMatrixWithAddedTranslation(
+                    rotation, controller->matrices[1], -20.624374f, -0.000091f, -0.000164f);
+                BuildZRotationMatrixDegrees(localMatrix, controller->tipHingeAngle);
+                CopyMatrixWithAddedTranslation(
+                    localMatrix, orientation, -18.692623138427734f, 1.568145f, -0.235715f);
+                MultiplyMatrices4x4AliasSafe(orientation, rotation, orientation);
+                CopyMatrixWithAddedTranslation(
+                    orientation, controller->matrices[2], -20.624374f, -0.000091f, -0.000164f);
+                BuildZRotationMatrixDegrees(rotation, -controller->baseHingeAngle);
+                CopyMatrixWithAddedTranslation(
+                    rotation, controller->matrices[3], 20.624376f, -0.000091f, -0.000164f);
+                BuildZRotationMatrixDegrees(localMatrix, -controller->tipHingeAngle);
+                CopyMatrixWithAddedTranslation(
+                    localMatrix, orientation, 18.158544540405273f, 1.568145f, -0.235715f);
+                MultiplyMatrices4x4AliasSafe(orientation, rotation, orientation);
+                CopyMatrixWithAddedTranslation(
+                    orientation, controller->matrices[4], 20.624376f, -0.000091f, -0.000164f);
+                if ((f64)controller->tipHingeAngle >= 30.0) {
+                    controller->updateHingeMatrices = 0;
+                }
+            }
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[1], controller->matrices[0], orientation);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponNegativeBase);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[2], controller->matrices[0], orientation);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponNegativeTip);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[3], controller->matrices[0], orientation);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponPositiveBase);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[4], controller->matrices[0], orientation);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponPositiveTip);
+            origin[0] = 0;
+            origin[1] = 0;
+            origin[2] = 0;
+            TransformPointByAffineMatrix(controller->matrices[0], origin, referenceOrigin);
+            BuildYRotationMatrixDegrees(orientation, configuration->yawDegrees);
+            for (i = 0; i < 5; ++i) {
+                if ((controller->activeMountMask >> i) & 1) {
+                    CopyMatrixWithAddedTranslation(orientation,
+                                                   localMatrix,
+                                                   configuration->position[0] * sideSigns[i],
+                                                   configuration->position[1],
+                                                   configuration->position[2]);
+                    if (i != 0) {
+                        MultiplyMatrices4x4AliasSafe(
+                            localMatrix, controller->matrices[i], localMatrix);
+                    }
+                    MultiplyMatrices4x4AliasSafe(localMatrix, controller->matrices[0], worldMatrix);
+                    TransformPointByAffineMatrix(worldMatrix, origin, transformed);
+                    racer->weaponMountPositions[i][0] =
+                        transformed[0] - referenceOrigin[0] + controller->renderable.position[0];
+                    racer->weaponMountPositions[i][1] =
+                        transformed[1] - referenceOrigin[1] + controller->renderable.position[1];
+                    racer->weaponMountPositions[i][2] =
+                        transformed[2] - referenceOrigin[2] + controller->renderable.position[2];
+                    PackFloatMatrixToRspFixed(
+                        worldMatrix, &(g_pSceneMatrixBuffer)[g_nSceneMatrixCount][bufferIndex]);
+                    gSPMatrix(cursor++,
+                              &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                              G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                    gSPDisplayList(cursor++, configuration->displayList);
+                }
+                if ((i & 1) == 0) {
+                    delta[0] = localGlowOffsets[i][0];
+                    delta[1] = localGlowOffsets[i][1];
+                    delta[2] = localGlowOffsets[i][2];
+                    if (i != 0) {
+                        MultiplyMatrices4x4AliasSafe(
+                            controller->matrices[i], controller->matrices[0], rotation);
+                        TransformPointByAffineMatrix(rotation, delta, transformed);
+                    } else {
+                        TransformPointByAffineMatrix(controller->matrices[0], delta, transformed);
+                    }
+                    glowPositions[i][0] =
+                        transformed[0] - referenceOrigin[0] + controller->renderable.position[0];
+                    glowPositions[i][1] =
+                        transformed[1] - referenceOrigin[1] + controller->renderable.position[1];
+                    glowPositions[i][2] =
+                        transformed[2] - referenceOrigin[2] + controller->renderable.position[2];
+                }
+            }
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
+            glowScale = (s16)GenerateBoundedGameRandom(3);
+            glowScale = (f32)((f64)glowScale * 0.1);
+            glowScale = (f32)((f64)glowScale + 1.0);
+            BuildScaleMatrix4x4(orientation, glowScale, glowScale, 0);
+            BuildDirectionUpOrientationMatrixF(
+                rotation,
+                camera->view.eyePosition[0] - camera->view.targetPosition[0],
+                camera->view.eyePosition[1] - camera->view.targetPosition[1],
+                camera->view.eyePosition[2] - camera->view.targetPosition[2],
+                glowPositions[0][0] - camera->view.eyePosition[0],
+                glowPositions[0][1] - camera->view.eyePosition[1],
+                glowPositions[0][2] - camera->view.eyePosition[2]);
+            MultiplyMatrices4x4AliasSafe(orientation, rotation, rotation);
+            gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
+            CopyMatrixWithAddedTranslation(rotation,
+                                           worldMatrix,
+                                           glowPositions[0][0] - camera->view.eyePosition[0],
+                                           glowPositions[0][1] - camera->view.eyePosition[1],
+                                           glowPositions[0][2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(worldMatrix,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(effectCursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gDPSetPrimColor(
+                effectCursor++, 0, 0, 0, (s16)GenerateBoundedGameRandom(128) + 128, 0, 255);
+            gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
+            CopyMatrixWithAddedTranslation(rotation,
+                                           worldMatrix,
+                                           glowPositions[2][0] - camera->view.eyePosition[0],
+                                           glowPositions[2][1] - camera->view.eyePosition[1],
+                                           glowPositions[2][2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(worldMatrix,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(effectCursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gDPSetPrimColor(effectCursor++,
+                            0,
+                            0,
+                            0,
+                            (s16)GenerateBoundedGameRandom(64) + 64,
+                            (s16)GenerateBoundedGameRandom(128) + 128,
+                            255);
+            gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
+            CopyMatrixWithAddedTranslation(rotation,
+                                           worldMatrix,
+                                           glowPositions[4][0] - camera->view.eyePosition[0],
+                                           glowPositions[4][1] - camera->view.eyePosition[1],
+                                           glowPositions[4][2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(worldMatrix,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(effectCursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gDPSetPrimColor(effectCursor++,
+                            0,
+                            0,
+                            0,
+                            (s16)GenerateBoundedGameRandom(64) + 64,
+                            (s16)GenerateBoundedGameRandom(128) + 128,
+                            255);
+            gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
+            if (controller->phase != 1 && controller->phase != 5) {
+                g_pAlternateDisplayListCursor = effectCursor;
+            } else {
+                cursor = effectCursor;
+            }
+            break;
+        }
+        case 0:
+        case 30: {
+            f32 scale;
+
+            controller->renderable.position[0] += racer->chassisEndpoints[1][0];
+            controller->renderable.position[1] += racer->chassisEndpoints[1][1];
+            controller->renderable.position[2] += racer->chassisEndpoints[1][2];
+            scale = 0.5f;
+            BuildScaleMatrix4x4(rotation, scale, scale, scale);
+            CopyMatrixWithAddedTranslation(
+                rotation,
+                localMatrix,
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            BuildDirectionUpOrientationMatrixF(rotation,
+                                               aimX,
+                                               aimY,
+                                               aimZ,
+                                               controller->upVector[0],
+                                               controller->upVector[1],
+                                               controller->upVector[2]);
+            MultiplyMatrices4x4AliasSafe(rotation, localMatrix, controller->matrices[0]);
+            PackFloatMatrixToRspFixed(controller->matrices[0],
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRenderSetup);
+            gDPSetCombineLERP(cursor++,
+                              SHADE,
+                              0,
+                              TEXEL0,
+                              0,
+                              TEXEL0,
+                              0,
+                              PRIMITIVE,
+                              0,
+                              0,
+                              0,
+                              0,
+                              COMBINED,
+                              0,
+                              0,
+                              0,
+                              COMBINED);
+            alpha = InterpolateIntegersFixed12(0, 255, controller->transitionWeight >> 3);
+            if (controller->phase == 2 || controller->phase == 3) {
+                gDPSetRenderMode(cursor++,
+                                 GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA),
+                                 AA_EN | Z_CMP | Z_UPD | IM_RD | ALPHA_CVG_SEL |
+                                     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM));
+                alpha = 255;
+            }
+            gDPSetPrimColor(cursor++, 0, 0, 255, 255, 255, alpha);
+            gSPDisplayList(cursor++, g_adWeaponRadialBody);
+            BuildYRotationMatrixDegrees(controller->matrices[1], controller->baseHingeAngle);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[1], controller->matrices[0], orientation);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRadialBase);
+            BuildXRotationMatrixDegrees(localMatrix, controller->tipHingeAngle);
+            CopyMatrixWithAddedTranslation(
+                localMatrix,
+                orientation,
+                -0.000011f,
+                (f32)((f64)controller->attachmentVerticalOffset + (-56.421227)),
+                (-43.88736f));
+            MultiplyMatrices4x4AliasSafe(
+                orientation, controller->matrices[1], controller->matrices[2]);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[2], controller->matrices[0], worldMatrix);
+            PackFloatMatrixToRspFixed(worldMatrix,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRadialArm);
+            BuildYRotationMatrixDegrees(worldMatrix, 120);
+            MultiplyMatrices4x4AliasSafe(orientation, worldMatrix, localMatrix);
+            MultiplyMatrices4x4AliasSafe(
+                localMatrix, controller->matrices[1], controller->matrices[3]);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[3], controller->matrices[0], worldMatrix);
+            PackFloatMatrixToRspFixed(worldMatrix,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRadialArm);
+            BuildYRotationMatrixDegrees(worldMatrix, 240);
+            MultiplyMatrices4x4AliasSafe(orientation, worldMatrix, localMatrix);
+            MultiplyMatrices4x4AliasSafe(
+                localMatrix, controller->matrices[1], controller->matrices[4]);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[4], controller->matrices[0], worldMatrix);
+            PackFloatMatrixToRspFixed(worldMatrix,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRadialArm);
+            origin[0] = 0;
+            origin[1] = 0;
+            origin[2] = 0;
+            TransformPointByAffineMatrix(controller->matrices[0], origin, referenceOrigin);
+            alpha = 0;
+            if (controller->phase != 4 && controller->phase != 5) {
+                BuildTranslationMatrixF(orientation,
+                                        configuration->position[0],
+                                        configuration->position[1],
+                                        configuration->position[2]);
+                MultiplyMatrices4x4AliasSafe(orientation, controller->matrices[1], orientation);
+                MultiplyMatrices4x4AliasSafe(orientation, controller->matrices[0], worldMatrix);
+                PackFloatMatrixToRspFixed(worldMatrix,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(cursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                switch (controller->weaponType) {
+                case 0:
+                    gSPDisplayList(cursor++, g_adWeaponDefaultAttachment);
+                    gSPDisplayList(cursor++, g_adWeaponDefaultAttachmentDetail);
+                    break;
+                case 30:
+                    delta[0] = 0;
+                    delta[1] = (-70.0f);
+                    delta[2] = 0;
+                    TransformPointByAffineMatrix(controller->matrices[0], delta, transformed);
+                    glowPositions[1][0] =
+                        transformed[0] - referenceOrigin[0] + controller->renderable.position[0];
+                    glowPositions[1][1] =
+                        transformed[1] - referenceOrigin[1] + controller->renderable.position[1];
+                    glowPositions[1][2] =
+                        transformed[2] - referenceOrigin[2] + controller->renderable.position[2];
+                    gSPDisplayList(cursor++, g_adWeaponReflectionSetup);
+                    alpha = 1;
+                    gDPSetTileSize(
+                        cursor++, G_TX_RENDERTILE, 0, (u32)controller->baseHingeAngle, 0, 0);
+                    guLookAtReflect(&reflectionMatrix,
+                                    &controller->reflections[bufferIndex],
+                                    racer->weaponAimDirection[0],
+                                    racer->weaponAimDirection[1],
+                                    racer->weaponAimDirection[2],
+                                    0,
+                                    0,
+                                    0,
+                                    racer->upVector[0],
+                                    racer->upVector[1],
+                                    racer->upVector[2]);
+                    gSPLookAt(cursor++, &controller->reflections[bufferIndex]);
+                    gSPDisplayList(cursor++, g_adWeaponReflectiveAttachment);
+                    gSPClearGeometryMode(cursor++, G_TEXTURE_GEN);
+                    break;
+                }
+            }
+            delta[0] = 0;
+            delta[1] = (-15.0f);
+            delta[2] = 35.0f;
+            TransformPointByAffineMatrix(controller->matrices[0], delta, transformed);
+            glowPositions[0][0] =
+                transformed[0] - referenceOrigin[0] + controller->renderable.position[0];
+            glowPositions[0][1] =
+                transformed[1] - referenceOrigin[1] + controller->renderable.position[1];
+            glowPositions[0][2] =
+                transformed[2] - referenceOrigin[2] + controller->renderable.position[2];
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
+            glowScale = (s16)GenerateBoundedGameRandom(3);
+            glowScale = (f32)((f64)glowScale * 0.1);
+            glowScale = (f32)((f64)glowScale + 1.0);
+            BuildScaleMatrix4x4(orientation, glowScale, glowScale, 0);
+            BuildDirectionUpOrientationMatrixF(
+                rotation,
+                camera->view.eyePosition[0] - camera->view.targetPosition[0],
+                camera->view.eyePosition[1] - camera->view.targetPosition[1],
+                camera->view.eyePosition[2] - camera->view.targetPosition[2],
+                glowPositions[0][0] - camera->view.eyePosition[0],
+                glowPositions[0][1] - camera->view.eyePosition[1],
+                glowPositions[0][2] - camera->view.eyePosition[2]);
+            MultiplyMatrices4x4AliasSafe(orientation, rotation, orientation);
+            gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
+            CopyMatrixWithAddedTranslation(orientation,
+                                           worldMatrix,
+                                           glowPositions[0][0] - camera->view.eyePosition[0],
+                                           glowPositions[0][1] - camera->view.eyePosition[1],
+                                           glowPositions[0][2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(worldMatrix,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(effectCursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gDPSetPrimColor(
+                effectCursor++, 0, 0, 0, (s16)GenerateBoundedGameRandom(128) + 128, 0, 255);
+            gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
+            if (controller->weaponType == 30 && alpha) {
+                gDPSetCombineLERP(effectCursor++,
+                                  0,
+                                  0,
+                                  0,
+                                  PRIMITIVE,
+                                  PRIMITIVE,
+                                  0,
+                                  TEXEL0,
+                                  0,
+                                  0,
+                                  0,
+                                  0,
+                                  COMBINED,
+                                  0,
+                                  0,
+                                  0,
+                                  COMBINED);
+                gDPLoadTextureTile_4b(effectCursor++,
+                                      g_abWeaponFlareTexture,
+                                      G_IM_FMT_I,
+                                      64,
+                                      64,
+                                      0,
+                                      0,
+                                      63,
+                                      63,
+                                      0,
+                                      G_TX_CLAMP,
+                                      G_TX_CLAMP,
+                                      6,
+                                      6,
+                                      0,
+                                      0);
+                glowPositions[1][0] -= racer->upVector[0] * 7.0f;
+                glowPositions[1][1] -= racer->upVector[1] * 7.0f;
+                glowPositions[1][2] -= racer->upVector[2] * 7.0f;
+                aimX = glowPositions[1][0] - camera->view.eyePosition[0];
+                aimY = glowPositions[1][1] - camera->view.eyePosition[1];
+                aimZ = glowPositions[1][2] - camera->view.eyePosition[2];
+                NormalizeVectorComponentsOrZero(&aimX, &aimY, &aimZ);
+                aimX *= (-70.0f);
+                aimY *= (-70.0f);
+                aimZ *= (-70.0f);
+                BuildScaleMatrix4x4(orientation, 1.15f, 1.15f, 1);
+                BuildZRotationMatrixDegrees(localMatrix, (s16)GenerateBoundedGameRandom(45));
+                MultiplyMatrices4x4AliasSafe(orientation, localMatrix, orientation);
+                MultiplyMatrices4x4AliasSafe(orientation, rotation, orientation);
+                CopyMatrixWithAddedTranslation(
+                    orientation,
+                    worldMatrix,
+                    glowPositions[1][0] - camera->view.eyePosition[0] + aimX,
+                    glowPositions[1][1] - camera->view.eyePosition[1] + aimY,
+                    glowPositions[1][2] - camera->view.eyePosition[2] + aimZ);
+                PackFloatMatrixToRspFixed(worldMatrix,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(effectCursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                gDPSetPrimColor(effectCursor++, 0, 0, 255, 255, 255, 255);
+                gSPDisplayList(effectCursor++, g_adWeaponFlareQuad);
+            }
+            if (controller->phase != 1 && controller->phase != 5) {
+                g_pAlternateDisplayListCursor = effectCursor;
+            } else {
+                cursor = effectCursor;
+            }
+            break;
+        }
+        case 4: {
+            controller->renderable.position[0] += racer->position[0];
+            controller->renderable.position[1] += racer->position[1];
+            controller->renderable.position[2] += racer->position[2];
+            delta[0] = racer->gravity.acceleration[0];
+            delta[1] = racer->gravity.acceleration[1];
+            delta[2] = racer->gravity.acceleration[2];
+            NormalizeVectorComponentsUnchecked(&delta[0], &delta[1], &delta[2]);
+            lateralOffset = (f32)((f64)DotProduct3(delta, racer->lateralDirection) * 10.0);
+            BuildScaleMatrix4x4(rotation, 0.6f, 0.6f, 0.6f);
+            BuildClockwiseEulerZYXRotationMatrix(
+                orientation, controller->baseHingeAngle, 0, controller->tipHingeAngle);
+            BuildZRotationMatrixDegrees(worldMatrix, controller->tipHingeAngle);
+            MultiplyMatrices4x4AliasSafe(rotation, orientation, orientation);
+            MultiplyMatrices4x4AliasSafe(rotation, worldMatrix, worldMatrix);
+            positiveOffset = (f32)((f64)lateralOffset + (-40.0));
+            CopyMatrixWithAddedTranslation(orientation, rotation, positiveOffset, 0, 0);
+            CopyMatrixWithAddedTranslation(
+                worldMatrix, controller->matrices[3], positiveOffset, 0, 0);
+            negativeOffset = (f32)((-40.0) - (f64)lateralOffset);
+            CopyMatrixWithAddedTranslation(orientation, localMatrix, negativeOffset, 0, 0);
+            CopyMatrixWithAddedTranslation(
+                worldMatrix, controller->matrices[4], negativeOffset, 0, 0);
+            BuildYRotationMatrixDegrees(worldMatrix, 180);
+            MultiplyMatrices4x4AliasSafe(localMatrix, worldMatrix, localMatrix);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[4], worldMatrix, controller->matrices[4]);
+            BuildDirectionUpOrientationMatrixF(controller->matrices[2],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
+                                               -racer->gravity.acceleration[0],
+                                               -racer->gravity.acceleration[1],
+                                               -racer->gravity.acceleration[2]);
+            MultiplyMatrices4x4AliasSafe(localMatrix, controller->matrices[2], localMatrix);
+            MultiplyMatrices4x4AliasSafe(rotation, controller->matrices[2], orientation);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[3], controller->matrices[2], controller->matrices[3]);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[4], controller->matrices[2], controller->matrices[4]);
+            CopyMatrixWithAddedTranslation(
+                orientation,
+                controller->matrices[0],
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            CopyMatrixWithAddedTranslation(
+                localMatrix,
+                controller->matrices[1],
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[3],
+                controller->matrices[3],
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[4],
+                controller->matrices[4],
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(controller->matrices[0],
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRenderSetup);
+            gDPSetCombineLERP(cursor++,
+                              SHADE,
+                              0,
+                              TEXEL0,
+                              0,
+                              TEXEL0,
+                              0,
+                              PRIMITIVE,
+                              0,
+                              0,
+                              0,
+                              0,
+                              COMBINED,
+                              0,
+                              0,
+                              0,
+                              COMBINED);
+            alpha = InterpolateIntegersFixed12(0, 255, controller->transitionWeight >> 3);
+            if (controller->phase != 1 && controller->phase != 5) {
+                gDPSetRenderMode(cursor++,
+                                 GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA),
+                                 AA_EN | Z_CMP | Z_UPD | IM_RD | ALPHA_CVG_SEL |
+                                     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM));
+                alpha = 255;
+            }
+            gDPSetPrimColor(cursor++, 0, 0, 255, 255, 255, alpha);
+            gSPDisplayList(cursor++, g_adWeaponTwinBody);
+            PackFloatMatrixToRspFixed(controller->matrices[1],
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponTwinBody);
+            alpha = 1;
+            switch (controller->phase) {
+            case 2:
+                alpha = GenerateBoundedGameRandom(2) & 1;
+                /* Fall through. */
+            case 3:
+                if (controller->phase != 2) {
+                    alpha = (s16)GenerateBoundedGameRandom(8) ? alpha : 0;
+                }
+                if (!alpha) {
+                    break;
+                }
+                effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                                   g_pAlternateDisplayListCursor :
+                                   cursor;
+                gSPDisplayList(effectCursor++, g_adWeaponTwinBeamSetup);
+                gDPSetPrimColor(effectCursor++, 0, 0, 255, 255, 255, 255);
+                gDPSetTileSize(
+                    effectCursor++, G_TX_RENDERTILE, 0, GenerateBoundedGameRandom(256), 0, 0);
+                PackFloatMatrixToRspFixed(controller->matrices[0],
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(effectCursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                gSPDisplayList(effectCursor++, g_adWeaponTwinBeam);
+                PackFloatMatrixToRspFixed(controller->matrices[1],
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(effectCursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                gSPDisplayList(effectCursor++, g_adWeaponTwinBeam);
+                if (controller->phase == 3) {
+                    gDPLoadTextureTile_4b(effectCursor++,
+                                          g_abWeaponFlareTexture,
+                                          G_IM_FMT_I,
+                                          64,
+                                          64,
+                                          0,
+                                          0,
+                                          63,
+                                          63,
+                                          0,
+                                          G_TX_CLAMP,
+                                          G_TX_CLAMP,
+                                          6,
+                                          6,
+                                          0,
+                                          0);
+                    gDPSetCombineLERP(effectCursor++,
+                                      0,
+                                      0,
+                                      0,
+                                      PRIMITIVE,
+                                      PRIMITIVE,
+                                      0,
+                                      TEXEL0,
+                                      0,
+                                      0,
+                                      0,
+                                      0,
+                                      COMBINED,
+                                      0,
+                                      0,
+                                      0,
+                                      COMBINED);
+                    origin[0] = 0;
+                    origin[1] = 0;
+                    origin[2] = 0;
+                    TransformPointByAffineMatrix(controller->matrices[0], origin, referenceOrigin);
+                    delta[0] = (f32)((f64)lateralOffset + (-100.0));
+                    delta[1] = 0;
+                    delta[2] = 0;
+                    TransformPointByAffineMatrix(controller->matrices[0], delta, transformed);
+                    glowPositions[0][0] =
+                        transformed[0] - referenceOrigin[0] + controller->renderable.position[0];
+                    glowPositions[0][1] =
+                        transformed[1] - referenceOrigin[1] + controller->renderable.position[1];
+                    glowPositions[0][2] =
+                        transformed[2] - referenceOrigin[2] + controller->renderable.position[2];
+                    delta[0] = (f32)((f64)lateralOffset + 100.0);
+                    delta[1] = 0;
+                    delta[2] = 0;
+                    TransformPointByAffineMatrix(controller->matrices[0], delta, transformed);
+                    glowPositions[1][0] =
+                        transformed[0] - referenceOrigin[0] + controller->renderable.position[0];
+                    glowPositions[1][1] =
+                        transformed[1] - referenceOrigin[1] + controller->renderable.position[1];
+                    glowPositions[1][2] =
+                        transformed[2] - referenceOrigin[2] + controller->renderable.position[2];
+                    BuildDirectionUpOrientationMatrixF(
+                        rotation,
+                        camera->view.eyePosition[0] - camera->view.targetPosition[0],
+                        camera->view.eyePosition[1] - camera->view.targetPosition[1],
+                        camera->view.eyePosition[2] - camera->view.targetPosition[2],
+                        camera->view.upVector[0],
+                        camera->view.upVector[1],
+                        camera->view.upVector[2]);
+                    glowScale = controller->baseHingeAngle;
+                    if ((f64)glowScale >= 180.0) {
+                        glowScale = (f32)((f64)glowScale - 180.0);
+                    }
+                    if ((f64)glowScale >= 90.0) {
+                        glowScale = (f32)(180.0 - (f64)glowScale);
+                    }
+                    glowScale = (f32)((f64)glowScale * 0.008333333333333333);
+                    glowScale = (f32)(0.75 - (f64)glowScale);
+                    glowScale = (f32)((f64)glowScale + 1.0);
+                    BuildScaleMatrix4x4(orientation, 0.5f, (f32)((f64)glowScale * 0.5), 1);
+                    MultiplyMatrices4x4AliasSafe(orientation, rotation, orientation);
+                    gDPSetPrimColor(effectCursor++, 0, 0, 255, 255, 255, 80);
+                    CopyMatrixWithAddedTranslation(
+                        orientation,
+                        worldMatrix,
+                        glowPositions[0][0] - camera->view.eyePosition[0],
+                        glowPositions[0][1] - camera->view.eyePosition[1],
+                        glowPositions[0][2] - camera->view.eyePosition[2]);
+                    PackFloatMatrixToRspFixed(
+                        worldMatrix, &(g_pSceneMatrixBuffer)[g_nSceneMatrixCount][bufferIndex]);
+                    gSPMatrix(effectCursor++,
+                              &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                              G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                    gSPDisplayList(effectCursor++, g_adWeaponFlareQuad);
+                    CopyMatrixWithAddedTranslation(
+                        orientation,
+                        worldMatrix,
+                        glowPositions[1][0] - camera->view.eyePosition[0],
+                        glowPositions[1][1] - camera->view.eyePosition[1],
+                        glowPositions[1][2] - camera->view.eyePosition[2]);
+                    PackFloatMatrixToRspFixed(
+                        worldMatrix, &(g_pSceneMatrixBuffer)[g_nSceneMatrixCount][bufferIndex]);
+                    gSPMatrix(effectCursor++,
+                              &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                              G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                    gSPDisplayList(effectCursor++, g_adWeaponFlareQuad);
+                }
+                if (controller->phase != 1 && controller->phase != 5) {
+                    g_pAlternateDisplayListCursor = effectCursor;
+                } else {
+                    cursor = effectCursor;
+                }
+                break;
+            case 6: {
+                f32 burstScale;
+
+                gDPSetCombineLERP(g_pAlternateDisplayListCursor++,
+                                  ENVIRONMENT,
+                                  PRIMITIVE,
+                                  TEXEL1,
+                                  PRIMITIVE,
+                                  0,
+                                  0,
+                                  0,
+                                  TEXEL0,
+                                  0,
+                                  0,
+                                  0,
+                                  COMBINED,
+                                  0,
+                                  0,
+                                  0,
+                                  COMBINED);
+                gDPSetEnvColor(g_pAlternateDisplayListCursor++, 255, 255, 255, 255);
+                gSPTexture(
+                    g_pAlternateDisplayListCursor++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);
+                gDPSetRenderMode(g_pAlternateDisplayListCursor++,
+                                 GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA),
+                                 AA_EN | Z_CMP | IM_RD | CLR_ON_CVG | CVG_DST_WRAP | ZMODE_XLU |
+                                     FORCE_BL |
+                                     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA));
+                gDPSetTextureLUT(g_pAlternateDisplayListCursor++, G_TT_NONE);
+                gSPClearGeometryMode(g_pAlternateDisplayListCursor++, G_LIGHTING | G_CULL_BACK);
+                burstScale = 1.0f;
+                BuildScaleMatrix4x4(
+                    rotation, controller->effect.beam.lengthScale[0], burstScale, burstScale);
+                BuildScaleMatrix4x4(
+                    orientation, controller->effect.beam.lengthScale[1], burstScale, burstScale);
+                for (i = 0; i < 5; ++i) {
+                    tableIndex = (s16)GenerateBoundedGameRandom(4);
+                    gDPSetPrimColor(g_pAlternateDisplayListCursor++,
+                                    0,
+                                    0,
+                                    burstColors[tableIndex][0],
+                                    burstColors[tableIndex][1],
+                                    burstColors[tableIndex][2],
+                                    (s16)GenerateBoundedGameRandom(4) * 64 + 64);
+                    BuildXRotationMatrixDegrees(localMatrix, (s16)GenerateBoundedGameRandom(360));
+                    MultiplyMatrices4x4AliasSafe(rotation, localMatrix, worldMatrix);
+                    MultiplyMatrices4x4AliasSafe(orientation, localMatrix, localMatrix);
+                    MultiplyMatrices4x4AliasSafe(worldMatrix, controller->matrices[3], worldMatrix);
+                    PackFloatMatrixToRspFixed(
+                        worldMatrix, &(g_pSceneMatrixBuffer)[g_nSceneMatrixCount][bufferIndex]);
+                    gSPMatrix(g_pAlternateDisplayListCursor++,
+                              &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                              G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                    gSPDisplayList(g_pAlternateDisplayListCursor++, burstModels[i]);
+                    MultiplyMatrices4x4AliasSafe(localMatrix, controller->matrices[4], worldMatrix);
+                    PackFloatMatrixToRspFixed(
+                        worldMatrix, &(g_pSceneMatrixBuffer)[g_nSceneMatrixCount][bufferIndex]);
+                    gSPMatrix(g_pAlternateDisplayListCursor++,
+                              &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                              G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                    gSPDisplayList(g_pAlternateDisplayListCursor++, burstModels[i]);
+                }
+                if ((f64)controller->effect.beam.impactFlashState[0] == 1.0 ||
+                    (f64)controller->effect.beam.impactFlashState[1] == 1.0) {
+                    s32 impactFrame;
+
+                    impactFrame = (s16)GenerateBoundedGameRandom(5);
+                    gDPLoadTextureBlock(g_pAlternateDisplayListCursor++,
+                                        g_abWeaponImpactColorFrames[impactFrame],
+                                        G_IM_FMT_RGBA,
+                                        G_IM_SIZ_16b,
+                                        32,
+                                        32,
+                                        0,
+                                        G_TX_WRAP,
+                                        G_TX_WRAP,
+                                        5,
+                                        5,
+                                        0,
+                                        0);
+                    gDPSetTextureImage(g_pAlternateDisplayListCursor++,
+                                       G_IM_FMT_I,
+                                       G_IM_SIZ_16b,
+                                       1,
+                                       g_abWeaponImpactAlphaFrames[impactFrame]);
+                    gDPSetTile(g_pAlternateDisplayListCursor++,
+                               G_IM_FMT_I,
+                               G_IM_SIZ_16b,
+                               0,
+                               256,
+                               G_TX_LOADTILE,
+                               0,
+                               G_TX_WRAP,
+                               5,
+                               0,
+                               G_TX_WRAP,
+                               5,
+                               0);
+                    gDPLoadSync(g_pAlternateDisplayListCursor++);
+                    gDPLoadBlock(g_pAlternateDisplayListCursor++,
+                                 G_TX_LOADTILE,
+                                 0,
+                                 0,
+                                 32 * 32 / 4 - 1,
+                                 (1U << G_TX_DXT_FRAC) / (32 / 16));
+                    gDPPipeSync(g_pAlternateDisplayListCursor++);
+                    gDPSetTile(g_pAlternateDisplayListCursor++,
+                               G_IM_FMT_I,
+                               G_IM_SIZ_4b,
+                               32 / 2 / 8,
+                               256,
+                               1,
+                               0,
+                               G_TX_WRAP,
+                               5,
+                               0,
+                               G_TX_WRAP,
+                               5,
+                               0);
+                    gDPSetTileSize(g_pAlternateDisplayListCursor++,
+                                   1,
+                                   0,
+                                   0,
+                                   31 << G_TEXTURE_IMAGE_FRAC,
+                                   31 << G_TEXTURE_IMAGE_FRAC);
+                    gDPSetCombineLERP(g_pAlternateDisplayListCursor++,
+                                      0,
+                                      0,
+                                      0,
+                                      TEXEL0,
+                                      0,
+                                      0,
+                                      0,
+                                      TEXEL1,
+                                      0,
+                                      0,
+                                      0,
+                                      COMBINED,
+                                      0,
+                                      0,
+                                      0,
+                                      COMBINED);
+                    gDPSetTextureLUT(g_pAlternateDisplayListCursor++, G_TT_NONE);
+                    gSPTexture(
+                        g_pAlternateDisplayListCursor++, 0x4000, 0x4000, 0, G_TX_RENDERTILE, G_ON);
+                    BuildZRotationMatrixDegrees(rotation, (s16)GenerateBoundedGameRandom(360));
+                    BuildDirectionUpOrientationMatrixF(
+                        orientation,
+                        camera->view.eyePosition[0] - camera->view.targetPosition[0],
+                        camera->view.eyePosition[1] - camera->view.targetPosition[1],
+                        camera->view.eyePosition[2] - camera->view.targetPosition[2],
+                        camera->view.upVector[0],
+                        camera->view.upVector[1],
+                        camera->view.upVector[2]);
+                    MultiplyMatrices4x4AliasSafe(rotation, orientation, rotation);
+                    if ((f64)controller->effect.beam.impactFlashState[0] == 1.0) {
+                        CopyMatrixWithAddedTranslation(rotation,
+                                                       orientation,
+                                                       controller->effect.beam.endPositions[0][0] -
+                                                           camera->view.eyePosition[0],
+                                                       controller->effect.beam.endPositions[0][1] -
+                                                           camera->view.eyePosition[1],
+                                                       controller->effect.beam.endPositions[0][2] -
+                                                           camera->view.eyePosition[2]);
+                        PackFloatMatrixToRspFixed(
+                            orientation, &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                        gSPMatrix(
+                            g_pAlternateDisplayListCursor++,
+                            &((Mtx(*)[2])g_pSceneMatrixBuffer)[g_nSceneMatrixCount++][bufferIndex],
+                            G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                        gSPDisplayList(g_pAlternateDisplayListCursor++, g_adWeaponImpactQuad);
+                    }
+                    if ((f64)controller->effect.beam.impactFlashState[1] == 1.0) {
+                        CopyMatrixWithAddedTranslation(rotation,
+                                                       orientation,
+                                                       controller->effect.beam.endPositions[1][0] -
+                                                           camera->view.eyePosition[0],
+                                                       controller->effect.beam.endPositions[1][1] -
+                                                           camera->view.eyePosition[1],
+                                                       controller->effect.beam.endPositions[1][2] -
+                                                           camera->view.eyePosition[2]);
+                        PackFloatMatrixToRspFixed(
+                            orientation, &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                        gSPMatrix(
+                            g_pAlternateDisplayListCursor++,
+                            &((Mtx(*)[2])g_pSceneMatrixBuffer)[g_nSceneMatrixCount++][bufferIndex],
+                            G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                        gSPDisplayList(g_pAlternateDisplayListCursor++, g_adWeaponImpactQuad);
+                    }
+                }
+                break;
+            }
+            }
+            break;
+        }
+        case 22:
+        case 23:
+        case 24:
+        case 25: {
+            f32 scale;
+
+            controller->renderable.position[0] += racer->chassisEndpoints[1][0];
+            controller->renderable.position[1] += racer->chassisEndpoints[1][1];
+            controller->renderable.position[2] += racer->chassisEndpoints[1][2];
+            BuildDirectionUpOrientationMatrixF(rotation,
+                                               aimX,
+                                               aimY,
+                                               aimZ,
+                                               -racer->gravity.acceleration[0],
+                                               -racer->gravity.acceleration[1],
+                                               -racer->gravity.acceleration[2]);
+            CopyMatrixWithAddedTranslation(
+                rotation,
+                controller->matrices[0],
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            gSPDisplayList(cursor++, g_adWeaponRenderSetup);
+            gDPSetCombineLERP(cursor++,
+                              SHADE,
+                              0,
+                              TEXEL0,
+                              0,
+                              TEXEL0,
+                              0,
+                              PRIMITIVE,
+                              0,
+                              0,
+                              0,
+                              0,
+                              COMBINED,
+                              0,
+                              0,
+                              0,
+                              COMBINED);
+            alpha = InterpolateIntegersFixed12(0, 255, controller->transitionWeight >> 3);
+            if (controller->phase != 1 && controller->phase != 5) {
+                gDPSetRenderMode(cursor++,
+                                 GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA),
+                                 AA_EN | Z_CMP | Z_UPD | CVG_X_ALPHA | ALPHA_CVG_SEL |
+                                     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM));
+                alpha = 255;
+            }
+            gDPSetPrimColor(cursor++, 0, 0, 255, 255, 255, alpha);
+            BuildTranslationMatrixF(orientation, 0, controller->effect.launcher.coverOffsets[0], 0);
+            BuildXRotationMatrixDegrees(rotation, controller->baseHingeAngle);
+            MultiplyMatrices4x4AliasSafe(orientation, rotation, worldMatrix);
+            CopyMatrixWithAddedTranslation(
+                worldMatrix, localMatrix, -29.906414031982422f, -2.423224925994873f, (-0.251734f));
+            MultiplyMatrices4x4AliasSafe(localMatrix, controller->matrices[0], orientation);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponLauncherLeftCover);
+            BuildTranslationMatrixF(orientation, 0, controller->effect.launcher.coverOffsets[1], 0);
+            MultiplyMatrices4x4AliasSafe(orientation, rotation, worldMatrix);
+            CopyMatrixWithAddedTranslation(
+                worldMatrix, localMatrix, 29.521347045898438f, -2.4983439445495605f, (-0.247881f));
+            MultiplyMatrices4x4AliasSafe(localMatrix, controller->matrices[0], orientation);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponLauncherRightCover);
+            PackFloatMatrixToRspFixed(controller->matrices[0],
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponLauncherBase);
+            rowAngle = 0;
+            for (i = 0, step = 25.0; i < 8; ++i) {
+                if (controller->effect.launcher.slotStates[i] < 3) {
+                    if (controller->effect.launcher.slotStates[i] == 2) {
+                        if (i & 1) {
+                            BuildTranslationMatrixF(
+                                rotation, 0, 0, controller->effect.launcher.retractionOffsets[1]);
+                            BuildYRotationMatrixDegrees(orientation, 20);
+                        } else {
+                            BuildTranslationMatrixF(
+                                rotation, 0, 0, controller->effect.launcher.retractionOffsets[0]);
+                            BuildYRotationMatrixDegrees(orientation, -20);
+                        }
+                    } else {
+                        BuildTranslationMatrixF(rotation, 0, 0, 20);
+                        if (i & 1) {
+                            BuildYRotationMatrixDegrees(
+                                orientation, controller->secondaryTipHingeAngle - rowAngle);
+                        } else {
+                            BuildYRotationMatrixDegrees(orientation,
+                                                        controller->tipHingeAngle + rowAngle);
+                        }
+                    }
+                    MultiplyMatrices4x4AliasSafe(rotation, orientation, orientation);
+                    if (i & 1) {
+                        CopyMatrixWithAddedTranslation(orientation,
+                                                       localMatrix,
+                                                       29.747344970703125f,
+                                                       -2.4235079288482666f,
+                                                       (-10.163477f));
+                    } else {
+                        CopyMatrixWithAddedTranslation(orientation,
+                                                       localMatrix,
+                                                       -30.272239685058594f,
+                                                       -2.423506021499634f,
+                                                       (-10.092245f));
+                    }
+                    MultiplyMatrices4x4AliasSafe(localMatrix, controller->matrices[0], orientation);
+                    PackFloatMatrixToRspFixed(
+                        orientation, &(g_pSceneMatrixBuffer)[g_nSceneMatrixCount][bufferIndex]);
+                    gSPMatrix(cursor++,
+                              &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                              G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                    gSPDisplayList(cursor++, g_adWeaponLauncherSlot);
+                }
+                if (i & 1) {
+                    rowAngle = (f32)((f64)rowAngle + step);
+                }
+            }
+            PackFloatMatrixToRspFixed(controller->matrices[0],
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponLauncherHousing);
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
+            gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
+            aimX = racer->weaponAimDirection[0] * (-5.0f) - racer->gravity.acceleration[0] * 5.0f;
+            aimY = racer->weaponAimDirection[1] * (-5.0f) - racer->gravity.acceleration[1] * 5.0f;
+            aimZ = racer->weaponAimDirection[2] * (-5.0f) - racer->gravity.acceleration[2] * 5.0f;
+            scale = 1.5f;
+            BuildScaleMatrix4x4(rotation, scale, scale, 1);
+            BuildDirectionUpOrientationMatrixF(
+                orientation,
+                camera->view.eyePosition[0] - camera->view.targetPosition[0],
+                camera->view.eyePosition[1] - camera->view.targetPosition[1],
+                camera->view.eyePosition[2] - camera->view.targetPosition[2],
+                camera->view.upVector[0],
+                camera->view.upVector[1],
+                camera->view.upVector[2]);
+            MultiplyMatrices4x4AliasSafe(rotation, orientation, orientation);
+            CopyMatrixWithAddedTranslation(
+                orientation,
+                worldMatrix,
+                controller->renderable.position[0] - camera->view.eyePosition[0] + aimX,
+                controller->renderable.position[1] - camera->view.eyePosition[1] + aimY,
+                controller->renderable.position[2] - camera->view.eyePosition[2] + aimZ);
+            PackFloatMatrixToRspFixed(worldMatrix,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(effectCursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gDPSetPrimColor(effectCursor++, 0, 0, 0, GenerateBoundedGameRandom(128) + 128, 0, 255);
+            gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
+            BuildXRotationMatrixDegrees(rotation, controller->baseHingeAngle);
+            BuildYRotationMatrixDegrees(orientation, GenerateBoundedGameRandom(360));
+            gDPLoadTextureTile_4b(effectCursor++,
+                                  g_abWeaponLauncherCoverTexture,
+                                  G_IM_FMT_I,
+                                  32,
+                                  32,
+                                  0,
+                                  0,
+                                  32,
+                                  32,
+                                  0,
+                                  G_TX_WRAP,
+                                  G_TX_WRAP,
+                                  5,
+                                  5,
+                                  0,
+                                  0);
+            if ((f64)controller->effect.launcher.coverOffsets[0] != 0) {
+                gDPSetPrimColor(effectCursor++,
+                                0,
+                                0,
+                                255,
+                                255,
+                                255,
+                                (u32)(controller->effect.launcher.coverOffsets[0] * (-8.0f)));
+                BuildScaleMatrix4x4(
+                    worldMatrix,
+                    1,
+                    (f32)((f64)controller->effect.launcher.coverOffsets[0] * (-0.1)),
+                    1);
+                MultiplyMatrices4x4AliasSafe(worldMatrix, orientation, worldMatrix);
+                CopyMatrixWithAddedTranslation(
+                    worldMatrix,
+                    localMatrix,
+                    -30.051387786865234f,
+                    (f32)((f64)controller->effect.launcher.coverOffsets[0] + 31.517955),
+                    (-11.032542f));
+                MultiplyMatrices4x4AliasSafe(localMatrix, rotation, localMatrix);
+                MultiplyMatrices4x4AliasSafe(localMatrix, controller->matrices[0], worldMatrix);
+                PackFloatMatrixToRspFixed(worldMatrix,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(effectCursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                gSPDisplayList(effectCursor++, g_adWeaponLauncherCoverEffect);
+                gSPDisplayList(effectCursor++, g_adWeaponLauncherCoverDetail);
+            }
+            if ((f64)controller->effect.launcher.coverOffsets[1] != 0) {
+                gDPSetPrimColor(effectCursor++,
+                                0,
+                                0,
+                                255,
+                                255,
+                                255,
+                                (u32)(controller->effect.launcher.coverOffsets[1] * (-8.0f)));
+                BuildScaleMatrix4x4(
+                    worldMatrix,
+                    1,
+                    (f32)((f64)controller->effect.launcher.coverOffsets[1] * (-0.1)),
+                    1);
+                MultiplyMatrices4x4AliasSafe(worldMatrix, orientation, worldMatrix);
+                CopyMatrixWithAddedTranslation(
+                    worldMatrix,
+                    localMatrix,
+                    29.924842834472656f,
+                    (f32)((f64)controller->effect.launcher.coverOffsets[1] + 31.305617),
+                    (-10.710123f));
+                MultiplyMatrices4x4AliasSafe(localMatrix, rotation, localMatrix);
+                MultiplyMatrices4x4AliasSafe(localMatrix, controller->matrices[0], worldMatrix);
+                PackFloatMatrixToRspFixed(worldMatrix,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(effectCursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                gSPDisplayList(effectCursor++, g_adWeaponLauncherCoverEffect);
+                gSPDisplayList(effectCursor++, g_adWeaponLauncherCoverDetail);
+            }
+            if (controller->phase != 1 && controller->phase != 5) {
+                g_pAlternateDisplayListCursor = effectCursor;
+            } else {
+                cursor = effectCursor;
+            }
+            break;
+        }
+        case 31:
+        case 32: {
+            f32 scale;
+
+            controller->renderable.position[0] += racer->chassisEndpoints[1][0];
+            controller->renderable.position[1] += racer->chassisEndpoints[1][1];
+            controller->renderable.position[2] += racer->chassisEndpoints[1][2];
+            BuildDirectionUpOrientationMatrixF(controller->matrices[0],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
+                                               controller->upVector[0],
+                                               controller->upVector[1],
+                                               controller->upVector[2]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[0],
+                controller->matrices[1],
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(controller->matrices[1],
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRenderSetup);
+            gDPSetCombineLERP(cursor++,
+                              SHADE,
+                              0,
+                              TEXEL0,
+                              0,
+                              TEXEL0,
+                              0,
+                              PRIMITIVE,
+                              0,
+                              0,
+                              0,
+                              0,
+                              COMBINED,
+                              0,
+                              0,
+                              0,
+                              COMBINED);
+            alpha = InterpolateIntegersFixed12(0, 255, controller->transitionWeight >> 3);
+            if (controller->phase == 2 || controller->phase == 3 || controller->phase == 4) {
+                gDPSetRenderMode(cursor++,
+                                 GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA),
+                                 AA_EN | Z_CMP | Z_UPD | IM_RD | ALPHA_CVG_SEL |
+                                     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM));
+                alpha = 255;
+            }
+            gDPSetPrimColor(cursor++, 0, 0, 255, 255, 255, alpha);
+            gSPDisplayList(cursor++, g_adWeaponRotatingBody);
+            if (controller->phase != 4 && controller->phase != 5) {
+                gSPDisplayList(cursor++, g_adWeaponRotatingReflectionSetup);
+                guLookAtReflect(&reflectionMatrix,
+                                &controller->reflections[bufferIndex],
+                                racer->weaponAimDirection[0],
+                                racer->weaponAimDirection[1],
+                                racer->weaponAimDirection[2],
+                                0,
+                                0,
+                                0,
+                                racer->upVector[0],
+                                racer->upVector[1],
+                                racer->upVector[2]);
+                gSPLookAt(cursor++, &controller->reflections[bufferIndex]);
+                gDPSetTileSize(cursor++,
+                               1,
+                               (u32)(controller->baseHingeAngle + controller->baseHingeAngle),
+                               0,
+                               0,
+                               0);
+                BuildClockwiseEulerZYXRotationMatrix(
+                    rotation, controller->secondaryTipHingeAngle, 0, controller->tipHingeAngle);
+                MultiplyMatrices4x4AliasSafe(rotation, controller->matrices[1], orientation);
+                PackFloatMatrixToRspFixed(orientation,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(cursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                gSPDisplayList(cursor++, g_adWeaponRotatingSurface);
+                if (controller->weaponType == 31) {
+                    gSPDisplayList(cursor++, g_adWeaponRotatingDetail);
+                }
+                gSPClearGeometryMode(cursor++, G_TEXTURE_GEN);
+            }
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
+            red = 255;
+            gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
+            BuildDirectionUpOrientationMatrixF(
+                rotation,
+                camera->view.eyePosition[0] - camera->view.targetPosition[0],
+                camera->view.eyePosition[1] - camera->view.targetPosition[1],
+                camera->view.eyePosition[2] - camera->view.targetPosition[2],
+                camera->view.upVector[0],
+                camera->view.upVector[1],
+                camera->view.upVector[2]);
+            BuildScaleMatrix4x4(orientation, 0.6f, 0.6f, 0.6f);
+            MultiplyMatrices4x4AliasSafe(orientation, rotation, rotation);
+            referenceOrigin[2] = 10.0f;
+            delta[2] = 10.0f;
+            if (controller->weaponType == 31) {
+                delta[0] = (-22.0f);
+                delta[1] = 4.0f;
+                referenceOrigin[0] = 22.0f;
+                referenceOrigin[1] = 4.0f;
+                TransformPointByAffineMatrix(controller->matrices[0], delta, transformed);
+                CopyMatrixWithAddedTranslation(rotation,
+                                               orientation,
+                                               controller->renderable.position[0] -
+                                                   camera->view.eyePosition[0] + transformed[0],
+                                               controller->renderable.position[1] -
+                                                   camera->view.eyePosition[1] + transformed[1],
+                                               controller->renderable.position[2] -
+                                                   camera->view.eyePosition[2] + transformed[2]);
+                PackFloatMatrixToRspFixed(orientation,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(effectCursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                gDPSetPrimColor(effectCursor++, 0, 0, 255, 255, 0, 255);
+                gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
+                TransformPointByAffineMatrix(controller->matrices[0], referenceOrigin, transformed);
+                scale = (-1.0f);
+                green = 0;
+                blue = 255;
+                CopyMatrixWithAddedTranslation(rotation,
+                                               orientation,
+                                               controller->renderable.position[0] -
+                                                   camera->view.eyePosition[0] + transformed[0],
+                                               controller->renderable.position[1] -
+                                                   camera->view.eyePosition[1] + transformed[1],
+                                               controller->renderable.position[2] -
+                                                   camera->view.eyePosition[2] + transformed[2]);
+                PackFloatMatrixToRspFixed(orientation,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(effectCursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                gDPSetPrimColor(effectCursor++, 0, 0, 255, 255, 0, 255);
+                gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
+            } else {
+                scale = 4.0f;
+                green = 255;
+                blue = 0;
+            }
+            if (((s32)controller->baseHingeAngle & 63) >= 32) {
+                delta[0] = (-22.0f);
+            } else {
+                delta[0] = 22.0f;
+            }
+            delta[1] = scale;
+            TransformPointByAffineMatrix(controller->matrices[0], delta, transformed);
+            CopyMatrixWithAddedTranslation(
+                rotation,
+                orientation,
+                controller->renderable.position[0] - camera->view.eyePosition[0] + transformed[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1] + transformed[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2] + transformed[2]);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(effectCursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gDPSetPrimColor(effectCursor++, 0, 0, red, green, blue, 255);
+            gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
+            if (controller->phase != 1 && controller->phase != 5) {
+                g_pAlternateDisplayListCursor = effectCursor;
+            } else {
+                cursor = effectCursor;
+            }
+            break;
+        }
+        case 1: {
+            f32 scale;
+
+            controller->renderable.position[0] += racer->chassisEndpoints[1][0];
+            controller->renderable.position[1] += racer->chassisEndpoints[1][1];
+            controller->renderable.position[2] += racer->chassisEndpoints[1][2];
+            BuildScaleMatrix4x4(rotation, 0.6f, 0.6f, 0.6f);
+            BuildDirectionUpOrientationMatrixF(orientation,
+                                               aimX,
+                                               aimY,
+                                               aimZ,
+                                               controller->upVector[0],
+                                               controller->upVector[1],
+                                               controller->upVector[2]);
+            MultiplyMatrices4x4AliasSafe(orientation, rotation, controller->matrices[4]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[4],
+                controller->matrices[0],
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(controller->matrices[0],
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRenderSetup);
+            gDPSetCombineLERP(cursor++,
+                              SHADE,
+                              0,
+                              TEXEL0,
+                              0,
+                              TEXEL0,
+                              0,
+                              PRIMITIVE,
+                              0,
+                              0,
+                              0,
+                              0,
+                              COMBINED,
+                              0,
+                              0,
+                              0,
+                              COMBINED);
+            alpha = InterpolateIntegersFixed12(0, 255, controller->transitionWeight >> 3);
+            if (controller->phase == 2 || controller->phase == 3 || controller->phase == 4) {
+                gDPSetRenderMode(cursor++,
+                                 GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA),
+                                 AA_EN | Z_CMP | Z_UPD | IM_RD | ALPHA_CVG_SEL |
+                                     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM));
+                alpha = 255;
+            }
+            gDPSetPrimColor(cursor++, 0, 0, 255, 255, 255, alpha);
+            gSPDisplayList(cursor++, g_adWeaponHingedBody);
+            BuildYRotationMatrixDegrees(controller->matrices[3], controller->baseHingeAngle);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[3], controller->matrices[0], orientation);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponHingedYawMount);
+            BuildZRotationMatrixDegrees(rotation, controller->tipHingeAngle);
+            CopyMatrixWithAddedTranslation(rotation,
+                                           controller->matrices[1],
+                                           15.713871002197266f,
+                                           -7.668492794036865f,
+                                           (-0.187359f));
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[1], controller->matrices[0], localMatrix);
+            PackFloatMatrixToRspFixed(localMatrix,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponHingedBase);
+            BuildYRotationMatrixDegrees(worldMatrix, 180);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[1], worldMatrix, controller->matrices[2]);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[2], controller->matrices[0], rotation);
+            PackFloatMatrixToRspFixed(rotation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponHingedBase);
+            BuildZRotationMatrixDegrees(rotation, controller->secondaryTipHingeAngle);
+            CopyMatrixWithAddedTranslation(
+                rotation, orientation, 14.690261840820312f, -0.09239199757575989f, 0);
+            MultiplyMatrices4x4AliasSafe(orientation, controller->matrices[1], orientation);
+            MultiplyMatrices4x4AliasSafe(orientation, controller->matrices[0], localMatrix);
+            PackFloatMatrixToRspFixed(localMatrix,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponHingedTip);
+            MultiplyMatrices4x4AliasSafe(orientation, worldMatrix, orientation);
+            MultiplyMatrices4x4AliasSafe(orientation, controller->matrices[0], rotation);
+            PackFloatMatrixToRspFixed(rotation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponHingedTip);
+            if (controller->phase != 4 && controller->phase != 5) {
+                scale = 1.3f;
+                BuildScaleMatrix4x4(localMatrix, scale, scale, scale);
+                CopyMatrixWithAddedTranslation(localMatrix,
+                                               rotation,
+                                               -0.10035400092601776f,
+                                               -39.640769958496094f,
+                                               (-0.50307f));
+                MultiplyMatrices4x4AliasSafe(rotation, controller->matrices[0], orientation);
+                PackFloatMatrixToRspFixed(orientation,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(cursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                gSPDisplayList(cursor++, g_adWeaponHingedAttachment);
+                gSPDisplayList(cursor++, g_adWeaponHingedAttachmentDetail);
+            }
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
+            gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
+            BuildDirectionUpOrientationMatrixF(
+                rotation,
+                camera->view.eyePosition[0] - camera->view.targetPosition[0],
+                camera->view.eyePosition[1] - camera->view.targetPosition[1],
+                camera->view.eyePosition[2] - camera->view.targetPosition[2],
+                camera->view.upVector[0],
+                camera->view.upVector[1],
+                camera->view.upVector[2]);
+            BuildScaleMatrix4x4(orientation, 0.6f, 0.6f, 0.6f);
+            MultiplyMatrices4x4AliasSafe(orientation, rotation, rotation);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[3], controller->matrices[4], controller->matrices[3]);
+            for (i = 0; i < WEAPON_HINGED_GLOW_POINT_COUNT; ++i) {
+                TransformPointByAffineMatrix(
+                    controller->matrices[g_adWeaponHingedGlowPoints[i].matrixIndex],
+                    g_adWeaponHingedGlowPoints[i].position,
+                    transformed);
+                CopyMatrixWithAddedTranslation(rotation,
+                                               orientation,
+                                               controller->renderable.position[0] -
+                                                   camera->view.eyePosition[0] + transformed[0],
+                                               controller->renderable.position[1] -
+                                                   camera->view.eyePosition[1] + transformed[1],
+                                               controller->renderable.position[2] -
+                                                   camera->view.eyePosition[2] + transformed[2]);
+                PackFloatMatrixToRspFixed(orientation,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(effectCursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                gDPSetPrimColor(
+                    effectCursor++, 0, 0, 0, GenerateBoundedGameRandom(128) + 128, 0, 255);
+                gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
+            }
+            if (controller->phase != 1 && controller->phase != 5) {
+                g_pAlternateDisplayListCursor = effectCursor;
+            } else {
+                cursor = effectCursor;
+            }
+            break;
+        }
+        case 26: {
+            f32 scale;
+
+            controller->renderable.position[0] += racer->position[0];
+            controller->renderable.position[1] += racer->position[1];
+            controller->renderable.position[2] += racer->position[2];
+            BuildDirectionUpOrientationMatrixF(controller->matrices[0],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
+                                               controller->upVector[0],
+                                               controller->upVector[1],
+                                               controller->upVector[2]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[0],
+                rotation,
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(rotation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRenderSetup);
+            alpha = InterpolateIntegersFixed12(0, 255, controller->transitionWeight >> 3);
+            if (controller->phase != 1 && controller->phase != 5) {
+                gDPSetRenderMode(cursor++,
+                                 GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA),
+                                 AA_EN | Z_CMP | Z_UPD | IM_RD | ALPHA_CVG_SEL |
+                                     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM));
+                alpha = 255;
+            }
+            gDPSetPrimColor(cursor++, 0, 0, 255, 255, 255, alpha);
+            gSPDisplayList(cursor++, g_adWeaponMovingGlowBody);
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
+            gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
+            BuildDirectionUpOrientationMatrixF(
+                rotation,
+                camera->view.eyePosition[0] - camera->view.targetPosition[0],
+                camera->view.eyePosition[1] - camera->view.targetPosition[1],
+                camera->view.eyePosition[2] - camera->view.targetPosition[2],
+                camera->view.upVector[0],
+                camera->view.upVector[1],
+                camera->view.upVector[2]);
+            scale = 1.0f;
+            BuildScaleMatrix4x4(orientation, scale, scale, scale);
+            MultiplyMatrices4x4AliasSafe(orientation, rotation, rotation);
+            tableIndex = 0;
+            for (i = 0; i < 3; ++i) {
+                if (i == 2) {
+                    tableIndex = (s32)((f32)tableIndex + controller->secondaryTipHingeAngle);
+                }
+                TransformPointByAffineMatrix(
+                    controller->matrices[g_adWeaponMovingGlowPoints[tableIndex].matrixIndex],
+                    g_adWeaponMovingGlowPoints[tableIndex].position,
+                    transformed);
+                CopyMatrixWithAddedTranslation(rotation,
+                                               orientation,
+                                               controller->renderable.position[0] -
+                                                   camera->view.eyePosition[0] + transformed[0],
+                                               controller->renderable.position[1] -
+                                                   camera->view.eyePosition[1] + transformed[1],
+                                               controller->renderable.position[2] -
+                                                   camera->view.eyePosition[2] + transformed[2]);
+                PackFloatMatrixToRspFixed(orientation,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(effectCursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                if (i == 2) {
+                    gDPSetPrimColor(effectCursor++,
+                                    0,
+                                    0,
+                                    GenerateBoundedGameRandom(128) + 128,
+                                    GenerateBoundedGameRandom(128) + 128,
+                                    0,
+                                    255);
+                } else {
+                    gDPSetPrimColor(
+                        effectCursor++, 0, 0, 0, GenerateBoundedGameRandom(128) + 128, 0, 255);
+                }
+                gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
+                ++tableIndex;
+            }
+            if (controller->phase != 1 && controller->phase != 5) {
+                g_pAlternateDisplayListCursor = effectCursor;
+            } else {
+                cursor = effectCursor;
+            }
+            break;
+        }
+        case 27: {
+            f32 scale;
+
+            controller->renderable.position[0] += racer->position[0];
+            controller->renderable.position[1] += racer->position[1];
+            controller->renderable.position[2] += racer->position[2];
+            BuildZRotationMatrixDegrees(rotation, controller->baseHingeAngle);
+            BuildDirectionUpOrientationMatrixF(orientation,
+                                               aimX,
+                                               aimY,
+                                               aimZ,
+                                               controller->upVector[0],
+                                               controller->upVector[1],
+                                               controller->upVector[2]);
+            MultiplyMatrices4x4AliasSafe(rotation, orientation, controller->matrices[0]);
+            BuildZRotationMatrixDegrees(rotation, -controller->baseHingeAngle);
+            MultiplyMatrices4x4AliasSafe(rotation, orientation, controller->matrices[1]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[0],
+                rotation,
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(rotation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRenderSetup);
+            alpha = InterpolateIntegersFixed12(0, 255, controller->transitionWeight >> 3);
+            if (controller->phase != 1 && controller->phase != 5) {
+                gDPSetRenderMode(cursor++,
+                                 GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA),
+                                 AA_EN | Z_CMP | Z_UPD | IM_RD | ALPHA_CVG_SEL |
+                                     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM));
+                alpha = 255;
+            }
+            gDPSetPrimColor(cursor++, 0, 0, 255, 255, 255, alpha);
+            gSPDisplayList(cursor++, g_adWeaponCounterRotatingFirstBody);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[1],
+                rotation,
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(rotation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponCounterRotatingSecondBody);
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
+            gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
+            BuildDirectionUpOrientationMatrixF(
+                rotation,
+                camera->view.eyePosition[0] - camera->view.targetPosition[0],
+                camera->view.eyePosition[1] - camera->view.targetPosition[1],
+                camera->view.eyePosition[2] - camera->view.targetPosition[2],
+                camera->view.upVector[0],
+                camera->view.upVector[1],
+                camera->view.upVector[2]);
+            scale = 1.0f;
+            BuildScaleMatrix4x4(orientation, scale, scale, scale);
+            MultiplyMatrices4x4AliasSafe(orientation, rotation, rotation);
+            tableIndex = 0;
+            for (i = 0; i < 4; ++i) {
+                if (i == 2) {
+                    tableIndex = (s32)((f32)tableIndex + (controller->secondaryTipHingeAngle +
+                                                          controller->secondaryTipHingeAngle));
+                }
+                TransformPointByAffineMatrix(
+                    controller
+                        ->matrices[g_adWeaponCounterRotatingGlowPoints[tableIndex].matrixIndex],
+                    g_adWeaponCounterRotatingGlowPoints[tableIndex].position,
+                    transformed);
+                CopyMatrixWithAddedTranslation(rotation,
+                                               orientation,
+                                               controller->renderable.position[0] -
+                                                   camera->view.eyePosition[0] + transformed[0],
+                                               controller->renderable.position[1] -
+                                                   camera->view.eyePosition[1] + transformed[1],
+                                               controller->renderable.position[2] -
+                                                   camera->view.eyePosition[2] + transformed[2]);
+                PackFloatMatrixToRspFixed(orientation,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(effectCursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                if (i < 2) {
+                    gDPSetPrimColor(
+                        effectCursor++, 0, 0, 0, GenerateBoundedGameRandom(128) + 128, 0, 255);
+                } else {
+                    gDPSetPrimColor(effectCursor++,
+                                    0,
+                                    0,
+                                    GenerateBoundedGameRandom(128) + 128,
+                                    GenerateBoundedGameRandom(128) + 128,
+                                    0,
+                                    255);
+                }
+                gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
+                ++tableIndex;
+            }
+            if (controller->phase != 1 && controller->phase != 5) {
+                g_pAlternateDisplayListCursor = effectCursor;
+            } else {
+                cursor = effectCursor;
+            }
+            break;
+        }
+        case 2:
+            controller->renderable.position[0] += racer->chassisEndpoints[1][0];
+            controller->renderable.position[1] += racer->chassisEndpoints[1][1];
+            controller->renderable.position[2] += racer->chassisEndpoints[1][2];
+            BuildDirectionUpOrientationMatrixF(rotation,
+                                               aimX,
+                                               aimY,
+                                               aimZ,
+                                               controller->upVector[0],
+                                               controller->upVector[1],
+                                               controller->upVector[2]);
+            CopyMatrixWithAddedTranslation(
+                rotation,
+                controller->matrices[0],
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(controller->matrices[0],
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRenderSetup);
+            alpha = InterpolateIntegersFixed12(0, 255, controller->transitionWeight >> 3);
+            if (controller->phase == 2 || controller->phase == 3 || controller->phase == 10) {
+                gDPSetRenderMode(cursor++,
+                                 GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA),
+                                 AA_EN | Z_CMP | Z_UPD | IM_RD | ALPHA_CVG_SEL |
+                                     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM));
+                alpha = 255;
+            }
+            gDPSetPrimColor(cursor++, 0, 0, 255, 255, 255, alpha);
+            gSPDisplayList(cursor++, g_adWeaponSpinningBody);
+            BuildZRotationMatrixDegrees(orientation, controller->baseHingeAngle);
+            CopyMatrixWithAddedTranslation(orientation, localMatrix, 0, 0, 10.0f);
+            MultiplyMatrices4x4AliasSafe(localMatrix, rotation, rotation);
+            CopyMatrixWithAddedTranslation(
+                rotation,
+                orientation,
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponSpinningRotor);
+            if (controller->phase == 3) {
+                textureFrame = GenerateBoundedGameRandom(5);
+                gDPSetTextureImage(cursor++,
+                                   G_IM_FMT_RGBA,
+                                   G_IM_SIZ_16b,
+                                   1,
+                                   g_abWeaponSpinningColorFrames[textureFrame]);
+                gDPSetTile(cursor++,
+                           G_IM_FMT_RGBA,
+                           G_IM_SIZ_16b,
+                           0,
+                           0,
+                           G_TX_LOADTILE,
+                           0,
+                           G_TX_WRAP,
+                           5,
+                           0,
+                           G_TX_WRAP,
+                           5,
+                           0);
+                gDPLoadSync(cursor++);
+                gDPLoadBlock(cursor++,
+                             G_TX_LOADTILE,
+                             0,
+                             0,
+                             32 * 32 - 1,
+                             (1U << G_TX_DXT_FRAC) / (32 * 2 / 8));
+                gDPPipeSync(cursor++);
+                gDPSetTile(cursor++,
+                           G_IM_FMT_RGBA,
+                           G_IM_SIZ_16b,
+                           32 * 2 / 8,
+                           0,
+                           G_TX_RENDERTILE,
+                           0,
+                           G_TX_WRAP,
+                           5,
+                           0,
+                           G_TX_WRAP,
+                           5,
+                           0);
+                gDPSetTileSize(cursor++,
+                               G_TX_RENDERTILE,
+                               0,
+                               0,
+                               31 << G_TEXTURE_IMAGE_FRAC,
+                               31 << G_TEXTURE_IMAGE_FRAC);
+                gDPSetTextureImage(cursor++,
+                                   G_IM_FMT_I,
+                                   G_IM_SIZ_16b,
+                                   1,
+                                   g_abWeaponImpactAlphaFrames[textureFrame]);
+                gDPSetTile(cursor++,
+                           G_IM_FMT_I,
+                           G_IM_SIZ_16b,
+                           0,
+                           256,
+                           G_TX_LOADTILE,
+                           0,
+                           G_TX_WRAP,
+                           5,
+                           0,
+                           G_TX_WRAP,
+                           5,
+                           0);
+                gDPLoadSync(cursor++);
+                gDPLoadBlock(cursor++,
+                             G_TX_LOADTILE,
+                             0,
+                             0,
+                             32 * 32 / 4 - 1,
+                             (1U << G_TX_DXT_FRAC) / (32 / 16));
+                gDPPipeSync(cursor++);
+                gDPSetTile(cursor++,
+                           G_IM_FMT_I,
+                           G_IM_SIZ_4b,
+                           32 / 2 / 8,
+                           256,
+                           1,
+                           0,
+                           G_TX_WRAP,
+                           5,
+                           0,
+                           G_TX_WRAP,
+                           5,
+                           0);
+                gDPSetTileSize(
+                    cursor++, 1, 0, 0, 31 << G_TEXTURE_IMAGE_FRAC, 31 << G_TEXTURE_IMAGE_FRAC);
+                gDPSetCombineLERP(cursor++,
+                                  0,
+                                  0,
+                                  0,
+                                  TEXEL0,
+                                  0,
+                                  0,
+                                  0,
+                                  TEXEL1,
+                                  0,
+                                  0,
+                                  0,
+                                  COMBINED,
+                                  0,
+                                  0,
+                                  0,
+                                  COMBINED);
+                gDPSetRenderMode(cursor++,
+                                 GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA),
+                                 AA_EN | Z_CMP | IM_RD | CLR_ON_CVG | CVG_DST_WRAP | ZMODE_XLU |
+                                     FORCE_BL |
+                                     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_1MA));
+                gDPSetTextureLUT(cursor++, G_TT_NONE);
+                gSPTexture(cursor++, 0x4000, 0x4000, 0, G_TX_RENDERTILE, G_ON);
+                BuildZRotationMatrixDegrees(rotation, GenerateBoundedGameRandom(360));
+                BuildDirectionUpOrientationMatrixF(
+                    orientation,
+                    camera->view.eyePosition[0] - camera->view.targetPosition[0],
+                    camera->view.eyePosition[1] - camera->view.targetPosition[1],
+                    camera->view.eyePosition[2] - camera->view.targetPosition[2],
+                    camera->view.upVector[0],
+                    camera->view.upVector[1],
+                    camera->view.upVector[2]);
+                MultiplyMatrices4x4AliasSafe(rotation, orientation, rotation);
+                CopyMatrixWithAddedTranslation(
+                    rotation,
+                    orientation,
+                    controller->renderable.position[0] - camera->view.eyePosition[0],
+                    controller->renderable.position[1] - camera->view.eyePosition[1],
+                    controller->renderable.position[2] - camera->view.eyePosition[2]);
+                PackFloatMatrixToRspFixed(orientation,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(cursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                gSPDisplayList(cursor++, g_adWeaponSpinningFlashQuad);
+            }
+            break;
+        case 33: {
+            f32 scale;
+
+            controller->renderable.position[0] += racer->position[0];
+            controller->renderable.position[1] += racer->position[1];
+            controller->renderable.position[2] += racer->position[2];
+            BuildDirectionUpOrientationMatrixF(controller->matrices[1],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
+                                               controller->upVector[0],
+                                               controller->upVector[1],
+                                               controller->upVector[2]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[1],
+                controller->matrices[0],
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(controller->matrices[0],
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRenderSetup);
+            switch (controller->phase) {
+            case 2:
+            case 3:
+                gDPSetRenderMode(cursor++,
+                                 GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA),
+                                 AA_EN | Z_CMP | Z_UPD | IM_RD | ALPHA_CVG_SEL |
+                                     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM));
+                alpha = 255;
+                break;
+            case 11:
+                alpha = 255 - racer->transparency;
+                break;
+            default:
+                alpha = InterpolateIntegersFixed12(0, 255, controller->transitionWeight >> 3);
+                break;
+            }
+            gDPSetPrimColor(cursor++, 0, 0, 255, 255, 255, alpha);
+            gSPDisplayList(cursor++, g_adWeaponFadingBody);
+            BuildYRotationMatrixDegrees(orientation, controller->baseHingeAngle);
+            MultiplyMatrices4x4AliasSafe(orientation, controller->matrices[0], rotation);
+            PackFloatMatrixToRspFixed(rotation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponFadingRotor);
+            gSPDisplayList(cursor++, g_adWeaponFadingRotorDetail);
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
+            gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
+            BuildDirectionUpOrientationMatrixF(
+                rotation,
+                camera->view.eyePosition[0] - camera->view.targetPosition[0],
+                camera->view.eyePosition[1] - camera->view.targetPosition[1],
+                camera->view.eyePosition[2] - camera->view.targetPosition[2],
+                camera->view.upVector[0],
+                camera->view.upVector[1],
+                camera->view.upVector[2]);
+            scale = 1.0f;
+            BuildScaleMatrix4x4(orientation, scale, scale, scale);
+            MultiplyMatrices4x4AliasSafe(orientation, rotation, rotation);
+            delta[0] = 0.09484f;
+            delta[1] = 12.826251f;
+            delta[2] = 8.59689f;
+            TransformPointByAffineMatrix(controller->matrices[1], delta, transformed);
+            CopyMatrixWithAddedTranslation(
+                rotation,
+                orientation,
+                controller->renderable.position[0] - camera->view.eyePosition[0] + transformed[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1] + transformed[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2] + transformed[2]);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(effectCursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            alpha = controller->phase == 11 ? 255 - racer->transparency : 255;
+            gDPSetPrimColor(
+                effectCursor++, 0, 0, 0, GenerateBoundedGameRandom(128) + 128, 0, alpha);
+            gDPPipeSync(effectCursor++);
+            gSPVertex(effectCursor++, g_avWeaponFadingGlowVertices, 8, 0);
+            gSP2Triangles(effectCursor++, 0, 1, 2, 0, 0, 2, 3, 0);
+            alpha = controller->phase == 11 ? 255 - racer->transparency : 255;
+            gDPSetPrimColor(effectCursor++, 0, 0, 255, 255, 255, alpha);
+            gSP2Triangles(effectCursor++, 4, 5, 6, 0, 4, 6, 7, 0);
+            if (controller->phase != 1 && controller->phase != 5) {
+                g_pAlternateDisplayListCursor = effectCursor;
+            } else {
+                cursor = effectCursor;
+            }
+            break;
+        }
+        case 3: {
+            f32 scale;
+            f32 basePivotX;
+            f32 basePivotY;
+            f32 basePivotZ;
+
+            controller->renderable.position[0] += racer->chassisEndpoints[1][0];
+            controller->renderable.position[1] += racer->chassisEndpoints[1][1];
+            controller->renderable.position[2] += racer->chassisEndpoints[1][2];
+            BuildYRotationMatrixDegrees(rotation, controller->secondaryTipHingeAngle);
+            BuildDirectionUpOrientationMatrixF(orientation,
+                                               aimX,
+                                               aimY,
+                                               aimZ,
+                                               controller->upVector[0],
+                                               controller->upVector[1],
+                                               controller->upVector[2]);
+            MultiplyMatrices4x4AliasSafe(rotation, orientation, controller->matrices[3]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[3],
+                controller->matrices[0],
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(controller->matrices[0],
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRenderSetup);
+            gDPSetCombineLERP(cursor++,
+                              SHADE,
+                              0,
+                              TEXEL0,
+                              0,
+                              TEXEL0,
+                              0,
+                              PRIMITIVE,
+                              0,
+                              0,
+                              0,
+                              0,
+                              COMBINED,
+                              0,
+                              0,
+                              0,
+                              COMBINED);
+            alpha = InterpolateIntegersFixed12(0, 255, controller->transitionWeight >> 3);
+            if (controller->phase != 1 && controller->phase != 5) {
+                gDPSetRenderMode(cursor++,
+                                 GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA),
+                                 AA_EN | Z_CMP | Z_UPD | CVG_X_ALPHA | ALPHA_CVG_SEL |
+                                     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM));
+                alpha = 255;
+            }
+            gDPSetPrimColor(cursor++, 0, 0, 255, 255, 255, alpha);
+            gSPDisplayList(cursor++, g_adWeaponRotatingBeamBody);
+            if (controller->phase != 5 && (f64)controller->effect.rotatingBeam.elapsedFrames == 0) {
+                BuildTranslationMatrixF(rotation, 0, controller->attachmentVerticalOffset, 0);
+                MultiplyMatrices4x4AliasSafe(rotation, controller->matrices[0], rotation);
+                PackFloatMatrixToRspFixed(rotation,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(cursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                gSPDisplayList(cursor++, g_adWeaponRotatingBeamCenter);
+            }
+            basePivotY = 0.000547f;
+            BuildXRotationMatrixDegrees(rotation, controller->baseHingeAngle);
+            basePivotX = 0;
+            basePivotZ = (-16.887661f);
+            CopyMatrixWithAddedTranslation(
+                rotation, controller->matrices[1], basePivotX, basePivotY, basePivotZ);
+            BuildXRotationMatrixDegrees(localMatrix, controller->tipHingeAngle);
+            CopyMatrixWithAddedTranslation(
+                localMatrix, orientation, 0.11115600168704987f, 6.672368049621582f, (-0.584679f));
+            MultiplyMatrices4x4AliasSafe(orientation, rotation, orientation);
+            CopyMatrixWithAddedTranslation(
+                orientation, controller->matrices[2], basePivotX, basePivotY, basePivotZ);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[1], controller->matrices[0], orientation);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRotatingBeamBase);
+            BuildYRotationMatrixDegrees(rotation, 120);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[1], rotation, controller->matrices[1]);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[1], controller->matrices[0], orientation);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRotatingBeamBase);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[1], rotation, controller->matrices[1]);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[1], controller->matrices[0], orientation);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRotatingBeamBase);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[2], controller->matrices[0], orientation);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRotatingBeamTip);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[2], rotation, controller->matrices[2]);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[2], controller->matrices[0], orientation);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRotatingBeamTip);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[2], rotation, controller->matrices[2]);
+            MultiplyMatrices4x4AliasSafe(
+                controller->matrices[2], controller->matrices[0], orientation);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRotatingBeamTip);
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
+            gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
+            BuildDirectionUpOrientationMatrixF(
+                rotation,
+                camera->view.eyePosition[0] - camera->view.targetPosition[0],
+                camera->view.eyePosition[1] - camera->view.targetPosition[1],
+                camera->view.eyePosition[2] - camera->view.targetPosition[2],
+                camera->view.upVector[0],
+                camera->view.upVector[1],
+                camera->view.upVector[2]);
+            scale = 0.5f;
+            BuildScaleMatrix4x4(orientation, scale, scale, scale);
+            MultiplyMatrices4x4AliasSafe(orientation, rotation, rotation);
+            for (i = 0; i < WEAPON_ROTATING_BEAM_GLOW_POINT_COUNT; ++i) {
+                TransformPointByAffineMatrix(
+                    controller->matrices[g_adWeaponRotatingBeamGlowPoints[i].matrixIndex],
+                    g_adWeaponRotatingBeamGlowPoints[i].position,
+                    transformed);
+                CopyMatrixWithAddedTranslation(rotation,
+                                               orientation,
+                                               controller->renderable.position[0] -
+                                                   camera->view.eyePosition[0] + transformed[0],
+                                               controller->renderable.position[1] -
+                                                   camera->view.eyePosition[1] + transformed[1],
+                                               controller->renderable.position[2] -
+                                                   camera->view.eyePosition[2] + transformed[2]);
+                PackFloatMatrixToRspFixed(orientation,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(effectCursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                gDPSetPrimColor(
+                    effectCursor++, 0, 0, 0, GenerateBoundedGameRandom(128) + 128, 0, 255);
+                gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
+            }
+            if (controller->phase != 5 && (f64)controller->effect.rotatingBeam.elapsedFrames == 0) {
+                delta[0] = 0;
+                delta[1] = (f32)((f64)controller->attachmentVerticalOffset + 35.0);
+                delta[2] = 0;
+                TransformPointByAffineMatrix(controller->matrices[3], delta, transformed);
+                CopyMatrixWithAddedTranslation(rotation,
+                                               orientation,
+                                               controller->renderable.position[0] -
+                                                   camera->view.eyePosition[0] + transformed[0],
+                                               controller->renderable.position[1] -
+                                                   camera->view.eyePosition[1] + transformed[1],
+                                               controller->renderable.position[2] -
+                                                   camera->view.eyePosition[2] + transformed[2]);
+                PackFloatMatrixToRspFixed(orientation,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(effectCursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                gDPSetPrimColor(
+                    effectCursor++, 0, 0, GenerateBoundedGameRandom(128) + 128, 0, 0, 255);
+                gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
+            }
+            if (controller->phase != 1 && controller->phase != 5) {
+                g_pAlternateDisplayListCursor = effectCursor;
+            } else {
+                cursor = effectCursor;
+            }
+            break;
+        }
+        case 28: {
+            f32 scale;
+
+            controller->renderable.position[0] += racer->position[0];
+            controller->renderable.position[1] += racer->position[1];
+            controller->renderable.position[2] += racer->position[2];
+            BuildDirectionUpOrientationMatrixF(controller->matrices[0],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
+                                               controller->upVector[0],
+                                               controller->upVector[1],
+                                               controller->upVector[2]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[0],
+                controller->matrices[1],
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(controller->matrices[1],
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRenderSetup);
+            switch (controller->phase) {
+            case 2:
+            case 3:
+            case 12:
+                gDPSetRenderMode(cursor++,
+                                 GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA),
+                                 AA_EN | Z_CMP | Z_UPD | IM_RD | ALPHA_CVG_SEL |
+                                     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM));
+                alpha = 255;
+                break;
+            default:
+                alpha = InterpolateIntegersFixed12(0, 255, controller->transitionWeight >> 3);
+                break;
+            }
+            gDPSetPrimColor(cursor++, 0, 0, 255, 255, 255, alpha);
+            gSPDisplayList(cursor++, g_adWeaponAimedFixedBody);
+            BuildDirectionUpOrientationMatrixF(rotation,
+                                               controller->effect.aimed.direction[0],
+                                               controller->effect.aimed.direction[1],
+                                               controller->effect.aimed.direction[2],
+                                               controller->upVector[0],
+                                               controller->upVector[1],
+                                               controller->upVector[2]);
+            CopyMatrixWithAddedTranslation(
+                rotation,
+                orientation,
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(orientation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponAimedBody);
+            BuildZRotationMatrixDegrees(localMatrix, controller->tipHingeAngle);
+            CopyMatrixWithAddedTranslation(
+                localMatrix, orientation, 20.152786f, (-2.744297f), 11.232833f);
+            MultiplyMatrices4x4AliasSafe(
+                orientation, controller->matrices[0], controller->matrices[1]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[1],
+                rotation,
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(rotation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponAimedPositiveBase);
+            BuildZRotationMatrixDegrees(rotation, controller->secondaryTipHingeAngle);
+            CopyMatrixWithAddedTranslation(
+                rotation, orientation, 21.965171813964844f, (-0.000101f), 3.137878f);
+            MultiplyMatrices4x4AliasSafe(orientation, localMatrix, rotation);
+            CopyMatrixWithAddedTranslation(
+                rotation, orientation, 20.152786f, (-2.744297f), 11.232833f);
+            MultiplyMatrices4x4AliasSafe(
+                orientation, controller->matrices[0], controller->matrices[2]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[2],
+                rotation,
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(rotation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponAimedPositiveTip);
+            BuildZRotationMatrixDegrees(localMatrix, -controller->tipHingeAngle);
+            CopyMatrixWithAddedTranslation(
+                localMatrix, orientation, (-19.855186f), (-2.744305f), 11.494319f);
+            MultiplyMatrices4x4AliasSafe(
+                orientation, controller->matrices[0], controller->matrices[3]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[3],
+                rotation,
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(rotation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponAimedNegativeBase);
+            BuildZRotationMatrixDegrees(rotation, -controller->secondaryTipHingeAngle);
+            CopyMatrixWithAddedTranslation(
+                rotation, orientation, -22.48809814453125f, (-0.000101f), 3.137878f);
+            MultiplyMatrices4x4AliasSafe(orientation, localMatrix, rotation);
+            CopyMatrixWithAddedTranslation(
+                rotation, orientation, (-19.855186f), (-2.744305f), 11.494319f);
+            MultiplyMatrices4x4AliasSafe(
+                orientation, controller->matrices[0], controller->matrices[4]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[4],
+                rotation,
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(rotation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponAimedNegativeTip);
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
+            gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
+            BuildDirectionUpOrientationMatrixF(
+                rotation,
+                camera->view.eyePosition[0] - camera->view.targetPosition[0],
+                camera->view.eyePosition[1] - camera->view.targetPosition[1],
+                camera->view.eyePosition[2] - camera->view.targetPosition[2],
+                camera->view.upVector[0],
+                camera->view.upVector[1],
+                camera->view.upVector[2]);
+            scale = 0.5f;
+            BuildScaleMatrix4x4(orientation, scale, scale, scale);
+            MultiplyMatrices4x4AliasSafe(orientation, rotation, rotation);
+            for (i = 0; i < WEAPON_AIMED_GLOW_POINT_COUNT; ++i) {
+                TransformPointByAffineMatrix(
+                    controller->matrices[g_adWeaponAimedGlowPoints[i].matrixIndex],
+                    g_adWeaponAimedGlowPoints[i].position,
+                    transformed);
+                CopyMatrixWithAddedTranslation(rotation,
+                                               orientation,
+                                               controller->renderable.position[0] -
+                                                   camera->view.eyePosition[0] + transformed[0],
+                                               controller->renderable.position[1] -
+                                                   camera->view.eyePosition[1] + transformed[1],
+                                               controller->renderable.position[2] -
+                                                   camera->view.eyePosition[2] + transformed[2]);
+                PackFloatMatrixToRspFixed(orientation,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(effectCursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                if (i >= WEAPON_AIMED_GLOW_POINT_COUNT) {
+                    gDPSetPrimColor(
+                        effectCursor++, 0, 0, 0, 0, GenerateBoundedGameRandom(128) + 128, 255);
+                } else {
+                    gDPSetPrimColor(
+                        effectCursor++, 0, 0, 0, GenerateBoundedGameRandom(128) + 128, 0, 255);
+                }
+                gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
+            }
+            if (controller->phase != 1 && controller->phase != 5) {
+                g_pAlternateDisplayListCursor = effectCursor;
+            } else {
+                cursor = effectCursor;
+            }
+            break;
+        }
+        case 29: {
+            f32 scale;
+
+            controller->renderable.position[0] += racer->position[0];
+            controller->renderable.position[1] += racer->position[1];
+            controller->renderable.position[2] += racer->position[2];
+            scale = 0.7f;
+            BuildScaleMatrix4x4(rotation, scale, scale, scale);
+            BuildDirectionUpOrientationMatrixF(controller->matrices[0],
+                                               aimX,
+                                               aimY,
+                                               aimZ,
+                                               controller->upVector[0],
+                                               controller->upVector[1],
+                                               controller->upVector[2]);
+            MultiplyMatrices4x4AliasSafe(
+                rotation, controller->matrices[0], controller->matrices[0]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[0],
+                controller->matrices[1],
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(controller->matrices[1],
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponRenderSetup);
+            switch (controller->phase) {
+            case 2:
+            case 3:
+                gDPSetRenderMode(cursor++,
+                                 GBL_c1(G_BL_CLR_FOG, G_BL_A_SHADE, G_BL_CLR_IN, G_BL_1MA),
+                                 AA_EN | Z_CMP | Z_UPD | IM_RD | ALPHA_CVG_SEL |
+                                     GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM));
+                alpha = 255;
+                break;
+            default:
+                alpha = InterpolateIntegersFixed12(0, 255, controller->transitionWeight >> 3);
+                break;
+            }
+            gDPSetPrimColor(cursor++, 0, 0, 255, 255, 255, alpha);
+            gSPDisplayList(cursor++, g_adWeaponScaledArticulatedBody);
+            BuildZRotationMatrixDegrees(localMatrix, controller->baseHingeAngle);
+            CopyMatrixWithAddedTranslation(
+                localMatrix, orientation, 26.046509f, (-5.436803f), (-17.197262f));
+            MultiplyMatrices4x4AliasSafe(
+                orientation, controller->matrices[0], controller->matrices[1]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[1],
+                rotation,
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(rotation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponScaledArticulatedPositiveBase);
+            BuildZRotationMatrixDegrees(rotation, controller->tipHingeAngle);
+            CopyMatrixWithAddedTranslation(
+                rotation, orientation, 50.09956359863281f, -0.4971829950809479f, (-0.000015f));
+            MultiplyMatrices4x4AliasSafe(orientation, localMatrix, rotation);
+            CopyMatrixWithAddedTranslation(
+                rotation, orientation, 26.046509f, (-5.436803f), (-17.197262f));
+            MultiplyMatrices4x4AliasSafe(
+                orientation, controller->matrices[0], controller->matrices[2]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[2],
+                rotation,
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(rotation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponScaledArticulatedPositiveTip);
+            BuildZRotationMatrixDegrees(localMatrix, -controller->baseHingeAngle);
+            CopyMatrixWithAddedTranslation(
+                localMatrix, orientation, (-25.723932f), (-5.467162f), (-17.197262f));
+            MultiplyMatrices4x4AliasSafe(
+                orientation, controller->matrices[0], controller->matrices[3]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[3],
+                rotation,
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(rotation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponScaledArticulatedNegativeBase);
+            BuildZRotationMatrixDegrees(rotation, -controller->tipHingeAngle);
+            CopyMatrixWithAddedTranslation(
+                rotation, orientation, -50.23935317993164f, -1.0549349784851074f, (-0.000034f));
+            MultiplyMatrices4x4AliasSafe(orientation, localMatrix, rotation);
+            CopyMatrixWithAddedTranslation(
+                rotation, orientation, (-25.723932f), (-5.467162f), (-17.197262f));
+            MultiplyMatrices4x4AliasSafe(
+                orientation, controller->matrices[0], controller->matrices[4]);
+            CopyMatrixWithAddedTranslation(
+                controller->matrices[4],
+                rotation,
+                controller->renderable.position[0] - camera->view.eyePosition[0],
+                controller->renderable.position[1] - camera->view.eyePosition[1],
+                controller->renderable.position[2] - camera->view.eyePosition[2]);
+            PackFloatMatrixToRspFixed(rotation,
+                                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+            gSPMatrix(cursor++,
+                      &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                      G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, g_adWeaponScaledArticulatedNegativeTip);
+            effectCursor = controller->phase != 1 && controller->phase != 5 ?
+                               g_pAlternateDisplayListCursor :
+                               cursor;
+            gSPDisplayList(effectCursor++, g_adWeaponGlowSetup);
+            BuildDirectionUpOrientationMatrixF(
+                rotation,
+                camera->view.eyePosition[0] - camera->view.targetPosition[0],
+                camera->view.eyePosition[1] - camera->view.targetPosition[1],
+                camera->view.eyePosition[2] - camera->view.targetPosition[2],
+                camera->view.upVector[0],
+                camera->view.upVector[1],
+                camera->view.upVector[2]);
+            for (i = 0; i < WEAPON_SCALED_ARTICULATED_GLOW_POINT_COUNT; ++i) {
+                TransformPointByAffineMatrix(
+                    controller->matrices[g_adWeaponScaledArticulatedGlowPoints[i].matrixIndex],
+                    g_adWeaponScaledArticulatedGlowPoints[i].position,
+                    transformed);
+                CopyMatrixWithAddedTranslation(rotation,
+                                               orientation,
+                                               controller->renderable.position[0] -
+                                                   camera->view.eyePosition[0] + transformed[0],
+                                               controller->renderable.position[1] -
+                                                   camera->view.eyePosition[1] + transformed[1],
+                                               controller->renderable.position[2] -
+                                                   camera->view.eyePosition[2] + transformed[2]);
+                PackFloatMatrixToRspFixed(orientation,
+                                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount][bufferIndex]);
+                gSPMatrix(effectCursor++,
+                          &g_pSceneMatrixBuffer[g_nSceneMatrixCount++][bufferIndex],
+                          G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+                gDPSetPrimColor(
+                    effectCursor++, 0, 0, GenerateBoundedGameRandom(128) + 128, 0, 0, 255);
+                gSPDisplayList(effectCursor++, g_adWeaponGlowQuad);
+            }
+            if (controller->phase != 1 && controller->phase != 5) {
+                g_pAlternateDisplayListCursor = effectCursor;
+            } else {
+                cursor = effectCursor;
+            }
+            break;
+        }
+        default:
+            break;
+        }
+        switch (controller->phase) {
+        case WEAPON_CONTROLLER_DEPLOYING:
+        case WEAPON_CONTROLLER_DETACHED:
+            g_pAlternateDisplayListCursor = cursor;
+            break;
+        default:
+            g_pGraphicsCommandWriteCursor = cursor;
+            break;
+        }
+    }
+    gSPEndDisplayList(g_pAlternateDisplayListCursor++);
 }

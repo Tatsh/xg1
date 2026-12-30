@@ -39,7 +39,8 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderPostRaceResultsScreen](src/n64/drafts/postraceresults.c)                  | `0x800ec31c` | 100.00%             | 7888           | 7888           | Yes         |
 | [DrawRaceProgressStrip](src/n64/drafts/raceprogressstrip.c)                      | `0x800beb40` | 100.00%             | 3788           | 3788           | Yes         |
 | [GenerateRacerAiInput](src/n64/drafts/racerai.c)                                 | `0x800acca4` | 100.00%             | 6472           | 6472           | Yes         |
-| [UpdateRacerPhysicsAndControl](src/n64/drafts/racerphysics.c)                    | `0x800a71a4` | 96.41%              | 15888          | 15840          | No          |
+| [InitializeRacerAheadAlongTrackPath](src/n64/drafts/racerphysics.c)              | `0x800a6dc0` | 100.00%             | 996            | 996            | Yes         |
+| [UpdateRacerPhysicsAndControl](src/n64/drafts/racerphysics.c)                    | `0x800a71a4` | 100.00%             | 15888          | 15888          | Yes         |
 | [RenderRaceSceneViewport](src/n64/drafts/raceviewport.c)                         | `0x8006b1ac` | 100.00%             | 9848           | 9848           | Yes         |
 | [RunRaceSimulationWorkerThread](src/n64/drafts/raceworker.c)                     | `0x800524e8` | 100.00%             | 5108           | 5108           | Yes         |
 | [DrawRearRacerRadar](src/n64/drafts/rearradar.c)                                 | `0x800bde7c` | 100.00%             | 1696           | 1696           | Yes         |
@@ -56,8 +57,9 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                 | `0x800dfe94` | 100.00%             | 1332           | 1332           | Yes         |
 | [TestTwoSidedTrackTriangleCrossings](src/n64/drafts/twosidedcollision.c)         | `0x800b090c` | 100.00%             | 2528           | 2528           | Yes         |
 | [UpdateRacerWeaponProjectile](src/n64/drafts/weaponprojectile.c)                 | `0x800c5180` | 100.00%             | 3612           | 3612           | Yes         |
-| [RenderRacerWeaponController](src/n64/drafts/weaponrender.c)                     | `0x800c93a4` | 97.69%              | 32436          | 32404          | No          |
-| [UpdateRacerWeaponController](src/n64/drafts/weaponupdate.c)                     | `0x800c6978` | 92.91%              | 10796          | 10952          | No          |
+| [CreateRacerWeaponController](src/n64/drafts/weaponupdate.c)                     | `0x800c6884` | 100.00%             | 244            | 244            | Yes         |
+| [RenderRacerWeaponController](src/n64/drafts/weaponupdate.c)                     | `0x800c93a4` | 100.00%             | 32436          | 32436          | Yes         |
+| [UpdateRacerWeaponController](src/n64/drafts/weaponupdate.c)                     | `0x800c6978` | 100.00%             | 10796          | 10796          | Yes         |
 | [__nextSampleTime](src/n64/libultra/drafts/audio/audioframe.c)                   | `0x80085000` | 100.00%             | 8              | 8              | Yes         |
 | [_timeToSamplesNoRound](src/n64/libultra/drafts/audio/audioframe.c)              | `0x80085140` | 100.00%             | 8              | 8              | Yes         |
 | [alAudioFrame](src/n64/libultra/drafts/audio/audioframe.c)                       | `0x80085148` | 100.00%             | 664            | 664            | Yes         |

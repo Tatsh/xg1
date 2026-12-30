@@ -507,13 +507,15 @@ typedef struct {
     }
 
 #define gSPLookAt(packet, lookAt)                                                                  \
+    {{Gfx *_g = (packet);                                                                          \
+    _g->words.w0 = ((u32)G_MOVEMEM << 24) | ((u32)G_MV_LOOKATX << 16) | sizeof(Light);             \
+    _g->words.w1 = (u32)(unsigned long)(lookAt);                                                   \
+    }                                                                                              \
     {                                                                                              \
         Gfx *_g = (packet);                                                                        \
-        _g->words.w0 = ((u32)G_MOVEMEM << 24) | ((u32)G_MV_LOOKATX << 16) | sizeof(Light);         \
-        _g->words.w1 = (u32)(unsigned long)(lookAt);                                               \
-        _g = (packet);                                                                             \
         _g->words.w0 = ((u32)G_MOVEMEM << 24) | ((u32)G_MV_LOOKATY << 16) | sizeof(Light);         \
         _g->words.w1 = (u32)(unsigned long)(lookAt) + sizeof(Light);                               \
+    }                                                                                              \
     }
 
 #define gDPLoadTLUTCmd(packet, tile, count)                                                        \

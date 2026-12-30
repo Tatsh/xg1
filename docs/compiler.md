@@ -161,12 +161,12 @@ Build `0006` with external scalar declarations produced 32,024 instruction bytes
 Those complete instruction comparisons failed. Ordered call targets agreed, but call order and size
 similarity do not establish a match. The renderer retains incomplete controller types and phase
 definitions.
-The [renderer draft](../src/n64/drafts/weaponrender.c) now compiles through CMake with build `0001`
-and ASN64, producing 32,616 instruction bytes. Its assembly similarity is 90.14% with the pinned
-[asm-differ](https://github.com/simonlindholm/asm-differ) defaults, as recorded in
-[partial draft progress](../DRAFTS.md). Exact instruction equality still fails, so the renderer
-does not count towards matched totals. Register spills, original compilation-unit data layout,
-controller fields, and state identifiers remain unfinished.
+The renderer now matches all 32,436 bytes with build `0001`, ASN64, and `-ffast-math` in the
+[weapon controller unit](../src/n64/drafts/weaponupdate.c). The unit compiles the creation,
+update, and render routines together. The render routine's constants follow the update routine's
+constants, and only that order places its jump table on the original eight-byte boundary.
+Floating-point constants are literals, which the assembler emits in text order without merging
+duplicates. Controller fields and state identifiers remain unfinished.
 
 The [physics/control draft](../src/n64/drafts/racerphysics.c) produces 15,956 instruction bytes
 against 15,888 original bytes, with 90.23% assembly similarity under the same defaults.

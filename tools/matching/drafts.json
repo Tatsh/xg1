@@ -191,14 +191,10 @@
     "function": "UpdateRacerWeaponProjectile",
     "rodata_address": "0x8009cde8"
   },
-  "src/n64/drafts/weaponrender.c": {
-    "address": "0x800c93a4",
-    "function": "RenderRacerWeaponController",
-    "rodata_address": "0x8009d8ac"
-  },
   "src/n64/drafts/weaponupdate.c": {
     "functions": {
       "CreateRacerWeaponController": "0x800c6884",
+      "RenderRacerWeaponController": "0x800c93a4",
       "UpdateRacerWeaponController": "0x800c6978"
     },
     "rodata_address": "0x8009ce58",
