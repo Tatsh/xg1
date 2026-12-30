@@ -100,6 +100,10 @@
       "address": "0x8007796c",
       "size": 36
     },
+    "g_abRspGraphicsLoadViewport": {
+      "address": "0x80077f74",
+      "size": 40
+    },
     "g_abRspGraphicsLookupSharedEdgeTriangles": {
       "address": "0x80077abc",
       "size": 32

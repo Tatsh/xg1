@@ -472,6 +472,28 @@ g_abRspGraphicsMultiplyMatrices:
     nop
     .size g_abRspGraphicsMultiplyMatrices, . - g_abRspGraphicsMultiplyMatrices
 
+/* LoadViewport copies the viewport scale and translation at 0x380 into both
+ * halves of $v0 and $v1, and scales $v0 by the constants at 0x50. It also
+ * reads the halfwords at $29 + 2 into $v19[0] and $29 + 4 into $3.
+ */
+    .equ LSV, (0x32 << 26) | (1 << 11)
+    .equ VIEWPORT, 0x380
+    .equ VIEWPORT_SCALE_CONSTANTS, 0x50
+    .globl g_abRspGraphicsLoadViewport
+    .type g_abRspGraphicsLoadViewport, @object
+g_abRspGraphicsLoadViewport:
+    addi       $8, $zero, VIEWPORT
+    .word      LQV | (3 << 16) | (VIEWPORT_SCALE_CONSTANTS / 16)
+    .word      LSV | (29 << 21) | (19 << 16) | (2 / 2)
+    lh         $3, 4($29)
+    .word      LDV | (8 << 21) | (0 << 16)
+    .word      LDV | (8 << 21) | (1 << 16) | (8 / 8)
+    .word      LDV | (8 << 21) | (0 << 16) | HIGH_HALF
+    .word      LDV | (8 << 21) | (1 << 16) | HIGH_HALF | (8 / 8)
+    jr         $ra
+    .word      VECTOR_MULTIPLY_INTEGERS | (3 << 16) | (0 << 11) | (0 << 6)
+    .size g_abRspGraphicsLoadViewport, . - g_abRspGraphicsLoadViewport
+
 /* The jump delay slot replaces the handler address with the upper nine command bits. */
     .equ COMMAND_HANDLER, 0xbc
     .section .rspgraphics.command_dma, "a"
