@@ -117,7 +117,7 @@
   "src/n64/drafts/raceviewport.c": {
     "address": "0x8006b1ac",
     "function": "RenderRaceSceneViewport",
-    "rodata_address": "0x8004c430"
+    "rodata_address": "0x8004c3e0"
   },
   "src/n64/drafts/raceworker.c": {
     "address": "0x800524e8",

@@ -855,8 +855,8 @@ typedef struct {
     {                                                                                              \
         Gfx *_g = (packet);                                                                        \
         _g->words.w0 = (u32)G_SETFOGCOLOR << 24;                                                   \
-        _g->words.w1 = ((u32)(red) << 24) | (((green) & 0xff) << 16) | (((blue) & 0xff) << 8) |    \
-                       ((alpha) & 0xff);                                                           \
+        _g->words.w1 = (((u32)(red) & 0xff) << 24) | (((green) & 0xff) << 16) |                    \
+                       (((blue) & 0xff) << 8) | ((alpha) & 0xff);                                  \
     }
 
 #define gDPSetBlendColor(packet, red, green, blue, alpha)                                          \

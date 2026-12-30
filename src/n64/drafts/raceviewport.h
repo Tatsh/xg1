@@ -86,69 +86,56 @@ extern Gfx g_adViewportInitialRenderState[];
 extern Gfx g_adViewportTrackRenderState[];
 /**
  * Double-precision multiplier for speed-dependent field-of-view response.
- * @ghidraAddress USA: 0x8004c3e0
  */
-extern const f64 g_dViewportSpeedFieldOfViewScale;
+#define VIEWPORT_SPEED_FIELD_OF_VIEW_SCALE 0.25
 /**
  * Speed gain used by the wide field-of-view option.
- * @ghidraAddress USA: 0x8004c3e8
  */
-extern const f32 g_flViewportWideSpeedGain;
+#define VIEWPORT_WIDE_SPEED_GAIN 3.0f
 /**
  * Base field of view for the wide option, in degrees.
- * @ghidraAddress USA: 0x8004c3ec
  */
-extern const f32 g_flViewportWideBaseFieldOfView;
+#define VIEWPORT_WIDE_BASE_FIELD_OF_VIEW 135.0f
 /**
  * Base field of view for the fixed option, in degrees.
- * @ghidraAddress USA: 0x8004c3f0
  */
-extern const f32 g_flViewportFixedBaseFieldOfView;
+#define VIEWPORT_FIXED_BASE_FIELD_OF_VIEW 20.0f
 /**
  * Speed gain used by the reduced-response option.
- * @ghidraAddress USA: 0x8004c3f4
  */
-extern const f32 g_flViewportReducedSpeedGain;
+#define VIEWPORT_REDUCED_SPEED_GAIN 5.0f
 /**
  * Base angle for the inverted field-of-view calculation, in degrees.
- * @ghidraAddress USA: 0x8004c3f8
  */
-extern const f32 g_flViewportInvertedFieldOfViewBase;
+#define VIEWPORT_INVERTED_FIELD_OF_VIEW_BASE 360.0f
 /**
  * Upper field-of-view clamp, in degrees.
- * @ghidraAddress USA: 0x8004c3fc
  */
-extern const f32 g_flViewportMaximumFieldOfView;
+#define VIEWPORT_MAXIMUM_FIELD_OF_VIEW 350.0f
 /**
  * Lower field-of-view clamp, in degrees.
- * @ghidraAddress USA: 0x8004c400
  */
-extern const f32 g_flViewportMinimumFieldOfView;
+#define VIEWPORT_MINIMUM_FIELD_OF_VIEW 10.0f
 /**
  * Uniform world-to-view transformation scale.
- * @ghidraAddress USA: 0x8004c404
  */
-extern const f32 g_flViewportWorldScale;
+#define VIEWPORT_WORLD_SCALE 1.0f
 /**
  * Perspective near-plane distance.
- * @ghidraAddress USA: 0x8004c408
  */
-extern const f32 g_flViewportNearPlane;
+#define VIEWPORT_NEAR_PLANE 160.0f
 /**
  * Perspective projection scale argument.
- * @ghidraAddress USA: 0x8004c40c
  */
-extern const f32 g_flViewportProjectionScale;
+#define VIEWPORT_PROJECTION_SCALE 0.2f
 /**
  * Double-precision animation-tick multiplier for texture offsets.
- * @ghidraAddress USA: 0x8004c418
  */
-extern const f64 g_dViewportTextureTickScale;
+#define VIEWPORT_TEXTURE_TICK_SCALE 1.5
 /**
  * Half-angle multiplier used by the projection calculation.
- * @ghidraAddress USA: 0x8004c42c
  */
-extern const f32 g_flViewportHalfFieldOfView;
+#define VIEWPORT_HALF_FIELD_OF_VIEW 0.5f
 
 /**
  * Number of allocated reflection records for the current frame.
@@ -167,54 +154,44 @@ extern LookAt g_adViewportReflections[][2];
 extern Gfx g_adViewportRotatingModel[];
 /**
  * Double-precision multiplier for model animation angle.
- * @ghidraAddress USA: 0x8004c448
  */
-extern const f64 g_dViewportModelRotationScale;
+#define VIEWPORT_MODEL_ROTATION_SCALE 0.16666666666666666
 /**
  * Uniform scale for the optional rotating model.
- * @ghidraAddress USA: 0x8004c450
  */
-extern const f32 g_flViewportRotatingModelScale;
+#define VIEWPORT_ROTATING_MODEL_SCALE 0.05f
 /**
  * Multiplier converting view depth to texture offset.
- * @ghidraAddress USA: 0x8004c454
  */
-extern const f32 g_flViewportDepthTextureScale;
+#define VIEWPORT_DEPTH_TEXTURE_SCALE 0.0625f
 /**
  * Animation speed for the first texture layer.
- * @ghidraAddress USA: 0x8004c45c
  */
-extern const f32 g_flViewportFirstTextureSpeed;
+#define VIEWPORT_FIRST_TEXTURE_SPEED 16.0f
 /**
  * Tick divisor for the slow texture shift.
- * @ghidraAddress USA: 0x8004c460
  */
-extern const f32 g_flViewportSlowTextureDivisor;
+#define VIEWPORT_SLOW_TEXTURE_DIVISOR 1.0f
 /**
  * Animation speed for the second texture layer.
- * @ghidraAddress USA: 0x8004c464
  */
-extern const f32 g_flViewportSecondTextureSpeed;
+#define VIEWPORT_SECOND_TEXTURE_SPEED 31.0f
 /**
  * Tick divisor for the medium texture shift.
- * @ghidraAddress USA: 0x8004c468
  */
-extern const f32 g_flViewportMediumTextureDivisor;
+#define VIEWPORT_MEDIUM_TEXTURE_DIVISOR 2.0f
 /**
  * Animation speed for the third texture layer.
- * @ghidraAddress USA: 0x8004c46c
  */
-extern const f32 g_flViewportThirdTextureSpeed;
+#define VIEWPORT_THIRD_TEXTURE_SPEED 47.0f
 /**
  * Tick divisor for the fast texture shift.
- * @ghidraAddress USA: 0x8004c470
  */
-extern const f32 g_flViewportFastTextureDivisor;
+#define VIEWPORT_FAST_TEXTURE_DIVISOR 4.0f
 /**
  * Multiplier for the cloaking light direction.
- * @ghidraAddress USA: 0x8004c478
  */
-extern const f32 g_flViewportCloakingLightDirectionScale;
+#define VIEWPORT_CLOAKING_LIGHT_DIRECTION_SCALE (-127.0f)
 
 /** Viewport option bits, pass selectors, and graphics-format constants. */
 enum {
