@@ -520,6 +520,19 @@ g_abRspGraphicsLoadCombinedMatrix:
     .word      LDV | (8 << 21) | (14 << 16) | HIGH_HALF | (0x30 / 8)
     .size g_abRspGraphicsLoadCombinedMatrix, . - g_abRspGraphicsLoadCombinedMatrix
 
+/* MoveMemory copies the 16 bytes read to $22 to the DMEM destination that
+ * the move-memory index in $1 selects.
+ */
+    .equ MOVE_MEMORY_DESTINATION_TABLE, 0x270
+    .globl g_abRspGraphicsMoveMemory
+    .type g_abRspGraphicsMoveMemory, @object
+g_abRspGraphicsMoveMemory:
+    .word      LQV | (22 << 21) | (0 << 16)
+    lh         $5, MOVE_MEMORY_DESTINATION_TABLE($1)
+    j          RspGraphicsDispatch
+    .word      SQV | (5 << 21) | (0 << 16)
+    .size g_abRspGraphicsMoveMemory, . - g_abRspGraphicsMoveMemory
+
 /* The jump delay slot replaces the handler address with the upper nine command bits. */
     .equ COMMAND_HANDLER, 0xbc
     .section .rspgraphics.command_dma, "a"

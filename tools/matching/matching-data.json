@@ -124,6 +124,10 @@
       "address": "0x80077bf4",
       "size": 20
     },
+    "g_abRspGraphicsMoveMemory": {
+      "address": "0x80077fe4",
+      "size": 16
+    },
     "g_abRspGraphicsMoveWord": {
       "address": "0x80077b10",
       "size": 24
