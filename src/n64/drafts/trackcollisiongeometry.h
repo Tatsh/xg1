@@ -69,8 +69,7 @@ enum {
     TRACK_COLLISION_NORMAL_RANGE_MAX = 1, /*!< Kind one contributes to two-sided normal sums. */
     TRACK_COLLISION_VELOCITY_CONTACT = 3, /*!< Add correction to the velocity component. */
     TRACK_COLLISION_FLAGS_ONLY = 4,       /*!< Report the kind without correcting the position. */
-    TRACK_COLLISION_VERTEX_BYTES = 16,    /*!< Stride of full graphics vertices. */
-    TRACK_COLLISION_CONTACT_BIT_MASK = 31 /*!< Mask of a contact-kind shift count. */
+    TRACK_COLLISION_VERTEX_BYTES = 16     /*!< Stride of full graphics vertices. */
 };
 /** Vertex-batch address bit selecting packed three-halfword positions. */
 #define TRACK_COLLISION_COMPACT_VERTICES 0x80000000u

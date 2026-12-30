@@ -11,6 +11,7 @@ add_library(xg1_common STATIC
   stringutil.c
   vector.c
   vectordouble.c
+  vectortrackdot.c
   wideformat.c
   widestring.c)
 target_link_libraries(xg1_common PRIVATE xg1_options)
@@ -33,6 +34,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
       COMPILE_OPTIONS "-fforce-addr;-Wa,-O2")
   set_source_files_properties(
     vector.c
+    vectortrackdot.c
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(vectornormalize.c PROPERTIES COMPILE_OPTIONS "-ffast-math")

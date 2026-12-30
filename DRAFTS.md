@@ -51,7 +51,7 @@ differ from ROM addresses while a draft layout remains unfinished.
 | [RenderFormattedStyledText](src/n64/drafts/styledtext.c)                         | `0x80064404` | 100.00%             | 1764           | 1764           | Yes         |
 | [QuerySweptTrackCollision](src/n64/drafts/sweptcollision.c)                      | `0x800af5a4` | 100.00%             | 1392           | 1392           | Yes         |
 | [DrawTextRaceHudAndOverlays](src/n64/drafts/textracehud.c)                       | `0x800c1c14` | 100.00%             | 2416           | 2416           | Yes         |
-| [TraverseTrackCollisionGeometry](src/n64/drafts/trackcollisiongeometry.c)        | `0x800ae828` | 90.23%              | 3452           | 3420           | No          |
+| [TraverseTrackCollisionGeometry](src/n64/drafts/trackcollisiongeometry.c)        | `0x800ae828` | 100.00%             | 3452           | 3452           | Yes         |
 | [UpdateTrackPickup](src/n64/drafts/trackpickup.c)                                | `0x800a01d8` | 100.00%             | 2244           | 2244           | Yes         |
 | [DrawTrackHighScorePreview](src/n64/drafts/trackrecordpreview.c)                 | `0x800dfe94` | 100.00%             | 1332           | 1332           | Yes         |
 | [TestTwoSidedTrackTriangleCrossings](src/n64/drafts/twosidedcollision.c)         | `0x800b090c` | 100.00%             | 2528           | 2528           | Yes         |

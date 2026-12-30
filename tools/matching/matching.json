@@ -160,7 +160,6 @@
   "src/common/vector.c": {
     "CalculateFloatTriangleCrossProduct": "0x8005587c",
     "DotProduct3": "0x800559e8",
-    "DotTrackCollisionVectors": "0x800ae7f8",
     "NormalizeVectorComponentsUnchecked": "0x80054668"
   },
   "src/common/vectorcross3.c": {
@@ -177,6 +176,9 @@
   },
   "src/common/vectornormalize.c": {
     "NormalizeVectorComponentsOrZero": "0x800546b0"
+  },
+  "src/common/vectortrackdot.c": {
+    "DotTrackCollisionVectors": "0x800ae7f8"
   },
   "src/common/viewrotation.c": {
     "BuildViewRotationFromDirectionAndUp": "0x8005649c"
