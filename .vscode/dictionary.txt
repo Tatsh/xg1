@@ -804,7 +804,6 @@ racerlapindicator
 racerlaptext
 racermodel
 racermodeldata
-racerpathplacement
 racerphysics
 racerportalupdate
 racerrankings

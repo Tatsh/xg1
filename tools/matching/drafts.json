@@ -110,9 +110,12 @@
     "rodata_address": "0x8009bf58"
   },
   "src/n64/drafts/racerphysics.c": {
-    "address": "0x800a71a4",
-    "function": "UpdateRacerPhysicsAndControl",
-    "rodata_address": "0x8009bb9c"
+    "functions": {
+      "InitializeRacerAheadAlongTrackPath": "0x800a6dc0",
+      "UpdateRacerPhysicsAndControl": "0x800a71a4"
+    },
+    "rodata_address": "0x8009bb98",
+    "text_address": "0x800a6dc0"
   },
   "src/n64/drafts/raceviewport.c": {
     "address": "0x8006b1ac",

@@ -142,7 +142,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(segmentcollision.c PROPERTIES COMPILE_OPTIONS "-fno-cse-skip-blocks")
   set_source_files_properties(radialflash.c speedsiphon.c PROPERTIES
     COMPILE_OPTIONS "-ffast-math;-fno-force-addr")
-  set_source_files_properties(pathprobeahead.c pathselect.c racerpathplacement.c
+  set_source_files_properties(pathprobeahead.c pathselect.c
                               PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(proceduralquadload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(racer_start_load.c PROPERTIES COMPILE_OPTIONS "-mmips-as")
@@ -498,7 +498,6 @@ xg1_add_sn64_sources(xg1_n64
   menuworker.c
   splitscreen.c
   recoveryportal.c
-  racerpathplacement.c
   racerportalupdate.c
   racerreposition.c
   portalrenderracer.c

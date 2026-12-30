@@ -31,6 +31,8 @@ endif()
 xg1_add_sn64_sources(xg1_n64_drafts selectionpanel.c FUNCTIONS
   HandleVehicleSelectionPreviewSound UpdateVehicleSelectionPanel
   RenderVehicleSelectionModelPreview)
+xg1_add_sn64_sources(xg1_n64_drafts racerphysics.c FUNCTIONS
+  InitializeRacerAheadAlongTrackPath UpdateRacerPhysicsAndControl)
 xg1_add_sn64_sources(xg1_n64_drafts ASSEMBLER_RELEASE 2.56 opponentmarkers.c)
 xg1_add_sn64_sources(xg1_n64_drafts
   heatstyle.c
@@ -53,7 +55,6 @@ xg1_add_sn64_sources(xg1_n64_drafts
   portaltransit.c
   postraceresults.c
   racerai.c
-  racerphysics.c
   raceviewport.c
   raceprogressstrip.c
   raceworker.c

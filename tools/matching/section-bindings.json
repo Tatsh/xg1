@@ -569,12 +569,6 @@
       "size": 48
     }
   },
-  "src/n64/racerpathplacement.c": {
-    ".rdata": {
-      "address": "0x8009bb98",
-      "size": 4
-    }
-  },
   "src/n64/racerportalupdate.c": {
     ".rdata": {
       "address": "0x8009de00",
