@@ -418,6 +418,60 @@ g_abRspGraphicsRdpCommand:
     andi       $2, $2, 0x1fe
     .size g_abRspGraphicsRdpCommand, . - g_abRspGraphicsRdpCommand
 
+/* MultiplyMatrices stores the product of the matrices at $1 and $2 at $3. Each
+ * matrix holds 16 integer halfwords followed by 16 fraction halfwords. Every
+ * pass produces two rows. An unaligned quad load moves column k of both left
+ * rows into elements 0 and 4, and v31[0] is zero.
+ */
+    .equ LDV, (0x32 << 26) | (3 << 11)
+    .equ LQV, (0x32 << 26) | (4 << 11)
+    .equ SQV, (0x3a << 26) | (4 << 11)
+    .equ VECTOR, (0x12 << 26) | (1 << 25)
+    .equ VECTOR_MULTIPLY_INTEGERS, VECTOR | 0x07
+    .equ ACCUMULATE_FRACTIONS, VECTOR | 0x0c
+    .equ ACCUMULATE_INTEGER_FRACTION, VECTOR | 0x0d
+    .equ ACCUMULATE_FRACTION_INTEGER, VECTOR | 0x0e
+    .equ ACCUMULATE_INTEGERS, VECTOR | 0x0f
+    .equ ELEMENT_0, 8 << 21
+    .equ ELEMENT_0H, 4 << 21
+    .equ HIGH_HALF, 8 << 7
+    .equ MATRIX_FRACTION, 0x20
+    .equ MATRIX_ROW_BYTES, 8
+    .equ MATRIX_PASS_BYTES, 16
+    .section .rspgraphics.multiply_matrices, "a"
+    .balign 4
+    .globl g_abRspGraphicsMultiplyMatrices
+    .type g_abRspGraphicsMultiplyMatrices, @object
+g_abRspGraphicsMultiplyMatrices:
+    addi       $19, $3, MATRIX_PASS_BYTES
+.L_multiply_rows:
+    .word      VECTOR_MULTIPLY_INTEGERS | ELEMENT_0 | (31 << 16) | (31 << 11) | (5 << 6)
+    addi       $18, $1, MATRIX_ROW_BYTES
+.L_multiply_column:
+    .word      LDV | (2 << 21) | (3 << 16)
+    .word      LDV | (2 << 21) | (4 << 16) | (MATRIX_FRACTION / 8)
+    .word      LQV | (1 << 21) | (1 << 16)
+    .word      LQV | (1 << 21) | (2 << 16) | (MATRIX_FRACTION / 16)
+    .word      LDV | (2 << 21) | (3 << 16) | HIGH_HALF
+    .word      LDV | (2 << 21) | (4 << 16) | HIGH_HALF | (MATRIX_FRACTION / 8)
+    .word      ACCUMULATE_FRACTIONS | ELEMENT_0H | (2 << 16) | (4 << 11) | (6 << 6)
+    addi       $1, $1, 2
+    .word      ACCUMULATE_INTEGER_FRACTION | ELEMENT_0H | (2 << 16) | (3 << 11) | (6 << 6)
+    addi       $2, $2, MATRIX_ROW_BYTES
+    .word      ACCUMULATE_FRACTION_INTEGER | ELEMENT_0H | (1 << 16) | (4 << 11) | (6 << 6)
+    .word      ACCUMULATE_INTEGERS | ELEMENT_0H | (1 << 16) | (3 << 11) | (5 << 6)
+    bne        $1, $18, .L_multiply_column
+    .word      ACCUMULATE_FRACTION_INTEGER | ELEMENT_0 | (31 << 16) | (31 << 11) | (6 << 6)
+    addi       $2, $2, -MATRIX_FRACTION
+    addi       $1, $1, MATRIX_ROW_BYTES
+    .word      SQV | (3 << 21) | (5 << 16)
+    .word      SQV | (3 << 21) | (6 << 16) | (MATRIX_FRACTION / 16)
+    bne        $3, $19, .L_multiply_rows
+    addi       $3, $3, MATRIX_PASS_BYTES
+    jr         $ra
+    nop
+    .size g_abRspGraphicsMultiplyMatrices, . - g_abRspGraphicsMultiplyMatrices
+
 /* The jump delay slot replaces the handler address with the upper nine command bits. */
     .equ COMMAND_HANDLER, 0xbc
     .section .rspgraphics.command_dma, "a"

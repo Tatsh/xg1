@@ -239,6 +239,7 @@ The stereo interleave handler matches all 128 bytes at `0x80076d1c`.
 The DMEM move handler matches all 64 bytes at `0x80076d9c`.
 The loop address handler matches all 36 bytes at `0x80076ddc`.
 The mixer matches all 120 bytes at `0x800777b4`.
+The graphics matrix multiply matches all 100 bytes at `0x80077f10`.
 Racer model descriptors and preview scan geometry match all 536 bytes.
 The vehicle selection unit matches all 14,176 instruction bytes, including the 8,736-byte model
 preview, and its complete 484-byte mixed float and double pool.
