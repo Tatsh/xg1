@@ -1,9 +1,0 @@
-{
-  "default": {
-    "__osDisableInt": "0x8007efb0",
-    "__osGetSR": "0x8007f4c0",
-    "__osRestoreInt": "0x8007efd0",
-    "__osSetSR": "0x8007f4e0"
-  },
-  "sources": {}
-}

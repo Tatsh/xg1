@@ -15,24 +15,26 @@
 
 <!-- WISWA-GENERATED-README:STOP -->
 
-Reconstruction workspace for Extreme-G 1 on Nintendo 64. Recovered routines are checked byte for
-byte against the decompressed USA ROM.
+Reconstructed source of Extreme-G 1 for Nintendo 64. The `n64-us` build compiles it with the
+original compilers, links it at the addresses of the original link, and packs a cartridge equal to
+the USA release byte for byte.
 
 ## Layout
 
-| Path                   | Purpose                                       |
-| ---------------------- | --------------------------------------------- |
-| `src/common/`          | Portable game code shared with future ports   |
-| `src/n64/`             | Nintendo 64 game and platform code            |
-| `src/common/libultra/` | Portable SDK code and headers                 |
-| `src/n64/libultra/`    | Nintendo 64 SDK code and hardware headers     |
-| `cmake/`               | Cross toolchains and build modules            |
-| `tools/`               | Native C++ ROM build tools                    |
-| `3rdparty/`            | Imported dependencies and licences            |
-| `docs/`                | Research documentation                        |
-| `.claude/`             | Shared assistant rules, agents, and skills    |
-| `tools/matching/`      | Matching manifests and symbol scripts         |
-| `.wiswa-ci/`           | Matching tools, toolchains, and scratch files |
+| Path                   | Purpose                                             |
+| ---------------------- | --------------------------------------------------- |
+| `src/common/`          | Portable game code shared with future ports         |
+| `src/n64/`             | Nintendo 64 game and platform code                  |
+| `src/common/libultra/` | Portable SDK code and headers                       |
+| `src/n64/libultra/`    | Nintendo 64 SDK code and hardware headers           |
+| `rom/us/`              | Link of the USA cartridge at its original addresses |
+| `libdragon/`           | Link of the 16 MiB cartridge built with libdragon   |
+| `cmake/`               | Cross toolchains and build modules                  |
+| `tools/`               | Host tools that the build runs, in C++23            |
+| `3rdparty/`            | Imported dependencies and licences                  |
+| `docs/`                | Research documentation                              |
+| `.claude/`             | Shared assistant rules, agents, and skills          |
+| `.wiswa-ci/`           | Toolchains, research, and scratch files             |
 
 ## Development
 
@@ -60,6 +62,27 @@ cmake --build --preset default
 ```
 
 The default preset compiles recovered sources with a host compiler. It does not build a game or ROM.
+
+## Host tools
+
+The cross presets configure and build the project under `tools/` with the host compiler before
+they compile any game object, and write the tools to `build/<preset>/tools/`. The tools need a
+C++23 compiler, CMake 3.28, and zlib. fmt, spdlog, argparse, and nlohmann-json come from vcpkg
+when `VCPKG_ROOT` names a checkout, otherwise from the system when installed, and otherwise from
+pinned, SHA-256-verified releases. Set `USE_SYSTEM_<NAME>` (`FMT`, `SPDLOG`, `ARGPARSE`, or
+`NLOHMANN_JSON`) through `XG1_TOOLS_CMAKE_ARGS` to require the system package and download nothing:
+
+```shell
+cmake --preset n64-us -DXG1_TOOLS_CMAKE_ARGS='-DUSE_SYSTEM_FMT=ON;-DUSE_SYSTEM_SPDLOG=ON'
+```
+
+| Tool             | Purpose                                                                     |
+| ---------------- | --------------------------------------------------------------------------- |
+| `section-layout` | Remove the section padding of the old assemblers; launch the GCC compiler   |
+| `sn64-compile`   | Compile a unit with SN GCC and ASN64 in place of the CMake compiler command |
+| `unpack-rom`     | Expand the code image and archive of the original cartridge                 |
+| `pack-rom`       | Pack the program linked at its original addresses into an 8 MiB cartridge   |
+| `build-rom`      | Pack the libdragon program into a 16 MiB cartridge                          |
 
 ## VS Code
 
@@ -103,19 +126,29 @@ cmake --preset n64-us
 cmake --build --preset n64-us
 ```
 
-With the original USA ROM supplied, the `rom` target assembles a cartridge at retail addresses:
+With the original USA ROM supplied, the `rom` target builds the cartridge as the original build
+did:
 
 ```shell
 cmake --preset n64-us -DXG1_ROM=/path/to/original.z64
 cmake --build --preset n64-us --target rom
 ```
 
-`tools/assemble-rom.cpp` starts from the retail code image, clears every inventoried routine, and
-places each routine from its compiled object with its relocations resolved. Routines without C
-remain cleared. It then compresses the first code region with LZSS and the second with LZHUF into
-their retail positions and writes `build/n64-us/xg1-us.z64`. `build/n64-us/xg1-us-report.txt`
-lists every routine as matching, differing, too large for its retail range, or unresolved, and
-the tool prints the share of code bytes and image bytes that equal retail.
+1. The old assemblers pad every section to its declared alignment, and the original objects had no
+   padding. `section-layout` removes it from each compiled object, so routines pack on four-byte
+   boundaries as in the original link.
+2. The MIPS linker links every object with `rom/us/xg1-us.ld` and `rom/us/symbols.ld`. The script
+   places each compiled section at its original address in three regions (`.boot`, `.main`, and
+   `.overlay`) and asserts the address before each section. `rom/us/image.s` supplies the data
+   that has no C definition yet from the code image that `unpack-rom` extracts from the original
+   cartridge. `symbols.ld` gives the addresses of the data and memory that no source defines yet.
+3. `pack-rom` stores `.boot` at cartridge offset `0x1000`, where the IPL3 loads it. `.main`
+   follows at `0x14a0` as an LZSS stream with its header, in the slot that the boot routine
+   copies. At startup, the boot routine expands the stream in place and enters the game. The game
+   expands `.overlay` from the LZHUF stream that follows. The header, IPL3, and assets come from
+   the original cartridge, and the tool writes the CIC-6102 checksum.
+
+The result, `build/n64-us/xg1-us.z64`, equals the original USA cartridge.
 
 To build a runnable USA test cartridge, provide the original 8 MiB ROM and the libdragon
 cross-toolchain location:
@@ -125,10 +158,10 @@ cmake --preset n64-us-libdragon -DXG1_ROM=/path/to/original.z64 -DN64_INST=/path
 cmake --build --preset n64-us-libdragon --target rom
 ```
 
-The preset compiles every C routine, drafts included, with libdragon GCC and links it by symbol
-with the hand-written assembly under `src/`. Code is not copied from the original cartridge, and
-no routine is placed at its original address. The build writes `build/n64-us-libdragon/xg1-us.z64`,
-a 16 MiB cartridge.
+The preset compiles every C routine with libdragon GCC and links it by symbol with the
+hand-written assembly under `src/`. Code is not copied from the original cartridge, and no routine
+is placed at its original address. The build writes `build/n64-us-libdragon/xg1-us.z64`, a 16 MiB
+cartridge. The program is stored uncompressed, and the game does not decompress itself at startup.
 
 1. Libdragon's MIPS linker links the program with `libdragon/xg1-us.ld` and
    `libdragon/data/us/symbols.ld`. The program starts after the two frame buffers in low RDRAM,
@@ -137,7 +170,7 @@ a 16 MiB cartridge.
 2. `libdragon/data/us/` describes the game's initialised data that has no C definition yet. Each
    file includes its bytes from the code image that the unpacker extracts from the original
    cartridge, and replaces every pointer with a symbol.
-3. `tools/build-rom.cpp` takes the header, IPL3, and assets from the original cartridge. It
+3. `build-rom` takes the header, IPL3, and assets from the original cartridge. It
    writes the complete program after the original 8 MiB, and the start of the program at
    cartridge offset `0x1000` for the IPL3 to load the boot code. The boot routine copies the
    complete program into place with one PI transfer. The game loads its second code region with
@@ -161,8 +194,7 @@ Run the installer again to add the headers to an existing installation. CMake bu
 with IDO and the remaining recovered sources with GCC. The host preset compiles both groups
 with the host compiler.
 
-Exact instruction comparisons support GCC for game code and IDO for selected SDK routines.
-The likely original build linked GCC game objects with an IDO-built SDK library. Original build
+The original build linked GCC and SN game objects with an IDO-built SDK library. Original build
 files have not been recovered; [compiler identification](docs/compiler.md) separates the observed
 matches and link compatibility from the provenance hypothesis.
 
@@ -173,7 +205,7 @@ Access only `extreme-g.extended.z64` through `http://127.0.0.1:8089`. Always pas
 Never use decompiler output or access Extreme-G 2 or PC binaries.
 ROM images, extracted assets, and local toolchains are not distributed here.
 
-## Disassembly and matching
+## Disassembly
 
 The original USA ROM must have SHA-1 `eb9b273431970a6124319a8fd125f0b2cacd8966`.
 Open the prepared XG1 program in Ghidra on port 8089, then capture its loaded code and split it
@@ -193,83 +225,19 @@ sources into `.wiswa-ci/toolchains/bin/mips-ld`. The linker build requires a hos
 GNU Make, curl, tar with XZ support, and sha256sum. To install only the linker, run
 `./.wiswa-ci/setup-linker.sh`. Sources, build output, and temporary files remain under `.wiswa-ci/`.
 
-```shell
-.sbclaude-venv/bin/python .wiswa-ci/match.py
-```
+## Source organisation
 
-`tools/matching/matching.json` maps every reconstructed C function to its original address. The checker
-compiles the sources with GCC 2.7.2, SN GCC 2.7.2, or IDO 5.3, resolves external symbols with the
-MIPS linker, and compares all original function bytes. A byte difference, an unknown source,
-an unresolved symbol, or a function crossing the original boundary fails the check.
-Reports go under `.wiswa-ci/matching/`.
-
-The checker also measures every routine in a draft source. Original compilation-unit boundaries
-are unknown, so such a routine counts when its own bytes equal the original at its original
-address. Its compiled extent must equal the original size. Calls to other procedures of the same
-draft resolve to their original addresses, and the unit's constants are placed at its recorded
-read-only address. A draft unit with a recorded `data_address` also has its initialised data
-placed there, and every linked data byte must equal the reference image. Totals report these
-routines separately from routines in exact sources.
-
-Private IDO procedures use compiler ECOFF records from the original CMake object. Their manifest
-must describe every procedure and preserve the compilation unit's original layout. Verification
-checks complete instruction coverage, linked symbol addresses, and every original function byte.
-
-`tools/matching/section-bindings.json` places compiler-generated read-only sections, including
-local jump tables, at verified ROM addresses and sizes. A writable section binding is accepted only
-for a section without symbols, such as the initial values of an automatic array. Named initialised
-data uses the data manifest. The checker rejects executable section bindings, requires the
-complete compiled section extent, and compares every linked section byte against the reference
-image as well as every function byte. The IDO build declares eight-byte alignment for `.rodata` and
-`.data`, the boundaries of the original link.
-
-`tools/matching/matching-data.json` records addresses and sizes for reconstructed initialised data objects.
-The same checker links their CMake objects without changing internal section layout and compares
-every object byte, including resolved pointers. Data results go into `data-report.json` separately
-from CPU routine totals. The RSP boot routine matches all 208 bytes. The RSP audio task entry
-matches all 208 bytes at `0x80076a10`. The audio command loader
-matches all 52 bytes at `0x80076ae0`. The DMA read and write routines each match all 44 bytes at
-`0x80076b14` and `0x80076b40`, respectively. The buffer load and save handlers each match all 64 bytes
-at `0x80076ba4` and `0x80076be4`, respectively.
-The ADPCM book loader matches all 60 bytes at `0x80076c24`.
-The segment handler matches all 28 bytes at `0x80076c60`.
-The buffer setup handler matches all 60 bytes at `0x80076c7c`.
-The buffer clear handler matches all 56 bytes at `0x80076b6c`.
-The volume handler matches all 100 bytes at `0x80076cb8`.
-The stereo interleave handler matches all 128 bytes at `0x80076d1c`.
-The DMEM move handler matches all 64 bytes at `0x80076d9c`.
-The loop address handler matches all 36 bytes at `0x80076ddc`.
-The mixer matches all 120 bytes at `0x800777b4`.
-The graphics matrix multiply matches all 100 bytes at `0x80077f10`.
-The graphics viewport load matches all 40 bytes at `0x80077f74`.
-The graphics combined-matrix load matches all 72 bytes at `0x80077f9c`.
-The graphics move-memory copy matches all 16 bytes at `0x80077fe4`.
-Racer model descriptors and preview scan geometry match all 536 bytes.
-The vehicle selection unit matches all 14,176 instruction bytes, including the 8,736-byte model
-preview, and its complete 484-byte mixed float and double pool.
-
-Routines are investigated from largest to smallest. Inventory entries remain pending until their
-boundaries and code are verified. Reconstructed C must be derived from disassembly only.
-
-Write a strong first draft, then work towards 90% assembly similarity. At 90%, finish an exact
-match when the remaining work looks straightforward. Otherwise, commit the partial draft and
-continue with the next largest routine.
-
-Drafts go under a `drafts/` directory beside their final location, are compiled by CMake, and are
-listed in `tools/matching/drafts.json`. Every recovered routine is currently in an exact source.
-Shared game and SDK sources compile without Nintendo 64 headers. Rendering, hardware access, and
-code bound to Nintendo 64 state layouts remain under `src/n64/` until portable interfaces are recovered.
-Run `.sbclaude-venv/bin/python .wiswa-ci/draft-score.py` to regenerate their scores and assembly diffs.
+Each source file is one compilation unit of the original build, and its routines are defined in
+the order of the original link. Reconstructed C must be derived from disassembly only. Shared game
+and SDK sources compile without Nintendo 64 headers. Rendering, hardware access, and code bound to
+Nintendo 64 state layouts remain under `src/n64/` until portable interfaces are recovered.
 
 Each directory with C sources lists its files in its own `CMakeLists.txt` and builds a static
 library. Parent directories add their children. The `xg1` target builds all directory archives.
-For matching builds, IDO sources compile into external objects archived with their directory's
+In the cross builds, IDO sources compile into external objects archived with their directory's
 GCC objects. SN64 sources use a separate object target with their compiler launcher before
 archiving. Host builds use the host compiler for all sources. Per-unit flags remain local to
-the source directory; the matching tools verify individual compiled objects.
-
-The pinned asm-differ dependency uses its default penalty weights. Draft globals have verified
-addresses in `tools/matching/draft-symbols.ld`; compilation-unit data layout may still be provisional.
+the source directory.
 
 ## Cartridge split
 
@@ -292,4 +260,4 @@ sh tools/n64split/split.sh '../Extreme-G (U) [!].z64' mips64-elf-
 ```
 
 The comparison checks the split and the bootstrap disassembly. The compressed payloads come from
-the input ROM. Only the separate matching build measures the recovered C.
+the input ROM. The `rom` target of the `n64-us` preset builds the cartridge from the recovered C.

@@ -1,6 +1,6 @@
 # Release
 
-Prepare and publish a new release for the probe project.
+Prepare and publish a new release for the xg1 project.
 
 You manage the release process: update the changelog, determine the version bump, run pre-commit
 checks, bump the version, and push.

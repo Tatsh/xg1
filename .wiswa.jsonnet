@@ -1,6 +1,6 @@
 {
   uses_user_defaults: true,
-  project_name: 'probe',
+  project_name: 'xg1',
   project_type: 'c++',
   version: '0.0.0',
   description: 'Reconstructed source of Extreme-G for Nintendo 64.',
@@ -12,8 +12,6 @@
   local c_sources = std.join(' ', [
     "'src/common/*.c'",
     "'src/common/*.h'",
-    "'src/common/libultra/drafts/gu/*.c'",
-    "'src/common/libultra/drafts/libc/*.c'",
     "'src/common/libultra/gu/*.c'",
     "'src/common/libultra/include/*.h'",
     "'src/common/libultra/libc/*.c'",
@@ -21,13 +19,6 @@
     "'src/n64/*.h'",
     "'src/n64/libultra/audio/*.c'",
     "'src/n64/libultra/audio/*.h'",
-    "'src/n64/libultra/drafts/audio/*.c'",
-    "'src/n64/libultra/drafts/audio/*.h'",
-    "'src/n64/libultra/drafts/gu/*.c'",
-    "'src/n64/libultra/drafts/libc/*.c'",
-    "'src/n64/libultra/drafts/libc/*.h'",
-    "'src/n64/libultra/drafts/os/*.c'",
-    "'src/n64/libultra/drafts/vi/*.c'",
     "'src/n64/libultra/gu/*.c'",
     "'src/n64/libultra/include/*.h'",
     "'src/n64/libultra/io/*.c'",
@@ -36,6 +27,7 @@
     "'src/n64/libultra/os/*.c'",
     "'src/n64/libultra/vi/*.c'",
     "'tools/*.cpp'",
+    "'tools/*.h'",
   ]),
   local format_sources = 'git ls-files --cached --others --exclude-standard -z -- %s | xargs -0 -r clang-format' % c_sources,
   clang_format_args: '$(git ls-files %s)' % c_sources,
@@ -92,7 +84,8 @@
         '3rdparty/**',
         'libdragon/data/**',
         'docs/*.tags',
-        'tools/matching/**',
+        'rom/us/image.s',
+        'rom/us/*.ld',
       ],
     },
     'markdownlint-cli2'+: {
@@ -109,6 +102,17 @@
   pre_commit_config+: { exclude: '^(3rdparty|libdragon/data)/' },
   gitattributes+: ['/libdragon/data/** linguist-generated'],
   prettierignore+: ['/libdragon/data/'],
+  // The host tools under tools/ need these packages to build. The cartridge builds do not use
+  // vcpkg.
+  vcpkg+: {
+    dependencies: [
+      { host: true, name: 'argparse' },
+      { host: true, name: 'fmt' },
+      { host: true, name: 'nlohmann-json' },
+      { host: true, name: 'spdlog' },
+      { host: true, name: 'zlib' },
+    ],
+  },
   vscode+: {
     c_cpp: {
       configurations: [{

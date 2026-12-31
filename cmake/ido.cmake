@@ -44,10 +44,9 @@ function(xg1_add_ido_sources target)
         "-I${source_root}/common/libultra/include"
         "-I${source_root}" "-I${ido_include}" -c
         "${CMAKE_CURRENT_SOURCE_DIR}/${source}" -o "${object}"
-      COMMAND "${PROJECT_SOURCE_DIR}/.sbclaude-venv/bin/python"
-        "${PROJECT_SOURCE_DIR}/.wiswa-ci/section-alignment.py" "${object}" .rodata=8 .data=8
-      DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${source}" ${local_header}
-        "${PROJECT_SOURCE_DIR}/.wiswa-ci/section-alignment.py"
+      COMMAND "${XG1_TOOL_SECTION_LAYOUT}" --trim --align .rodata=8 --align .data=8 "${object}"
+      DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${source}" ${local_header} xg1_tools
+        "${XG1_TOOL_SECTION_LAYOUT}"
         "${source_root}/n64/libultra/include/abi.h"
         "${source_root}/n64/libultra/include/audio.h"
         "${source_root}/n64/libultra/include/fxparamhdl.h"

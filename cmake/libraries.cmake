@@ -4,8 +4,7 @@ target_include_directories(xg1_options INTERFACE
   "${PROJECT_SOURCE_DIR}/src/n64/libultra/include"
   "${PROJECT_SOURCE_DIR}/src/common/libultra/include"
   "${PROJECT_SOURCE_DIR}/src/n64"
-  "${PROJECT_SOURCE_DIR}/src/common"
-  "${PROJECT_SOURCE_DIR}/src/n64/libultra/drafts/audio")
+  "${PROJECT_SOURCE_DIR}/src/common")
 
 add_library(xg1_sn64_options INTERFACE)
 target_include_directories(xg1_sn64_options INTERFACE
@@ -24,8 +23,7 @@ function(xg1_add_sn64_sources target)
     return()
   endif()
   set(object_target ${target}_sn64)
-  set(launcher "${PROJECT_SOURCE_DIR}/.sbclaude-venv/bin/python"
-    "${PROJECT_SOURCE_DIR}/tools/sn64.py")
+  set(launcher "${XG1_TOOL_SN64_COMPILE}" --root "${PROJECT_SOURCE_DIR}")
   if(SN64_ASSEMBLER_RELEASE)
     if(NOT SN64_ASSEMBLER_RELEASE MATCHES "^(2\\.56|2\\.72)$")
       message(FATAL_ERROR "Unsupported ASN64 release")
@@ -55,10 +53,10 @@ function(xg1_add_sn64_sources target)
   target_link_libraries(${object_target} PRIVATE xg1_sn64_options)
   if(CMAKE_CROSSCOMPILING)
     target_compile_options(${object_target} PRIVATE -mcpu=4000 -fforce-addr)
+    list(APPEND launcher --)
     set_property(TARGET ${object_target} PROPERTY C_COMPILER_LAUNCHER "${launcher}")
     set_property(SOURCE ${SN64_UNPARSED_ARGUMENTS} APPEND PROPERTY OBJECT_DEPENDS
-      "${PROJECT_SOURCE_DIR}/tools/sn64.py"
-      "${PROJECT_SOURCE_DIR}/.wiswa-ci/section-alignment.py")
+      "${XG1_TOOL_SN64_COMPILE}")
   endif()
   target_sources(${target} PRIVATE $<TARGET_OBJECTS:${object_target}>)
   set_property(TARGET ${target} PROPERTY LINKER_LANGUAGE C)

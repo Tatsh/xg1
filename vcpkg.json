@@ -1,14 +1,33 @@
 {
   "dependencies": [
-
+    {
+      "host": true,
+      "name": "argparse"
+    },
+    {
+      "host": true,
+      "name": "fmt"
+    },
+    {
+      "host": true,
+      "name": "nlohmann-json"
+    },
+    {
+      "host": true,
+      "name": "spdlog"
+    },
+    {
+      "host": true,
+      "name": "zlib"
+    }
   ],
   "description": "Reconstructed source of Extreme-G for Nintendo 64.",
-  "documentation": "https://probe.readthedocs.org",
-  "homepage": "https://tatsh.github.io/probe/",
+  "documentation": "https://xg1.readthedocs.org",
+  "homepage": "https://tatsh.github.io/xg1/",
   "license": "MIT",
   "maintainers": [
     "Andrew Udvare <audvare@gmail.com>"
   ],
-  "name": "probe",
+  "name": "xg1",
   "version": "0.0.0"
 }

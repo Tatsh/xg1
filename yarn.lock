@@ -1879,20 +1879,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"probe@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "probe@workspace:."
-  dependencies:
-    "@prettier/plugin-xml": "npm:^3.4.2"
-    cspell: "npm:^10.4.1"
-    markdownlint-cli2: "npm:^0.24.0"
-    prettier: "npm:^3.9.10"
-    prettier-plugin-ini: "npm:^1.3.0"
-    prettier-plugin-sort-json: "npm:^4.2.0"
-    prettier-plugin-toml: "npm:^4.1.0"
-  languageName: unknown
-  linkType: soft
-
 "punycode.js@npm:^2.3.1":
   version: 2.3.1
   resolution: "punycode.js@npm:2.3.1"
@@ -2118,6 +2104,20 @@ __metadata:
   checksum: 10c0/c88efabc71ffd996ba9ad8923a8cc1c7c020a03e2c59f0ffa72e06be9e724ad2a0fccef488757bc6ed3d8849d753dd25082d1035d95cb179e79eae4d034d0b80
   languageName: node
   linkType: hard
+
+"xg1@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "xg1@workspace:."
+  dependencies:
+    "@prettier/plugin-xml": "npm:^3.4.2"
+    cspell: "npm:^10.4.1"
+    markdownlint-cli2: "npm:^0.24.0"
+    prettier: "npm:^3.9.10"
+    prettier-plugin-ini: "npm:^1.3.0"
+    prettier-plugin-sort-json: "npm:^4.2.0"
+    prettier-plugin-toml: "npm:^4.1.0"
+  languageName: unknown
+  linkType: soft
 
 "yaml@npm:^2.9.1":
   version: 2.9.1

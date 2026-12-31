@@ -34,7 +34,8 @@
       "3rdparty/**",
       "libdragon/data/**",
       "docs/*.tags",
-      "tools/matching/**",
+      "rom/us/image.s",
+      "rom/us/*.ld",
       "tools/splat/symbol_addrs.*.txt"
     ],
     "language": "en-GB",
@@ -80,7 +81,7 @@
     "noBanner": true,
     "showFound": true
   },
-  "name": "probe",
+  "name": "xg1",
   "packageManager": "yarn@4.18.1",
   "prettier": {
     "endOfLine": "lf",

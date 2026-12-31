@@ -26,7 +26,7 @@ GCC version or option combination.
 [`__osBlockSum`](../src/n64/libultra/io/pfsdeletefile.c) and
 [`osDestroyThread`](../src/n64/libultra/os/destroythread.c) also match all 240 and 248 bytes with IDO
 `-O1`. Graphics, audio, operating system, and Controller Pak routines provide further independent
-matches. `.wiswa-ci/match.py` reports accepted sources and exact-byte results.
+matches.
 
 `alSynSetPriority` requires IDO `-O2` with the same ABI options. `-O1` introduces two sign-extension
 instructions and omits one argument store. `-O2` reproduces the original sixteen bytes, including
