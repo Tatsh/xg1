@@ -23,15 +23,13 @@ byte against the decompressed USA ROM.
 | Path                   | Purpose                                       |
 | ---------------------- | --------------------------------------------- |
 | `src/common/`          | Portable game code shared with future ports   |
-| `src/common/drafts/`   | Partial portable game reconstructions         |
 | `src/n64/`             | Nintendo 64 game and platform code            |
-| `src/n64/drafts/`      | Partial Nintendo 64 game reconstructions      |
 | `src/common/libultra/` | Portable SDK code and headers                 |
 | `src/n64/libultra/`    | Nintendo 64 SDK code and hardware headers     |
 | `cmake/`               | Cross toolchains and build modules            |
 | `tools/`               | Native C++ ROM build tools                    |
 | `3rdparty/`            | Imported dependencies and licences            |
-| `docs/`, `progress/`   | Research documentation and progress reports   |
+| `docs/`                | Research documentation                        |
 | `.claude/`             | Shared assistant rules, agents, and skills    |
 | `tools/matching/`      | Matching manifests and symbol scripts         |
 | `.wiswa-ci/`           | Matching tools, toolchains, and scratch files |
@@ -252,11 +250,11 @@ boundaries and code are verified. Reconstructed C must be derived from disassemb
 
 Write a strong first draft, then work towards 90% assembly similarity. At 90%, finish an exact
 match when the remaining work looks straightforward. Otherwise, commit the partial draft and
-continue with the next largest routine. [Partial drafts](DRAFTS.md) record measured similarity
-separately from exact-match progress.
+continue with the next largest routine.
 
-Drafts are under `src/common/drafts/` or `src/n64/drafts/`, compiled by CMake, and listed in
-`tools/matching/drafts.json`. SDK drafts use the corresponding `libultra/drafts/` directory.
+Drafts are under `src/n64/libultra/drafts/`, compiled by CMake, and listed in
+`tools/matching/drafts.json`. Three SDK audio units remain drafts. Each of their routines
+matches, but their compilation-unit layout or initialised data does not yet pass the exact checks.
 Shared game and SDK sources compile without Nintendo 64 headers. Rendering, hardware access, and
 code bound to Nintendo 64 state layouts remain under `src/n64/` until portable interfaces are recovered.
 Run `.sbclaude-venv/bin/python .wiswa-ci/draft-score.py` to regenerate their scores and assembly diffs.
@@ -270,22 +268,6 @@ the source directory; the matching tools verify individual compiled objects.
 
 The pinned asm-differ dependency uses its default penalty weights. Draft globals have verified
 addresses in `tools/matching/draft-symbols.ld`; compilation-unit data layout may still be provisional.
-
-## Progress reports
-
-[Matching progress](PROGRESS.md) lists implemented functions against the ROM inventory and each
-64 KiB address block, with exact matches and partial C drafts counted separately. Drafts do not
-contribute verified code bytes. Routine tables include exact match status,
-references, length, address, the current Ghidra signature, and a source link.
-
-```shell
-.sbclaude-venv/bin/python .wiswa-ci/progress/progress.py
-```
-
-The generator runs the complete byte matcher and reads metadata only from the XG1 Ghidra program
-on port 8089. A missing or inconsistent scan fails generation. Unmeasured routines contribute
-zero verified bytes. The scripts under `.wiswa-ci/progress/` are versioned; generated logs and
-other scratch files remain ignored.
 
 ## Cartridge split
 

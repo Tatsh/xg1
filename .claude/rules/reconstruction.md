@@ -147,12 +147,8 @@ largest routine to the smallest; partial progress is not completion of the game.
   inspect its output in `.wiswa-ci/`.
 - Run `yarn format` and `yarn qa` after repository edits. Run the relevant cross build and exact
   byte comparisons after source, header, compiler-option, or symbol changes.
-- Regenerate `PROGRESS.md` and its detailed tables every commit with
-  `.sbclaude-venv/bin/python .wiswa-ci/progress/progress.py`. Follow the Top Gear Rally report layout
-  with release totals, Nintendo 64 component totals, and links to address-block tables.
-  Calculate matched-routine percentages against the current ROM inventory, to two decimal
-  places. Preserve exact-byte acceptance. Store verification evidence, unresolved issues,
-  and research notes in `.wiswa-ci/`, without per-commit prose in the report.
+- Preserve exact-byte acceptance. Store verification evidence, unresolved issues, and research
+  notes in `.wiswa-ci/`.
 - Commit small verified batches frequently, with signing and sign-off. Let pre-commit run and fix
   failures before retrying. Do not bypass hooks or push without a user instruction.
 - Follow [the commit skill](../skills/ci/SKILL.md) for component-based commit messages.
