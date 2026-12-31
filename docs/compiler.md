@@ -133,7 +133,7 @@ The launcher now uses ASN64 2.72 with compiler build `0001`. Both exact helper m
 unchanged. ASN64 2.72 aligns a double literal after a float on an eight-byte boundary;
 ASN64 2.56 uses four-byte alignment. With the preview's wave expressions as C literals,
 ASN64 2.72 reproduces its complete mixed float and double pool in the 484-byte read-only section
-of the [vehicle selection unit](../src/n64/drafts/selectionpanel.c). The alignment comparison
+of the [vehicle selection unit](../src/n64/selectionpanel.c). The alignment comparison
 supports the assembler selection but does not establish the original vendor release.
 
 The vehicle selection model preview matches all 8,736 bytes at `0x800e3b48` with build `0001`,
@@ -170,18 +170,17 @@ Those complete instruction comparisons failed. Ordered call targets agreed, but 
 similarity do not establish a match. The renderer retains incomplete controller types and phase
 definitions.
 The renderer now matches all 32,436 bytes with build `0001`, ASN64, and `-ffast-math` in the
-[weapon controller unit](../src/n64/drafts/weaponupdate.c). The unit compiles the creation,
+[weapon controller unit](../src/n64/weaponupdate.c). The unit compiles the creation,
 update, and render routines together. The render routine's constants follow the update routine's
 constants, and only that order places its jump table on the original eight-byte boundary.
 Floating-point constants are literals, which the assembler emits in text order without merging
 duplicates. Controller fields and state identifiers remain unfinished.
 
-The [physics/control draft](../src/n64/drafts/racerphysics.c) produces 15,956 instruction bytes
-against 15,888 original bytes, with 90.23% assembly similarity under the same defaults.
-It uses build `0001`, ASN64, and `-ffast-math` for hardware square-root instructions.
-Register allocation, stack layout, two compiler-generated floating literals, contact kinds,
-and incomplete structures require further reconstruction. The draft does not count towards exact
-matching.
+The [physics and control unit](../src/n64/racerphysics.c) matches all 15,888 bytes of
+`UpdateRacerPhysicsAndControl` with build `0001`, ASN64, and `-ffast-math` for hardware
+square-root instructions. It compiles `InitializeRacerAheadAlongTrackPath` in the same unit, and
+its 684-byte read-only section matches at `0x8009bb98`. Contact kinds and incomplete structures
+remain unfinished.
 
 ## Installed toolchain
 
