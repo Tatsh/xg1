@@ -1,6 +1,6 @@
 #include "n64/pathselect.h"
 
-#include "n64/drafts/racerai.h"
+#include "n64/racerai.h"
 
 void SelectNearestTrackProbeBranch(TrackPathNodeCandidate *nodes,
                                    TrackPathProbeCandidate *probe,

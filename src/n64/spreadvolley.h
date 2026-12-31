@@ -1,7 +1,7 @@
 #ifndef XG1_N64_SPREADVOLLEY_H
 #define XG1_N64_SPREADVOLLEY_H
 
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 
 /**
  * Launch straight projectiles with temporary lateral offsets to the racer's aim.

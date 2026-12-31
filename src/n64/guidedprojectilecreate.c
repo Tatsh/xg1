@@ -1,8 +1,8 @@
 #include "n64/guidedprojectilecreate.h"
 
-#include "n64/drafts/weaponupdate.h"
 #include "n64/pathresolve.h"
 #include "n64/recoveryportal.h"
+#include "n64/weaponupdate.h"
 
 void CreateTrackGuidedAreaProjectile(RacerPhysicsStateCandidate *racer) {
     f32 position[3], up[3];

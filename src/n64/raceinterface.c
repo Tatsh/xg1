@@ -1,16 +1,16 @@
 #include "n64/raceinterface.h"
 
 #include "common/widestring.h"
-#include "n64/drafts/gamescheduler.h"
-#include "n64/drafts/resultsinit.h"
-#include "n64/drafts/textracehud.h"
 #include "n64/frontendexit.h"
 #include "n64/gamesaveread.h"
+#include "n64/gamescheduler.h"
 #include "n64/menuworker.h"
 #include "n64/namecheatartwork.h"
 #include "n64/pakdispatcher.h"
 #include "n64/racecountdown.h"
+#include "n64/resultsinit.h"
 #include "n64/resultsmodel.h"
+#include "n64/textracehud.h"
 
 void PrepareRaceInterfaceTextAndCheats(s32 demo) {
     RaceProgressionStageCandidate *stage;

@@ -1,7 +1,7 @@
 #ifndef XG1_N64_WEAPONHUD_H
 #define XG1_N64_WEAPONHUD_H
 
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 
 /** HUD model selection, opacity, and activity-colour limits. */
 enum {

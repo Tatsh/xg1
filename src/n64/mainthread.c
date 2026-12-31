@@ -1,7 +1,7 @@
 #include "n64/mainthread.h"
 
 #include "n64/bootstrap.h"
-#include "n64/drafts/gamescheduler.h"
+#include "n64/gamescheduler.h"
 #include "n64/hooks.h"
 #include "n64/rumbleupdate.h"
 

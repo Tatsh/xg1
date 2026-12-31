@@ -1,7 +1,7 @@
 #ifndef XG1_HUD_H
 #define XG1_HUD_H
 
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 
 enum {
     HUD_ENERGY_COLOR_COUNT = 32,

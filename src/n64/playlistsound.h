@@ -1,7 +1,7 @@
 #ifndef XG1_PLAYLISTSOUND_H
 #define XG1_PLAYLISTSOUND_H
 
-#include "common/drafts/animationorientation.h"
+#include "common/animationorientation.h"
 #include "sceneplaylist.h"
 
 enum {

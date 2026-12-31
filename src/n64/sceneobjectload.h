@@ -1,8 +1,8 @@
 #ifndef XG1_N64_SCENEOBJECTLOAD_H
 #define XG1_N64_SCENEOBJECTLOAD_H
 
-#include "n64/drafts/lensflarerender.h"
 #include "n64/lensflareload.h"
+#include "n64/lensflarerender.h"
 #include "n64/pooledshots.h"
 #include "n64/proceduralquadload.h"
 #include "n64/raceinit.h"

@@ -3,7 +3,7 @@
 
 #include "graphicsmemory.h"
 #include "matrix.h"
-#include "n64/drafts/racerimpact.h"
+#include "n64/racerimpact.h"
 #include "presentation.h"
 
 /** Width and height, in texels, of the four-bit intensity impact texture. */

@@ -1,7 +1,7 @@
 #ifndef XG1_N64_ANIMATIONBOUND_H
 #define XG1_N64_ANIMATIONBOUND_H
 
-#include "common/drafts/animationorientation.h"
+#include "common/animationorientation.h"
 #include "n64/raceinit.h"
 #include "n64/sceneemitterload.h"
 

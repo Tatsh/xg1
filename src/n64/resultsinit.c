@@ -1,4 +1,4 @@
-#include "n64/drafts/resultsinit.h"
+#include "n64/resultsinit.h"
 
 #include "n64/progresspassword.h"
 

@@ -1,5 +1,5 @@
-#ifndef XG1_SCALEDSPRITE_DRAFT_H
-#define XG1_SCALEDSPRITE_DRAFT_H
+#ifndef XG1_N64_SCALEDSPRITE_H
+#define XG1_N64_SCALEDSPRITE_H
 #include "n64/menuquad.h"
 #include "n64/sprite.h"
 

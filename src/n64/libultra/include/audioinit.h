@@ -79,7 +79,6 @@ void alSeqpNew(ALSeqPlayer *player, ALSeqpConfig *config);
  * Allocate sound states and an event queue, then register the sound player with the synthesiser.
  * @param player Writable player storage, valid for the lifetime of synthesiser registration.
  * @param config Resource limits and initialised heap; allocation failure is not handled.
- * @stub Register allocation and stack layout remain unmatched.
  * @ghidraAddress USA: 0x80084b24
  */
 void alSndpNew(ALSndPlayer *player, ALSndpConfig *config);

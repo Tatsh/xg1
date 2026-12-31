@@ -1,7 +1,7 @@
 #include "n64/swaypropupdate.h"
 
 #include "common/libultra/include/math.h"
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 
 enum { SWAY_PROP_REFRESH_PHASE_MASK = 7 };
 

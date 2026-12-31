@@ -1,8 +1,8 @@
 #ifndef XG1_N64_SPINNINGEFFECTRENDER_H
 #define XG1_N64_SPINNINGEFFECTRENDER_H
 
-#include "n64/drafts/weaponrender_types.h"
 #include "n64/spinningeffect.h"
+#include "n64/weaponrender_types.h"
 
 /** Opacity ramp and original material extent. */
 enum {

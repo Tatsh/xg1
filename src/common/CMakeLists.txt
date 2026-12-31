@@ -46,9 +46,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
       COMPILE_OPTIONS "-ffast-math;-fno-delayed-branch")
 endif()
 
-add_subdirectory(drafts)
-
 xg1_add_sn64_sources(xg1_common trianglenormal.c affinepoint.c animationinit.c animationposition.c lzhufrebuild.c
+  animationorientation.c
   bezierevaluate.c
   beziersample.c
   beziertangent.c

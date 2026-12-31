@@ -1,6 +1,6 @@
 #include "n64/pathresolve.h"
 
-#include "n64/drafts/levelresources.h"
+#include "n64/levelresources.h"
 #include "n64/pathselect.h"
 
 typedef struct {

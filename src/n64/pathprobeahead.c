@@ -1,5 +1,5 @@
 #include "n64/chaseformationinit.h"
-#include "n64/drafts/racerai.h"
+#include "n64/racerai.h"
 #include "n64/trackportalload.h"
 
 static __inline__ s32 NextProbePathNode(const TrackPathNodeCandidate *nodes, s32 index) {

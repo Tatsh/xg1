@@ -1,9 +1,9 @@
 #ifndef XG1_N64_POSTRACESAVE_H
 #define XG1_N64_POSTRACESAVE_H
 
-#include "n64/drafts/resultsinit.h"
 #include "n64/gamesave.h"
 #include "n64/raceresults.h"
+#include "n64/resultsinit.h"
 
 /** Post-race save stages and localised notification text indices. */
 enum {

@@ -1,4 +1,4 @@
-#include "n64/drafts/menufade.h"
+#include "n64/menufade.h"
 
 #include "n64/gamesaveread.h"
 #include "n64/localization.h"

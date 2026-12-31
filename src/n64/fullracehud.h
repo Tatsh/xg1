@@ -1,14 +1,14 @@
 #ifndef XG1_FULLRACEHUD_H
 #define XG1_FULLRACEHUD_H
 
-#include "n64/drafts/raceprogressstrip.h"
-#include "n64/drafts/textracehud.h"
 #include "n64/elapsedlaptime.h"
 #include "n64/energygauge.h"
 #include "n64/healthgauge.h"
 #include "n64/raceconfiguration.h"
 #include "n64/racegraphicsbegin.h"
+#include "n64/raceprogressstrip.h"
 #include "n64/speedometer.h"
+#include "n64/textracehud.h"
 #include "n64/turnindicator.h"
 
 enum {

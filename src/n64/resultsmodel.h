@@ -1,8 +1,8 @@
 #ifndef XG1_RESULTSMODEL_H
 #define XG1_RESULTSMODEL_H
 
-#include "n64/drafts/postraceresults.h"
-#include "n64/drafts/vehiclepreview.h"
+#include "n64/postraceresults.h"
+#include "n64/vehiclepreview.h"
 
 /** Runtime feature flags restored from the save.
  * @ghidraAddress USA: 0x80095f6c

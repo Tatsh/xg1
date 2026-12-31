@@ -1,6 +1,6 @@
-#include "n64/drafts/textracehud.h"
 #include "n64/font.h"
 #include "n64/graphicsmemory.h"
+#include "n64/textracehud.h"
 
 #ifndef XG1_RACER_SCORE_TEXT_DEFINITION
 #define XG1_RACER_SCORE_TEXT_DEFINITION

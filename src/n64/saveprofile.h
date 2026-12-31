@@ -1,7 +1,7 @@
 #ifndef XG1_SAVEPROFILE_H
 #define XG1_SAVEPROFILE_H
 
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 #include "trackrecords.h"
 
 typedef struct ResultsDriverProfilePrefixCandidate {

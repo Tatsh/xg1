@@ -1,12 +1,12 @@
 #include "common/memory.h"
-#include "n64/drafts/menufade.h"
-#include "n64/drafts/postraceresults.h"
-#include "n64/drafts/resultsinit.h"
 #include "n64/framebuffer.h"
+#include "n64/menufade.h"
 #include "n64/multipartmodel.h"
+#include "n64/postraceresults.h"
 #include "n64/presentation.h"
 #include "n64/presentationload.h"
 #include "n64/resource.h"
+#include "n64/resultsinit.h"
 
 enum {
     RESULT_OUTCOME_PRESENTATION_RESOURCE = SCENE_PRESENTATION_RESULTS,

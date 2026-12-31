@@ -1,5 +1,5 @@
-#include "n64/drafts/styledtext.h"
 #include "n64/font.h"
+#include "n64/styledtext.h"
 
 enum {
     FONT_BEGIN_PIXEL_HEIGHT = 8,

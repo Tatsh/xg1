@@ -1,9 +1,9 @@
-#include "n64/drafts/framebuffertiles.h"
-#include "n64/drafts/raceviewport.h"
+#include "n64/framebuffertiles.h"
 #include "n64/graphicsmemory.h"
 #include "n64/libultra/include/os.h"
 #include "n64/menubackground.h"
 #include "n64/menuquad.h"
+#include "n64/raceviewportcamera.h"
 #include "n64/resource.h"
 
 #define PROCEDURAL_MENU_TINT(red, green, blue)                                                     \

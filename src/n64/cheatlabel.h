@@ -1,7 +1,7 @@
 #ifndef XG1_N64_CHEATLABEL_H
 #define XG1_N64_CHEATLABEL_H
 
-#include "common/drafts/animationorientation.h"
+#include "common/animationorientation.h"
 
 /** Dimensions of the ROM cheat-name pointer table. */
 enum {

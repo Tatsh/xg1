@@ -1,7 +1,7 @@
 #ifndef XG1_N64_SCENEEMITTER_H
 #define XG1_N64_SCENEEMITTER_H
 
-#include "n64/drafts/raceviewport.h"
+#include "n64/raceviewportcamera.h"
 #include "n64/scene.h"
 
 /** Fixed dimensions and graphics limits of the eight-particle scene effect. */

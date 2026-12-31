@@ -1,7 +1,7 @@
 #ifndef XG1_N64_SEGMENTGRID_H
 #define XG1_N64_SEGMENTGRID_H
 
-#include "n64/drafts/sweptcollision.h"
+#include "n64/sweptcollision.h"
 
 /**
  * Resolve a segment against collision payloads in every overlapping grid column.

@@ -1,8 +1,8 @@
 #include "n64/spinningmesh.h"
 
-#include "n64/drafts/raceviewport.h"
 #include "n64/graphicsmemory.h"
 #include "n64/libultra/include/gu.h"
+#include "n64/raceviewportcamera.h"
 #include "n64/scene.h"
 
 #define SPINNING_MESH_ROLL_RATE 0.5

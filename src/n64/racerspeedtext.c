@@ -1,5 +1,5 @@
-#include "n64/drafts/textracehud.h"
 #include "n64/graphicsmemory.h"
+#include "n64/textracehud.h"
 
 #ifndef XG1_RACER_SPEED_TEXT_DEFINITION
 #define XG1_RACER_SPEED_TEXT_DEFINITION

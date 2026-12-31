@@ -1,10 +1,10 @@
 #include "n64/pakfilemanagerrender.h"
 
 #include "common/widestring.h"
-#include "n64/drafts/postraceresults.h"
 #include "n64/font.h"
 #include "n64/graphicsmemory.h"
 #include "n64/localization.h"
+#include "n64/postraceresults.h"
 
 void RenderControllerPakFileManagerScreen(void *context) {
     s32 requiredBytes = 0;

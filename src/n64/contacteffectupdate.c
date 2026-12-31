@@ -1,7 +1,7 @@
 #include "n64/contacteffect.h"
 #include "n64/contactorientation.h"
-#include "n64/drafts/racerphysics.h"
-#include "n64/drafts/weaponupdate.h"
+#include "n64/racerphysics.h"
+#include "n64/weaponupdate.h"
 
 enum {
     CONTACT_EFFECT_MAX_LOCAL_PLAYERS = 2,

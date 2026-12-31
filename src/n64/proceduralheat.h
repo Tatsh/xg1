@@ -1,8 +1,8 @@
 #ifndef XG1_N64_PROCEDURALHEAT_H
 #define XG1_N64_PROCEDURALHEAT_H
 
-#include "n64/drafts/weaponrender_types.h"
 #include "n64/proceduralquadload.h"
+#include "n64/weaponrender_types.h"
 
 /** Capacity of the scene-managed procedural heat pool. */
 enum { PROCEDURAL_HEAT_STYLE_CAPACITY = 4 /*!< Maximum number of allocated shared styles. */ };

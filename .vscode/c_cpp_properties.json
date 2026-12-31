@@ -8,8 +8,6 @@
         "${workspaceFolder}/src",
         "${workspaceFolder}/src/n64",
         "${workspaceFolder}/src/common",
-        "${workspaceFolder}/src/n64/drafts",
-        "${workspaceFolder}/src/common/drafts",
         "${workspaceFolder}/src/n64/libultra/include",
         "${workspaceFolder}/src/common/libultra/include",
         "${workspaceFolder}/src/n64/libultra/drafts/audio"

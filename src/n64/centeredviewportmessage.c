@@ -1,6 +1,6 @@
-#include "n64/drafts/textracehud.h"
 #include "n64/graphicsmemory.h"
 #include "n64/raceinterface.h"
+#include "n64/textracehud.h"
 
 enum {
     VIEWPORT_MESSAGE_LEFT_INSET = 16,

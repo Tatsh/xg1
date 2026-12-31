@@ -1,4 +1,4 @@
-#include "n64/drafts/menufade.h"
+#include "n64/menufade.h"
 #include "n64/menuworker.h"
 
 static __inline__ s32 GetCurrentOrFirstMenuScreenIndex(void) {

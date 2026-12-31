@@ -1,5 +1,5 @@
-#include "n64/drafts/menufade.h"
-#include "n64/drafts/pakfilemanager.h"
+#include "n64/menufade.h"
+#include "n64/pakfilemanager.h"
 #include "n64/raceinterface.h"
 
 enum { PAK_STATUS_POLL_INITIAL_RESULT = 1 };

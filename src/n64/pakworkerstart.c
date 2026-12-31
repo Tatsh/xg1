@@ -1,6 +1,6 @@
 #include "n64/controllerpak.h"
 #include "n64/controllerpakworker.h"
-#include "n64/drafts/gamescheduler.h"
+#include "n64/gamescheduler.h"
 #include "n64/pakdispatcher.h"
 #include "n64/rumbleupdate.h"
 

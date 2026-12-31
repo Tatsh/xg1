@@ -1,4 +1,4 @@
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 
 enum { RACER_BOOST_QUEUE_CAPACITY = 6, RACER_BOOST_READY_TIMER = -1 };
 

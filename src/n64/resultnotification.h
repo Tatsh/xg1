@@ -2,11 +2,11 @@
 #define XG1_N64_RESULTNOTIFICATION_H
 
 #include "common/sceneanimation.h"
-#include "n64/drafts/resultsinit.h"
-#include "n64/drafts/styledtext.h"
 #include "n64/graphicsmemory.h"
 #include "n64/presentation.h"
 #include "n64/resource.h"
+#include "n64/resultsinit.h"
+#include "n64/styledtext.h"
 
 /** Notification text dimensions, frame thresholds, and rendering parameters. */
 enum {

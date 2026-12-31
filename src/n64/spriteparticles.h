@@ -2,8 +2,8 @@
 #define XG1_N64_SPRITEPARTICLES_H
 
 #include "common/vector.h"
-#include "n64/drafts/raceviewport.h"
 #include "n64/matrix.h"
+#include "n64/raceviewportcamera.h"
 
 /** Dimensions of the twelve-slot animated particle effect. */
 enum {

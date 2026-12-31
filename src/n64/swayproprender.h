@@ -1,9 +1,9 @@
 #ifndef XG1_N64_SWAYPROPRENDER_H
 #define XG1_N64_SWAYPROPRENDER_H
 
-#include "n64/drafts/weaponrender_types.h"
 #include "n64/graphicsmemory.h"
 #include "n64/matrix.h"
+#include "n64/weaponrender_types.h"
 
 /** Texture coordinates, setup extent, and rotating-mode angular rates. */
 enum {

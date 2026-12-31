@@ -1,4 +1,4 @@
-#include "n64/drafts/textracehud.h"
+#include "n64/textracehud.h"
 
 #ifndef XG1_FADING_RACER_NOTIFICATION_DEFINITION
 #define XG1_FADING_RACER_NOTIFICATION_DEFINITION

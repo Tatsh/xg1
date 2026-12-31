@@ -1,7 +1,7 @@
-#include "n64/drafts/pakfilemanager.h"
+#include "n64/pakfilemanager.h"
 
-#include "n64/drafts/menufade.h"
 #include "n64/libultra/include/io.h"
+#include "n64/menufade.h"
 #include "n64/sound.h"
 
 void UpdateControllerPakFileManagerScreen(MenuControllerInput *inputs, s32 active) {

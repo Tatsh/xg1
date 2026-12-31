@@ -1,9 +1,9 @@
 #include "common/vector.h"
 #include "n64/areaexplosionupdate.h"
 #include "n64/combateffect.h"
-#include "n64/drafts/racerphysics.h"
-#include "n64/drafts/weaponupdate.h"
 #include "n64/expandingflash.h"
+#include "n64/racerphysics.h"
+#include "n64/weaponupdate.h"
 
 enum { EXPANDING_FLASH_REMOVE = 1 };
 

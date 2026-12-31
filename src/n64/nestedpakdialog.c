@@ -1,6 +1,6 @@
 #include "n64/nestedpakdialog.h"
 
-#include "n64/drafts/pakfilemanager.h"
+#include "n64/pakfilemanager.h"
 
 enum { PAK_DIALOG_NO_RESPONSE = -1 };
 

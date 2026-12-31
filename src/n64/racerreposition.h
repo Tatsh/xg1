@@ -1,9 +1,9 @@
 #ifndef XG1_N64_RACERREPOSITION_H
 #define XG1_N64_RACERREPOSITION_H
 
-#include "n64/drafts/racerai.h"
-#include "n64/drafts/weaponupdate.h"
 #include "n64/pathframe.h"
+#include "n64/racerai.h"
+#include "n64/weaponupdate.h"
 
 /** Half-length in world units of the cast along the normalised sample up vector.
  * @ghidraAddress USA: 0x8009bb88

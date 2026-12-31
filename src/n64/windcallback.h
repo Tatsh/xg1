@@ -2,8 +2,8 @@
 #define XG1_N64_WINDCALLBACK_H
 
 #include "n64/continuoussound.h"
-#include "n64/drafts/followcamera.h"
-#include "n64/drafts/trackcollisiongeometry.h"
+#include "n64/followcamera.h"
+#include "n64/trackcollisiongeometry.h"
 
 /** Wind response controls verified from the callback and its snapshot writer. */
 enum {

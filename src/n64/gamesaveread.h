@@ -4,7 +4,7 @@
 #include "gamesave.h"
 #include "gamesavestate.h"
 #include "memory.h"
-#include "n64/drafts/driversaveread.h"
+#include "n64/driversaveread.h"
 #include "sound.h"
 
 enum {

@@ -1,8 +1,8 @@
 #include "n64/pakfilemanagerinit.h"
 
-#include "n64/drafts/pakfilemanager.h"
 #include "n64/font.h"
 #include "n64/localization.h"
+#include "n64/pakfilemanager.h"
 #include "n64/paklist.h"
 
 enum {

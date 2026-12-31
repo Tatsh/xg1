@@ -1,6 +1,6 @@
-#include "n64/drafts/raceprogressstrip.h"
 #include "n64/finishranking.h"
 #include "n64/fullracehud.h"
+#include "n64/raceprogressstrip.h"
 
 #ifndef XG1_RACER_LAP_INDICATOR_DEFINITION
 #define XG1_RACER_LAP_INDICATOR_DEFINITION

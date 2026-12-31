@@ -77,7 +77,6 @@ extern Gfx g_adShockwavePulseMaterial[SHOCKWAVE_PULSE_MATERIAL_COMMANDS];
 void UpdateStaggeredShockwaveBurst(StaggeredShockwaveBurstPrefixCandidate *object, void *previous);
 
 /**
- * @stub
  * @ghidraAddress USA: 0x800b8424
  */
 void RenderStaggeredShockwaveBurst(RacerCameraState *camera,

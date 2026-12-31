@@ -1,7 +1,7 @@
 #ifndef XG1_N64_SPEEDSIPHON_H
 #define XG1_N64_SPEEDSIPHON_H
 
-#include "n64/drafts/weaponupdate.h"
+#include "n64/weaponupdate.h"
 
 /** Speed-siphon phases, timer thresholds, and texture motion per update. */
 enum {

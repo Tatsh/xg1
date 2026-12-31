@@ -1,8 +1,8 @@
 #include "n64/racerlabels.h"
 
-#include "n64/drafts/raceviewport.h"
 #include "n64/font.h"
 #include "n64/raceconfiguration.h"
+#include "n64/raceviewportcamera.h"
 
 void RenderProjectedRacerLabels(s32 cameraIndex) {
     f32 matrix[4][4];

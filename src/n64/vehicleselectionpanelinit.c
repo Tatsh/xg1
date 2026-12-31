@@ -1,5 +1,5 @@
 #include "common/random.h"
-#include "n64/drafts/selectionpanel.h"
+#include "n64/selectionpanel.h"
 #include "n64/vehicleselectioninit.h"
 
 enum {

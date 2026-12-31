@@ -1,7 +1,7 @@
 #include "n64/spatialfield.h"
 
 #include "common/vector.h"
-#include "n64/drafts/levelresources.h"
+#include "n64/levelresources.h"
 
 void SampleTrackSpatialVectorField(TrackVectorFieldSample *sample, f32 x, f32 y, f32 z) {
     f32 firstVector[3], secondVector[3], boundaryDelta[3], boundaryNormal[3];

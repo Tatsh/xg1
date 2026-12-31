@@ -1,4 +1,10 @@
 {
+  "src/common/animationorientation.c": {
+    ".rdata": {
+      "address": "0x8009eb58",
+      "size": 192
+    }
+  },
   "src/common/animationposition.c": {
     ".rdata": {
       "address": "0x8009eb30",
@@ -77,6 +83,12 @@
       "size": 8
     }
   },
+  "src/n64/animationcamera.c": {
+    ".rdata": {
+      "address": "0x8009ed38",
+      "size": 20
+    }
+  },
   "src/n64/animationlight.c": {
     ".rdata": {
       "address": "0x8009ed50",
@@ -107,6 +119,12 @@
       "size": 660
     }
   },
+  "src/n64/artworkpanel.c": {
+    ".rdata": {
+      "address": "0x8009e2a8",
+      "size": 88
+    }
+  },
   "src/n64/artworkwidget.c": {
     ".rdata": {
       "address": "0x8004c354",
@@ -131,6 +149,12 @@
       "size": 28
     }
   },
+  "src/n64/beamemitter.c": {
+    ".rdata": {
+      "address": "0x8009c2c8",
+      "size": 144
+    }
+  },
   "src/n64/beamemittercreate.c": {
     ".rdata": {
       "address": "0x8009c368",
@@ -153,6 +177,12 @@
     ".rdata": {
       "address": "0x8009e9f8",
       "size": 20
+    }
+  },
+  "src/n64/chaseformation.c": {
+    ".rdata": {
+      "address": "0x8009bec8",
+      "size": 84
     }
   },
   "src/n64/cheatlabel.c": {
@@ -233,10 +263,22 @@
       "size": 12
     }
   },
+  "src/n64/followcamera.c": {
+    ".rdata": {
+      "address": "0x8009b9f8",
+      "size": 360
+    }
+  },
   "src/n64/framebufferfold.c": {
     ".rdata": {
       "address": "0x8009e8f0",
       "size": 64
+    }
+  },
+  "src/n64/framebuffertiles.c": {
+    ".rdata": {
+      "address": "0x8009e8e0",
+      "size": 12
     }
   },
   "src/n64/frontendstartupupdate.c": {
@@ -249,6 +291,12 @@
     ".rdata": {
       "address": "0x8009cac0",
       "size": 56
+    }
+  },
+  "src/n64/gamescheduler.c": {
+    ".rdata": {
+      "address": "0x8004bb98",
+      "size": 120
     }
   },
   "src/n64/guidedformationcreate.c": {
@@ -297,6 +345,18 @@
     ".rdata": {
       "address": "0x8009f018",
       "size": 56
+    }
+  },
+  "src/n64/lensflarerender.c": {
+    ".rdata": {
+      "address": "0x8009f07c",
+      "size": 108
+    }
+  },
+  "src/n64/levelresources.c": {
+    ".rdata": {
+      "address": "0x8004ba98",
+      "size": 60
     }
   },
   "src/n64/libultra/audio/cspmidimsg.c": {
@@ -359,6 +419,12 @@
       "size": 28
     }
   },
+  "src/n64/modecategory.c": {
+    ".rdata": {
+      "address": "0x8009e220",
+      "size": 76
+    }
+  },
   "src/n64/modecategoryupdate.c": {
     ".rdata": {
       "address": "0x8009e1f0",
@@ -375,6 +441,12 @@
     ".rdata": {
       "address": "0x8004bcf0",
       "size": 48
+    }
+  },
+  "src/n64/opponentmarkers.c": {
+    ".rdata": {
+      "address": "0x8009ca2c",
+      "size": 36
     }
   },
   "src/n64/pakdispatcher.c": {
@@ -443,6 +515,18 @@
       "size": 4
     }
   },
+  "src/n64/pointlights.c": {
+    ".rdata": {
+      "address": "0x8009b9e0",
+      "size": 12
+    }
+  },
+  "src/n64/pooledshotupdate.c": {
+    ".rdata": {
+      "address": "0x8009cc10",
+      "size": 68
+    }
+  },
   "src/n64/portalgrid.c": {
     ".rdata": {
       "address": "0x8009dd50",
@@ -461,10 +545,22 @@
       "size": 16
     }
   },
+  "src/n64/portaltransit.c": {
+    ".rdata": {
+      "address": "0x8009de08",
+      "size": 188
+    }
+  },
   "src/n64/portalwaves.c": {
     ".rdata": {
       "address": "0x8009deec",
       "size": 44
+    }
+  },
+  "src/n64/postraceresults.c": {
+    ".rdata": {
+      "address": "0x8009e7a8",
+      "size": 280
     }
   },
   "src/n64/proceduralbackground.c": {
@@ -539,6 +635,18 @@
       "size": 40
     }
   },
+  "src/n64/raceprogressstrip.c": {
+    ".rdata": {
+      "address": "0x8009ca50",
+      "size": 80
+    }
+  },
+  "src/n64/racerai.c": {
+    ".rdata": {
+      "address": "0x8009bf58",
+      "size": 628
+    }
+  },
   "src/n64/racerdetach.c": {
     ".rdata": {
       "address": "0x8009bec0",
@@ -567,6 +675,12 @@
     ".rdata": {
       "address": "0x8004c3b0",
       "size": 48
+    }
+  },
+  "src/n64/racerphysics.c": {
+    ".rdata": {
+      "address": "0x8009bb98",
+      "size": 684
     }
   },
   "src/n64/racerportalupdate.c": {
@@ -617,16 +731,40 @@
       "size": 40
     }
   },
+  "src/n64/raceviewport.c": {
+    ".rdata": {
+      "address": "0x8004c3e0",
+      "size": 156
+    }
+  },
+  "src/n64/raceworker.c": {
+    ".rdata": {
+      "address": "0x8004bb08",
+      "size": 144
+    }
+  },
   "src/n64/randomdrift.c": {
     ".rdata": {
       "address": "0x8009c22c",
       "size": 12
     }
   },
+  "src/n64/rearradar.c": {
+    ".rdata": {
+      "address": "0x8009c9d0",
+      "size": 92
+    }
+  },
   "src/n64/resultscascade.c": {
     ".rdata": {
       "address": "0x8009e6d8",
       "size": 24
+    }
+  },
+  "src/n64/resultscell.c": {
+    ".rdata": {
+      "address": "0x8009e6f0",
+      "size": 88
     }
   },
   "src/n64/resultsinit.c": {
@@ -699,6 +837,12 @@
     ".rdata": {
       "address": "0x8004c370",
       "size": 32
+    }
+  },
+  "src/n64/selectionpanel.c": {
+    ".rdata": {
+      "address": "0x8009e328",
+      "size": 484
     }
   },
   "src/n64/selectionpanellayout.c": {
@@ -815,6 +959,12 @@
       "size": 16
     }
   },
+  "src/n64/styledtext.c": {
+    ".rdata": {
+      "address": "0x8004c098",
+      "size": 452
+    }
+  },
   "src/n64/swaypropcreate.c": {
     ".rdata": {
       "address": "0x8009f1f0",
@@ -857,6 +1007,12 @@
       "size": 36
     }
   },
+  "src/n64/textracehud.c": {
+    ".rdata": {
+      "address": "0x8009cbc0",
+      "size": 72
+    }
+  },
   "src/n64/topbottomwipe.c": {
     ".rdata": {
       "address": "0x8004bad8",
@@ -867,6 +1023,12 @@
     ".rdata": {
       "address": "0x8009e9a0",
       "size": 24
+    }
+  },
+  "src/n64/trackcollisiongeometry.c": {
+    ".rdata": {
+      "address": "0x8009c1d8",
+      "size": 12
     }
   },
   "src/n64/trackflashrender.c": {
@@ -885,6 +1047,12 @@
     ".rdata": {
       "address": "0x8009bf20",
       "size": 36
+    }
+  },
+  "src/n64/trackpickup.c": {
+    ".rdata": {
+      "address": "0x8009b8b0",
+      "size": 272
     }
   },
   "src/n64/trackpickupload.c": {
@@ -915,6 +1083,12 @@
     ".rdata": {
       "address": "0x8009ddd0",
       "size": 20
+    }
+  },
+  "src/n64/trackrecordpreview.c": {
+    ".rdata": {
+      "address": "0x8009e290",
+      "size": 16
     }
   },
   "src/n64/transitionpattern.c": {
@@ -981,6 +1155,18 @@
     ".rdata": {
       "address": "0x8009c8d8",
       "size": 24
+    }
+  },
+  "src/n64/weaponprojectile.c": {
+    ".rdata": {
+      "address": "0x8009cde8",
+      "size": 88
+    }
+  },
+  "src/n64/weaponupdate.c": {
+    ".rdata": {
+      "address": "0x8009ce58",
+      "size": 3420
     }
   },
   "src/n64/wideracehud.c": {

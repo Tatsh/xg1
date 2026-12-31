@@ -250,6 +250,29 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     COMPILE_OPTIONS "-fno-rerun-cse-after-loop")
   set_source_files_properties(textentryupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
   set_source_files_properties(fadeoverlay.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(driversaveread.c PROPERTIES COMPILE_OPTIONS "-fno-cse-follow-jumps")
+  set_source_files_properties(
+    beamemitter.c
+    chaseformation.c
+    followcamera.c
+    opponentmarkers.c
+    pointlights.c
+    pooledshotupdate.c
+    portaltransit.c
+    postraceresults.c
+    racerai.c
+    racerphysics.c
+    raceviewport.c
+    rearradar.c
+    selectionpanel.c
+    trackpickup.c
+    trackrecordpreview.c
+    weaponprojectile.c
+    weaponupdate.c
+    PROPERTIES
+      COMPILE_OPTIONS "-ffast-math")
+  set_source_files_properties(textracehud.c PROPERTIES
+    COMPILE_OPTIONS "-ffast-math;-fno-cse-follow-jumps")
 endif()
 
 xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c racer_start_load.c
@@ -258,7 +281,8 @@ xg1_add_sn64_sources(xg1_n64 FRONTEND_RELEASE 0006 proceduralquadload.c racer_st
 xg1_add_sn64_sources(xg1_n64 ASSEMBLER_RELEASE 2.56
   portalwaves.c
   screenflashdecay.c
-  shockwaveburst.c)
+  shockwaveburst.c
+  opponentmarkers.c)
 
 xg1_add_sn64_sources(xg1_n64
   areaexplosion.c
@@ -723,7 +747,40 @@ xg1_add_sn64_sources(xg1_n64
   segmentcollision.c
   lzhufdecode.c
   lzhufbyte.c
-  savedpathframe.c)
+  savedpathframe.c
+  heatstyle.c
+  animationcamera.c
+  artworkpanel.c
+  beamemitter.c
+  chaseformation.c
+  driversaveread.c
+  followcamera.c
+  framebuffertiles.c
+  rearradar.c
+  gamescheduler.c
+  levelresources.c
+  lensflarerender.c
+  modecategory.c
+  pickupqueue.c
+  playlistentry.c
+  pointlights.c
+  pooledshotupdate.c
+  portaltransit.c
+  postraceresults.c
+  racerai.c
+  raceviewport.c
+  raceprogressstrip.c
+  raceworker.c
+  resultscell.c
+  scaledglyph.c
+  sweptcollision.c
+  styledtext.c
+  trackcollisiongeometry.c
+  trackpickup.c
+  trackrecordpreview.c
+  textracehud.c
+  twosidedcollision.c
+  weaponprojectile.c)
 
 xg1_add_sn64_sources(xg1_n64 areaexplosioncreate.c FUNCTIONS
   CreateAreaExplosionWithDebris UpdateAreaExplosionWithDebris)
@@ -739,7 +796,12 @@ xg1_add_sn64_sources(xg1_n64 fadeoverlay.c FUNCTIONS
   RenderMenuScreenFadeOverlay BeginFrontendScreenTransition RequestMenuScreenTransition
   TransitionUsingFrontendScreenFactory SetMenuTransitionParameters DrawFullScreenColorOverlay
   DrawDiagonalRotatingBarWipe)
-
-add_subdirectory(drafts)
+xg1_add_sn64_sources(xg1_n64 selectionpanel.c FUNCTIONS
+  HandleVehicleSelectionPreviewSound UpdateVehicleSelectionPanel
+  RenderVehicleSelectionModelPreview)
+xg1_add_sn64_sources(xg1_n64 racerphysics.c FUNCTIONS
+  InitializeRacerAheadAlongTrackPath UpdateRacerPhysicsAndControl)
+xg1_add_sn64_sources(xg1_n64 weaponupdate.c FUNCTIONS
+  CreateRacerWeaponController UpdateRacerWeaponController RenderRacerWeaponController)
 
 add_subdirectory(libultra)

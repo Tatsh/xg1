@@ -1,10 +1,10 @@
 #ifndef XG1_N64_TRACKPICKUPRENDER_H
 #define XG1_N64_TRACKPICKUPRENDER_H
 
-#include "n64/drafts/trackpickup.h"
 #include "n64/graphicsmemory.h"
 #include "n64/matrix.h"
 #include "n64/presentation.h"
+#include "n64/trackpickupupdate.h"
 
 /** Lighting slots, halo texture tile, and primitive-colour components. */
 enum {

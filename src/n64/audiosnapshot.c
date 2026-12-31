@@ -1,7 +1,7 @@
 #include "n64/audiosnapshot.h"
 
 #include "n64/continuoussound.h"
-#include "n64/drafts/raceviewport.h"
+#include "n64/raceviewportcamera.h"
 
 void SnapshotRacerAudioMotion(void) {
     s32 index;

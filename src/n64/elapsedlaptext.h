@@ -1,7 +1,7 @@
 #ifndef XG1_N64_ELAPSEDLAPTEXT_H
 #define XG1_N64_ELAPSEDLAPTEXT_H
 
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 
 /**
  * Draw the current lap clock, or the frozen final-lap clock, through styled byte text.

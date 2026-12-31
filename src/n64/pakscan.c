@@ -1,8 +1,8 @@
 #include "n64/pakscan.h"
 
-#include "n64/drafts/gamescheduler.h"
-#include "n64/drafts/pakfilemanager.h"
+#include "n64/gamescheduler.h"
 #include "n64/libultra/include/pfsisplug.h"
+#include "n64/pakfilemanager.h"
 #include "n64/paklist.h"
 
 void ScanControllerPakPorts(MenuControllerInput *inputs) {

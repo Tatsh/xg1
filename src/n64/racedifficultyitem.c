@@ -1,7 +1,7 @@
 #include "n64/racedifficultyitem.h"
 
 #include "io.h"
-#include "n64/drafts/artworkpanel.h"
+#include "n64/artworkpanel.h"
 #include "n64/menupanel.h"
 
 #define DIFFICULTY_X(value)                                                                        \

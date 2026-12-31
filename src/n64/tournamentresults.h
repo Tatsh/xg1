@@ -69,7 +69,6 @@ extern const char g_szTournamentHistoryTitleFormat[];
 void RemoveEliminatedTournamentEntrants(s32 *count, s32 *entrants, s32 stage);
 
 /**
- * @stub
  * @ghidraAddress USA: 0x800eeebc
  */
 void RenderTournamentResultsScreen(void);

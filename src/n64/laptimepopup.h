@@ -1,7 +1,7 @@
 #ifndef XG1_N64_LAPTIMEPOPUP_H
 #define XG1_N64_LAPTIMEPOPUP_H
 
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 
 /** Styled byte-text commands for centred, coloured, alpha-blended lap time with shadows.
  * Arguments are layout flags, font height, packed colour, alpha, X, Y, width, height,

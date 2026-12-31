@@ -1,7 +1,7 @@
 #include "common/memory.h"
-#include "n64/drafts/resultsinit.h"
 #include "n64/menubackground.h"
 #include "n64/menuentry.h"
+#include "n64/resultsinit.h"
 #include "n64/tournamentresults.h"
 #include "n64/tournamentroster.h"
 

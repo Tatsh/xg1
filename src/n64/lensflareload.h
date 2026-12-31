@@ -1,7 +1,7 @@
 #ifndef XG1_N64_LENSFLARELOAD_H
 #define XG1_N64_LENSFLARELOAD_H
 
-#include "n64/drafts/lensflarerender.h"
+#include "n64/lensflarerender.h"
 
 /** Serialized flare and reusable-pool extents observed in the scene loaders. */
 enum {

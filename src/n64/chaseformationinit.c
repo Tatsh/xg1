@@ -1,4 +1,4 @@
-#include "n64/drafts/chaseformation.h"
+#include "n64/chaseformation.h"
 
 #define CHASE_INITIAL_LEAD_DISTANCE                                                                \
     (((RaceViewportCameraCandidate *)g_adRacerPhysicsStates[0].camera)->farClipDistance *          \

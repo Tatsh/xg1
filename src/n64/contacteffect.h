@@ -1,10 +1,10 @@
 #ifndef XG1_N64_CONTACTEFFECT_H
 #define XG1_N64_CONTACTEFFECT_H
 
-#include "n64/drafts/weaponrender_types.h"
 #include "n64/graphicsmemory.h"
 #include "n64/matrix.h"
 #include "n64/presentation.h"
+#include "n64/weaponrender_types.h"
 
 /** Contact-effect animation phases established by its updater. */
 enum {

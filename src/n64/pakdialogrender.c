@@ -1,12 +1,12 @@
 #include "n64/pakdialogrender.h"
 
 #include "common/widestring.h"
-#include "n64/drafts/postraceresults.h"
 #include "n64/font.h"
 #include "n64/graphicsmemory.h"
 #include "n64/localization.h"
 #include "n64/pakdialogframe.h"
 #include "n64/pakdispatcher.h"
+#include "n64/postraceresults.h"
 #include "n64/resource.h"
 #include "n64/sprite.h"
 

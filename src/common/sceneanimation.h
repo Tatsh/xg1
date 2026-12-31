@@ -52,7 +52,6 @@ void AdvanceSceneAnimationState(SceneAnimationState *state, f32 frames);
  * @param frame Desired nonnegative frame index.
  * @param rebuildSlots Nonzero to reconstruct slots from the animation resource.
  * @pre The data pointer is valid when rebuilding, and the owner contains all slots.
- * @stub Direct-seek control flow still compiles eight bytes shorter than the ROM.
  * @ghidraAddress USA: 0x800f6558
  */
 void SeekSceneAnimationFrame(SceneAnimationState *state, s32 frame, s32 rebuildSlots);

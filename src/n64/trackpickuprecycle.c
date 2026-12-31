@@ -1,5 +1,5 @@
 #include "common/vector.h"
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 #include "n64/trackpickupload.h"
 
 void RecyclePassedPickupPoolSlots(SceneObject *scene, SceneObject *previous) {

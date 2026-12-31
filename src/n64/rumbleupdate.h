@@ -3,9 +3,9 @@
 
 #include "controllerpak.h"
 #include "menuworker.h"
-#include "n64/drafts/raceworker.h"
 #include "n64/libultra/include/motor.h"
 #include "n64/pakport.h"
+#include "n64/raceworker.h"
 #include "random.h"
 
 /** Rumble suppression and recovery parameters. */

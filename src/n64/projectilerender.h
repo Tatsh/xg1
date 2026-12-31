@@ -44,7 +44,6 @@ extern Gfx g_adProjectileTrailBatchTriangles[22];
 extern Gfx g_adProjectileTrailFinalTriangles[4];
 
 /**
- * @stub
  * @ghidraAddress USA: 0x800c5f9c
  */
 void RenderRacerWeaponProjectile(RacerCameraState *camera,

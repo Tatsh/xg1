@@ -1,7 +1,7 @@
 #include "n64/areaexplosionupdate.h"
-#include "n64/drafts/weaponupdate.h"
 #include "n64/racer.h"
 #include "n64/racerrankings.h"
+#include "n64/weaponupdate.h"
 
 void ApplyRadialRacerScreenFlash(RacerPhysicsStateCandidate *excludedRacer,
                                  f32 position[3],

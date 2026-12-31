@@ -3,8 +3,8 @@
 
 #include "n64/areaexplosion.h"
 #include "n64/combateffect.h"
-#include "n64/drafts/raceviewport.h"
 #include "n64/pooledshots.h"
+#include "n64/raceviewportcamera.h"
 
 /** Visibility masks and original renderer storage limits. */
 enum {

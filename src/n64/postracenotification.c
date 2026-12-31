@@ -1,7 +1,7 @@
-#include "n64/drafts/postraceresults.h"
-#include "n64/drafts/resultsinit.h"
 #include "n64/pakdispatcher.h"
+#include "n64/postraceresults.h"
 #include "n64/raceresults.h"
+#include "n64/resultsinit.h"
 
 void CompletePostRaceResultsNotification(void) {
     s32 *stage;

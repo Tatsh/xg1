@@ -1,5 +1,5 @@
-#include "n64/drafts/textracehud.h"
 #include "n64/graphicsmemory.h"
+#include "n64/textracehud.h"
 
 void DrawRacerHealthText(RacerPhysicsStateCandidate *racer, s32 x, s32 y) {
     s32 health;

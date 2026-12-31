@@ -1,5 +1,5 @@
-#ifndef XG1_N64_DRAFTS_EXPANDINGFLASH_H
-#define XG1_N64_DRAFTS_EXPANDINGFLASH_H
+#ifndef XG1_N64_EXPANDINGFLASH_H
+#define XG1_N64_EXPANDINGFLASH_H
 
 #include "n64/camera.h"
 #include "n64/graphicsmemory.h"

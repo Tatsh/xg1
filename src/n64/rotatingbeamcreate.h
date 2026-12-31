@@ -1,8 +1,8 @@
 #ifndef XG1_N64_ROTATINGBEAMCREATE_H
 #define XG1_N64_ROTATINGBEAMCREATE_H
 
-#include "n64/drafts/weaponupdate.h"
 #include "n64/rotatingbeamupdate.h"
+#include "n64/weaponupdate.h"
 
 /** Beam lifetimes selected by the finish-detection mode. */
 enum {

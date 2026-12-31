@@ -1,7 +1,7 @@
 #ifndef XG1_N64_ELAPSEDLAPTIME_H
 #define XG1_N64_ELAPSEDLAPTIME_H
 
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 
 /** Lap clock tick conversion, atlas descriptors, and horizontal pixel offsets. */
 enum {

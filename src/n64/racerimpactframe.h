@@ -1,7 +1,7 @@
 #ifndef XG1_N64_RACERIMPACTFRAME_H
 #define XG1_N64_RACERIMPACTFRAME_H
 
-#include "n64/drafts/racerimpact.h"
+#include "n64/racerimpact.h"
 
 /** Consume a pending impact or track contact and construct its effect orientation frame.
  * A nonzero pending flag takes priority. Copy its direction, clear pending, and request

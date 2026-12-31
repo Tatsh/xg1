@@ -1,4 +1,4 @@
-#include "n64/drafts/pakfilemanager.h"
+#include "n64/pakfilemanager.h"
 
 void QueueControllerPakFileListing(void *inputs, s32 port) {
     g_adControllerPakOperationState.requests[g_adControllerPakOperationState.stackIndex + 1]

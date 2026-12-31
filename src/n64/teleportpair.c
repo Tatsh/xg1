@@ -1,8 +1,8 @@
 #include "n64/teleportpair.h"
 
-#include "n64/drafts/racerphysics.h"
 #include "n64/portalnormals.h"
 #include "n64/presentation.h"
+#include "n64/racerphysics.h"
 
 void CreateRacerTeleportPortalPair(RacerPhysicsStateCandidate *racer) {
     RacerPortalEndpointPrefix *source;

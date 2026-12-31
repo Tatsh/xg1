@@ -1,4 +1,4 @@
-#include "n64/drafts/postraceresults.h"
+#include "n64/postraceresults.h"
 #include "n64/raceresults.h"
 
 /** Double the signed slide magnitude before clamping its edge alpha. */

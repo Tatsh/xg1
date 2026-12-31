@@ -1,4 +1,4 @@
-#include "n64/drafts/levelresources.h"
+#include "n64/levelresources.h"
 #include "n64/lighting.h"
 
 s32 GetPreviousTrackFogPlaneIndex(s32 unused0, s32 unused1, s32 unused2, s32 currentIndex) {

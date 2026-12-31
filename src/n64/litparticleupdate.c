@@ -1,7 +1,7 @@
 #include "n64/litparticleupdate.h"
 
 #include "common/libultra/include/memory.h"
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 #include "random.h"
 
 void UpdateLitTrackParticles(LitTrackParticleEmitter *object, void *previous) {

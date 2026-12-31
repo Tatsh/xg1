@@ -1,9 +1,9 @@
 #include "n64/scorepickupinit.h"
 
 #include "common/vector.h"
-#include "n64/drafts/weaponupdate.h"
 #include "n64/pathresolve.h"
 #include "n64/racerreset.h"
+#include "n64/weaponupdate.h"
 
 typedef struct {
     f32 components[3];

@@ -1,7 +1,7 @@
 #include <stddef.h>
 
-#include "n64/drafts/menufade.h"
 #include "n64/menubackground.h"
+#include "n64/menufade.h"
 #include "n64/resource.h"
 
 #define MENU_BACKGROUND_PHASE_SCALE 256.0f

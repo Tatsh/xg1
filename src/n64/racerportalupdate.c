@@ -1,4 +1,4 @@
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 #include "n64/recoveryportal.h"
 
 #define RACER_PORTAL_PREDICTION_FRAMES(state) ((state)->path.sampleSideOffsets[0])

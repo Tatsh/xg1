@@ -1,8 +1,8 @@
 #include "n64/elapsedlaptext.h"
 
-#include "n64/drafts/textracehud.h"
 #include "n64/elapsedlaptime.h"
 #include "n64/graphicsmemory.h"
+#include "n64/textracehud.h"
 
 enum { LAP_TEXT_BUFFER_CAPACITY = 64, LAP_TEXT_LENGTH = 7, LAP_TEXT_X_OFFSET = 6 };
 

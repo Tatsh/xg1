@@ -2,7 +2,7 @@
 #define XG1_N64_CONTACTORIENTATION_H
 
 #include "n64/contacteffect.h"
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 
 /** Orient and position an effect using an eligible racer contact correction.
  * Require a velocity-contact bit on either contact. Prefer the front contact when its bit

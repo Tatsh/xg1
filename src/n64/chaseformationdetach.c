@@ -1,4 +1,4 @@
-#include "n64/drafts/chaseformation.h"
+#include "n64/chaseformation.h"
 
 void DetachChaseFormationFromTrackSurface(SixRacerChaseFormationState *state) {
     s32 i;

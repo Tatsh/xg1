@@ -1,9 +1,9 @@
 #ifndef XG1_N64_CHOICEWIDGET_H
 #define XG1_N64_CHOICEWIDGET_H
 
-#include "n64/drafts/postraceresults.h"
 #include "n64/libultra/include/io.h"
 #include "n64/menuentry.h"
+#include "n64/postraceresults.h"
 
 /** Cycling-choice events, flags, fade units, and callback results. */
 enum {

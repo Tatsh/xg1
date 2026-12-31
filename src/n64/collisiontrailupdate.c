@@ -1,7 +1,7 @@
 #include "n64/collisiontrail.h"
 #include "n64/combateffect.h"
-#include "n64/drafts/weaponrender_types.h"
 #include "n64/weaponcontroller.h"
+#include "n64/weaponrender_types.h"
 
 void UpdateRacerCollisionTrail(RacerCollisionTrailPrefixCandidate *object, void *previous) {
     f32 orientation[4][4];

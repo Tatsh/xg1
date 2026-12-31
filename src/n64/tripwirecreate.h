@@ -1,7 +1,7 @@
 #ifndef XG1_N64_TRIPWIRECREATE_H
 #define XG1_N64_TRIPWIRECREATE_H
 
-#include "n64/drafts/tripwire.h"
+#include "n64/tripwire.h"
 
 /** Allocate and initialise one travelling track tripwire from a racer's current path frame.
  * Request a kind-one combat slot. Exhaustion returns without reading either argument or

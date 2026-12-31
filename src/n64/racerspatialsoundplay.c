@@ -1,4 +1,4 @@
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 #include "n64/sound.h"
 #include "n64/spatialsound.h"
 

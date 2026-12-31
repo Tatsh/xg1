@@ -1,7 +1,7 @@
 #ifndef XG1_N64_RANDOMDRIFT_H
 #define XG1_N64_RANDOMDRIFT_H
 
-#include "n64/drafts/weaponrender_types.h"
+#include "n64/weaponrender_types.h"
 
 /**
  * Full 56-byte drift controller allocation with unfinished common storage at 0x24.

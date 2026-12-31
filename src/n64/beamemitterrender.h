@@ -2,7 +2,7 @@
 #define XG1_N64_BEAMEMITTERRENDER_H
 
 #include "n64/areaexplosion.h"
-#include "n64/drafts/beamemitter.h"
+#include "n64/beamemitter.h"
 
 enum {
     BEAM_EMITTER_FIELD_TEXTURE_WIDTH = 32,

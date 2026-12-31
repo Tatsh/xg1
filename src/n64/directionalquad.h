@@ -1,9 +1,9 @@
 #ifndef XG1_N64_DIRECTIONALQUAD_H
 #define XG1_N64_DIRECTIONALQUAD_H
 
-#include "n64/drafts/raceviewport.h"
 #include "n64/matrix.h"
 #include "n64/presentation.h"
+#include "n64/raceviewportcamera.h"
 
 /** Fixed texture layout and temporary fog range used by the procedural quad. */
 enum {

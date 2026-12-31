@@ -1,6 +1,6 @@
-#include "n64/drafts/weaponprojectile.h"
 #include "n64/scene.h"
 #include "n64/spatialsound.h"
+#include "n64/weaponprojectile.h"
 
 /** Listener distance used for starting a projectile sound, in world units. */
 #define PROJECTILE_ENGINE_SOUND_RANGE 28672.0f

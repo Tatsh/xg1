@@ -1,9 +1,9 @@
 #ifndef XG1_N64_HEALTHGAUGE_H
 #define XG1_N64_HEALTHGAUGE_H
 
-#include "n64/drafts/racehud.h"
-#include "n64/drafts/raceprogressstrip.h"
 #include "n64/hud.h"
+#include "n64/racehud.h"
+#include "n64/raceprogressstrip.h"
 #include "n64/speedometer.h"
 
 /** Health gauge atlas indices, palette dimensions, and overlay position. */

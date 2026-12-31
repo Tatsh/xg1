@@ -1,5 +1,5 @@
 #include "common/vector.h"
-#include "n64/drafts/levelresources.h"
+#include "n64/levelresources.h"
 #include "n64/lighting.h"
 #include "n64/raceviewport.h"
 

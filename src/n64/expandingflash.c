@@ -1,7 +1,7 @@
 #include "n64/expandingflash.h"
 
-#include "n64/drafts/weaponupdate.h"
 #include "n64/matrix.h"
+#include "n64/weaponupdate.h"
 
 void RenderExpandingRacerFlashEffect(RacerCameraState *camera,
                                      ExpandingRacerFlashPrefix *effect,

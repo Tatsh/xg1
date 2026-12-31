@@ -1,7 +1,7 @@
 #ifndef XG1_N64_TWOSIDEDGRID_H
 #define XG1_N64_TWOSIDEDGRID_H
 
-#include "n64/drafts/sweptcollision.h"
+#include "n64/sweptcollision.h"
 
 /**
  * Test strict two-sided crossings in every grid column overlapping a segment.

@@ -1,10 +1,10 @@
 #ifndef XG1_N64_SELECTIONSTATS_H
 #define XG1_N64_SELECTIONSTATS_H
 
-#include "n64/drafts/selectionpanel.h"
 #include "n64/font.h"
 #include "n64/graphicsmemory.h"
 #include "n64/resource.h"
+#include "n64/selectionpanel.h"
 #include "n64/sprite.h"
 
 /** Selection-statistic layout, fixed-point values, font sizes, and sprite frames. */

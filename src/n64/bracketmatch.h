@@ -2,11 +2,11 @@
 #define XG1_N64_BRACKETMATCH_H
 
 #include "common/libultra/include/math.h"
-#include "n64/drafts/postraceresults.h"
 #include "n64/font.h"
 #include "n64/gamesavestate.h"
 #include "n64/graphicsmemory.h"
 #include "n64/menuquad.h"
+#include "n64/postraceresults.h"
 
 /** Match-box dimensions, state opacity, and text layout parameters. */
 enum {

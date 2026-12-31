@@ -2,7 +2,7 @@
 #define XG1_N64_MODESELECTION_H
 
 #include "io.h"
-#include "n64/drafts/modecategory.h"
+#include "n64/modecategory.h"
 #include "n64/modecategoryitem.h"
 #include "n64/resultsupdate.h"
 #include "racemodeselection.h"

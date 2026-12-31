@@ -1,4 +1,4 @@
-#include "n64/drafts/framebuffertiles.h"
+#include "n64/framebuffertiles.h"
 #include "n64/menutransition.h"
 #include "n64/transitionpattern.h"
 

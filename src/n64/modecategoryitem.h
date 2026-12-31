@@ -1,9 +1,9 @@
 #ifndef XG1_N64_MODECATEGORYITEM_H
 #define XG1_N64_MODECATEGORYITEM_H
 
-#include "n64/drafts/modecategory.h"
 #include "n64/gamesavestate.h"
 #include "n64/menupanel.h"
+#include "n64/modecategory.h"
 
 /** Category callback events, animation endpoints, and decoration reset values. */
 enum {

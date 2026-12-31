@@ -1,5 +1,5 @@
-#ifndef XG1_RESULTSUPDATE_DRAFT_H
-#define XG1_RESULTSUPDATE_DRAFT_H
+#ifndef XG1_N64_RESULTSUPDATE_H
+#define XG1_N64_RESULTSUPDATE_H
 
 #include "io.h"
 #include "n64/resultscascade.h"

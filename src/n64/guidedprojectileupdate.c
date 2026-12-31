@@ -1,7 +1,7 @@
 #include "n64/guidedprojectileupdate.h"
 
 #include "combateffect.h"
-#include "n64/drafts/weaponupdate.h"
+#include "n64/weaponupdate.h"
 #include "scene.h"
 #include "sound.h"
 

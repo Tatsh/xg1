@@ -1,6 +1,6 @@
 #include "n64/menuinput.h"
 
-#include "n64/drafts/followcamera.h"
+#include "n64/followcamera.h"
 #include "n64/pakdispatcher.h"
 #include "n64/pakport.h"
 

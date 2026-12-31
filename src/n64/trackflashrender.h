@@ -1,7 +1,7 @@
 #ifndef XG1_N64_TRACKFLASHRENDER_H
 #define XG1_N64_TRACKFLASHRENDER_H
 
-#include "n64/drafts/raceviewport.h"
+#include "n64/raceviewportcamera.h"
 
 /** Eighty-byte intermittent flash allocation with an unfinished common interior word. */
 typedef struct {

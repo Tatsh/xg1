@@ -1,4 +1,4 @@
-#include "n64/drafts/racerimpact.h"
+#include "n64/racerimpact.h"
 #include "n64/scene.h"
 
 enum {

@@ -1,7 +1,7 @@
 #ifndef XG1_N64_LEVELRELOCATE_H
 #define XG1_N64_LEVELRELOCATE_H
 
-#include "n64/drafts/sweptcollision.h"
+#include "n64/sweptcollision.h"
 
 /** Sixteen-byte path-attribute weight record selected by a node's attribute index.
  * The comparator reads slots zero, one, and three as signed words. The representation and

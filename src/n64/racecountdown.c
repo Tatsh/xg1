@@ -1,12 +1,12 @@
 #include "n64/racecountdown.h"
 
 #include "n64/countdownsprite.h"
-#include "n64/drafts/raceprogressstrip.h"
-#include "n64/drafts/textracehud.h"
 #include "n64/font.h"
 #include "n64/graphicsmemory.h"
 #include "n64/raceconfiguration.h"
+#include "n64/raceprogressstrip.h"
 #include "n64/scene.h"
+#include "n64/textracehud.h"
 
 #define LIMIT_ALPHA(value)                                                                         \
     ((value) <= RACE_COUNTDOWN_ALPHA_MAXIMUM ? (value) : RACE_COUNTDOWN_ALPHA_MAXIMUM)

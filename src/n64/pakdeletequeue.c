@@ -1,5 +1,5 @@
-#include "n64/drafts/pakfilemanager.h"
 #include "n64/pakdelete.h"
+#include "n64/pakfilemanager.h"
 
 void QueueControllerPakFileDeletion(MenuControllerInput *inputs,
                                     s32 port,

@@ -1,9 +1,9 @@
 #include "n64/bracketbackground.h"
 
 #include "common/libultra/include/math.h"
-#include "n64/drafts/postraceresults.h"
-#include "n64/drafts/raceviewport.h"
 #include "n64/libultra/include/gu.h"
+#include "n64/postraceresults.h"
+#include "n64/raceviewportcamera.h"
 #include "n64/tournamentbracket.h"
 
 #define BRACKET_FIELD_OF_VIEW 33.0f

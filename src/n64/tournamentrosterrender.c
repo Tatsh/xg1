@@ -1,6 +1,6 @@
 #include "n64/bracketbackground.h"
-#include "n64/drafts/postraceresults.h"
 #include "n64/menubackground.h"
+#include "n64/postraceresults.h"
 #include "n64/tournamentroster.h"
 
 enum {

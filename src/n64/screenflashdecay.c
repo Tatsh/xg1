@@ -1,4 +1,4 @@
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 
 #define SCREEN_FLASH_DELAY_TICK 1.0f
 #define SCREEN_FLASH_INTENSITY_FADE_STEP 0.01

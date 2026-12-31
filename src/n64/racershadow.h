@@ -1,11 +1,11 @@
 #ifndef XG1_N64_RACERSHADOW_H
 #define XG1_N64_RACERSHADOW_H
 
-#include "n64/drafts/raceviewport.h"
-#include "n64/drafts/weaponupdate.h"
 #include "n64/graphicsmemory.h"
 #include "n64/matrix.h"
 #include "n64/presentation.h"
+#include "n64/raceviewportcamera.h"
+#include "n64/weaponupdate.h"
 
 /** Racer shadow dimensions and initial rendering state. */
 enum {

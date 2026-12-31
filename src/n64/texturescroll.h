@@ -1,7 +1,7 @@
 #ifndef XG1_TEXTURESCROLL_H
 #define XG1_TEXTURESCROLL_H
 
-#include "n64/drafts/weaponrender_types.h"
+#include "n64/weaponrender_types.h"
 
 /** Decoration view with a verified 144-byte scene allocation extent.
  * The constructor initialises only the named fields it writes. Other bytes are

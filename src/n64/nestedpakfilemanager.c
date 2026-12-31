@@ -1,4 +1,4 @@
-#include "n64/drafts/pakfilemanager.h"
+#include "n64/pakfilemanager.h"
 
 s32 RunNestedControllerPakFileManager(s32 port, u32 requiredBytes) {
     g_adControllerPakOperationState.requests[g_adControllerPakOperationState.stackIndex + 1]

@@ -4,8 +4,8 @@
 #include "camera.h"
 #include "graphicsmemory.h"
 #include "matrix.h"
-#include "n64/drafts/weaponrender.h"
-#include "n64/drafts/weaponupdate.h"
+#include "n64/weaponrender.h"
+#include "n64/weaponupdate.h"
 #include "random.h"
 
 /** Flare colour bounds and fixed opacity. */

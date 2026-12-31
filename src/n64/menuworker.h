@@ -1,8 +1,8 @@
 #ifndef XG1_N64_MENUWORKER_H
 #define XG1_N64_MENUWORKER_H
 
-#include "n64/drafts/gamescheduler.h"
 #include "n64/frontendexit.h"
+#include "n64/gamescheduler.h"
 #include "n64/menu.h"
 #include "n64/menuresources.h"
 #include "n64/menutransition.h"

@@ -1,7 +1,7 @@
 #include "n64/continuoussound.h"
 
-#include "n64/drafts/resultsinit.h"
 #include "n64/raceinit.h"
+#include "n64/resultsinit.h"
 
 #define CONTINUOUS_SOUND_DISTANCE_LIMIT 28672.0f
 

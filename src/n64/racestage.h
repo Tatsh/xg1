@@ -1,8 +1,8 @@
 #ifndef XG1_N64_RACESTAGE_H
 #define XG1_N64_RACESTAGE_H
 
-#include "n64/drafts/resultsinit.h"
 #include "n64/raceconfiguration.h"
+#include "n64/resultsinit.h"
 #include "n64/tournamentresults.h"
 #include "n64/trackselectionupdate.h"
 

@@ -1,8 +1,8 @@
 #ifndef XG1_N64_TRIANGLEPARTICLES_H
 #define XG1_N64_TRIANGLEPARTICLES_H
 
-#include "n64/drafts/racerphysics.h"
 #include "n64/graphicsmemory.h"
+#include "n64/racerphysics.h"
 
 /** Racer triangle geometry and storage dimensions. */
 enum {

@@ -1,7 +1,7 @@
 #ifndef XG1_N64_SCHEDULEDANIMATIONRENDER_H
 #define XG1_N64_SCHEDULEDANIMATIONRENDER_H
 
-#include "n64/drafts/raceviewport.h"
+#include "n64/raceviewportcamera.h"
 
 /** Extra world units added to the camera far distance for enabled animation rendering.
  * Inactive-sequence visibility uses the descriptor's distance scale without this margin.

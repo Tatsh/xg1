@@ -1,8 +1,8 @@
 #ifndef XG1_N64_LENSFLAREPROJECT_H
 #define XG1_N64_LENSFLAREPROJECT_H
 
-#include "n64/drafts/lensflarerender.h"
-#include "n64/drafts/raceviewport.h"
+#include "n64/lensflarerender.h"
+#include "n64/raceviewportcamera.h"
 
 /** Update one flare's projected coordinates for the camera owner's view slot.
  * Select slot zero when the camera has no owner; otherwise use its racer's soundRacerIndex.

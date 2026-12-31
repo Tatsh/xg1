@@ -1,7 +1,7 @@
 #ifndef XG1_N64_ANIMATIONTRANSFORM_H
 #define XG1_N64_ANIMATIONTRANSFORM_H
 
-#include "common/drafts/animationorientation.h"
+#include "common/animationorientation.h"
 
 /** Camera-relative translation origin used for world-coordinate animation slots.
  * Components are converted to double before subtraction from slot positions.

@@ -1,6 +1,6 @@
 #include "n64/racerdetach.h"
 
-#include "n64/drafts/chaseformation.h"
+#include "n64/chaseformation.h"
 
 #define RACER_DETACH_DISPLACEMENT 600000.0f
 

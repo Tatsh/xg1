@@ -1,5 +1,5 @@
 #include "common/sceneanimation.h"
-#include "n64/drafts/postraceresults.h"
+#include "n64/postraceresults.h"
 #include "n64/presentation.h"
 #include "n64/resource.h"
 #include "n64/resultnotification.h"

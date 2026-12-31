@@ -1,4 +1,4 @@
-#include "n64/drafts/animationcamera.h"
+#include "n64/animationcamera.h"
 #include "n64/orderedanimation.h"
 #include "n64/scenebillboard.h"
 

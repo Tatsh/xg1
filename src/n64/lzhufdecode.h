@@ -1,5 +1,5 @@
-#ifndef XG1_LZHUFDECODE_DRAFT_H
-#define XG1_LZHUFDECODE_DRAFT_H
+#ifndef XG1_N64_LZHUFDECODE_H
+#define XG1_N64_LZHUFDECODE_H
 
 #include "common/lzhuftree.h"
 #include "n64/lzhuf.h"

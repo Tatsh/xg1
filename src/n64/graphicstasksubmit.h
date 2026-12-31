@@ -1,7 +1,7 @@
 #ifndef XG1_N64_GRAPHICSTASKSUBMIT_H
 #define XG1_N64_GRAPHICSTASKSUBMIT_H
 
-#include "n64/drafts/raceworker_types.h"
+#include "n64/raceworker_types.h"
 
 /** Graphics task microcode selection and buffer dimensions. */
 enum {

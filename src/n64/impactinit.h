@@ -1,7 +1,7 @@
 #ifndef XG1_N64_IMPACTINIT_H
 #define XG1_N64_IMPACTINIT_H
 
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 
 /** Vehicle-indexed impact transform and combat multipliers, with 32-byte stride. */
 typedef struct {

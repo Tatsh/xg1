@@ -1,8 +1,8 @@
 #ifndef XG1_N64_LITPARTICLEUPDATE_H
 #define XG1_N64_LITPARTICLEUPDATE_H
 
-#include "n64/drafts/weaponrender_types.h"
 #include "n64/graphicsmemory.h"
+#include "n64/weaponrender_types.h"
 
 /** Slot count, age limit, and random sampling parameters. */
 enum {

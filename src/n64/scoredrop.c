@@ -1,5 +1,5 @@
 #include "n64/combateffect.h"
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 #include "n64/recoveryportal.h"
 #include "n64/scene.h"
 #include "n64/scorepickup.h"

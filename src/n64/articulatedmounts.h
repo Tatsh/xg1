@@ -1,7 +1,7 @@
 #ifndef XG1_N64_ARTICULATEDMOUNTS_H
 #define XG1_N64_ARTICULATEDMOUNTS_H
 
-#include "n64/drafts/weaponrender_types.h"
+#include "n64/weaponrender_types.h"
 
 /** Frame indices shared with the five racer mount positions. */
 enum {

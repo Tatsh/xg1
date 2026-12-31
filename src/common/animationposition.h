@@ -1,7 +1,7 @@
 #ifndef XG1_COMMON_ANIMATIONPOSITION_H
 #define XG1_COMMON_ANIMATIONPOSITION_H
 
-#include "common/drafts/animationorientation.h"
+#include "common/animationorientation.h"
 
 /**
  * Update an animation position from two sampled cubic curves and retain usable displacement.

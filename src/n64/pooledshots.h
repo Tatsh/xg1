@@ -2,8 +2,8 @@
 #define XG1_POOLEDSHOTS_H
 
 #include "graphicsmemory.h"
-#include "n64/drafts/racerphysics.h"
-#include "n64/drafts/weaponrender_types.h"
+#include "n64/racerphysics.h"
+#include "n64/weaponrender_types.h"
 
 enum {
     RACER_SHOT_CAPACITY = 50,

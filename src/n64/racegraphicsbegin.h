@@ -1,7 +1,7 @@
 #ifndef XG1_N64_RACEGRAPHICSBEGIN_H
 #define XG1_N64_RACEGRAPHICSBEGIN_H
 
-#include "n64/drafts/raceworker_types.h"
+#include "n64/raceworker_types.h"
 
 /** Race colour/depth dimensions and original setup-list extents. */
 enum {

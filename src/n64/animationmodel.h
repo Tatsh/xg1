@@ -1,10 +1,10 @@
 #ifndef XG1_ANIMATIONMODEL_H
 #define XG1_ANIMATIONMODEL_H
 
-#include "common/drafts/animationorientation.h"
+#include "common/animationorientation.h"
 #include "n64/animationlighting.h"
 #include "n64/animationtransform.h"
-#include "n64/drafts/raceviewport.h"
+#include "n64/raceviewportcamera.h"
 #include "n64/scenebillboard.h"
 #include "n64/scrollingquadpair.h"
 

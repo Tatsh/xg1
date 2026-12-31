@@ -1,8 +1,8 @@
 #include "n64/litparticlerender.h"
 
 #include "common/vector.h"
-#include "n64/drafts/raceviewport.h"
 #include "n64/libultra/include/gu.h"
+#include "n64/raceviewportcamera.h"
 #include "n64/swayproprender.h"
 
 void RenderLitTrackParticles(WeaponRenderCameraCandidate *camera,

@@ -3,11 +3,11 @@
 
 #include "lensflare.h"
 #include "memfill.h"
-#include "n64/drafts/chaseformation.h"
-#include "n64/drafts/gamescheduler.h"
-#include "n64/drafts/raceprogressstrip.h"
+#include "n64/chaseformation.h"
+#include "n64/gamescheduler.h"
 #include "n64/indexedobjectcache.h"
 #include "n64/raceconfiguration.h"
+#include "n64/raceprogressstrip.h"
 #include "scorepickup.h"
 
 enum {

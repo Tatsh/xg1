@@ -1,4 +1,4 @@
-#include "n64/drafts/racehud.h"
+#include "n64/racehud.h"
 #include "n64/transitionpattern.h"
 
 void RenderTopBottomScreenWipe(f32 amount) {

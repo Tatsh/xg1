@@ -1,7 +1,7 @@
 #ifndef XG1_N64_SCROLLINGMESH_H
 #define XG1_N64_SCROLLINGMESH_H
 
-#include "common/drafts/animationorientation.h"
+#include "common/animationorientation.h"
 #include "gbi.h"
 
 /** Static scrolling-mesh command extent. */

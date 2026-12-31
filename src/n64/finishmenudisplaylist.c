@@ -1,4 +1,4 @@
-#include "n64/drafts/gamescheduler.h"
+#include "n64/gamescheduler.h"
 #include "n64/graphicsmemory.h"
 #include "n64/libultra/include/cache.h"
 

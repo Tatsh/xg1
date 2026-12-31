@@ -1,8 +1,8 @@
 #include "n64/menutransition.h"
 
-#include "n64/drafts/framebuffertiles.h"
-#include "n64/drafts/menufade.h"
 #include "n64/framebuffer.h"
+#include "n64/framebuffertiles.h"
+#include "n64/menufade.h"
 #include "n64/menuworker.h"
 
 void RenderMenuTransitionFrame(s32 phase, s32 fade) {

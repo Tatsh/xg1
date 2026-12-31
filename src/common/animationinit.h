@@ -1,7 +1,7 @@
 #ifndef XG1_COMMON_ANIMATIONINIT_H
 #define XG1_COMMON_ANIMATIONINIT_H
 
-#include "common/drafts/animationorientation.h"
+#include "common/animationorientation.h"
 
 /** Twenty-byte animation object descriptor; resource offsets are relative to the data base.
  * Scalar keys occupy twelve bytes each. A single-key object has 24 motion bytes; multiple

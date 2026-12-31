@@ -1,9 +1,9 @@
 #include "n64/fontload.h"
 
 #include "common/memory.h"
-#include "n64/drafts/styledtext.h"
 #include "n64/fontlookup.h"
 #include "n64/romdma.h"
+#include "n64/styledtext.h"
 
 enum {
     FONT_INITIAL_PIXEL_HEIGHT = 8,

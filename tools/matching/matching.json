@@ -5,6 +5,9 @@
   "src/common/animationinit.c": {
     "InitializeSceneAnimationSlot": "0x800f5ec0"
   },
+  "src/common/animationorientation.c": {
+    "UpdateSceneAnimationSlotOrientation": "0x800f6818"
+  },
   "src/common/animationposition.c": {
     "InterpolateSceneAnimationSlotPosition": "0x800f6370"
   },
@@ -222,6 +225,9 @@
   "src/n64/animationbound.c": {
     "CreateSceneAnimationBoundObject": "0x800f8770"
   },
+  "src/n64/animationcamera.c": {
+    "ApplySceneAnimationCamera": "0x800f9104"
+  },
   "src/n64/animationframe.c": {
     "UpdateAndDrawSceneAnimationSlots": "0x800f7254"
   },
@@ -268,6 +274,9 @@
   "src/n64/articulatedmounts.c": {
     "UpdateArticulatedWeaponMounts": "0x800d1474"
   },
+  "src/n64/artworkpanel.c": {
+    "RenderAnimatedMenuArtworkPanel": "0x800e0b3c"
+  },
   "src/n64/artworkwidget.c": {
     "HandleWavingArtworkMenuWidget": "0x80069b98"
   },
@@ -306,6 +315,9 @@
   },
   "src/n64/ballisticupdate.c": {
     "UpdateBallisticRacerProjectile": "0x800d2080"
+  },
+  "src/n64/beamemitter.c": {
+    "UpdateDeployableBeamEmitter": "0x800b4ca4"
   },
   "src/n64/beamemittercreate.c": {
     "CreateDeployableBeamEmitter": "0x800b5e4c"
@@ -349,6 +361,9 @@
   },
   "src/n64/centeredviewportmessage.c": {
     "RenderCenteredViewportMessage": "0x800bfd7c"
+  },
+  "src/n64/chaseformation.c": {
+    "UpdateSixRacerChaseFormation": "0x800ab8fc"
   },
   "src/n64/chaseformationdetach.c": {
     "DetachChaseFormationFromTrackSurface": "0x800ab898"
@@ -449,6 +464,9 @@
   "src/n64/driverprofileinit.c": {
     "InitializeDriverProfile": "0x80066120"
   },
+  "src/n64/driversaveread.c": {
+    "DeserializeDriverSaveRecord": "0x80067318"
+  },
   "src/n64/driversavewrite.c": {
     "SerializeDriverSaveRecord": "0x800666b4"
   },
@@ -512,6 +530,9 @@
   "src/n64/fogplaneindexprevious.c": {
     "GetPreviousTrackFogPlaneIndex": "0x800a2220"
   },
+  "src/n64/followcamera.c": {
+    "UpdateRacerFollowCamera": "0x800a2e38"
+  },
   "src/n64/font.c": {
     "AllocateFontBatchBuffers": "0x80061bcc",
     "EndFontRendering": "0x80062c80",
@@ -553,6 +574,9 @@
   },
   "src/n64/framebufferprepare.c": {
     "PrepareFramebufferTileTransition": "0x800ef69c"
+  },
+  "src/n64/framebuffertiles.c": {
+    "RenderFramebufferTileTransition": "0x800ef808"
   },
   "src/n64/framebuffertransition.c": {
     "SelectFramebufferTileTransition": "0x800ef650",
@@ -602,6 +626,9 @@
   "src/n64/gamesavewrite.c": {
     "SerializeGameSaveSnapshot": "0x80066ad4"
   },
+  "src/n64/gamescheduler.c": {
+    "RunGameTaskScheduler": "0x80053978"
+  },
   "src/n64/graphicsmemory.c": {
     "AllocateGraphicsFrameContexts": "0x800519a8",
     "AllocateSceneMatrixBuffer": "0x8004eabc"
@@ -629,6 +656,9 @@
   },
   "src/n64/healthgauge.c": {
     "DrawRacerHealthGauge": "0x800bc00c"
+  },
+  "src/n64/heatstyle.c": {
+    "AcquireProceduralTextureStyle": "0x800b2324"
   },
   "src/n64/heattextureconvert.c": {
     "ConvertHeatIntensityToRenderTextures": "0x800b1eac"
@@ -713,11 +743,17 @@
   "src/n64/lensflarerelease.c": {
     "ReleaseReusableLensFlare": "0x801008dc"
   },
+  "src/n64/lensflarerender.c": {
+    "RenderLensFlareSourceForView": "0x800ff98c"
+  },
   "src/n64/lensflareupdate.c": {
     "UpdateSceneLensFlareSource": "0x800ff128"
   },
   "src/n64/levelrelocate.c": {
     "RelocateLevelPointers": "0x8004f498"
+  },
+  "src/n64/levelresources.c": {
+    "LoadLevelResources": "0x8004f954"
   },
   "src/n64/libultra/audio/adpcm.c": {
     "AppendAdpcmDecodeCommands": "0x80086400",
@@ -1763,6 +1799,9 @@
     "BusyWaitIterations": "0x800751ac",
     "ReadMfsCmdReg": "0x80075170"
   },
+  "src/n64/modecategory.c": {
+    "RenderModeCategoryPanel": "0x800de0c0"
+  },
   "src/n64/modecategoryitem.c": {
     "HandleModeCategoryMenuItem": "0x800dec30"
   },
@@ -1837,6 +1876,9 @@
   },
   "src/n64/objectproxsound.c": {
     "UpdateObjectProxSfx": "0x8005abe4"
+  },
+  "src/n64/opponentmarkers.c": {
+    "DrawOffscreenOpponentMarkers": "0x800be51c"
   },
   "src/n64/orderedanimation.c": {
     "RenderOrderedSceneAnimationSlots": "0x800fb15c"
@@ -1983,6 +2025,12 @@
   "src/n64/pickupcounttext.c": {
     "DrawRacerPickupCountText": "0x800c1bac"
   },
+  "src/n64/pickupqueue.c": {
+    "DrawRacerPickupQueue": "0x800ba4f8"
+  },
+  "src/n64/playlistentry.c": {
+    "RenderScenePlaylistEntry": "0x800d982c"
+  },
   "src/n64/playlistinit.c": {
     "InitializeScenePlaylistPresentation": "0x800d77c8"
   },
@@ -2001,11 +2049,17 @@
   "src/n64/playlistupdate.c": {
     "UpdateScenePlaylistPresentation": "0x800d7b4c"
   },
+  "src/n64/pointlights.c": {
+    "SelectStrongestLocalPointLights": "0x800a13e8"
+  },
   "src/n64/pooledshots.c": {
     "RenderPooledRacerShots": "0x800c2fe0"
   },
   "src/n64/pooledshotsreset.c": {
     "ResetPooledRacerShots": "0x800c2588"
+  },
+  "src/n64/pooledshotupdate.c": {
+    "UpdatePooledRacerShots": "0x800c2618"
   },
   "src/n64/portal.c": {
     "UpdateTrackPortalEndpoint": "0x800d58d8"
@@ -2028,6 +2082,9 @@
   "src/n64/portalrendertrack.c": {
     "RenderTrackPortalEndpoint": "0x800d6870"
   },
+  "src/n64/portaltransit.c": {
+    "UpdatePortalTransitState": "0x800d5b00"
+  },
   "src/n64/portalwaves.c": {
     "UpdatePortalMembraneWaves": "0x800d704c"
   },
@@ -2039,6 +2096,9 @@
   },
   "src/n64/postracenotification.c": {
     "CompletePostRaceResultsNotification": "0x800ef604"
+  },
+  "src/n64/postraceresults.c": {
+    "RenderPostRaceResultsScreen": "0x800ec31c"
   },
   "src/n64/postracesave.c": {
     "QueuePostRaceSaveSnapshot": "0x800e7ba8"
@@ -2132,8 +2192,14 @@
   "src/n64/raceprogressionremaining.c": {
     "HasRemainingRaceProgression": "0x80069080"
   },
+  "src/n64/raceprogressstrip.c": {
+    "DrawRaceProgressStrip": "0x800beb40"
+  },
   "src/n64/racer_start_load.c": {
     "LoadRacerStartPosition": "0x800a5138"
+  },
+  "src/n64/racerai.c": {
+    "GenerateRacerAiInput": "0x800acca4"
   },
   "src/n64/racerboostreserve.c": {
     "ReserveRacerPickupSlot": "0x800a6d58"
@@ -2185,6 +2251,10 @@
     "AttachPrimaryRacerModel_8004E3B0": "0x8004e3b0",
     "LoadPrimaryRacerModel_8004E380": "0x8004e380",
     "LoadPrimaryRacerModel_8004E3F0": "0x8004e3f0"
+  },
+  "src/n64/racerphysics.c": {
+    "InitializeRacerAheadAlongTrackPath": "0x800a6dc0",
+    "UpdateRacerPhysicsAndControl": "0x800a71a4"
   },
   "src/n64/racerportalupdate.c": {
     "UpdateRacerPortalEndpoint": "0x800d5904"
@@ -2244,6 +2314,12 @@
   "src/n64/racethreadstart.c": {
     "StartRaceSimulationThread": "0x800538dc"
   },
+  "src/n64/raceviewport.c": {
+    "RenderRaceSceneViewport": "0x8006b1ac"
+  },
+  "src/n64/raceworker.c": {
+    "RunRaceSimulationWorkerThread": "0x800524e8"
+  },
   "src/n64/radialflash.c": {
     "ApplyRadialRacerScreenFlash": "0x800f485c"
   },
@@ -2255,6 +2331,9 @@
   },
   "src/n64/randomdriftinit.c": {
     "InitializeRandomHorizontalDrift": "0x800b31f8"
+  },
+  "src/n64/rearradar.c": {
+    "DrawRearRacerRadar": "0x800bde7c"
   },
   "src/n64/recoveryportal.c": {
     "CreateRacerRecoveryPortalPair": "0x800d5298"
@@ -2311,6 +2390,9 @@
   "src/n64/resultscascade.c": {
     "UpdateResultsRowFlipCascade": "0x800ea054"
   },
+  "src/n64/resultscell.c": {
+    "DrawAnimatedResultsCell": "0x800eb0e0"
+  },
   "src/n64/resultsinit.c": {
     "InitializePostRaceResultsScreen": "0x800e87bc"
   },
@@ -2359,6 +2441,9 @@
   },
   "src/n64/savedpathframe.c": {
     "RefreshTrackProbeFrameAtSavedFraction": "0x800a5e60"
+  },
+  "src/n64/scaledglyph.c": {
+    "DrawScaledFontGlyph": "0x8006202c"
   },
   "src/n64/scaledsprite.c": {
     "RenderScaledTiledSpriteFrame": "0x80064c94"
@@ -2489,6 +2574,11 @@
   "src/n64/segmentgrid.c": {
     "ResolveSegmentThroughTrackCollisionGrid": "0x800b054c"
   },
+  "src/n64/selectionpanel.c": {
+    "HandleVehicleSelectionPreviewSound": "0x800e2608",
+    "RenderVehicleSelectionModelPreview": "0x800e3b48",
+    "UpdateVehicleSelectionPanel": "0x800e289c"
+  },
   "src/n64/selectionpanellayout.c": {
     "ArrangeVehicleSelectionPanels": "0x800e21f0"
   },
@@ -2612,6 +2702,9 @@
   "src/n64/startgame.s": {
     "StartGameRuntime": "0x8004b8a0"
   },
+  "src/n64/styledtext.c": {
+    "RenderFormattedStyledText": "0x80064404"
+  },
   "src/n64/swaypropcreate.c": {
     "CreateSwayingTrackProp": "0x80103410"
   },
@@ -2620,6 +2713,9 @@
   },
   "src/n64/swaypropupdate.c": {
     "UpdateSwayingTrackProp": "0x801036d8"
+  },
+  "src/n64/sweptcollision.c": {
+    "QuerySweptTrackCollision": "0x800af5a4"
   },
   "src/n64/tallracehud.c": {
     "RenderTallSplitRaceHud": "0x800c0e14"
@@ -2660,6 +2756,9 @@
   },
   "src/n64/textentrywidget.c": {
     "HandleTextEntryFieldWidget": "0x800dc724"
+  },
+  "src/n64/textracehud.c": {
+    "DrawTextRaceHudAndOverlays": "0x800c1c14"
   },
   "src/n64/texturequad.c": {
     "DrawPalettedTextureOrientedQuad": "0x800b9c80"
@@ -2721,6 +2820,9 @@
   "src/n64/trackcategory.c": {
     "HandleTrackCategoryMenuItem": "0x800e1654"
   },
+  "src/n64/trackcollisiongeometry.c": {
+    "TraverseTrackCollisionGeometry": "0x800ae828"
+  },
   "src/n64/trackflashcreate.c": {
     "CreateIntermittentTrackFlash": "0x80100920"
   },
@@ -2753,6 +2855,9 @@
   "src/n64/trackpathprobeinit.c": {
     "InitializeTrackPathProbe": "0x8004ebf4"
   },
+  "src/n64/trackpickup.c": {
+    "UpdateTrackPickup": "0x800a01d8"
+  },
   "src/n64/trackpickupload.c": {
     "LoadTrackPickup": "0x8009fc50"
   },
@@ -2773,6 +2878,9 @@
   },
   "src/n64/trackportalload.c": {
     "LoadLinkedTrackPortalPair": "0x800d4c34"
+  },
+  "src/n64/trackrecordpreview.c": {
+    "DrawTrackHighScorePreview": "0x800dfe94"
   },
   "src/n64/trackselection.c": {
     "ReleaseTrackSelectionMenu": "0x800df938"
@@ -2803,6 +2911,9 @@
   },
   "src/n64/turnindicator.c": {
     "DrawTrackTurnDirectionIndicator": "0x800bad60"
+  },
+  "src/n64/twosidedcollision.c": {
+    "TestTwoSidedTrackTriangleCrossings": "0x800b090c"
   },
   "src/n64/twosidedgrid.c": {
     "QueryTwoSidedCrossingsInTrackGrid": "0x800b12ec"
@@ -2873,6 +2984,9 @@
   "src/n64/weaponhud.c": {
     "DrawRacerWeaponHudModel": "0x800ba9e0"
   },
+  "src/n64/weaponprojectile.c": {
+    "UpdateRacerWeaponProjectile": "0x800c5180"
+  },
   "src/n64/weaponsound.c": {
     "PlayRacerWeaponSound": "0x800b6168"
   },
@@ -2881,6 +2995,11 @@
   },
   "src/n64/weapontrackedsound.c": {
     "HandleTrackedSourceSpatialSound": "0x8005a8e8"
+  },
+  "src/n64/weaponupdate.c": {
+    "CreateRacerWeaponController": "0x800c6884",
+    "RenderRacerWeaponController": "0x800c93a4",
+    "UpdateRacerWeaponController": "0x800c6978"
   },
   "src/n64/wideracehud.c": {
     "RenderWideSplitRaceHud": "0x800c06e4"

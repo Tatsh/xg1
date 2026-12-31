@@ -1,5 +1,5 @@
-#include "n64/drafts/styledtext.h"
 #include "n64/fontlookup.h"
+#include "n64/styledtext.h"
 
 void AppendWideTextToLayout(Gfx **displayList, PreparedFontGlyph *glyphs, const u16 *text) {
     u16 *cursor = (u16 *)text;

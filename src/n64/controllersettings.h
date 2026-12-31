@@ -1,7 +1,7 @@
 #ifndef XG1_CONTROLLERSETTINGS_H
 #define XG1_CONTROLLERSETTINGS_H
 
-#include "n64/drafts/selectionpanel.h"
+#include "n64/selectionpanel.h"
 
 enum {
     CONTROLS_ALTERNATE_LIST_CONTROLLERS = 2,

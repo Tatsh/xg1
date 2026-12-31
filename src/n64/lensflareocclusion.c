@@ -1,6 +1,6 @@
 #include "n64/lensflareocclusion.h"
 
-#include "n64/drafts/lensflarerender.h"
+#include "n64/lensflarerender.h"
 #include "n64/racegraphicsbegin.h"
 #include "n64/raceviewport.h"
 #include "n64/spatialsound.h"

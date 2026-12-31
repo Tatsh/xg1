@@ -1,7 +1,7 @@
 #ifndef XG1_N64_PROJECTILECREATE_H
 #define XG1_N64_PROJECTILECREATE_H
 
-#include "n64/drafts/weaponprojectile.h"
+#include "n64/weaponprojectile.h"
 
 /** Projectile allocation, initial rotation, and lifetime controls. */
 enum {

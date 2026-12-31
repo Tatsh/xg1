@@ -1,6 +1,6 @@
 #include "n64/enginecallback.h"
 
-#include "n64/drafts/followcamera.h"
+#include "n64/followcamera.h"
 
 s32 HandleRacerEngineSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2) {
     AudioRacerSnapshot *racer = &g_adAudioRacerSnapshots[userData2][g_nAudioSnapshotBank];

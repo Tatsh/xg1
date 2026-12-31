@@ -1,4 +1,4 @@
-#include "n64/drafts/racerimpact.h"
+#include "n64/racerimpact.h"
 #include "n64/spatialsound.h"
 
 s32 HandleRacerImpactSoundEvent(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2) {

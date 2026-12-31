@@ -1,5 +1,5 @@
-#include "n64/drafts/menufade.h"
-#include "n64/drafts/pakfilemanager.h"
+#include "n64/menufade.h"
+#include "n64/pakfilemanager.h"
 #include "n64/postracesave.h"
 
 enum { PAK_SAVE_WRITE_INITIAL_RESULT = 1 };

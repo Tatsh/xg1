@@ -1,5 +1,5 @@
-#ifndef XG1_FADINGRACESTATUS_DRAFT_H
-#define XG1_FADINGRACESTATUS_DRAFT_H
+#ifndef XG1_N64_FADINGRACESTATUS_H
+#define XG1_N64_FADINGRACESTATUS_H
 #include "font.h"
 #include "graphicsmemory.h"
 #include "pausemenu.h"

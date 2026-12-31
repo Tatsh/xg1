@@ -1,7 +1,7 @@
 #include "n64/localizedbanner.h"
 
-#include "n64/drafts/framebuffertiles.h"
 #include "n64/font.h"
+#include "n64/framebuffertiles.h"
 #include "n64/graphicsmemory.h"
 #include "n64/libultra/include/gu.h"
 #include "n64/localization.h"

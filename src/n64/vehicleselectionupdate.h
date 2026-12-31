@@ -1,7 +1,7 @@
 #ifndef XG1_N64_VEHICLESELECTIONUPDATE_H
 #define XG1_N64_VEHICLESELECTIONUPDATE_H
 
-#include "n64/drafts/selectionpanel.h"
+#include "n64/selectionpanel.h"
 #include "n64/trackselectionupdate.h"
 
 /** Screen update, transition, and banner parameters. */

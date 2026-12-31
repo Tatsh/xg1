@@ -1,8 +1,8 @@
 #include "n64/racegraphicsbegin.h"
 
-#include "n64/drafts/raceviewport.h"
 #include "n64/graphicsmemory.h"
 #include "n64/raceviewport.h"
+#include "n64/raceviewportcamera.h"
 
 #define RACE_GRAPHICS_MAX_DEPTH 0x3fffU
 #define RACE_GRAPHICS_ADDRESS_SEGMENT 1

@@ -1,7 +1,7 @@
 #include "n64/screenflash.h"
 
-#include "n64/drafts/racerphysics.h"
 #include "n64/graphicsmemory.h"
+#include "n64/racerphysics.h"
 #include "n64/raceviewport.h"
 
 #define SCREEN_FLASH_ALPHA_SCALE 255.0f

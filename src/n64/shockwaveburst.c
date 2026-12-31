@@ -1,11 +1,11 @@
 #include "n64/shockwaveburst.h"
 
 #include "n64/areaexplosioncreate.h"
-#include "n64/drafts/beamemitter.h"
-#include "n64/drafts/weaponupdate.h"
+#include "n64/beamemitter.h"
 #include "n64/recoveryportal.h"
 #include "n64/shockwaveupdate.h"
 #include "n64/sound.h"
+#include "n64/weaponupdate.h"
 
 void UpdateStaggeredShockwaveBurst(StaggeredShockwaveBurstPrefixCandidate *object, void *previous) {
     f32 displacement[3], gravity[3], axis[3];

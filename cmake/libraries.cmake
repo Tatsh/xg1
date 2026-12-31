@@ -5,8 +5,6 @@ target_include_directories(xg1_options INTERFACE
   "${PROJECT_SOURCE_DIR}/src/common/libultra/include"
   "${PROJECT_SOURCE_DIR}/src/n64"
   "${PROJECT_SOURCE_DIR}/src/common"
-  "${PROJECT_SOURCE_DIR}/src/n64/drafts"
-  "${PROJECT_SOURCE_DIR}/src/common/drafts"
   "${PROJECT_SOURCE_DIR}/src/n64/libultra/drafts/audio")
 
 add_library(xg1_sn64_options INTERFACE)
@@ -14,8 +12,6 @@ target_include_directories(xg1_sn64_options INTERFACE
   "${PROJECT_SOURCE_DIR}/src"
   "${PROJECT_SOURCE_DIR}/src/n64"
   "${PROJECT_SOURCE_DIR}/src/common"
-  "${PROJECT_SOURCE_DIR}/src/n64/drafts"
-  "${PROJECT_SOURCE_DIR}/src/common/drafts"
   "${PROJECT_SOURCE_DIR}/src/n64/libultra/include"
   "${PROJECT_SOURCE_DIR}/src/common/libultra/include")
 

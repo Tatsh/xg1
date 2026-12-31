@@ -1,6 +1,6 @@
-#include "n64/drafts/resultsinit.h"
-#include "n64/drafts/selectionpanel.h"
+#include "n64/resultsinit.h"
 #include "n64/resultsmodel.h"
+#include "n64/selectionpanel.h"
 #include "n64/weaponcontrols.h"
 
 void InsertRaceHighScoreAndPromptName(void) {

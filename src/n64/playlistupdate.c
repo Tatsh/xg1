@@ -1,7 +1,7 @@
 #include "n64/playlistupdate.h"
 
-#include "n64/drafts/postraceresults.h"
 #include "n64/libultra/include/io.h"
+#include "n64/postraceresults.h"
 #include "n64/raceconfiguration.h"
 #include "n64/sound.h"
 #include "n64/tournamentroster.h"

@@ -1,4 +1,4 @@
-#include "n64/drafts/tripwire.h"
+#include "n64/tripwire.h"
 
 void UpdateTrackTripwireTrap(TrackTripwireTrap *object, void *previous) {
     TrackTripwireTrap *trap;

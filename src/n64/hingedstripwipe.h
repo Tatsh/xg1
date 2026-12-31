@@ -1,7 +1,7 @@
 #ifndef XG1_N64_HINGEDSTRIPWIPE_H
 #define XG1_N64_HINGEDSTRIPWIPE_H
 
-#include "n64/drafts/framebuffertiles.h"
+#include "n64/framebuffertiles.h"
 #include "n64/graphicsmemory.h"
 #include "n64/libultra/include/gu.h"
 #include "n64/menuquad.h"

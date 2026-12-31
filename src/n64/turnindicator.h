@@ -1,7 +1,7 @@
 #ifndef XG1_N64_TURNINDICATOR_H
 #define XG1_N64_TURNINDICATOR_H
 
-#include "n64/drafts/raceviewport.h"
+#include "n64/raceviewportcamera.h"
 
 /** Minimum distance traversed by the path lookahead, in world units. @ghidraAddress USA: 0x8009c908
  */

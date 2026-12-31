@@ -1,6 +1,6 @@
 #include "n64/spinningblastupdate.h"
 
-#include "n64/drafts/weaponupdate.h"
+#include "n64/weaponupdate.h"
 
 void UpdateSpinningAreaBlast(AreaExplosion *object, void *previous) {
     AreaExplosion *shell = object;

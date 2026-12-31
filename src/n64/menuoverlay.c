@@ -1,4 +1,4 @@
-#include "n64/drafts/framebuffertiles.h"
+#include "n64/framebuffertiles.h"
 #include "n64/graphicsmemory.h"
 #include "n64/libultra/include/os.h"
 #include "n64/menubackground.h"

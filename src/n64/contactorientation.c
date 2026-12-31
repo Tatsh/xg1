@@ -1,7 +1,7 @@
 #include "n64/contactorientation.h"
 
 #include "common/vector.h"
-#include "n64/drafts/trackcollisiongeometry.h"
+#include "n64/trackcollisiongeometry.h"
 
 enum { CONTACT_ORIENTATION_VELOCITY_MASK = 1u << TRACK_COLLISION_VELOCITY_CONTACT };
 

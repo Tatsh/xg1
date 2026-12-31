@@ -1,6 +1,6 @@
 #include "n64/racerrankings.h"
 
-#include "n64/drafts/racerphysics.h"
+#include "n64/racerphysics.h"
 
 enum { RANKING_WORK_CAPACITY = 18 };
 

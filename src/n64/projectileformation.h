@@ -1,7 +1,7 @@
 #ifndef XG1_N64_PROJECTILEFORMATION_H
 #define XG1_N64_PROJECTILEFORMATION_H
 
-#include "n64/drafts/weaponprojectile.h"
+#include "n64/weaponprojectile.h"
 
 /** Surface-normal offset of guided formation members, in world units.
  * @ghidraAddress USA: 0x8009cd54

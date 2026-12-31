@@ -1,4 +1,4 @@
-#include "n64/drafts/textbutton.h"
+#include "n64/textbutton.h"
 
 #include "n64/font.h"
 #include "n64/graphicsmemory.h"

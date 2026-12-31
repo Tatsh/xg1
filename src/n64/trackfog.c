@@ -1,7 +1,7 @@
 #include "n64/trackfog.h"
 
 #include "common/vector.h"
-#include "n64/drafts/levelresources.h"
+#include "n64/levelresources.h"
 
 void InterpolateTrackFogAtCamera(RaceViewportCameraCandidate *camera) {
     f32 relative[3], normal[3];

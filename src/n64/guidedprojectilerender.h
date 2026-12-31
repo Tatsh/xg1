@@ -1,11 +1,11 @@
 #ifndef XG1_N64_GUIDEDPROJECTILERENDER_H
 #define XG1_N64_GUIDEDPROJECTILERENDER_H
 
-#include "n64/drafts/racerphysics.h"
-#include "n64/drafts/weaponrender.h"
 #include "n64/graphicsmemory.h"
 #include "n64/libultra/include/gu.h"
 #include "n64/matrix.h"
+#include "n64/racerphysics.h"
+#include "n64/weaponrender.h"
 
 /** History length, texture dimensions, and per-sample rendering increments. */
 enum {

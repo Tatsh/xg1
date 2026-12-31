@@ -1,8 +1,8 @@
 #ifndef XG1_N64_PAKFILEMANAGERRENDER_H
 #define XG1_N64_PAKFILEMANAGERRENDER_H
 
-#include "n64/drafts/pakfilemanager.h"
 #include "n64/pakfilebackdrop.h"
+#include "n64/pakfilemanager.h"
 #include "n64/paklist.h"
 
 /** File-manager title and capacity-label placement in screen pixels. */

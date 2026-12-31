@@ -1,4 +1,4 @@
-#include "n64/drafts/levelresources.h"
+#include "n64/levelresources.h"
 #include "n64/lighting.h"
 
 s32 GetPreviousTrackAmbientColorPlaneIndex(s32 unused0,

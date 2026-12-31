@@ -1,6 +1,6 @@
 #include "n64/twosidedgrid.h"
 
-#include "n64/drafts/twosidedcollision.h"
+#include "n64/twosidedcollision.h"
 
 s32 QueryTwoSidedCrossingsInTrackGrid(LevelDataRootPrefixCandidate *dataRoot,
                                       f32 *end,

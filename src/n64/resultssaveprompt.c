@@ -1,4 +1,4 @@
-#include "n64/drafts/menufade.h"
+#include "n64/menufade.h"
 #include "n64/postracesave.h"
 #include "n64/raceinterface.h"
 #include "n64/resultsupdate.h"

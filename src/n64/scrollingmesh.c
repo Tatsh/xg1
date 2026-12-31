@@ -1,8 +1,8 @@
 #include "n64/scrollingmesh.h"
 
 #include "n64/animationtransform.h"
-#include "n64/drafts/postraceresults.h"
 #include "n64/graphicsmemory.h"
+#include "n64/postraceresults.h"
 
 #define SCROLLING_MESH_TEXTURE_WIDTH 32
 #define SCROLLING_MESH_TEXTURE_HEIGHT 32

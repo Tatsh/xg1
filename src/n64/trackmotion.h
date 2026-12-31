@@ -1,8 +1,8 @@
 #ifndef XG1_TRACKMOTION_H
 #define XG1_TRACKMOTION_H
 
+#include "n64/chaseformation.h"
 #include "n64/combateffect.h"
-#include "n64/drafts/chaseformation.h"
 
 typedef struct {
     f32 values[3];

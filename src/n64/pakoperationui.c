@@ -1,9 +1,9 @@
 #include "n64/pakoperationui.h"
 
-#include "n64/drafts/gamescheduler.h"
-#include "n64/drafts/menufade.h"
-#include "n64/drafts/pakfilemanager.h"
+#include "n64/gamescheduler.h"
+#include "n64/menufade.h"
 #include "n64/nestedpakdialog.h"
+#include "n64/pakfilemanager.h"
 #include "n64/resultsupdate.h"
 
 void UpdateControllerPakOperationUi(void *context) {

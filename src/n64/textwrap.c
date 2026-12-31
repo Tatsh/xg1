@@ -1,4 +1,4 @@
-#include "n64/drafts/styledtext.h"
+#include "n64/styledtext.h"
 
 static __inline__ s32 MeasurePreparedPrefix(PreparedFontGlyph *glyphs, s16 count) {
     s32 index;

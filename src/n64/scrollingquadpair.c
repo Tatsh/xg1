@@ -1,7 +1,7 @@
 #include "n64/scrollingquadpair.h"
 
-#include "n64/drafts/postraceresults.h"
 #include "n64/libultra/include/gu.h"
+#include "n64/postraceresults.h"
 #include "n64/raceviewport.h"
 
 #define SCROLLING_QUAD_RENDER_MODE                                                                 \

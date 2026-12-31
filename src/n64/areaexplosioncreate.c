@@ -3,10 +3,10 @@
 #include "common/libultra/include/memory.h"
 #include "common/random.h"
 #include "n64/areaexplosionupdate.h"
-#include "n64/drafts/weaponprojectile.h"
-#include "n64/drafts/weaponupdate.h"
 #include "n64/recoveryportal.h"
 #include "n64/sound.h"
+#include "n64/weaponprojectile.h"
+#include "n64/weaponupdate.h"
 
 s32 CreateAreaExplosionWithDebris(f32 position[3], f32 direction[4], s32 excludedMask, s32 kind) {
     AreaExplosion *slot = AllocateCombatEffectSlot(AREA_CREATE_POOL_KIND);

@@ -1,7 +1,7 @@
 #include "n64/turnindicator.h"
 
-#include "n64/drafts/racerai.h"
-#include "n64/drafts/weaponprojectile.h"
+#include "n64/racerai.h"
+#include "n64/weaponprojectile.h"
 
 void DrawTrackTurnDirectionIndicator(RaceViewportCameraCandidate *camera,
                                      RacerPhysicsStateCandidate *racer,
