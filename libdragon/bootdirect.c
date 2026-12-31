@@ -1,5 +1,5 @@
-#include "n64/bootunpack.h"
 #include "n64/libultra/include/io.h"
+#include "n64/runtime/bootunpack.h"
 
 enum { BOOT_SI_BUSY_MASK = 3, BOOT_PIF_CONTROL_OFFSET = 60, BOOT_PIF_GAME_STARTED = 8 };
 

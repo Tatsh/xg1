@@ -5,7 +5,7 @@ GCC 2.7.2 and IDO 5.3. The working hypothesis is GCC game objects linked with mi
 objects. Exact instruction matches support the selected compilers; original build files and
 precise vendor distributions remain unconfirmed. No recovered game routine currently requires IDO.
 
-[`DrawRacerWeaponEnergyText`](../src/n64/hudweaponenergy.c) matches all 256 bytes with SN GCC
+[`DrawRacerWeaponEnergyText`](../src/n64/hud/hudweaponenergy.c) matches all 256 bytes with SN GCC
 build `0001` and ASN64 2.72, including its eight-byte palette-scale literal at `0x8009cba0`. The
 default binutils 2.6 assembler inserts three floating-point transfer NOPs. Binutils 2.9.5 with
 `-mcpu=4300 -mips2 -g -32` also matches the instructions, but pads the literal section to 16
@@ -115,13 +115,13 @@ converter preserves relocations for normal linking; ASN64 produces PsyQ objects 
 ./.wiswa-ci/setup-sn64.sh
 ```
 
-[`CalculateWeaponAttachmentDisplacement`](../src/n64/weapondisplacement.c) matches all 540
+[`CalculateWeaponAttachmentDisplacement`](../src/n64/weapon/weapondisplacement.c) matches all 540
 original bytes with SN build `0001` and ASN64 2.56. Stock GCC 2.7.2 with `-mcpu=4000` produces
 identical linked bytes when assembled with ASN64. The match supports this assembler behaviour
 but does not identify a unique compiler vendor. Computing the three arc components before the
 transition fraction reproduces the original floating-point register allocation without hints.
 
-[`PackFloatMatrixToRspFixed`](../src/n64/matrixpack.c) also matches all 528 original bytes
+[`PackFloatMatrixToRspFixed`](../src/n64/graphics/matrixpack.c) also matches all 528 original bytes
 with the same SN compiler and assembler settings. Its four rows are explicit C operations,
 matching the original straight-line code. Each row converts four signed fixed-point components
 before storing the integer and fractional word planes. The scale at `0x8004bc74` is `65536.0f`.
@@ -133,7 +133,7 @@ The launcher now uses ASN64 2.72 with compiler build `0001`. Both exact helper m
 unchanged. ASN64 2.72 aligns a double literal after a float on an eight-byte boundary;
 ASN64 2.56 uses four-byte alignment. With the preview's wave expressions as C literals,
 ASN64 2.72 reproduces its complete mixed float and double pool in the 484-byte read-only section
-of the [vehicle selection unit](../src/n64/selectionpanel.c). The alignment comparison
+of the [vehicle selection unit](../src/n64/frontend/selectionpanel.c). The alignment comparison
 supports the assembler selection but does not establish the original vendor release.
 
 The vehicle selection model preview matches all 8,736 bytes at `0x800e3b48` with build `0001`,
@@ -170,13 +170,13 @@ Those complete instruction comparisons failed. Ordered call targets agreed, but 
 similarity do not establish a match. The renderer retains incomplete controller types and phase
 definitions.
 The renderer now matches all 32,436 bytes with build `0001`, ASN64, and `-ffast-math` in the
-[weapon controller unit](../src/n64/weaponupdate.c). The unit compiles the creation,
+[weapon controller unit](../src/n64/weapon/weaponupdate.c). The unit compiles the creation,
 update, and render routines together. The render routine's constants follow the update routine's
 constants, and only that order places its jump table on the original eight-byte boundary.
 Floating-point constants are literals, which the assembler emits in text order without merging
 duplicates. Controller fields and state identifiers remain unfinished.
 
-The [physics and control unit](../src/n64/racerphysics.c) matches all 15,888 bytes of
+The [physics and control unit](../src/n64/race/racerphysics.c) matches all 15,888 bytes of
 `UpdateRacerPhysicsAndControl` with build `0001`, ASN64, and `-ffast-math` for hardware
 square-root instructions. It compiles `InitializeRacerAheadAlongTrackPath` in the same unit, and
 its 684-byte read-only section matches at `0x8009bb98`. Contact kinds and incomplete structures

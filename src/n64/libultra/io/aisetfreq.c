@@ -1,6 +1,6 @@
 #include "initialize.h"
 #include "io.h"
-#include "n64/audioinit.h"
+#include "n64/audio/audioinit.h"
 
 s32 osAiSetFrequency(u32 frequency) {
     register u32 dacRate;

@@ -232,6 +232,31 @@ the order of the original link. Reconstructed C must be derived from disassembly
 and SDK sources compile without Nintendo 64 headers. Rendering, hardware access, and code bound to
 Nintendo 64 state layouts remain under `src/n64/` until portable interfaces are recovered.
 
+The Nintendo 64 game code under `src/n64/` is grouped by subsystem:
+
+| Directory    | Contents                                                             |
+| ------------ | -------------------------------------------------------------------- |
+| `audio`      | Sound effects, music, spatial sound, and the audio task              |
+| `effect`     | Combat effects, explosions, particles, flashes, and shadows          |
+| `frontend`   | Menus, option screens, track and vehicle selection, and text entry   |
+| `graphics`   | Frame buffers, matrices, lighting, sprites, and viewport overlays    |
+| `hud`        | The race heads-up display                                            |
+| `input`      | Controllers and rumble                                               |
+| `monitor`    | The cartridge development monitor and its host transfers             |
+| `pak`        | Controller Pak dialogs, file manager, and transfers                  |
+| `pickup`     | Score and track pickups                                              |
+| `race`       | Race setup, racers, physics, AI, and cameras                         |
+| `resource`   | ROM access, the LZSS and LZHUF decoders, resources, and localization |
+| `results`    | Race results, notifications, and presentations                       |
+| `runtime`    | Boot, threads, scheduling, memory, and interrupts                    |
+| `save`       | Game saves, driver profiles, and records                             |
+| `scene`      | Scene objects, animation, lens flares, and play lists                |
+| `text`       | Fonts and text layout                                                |
+| `tournament` | Tournament brackets and rosters                                      |
+| `track`      | Track paths, collision, portals, and fields                          |
+| `transition` | Screen transitions and wipes                                         |
+| `weapon`     | Weapons, mounts, and projectiles                                     |
+
 Each directory with C sources lists its files in its own `CMakeLists.txt` and builds a static
 library. Parent directories add their children. The `xg1` target builds all directory archives.
 In the cross builds, IDO sources compile into external objects archived with their directory's

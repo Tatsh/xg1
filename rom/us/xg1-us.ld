@@ -13,135 +13,135 @@ ENTRY(ramMain)
 SECTIONS
 {
     .boot 0x8004b400 : {
-        ASSERT(ABSOLUTE(.) == 0x8004b400, "src/n64/rammain.s");
-        *libxg1_n64.a:rammain.s.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004b464, "src/n64/bootcache.s");
-        *libxg1_n64.a:bootcache.s.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004b400, "src/n64/runtime/rammain.s");
+        *libxg1_n64_runtime.a:rammain.s.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004b464, "src/n64/runtime/bootcache.s");
+        *libxg1_n64_runtime.a:bootcache.s.obj(.text)
         KEEP(*image.o(.image.8004b48c))
-        ASSERT(ABSOLUTE(.) == 0x8004b498, "src/n64/bootunpack.c");
-        *libxg1_n64.a:bootunpack.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004b498, "src/n64/runtime/bootunpack.c");
+        *libxg1_n64_runtime.a:bootunpack.c.obj(.text)
         KEEP(*image.o(.image.8004b644))
-        ASSERT(ABSOLUTE(.) == 0x8004b6e8, "src/n64/racermodeldata.c");
-        *libxg1_n64.a:racermodeldata.c.obj(.data)
+        ASSERT(ABSOLUTE(.) == 0x8004b6e8, "src/n64/race/racermodeldata.c");
+        *libxg1_n64_race.a:racermodeldata.c.obj(.data)
         KEEP(*image.o(.image.8004b808))
     }
     ASSERT(ADDR(.boot) + SIZEOF(.boot) == 0x8004b8a0, ".boot size differs")
 
     .main 0x8004b8a0 : {
-        ASSERT(ABSOLUTE(.) == 0x8004b8a0, "src/n64/startgame.s");
-        *libxg1_n64.a:startgame.s.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004b8a0, "src/n64/runtime/startgame.s");
+        *libxg1_n64_runtime.a:startgame.s.obj(.text)
         KEEP(*image.o(.image.8004b97c))
-        ASSERT(ABSOLUTE(.) == 0x8004b980, "src/n64/mainthread.c");
-        *libxg1_n64.a:mainthread.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004b980, "src/n64/runtime/mainthread.c");
+        *libxg1_n64_runtime.a:mainthread.c.obj(.rdata)
         KEEP(*image.o(.image.8004b994))
-        ASSERT(ABSOLUTE(.) == 0x8004b9a0, "src/n64/splitscreen.c");
-        *libxg1_n64.a:splitscreen.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004b9a0, "src/n64/graphics/splitscreen.c");
+        *libxg1_n64_graphics.a:splitscreen.c.obj(.rdata)
         KEEP(*image.o(.image.8004ba4c))
-        ASSERT(ABSOLUTE(.) == 0x8004ba78, "src/n64/racerreset.c");
-        *libxg1_n64.a:racerreset.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004ba78, "src/n64/race/racerreset.c");
+        *libxg1_n64_race.a:racerreset.c.obj(.rdata)
         KEEP(*image.o(.image.8004ba94))
-        ASSERT(ABSOLUTE(.) == 0x8004ba98, "src/n64/levelresources.c");
-        *libxg1_n64.a:levelresources.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004ba98, "src/n64/resource/levelresources.c");
+        *libxg1_n64_resource.a:levelresources.c.obj(.rdata)
         KEEP(*image.o(.image.8004bad4))
-        ASSERT(ABSOLUTE(.) == 0x8004bad8, "src/n64/topbottomwipe.c");
-        *libxg1_n64.a:topbottomwipe.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004bad8, "src/n64/transition/topbottomwipe.c");
+        *libxg1_n64_transition.a:topbottomwipe.c.obj(.rdata)
         KEEP(*image.o(.image.8004bae4))
-        ASSERT(ABSOLUTE(.) == 0x8004baf0, "src/n64/raceinit.c");
-        *libxg1_n64.a:raceinit.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004baf0, "src/n64/race/raceinit.c");
+        *libxg1_n64_race.a:raceinit.c.obj(.rdata)
         KEEP(*image.o(.image.8004bb04))
-        ASSERT(ABSOLUTE(.) == 0x8004bb08, "src/n64/raceworker.c");
-        *libxg1_n64.a:raceworker.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8004bb98, "src/n64/gamescheduler.c");
-        *libxg1_n64.a:gamescheduler.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004bb08, "src/n64/runtime/raceworker.c");
+        *libxg1_n64_runtime.a:raceworker.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004bb98, "src/n64/runtime/gamescheduler.c");
+        *libxg1_n64_runtime.a:gamescheduler.c.obj(.rdata)
         KEEP(*image.o(.image.8004bc10))
         ASSERT(ABSOLUTE(.) == 0x8004bc18, "src/common/matrixrotate.c");
         *libxg1_common.a:matrixrotate.c.obj(.rdata)
         KEEP(*image.o(.image.8004bc5c))
-        ASSERT(ABSOLUTE(.) == 0x8004bc68, "src/n64/project_point_guarded.c");
-        *libxg1_n64.a:project_point_guarded.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004bc68, "src/n64/graphics/project_point_guarded.c");
+        *libxg1_n64_graphics.a:project_point_guarded.c.obj(.rdata)
         KEEP(*image.o(.image.8004bc74))
-        ASSERT(ABSOLUTE(.) == 0x8004bcf0, "src/n64/musicplayback.c");
-        *libxg1_n64.a:musicplayback.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004bcf0, "src/n64/audio/musicplayback.c");
+        *libxg1_n64_audio.a:musicplayback.c.obj(.rdata)
         KEEP(*image.o(.image.8004bd1c))
-        ASSERT(ABSOLUTE(.) == 0x8004bd20, "src/n64/soundeffectcallbackqueue.c");
-        *libxg1_n64.a:soundeffectcallbackqueue.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004bd20, "src/n64/audio/soundeffectcallbackqueue.c");
+        *libxg1_n64_audio.a:soundeffectcallbackqueue.c.obj(.rdata)
         KEEP(*image.o(.image.8004bd24))
-        ASSERT(ABSOLUTE(.) == 0x8004bd28, "src/n64/soundeffectupdate.c");
-        *libxg1_n64.a:soundeffectupdate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004bd28, "src/n64/audio/soundeffectupdate.c");
+        *libxg1_n64_audio.a:soundeffectupdate.c.obj(.rdata)
         KEEP(*image.o(.image.8004bd6c))
-        ASSERT(ABSOLUTE(.) == 0x8004bdc4, "src/n64/spatialsoundplay.c");
-        *libxg1_n64.a:spatialsoundplay.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8004bdc8, "src/n64/racerspatialsoundplay.c");
-        *libxg1_n64.a:racerspatialsoundplay.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8004bdcc, "src/n64/spatialsoundlifecycle.c");
-        *libxg1_n64.a:spatialsoundlifecycle.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004bdc4, "src/n64/audio/spatialsoundplay.c");
+        *libxg1_n64_audio.a:spatialsoundplay.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004bdc8, "src/n64/audio/racerspatialsoundplay.c");
+        *libxg1_n64_audio.a:racerspatialsoundplay.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004bdcc, "src/n64/audio/spatialsoundlifecycle.c");
+        *libxg1_n64_audio.a:spatialsoundlifecycle.c.obj(.rdata)
         KEEP(*image.o(.image.8004bdd4))
-        ASSERT(ABSOLUTE(.) == 0x8004bde8, "src/n64/enginecallback.c");
-        *libxg1_n64.a:enginecallback.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004bde8, "src/n64/audio/enginecallback.c");
+        *libxg1_n64_audio.a:enginecallback.c.obj(.rdata)
         KEEP(*image.o(.image.8004be14))
-        ASSERT(ABSOLUTE(.) == 0x8004be78, "src/n64/continuoussound.c");
-        *libxg1_n64.a:continuoussound.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8004be80, "src/n64/menusceneinit.c");
-        *libxg1_n64.a:menusceneinit.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004be78, "src/n64/audio/continuoussound.c");
+        *libxg1_n64_audio.a:continuoussound.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004be80, "src/n64/frontend/menusceneinit.c");
+        *libxg1_n64_frontend.a:menusceneinit.c.obj(.rdata)
         KEEP(*image.o(.image.8004be9c))
-        ASSERT(ABSOLUTE(.) == 0x8004bea0, "src/n64/menuworker.c");
-        *libxg1_n64.a:menuworker.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004bea0, "src/n64/frontend/menuworker.c");
+        *libxg1_n64_frontend.a:menuworker.c.obj(.rdata)
         KEEP(*image.o(.image.8004bf04))
-        ASSERT(ABSOLUTE(.) == 0x8004bf90, "src/n64/fadeoverlay.c");
-        *libxg1_n64.a:fadeoverlay.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8004bfe8, "src/n64/hingedstripwipe.c");
-        *libxg1_n64.a:hingedstripwipe.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004bf90, "src/n64/transition/fadeoverlay.c");
+        *libxg1_n64_transition.a:fadeoverlay.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004bfe8, "src/n64/transition/hingedstripwipe.c");
+        *libxg1_n64_transition.a:hingedstripwipe.c.obj(.rdata)
         KEEP(*image.o(.image.8004c010))
-        ASSERT(ABSOLUTE(.) == 0x8004c060, "src/n64/frontendstartupupdate.c");
-        *libxg1_n64.a:frontendstartupupdate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004c060, "src/n64/frontend/frontendstartupupdate.c");
+        *libxg1_n64_frontend.a:frontendstartupupdate.c.obj(.rdata)
         KEEP(*image.o(.image.8004c078))
         ASSERT(ABSOLUTE(.) == 0x8004c088, "src/common/widedecimal.c");
         *libxg1_common.a:widedecimal.c.obj(.rdata)
         KEEP(*image.o(.image.8004c094))
-        ASSERT(ABSOLUTE(.) == 0x8004c098, "src/n64/styledtext.c");
-        *libxg1_n64.a:styledtext.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004c098, "src/n64/text/styledtext.c");
+        *libxg1_n64_text.a:styledtext.c.obj(.rdata)
         KEEP(*image.o(.image.8004c25c))
-        ASSERT(ABSOLUTE(.) == 0x8004c298, "src/n64/raceconfiguration.c");
-        *libxg1_n64.a:raceconfiguration.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004c298, "src/n64/race/raceconfiguration.c");
+        *libxg1_n64_race.a:raceconfiguration.c.obj(.rdata)
         KEEP(*image.o(.image.8004c2d4))
-        ASSERT(ABSOLUTE(.) == 0x8004c2d8, "src/n64/racestage.c");
-        *libxg1_n64.a:racestage.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8004c300, "src/n64/raceprogressionremaining.c");
-        *libxg1_n64.a:raceprogressionremaining.c.obj(.rodata)
-        ASSERT(ABSOLUTE(.) == 0x8004c328, "src/n64/raceentrantroster.c");
-        *libxg1_n64.a:raceentrantroster.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004c2d8, "src/n64/race/racestage.c");
+        *libxg1_n64_race.a:racestage.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004c300, "src/n64/race/raceprogressionremaining.c");
+        *libxg1_n64_race.a:raceprogressionremaining.c.obj(.rodata)
+        ASSERT(ABSOLUTE(.) == 0x8004c328, "src/n64/race/raceentrantroster.c");
+        *libxg1_n64_race.a:raceentrantroster.c.obj(.rdata)
         KEEP(*image.o(.image.8004c34c))
-        ASSERT(ABSOLUTE(.) == 0x8004c354, "src/n64/artworkwidget.c");
-        *libxg1_n64.a:artworkwidget.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8004c370, "src/n64/screenshot.c");
-        *libxg1_n64.a:screenshot.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004c354, "src/n64/frontend/artworkwidget.c");
+        *libxg1_n64_frontend.a:artworkwidget.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004c370, "src/n64/graphics/screenshot.c");
+        *libxg1_n64_graphics.a:screenshot.c.obj(.rdata)
         KEEP(*image.o(.image.8004c390))
-        ASSERT(ABSOLUTE(.) == 0x8004c3b0, "src/n64/racerlabels.c");
-        *libxg1_n64.a:racerlabels.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8004c3e0, "src/n64/raceviewport.c");
-        *libxg1_n64.a:raceviewport.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004c3b0, "src/n64/hud/racerlabels.c");
+        *libxg1_n64_hud.a:racerlabels.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004c3e0, "src/n64/graphics/raceviewport.c");
+        *libxg1_n64_graphics.a:raceviewport.c.obj(.rdata)
         KEEP(*image.o(.image.8004c47c))
-        ASSERT(ABSOLUTE(.) == 0x8004c480, "src/n64/racehud.c");
-        *libxg1_n64.a:racehud.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004c480, "src/n64/hud/racehud.c");
+        *libxg1_n64_hud.a:racehud.c.obj(.rdata)
         KEEP(*image.o(.image.8004c49c))
-        ASSERT(ABSOLUTE(.) == 0x8004c4a8, "src/n64/menuentryinput.c");
-        *libxg1_n64.a:menuentryinput.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004c4a8, "src/n64/frontend/menuentryinput.c");
+        *libxg1_n64_frontend.a:menuentryinput.c.obj(.rdata)
         KEEP(*image.o(.image.8004c4ac))
-        ASSERT(ABSOLUTE(.) == 0x8004c4b8, "src/n64/controllerpakfont.c");
-        *libxg1_n64.a:controllerpakfont.c.obj(.rodata)
-        ASSERT(ABSOLUTE(.) == 0x8004c6c8, "src/n64/pakdispatcher.c");
-        *libxg1_n64.a:pakdispatcher.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004c4b8, "src/n64/pak/controllerpakfont.c");
+        *libxg1_n64_pak.a:controllerpakfont.c.obj(.rodata)
+        ASSERT(ABSOLUTE(.) == 0x8004c6c8, "src/n64/pak/pakdispatcher.c");
+        *libxg1_n64_pak.a:pakdispatcher.c.obj(.rdata)
         KEEP(*image.o(.image.8004c6e4))
-        ASSERT(ABSOLUTE(.) == 0x8004c6e8, "src/n64/pakport.c");
-        *libxg1_n64.a:pakport.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8004c718, "src/n64/pakerror.c");
-        *libxg1_n64.a:pakerror.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004c6e8, "src/n64/pak/pakport.c");
+        *libxg1_n64_pak.a:pakport.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004c718, "src/n64/pak/pakerror.c");
+        *libxg1_n64_pak.a:pakerror.c.obj(.rdata)
         KEEP(*image.o(.image.8004c73c))
-        ASSERT(ABSOLUTE(.) == 0x8004c788, "src/n64/pakfilerow.c");
-        *libxg1_n64.a:pakfilerow.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004c788, "src/n64/pak/pakfilerow.c");
+        *libxg1_n64_pak.a:pakfilerow.c.obj(.rdata)
         KEEP(*image.o(.image.8004c7ac))
-        ASSERT(ABSOLUTE(.) == 0x8004c7b0, "src/n64/monitorcommands.c");
-        *libxg1_n64.a:monitorcommands.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8004c7b0, "src/n64/monitor/monitorcommands.c");
+        *libxg1_n64_monitor.a:monitorcommands.c.obj(.rdata)
         ASSERT(ABSOLUTE(.) == 0x8004c7d8, "src/common/libultra/gu/alignf.c");
         *libxg1_common_libultra_gu.a:common_libultra_gu_alignf.c.o(.rodata)
         KEEP(*image.o(.image.8004c7e0))
@@ -188,88 +188,88 @@ SECTIONS
         ASSERT(ABSOLUTE(.) == 0x8004cfc8, "src/n64/libultra/libc/xprintf.c");
         *libxg1_n64_libultra_libc.a:n64_libultra_libc_xprintf.c.o(.rodata)
         KEEP(*image.o(.image.8004d0c0))
-        ASSERT(ABSOLUTE(.) == 0x8004d128, "src/n64/romdma.c");
-        *libxg1_n64.a:romdma.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004d1a8, "src/n64/romdmaunaligned.c");
-        *libxg1_n64.a:romdmaunaligned.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004d314, "src/n64/heapcheckpoint.c");
-        *libxg1_n64.a:heapcheckpoint.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004d344, "src/n64/workheapreset.c");
-        *libxg1_n64.a:workheapreset.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004d36c, "src/n64/memory.c");
-        *libxg1_n64.a:memory.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004d3c4, "src/n64/romblockheap.c");
-        *libxg1_n64.a:romblockheap.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004d484, "src/n64/lzssresourceload.c");
-        *libxg1_n64.a:lzssresourceload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004d5cc, "src/n64/lzhufresourceload.c");
-        *libxg1_n64.a:lzhufresourceload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004d714, "src/n64/lzhufresourcebuffer.c");
-        *libxg1_n64.a:lzhufresourcebuffer.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004d7a4, "src/n64/assetpointerrelocate.c");
-        *libxg1_n64.a:assetpointerrelocate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004d8f4, "src/n64/relocatedlzssasset.c");
-        *libxg1_n64.a:relocatedlzssasset.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004da70, "src/n64/uncompressedasset.c");
-        *libxg1_n64.a:uncompressedasset.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004dc8c, "src/n64/bootstrap.c");
-        *libxg1_n64.a:bootstrap.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004ddfc, "src/n64/serialevent.c");
-        *libxg1_n64.a:serialevent.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004de78, "src/n64/mainthread.c");
-        *libxg1_n64.a:mainthread.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004d128, "src/n64/resource/romdma.c");
+        *libxg1_n64_resource.a:romdma.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004d1a8, "src/n64/resource/romdmaunaligned.c");
+        *libxg1_n64_resource.a:romdmaunaligned.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004d314, "src/n64/runtime/heapcheckpoint.c");
+        *libxg1_n64_runtime.a:heapcheckpoint.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004d344, "src/n64/runtime/workheapreset.c");
+        *libxg1_n64_runtime.a:workheapreset.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004d36c, "src/n64/runtime/memory.c");
+        *libxg1_n64_runtime.a:memory.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004d3c4, "src/n64/resource/romblockheap.c");
+        *libxg1_n64_resource.a:romblockheap.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004d484, "src/n64/resource/lzssresourceload.c");
+        *libxg1_n64_resource.a:lzssresourceload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004d5cc, "src/n64/resource/lzhufresourceload.c");
+        *libxg1_n64_resource.a:lzhufresourceload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004d714, "src/n64/resource/lzhufresourcebuffer.c");
+        *libxg1_n64_resource.a:lzhufresourcebuffer.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004d7a4, "src/n64/resource/assetpointerrelocate.c");
+        *libxg1_n64_resource.a:assetpointerrelocate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004d8f4, "src/n64/resource/relocatedlzssasset.c");
+        *libxg1_n64_resource.a:relocatedlzssasset.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004da70, "src/n64/resource/uncompressedasset.c");
+        *libxg1_n64_resource.a:uncompressedasset.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004dc8c, "src/n64/runtime/bootstrap.c");
+        *libxg1_n64_runtime.a:bootstrap.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004ddfc, "src/n64/runtime/serialevent.c");
+        *libxg1_n64_runtime.a:serialevent.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004de78, "src/n64/runtime/mainthread.c");
+        *libxg1_n64_runtime.a:mainthread.c.obj(.text)
         KEEP(*image.o(.image.8004e1ec))
-        ASSERT(ABSOLUTE(.) == 0x8004e1f0, "src/n64/indexedobjectcache.c");
-        *libxg1_n64.a:indexedobjectcache.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004e21c, "src/n64/runtimeinithook.c");
-        *libxg1_n64.a:runtimeinithook.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004e224, "src/n64/controller.c");
-        *libxg1_n64.a:controller.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004e2d8, "src/n64/pairedlightinit.c");
-        *libxg1_n64.a:pairedlightinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004e1f0, "src/n64/runtime/indexedobjectcache.c");
+        *libxg1_n64_runtime.a:indexedobjectcache.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004e21c, "src/n64/runtime/runtimeinithook.c");
+        *libxg1_n64_runtime.a:runtimeinithook.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004e224, "src/n64/input/controller.c");
+        *libxg1_n64_input.a:controller.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004e2d8, "src/n64/graphics/pairedlightinit.c");
+        *libxg1_n64_graphics.a:pairedlightinit.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x8004e320, "src/common/gravityinit.c");
         *libxg1_common.a:gravityinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004e340, "src/n64/racermodel.c");
-        *libxg1_n64.a:racermodel.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004e420, "src/n64/lighting.c");
-        *libxg1_n64.a:lighting.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004e47c, "src/n64/splitscreen.c");
-        *libxg1_n64.a:splitscreen.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004eabc, "src/n64/scenematrixbuffer.c");
-        *libxg1_n64.a:scenematrixbuffer.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004eaec, "src/n64/closestpathnode.c");
-        *libxg1_n64.a:closestpathnode.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004ebf4, "src/n64/trackpathprobeinit.c");
-        *libxg1_n64.a:trackpathprobeinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004eca0, "src/n64/racercamerainit.c");
-        *libxg1_n64.a:racercamerainit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004ee30, "src/n64/collisioncontact.c");
-        *libxg1_n64.a:collisioncontact.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004ee58, "src/n64/racerreset.c");
-        *libxg1_n64.a:racerreset.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004f498, "src/n64/levelrelocate.c");
-        *libxg1_n64.a:levelrelocate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004f830, "src/n64/packedgeometry.c");
-        *libxg1_n64.a:packedgeometry.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004f8a8, "src/n64/textureutil.c");
-        *libxg1_n64.a:textureutil.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8004f954, "src/n64/levelresources.c");
-        *libxg1_n64.a:levelresources.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004e340, "src/n64/race/racermodel.c");
+        *libxg1_n64_race.a:racermodel.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004e420, "src/n64/graphics/lighting.c");
+        *libxg1_n64_graphics.a:lighting.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004e47c, "src/n64/graphics/splitscreen.c");
+        *libxg1_n64_graphics.a:splitscreen.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004eabc, "src/n64/graphics/scenematrixbuffer.c");
+        *libxg1_n64_graphics.a:scenematrixbuffer.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004eaec, "src/n64/track/closestpathnode.c");
+        *libxg1_n64_track.a:closestpathnode.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004ebf4, "src/n64/track/trackpathprobeinit.c");
+        *libxg1_n64_track.a:trackpathprobeinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004eca0, "src/n64/race/racercamerainit.c");
+        *libxg1_n64_race.a:racercamerainit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004ee30, "src/n64/track/collisioncontact.c");
+        *libxg1_n64_track.a:collisioncontact.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004ee58, "src/n64/race/racerreset.c");
+        *libxg1_n64_race.a:racerreset.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004f498, "src/n64/resource/levelrelocate.c");
+        *libxg1_n64_resource.a:levelrelocate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004f830, "src/n64/graphics/packedgeometry.c");
+        *libxg1_n64_graphics.a:packedgeometry.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004f8a8, "src/n64/graphics/textureutil.c");
+        *libxg1_n64_graphics.a:textureutil.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8004f954, "src/n64/resource/levelresources.c");
+        *libxg1_n64_resource.a:levelresources.c.obj(.text)
         KEEP(*image.o(.image.800519a4))
-        ASSERT(ABSOLUTE(.) == 0x800519a8, "src/n64/graphicsmemory.c");
-        *libxg1_n64.a:graphicsmemory.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800519d4, "src/n64/framebuffer.c");
-        *libxg1_n64.a:framebuffer.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80051aa4, "src/n64/topbottomwipe.c");
-        *libxg1_n64.a:topbottomwipe.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80051c28, "src/n64/raceinit.c");
-        *libxg1_n64.a:raceinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800524e8, "src/n64/raceworker.c");
-        *libxg1_n64.a:raceworker.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800538dc, "src/n64/racethreadstart.c");
-        *libxg1_n64.a:racethreadstart.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80053978, "src/n64/gamescheduler.c");
-        *libxg1_n64.a:gamescheduler.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800519a8, "src/n64/runtime/graphicsmemory.c");
+        *libxg1_n64_runtime.a:graphicsmemory.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800519d4, "src/n64/graphics/framebuffer.c");
+        *libxg1_n64_graphics.a:framebuffer.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80051aa4, "src/n64/transition/topbottomwipe.c");
+        *libxg1_n64_transition.a:topbottomwipe.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80051c28, "src/n64/race/raceinit.c");
+        *libxg1_n64_race.a:raceinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800524e8, "src/n64/runtime/raceworker.c");
+        *libxg1_n64_runtime.a:raceworker.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800538dc, "src/n64/runtime/racethreadstart.c");
+        *libxg1_n64_runtime.a:racethreadstart.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80053978, "src/n64/runtime/gamescheduler.c");
+        *libxg1_n64_runtime.a:gamescheduler.c.obj(.text)
         KEEP(*image.o(.image.80054664))
         ASSERT(ABSOLUTE(.) == 0x80054668, "src/common/vectornormalizeunchecked.c");
         *libxg1_common.a:vectornormalizeunchecked.c.obj(.text)
@@ -277,18 +277,18 @@ SECTIONS
         *libxg1_common.a:vectornormalize.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x8005472c, "src/common/matrixrotate.c");
         *libxg1_common.a:matrixrotate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80054b18, "src/n64/matrixtranslate.c");
-        *libxg1_n64.a:matrixtranslate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80054c54, "src/n64/matrixmultiply.c");
-        *libxg1_n64.a:matrixmultiply.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80054b18, "src/n64/graphics/matrixtranslate.c");
+        *libxg1_n64_graphics.a:matrixtranslate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80054c54, "src/n64/graphics/matrixmultiply.c");
+        *libxg1_n64_graphics.a:matrixmultiply.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x800554b8, "src/common/affinepoint.c");
         *libxg1_common.a:affinepoint.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80055564, "src/n64/project_point_guarded.c");
-        *libxg1_n64.a:project_point_guarded.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80055644, "src/n64/matrixpack.c");
-        *libxg1_n64.a:matrixpack.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80055854, "src/n64/matrix.c");
-        *libxg1_n64.a:matrix.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80055564, "src/n64/graphics/project_point_guarded.c");
+        *libxg1_n64_graphics.a:project_point_guarded.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80055644, "src/n64/graphics/matrixpack.c");
+        *libxg1_n64_graphics.a:matrixpack.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80055854, "src/n64/graphics/matrix.c");
+        *libxg1_n64_graphics.a:matrix.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x8005587c, "src/common/trianglecross.c");
         *libxg1_common.a:trianglecross.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x8005593c, "src/common/vectorcrossfallback.c");
@@ -297,139 +297,139 @@ SECTIONS
         *libxg1_common.a:vector.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x80055a18, "src/common/trianglenormal.c");
         *libxg1_common.a:trianglenormal.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80055be8, "src/n64/fixedorientation.c");
-        *libxg1_n64.a:fixedorientation.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80055be8, "src/n64/track/fixedorientation.c");
+        *libxg1_n64_track.a:fixedorientation.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x800560bc, "src/common/orientationmatrix.c");
         *libxg1_common.a:orientationmatrix.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x8005649c, "src/common/viewrotation.c");
         *libxg1_common.a:viewrotation.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80056704, "src/n64/positiontargetframe.c");
-        *libxg1_n64.a:positiontargetframe.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80056704, "src/n64/track/positiontargetframe.c");
+        *libxg1_n64_track.a:positiontargetframe.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x80056a9c, "src/common/boundedrandom.c");
         *libxg1_common.a:boundedrandom.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x80056b40, "src/common/interpolateinteger.c");
         *libxg1_common.a:interpolateinteger.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x80056b64, "src/common/interpolate.c");
         *libxg1_common.a:interpolate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80056ba0, "src/n64/lzssstreambyte.c");
-        *libxg1_n64.a:lzssstreambyte.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80056d1c, "src/n64/resourcestream.c");
-        *libxg1_n64.a:resourcestream.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80056d74, "src/n64/romdmabuffered.c");
-        *libxg1_n64.a:romdmabuffered.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80056fac, "src/n64/lzssdecode.c");
-        *libxg1_n64.a:lzssdecode.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80056ba0, "src/n64/resource/lzssstreambyte.c");
+        *libxg1_n64_resource.a:lzssstreambyte.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80056d1c, "src/n64/resource/resourcestream.c");
+        *libxg1_n64_resource.a:resourcestream.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80056d74, "src/n64/resource/romdmabuffered.c");
+        *libxg1_n64_resource.a:romdmabuffered.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80056fac, "src/n64/resource/lzssdecode.c");
+        *libxg1_n64_resource.a:lzssdecode.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x80057324, "src/common/lzhuftreeinit.c");
         *libxg1_common.a:lzhuftreeinit.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x80057428, "src/common/lzhufrebuild.c");
         *libxg1_common.a:lzhufrebuild.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80057698, "src/n64/lzhufdecode.c");
-        *libxg1_n64.a:lzhufdecode.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80057de0, "src/n64/lzhufinit.c");
-        *libxg1_n64.a:lzhufinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80057f48, "src/n64/lzhufbyte.c");
-        *libxg1_n64.a:lzhufbyte.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80058574, "src/n64/lzhuf.c");
-        *libxg1_n64.a:lzhuf.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80058594, "src/n64/lzss.c");
-        *libxg1_n64.a:lzss.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800585b8, "src/n64/audiodmacache.c");
-        *libxg1_n64.a:audiodmacache.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80058738, "src/n64/audiodmacacheinit.c");
-        *libxg1_n64.a:audiodmacacheinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800587e8, "src/n64/audiodmarecycle.c");
-        *libxg1_n64.a:audiodmarecycle.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80058890, "src/n64/audioinit.c");
-        *libxg1_n64.a:audioinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80058d7c, "src/n64/audiosubmit.c");
-        *libxg1_n64.a:audiosubmit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80058f58, "src/n64/audioframetask.c");
-        *libxg1_n64.a:audioframetask.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80059170, "src/n64/sound.c");
-        *libxg1_n64.a:sound.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80059218, "src/n64/musicfadedurations.c");
-        *libxg1_n64.a:musicfadedurations.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800592e8, "src/n64/musicplayback.c");
-        *libxg1_n64.a:musicplayback.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80059584, "src/n64/soundeffectqueue.c");
-        *libxg1_n64.a:soundeffectqueue.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005963c, "src/n64/soundeffectcallbackqueue.c");
-        *libxg1_n64.a:soundeffectcallbackqueue.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800596f4, "src/n64/soundslots.c");
-        *libxg1_n64.a:soundslots.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80059868, "src/n64/soundeffectvolume.c");
-        *libxg1_n64.a:soundeffectvolume.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80059898, "src/n64/soundeffectupdate.c");
-        *libxg1_n64.a:soundeffectupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005a038, "src/n64/spatialsound.c");
-        *libxg1_n64.a:spatialsound.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005a4e8, "src/n64/spatialsoundrequest.c");
-        *libxg1_n64.a:spatialsoundrequest.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005a52c, "src/n64/spatialsoundplay.c");
-        *libxg1_n64.a:spatialsoundplay.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005a5c0, "src/n64/racerspatialparameters.c");
-        *libxg1_n64.a:racerspatialparameters.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005a63c, "src/n64/racerspatialsound.c");
-        *libxg1_n64.a:racerspatialsound.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005a6a0, "src/n64/racerspatialsoundplay.c");
-        *libxg1_n64.a:racerspatialsoundplay.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005a764, "src/n64/spatialsoundlifecycle.c");
-        *libxg1_n64.a:spatialsoundlifecycle.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005a8e8, "src/n64/weapontrackedsound.c");
-        *libxg1_n64.a:weapontrackedsound.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005a95c, "src/n64/weaponaudiblesound.c");
-        *libxg1_n64.a:weaponaudiblesound.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005a9d8, "src/n64/combatobjectsound.c");
-        *libxg1_n64.a:combatobjectsound.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005aa34, "src/n64/guidedprojectilesound.c");
-        *libxg1_n64.a:guidedprojectilesound.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005aa7c, "src/n64/decayingsound.c");
-        *libxg1_n64.a:decayingsound.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005ab24, "src/n64/audiolistenerrange.c");
-        *libxg1_n64.a:audiolistenerrange.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005abe4, "src/n64/objectproxsound.c");
-        *libxg1_n64.a:objectproxsound.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005ac6c, "src/n64/objectenginesound.c");
-        *libxg1_n64.a:objectenginesound.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005acf8, "src/n64/enginecallback.c");
-        *libxg1_n64.a:enginecallback.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005aff8, "src/n64/windcallback.c");
-        *libxg1_n64.a:windcallback.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005b30c, "src/n64/continuoussoundinit.c");
-        *libxg1_n64.a:continuoussoundinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005b3ac, "src/n64/continuoussound.c");
-        *libxg1_n64.a:continuoussound.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005b7d8, "src/n64/audiosnapshot.c");
-        *libxg1_n64.a:audiosnapshot.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80057698, "src/n64/resource/lzhufdecode.c");
+        *libxg1_n64_resource.a:lzhufdecode.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80057de0, "src/n64/resource/lzhufinit.c");
+        *libxg1_n64_resource.a:lzhufinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80057f48, "src/n64/resource/lzhufbyte.c");
+        *libxg1_n64_resource.a:lzhufbyte.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80058574, "src/n64/resource/lzhuf.c");
+        *libxg1_n64_resource.a:lzhuf.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80058594, "src/n64/resource/lzss.c");
+        *libxg1_n64_resource.a:lzss.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800585b8, "src/n64/audio/audiodmacache.c");
+        *libxg1_n64_audio.a:audiodmacache.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80058738, "src/n64/audio/audiodmacacheinit.c");
+        *libxg1_n64_audio.a:audiodmacacheinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800587e8, "src/n64/audio/audiodmarecycle.c");
+        *libxg1_n64_audio.a:audiodmarecycle.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80058890, "src/n64/audio/audioinit.c");
+        *libxg1_n64_audio.a:audioinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80058d7c, "src/n64/audio/audiosubmit.c");
+        *libxg1_n64_audio.a:audiosubmit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80058f58, "src/n64/audio/audioframetask.c");
+        *libxg1_n64_audio.a:audioframetask.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80059170, "src/n64/audio/sound.c");
+        *libxg1_n64_audio.a:sound.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80059218, "src/n64/audio/musicfadedurations.c");
+        *libxg1_n64_audio.a:musicfadedurations.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800592e8, "src/n64/audio/musicplayback.c");
+        *libxg1_n64_audio.a:musicplayback.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80059584, "src/n64/audio/soundeffectqueue.c");
+        *libxg1_n64_audio.a:soundeffectqueue.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005963c, "src/n64/audio/soundeffectcallbackqueue.c");
+        *libxg1_n64_audio.a:soundeffectcallbackqueue.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800596f4, "src/n64/audio/soundslots.c");
+        *libxg1_n64_audio.a:soundslots.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80059868, "src/n64/audio/soundeffectvolume.c");
+        *libxg1_n64_audio.a:soundeffectvolume.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80059898, "src/n64/audio/soundeffectupdate.c");
+        *libxg1_n64_audio.a:soundeffectupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005a038, "src/n64/audio/spatialsound.c");
+        *libxg1_n64_audio.a:spatialsound.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005a4e8, "src/n64/audio/spatialsoundrequest.c");
+        *libxg1_n64_audio.a:spatialsoundrequest.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005a52c, "src/n64/audio/spatialsoundplay.c");
+        *libxg1_n64_audio.a:spatialsoundplay.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005a5c0, "src/n64/audio/racerspatialparameters.c");
+        *libxg1_n64_audio.a:racerspatialparameters.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005a63c, "src/n64/audio/racerspatialsound.c");
+        *libxg1_n64_audio.a:racerspatialsound.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005a6a0, "src/n64/audio/racerspatialsoundplay.c");
+        *libxg1_n64_audio.a:racerspatialsoundplay.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005a764, "src/n64/audio/spatialsoundlifecycle.c");
+        *libxg1_n64_audio.a:spatialsoundlifecycle.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005a8e8, "src/n64/audio/weapontrackedsound.c");
+        *libxg1_n64_audio.a:weapontrackedsound.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005a95c, "src/n64/audio/weaponaudiblesound.c");
+        *libxg1_n64_audio.a:weaponaudiblesound.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005a9d8, "src/n64/audio/combatobjectsound.c");
+        *libxg1_n64_audio.a:combatobjectsound.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005aa34, "src/n64/audio/guidedprojectilesound.c");
+        *libxg1_n64_audio.a:guidedprojectilesound.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005aa7c, "src/n64/audio/decayingsound.c");
+        *libxg1_n64_audio.a:decayingsound.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005ab24, "src/n64/audio/audiolistenerrange.c");
+        *libxg1_n64_audio.a:audiolistenerrange.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005abe4, "src/n64/audio/objectproxsound.c");
+        *libxg1_n64_audio.a:objectproxsound.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005ac6c, "src/n64/audio/objectenginesound.c");
+        *libxg1_n64_audio.a:objectenginesound.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005acf8, "src/n64/audio/enginecallback.c");
+        *libxg1_n64_audio.a:enginecallback.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005aff8, "src/n64/audio/windcallback.c");
+        *libxg1_n64_audio.a:windcallback.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005b30c, "src/n64/audio/continuoussoundinit.c");
+        *libxg1_n64_audio.a:continuoussoundinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005b3ac, "src/n64/audio/continuoussound.c");
+        *libxg1_n64_audio.a:continuoussound.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005b7d8, "src/n64/audio/audiosnapshot.c");
+        *libxg1_n64_audio.a:audiosnapshot.c.obj(.text)
         KEEP(*image.o(.image.8005ba2c))
-        ASSERT(ABSOLUTE(.) == 0x8005ba30, "src/n64/menusceneinit.c");
-        *libxg1_n64.a:menusceneinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005bbd0, "src/n64/menuresources.c");
-        *libxg1_n64.a:menuresources.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005bdd0, "src/n64/raceinterface.c");
-        *libxg1_n64.a:raceinterface.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005c0a8, "src/n64/menutransition.c");
-        *libxg1_n64.a:menutransition.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005c2e4, "src/n64/menuworker.c");
-        *libxg1_n64.a:menuworker.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005c714, "src/n64/taskthread.c");
-        *libxg1_n64.a:taskthread.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005c7b0, "src/n64/menuquadtexture.c");
-        *libxg1_n64.a:menuquadtexture.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005c858, "src/n64/menuquadxy.c");
-        *libxg1_n64.a:menuquadxy.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005cae0, "src/n64/menuquadxz.c");
-        *libxg1_n64.a:menuquadxz.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005cd68, "src/n64/menuquaduv.c");
-        *libxg1_n64.a:menuquaduv.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005d12c, "src/n64/menuquadbatch.c");
-        *libxg1_n64.a:menuquadbatch.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005d7a8, "src/n64/menulocalizationload.c");
-        *libxg1_n64.a:menulocalizationload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005d830, "src/n64/menulocalization.c");
-        *libxg1_n64.a:menulocalization.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005d840, "src/n64/localization.c");
-        *libxg1_n64.a:localization.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005ba30, "src/n64/frontend/menusceneinit.c");
+        *libxg1_n64_frontend.a:menusceneinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005bbd0, "src/n64/frontend/menuresources.c");
+        *libxg1_n64_frontend.a:menuresources.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005bdd0, "src/n64/race/raceinterface.c");
+        *libxg1_n64_race.a:raceinterface.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005c0a8, "src/n64/transition/menutransition.c");
+        *libxg1_n64_transition.a:menutransition.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005c2e4, "src/n64/frontend/menuworker.c");
+        *libxg1_n64_frontend.a:menuworker.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005c714, "src/n64/runtime/taskthread.c");
+        *libxg1_n64_runtime.a:taskthread.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005c7b0, "src/n64/frontend/menuquadtexture.c");
+        *libxg1_n64_frontend.a:menuquadtexture.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005c858, "src/n64/frontend/menuquadxy.c");
+        *libxg1_n64_frontend.a:menuquadxy.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005cae0, "src/n64/frontend/menuquadxz.c");
+        *libxg1_n64_frontend.a:menuquadxz.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005cd68, "src/n64/frontend/menuquaduv.c");
+        *libxg1_n64_frontend.a:menuquaduv.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005d12c, "src/n64/frontend/menuquadbatch.c");
+        *libxg1_n64_frontend.a:menuquadbatch.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005d7a8, "src/n64/frontend/menulocalizationload.c");
+        *libxg1_n64_frontend.a:menulocalizationload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005d830, "src/n64/frontend/menulocalization.c");
+        *libxg1_n64_frontend.a:menulocalization.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005d840, "src/n64/resource/localization.c");
+        *libxg1_n64_resource.a:localization.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x8005d890, "src/common/numberedwidestring.c");
         *libxg1_common.a:numberedwidestring.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x8005da0c, "src/common/widestringsubstitute.c");
@@ -442,109 +442,109 @@ SECTIONS
         *libxg1_common.a:memorymove.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x8005dc08, "src/common/memfill.c");
         *libxg1_common.a:memfill.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005dc74, "src/n64/memcompare.c");
-        *libxg1_n64.a:memcompare.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005dc74, "src/n64/runtime/memcompare.c");
+        *libxg1_n64_runtime.a:memcompare.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x8005dcbc, "src/common/scaledeuler.c");
         *libxg1_common.a:scaledeuler.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005de84, "src/n64/fixedscaledeuler.c");
-        *libxg1_n64.a:fixedscaledeuler.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005e054, "src/n64/racercheatbillboard.c");
-        *libxg1_n64.a:racercheatbillboard.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005e21c, "src/n64/namecheatartwork.c");
-        *libxg1_n64.a:namecheatartwork.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005e50c, "src/n64/frontendexit.c");
-        *libxg1_n64.a:frontendexit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005de84, "src/n64/track/fixedscaledeuler.c");
+        *libxg1_n64_track.a:fixedscaledeuler.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005e054, "src/n64/scene/racercheatbillboard.c");
+        *libxg1_n64_scene.a:racercheatbillboard.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005e21c, "src/n64/frontend/namecheatartwork.c");
+        *libxg1_n64_frontend.a:namecheatartwork.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005e50c, "src/n64/frontend/frontendexit.c");
+        *libxg1_n64_frontend.a:frontendexit.c.obj(.text)
         KEEP(*image.o(.image.8005e534))
-        ASSERT(ABSOLUTE(.) == 0x8005e538, "src/n64/menuscreeninsert.c");
-        *libxg1_n64.a:menuscreeninsert.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005e690, "src/n64/menuscreenclose.c");
-        *libxg1_n64.a:menuscreenclose.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005e6f4, "src/n64/menufocus.c");
-        *libxg1_n64.a:menufocus.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005e754, "src/n64/menuscreenpresent.c");
-        *libxg1_n64.a:menuscreenpresent.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005e7a4, "src/n64/menu.c");
-        *libxg1_n64.a:menu.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005e81c, "src/n64/menuscreenindex.c");
-        *libxg1_n64.a:menuscreenindex.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005e8dc, "src/n64/menuscreencurrent.c");
-        *libxg1_n64.a:menuscreencurrent.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005e910, "src/n64/menufocused.c");
-        *libxg1_n64.a:menufocused.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005e95c, "src/n64/menuinput.c");
-        *libxg1_n64.a:menuinput.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005ec5c, "src/n64/menustack.c");
-        *libxg1_n64.a:menustack.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005ef40, "src/n64/menustackrender.c");
-        *libxg1_n64.a:menustackrender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005f0a4, "src/n64/menuclosecountdown.c");
-        *libxg1_n64.a:menuclosecountdown.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005f14c, "src/n64/menufadehook.c");
-        *libxg1_n64.a:menufadehook.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005f154, "src/n64/menufade.c");
-        *libxg1_n64.a:menufade.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8005f528, "src/n64/fadeoverlay.c");
-        *libxg1_n64.a:fadeoverlay.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80060218, "src/n64/hingedstripwipe.c");
-        *libxg1_n64.a:hingedstripwipe.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80060724, "src/n64/scatterwipe.c");
-        *libxg1_n64.a:scatterwipe.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80060a48, "src/n64/localizedbannerstart.c");
-        *libxg1_n64.a:localizedbannerstart.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80060b14, "src/n64/transientmessagehooks.c");
-        *libxg1_n64.a:transientmessagehooks.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80060b24, "src/n64/localizedbannerupdate.c");
-        *libxg1_n64.a:localizedbannerupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80060be4, "src/n64/localizedbanner.c");
-        *libxg1_n64.a:localizedbanner.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005e538, "src/n64/frontend/menuscreeninsert.c");
+        *libxg1_n64_frontend.a:menuscreeninsert.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005e690, "src/n64/frontend/menuscreenclose.c");
+        *libxg1_n64_frontend.a:menuscreenclose.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005e6f4, "src/n64/frontend/menufocus.c");
+        *libxg1_n64_frontend.a:menufocus.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005e754, "src/n64/frontend/menuscreenpresent.c");
+        *libxg1_n64_frontend.a:menuscreenpresent.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005e7a4, "src/n64/frontend/menu.c");
+        *libxg1_n64_frontend.a:menu.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005e81c, "src/n64/frontend/menuscreenindex.c");
+        *libxg1_n64_frontend.a:menuscreenindex.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005e8dc, "src/n64/frontend/menuscreencurrent.c");
+        *libxg1_n64_frontend.a:menuscreencurrent.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005e910, "src/n64/frontend/menufocused.c");
+        *libxg1_n64_frontend.a:menufocused.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005e95c, "src/n64/frontend/menuinput.c");
+        *libxg1_n64_frontend.a:menuinput.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005ec5c, "src/n64/frontend/menustack.c");
+        *libxg1_n64_frontend.a:menustack.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005ef40, "src/n64/frontend/menustackrender.c");
+        *libxg1_n64_frontend.a:menustackrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005f0a4, "src/n64/frontend/menuclosecountdown.c");
+        *libxg1_n64_frontend.a:menuclosecountdown.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005f14c, "src/n64/frontend/menufadehook.c");
+        *libxg1_n64_frontend.a:menufadehook.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005f154, "src/n64/frontend/menufade.c");
+        *libxg1_n64_frontend.a:menufade.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8005f528, "src/n64/transition/fadeoverlay.c");
+        *libxg1_n64_transition.a:fadeoverlay.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80060218, "src/n64/transition/hingedstripwipe.c");
+        *libxg1_n64_transition.a:hingedstripwipe.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80060724, "src/n64/transition/scatterwipe.c");
+        *libxg1_n64_transition.a:scatterwipe.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80060a48, "src/n64/frontend/localizedbannerstart.c");
+        *libxg1_n64_frontend.a:localizedbannerstart.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80060b14, "src/n64/frontend/transientmessagehooks.c");
+        *libxg1_n64_frontend.a:transientmessagehooks.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80060b24, "src/n64/frontend/localizedbannerupdate.c");
+        *libxg1_n64_frontend.a:localizedbannerupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80060be4, "src/n64/frontend/localizedbanner.c");
+        *libxg1_n64_frontend.a:localizedbanner.c.obj(.text)
         KEEP(*image.o(.image.80060e84))
-        ASSERT(ABSOLUTE(.) == 0x80060e88, "src/n64/frontendstartup.c");
-        *libxg1_n64.a:frontendstartup.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80060e98, "src/n64/frontendstartuphook.c");
-        *libxg1_n64.a:frontendstartuphook.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80060ea0, "src/n64/frontendstartupupdate.c");
-        *libxg1_n64.a:frontendstartupupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80061060, "src/n64/frontendstartupmessage.c");
-        *libxg1_n64.a:frontendstartupmessage.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006110c, "src/n64/frontendstartupadvance.c");
-        *libxg1_n64.a:frontendstartupadvance.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80060e88, "src/n64/frontend/frontendstartup.c");
+        *libxg1_n64_frontend.a:frontendstartup.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80060e98, "src/n64/frontend/frontendstartuphook.c");
+        *libxg1_n64_frontend.a:frontendstartuphook.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80060ea0, "src/n64/frontend/frontendstartupupdate.c");
+        *libxg1_n64_frontend.a:frontendstartupupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80061060, "src/n64/frontend/frontendstartupmessage.c");
+        *libxg1_n64_frontend.a:frontendstartupmessage.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006110c, "src/n64/frontend/frontendstartupadvance.c");
+        *libxg1_n64_frontend.a:frontendstartupadvance.c.obj(.text)
         KEEP(*image.o(.image.80061124))
-        ASSERT(ABSOLUTE(.) == 0x80061128, "src/n64/resourceinit.c");
-        *libxg1_n64.a:resourceinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80061220, "src/n64/resourcehandleallocate.c");
-        *libxg1_n64.a:resourcehandleallocate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80061318, "src/n64/resourcepermanentalloc.c");
-        *libxg1_n64.a:resourcepermanentalloc.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80061470, "src/n64/resourcecompact.c");
-        *libxg1_n64.a:resourcecompact.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80061580, "src/n64/resource.c");
-        *libxg1_n64.a:resource.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006171c, "src/n64/resourcehandleload.c");
-        *libxg1_n64.a:resourcehandleload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80061860, "src/n64/resourcepermanentload.c");
-        *libxg1_n64.a:resourcepermanentload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800619e8, "src/n64/fontload.c");
-        *libxg1_n64.a:fontload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80061bcc, "src/n64/fontfamily.c");
-        *libxg1_n64.a:fontfamily.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80061c28, "src/n64/fontheight.c");
-        *libxg1_n64.a:fontheight.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80061ca0, "src/n64/font.c");
-        *libxg1_n64.a:font.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80061d04, "src/n64/fontlookup.c");
-        *libxg1_n64.a:fontlookup.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006202c, "src/n64/scaledglyph.c");
-        *libxg1_n64.a:scaledglyph.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80062940, "src/n64/fontbatchqueue.c");
-        *libxg1_n64.a:fontbatchqueue.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80062b78, "src/n64/fontbegin.c");
-        *libxg1_n64.a:fontbegin.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80062c80, "src/n64/fontend.c");
-        *libxg1_n64.a:fontend.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80062ea0, "src/n64/fontbatchflush.c");
-        *libxg1_n64.a:fontbatchflush.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80062fe8, "src/n64/fontwidth.c");
-        *libxg1_n64.a:fontwidth.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80061128, "src/n64/resource/resourceinit.c");
+        *libxg1_n64_resource.a:resourceinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80061220, "src/n64/resource/resourcehandleallocate.c");
+        *libxg1_n64_resource.a:resourcehandleallocate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80061318, "src/n64/resource/resourcepermanentalloc.c");
+        *libxg1_n64_resource.a:resourcepermanentalloc.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80061470, "src/n64/resource/resourcecompact.c");
+        *libxg1_n64_resource.a:resourcecompact.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80061580, "src/n64/resource/resource.c");
+        *libxg1_n64_resource.a:resource.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006171c, "src/n64/resource/resourcehandleload.c");
+        *libxg1_n64_resource.a:resourcehandleload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80061860, "src/n64/resource/resourcepermanentload.c");
+        *libxg1_n64_resource.a:resourcepermanentload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800619e8, "src/n64/text/fontload.c");
+        *libxg1_n64_text.a:fontload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80061bcc, "src/n64/text/fontfamily.c");
+        *libxg1_n64_text.a:fontfamily.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80061c28, "src/n64/text/fontheight.c");
+        *libxg1_n64_text.a:fontheight.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80061ca0, "src/n64/text/font.c");
+        *libxg1_n64_text.a:font.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80061d04, "src/n64/text/fontlookup.c");
+        *libxg1_n64_text.a:fontlookup.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006202c, "src/n64/text/scaledglyph.c");
+        *libxg1_n64_text.a:scaledglyph.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80062940, "src/n64/text/fontbatchqueue.c");
+        *libxg1_n64_text.a:fontbatchqueue.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80062b78, "src/n64/text/fontbegin.c");
+        *libxg1_n64_text.a:fontbegin.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80062c80, "src/n64/text/fontend.c");
+        *libxg1_n64_text.a:fontend.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80062ea0, "src/n64/text/fontbatchflush.c");
+        *libxg1_n64_text.a:fontbatchflush.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80062fe8, "src/n64/text/fontwidth.c");
+        *libxg1_n64_text.a:fontwidth.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x80063090, "src/common/widestring.c");
         *libxg1_common.a:widestring.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x8006317c, "src/common/widesignedinteger.c");
@@ -555,256 +555,256 @@ SECTIONS
         *libxg1_common.a:widedecimal.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x80063518, "src/common/bytewideformat.c");
         *libxg1_common.a:bytewideformat.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80063820, "src/n64/textwrap.c");
-        *libxg1_n64.a:textwrap.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800642a4, "src/n64/appendwidetext.c");
-        *libxg1_n64.a:appendwidetext.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80064404, "src/n64/styledtext.c");
-        *libxg1_n64.a:styledtext.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80064ae8, "src/n64/sprite.c");
-        *libxg1_n64.a:sprite.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80064c58, "src/n64/spritebounds.c");
-        *libxg1_n64.a:spritebounds.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80064c94, "src/n64/scaledsprite.c");
-        *libxg1_n64.a:scaledsprite.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80066038, "src/n64/spriteaxisscale.c");
-        *libxg1_n64.a:spriteaxisscale.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80063820, "src/n64/text/textwrap.c");
+        *libxg1_n64_text.a:textwrap.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800642a4, "src/n64/text/appendwidetext.c");
+        *libxg1_n64_text.a:appendwidetext.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80064404, "src/n64/text/styledtext.c");
+        *libxg1_n64_text.a:styledtext.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80064ae8, "src/n64/graphics/sprite.c");
+        *libxg1_n64_graphics.a:sprite.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80064c58, "src/n64/graphics/spritebounds.c");
+        *libxg1_n64_graphics.a:spritebounds.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80064c94, "src/n64/graphics/scaledsprite.c");
+        *libxg1_n64_graphics.a:scaledsprite.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80066038, "src/n64/graphics/spriteaxisscale.c");
+        *libxg1_n64_graphics.a:spriteaxisscale.c.obj(.text)
         KEEP(*image.o(.image.800660b4))
-        ASSERT(ABSOLUTE(.) == 0x800660b8, "src/n64/racemodeconfigtable.c");
-        *libxg1_n64.a:racemodeconfigtable.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80066120, "src/n64/driverprofileinit.c");
-        *libxg1_n64.a:driverprofileinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800662e0, "src/n64/defaultsettings.c");
-        *libxg1_n64.a:defaultsettings.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800666b4, "src/n64/driversavewrite.c");
-        *libxg1_n64.a:driversavewrite.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80066ad4, "src/n64/gamesavewrite.c");
-        *libxg1_n64.a:gamesavewrite.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800672d8, "src/n64/gamesave.c");
-        *libxg1_n64.a:gamesave.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80067318, "src/n64/driversaveread.c");
-        *libxg1_n64.a:driversaveread.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80067710, "src/n64/gamesaveread.c");
-        *libxg1_n64.a:gamesaveread.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80068360, "src/n64/raceconfiguration.c");
-        *libxg1_n64.a:raceconfiguration.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80068c7c, "src/n64/racestage.c");
-        *libxg1_n64.a:racestage.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80069080, "src/n64/raceprogressionremaining.c");
-        *libxg1_n64.a:raceprogressionremaining.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006916c, "src/n64/raceentrantroster.c");
-        *libxg1_n64.a:raceentrantroster.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800692d0, "src/n64/progresspassword.c");
-        *libxg1_n64.a:progresspassword.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800696b4, "src/n64/resultnameentry.c");
-        *libxg1_n64.a:resultnameentry.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800697c0, "src/n64/gameoptionsinit.c");
-        *libxg1_n64.a:gameoptionsinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80069854, "src/n64/gameoptions.c");
-        *libxg1_n64.a:gameoptions.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800698d4, "src/n64/gameoptionsupdate.c");
-        *libxg1_n64.a:gameoptionsupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800699dc, "src/n64/gameoptionsrender.c");
-        *libxg1_n64.a:gameoptionsrender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80069b98, "src/n64/artworkwidget.c");
-        *libxg1_n64.a:artworkwidget.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80069f60, "src/n64/fixedslider.c");
-        *libxg1_n64.a:fixedslider.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006a274, "src/n64/entrant_name_result.c");
-        *libxg1_n64.a:entrant_name_result.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006a350, "src/n64/gameoptionspassword.c");
-        *libxg1_n64.a:gameoptionspassword.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800660b8, "src/n64/frontend/racemodeconfigtable.c");
+        *libxg1_n64_frontend.a:racemodeconfigtable.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80066120, "src/n64/save/driverprofileinit.c");
+        *libxg1_n64_save.a:driverprofileinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800662e0, "src/n64/save/defaultsettings.c");
+        *libxg1_n64_save.a:defaultsettings.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800666b4, "src/n64/save/driversavewrite.c");
+        *libxg1_n64_save.a:driversavewrite.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80066ad4, "src/n64/save/gamesavewrite.c");
+        *libxg1_n64_save.a:gamesavewrite.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800672d8, "src/n64/save/gamesave.c");
+        *libxg1_n64_save.a:gamesave.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80067318, "src/n64/save/driversaveread.c");
+        *libxg1_n64_save.a:driversaveread.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80067710, "src/n64/save/gamesaveread.c");
+        *libxg1_n64_save.a:gamesaveread.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80068360, "src/n64/race/raceconfiguration.c");
+        *libxg1_n64_race.a:raceconfiguration.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80068c7c, "src/n64/race/racestage.c");
+        *libxg1_n64_race.a:racestage.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80069080, "src/n64/race/raceprogressionremaining.c");
+        *libxg1_n64_race.a:raceprogressionremaining.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006916c, "src/n64/race/raceentrantroster.c");
+        *libxg1_n64_race.a:raceentrantroster.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800692d0, "src/n64/frontend/progresspassword.c");
+        *libxg1_n64_frontend.a:progresspassword.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800696b4, "src/n64/results/resultnameentry.c");
+        *libxg1_n64_results.a:resultnameentry.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800697c0, "src/n64/frontend/gameoptionsinit.c");
+        *libxg1_n64_frontend.a:gameoptionsinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80069854, "src/n64/frontend/gameoptions.c");
+        *libxg1_n64_frontend.a:gameoptions.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800698d4, "src/n64/frontend/gameoptionsupdate.c");
+        *libxg1_n64_frontend.a:gameoptionsupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800699dc, "src/n64/frontend/gameoptionsrender.c");
+        *libxg1_n64_frontend.a:gameoptionsrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80069b98, "src/n64/frontend/artworkwidget.c");
+        *libxg1_n64_frontend.a:artworkwidget.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80069f60, "src/n64/track/fixedslider.c");
+        *libxg1_n64_track.a:fixedslider.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006a274, "src/n64/results/entrant_name_result.c");
+        *libxg1_n64_results.a:entrant_name_result.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006a350, "src/n64/frontend/gameoptionspassword.c");
+        *libxg1_n64_frontend.a:gameoptionspassword.c.obj(.text)
         KEEP(*image.o(.image.8006a3bc))
-        ASSERT(ABSOLUTE(.) == 0x8006a3c0, "src/n64/hooks.c");
-        *libxg1_n64.a:hooks.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006a3d8, "src/n64/screenshot.c");
-        *libxg1_n64.a:screenshot.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006a6a0, "src/n64/viewoverlay.c");
-        *libxg1_n64.a:viewoverlay.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006ab30, "src/n64/racerlabels.c");
-        *libxg1_n64.a:racerlabels.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006b184, "src/n64/viewoverlaycolor.c");
-        *libxg1_n64.a:viewoverlaycolor.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006b1ac, "src/n64/raceviewport.c");
-        *libxg1_n64.a:raceviewport.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006d824, "src/n64/graphicstasksubmit.c");
-        *libxg1_n64.a:graphicstasksubmit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006d93c, "src/n64/graphicstaskframe.c");
-        *libxg1_n64.a:graphicstaskframe.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006da40, "src/n64/racegraphicsbegin.c");
-        *libxg1_n64.a:racegraphicsbegin.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006dc64, "src/n64/racehud.c");
-        *libxg1_n64.a:racehud.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006f170, "src/n64/finishmenudisplaylist.c");
-        *libxg1_n64.a:finishmenudisplaylist.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006f1f8, "src/n64/menuselected.c");
-        *libxg1_n64.a:menuselected.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006f230, "src/n64/menuentryselect.c");
-        *libxg1_n64.a:menuentryselect.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006f28c, "src/n64/menuentryinit.c");
-        *libxg1_n64.a:menuentryinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006f390, "src/n64/menuentryrelease.c");
-        *libxg1_n64.a:menuentryrelease.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006f400, "src/n64/menuentryinput.c");
-        *libxg1_n64.a:menuentryinput.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006f5e4, "src/n64/menunavigation.c");
-        *libxg1_n64.a:menunavigation.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006f8c0, "src/n64/menuentryupdate.c");
-        *libxg1_n64.a:menuentryupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006fa28, "src/n64/menuentryrender.c");
-        *libxg1_n64.a:menuentryrender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006fcf8, "src/n64/textbutton.c");
-        *libxg1_n64.a:textbutton.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8006fe70, "src/n64/choicewidget.c");
-        *libxg1_n64.a:choicewidget.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8007033c, "src/n64/menuentry.c");
-        *libxg1_n64.a:menuentry.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006a3c0, "src/n64/runtime/hooks.c");
+        *libxg1_n64_runtime.a:hooks.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006a3d8, "src/n64/graphics/screenshot.c");
+        *libxg1_n64_graphics.a:screenshot.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006a6a0, "src/n64/graphics/viewoverlay.c");
+        *libxg1_n64_graphics.a:viewoverlay.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006ab30, "src/n64/hud/racerlabels.c");
+        *libxg1_n64_hud.a:racerlabels.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006b184, "src/n64/graphics/viewoverlaycolor.c");
+        *libxg1_n64_graphics.a:viewoverlaycolor.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006b1ac, "src/n64/graphics/raceviewport.c");
+        *libxg1_n64_graphics.a:raceviewport.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006d824, "src/n64/runtime/graphicstasksubmit.c");
+        *libxg1_n64_runtime.a:graphicstasksubmit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006d93c, "src/n64/runtime/graphicstaskframe.c");
+        *libxg1_n64_runtime.a:graphicstaskframe.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006da40, "src/n64/race/racegraphicsbegin.c");
+        *libxg1_n64_race.a:racegraphicsbegin.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006dc64, "src/n64/hud/racehud.c");
+        *libxg1_n64_hud.a:racehud.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006f170, "src/n64/results/finishmenudisplaylist.c");
+        *libxg1_n64_results.a:finishmenudisplaylist.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006f1f8, "src/n64/frontend/menuselected.c");
+        *libxg1_n64_frontend.a:menuselected.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006f230, "src/n64/frontend/menuentryselect.c");
+        *libxg1_n64_frontend.a:menuentryselect.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006f28c, "src/n64/frontend/menuentryinit.c");
+        *libxg1_n64_frontend.a:menuentryinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006f390, "src/n64/frontend/menuentryrelease.c");
+        *libxg1_n64_frontend.a:menuentryrelease.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006f400, "src/n64/frontend/menuentryinput.c");
+        *libxg1_n64_frontend.a:menuentryinput.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006f5e4, "src/n64/frontend/menunavigation.c");
+        *libxg1_n64_frontend.a:menunavigation.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006f8c0, "src/n64/frontend/menuentryupdate.c");
+        *libxg1_n64_frontend.a:menuentryupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006fa28, "src/n64/frontend/menuentryrender.c");
+        *libxg1_n64_frontend.a:menuentryrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006fcf8, "src/n64/frontend/textbutton.c");
+        *libxg1_n64_frontend.a:textbutton.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8006fe70, "src/n64/frontend/choicewidget.c");
+        *libxg1_n64_frontend.a:choicewidget.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8007033c, "src/n64/frontend/menuentry.c");
+        *libxg1_n64_frontend.a:menuentry.c.obj(.text)
         KEEP(*image.o(.image.800706cc))
-        ASSERT(ABSOLUTE(.) == 0x800706d0, "src/n64/controllerpakfont.c");
-        *libxg1_n64.a:controllerpakfont.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800706d0, "src/n64/pak/controllerpakfont.c");
+        *libxg1_n64_pak.a:controllerpakfont.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x800708bc, "src/common/checksum.c");
         *libxg1_common.a:checksum.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80070934, "src/n64/controllerpak.c");
-        *libxg1_n64.a:controllerpak.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80070944, "src/n64/menuhooks.c");
-        *libxg1_n64.a:menuhooks.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80070954, "src/n64/pakoperationui.c");
-        *libxg1_n64.a:pakoperationui.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80070b40, "src/n64/pakoperationrenderhook.c");
-        *libxg1_n64.a:pakoperationrenderhook.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80070b48, "src/n64/pakdispatcher.c");
-        *libxg1_n64.a:pakdispatcher.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80070ed4, "src/n64/pakworkerstart.c");
-        *libxg1_n64.a:pakworkerstart.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80070f80, "src/n64/pakportscanbegin.c");
-        *libxg1_n64.a:pakportscanbegin.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80071010, "src/n64/pakstatuspollbegin.c");
-        *libxg1_n64.a:pakstatuspollbegin.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800710a4, "src/n64/pakcapacitybegin.c");
-        *libxg1_n64.a:pakcapacitybegin.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80071168, "src/n64/paksaveloadbegin.c");
-        *libxg1_n64.a:paksaveloadbegin.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80071224, "src/n64/paksavewritebegin.c");
-        *libxg1_n64.a:paksavewritebegin.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800712f4, "src/n64/pakdialogsession.c");
-        *libxg1_n64.a:pakdialogsession.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800713fc, "src/n64/pakusableport.c");
-        *libxg1_n64.a:pakusableport.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80071448, "src/n64/nestedpakdialog.c");
-        *libxg1_n64.a:nestedpakdialog.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80071650, "src/n64/nestedpakfilemanager.c");
-        *libxg1_n64.a:nestedpakfilemanager.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80071770, "src/n64/paklistqueue.c");
-        *libxg1_n64.a:paklistqueue.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80071820, "src/n64/pakdeletequeue.c");
-        *libxg1_n64.a:pakdeletequeue.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80071928, "src/n64/pakverify.c");
-        *libxg1_n64.a:pakverify.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80071c18, "src/n64/pakport.c");
-        *libxg1_n64.a:pakport.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80071f68, "src/n64/pakscan.c");
-        *libxg1_n64.a:pakscan.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800721c0, "src/n64/pakpoll.c");
-        *libxg1_n64.a:pakpoll.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800722f0, "src/n64/paklist.c");
-        *libxg1_n64.a:paklist.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8007261c, "src/n64/pakdelete.c");
-        *libxg1_n64.a:pakdelete.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80072884, "src/n64/pakerror.c");
-        *libxg1_n64.a:pakerror.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80072a20, "src/n64/pakcapacity.c");
-        *libxg1_n64.a:pakcapacity.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80072cac, "src/n64/pakread.c");
-        *libxg1_n64.a:pakread.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80073004, "src/n64/pakwrite.c");
-        *libxg1_n64.a:pakwrite.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80073374, "src/n64/pakdialogframe.c");
-        *libxg1_n64.a:pakdialogframe.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80073800, "src/n64/pakfilebackdrop.c");
-        *libxg1_n64.a:pakfilebackdrop.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80073a0c, "src/n64/pakdialoginit.c");
-        *libxg1_n64.a:pakdialoginit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80073bc4, "src/n64/pakdialogrelease.c");
-        *libxg1_n64.a:pakdialogrelease.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80073c00, "src/n64/pakdialogupdate.c");
-        *libxg1_n64.a:pakdialogupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80073d8c, "src/n64/pakdialogrender.c");
-        *libxg1_n64.a:pakdialogrender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80074048, "src/n64/pakfilemanagerinit.c");
-        *libxg1_n64.a:pakfilemanagerinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8007426c, "src/n64/pakfilemanagerrelease.c");
-        *libxg1_n64.a:pakfilemanagerrelease.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80074298, "src/n64/pakfilemanager.c");
-        *libxg1_n64.a:pakfilemanager.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80074608, "src/n64/pakfilemanagerrender.c");
-        *libxg1_n64.a:pakfilemanagerrender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800748e4, "src/n64/pakfilerow.c");
-        *libxg1_n64.a:pakfilerow.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80074c44, "src/n64/rumbleupdate.c");
-        *libxg1_n64.a:rumbleupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8007500c, "src/n64/racerrumblerequest.c");
-        *libxg1_n64.a:racerrumblerequest.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800750a8, "src/n64/controllerpakthread.c");
-        *libxg1_n64.a:controllerpakthread.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800750d0, "src/n64/interrupt.c");
-        *libxg1_n64.a:interrupt.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80075138, "src/n64/mfs.c");
-        *libxg1_n64.a:mfs.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80075170, "src/n64/mfsread.c");
-        *libxg1_n64.a:mfsread.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800751f4, "src/n64/pibyte.c");
-        *libxg1_n64.a:pibyte.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80075234, "src/n64/pibytecopy.c");
-        *libxg1_n64.a:pibytecopy.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80075310, "src/n64/ramwordbytestore.c");
-        *libxg1_n64.a:ramwordbytestore.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8007534c, "src/n64/piwordcopy.c");
-        *libxg1_n64.a:piwordcopy.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80075460, "src/n64/pibytewrite.c");
-        *libxg1_n64.a:pibytewrite.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800754d8, "src/n64/piwordwrite.c");
-        *libxg1_n64.a:piwordwrite.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800755c4, "src/n64/pibytefill.c");
-        *libxg1_n64.a:pibytefill.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80075690, "src/n64/pibyterangecopy.c");
-        *libxg1_n64.a:pibyterangecopy.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80075704, "src/n64/monitortransfer.c");
-        *libxg1_n64.a:monitortransfer.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800758b4, "src/n64/cartridgetransferinit.c");
-        *libxg1_n64.a:cartridgetransferinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80075a20, "src/n64/monitorinit.c");
-        *libxg1_n64.a:monitorinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80075a8c, "src/n64/monitorcommands.c");
-        *libxg1_n64.a:monitorcommands.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80075cdc, "src/n64/monitorhostrequest.c");
-        *libxg1_n64.a:monitorhostrequest.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80070934, "src/n64/pak/controllerpak.c");
+        *libxg1_n64_pak.a:controllerpak.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80070944, "src/n64/frontend/menuhooks.c");
+        *libxg1_n64_frontend.a:menuhooks.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80070954, "src/n64/pak/pakoperationui.c");
+        *libxg1_n64_pak.a:pakoperationui.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80070b40, "src/n64/pak/pakoperationrenderhook.c");
+        *libxg1_n64_pak.a:pakoperationrenderhook.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80070b48, "src/n64/pak/pakdispatcher.c");
+        *libxg1_n64_pak.a:pakdispatcher.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80070ed4, "src/n64/pak/pakworkerstart.c");
+        *libxg1_n64_pak.a:pakworkerstart.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80070f80, "src/n64/pak/pakportscanbegin.c");
+        *libxg1_n64_pak.a:pakportscanbegin.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80071010, "src/n64/pak/pakstatuspollbegin.c");
+        *libxg1_n64_pak.a:pakstatuspollbegin.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800710a4, "src/n64/pak/pakcapacitybegin.c");
+        *libxg1_n64_pak.a:pakcapacitybegin.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80071168, "src/n64/pak/paksaveloadbegin.c");
+        *libxg1_n64_pak.a:paksaveloadbegin.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80071224, "src/n64/pak/paksavewritebegin.c");
+        *libxg1_n64_pak.a:paksavewritebegin.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800712f4, "src/n64/pak/pakdialogsession.c");
+        *libxg1_n64_pak.a:pakdialogsession.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800713fc, "src/n64/pak/pakusableport.c");
+        *libxg1_n64_pak.a:pakusableport.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80071448, "src/n64/pak/nestedpakdialog.c");
+        *libxg1_n64_pak.a:nestedpakdialog.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80071650, "src/n64/pak/nestedpakfilemanager.c");
+        *libxg1_n64_pak.a:nestedpakfilemanager.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80071770, "src/n64/pak/paklistqueue.c");
+        *libxg1_n64_pak.a:paklistqueue.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80071820, "src/n64/pak/pakdeletequeue.c");
+        *libxg1_n64_pak.a:pakdeletequeue.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80071928, "src/n64/pak/pakverify.c");
+        *libxg1_n64_pak.a:pakverify.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80071c18, "src/n64/pak/pakport.c");
+        *libxg1_n64_pak.a:pakport.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80071f68, "src/n64/pak/pakscan.c");
+        *libxg1_n64_pak.a:pakscan.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800721c0, "src/n64/pak/pakpoll.c");
+        *libxg1_n64_pak.a:pakpoll.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800722f0, "src/n64/pak/paklist.c");
+        *libxg1_n64_pak.a:paklist.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8007261c, "src/n64/pak/pakdelete.c");
+        *libxg1_n64_pak.a:pakdelete.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80072884, "src/n64/pak/pakerror.c");
+        *libxg1_n64_pak.a:pakerror.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80072a20, "src/n64/pak/pakcapacity.c");
+        *libxg1_n64_pak.a:pakcapacity.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80072cac, "src/n64/pak/pakread.c");
+        *libxg1_n64_pak.a:pakread.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80073004, "src/n64/pak/pakwrite.c");
+        *libxg1_n64_pak.a:pakwrite.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80073374, "src/n64/pak/pakdialogframe.c");
+        *libxg1_n64_pak.a:pakdialogframe.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80073800, "src/n64/pak/pakfilebackdrop.c");
+        *libxg1_n64_pak.a:pakfilebackdrop.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80073a0c, "src/n64/pak/pakdialoginit.c");
+        *libxg1_n64_pak.a:pakdialoginit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80073bc4, "src/n64/pak/pakdialogrelease.c");
+        *libxg1_n64_pak.a:pakdialogrelease.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80073c00, "src/n64/pak/pakdialogupdate.c");
+        *libxg1_n64_pak.a:pakdialogupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80073d8c, "src/n64/pak/pakdialogrender.c");
+        *libxg1_n64_pak.a:pakdialogrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80074048, "src/n64/pak/pakfilemanagerinit.c");
+        *libxg1_n64_pak.a:pakfilemanagerinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8007426c, "src/n64/pak/pakfilemanagerrelease.c");
+        *libxg1_n64_pak.a:pakfilemanagerrelease.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80074298, "src/n64/pak/pakfilemanager.c");
+        *libxg1_n64_pak.a:pakfilemanager.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80074608, "src/n64/pak/pakfilemanagerrender.c");
+        *libxg1_n64_pak.a:pakfilemanagerrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800748e4, "src/n64/pak/pakfilerow.c");
+        *libxg1_n64_pak.a:pakfilerow.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80074c44, "src/n64/input/rumbleupdate.c");
+        *libxg1_n64_input.a:rumbleupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8007500c, "src/n64/input/racerrumblerequest.c");
+        *libxg1_n64_input.a:racerrumblerequest.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800750a8, "src/n64/pak/controllerpakthread.c");
+        *libxg1_n64_pak.a:controllerpakthread.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800750d0, "src/n64/runtime/interrupt.c");
+        *libxg1_n64_runtime.a:interrupt.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80075138, "src/n64/monitor/mfs.c");
+        *libxg1_n64_monitor.a:mfs.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80075170, "src/n64/monitor/mfsread.c");
+        *libxg1_n64_monitor.a:mfsread.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800751f4, "src/n64/monitor/pibyte.c");
+        *libxg1_n64_monitor.a:pibyte.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80075234, "src/n64/monitor/pibytecopy.c");
+        *libxg1_n64_monitor.a:pibytecopy.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80075310, "src/n64/monitor/ramwordbytestore.c");
+        *libxg1_n64_monitor.a:ramwordbytestore.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8007534c, "src/n64/monitor/piwordcopy.c");
+        *libxg1_n64_monitor.a:piwordcopy.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80075460, "src/n64/monitor/pibytewrite.c");
+        *libxg1_n64_monitor.a:pibytewrite.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800754d8, "src/n64/monitor/piwordwrite.c");
+        *libxg1_n64_monitor.a:piwordwrite.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800755c4, "src/n64/monitor/pibytefill.c");
+        *libxg1_n64_monitor.a:pibytefill.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80075690, "src/n64/monitor/pibyterangecopy.c");
+        *libxg1_n64_monitor.a:pibyterangecopy.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80075704, "src/n64/monitor/monitortransfer.c");
+        *libxg1_n64_monitor.a:monitortransfer.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800758b4, "src/n64/monitor/cartridgetransferinit.c");
+        *libxg1_n64_monitor.a:cartridgetransferinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80075a20, "src/n64/monitor/monitorinit.c");
+        *libxg1_n64_monitor.a:monitorinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80075a8c, "src/n64/monitor/monitorcommands.c");
+        *libxg1_n64_monitor.a:monitorcommands.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80075cdc, "src/n64/monitor/monitorhostrequest.c");
+        *libxg1_n64_monitor.a:monitorhostrequest.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x80075d94, "src/common/stringutil.c");
         *libxg1_common.a:stringutil.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80075db4, "src/n64/hostcommand101.c");
-        *libxg1_n64.a:hostcommand101.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80075e00, "src/n64/hostfileopen.c");
-        *libxg1_n64.a:hostfileopen.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80075e90, "src/n64/hostfilenamerequest.c");
-        *libxg1_n64.a:hostfilenamerequest.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80075f20, "src/n64/hostfileclose.c");
-        *libxg1_n64.a:hostfileclose.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80075f88, "src/n64/monitorstreamread.c");
-        *libxg1_n64.a:monitorstreamread.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8007604c, "src/n64/monitorstreamwrite.c");
-        *libxg1_n64.a:monitorstreamwrite.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80076114, "src/n64/monitorhostcommand.c");
-        *libxg1_n64.a:monitorhostcommand.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80075db4, "src/n64/monitor/hostcommand101.c");
+        *libxg1_n64_monitor.a:hostcommand101.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80075e00, "src/n64/monitor/hostfileopen.c");
+        *libxg1_n64_monitor.a:hostfileopen.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80075e90, "src/n64/monitor/hostfilenamerequest.c");
+        *libxg1_n64_monitor.a:hostfilenamerequest.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80075f20, "src/n64/monitor/hostfileclose.c");
+        *libxg1_n64_monitor.a:hostfileclose.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80075f88, "src/n64/monitor/monitorstreamread.c");
+        *libxg1_n64_monitor.a:monitorstreamread.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8007604c, "src/n64/monitor/monitorstreamwrite.c");
+        *libxg1_n64_monitor.a:monitorstreamwrite.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80076114, "src/n64/monitor/monitorhostcommand.c");
+        *libxg1_n64_monitor.a:monitorhostcommand.c.obj(.text)
         KEEP(*image.o(.image.80076184))
-        ASSERT(ABSOLUTE(.) == 0x80076188, "src/n64/monitorvectorcontinuations.s");
-        *libxg1_n64.a:monitorvectorcontinuations.s.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800761f8, "src/n64/monitorvectors.s");
-        *libxg1_n64.a:monitorvectors.s.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800762a4, "src/n64/monitorcache.s");
-        *libxg1_n64.a:monitorcache.s.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800762dc, "src/n64/monitorstatus.c");
-        *libxg1_n64.a:monitorstatus.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800762f4, "src/n64/monitorexception.s");
-        *libxg1_n64.a:monitorexception.s.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80076188, "src/n64/monitor/monitorvectorcontinuations.s");
+        *libxg1_n64_monitor.a:monitorvectorcontinuations.s.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800761f8, "src/n64/monitor/monitorvectors.s");
+        *libxg1_n64_monitor.a:monitorvectors.s.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800762a4, "src/n64/monitor/monitorcache.s");
+        *libxg1_n64_monitor.a:monitorcache.s.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800762dc, "src/n64/monitor/monitorstatus.c");
+        *libxg1_n64_monitor.a:monitorstatus.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800762f4, "src/n64/monitor/monitorexception.s");
+        *libxg1_n64_monitor.a:monitorexception.s.obj(.text)
         KEEP(*image.o(.image.80076a0c))
         ASSERT(ABSOLUTE(.) == 0x80076a10, "src/n64/libultra/audio/rspcommands.s");
         *libxg1_n64_libultra_audio.a:rspcommands.s.obj(.rspcommands)
@@ -1500,286 +1500,286 @@ SECTIONS
     ASSERT(ADDR(.main) + SIZEOF(.main) == 0x8009b898, ".main size differs")
 
     .overlay 0x8009b898 : {
-        ASSERT(ABSOLUTE(.) == 0x8009b898, "src/n64/trackpickupload.c");
-        *libxg1_n64.a:trackpickupload.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009b8b0, "src/n64/trackpickup.c");
-        *libxg1_n64.a:trackpickup.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009b898, "src/n64/pickup/trackpickupload.c");
+        *libxg1_n64_pickup.a:trackpickupload.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009b8b0, "src/n64/pickup/trackpickup.c");
+        *libxg1_n64_pickup.a:trackpickup.c.obj(.rdata)
         KEEP(*image.o(.image.8009b9bc))
-        ASSERT(ABSOLUTE(.) == 0x8009b9c0, "src/n64/trackpickuprender.c");
-        *libxg1_n64.a:trackpickuprender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009b9c0, "src/n64/pickup/trackpickuprender.c");
+        *libxg1_n64_pickup.a:trackpickuprender.c.obj(.rdata)
         KEEP(*image.o(.image.8009b9c4))
-        ASSERT(ABSOLUTE(.) == 0x8009b9c8, "src/n64/trackpickuprecycle.c");
-        *libxg1_n64.a:trackpickuprecycle.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009b9c8, "src/n64/pickup/trackpickuprecycle.c");
+        *libxg1_n64_pickup.a:trackpickuprecycle.c.obj(.rdata)
         KEEP(*image.o(.image.8009b9cc))
-        ASSERT(ABSOLUTE(.) == 0x8009b9d0, "src/n64/trackpickupspawn.c");
-        *libxg1_n64.a:trackpickupspawn.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009b9d0, "src/n64/pickup/trackpickupspawn.c");
+        *libxg1_n64_pickup.a:trackpickupspawn.c.obj(.rdata)
         KEEP(*image.o(.image.8009b9dc))
-        ASSERT(ABSOLUTE(.) == 0x8009b9e0, "src/n64/pointlights.c");
-        *libxg1_n64.a:pointlights.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009b9ec, "src/n64/trackfog.c");
-        *libxg1_n64.a:trackfog.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009b9f8, "src/n64/followcamera.c");
-        *libxg1_n64.a:followcamera.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009bb60, "src/n64/pathclassify.c");
-        *libxg1_n64.a:pathclassify.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009b9e0, "src/n64/graphics/pointlights.c");
+        *libxg1_n64_graphics.a:pointlights.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009b9ec, "src/n64/track/trackfog.c");
+        *libxg1_n64_track.a:trackfog.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009b9f8, "src/n64/race/followcamera.c");
+        *libxg1_n64_race.a:followcamera.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009bb60, "src/n64/track/pathclassify.c");
+        *libxg1_n64_track.a:pathclassify.c.obj(.rdata)
         KEEP(*image.o(.image.8009bb64))
-        ASSERT(ABSOLUTE(.) == 0x8009bb74, "src/n64/savedpathframe.c");
-        *libxg1_n64.a:savedpathframe.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009bb7c, "src/n64/pathresolve.c");
-        *libxg1_n64.a:pathresolve.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009bb88, "src/n64/racerreposition.c");
-        *libxg1_n64.a:racerreposition.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009bb98, "src/n64/racerphysics.c");
-        *libxg1_n64.a:racerphysics.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009bb74, "src/n64/track/savedpathframe.c");
+        *libxg1_n64_track.a:savedpathframe.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009bb7c, "src/n64/track/pathresolve.c");
+        *libxg1_n64_track.a:pathresolve.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009bb88, "src/n64/race/racerreposition.c");
+        *libxg1_n64_race.a:racerreposition.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009bb98, "src/n64/race/racerphysics.c");
+        *libxg1_n64_race.a:racerphysics.c.obj(.rdata)
         KEEP(*image.o(.image.8009be44))
-        ASSERT(ABSOLUTE(.) == 0x8009be48, "src/n64/chaseformationinit.c");
-        *libxg1_n64.a:chaseformationinit.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009bec0, "src/n64/racerdetach.c");
-        *libxg1_n64.a:racerdetach.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009be48, "src/n64/weapon/chaseformationinit.c");
+        *libxg1_n64_weapon.a:chaseformationinit.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009bec0, "src/n64/race/racerdetach.c");
+        *libxg1_n64_race.a:racerdetach.c.obj(.rdata)
         KEEP(*image.o(.image.8009bec4))
-        ASSERT(ABSOLUTE(.) == 0x8009bec8, "src/n64/chaseformation.c");
-        *libxg1_n64.a:chaseformation.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009bec8, "src/n64/weapon/chaseformation.c");
+        *libxg1_n64_weapon.a:chaseformation.c.obj(.rdata)
         KEEP(*image.o(.image.8009bf1c))
-        ASSERT(ABSOLUTE(.) == 0x8009bf20, "src/n64/trackmotion.c");
-        *libxg1_n64.a:trackmotion.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009bf44, "src/n64/pathweightcompare.c");
-        *libxg1_n64.a:pathweightcompare.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009bf20, "src/n64/track/trackmotion.c");
+        *libxg1_n64_track.a:trackmotion.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009bf44, "src/n64/track/pathweightcompare.c");
+        *libxg1_n64_track.a:pathweightcompare.c.obj(.rdata)
         KEEP(*image.o(.image.8009bf4c))
-        ASSERT(ABSOLUTE(.) == 0x8009bf58, "src/n64/racerai.c");
-        *libxg1_n64.a:racerai.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009c1cc, "src/n64/finishranking.c");
-        *libxg1_n64.a:finishranking.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009c1d8, "src/n64/trackcollisiongeometry.c");
-        *libxg1_n64.a:trackcollisiongeometry.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009bf58, "src/n64/race/racerai.c");
+        *libxg1_n64_race.a:racerai.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c1cc, "src/n64/results/finishranking.c");
+        *libxg1_n64_results.a:finishranking.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c1d8, "src/n64/track/trackcollisiongeometry.c");
+        *libxg1_n64_track.a:trackcollisiongeometry.c.obj(.rdata)
         KEEP(*image.o(.image.8009c1e4))
-        ASSERT(ABSOLUTE(.) == 0x8009c1e8, "src/n64/proceduralquadload.c");
-        *libxg1_n64.a:proceduralquadload.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009c1fc, "src/n64/directionalquad.c");
-        *libxg1_n64.a:directionalquad.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c1e8, "src/n64/scene/proceduralquadload.c");
+        *libxg1_n64_scene.a:proceduralquadload.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c1fc, "src/n64/graphics/directionalquad.c");
+        *libxg1_n64_graphics.a:directionalquad.c.obj(.rdata)
         KEEP(*image.o(.image.8009c200))
-        ASSERT(ABSOLUTE(.) == 0x8009c218, "src/n64/sceneemitter.c");
-        *libxg1_n64.a:sceneemitter.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c218, "src/n64/scene/sceneemitter.c");
+        *libxg1_n64_scene.a:sceneemitter.c.obj(.rdata)
         KEEP(*image.o(.image.8009c220))
-        ASSERT(ABSOLUTE(.) == 0x8009c22c, "src/n64/randomdrift.c");
-        *libxg1_n64.a:randomdrift.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009c238, "src/n64/impactinit.c");
-        *libxg1_n64.a:impactinit.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009c240, "src/n64/racerimpactframe.c");
-        *libxg1_n64.a:racerimpactframe.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c22c, "src/n64/effect/randomdrift.c");
+        *libxg1_n64_effect.a:randomdrift.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c238, "src/n64/effect/impactinit.c");
+        *libxg1_n64_effect.a:impactinit.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c240, "src/n64/effect/racerimpactframe.c");
+        *libxg1_n64_effect.a:racerimpactframe.c.obj(.rdata)
         KEEP(*image.o(.image.8009c248))
-        ASSERT(ABSOLUTE(.) == 0x8009c270, "src/n64/racerimpact.c");
-        *libxg1_n64.a:racerimpact.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009c2c0, "src/n64/racerimpactrender.c");
-        *libxg1_n64.a:racerimpactrender.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009c2c8, "src/n64/beamemitter.c");
-        *libxg1_n64.a:beamemitter.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c270, "src/n64/effect/racerimpact.c");
+        *libxg1_n64_effect.a:racerimpact.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c2c0, "src/n64/effect/racerimpactrender.c");
+        *libxg1_n64_effect.a:racerimpactrender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c2c8, "src/n64/effect/beamemitter.c");
+        *libxg1_n64_effect.a:beamemitter.c.obj(.rdata)
         KEEP(*image.o(.image.8009c354))
-        ASSERT(ABSOLUTE(.) == 0x8009c358, "src/n64/beamemitterrender.c");
-        *libxg1_n64.a:beamemitterrender.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009c368, "src/n64/beamemittercreate.c");
-        *libxg1_n64.a:beamemittercreate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c358, "src/n64/effect/beamemitterrender.c");
+        *libxg1_n64_effect.a:beamemitterrender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c368, "src/n64/effect/beamemittercreate.c");
+        *libxg1_n64_effect.a:beamemittercreate.c.obj(.rdata)
         KEEP(*image.o(.image.8009c37c))
-        ASSERT(ABSOLUTE(.) == 0x8009c3b0, "src/n64/weaponcontrols.c");
-        *libxg1_n64.a:weaponcontrols.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009c520, "src/n64/areaexplosioncreate.c");
-        *libxg1_n64.a:areaexplosioncreate.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009c7b4, "src/n64/areaexplosion.c");
-        *libxg1_n64.a:areaexplosion.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009c7c0, "src/n64/shockwavecreate.c");
-        *libxg1_n64.a:shockwavecreate.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009c7d4, "src/n64/shockwaveburst.c");
-        *libxg1_n64.a:shockwaveburst.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009c838, "src/n64/shockwaverender.c");
-        *libxg1_n64.a:shockwaverender.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009c854, "src/n64/spinningblastcreate.c");
-        *libxg1_n64.a:spinningblastcreate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c3b0, "src/n64/weapon/weaponcontrols.c");
+        *libxg1_n64_weapon.a:weaponcontrols.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c520, "src/n64/effect/areaexplosioncreate.c");
+        *libxg1_n64_effect.a:areaexplosioncreate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c7b4, "src/n64/effect/areaexplosion.c");
+        *libxg1_n64_effect.a:areaexplosion.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c7c0, "src/n64/effect/shockwavecreate.c");
+        *libxg1_n64_effect.a:shockwavecreate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c7d4, "src/n64/effect/shockwaveburst.c");
+        *libxg1_n64_effect.a:shockwaveburst.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c838, "src/n64/effect/shockwaverender.c");
+        *libxg1_n64_effect.a:shockwaverender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c854, "src/n64/effect/spinningblastcreate.c");
+        *libxg1_n64_effect.a:spinningblastcreate.c.obj(.rdata)
         KEEP(*image.o(.image.8009c864))
-        ASSERT(ABSOLUTE(.) == 0x8009c8b8, "src/n64/spinningblast.c");
-        *libxg1_n64.a:spinningblast.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c8b8, "src/n64/effect/spinningblast.c");
+        *libxg1_n64_effect.a:spinningblast.c.obj(.rdata)
         KEEP(*image.o(.image.8009c8c4))
-        ASSERT(ABSOLUTE(.) == 0x8009c8d8, "src/n64/weaponhud.c");
-        *libxg1_n64.a:weaponhud.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c8d8, "src/n64/hud/weaponhud.c");
+        *libxg1_n64_hud.a:weaponhud.c.obj(.rdata)
         KEEP(*image.o(.image.8009c8f0))
-        ASSERT(ABSOLUTE(.) == 0x8009c908, "src/n64/turnindicator.c");
-        *libxg1_n64.a:turnindicator.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c908, "src/n64/hud/turnindicator.c");
+        *libxg1_n64_hud.a:turnindicator.c.obj(.rdata)
         KEEP(*image.o(.image.8009c920))
-        ASSERT(ABSOLUTE(.) == 0x8009c930, "src/n64/healthgauge.c");
-        *libxg1_n64.a:healthgauge.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c930, "src/n64/hud/healthgauge.c");
+        *libxg1_n64_hud.a:healthgauge.c.obj(.rdata)
         KEEP(*image.o(.image.8009c944))
-        ASSERT(ABSOLUTE(.) == 0x8009c948, "src/n64/energygauge.c");
-        *libxg1_n64.a:energygauge.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009c950, "src/n64/countdownsprite.c");
-        *libxg1_n64.a:countdownsprite.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c948, "src/n64/hud/energygauge.c");
+        *libxg1_n64_hud.a:energygauge.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c950, "src/n64/frontend/countdownsprite.c");
+        *libxg1_n64_frontend.a:countdownsprite.c.obj(.rdata)
         KEEP(*image.o(.image.8009c994))
-        ASSERT(ABSOLUTE(.) == 0x8009c9d0, "src/n64/rearradar.c");
-        *libxg1_n64.a:rearradar.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009ca2c, "src/n64/opponentmarkers.c");
-        *libxg1_n64.a:opponentmarkers.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009ca50, "src/n64/raceprogressstrip.c");
-        *libxg1_n64.a:raceprogressstrip.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009caa0, "src/n64/fading_racer_notification.c");
-        *libxg1_n64.a:fading_racer_notification.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009c9d0, "src/n64/hud/rearradar.c");
+        *libxg1_n64_hud.a:rearradar.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ca2c, "src/n64/hud/opponentmarkers.c");
+        *libxg1_n64_hud.a:opponentmarkers.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ca50, "src/n64/hud/raceprogressstrip.c");
+        *libxg1_n64_hud.a:raceprogressstrip.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009caa0, "src/n64/results/fading_racer_notification.c");
+        *libxg1_n64_results.a:fading_racer_notification.c.obj(.rdata)
         KEEP(*image.o(.image.8009caa4))
-        ASSERT(ABSOLUTE(.) == 0x8009cac0, "src/n64/fullracehud.c");
-        *libxg1_n64.a:fullracehud.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009cac0, "src/n64/hud/fullracehud.c");
+        *libxg1_n64_hud.a:fullracehud.c.obj(.rdata)
         KEEP(*image.o(.image.8009caf4))
-        ASSERT(ABSOLUTE(.) == 0x8009caf8, "src/n64/wideracehud.c");
-        *libxg1_n64.a:wideracehud.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009caf8, "src/n64/hud/wideracehud.c");
+        *libxg1_n64_hud.a:wideracehud.c.obj(.rdata)
         KEEP(*image.o(.image.8009cb2c))
-        ASSERT(ABSOLUTE(.) == 0x8009cb30, "src/n64/tallracehud.c");
-        *libxg1_n64.a:tallracehud.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009cb30, "src/n64/hud/tallracehud.c");
+        *libxg1_n64_hud.a:tallracehud.c.obj(.rdata)
         KEEP(*image.o(.image.8009cb64))
-        ASSERT(ABSOLUTE(.) == 0x8009cb7c, "src/n64/racerspeedtext.c");
-        *libxg1_n64.a:racerspeedtext.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009cb7c, "src/n64/hud/racerspeedtext.c");
+        *libxg1_n64_hud.a:racerspeedtext.c.obj(.rdata)
         KEEP(*image.o(.image.8009cb80))
-        ASSERT(ABSOLUTE(.) == 0x8009cba0, "src/n64/hudweaponenergy.c");
-        *libxg1_n64.a:hudweaponenergy.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009cba0, "src/n64/hud/hudweaponenergy.c");
+        *libxg1_n64_hud.a:hudweaponenergy.c.obj(.rdata)
         KEEP(*image.o(.image.8009cba8))
-        ASSERT(ABSOLUTE(.) == 0x8009cbc0, "src/n64/textracehud.c");
-        *libxg1_n64.a:textracehud.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009cbc0, "src/n64/hud/textracehud.c");
+        *libxg1_n64_hud.a:textracehud.c.obj(.rdata)
         KEEP(*image.o(.image.8009cc04))
-        ASSERT(ABSOLUTE(.) == 0x8009cc10, "src/n64/pooledshotupdate.c");
-        *libxg1_n64.a:pooledshotupdate.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009cc54, "src/n64/pooledshots.c");
-        *libxg1_n64.a:pooledshots.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009cc88, "src/n64/shotdispatch.c");
-        *libxg1_n64.a:shotdispatch.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009cc10, "src/n64/weapon/pooledshotupdate.c");
+        *libxg1_n64_weapon.a:pooledshotupdate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009cc54, "src/n64/weapon/pooledshots.c");
+        *libxg1_n64_weapon.a:pooledshots.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009cc88, "src/n64/weapon/shotdispatch.c");
+        *libxg1_n64_weapon.a:shotdispatch.c.obj(.rdata)
         KEEP(*image.o(.image.8009ccec))
-        ASSERT(ABSOLUTE(.) == 0x8009ccf0, "src/n64/spreadvolley.c");
-        *libxg1_n64.a:spreadvolley.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ccf0, "src/n64/weapon/spreadvolley.c");
+        *libxg1_n64_weapon.a:spreadvolley.c.obj(.rdata)
         KEEP(*image.o(.image.8009cd04))
-        ASSERT(ABSOLUTE(.) == 0x8009cd08, "src/n64/guidedformationcreate.c");
-        *libxg1_n64.a:guidedformationcreate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009cd08, "src/n64/weapon/guidedformationcreate.c");
+        *libxg1_n64_weapon.a:guidedformationcreate.c.obj(.rdata)
         KEEP(*image.o(.image.8009cd3c))
-        ASSERT(ABSOLUTE(.) == 0x8009cd40, "src/n64/projectileformation.c");
-        *libxg1_n64.a:projectileformation.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009cd40, "src/n64/weapon/projectileformation.c");
+        *libxg1_n64_weapon.a:projectileformation.c.obj(.rdata)
         KEEP(*image.o(.image.8009cd70))
-        ASSERT(ABSOLUTE(.) == 0x8009cd88, "src/n64/projectilecreate.c");
-        *libxg1_n64.a:projectilecreate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009cd88, "src/n64/weapon/projectilecreate.c");
+        *libxg1_n64_weapon.a:projectilecreate.c.obj(.rdata)
         KEEP(*image.o(.image.8009cdcc))
-        ASSERT(ABSOLUTE(.) == 0x8009cde8, "src/n64/weaponprojectile.c");
-        *libxg1_n64.a:weaponprojectile.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009cde8, "src/n64/weapon/weaponprojectile.c");
+        *libxg1_n64_weapon.a:weaponprojectile.c.obj(.rdata)
         KEEP(*image.o(.image.8009ce3c))
-        ASSERT(ABSOLUTE(.) == 0x8009ce40, "src/n64/projectilerender.c");
-        *libxg1_n64.a:projectilerender.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009ce58, "src/n64/weaponupdate.c");
-        *libxg1_n64.a:weaponupdate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ce40, "src/n64/weapon/projectilerender.c");
+        *libxg1_n64_weapon.a:projectilerender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ce58, "src/n64/weapon/weaponupdate.c");
+        *libxg1_n64_weapon.a:weaponupdate.c.obj(.rdata)
         KEEP(*image.o(.image.8009dbb4))
-        ASSERT(ABSOLUTE(.) == 0x8009dc28, "src/n64/ballisticcreate.c");
-        *libxg1_n64.a:ballisticcreate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009dc28, "src/n64/weapon/ballisticcreate.c");
+        *libxg1_n64_weapon.a:ballisticcreate.c.obj(.rdata)
         KEEP(*image.o(.image.8009dc2c))
-        ASSERT(ABSOLUTE(.) == 0x8009dc48, "src/n64/ballisticupdate.c");
-        *libxg1_n64.a:ballisticupdate.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009dc64, "src/n64/ballisticrender.c");
-        *libxg1_n64.a:ballisticrender.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009dc78, "src/n64/tripwirecreate.c");
-        *libxg1_n64.a:tripwirecreate.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009dc80, "src/n64/tripwire.c");
-        *libxg1_n64.a:tripwire.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009dc48, "src/n64/weapon/ballisticupdate.c");
+        *libxg1_n64_weapon.a:ballisticupdate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009dc64, "src/n64/weapon/ballisticrender.c");
+        *libxg1_n64_weapon.a:ballisticrender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009dc78, "src/n64/weapon/tripwirecreate.c");
+        *libxg1_n64_weapon.a:tripwirecreate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009dc80, "src/n64/weapon/tripwire.c");
+        *libxg1_n64_weapon.a:tripwire.c.obj(.rdata)
         KEEP(*image.o(.image.8009dcec))
-        ASSERT(ABSOLUTE(.) == 0x8009dcf0, "src/n64/tripwirerender.c");
-        *libxg1_n64.a:tripwirerender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009dcf0, "src/n64/weapon/tripwirerender.c");
+        *libxg1_n64_weapon.a:tripwirerender.c.obj(.rdata)
         KEEP(*image.o(.image.8009dd0c))
-        ASSERT(ABSOLUTE(.) == 0x8009dd10, "src/n64/racershadowcreate.c");
-        *libxg1_n64.a:racershadowcreate.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009dd18, "src/n64/racershadow.c");
-        *libxg1_n64.a:racershadow.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009dd10, "src/n64/effect/racershadowcreate.c");
+        *libxg1_n64_effect.a:racershadowcreate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009dd18, "src/n64/effect/racershadow.c");
+        *libxg1_n64_effect.a:racershadow.c.obj(.rdata)
         KEEP(*image.o(.image.8009dd4c))
-        ASSERT(ABSOLUTE(.) == 0x8009dd50, "src/n64/portalgrid.c");
-        *libxg1_n64.a:portalgrid.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009dd50, "src/n64/track/portalgrid.c");
+        *libxg1_n64_track.a:portalgrid.c.obj(.rdata)
         KEEP(*image.o(.image.8009ddcc))
-        ASSERT(ABSOLUTE(.) == 0x8009ddd0, "src/n64/trackportalload.c");
-        *libxg1_n64.a:trackportalload.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ddd0, "src/n64/track/trackportalload.c");
+        *libxg1_n64_track.a:trackportalload.c.obj(.rdata)
         KEEP(*image.o(.image.8009dde4))
-        ASSERT(ABSOLUTE(.) == 0x8009dde8, "src/n64/teleportpair.c");
-        *libxg1_n64.a:teleportpair.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009ddf0, "src/n64/recoveryportal.c");
-        *libxg1_n64.a:recoveryportal.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009de00, "src/n64/racerportalupdate.c");
-        *libxg1_n64.a:racerportalupdate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009dde8, "src/n64/track/teleportpair.c");
+        *libxg1_n64_track.a:teleportpair.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ddf0, "src/n64/track/recoveryportal.c");
+        *libxg1_n64_track.a:recoveryportal.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009de00, "src/n64/track/racerportalupdate.c");
+        *libxg1_n64_track.a:racerportalupdate.c.obj(.rdata)
         KEEP(*image.o(.image.8009de04))
-        ASSERT(ABSOLUTE(.) == 0x8009de08, "src/n64/portaltransit.c");
-        *libxg1_n64.a:portaltransit.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009de08, "src/n64/track/portaltransit.c");
+        *libxg1_n64_track.a:portaltransit.c.obj(.rdata)
         KEEP(*image.o(.image.8009dec4))
-        ASSERT(ABSOLUTE(.) == 0x8009dec8, "src/n64/portalmembrane.c");
-        *libxg1_n64.a:portalmembrane.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009deec, "src/n64/portalwaves.c");
-        *libxg1_n64.a:portalwaves.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009df18, "src/n64/portalnormals.c");
-        *libxg1_n64.a:portalnormals.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009dec8, "src/n64/track/portalmembrane.c");
+        *libxg1_n64_track.a:portalmembrane.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009deec, "src/n64/track/portalwaves.c");
+        *libxg1_n64_track.a:portalwaves.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009df18, "src/n64/track/portalnormals.c");
+        *libxg1_n64_track.a:portalnormals.c.obj(.rdata)
         KEEP(*image.o(.image.8009df28))
-        ASSERT(ABSOLUTE(.) == 0x8009df34, "src/n64/playlistupdate.c");
-        *libxg1_n64.a:playlistupdate.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009df38, "src/n64/transitionpattern.c");
-        *libxg1_n64.a:transitionpattern.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009df34, "src/n64/scene/playlistupdate.c");
+        *libxg1_n64_scene.a:playlistupdate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009df38, "src/n64/transition/transitionpattern.c");
+        *libxg1_n64_transition.a:transitionpattern.c.obj(.rdata)
         KEEP(*image.o(.image.8009df5c))
-        ASSERT(ABSOLUTE(.) == 0x8009df74, "src/n64/playlistrender.c");
-        *libxg1_n64.a:playlistrender.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009df98, "src/n64/playlistsound.c");
-        *libxg1_n64.a:playlistsound.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009e058, "src/n64/playlistsoundchannel.c");
-        *libxg1_n64.a:playlistsoundchannel.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009df74, "src/n64/scene/playlistrender.c");
+        *libxg1_n64_scene.a:playlistrender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009df98, "src/n64/audio/playlistsound.c");
+        *libxg1_n64_audio.a:playlistsound.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e058, "src/n64/audio/playlistsoundchannel.c");
+        *libxg1_n64_audio.a:playlistsoundchannel.c.obj(.rdata)
         KEEP(*image.o(.image.8009e060))
-        ASSERT(ABSOLUTE(.) == 0x8009e0e8, "src/n64/textentryupdate.c");
-        *libxg1_n64.a:textentryupdate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e0e8, "src/n64/frontend/textentryupdate.c");
+        *libxg1_n64_frontend.a:textentryupdate.c.obj(.rdata)
         KEEP(*image.o(.image.8009e114))
-        ASSERT(ABSOLUTE(.) == 0x8009e130, "src/n64/textentrycharacter.c");
-        *libxg1_n64.a:textentrycharacter.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e130, "src/n64/frontend/textentrycharacter.c");
+        *libxg1_n64_frontend.a:textentrycharacter.c.obj(.rdata)
         KEEP(*image.o(.image.8009e174))
-        ASSERT(ABSOLUTE(.) == 0x8009e180, "src/n64/textentrywidget.c");
-        *libxg1_n64.a:textentrywidget.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e180, "src/n64/frontend/textentrywidget.c");
+        *libxg1_n64_frontend.a:textentrywidget.c.obj(.rdata)
         KEEP(*image.o(.image.8009e1a4))
-        ASSERT(ABSOLUTE(.) == 0x8009e1a8, "src/n64/racemodeselectioninit.c");
-        *libxg1_n64.a:racemodeselectioninit.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e1a8, "src/n64/frontend/racemodeselectioninit.c");
+        *libxg1_n64_frontend.a:racemodeselectioninit.c.obj(.rdata)
         KEEP(*image.o(.image.8009e1ac))
-        ASSERT(ABSOLUTE(.) == 0x8009e1dc, "src/n64/racemoderender.c");
-        *libxg1_n64.a:racemoderender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e1dc, "src/n64/frontend/racemoderender.c");
+        *libxg1_n64_frontend.a:racemoderender.c.obj(.rdata)
         KEEP(*image.o(.image.8009e1e4))
-        ASSERT(ABSOLUTE(.) == 0x8009e1f0, "src/n64/modecategoryupdate.c");
-        *libxg1_n64.a:modecategoryupdate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e1f0, "src/n64/frontend/modecategoryupdate.c");
+        *libxg1_n64_frontend.a:modecategoryupdate.c.obj(.rdata)
         KEEP(*image.o(.image.8009e21c))
-        ASSERT(ABSOLUTE(.) == 0x8009e220, "src/n64/modecategory.c");
-        *libxg1_n64.a:modecategory.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e220, "src/n64/frontend/modecategory.c");
+        *libxg1_n64_frontend.a:modecategory.c.obj(.rdata)
         KEEP(*image.o(.image.8009e26c))
-        ASSERT(ABSOLUTE(.) == 0x8009e290, "src/n64/trackrecordpreview.c");
-        *libxg1_n64.a:trackrecordpreview.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e290, "src/n64/frontend/trackrecordpreview.c");
+        *libxg1_n64_frontend.a:trackrecordpreview.c.obj(.rdata)
         KEEP(*image.o(.image.8009e29c))
-        ASSERT(ABSOLUTE(.) == 0x8009e2a8, "src/n64/artworkpanel.c");
-        *libxg1_n64.a:artworkpanel.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e2a8, "src/n64/frontend/artworkpanel.c");
+        *libxg1_n64_frontend.a:artworkpanel.c.obj(.rdata)
         KEEP(*image.o(.image.8009e2fc))
-        ASSERT(ABSOLUTE(.) == 0x8009e300, "src/n64/selectionpanellayout.c");
-        *libxg1_n64.a:selectionpanellayout.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009e318, "src/n64/vehicleselectionpanelinit.c");
-        *libxg1_n64.a:vehicleselectionpanelinit.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e300, "src/n64/frontend/selectionpanellayout.c");
+        *libxg1_n64_frontend.a:selectionpanellayout.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e318, "src/n64/frontend/vehicleselectionpanelinit.c");
+        *libxg1_n64_frontend.a:vehicleselectionpanelinit.c.obj(.rdata)
         KEEP(*image.o(.image.8009e324))
-        ASSERT(ABSOLUTE(.) == 0x8009e328, "src/n64/selectionpanel.c");
-        *libxg1_n64.a:selectionpanel.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e328, "src/n64/frontend/selectionpanel.c");
+        *libxg1_n64_frontend.a:selectionpanel.c.obj(.rdata)
         KEEP(*image.o(.image.8009e50c))
-        ASSERT(ABSOLUTE(.) == 0x8009e588, "src/n64/controllersettings.c");
-        *libxg1_n64.a:controllersettings.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e588, "src/n64/input/controllersettings.c");
+        *libxg1_n64_input.a:controllersettings.c.obj(.rdata)
         KEEP(*image.o(.image.8009e644))
-        ASSERT(ABSOLUTE(.) == 0x8009e654, "src/n64/selectionpanelrender.c");
-        *libxg1_n64.a:selectionpanelrender.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009e668, "src/n64/resultssaveprompt.c");
-        *libxg1_n64.a:resultssaveprompt.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e654, "src/n64/frontend/selectionpanelrender.c");
+        *libxg1_n64_frontend.a:selectionpanelrender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e668, "src/n64/results/resultssaveprompt.c");
+        *libxg1_n64_results.a:resultssaveprompt.c.obj(.rdata)
         KEEP(*image.o(.image.8009e694))
-        ASSERT(ABSOLUTE(.) == 0x8009e6a8, "src/n64/resultsinit.c");
-        *libxg1_n64.a:resultsinit.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009e6d8, "src/n64/resultscascade.c");
-        *libxg1_n64.a:resultscascade.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e6a8, "src/n64/results/resultsinit.c");
+        *libxg1_n64_results.a:resultsinit.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e6d8, "src/n64/results/resultscascade.c");
+        *libxg1_n64_results.a:resultscascade.c.obj(.rdata)
         KEEP(*image.o(.image.8009e6ec))
-        ASSERT(ABSOLUTE(.) == 0x8009e6f0, "src/n64/resultscell.c");
-        *libxg1_n64.a:resultscell.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009e748, "src/n64/resultsmodel.c");
-        *libxg1_n64.a:resultsmodel.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009e7a8, "src/n64/postraceresults.c");
-        *libxg1_n64.a:postraceresults.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e6f0, "src/n64/results/resultscell.c");
+        *libxg1_n64_results.a:resultscell.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e748, "src/n64/results/resultsmodel.c");
+        *libxg1_n64_results.a:resultsmodel.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e7a8, "src/n64/results/postraceresults.c");
+        *libxg1_n64_results.a:postraceresults.c.obj(.rdata)
         KEEP(*image.o(.image.8009e8bc))
-        ASSERT(ABSOLUTE(.) == 0x8009e8e0, "src/n64/framebuffertiles.c");
-        *libxg1_n64.a:framebuffertiles.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e8e0, "src/n64/transition/framebuffertiles.c");
+        *libxg1_n64_transition.a:framebuffertiles.c.obj(.rdata)
         KEEP(*image.o(.image.8009e8ec))
-        ASSERT(ABSOLUTE(.) == 0x8009e8f0, "src/n64/framebufferfold.c");
-        *libxg1_n64.a:framebufferfold.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e8f0, "src/n64/transition/framebufferfold.c");
+        *libxg1_n64_transition.a:framebufferfold.c.obj(.rdata)
         KEEP(*image.o(.image.8009e92c))
         ASSERT(ABSOLUTE(.) == 0x8009e938, "src/common/pointoscillatorinit.c");
         *libxg1_common.a:pointoscillatorinit.c.obj(.rdata)
@@ -1788,32 +1788,32 @@ SECTIONS
         KEEP(*image.o(.image.8009e974))
         ASSERT(ABSOLUTE(.) == 0x8009e978, "src/common/triangleraster.c");
         *libxg1_common.a:triangleraster.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009e97c, "src/n64/menubackgroundinit.c");
-        *libxg1_n64.a:menubackgroundinit.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e97c, "src/n64/frontend/menubackgroundinit.c");
+        *libxg1_n64_frontend.a:menubackgroundinit.c.obj(.rdata)
         KEEP(*image.o(.image.8009e984))
-        ASSERT(ABSOLUTE(.) == 0x8009e98c, "src/n64/proceduralbackground.c");
-        *libxg1_n64.a:proceduralbackground.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e98c, "src/n64/frontend/proceduralbackground.c");
+        *libxg1_n64_frontend.a:proceduralbackground.c.obj(.rdata)
         KEEP(*image.o(.image.8009e99c))
-        ASSERT(ABSOLUTE(.) == 0x8009e9a0, "src/n64/tournamentroster.c");
-        *libxg1_n64.a:tournamentroster.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e9a0, "src/n64/tournament/tournamentroster.c");
+        *libxg1_n64_tournament.a:tournamentroster.c.obj(.rdata)
         KEEP(*image.o(.image.8009e9b8))
-        ASSERT(ABSOLUTE(.) == 0x8009e9f8, "src/n64/bracketsubtree.c");
-        *libxg1_n64.a:bracketsubtree.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009e9f8, "src/n64/tournament/bracketsubtree.c");
+        *libxg1_n64_tournament.a:bracketsubtree.c.obj(.rdata)
         KEEP(*image.o(.image.8009ea0c))
-        ASSERT(ABSOLUTE(.) == 0x8009ea24, "src/n64/bracketbackground.c");
-        *libxg1_n64.a:bracketbackground.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ea24, "src/n64/tournament/bracketbackground.c");
+        *libxg1_n64_tournament.a:bracketbackground.c.obj(.rdata)
         KEEP(*image.o(.image.8009ea28))
-        ASSERT(ABSOLUTE(.) == 0x8009ea58, "src/n64/screenflashdata.c");
-        *libxg1_n64.a:screenflashdata.c.obj(.rodata)
-        ASSERT(ABSOLUTE(.) == 0x8009ea5c, "src/n64/screenflashdecay.c");
-        *libxg1_n64.a:screenflashdecay.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009ea68, "src/n64/screenflash.c");
-        *libxg1_n64.a:screenflash.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ea58, "src/n64/graphics/screenflashdata.c");
+        *libxg1_n64_graphics.a:screenflashdata.c.obj(.rodata)
+        ASSERT(ABSOLUTE(.) == 0x8009ea5c, "src/n64/graphics/screenflashdecay.c");
+        *libxg1_n64_graphics.a:screenflashdecay.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ea68, "src/n64/graphics/screenflash.c");
+        *libxg1_n64_graphics.a:screenflash.c.obj(.rdata)
         KEEP(*image.o(.image.8009ea70))
-        ASSERT(ABSOLUTE(.) == 0x8009eaa8, "src/n64/collisiontrailupdate.c");
-        *libxg1_n64.a:collisiontrailupdate.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009eae0, "src/n64/collisiontrail.c");
-        *libxg1_n64.a:collisiontrail.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009eaa8, "src/n64/effect/collisiontrailupdate.c");
+        *libxg1_n64_effect.a:collisiontrailupdate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009eae0, "src/n64/effect/collisiontrail.c");
+        *libxg1_n64_effect.a:collisiontrail.c.obj(.rdata)
         KEEP(*image.o(.image.8009eafc))
         ASSERT(ABSOLUTE(.) == 0x8009eb30, "src/common/animationposition.c");
         *libxg1_common.a:animationposition.c.obj(.rdata)
@@ -1824,734 +1824,734 @@ SECTIONS
         ASSERT(ABSOLUTE(.) == 0x8009ec30, "src/common/bezierevaluate.c");
         *libxg1_common.a:bezierevaluate.c.obj(.rdata)
         KEEP(*image.o(.image.8009ec44))
-        ASSERT(ABSOLUTE(.) == 0x8009ecd8, "src/n64/animatedemitter.c");
-        *libxg1_n64.a:animatedemitter.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ecd8, "src/n64/scene/animatedemitter.c");
+        *libxg1_n64_scene.a:animatedemitter.c.obj(.rdata)
         KEEP(*image.o(.image.8009ecdc))
-        ASSERT(ABSOLUTE(.) == 0x8009ed00, "src/n64/animateddirectionalquad.c");
-        *libxg1_n64.a:animateddirectionalquad.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ed00, "src/n64/graphics/animateddirectionalquad.c");
+        *libxg1_n64_graphics.a:animateddirectionalquad.c.obj(.rdata)
         KEEP(*image.o(.image.8009ed04))
-        ASSERT(ABSOLUTE(.) == 0x8009ed28, "src/n64/animatedlensflare.c");
-        *libxg1_n64.a:animatedlensflare.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009ed30, "src/n64/animationtransform.c");
-        *libxg1_n64.a:animationtransform.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ed28, "src/n64/scene/animatedlensflare.c");
+        *libxg1_n64_scene.a:animatedlensflare.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ed30, "src/n64/scene/animationtransform.c");
+        *libxg1_n64_scene.a:animationtransform.c.obj(.rdata)
         KEEP(*image.o(.image.8009ed34))
-        ASSERT(ABSOLUTE(.) == 0x8009ed38, "src/n64/animationcamera.c");
-        *libxg1_n64.a:animationcamera.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ed38, "src/n64/scene/animationcamera.c");
+        *libxg1_n64_scene.a:animationcamera.c.obj(.rdata)
         KEEP(*image.o(.image.8009ed4c))
-        ASSERT(ABSOLUTE(.) == 0x8009ed50, "src/n64/animationlight.c");
-        *libxg1_n64.a:animationlight.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ed50, "src/n64/scene/animationlight.c");
+        *libxg1_n64_scene.a:animationlight.c.obj(.rdata)
         KEEP(*image.o(.image.8009ed94))
-        ASSERT(ABSOLUTE(.) == 0x8009eda0, "src/n64/cheatlabel.c");
-        *libxg1_n64.a:cheatlabel.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009eda0, "src/n64/frontend/cheatlabel.c");
+        *libxg1_n64_frontend.a:cheatlabel.c.obj(.rdata)
         KEEP(*image.o(.image.8009eda4))
-        ASSERT(ABSOLUTE(.) == 0x8009eda8, "src/n64/multipartmodel.c");
-        *libxg1_n64.a:multipartmodel.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009eda8, "src/n64/scene/multipartmodel.c");
+        *libxg1_n64_scene.a:multipartmodel.c.obj(.rdata)
         KEEP(*image.o(.image.8009edb4))
-        ASSERT(ABSOLUTE(.) == 0x8009edb8, "src/n64/spinningmesh.c");
-        *libxg1_n64.a:spinningmesh.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009edb8, "src/n64/effect/spinningmesh.c");
+        *libxg1_n64_effect.a:spinningmesh.c.obj(.rdata)
         KEEP(*image.o(.image.8009edcc))
-        ASSERT(ABSOLUTE(.) == 0x8009edd0, "src/n64/animationmodel.c");
-        *libxg1_n64.a:animationmodel.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009edd0, "src/n64/scene/animationmodel.c");
+        *libxg1_n64_scene.a:animationmodel.c.obj(.rdata)
         KEEP(*image.o(.image.8009edec))
-        ASSERT(ABSOLUTE(.) == 0x8009ee20, "src/n64/scheduledanimationrender.c");
-        *libxg1_n64.a:scheduledanimationrender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ee20, "src/n64/scene/scheduledanimationrender.c");
+        *libxg1_n64_scene.a:scheduledanimationrender.c.obj(.rdata)
         KEEP(*image.o(.image.8009ee24))
-        ASSERT(ABSOLUTE(.) == 0x8009ee78, "src/n64/rotatingbeam.c");
-        *libxg1_n64.a:rotatingbeam.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009ee90, "src/n64/wavingpanelinit.c");
-        *libxg1_n64.a:wavingpanelinit.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ee78, "src/n64/effect/rotatingbeam.c");
+        *libxg1_n64_effect.a:rotatingbeam.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ee90, "src/n64/frontend/wavingpanelinit.c");
+        *libxg1_n64_frontend.a:wavingpanelinit.c.obj(.rdata)
         KEEP(*image.o(.image.8009ee94))
-        ASSERT(ABSOLUTE(.) == 0x8009ee98, "src/n64/wavingoscillators.c");
-        *libxg1_n64.a:wavingoscillators.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009ef48, "src/n64/wavingpanelmesh.c");
-        *libxg1_n64.a:wavingpanelmesh.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ee98, "src/n64/frontend/wavingoscillators.c");
+        *libxg1_n64_frontend.a:wavingoscillators.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ef48, "src/n64/frontend/wavingpanelmesh.c");
+        *libxg1_n64_frontend.a:wavingpanelmesh.c.obj(.rdata)
         KEEP(*image.o(.image.8009ef5c))
-        ASSERT(ABSOLUTE(.) == 0x8009ef68, "src/n64/speedsiphon.c");
-        *libxg1_n64.a:speedsiphon.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009ef68, "src/n64/weapon/speedsiphon.c");
+        *libxg1_n64_weapon.a:speedsiphon.c.obj(.rdata)
         KEEP(*image.o(.image.8009efac))
-        ASSERT(ABSOLUTE(.) == 0x8009efc8, "src/n64/speedsiphonrender.c");
-        *libxg1_n64.a:speedsiphonrender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009efc8, "src/n64/weapon/speedsiphonrender.c");
+        *libxg1_n64_weapon.a:speedsiphonrender.c.obj(.rdata)
         KEEP(*image.o(.image.8009efd0))
-        ASSERT(ABSOLUTE(.) == 0x8009f010, "src/n64/lensflareload.c");
-        *libxg1_n64.a:lensflareload.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f010, "src/n64/scene/lensflareload.c");
+        *libxg1_n64_scene.a:lensflareload.c.obj(.rdata)
         KEEP(*image.o(.image.8009f014))
-        ASSERT(ABSOLUTE(.) == 0x8009f018, "src/n64/lensflareproject.c");
-        *libxg1_n64.a:lensflareproject.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f018, "src/n64/scene/lensflareproject.c");
+        *libxg1_n64_scene.a:lensflareproject.c.obj(.rdata)
         KEEP(*image.o(.image.8009f04c))
-        ASSERT(ABSOLUTE(.) == 0x8009f050, "src/n64/lensflareghost.c");
-        *libxg1_n64.a:lensflareghost.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009f07c, "src/n64/lensflarerender.c");
-        *libxg1_n64.a:lensflarerender.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009f0e8, "src/n64/lensflareocclusion.c");
-        *libxg1_n64.a:lensflareocclusion.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f050, "src/n64/scene/lensflareghost.c");
+        *libxg1_n64_scene.a:lensflareghost.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f07c, "src/n64/scene/lensflarerender.c");
+        *libxg1_n64_scene.a:lensflarerender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f0e8, "src/n64/scene/lensflareocclusion.c");
+        *libxg1_n64_scene.a:lensflareocclusion.c.obj(.rdata)
         KEEP(*image.o(.image.8009f0f8))
-        ASSERT(ABSOLUTE(.) == 0x8009f100, "src/n64/trackflashrender.c");
-        *libxg1_n64.a:trackflashrender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f100, "src/n64/effect/trackflashrender.c");
+        *libxg1_n64_effect.a:trackflashrender.c.obj(.rdata)
         KEEP(*image.o(.image.8009f104))
-        ASSERT(ABSOLUTE(.) == 0x8009f10c, "src/n64/triangleparticles.c");
-        *libxg1_n64.a:triangleparticles.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f10c, "src/n64/effect/triangleparticles.c");
+        *libxg1_n64_effect.a:triangleparticles.c.obj(.rdata)
         KEEP(*image.o(.image.8009f124))
-        ASSERT(ABSOLUTE(.) == 0x8009f138, "src/n64/scenebillboardload.c");
-        *libxg1_n64.a:scenebillboardload.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009f148, "src/n64/spriteparticleupdate.c");
-        *libxg1_n64.a:spriteparticleupdate.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009f188, "src/n64/spriteparticles.c");
-        *libxg1_n64.a:spriteparticles.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f138, "src/n64/scene/scenebillboardload.c");
+        *libxg1_n64_scene.a:scenebillboardload.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f148, "src/n64/effect/spriteparticleupdate.c");
+        *libxg1_n64_effect.a:spriteparticleupdate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f188, "src/n64/effect/spriteparticles.c");
+        *libxg1_n64_effect.a:spriteparticles.c.obj(.rdata)
         KEEP(*image.o(.image.8009f194))
-        ASSERT(ABSOLUTE(.) == 0x8009f1b4, "src/n64/litparticleupdate.c");
-        *libxg1_n64.a:litparticleupdate.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009f1c8, "src/n64/litparticlerender.c");
-        *libxg1_n64.a:litparticlerender.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009f1f0, "src/n64/swaypropcreate.c");
-        *libxg1_n64.a:swaypropcreate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f1b4, "src/n64/effect/litparticleupdate.c");
+        *libxg1_n64_effect.a:litparticleupdate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f1c8, "src/n64/effect/litparticlerender.c");
+        *libxg1_n64_effect.a:litparticlerender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f1f0, "src/n64/scene/swaypropcreate.c");
+        *libxg1_n64_scene.a:swaypropcreate.c.obj(.rdata)
         KEEP(*image.o(.image.8009f1f4))
-        ASSERT(ABSOLUTE(.) == 0x8009f230, "src/n64/swayproprender.c");
-        *libxg1_n64.a:swayproprender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f230, "src/n64/scene/swayproprender.c");
+        *libxg1_n64_scene.a:swayproprender.c.obj(.rdata)
         KEEP(*image.o(.image.8009f24c))
-        ASSERT(ABSOLUTE(.) == 0x8009f250, "src/n64/spinningeffectload.c");
-        *libxg1_n64.a:spinningeffectload.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f250, "src/n64/effect/spinningeffectload.c");
+        *libxg1_n64_effect.a:spinningeffectload.c.obj(.rdata)
         KEEP(*image.o(.image.8009f264))
-        ASSERT(ABSOLUTE(.) == 0x8009f268, "src/n64/spinningeffectrender.c");
-        *libxg1_n64.a:spinningeffectrender.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f268, "src/n64/effect/spinningeffectrender.c");
+        *libxg1_n64_effect.a:spinningeffectrender.c.obj(.rdata)
         KEEP(*image.o(.image.8009f274))
-        ASSERT(ABSOLUTE(.) == 0x8009f278, "src/n64/scorepickupinit.c");
-        *libxg1_n64.a:scorepickupinit.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009f27c, "src/n64/scorepickupcreate.c");
-        *libxg1_n64.a:scorepickupcreate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f278, "src/n64/pickup/scorepickupinit.c");
+        *libxg1_n64_pickup.a:scorepickupinit.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f27c, "src/n64/pickup/scorepickupcreate.c");
+        *libxg1_n64_pickup.a:scorepickupcreate.c.obj(.rdata)
         KEEP(*image.o(.image.8009f284))
-        ASSERT(ABSOLUTE(.) == 0x8009f288, "src/n64/scorepickupupdate.c");
-        *libxg1_n64.a:scorepickupupdate.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f288, "src/n64/pickup/scorepickupupdate.c");
+        *libxg1_n64_pickup.a:scorepickupupdate.c.obj(.rdata)
         KEEP(*image.o(.image.8009f2d8))
-        ASSERT(ABSOLUTE(.) == 0x8009f2e8, "src/n64/contacteffect_create.c");
-        *libxg1_n64.a:contacteffect_create.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f2e8, "src/n64/effect/contacteffect_create.c");
+        *libxg1_n64_effect.a:contacteffect_create.c.obj(.rdata)
         KEEP(*image.o(.image.8009f2f4))
-        ASSERT(ABSOLUTE(.) == 0x8009f2f8, "src/n64/contactorientation.c");
-        *libxg1_n64.a:contactorientation.c.obj(.rdata)
-        ASSERT(ABSOLUTE(.) == 0x8009f310, "src/n64/sceneobjectload.c");
-        *libxg1_n64.a:sceneobjectload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8009f630, "src/n64/scene.c");
-        *libxg1_n64.a:scene.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8009f690, "src/n64/visiblescene.c");
-        *libxg1_n64.a:visiblescene.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8009fbb8, "src/n64/sceneobjectallocate.c");
-        *libxg1_n64.a:sceneobjectallocate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8009fc40, "src/n64/sceneobjectsuccessors.c");
-        *libxg1_n64.a:sceneobjectsuccessors.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8009fc50, "src/n64/trackpickupload.c");
-        *libxg1_n64.a:trackpickupload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a01d8, "src/n64/trackpickup.c");
-        *libxg1_n64.a:trackpickup.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a0a9c, "src/n64/trackpickuprender.c");
-        *libxg1_n64.a:trackpickuprender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a0fb4, "src/n64/trackpickuppoolinit.c");
-        *libxg1_n64.a:trackpickuppoolinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a1048, "src/n64/trackpickuprecycle.c");
-        *libxg1_n64.a:trackpickuprecycle.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a114c, "src/n64/trackpickupspawn.c");
-        *libxg1_n64.a:trackpickupspawn.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8009f2f8, "src/n64/track/contactorientation.c");
+        *libxg1_n64_track.a:contactorientation.c.obj(.rdata)
+        ASSERT(ABSOLUTE(.) == 0x8009f310, "src/n64/scene/sceneobjectload.c");
+        *libxg1_n64_scene.a:sceneobjectload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8009f630, "src/n64/scene/scene.c");
+        *libxg1_n64_scene.a:scene.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8009f690, "src/n64/scene/visiblescene.c");
+        *libxg1_n64_scene.a:visiblescene.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8009fbb8, "src/n64/scene/sceneobjectallocate.c");
+        *libxg1_n64_scene.a:sceneobjectallocate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8009fc40, "src/n64/scene/sceneobjectsuccessors.c");
+        *libxg1_n64_scene.a:sceneobjectsuccessors.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8009fc50, "src/n64/pickup/trackpickupload.c");
+        *libxg1_n64_pickup.a:trackpickupload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a01d8, "src/n64/pickup/trackpickup.c");
+        *libxg1_n64_pickup.a:trackpickup.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a0a9c, "src/n64/pickup/trackpickuprender.c");
+        *libxg1_n64_pickup.a:trackpickuprender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a0fb4, "src/n64/pickup/trackpickuppoolinit.c");
+        *libxg1_n64_pickup.a:trackpickuppoolinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a1048, "src/n64/pickup/trackpickuprecycle.c");
+        *libxg1_n64_pickup.a:trackpickuprecycle.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a114c, "src/n64/pickup/trackpickupspawn.c");
+        *libxg1_n64_pickup.a:trackpickupspawn.c.obj(.text)
         KEEP(*image.o(.image.800a13ac))
-        ASSERT(ABSOLUTE(.) == 0x800a13b0, "src/n64/trackinfluencelink.c");
-        *libxg1_n64.a:trackinfluencelink.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a13e8, "src/n64/pointlights.c");
-        *libxg1_n64.a:pointlights.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a1cb4, "src/n64/trackplane.c");
-        *libxg1_n64.a:trackplane.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a1d50, "src/n64/ambientplaneindexnext.c");
-        *libxg1_n64.a:ambientplaneindexnext.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a1d78, "src/n64/ambientplaneindexprevious.c");
-        *libxg1_n64.a:ambientplaneindexprevious.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a1d9c, "src/n64/ambientcolor.c");
-        *libxg1_n64.a:ambientcolor.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a21f8, "src/n64/fogplaneindexnext.c");
-        *libxg1_n64.a:fogplaneindexnext.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a2220, "src/n64/fogplaneindexprevious.c");
-        *libxg1_n64.a:fogplaneindexprevious.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a2244, "src/n64/trackfog.c");
-        *libxg1_n64.a:trackfog.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a2688, "src/n64/vectorfieldnext.c");
-        *libxg1_n64.a:vectorfieldnext.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a27a0, "src/n64/vectorfieldprevious.c");
-        *libxg1_n64.a:vectorfieldprevious.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a28b4, "src/n64/spatialfield.c");
-        *libxg1_n64.a:spatialfield.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a2e28, "src/n64/camerasetuphook.c");
-        *libxg1_n64.a:camerasetuphook.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a2e38, "src/n64/followcamera.c");
-        *libxg1_n64.a:followcamera.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a13b0, "src/n64/track/trackinfluencelink.c");
+        *libxg1_n64_track.a:trackinfluencelink.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a13e8, "src/n64/graphics/pointlights.c");
+        *libxg1_n64_graphics.a:pointlights.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a1cb4, "src/n64/track/trackplane.c");
+        *libxg1_n64_track.a:trackplane.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a1d50, "src/n64/graphics/ambientplaneindexnext.c");
+        *libxg1_n64_graphics.a:ambientplaneindexnext.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a1d78, "src/n64/graphics/ambientplaneindexprevious.c");
+        *libxg1_n64_graphics.a:ambientplaneindexprevious.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a1d9c, "src/n64/graphics/ambientcolor.c");
+        *libxg1_n64_graphics.a:ambientcolor.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a21f8, "src/n64/graphics/fogplaneindexnext.c");
+        *libxg1_n64_graphics.a:fogplaneindexnext.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a2220, "src/n64/graphics/fogplaneindexprevious.c");
+        *libxg1_n64_graphics.a:fogplaneindexprevious.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a2244, "src/n64/track/trackfog.c");
+        *libxg1_n64_track.a:trackfog.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a2688, "src/n64/track/vectorfieldnext.c");
+        *libxg1_n64_track.a:vectorfieldnext.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a27a0, "src/n64/track/vectorfieldprevious.c");
+        *libxg1_n64_track.a:vectorfieldprevious.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a28b4, "src/n64/track/spatialfield.c");
+        *libxg1_n64_track.a:spatialfield.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a2e28, "src/n64/runtime/camerasetuphook.c");
+        *libxg1_n64_runtime.a:camerasetuphook.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a2e38, "src/n64/race/followcamera.c");
+        *libxg1_n64_race.a:followcamera.c.obj(.text)
         KEEP(*image.o(.image.800a5134))
-        ASSERT(ABSOLUTE(.) == 0x800a5138, "src/n64/racer_start_load.c");
-        *libxg1_n64.a:racer_start_load.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a521c, "src/n64/racerrankings.c");
-        *libxg1_n64.a:racerrankings.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a5440, "src/n64/pathnode.c");
-        *libxg1_n64.a:pathnode.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a54d0, "src/n64/pathclassify.c");
-        *libxg1_n64.a:pathclassify.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a5760, "src/n64/pathframe.c");
-        *libxg1_n64.a:pathframe.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a5e60, "src/n64/savedpathframe.c");
-        *libxg1_n64.a:savedpathframe.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a6228, "src/n64/pathselect.c");
-        *libxg1_n64.a:pathselect.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a63cc, "src/n64/pathresolve.c");
-        *libxg1_n64.a:pathresolve.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a695c, "src/n64/racerreposition.c");
-        *libxg1_n64.a:racerreposition.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a6d58, "src/n64/racerboostreserve.c");
-        *libxg1_n64.a:racerboostreserve.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800a6dc0, "src/n64/racerphysics.c");
-        *libxg1_n64.a:racerphysics.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800aafb4, "src/n64/pathprobeahead.c");
-        *libxg1_n64.a:pathprobeahead.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ab2c8, "src/n64/chaseformationinit.c");
-        *libxg1_n64.a:chaseformationinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ab6b8, "src/n64/racerdetach.c");
-        *libxg1_n64.a:racerdetach.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ab898, "src/n64/chaseformationdetach.c");
-        *libxg1_n64.a:chaseformationdetach.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ab8fc, "src/n64/chaseformation.c");
-        *libxg1_n64.a:chaseformation.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ac38c, "src/n64/trackmotion.c");
-        *libxg1_n64.a:trackmotion.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800acb98, "src/n64/pathweightcompare.c");
-        *libxg1_n64.a:pathweightcompare.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800acca4, "src/n64/racerai.c");
-        *libxg1_n64.a:racerai.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ae5ec, "src/n64/finishranking.c");
-        *libxg1_n64.a:finishranking.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a5138, "src/n64/race/racer_start_load.c");
+        *libxg1_n64_race.a:racer_start_load.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a521c, "src/n64/race/racerrankings.c");
+        *libxg1_n64_race.a:racerrankings.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a5440, "src/n64/track/pathnode.c");
+        *libxg1_n64_track.a:pathnode.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a54d0, "src/n64/track/pathclassify.c");
+        *libxg1_n64_track.a:pathclassify.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a5760, "src/n64/track/pathframe.c");
+        *libxg1_n64_track.a:pathframe.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a5e60, "src/n64/track/savedpathframe.c");
+        *libxg1_n64_track.a:savedpathframe.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a6228, "src/n64/track/pathselect.c");
+        *libxg1_n64_track.a:pathselect.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a63cc, "src/n64/track/pathresolve.c");
+        *libxg1_n64_track.a:pathresolve.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a695c, "src/n64/race/racerreposition.c");
+        *libxg1_n64_race.a:racerreposition.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a6d58, "src/n64/weapon/racerboostreserve.c");
+        *libxg1_n64_weapon.a:racerboostreserve.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800a6dc0, "src/n64/race/racerphysics.c");
+        *libxg1_n64_race.a:racerphysics.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800aafb4, "src/n64/track/pathprobeahead.c");
+        *libxg1_n64_track.a:pathprobeahead.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ab2c8, "src/n64/weapon/chaseformationinit.c");
+        *libxg1_n64_weapon.a:chaseformationinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ab6b8, "src/n64/race/racerdetach.c");
+        *libxg1_n64_race.a:racerdetach.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ab898, "src/n64/weapon/chaseformationdetach.c");
+        *libxg1_n64_weapon.a:chaseformationdetach.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ab8fc, "src/n64/weapon/chaseformation.c");
+        *libxg1_n64_weapon.a:chaseformation.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ac38c, "src/n64/track/trackmotion.c");
+        *libxg1_n64_track.a:trackmotion.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800acb98, "src/n64/track/pathweightcompare.c");
+        *libxg1_n64_track.a:pathweightcompare.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800acca4, "src/n64/race/racerai.c");
+        *libxg1_n64_race.a:racerai.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ae5ec, "src/n64/results/finishranking.c");
+        *libxg1_n64_results.a:finishranking.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x800ae7f8, "src/common/vectortrackdot.c");
         *libxg1_common.a:vectortrackdot.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ae828, "src/n64/trackcollisiongeometry.c");
-        *libxg1_n64.a:trackcollisiongeometry.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800af5a4, "src/n64/sweptcollision.c");
-        *libxg1_n64.a:sweptcollision.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800afb14, "src/n64/segmentcollision.c");
-        *libxg1_n64.a:segmentcollision.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b054c, "src/n64/segmentgrid.c");
-        *libxg1_n64.a:segmentgrid.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b090c, "src/n64/twosidedcollision.c");
-        *libxg1_n64.a:twosidedcollision.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b12ec, "src/n64/twosidedgrid.c");
-        *libxg1_n64.a:twosidedgrid.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b16ac, "src/n64/trackmovementprobe.c");
-        *libxg1_n64.a:trackmovementprobe.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b1768, "src/n64/proceduralquadload.c");
-        *libxg1_n64.a:proceduralquadload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b1988, "src/n64/trackcollisionhook.c");
-        *libxg1_n64.a:trackcollisionhook.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b1990, "src/n64/directionalquad.c");
-        *libxg1_n64.a:directionalquad.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b1eac, "src/n64/heattextureconvert.c");
-        *libxg1_n64.a:heattextureconvert.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b1fcc, "src/n64/proceduralheatinit.c");
-        *libxg1_n64.a:proceduralheatinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b2094, "src/n64/proceduralheat.c");
-        *libxg1_n64.a:proceduralheat.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b22ac, "src/n64/heattextureprepare.c");
-        *libxg1_n64.a:heattextureprepare.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b2324, "src/n64/heatstyle.c");
-        *libxg1_n64.a:heatstyle.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b2508, "src/n64/sceneemitterload.c");
-        *libxg1_n64.a:sceneemitterload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b27f8, "src/n64/sceneemitterupdate.c");
-        *libxg1_n64.a:sceneemitterupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b2b8c, "src/n64/sceneemitter.c");
-        *libxg1_n64.a:sceneemitter.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ae828, "src/n64/track/trackcollisiongeometry.c");
+        *libxg1_n64_track.a:trackcollisiongeometry.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800af5a4, "src/n64/track/sweptcollision.c");
+        *libxg1_n64_track.a:sweptcollision.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800afb14, "src/n64/track/segmentcollision.c");
+        *libxg1_n64_track.a:segmentcollision.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b054c, "src/n64/track/segmentgrid.c");
+        *libxg1_n64_track.a:segmentgrid.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b090c, "src/n64/track/twosidedcollision.c");
+        *libxg1_n64_track.a:twosidedcollision.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b12ec, "src/n64/track/twosidedgrid.c");
+        *libxg1_n64_track.a:twosidedgrid.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b16ac, "src/n64/track/trackmovementprobe.c");
+        *libxg1_n64_track.a:trackmovementprobe.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b1768, "src/n64/scene/proceduralquadload.c");
+        *libxg1_n64_scene.a:proceduralquadload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b1988, "src/n64/scene/trackcollisionhook.c");
+        *libxg1_n64_scene.a:trackcollisionhook.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b1990, "src/n64/graphics/directionalquad.c");
+        *libxg1_n64_graphics.a:directionalquad.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b1eac, "src/n64/graphics/heattextureconvert.c");
+        *libxg1_n64_graphics.a:heattextureconvert.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b1fcc, "src/n64/frontend/proceduralheatinit.c");
+        *libxg1_n64_frontend.a:proceduralheatinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b2094, "src/n64/frontend/proceduralheat.c");
+        *libxg1_n64_frontend.a:proceduralheat.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b22ac, "src/n64/graphics/heattextureprepare.c");
+        *libxg1_n64_graphics.a:heattextureprepare.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b2324, "src/n64/frontend/heatstyle.c");
+        *libxg1_n64_frontend.a:heatstyle.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b2508, "src/n64/scene/sceneemitterload.c");
+        *libxg1_n64_scene.a:sceneemitterload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b27f8, "src/n64/scene/sceneemitterupdate.c");
+        *libxg1_n64_scene.a:sceneemitterupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b2b8c, "src/n64/scene/sceneemitter.c");
+        *libxg1_n64_scene.a:sceneemitter.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x800b3194, "src/common/floatapproach.c");
         *libxg1_common.a:floatapproach.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b31f8, "src/n64/randomdriftinit.c");
-        *libxg1_n64.a:randomdriftinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b3288, "src/n64/randomdrift.c");
-        *libxg1_n64.a:randomdrift.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b31f8, "src/n64/effect/randomdriftinit.c");
+        *libxg1_n64_effect.a:randomdriftinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b3288, "src/n64/effect/randomdrift.c");
+        *libxg1_n64_effect.a:randomdrift.c.obj(.text)
         KEEP(*image.o(.image.800b34a4))
-        ASSERT(ABSOLUTE(.) == 0x800b34a8, "src/n64/impactinit.c");
-        *libxg1_n64.a:impactinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b3694, "src/n64/racerimpactframe.c");
-        *libxg1_n64.a:racerimpactframe.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b3868, "src/n64/impactdamage.c");
-        *libxg1_n64.a:impactdamage.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b3a20, "src/n64/racerimpactsound.c");
-        *libxg1_n64.a:racerimpactsound.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b3b44, "src/n64/racerimpact.c");
-        *libxg1_n64.a:racerimpact.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b43d8, "src/n64/racerimpactrender.c");
-        *libxg1_n64.a:racerimpactrender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b4a80, "src/n64/combateffectpoolinit.c");
-        *libxg1_n64.a:combateffectpoolinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b4afc, "src/n64/combateffectallocate.c");
-        *libxg1_n64.a:combateffectallocate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b4b60, "src/n64/combat_effect_list_update.c");
-        *libxg1_n64.a:combat_effect_list_update.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b4c40, "src/n64/combateffectrender.c");
-        *libxg1_n64.a:combateffectrender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b4ca4, "src/n64/beamemitter.c");
-        *libxg1_n64.a:beamemitter.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b5650, "src/n64/beamemitterrender.c");
-        *libxg1_n64.a:beamemitterrender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b5e4c, "src/n64/beamemittercreate.c");
-        *libxg1_n64.a:beamemittercreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b6014, "src/n64/weaponsoundcallback.c");
-        *libxg1_n64.a:weaponsoundcallback.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b6168, "src/n64/weaponsound.c");
-        *libxg1_n64.a:weaponsound.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b6320, "src/n64/weaponcontrols.c");
-        *libxg1_n64.a:weaponcontrols.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b6a90, "src/n64/areaexplosioncreate.c");
-        *libxg1_n64.a:areaexplosioncreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b7300, "src/n64/areaexplosion.c");
-        *libxg1_n64.a:areaexplosion.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b7d6c, "src/n64/shockwavecreate.c");
-        *libxg1_n64.a:shockwavecreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b7f18, "src/n64/shockwaveburst.c");
-        *libxg1_n64.a:shockwaveburst.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b8424, "src/n64/shockwaverender.c");
-        *libxg1_n64.a:shockwaverender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b8d30, "src/n64/spinningblastcreate.c");
-        *libxg1_n64.a:spinningblastcreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b8e64, "src/n64/spinningblastupdate.c");
-        *libxg1_n64.a:spinningblastupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b9244, "src/n64/spinningblast.c");
-        *libxg1_n64.a:spinningblast.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b99b0, "src/n64/palettedrectangle.c");
-        *libxg1_n64.a:palettedrectangle.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b9c80, "src/n64/texturequad.c");
-        *libxg1_n64.a:texturequad.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800b9d5c, "src/n64/orientedquad.c");
-        *libxg1_n64.a:orientedquad.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ba204, "src/n64/screenrectangle.c");
-        *libxg1_n64.a:screenrectangle.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ba448, "src/n64/freeheapcounter.c");
-        *libxg1_n64.a:freeheapcounter.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ba4f8, "src/n64/pickupqueue.c");
-        *libxg1_n64.a:pickupqueue.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ba9e0, "src/n64/weaponhud.c");
-        *libxg1_n64.a:weaponhud.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800bad60, "src/n64/turnindicator.c");
-        *libxg1_n64.a:turnindicator.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800bb310, "src/n64/scoredigits.c");
-        *libxg1_n64.a:scoredigits.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800bb47c, "src/n64/elapsedlaptime.c");
-        *libxg1_n64.a:elapsedlaptime.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800bb76c, "src/n64/racerlapindicator.c");
-        *libxg1_n64.a:racerlapindicator.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800bb80c, "src/n64/positionindicator.c");
-        *libxg1_n64.a:positionindicator.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800bb93c, "src/n64/speedometer.c");
-        *libxg1_n64.a:speedometer.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800bc00c, "src/n64/healthgauge.c");
-        *libxg1_n64.a:healthgauge.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800bc40c, "src/n64/energygauge.c");
-        *libxg1_n64.a:energygauge.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800bc720, "src/n64/countdownsprite.c");
-        *libxg1_n64.a:countdownsprite.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800bcd5c, "src/n64/racecountdown.c");
-        *libxg1_n64.a:racecountdown.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800bd038, "src/n64/fadingracestatus.c");
-        *libxg1_n64.a:fadingracestatus.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800bde7c, "src/n64/rearradar.c");
-        *libxg1_n64.a:rearradar.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800be51c, "src/n64/opponentmarkers.c");
-        *libxg1_n64.a:opponentmarkers.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800beb1c, "src/n64/hudvertex.c");
-        *libxg1_n64.a:hudvertex.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800beb40, "src/n64/raceprogressstrip.c");
-        *libxg1_n64.a:raceprogressstrip.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800bfa0c, "src/n64/fading_racer_notification.c");
-        *libxg1_n64.a:fading_racer_notification.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800bfaf4, "src/n64/laptimepopup.c");
-        *libxg1_n64.a:laptimepopup.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800bfd7c, "src/n64/centeredviewportmessage.c");
-        *libxg1_n64.a:centeredviewportmessage.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800bfea0, "src/n64/fullracehud.c");
-        *libxg1_n64.a:fullracehud.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c06e4, "src/n64/wideracehud.c");
-        *libxg1_n64.a:wideracehud.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c0e14, "src/n64/tallracehud.c");
-        *libxg1_n64.a:tallracehud.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c153c, "src/n64/racerscoretext.c");
-        *libxg1_n64.a:racerscoretext.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c15cc, "src/n64/elapsedlaptext.c");
-        *libxg1_n64.a:elapsedlaptext.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c17e4, "src/n64/racerspeedtext.c");
-        *libxg1_n64.a:racerspeedtext.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c18b4, "src/n64/racerhealthtext.c");
-        *libxg1_n64.a:racerhealthtext.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c1a18, "src/n64/hudweaponenergy.c");
-        *libxg1_n64.a:hudweaponenergy.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c1b18, "src/n64/racerlaptext.c");
-        *libxg1_n64.a:racerlaptext.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c1bac, "src/n64/pickupcounttext.c");
-        *libxg1_n64.a:pickupcounttext.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c1c14, "src/n64/textracehud.c");
-        *libxg1_n64.a:textracehud.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b34a8, "src/n64/effect/impactinit.c");
+        *libxg1_n64_effect.a:impactinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b3694, "src/n64/effect/racerimpactframe.c");
+        *libxg1_n64_effect.a:racerimpactframe.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b3868, "src/n64/effect/impactdamage.c");
+        *libxg1_n64_effect.a:impactdamage.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b3a20, "src/n64/audio/racerimpactsound.c");
+        *libxg1_n64_audio.a:racerimpactsound.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b3b44, "src/n64/effect/racerimpact.c");
+        *libxg1_n64_effect.a:racerimpact.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b43d8, "src/n64/effect/racerimpactrender.c");
+        *libxg1_n64_effect.a:racerimpactrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b4a80, "src/n64/effect/combateffectpoolinit.c");
+        *libxg1_n64_effect.a:combateffectpoolinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b4afc, "src/n64/effect/combateffectallocate.c");
+        *libxg1_n64_effect.a:combateffectallocate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b4b60, "src/n64/effect/combat_effect_list_update.c");
+        *libxg1_n64_effect.a:combat_effect_list_update.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b4c40, "src/n64/effect/combateffectrender.c");
+        *libxg1_n64_effect.a:combateffectrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b4ca4, "src/n64/effect/beamemitter.c");
+        *libxg1_n64_effect.a:beamemitter.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b5650, "src/n64/effect/beamemitterrender.c");
+        *libxg1_n64_effect.a:beamemitterrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b5e4c, "src/n64/effect/beamemittercreate.c");
+        *libxg1_n64_effect.a:beamemittercreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b6014, "src/n64/audio/weaponsoundcallback.c");
+        *libxg1_n64_audio.a:weaponsoundcallback.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b6168, "src/n64/audio/weaponsound.c");
+        *libxg1_n64_audio.a:weaponsound.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b6320, "src/n64/weapon/weaponcontrols.c");
+        *libxg1_n64_weapon.a:weaponcontrols.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b6a90, "src/n64/effect/areaexplosioncreate.c");
+        *libxg1_n64_effect.a:areaexplosioncreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b7300, "src/n64/effect/areaexplosion.c");
+        *libxg1_n64_effect.a:areaexplosion.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b7d6c, "src/n64/effect/shockwavecreate.c");
+        *libxg1_n64_effect.a:shockwavecreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b7f18, "src/n64/effect/shockwaveburst.c");
+        *libxg1_n64_effect.a:shockwaveburst.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b8424, "src/n64/effect/shockwaverender.c");
+        *libxg1_n64_effect.a:shockwaverender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b8d30, "src/n64/effect/spinningblastcreate.c");
+        *libxg1_n64_effect.a:spinningblastcreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b8e64, "src/n64/effect/spinningblastupdate.c");
+        *libxg1_n64_effect.a:spinningblastupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b9244, "src/n64/effect/spinningblast.c");
+        *libxg1_n64_effect.a:spinningblast.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b99b0, "src/n64/graphics/palettedrectangle.c");
+        *libxg1_n64_graphics.a:palettedrectangle.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b9c80, "src/n64/graphics/texturequad.c");
+        *libxg1_n64_graphics.a:texturequad.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800b9d5c, "src/n64/graphics/orientedquad.c");
+        *libxg1_n64_graphics.a:orientedquad.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ba204, "src/n64/graphics/screenrectangle.c");
+        *libxg1_n64_graphics.a:screenrectangle.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ba448, "src/n64/runtime/freeheapcounter.c");
+        *libxg1_n64_runtime.a:freeheapcounter.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ba4f8, "src/n64/pickup/pickupqueue.c");
+        *libxg1_n64_pickup.a:pickupqueue.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ba9e0, "src/n64/hud/weaponhud.c");
+        *libxg1_n64_hud.a:weaponhud.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800bad60, "src/n64/hud/turnindicator.c");
+        *libxg1_n64_hud.a:turnindicator.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800bb310, "src/n64/hud/scoredigits.c");
+        *libxg1_n64_hud.a:scoredigits.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800bb47c, "src/n64/hud/elapsedlaptime.c");
+        *libxg1_n64_hud.a:elapsedlaptime.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800bb76c, "src/n64/hud/racerlapindicator.c");
+        *libxg1_n64_hud.a:racerlapindicator.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800bb80c, "src/n64/hud/positionindicator.c");
+        *libxg1_n64_hud.a:positionindicator.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800bb93c, "src/n64/hud/speedometer.c");
+        *libxg1_n64_hud.a:speedometer.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800bc00c, "src/n64/hud/healthgauge.c");
+        *libxg1_n64_hud.a:healthgauge.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800bc40c, "src/n64/hud/energygauge.c");
+        *libxg1_n64_hud.a:energygauge.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800bc720, "src/n64/frontend/countdownsprite.c");
+        *libxg1_n64_frontend.a:countdownsprite.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800bcd5c, "src/n64/hud/racecountdown.c");
+        *libxg1_n64_hud.a:racecountdown.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800bd038, "src/n64/results/fadingracestatus.c");
+        *libxg1_n64_results.a:fadingracestatus.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800bde7c, "src/n64/hud/rearradar.c");
+        *libxg1_n64_hud.a:rearradar.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800be51c, "src/n64/hud/opponentmarkers.c");
+        *libxg1_n64_hud.a:opponentmarkers.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800beb1c, "src/n64/graphics/hudvertex.c");
+        *libxg1_n64_graphics.a:hudvertex.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800beb40, "src/n64/hud/raceprogressstrip.c");
+        *libxg1_n64_hud.a:raceprogressstrip.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800bfa0c, "src/n64/results/fading_racer_notification.c");
+        *libxg1_n64_results.a:fading_racer_notification.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800bfaf4, "src/n64/hud/laptimepopup.c");
+        *libxg1_n64_hud.a:laptimepopup.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800bfd7c, "src/n64/frontend/centeredviewportmessage.c");
+        *libxg1_n64_frontend.a:centeredviewportmessage.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800bfea0, "src/n64/hud/fullracehud.c");
+        *libxg1_n64_hud.a:fullracehud.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c06e4, "src/n64/hud/wideracehud.c");
+        *libxg1_n64_hud.a:wideracehud.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c0e14, "src/n64/hud/tallracehud.c");
+        *libxg1_n64_hud.a:tallracehud.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c153c, "src/n64/hud/racerscoretext.c");
+        *libxg1_n64_hud.a:racerscoretext.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c15cc, "src/n64/hud/elapsedlaptext.c");
+        *libxg1_n64_hud.a:elapsedlaptext.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c17e4, "src/n64/hud/racerspeedtext.c");
+        *libxg1_n64_hud.a:racerspeedtext.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c18b4, "src/n64/hud/racerhealthtext.c");
+        *libxg1_n64_hud.a:racerhealthtext.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c1a18, "src/n64/hud/hudweaponenergy.c");
+        *libxg1_n64_hud.a:hudweaponenergy.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c1b18, "src/n64/hud/racerlaptext.c");
+        *libxg1_n64_hud.a:racerlaptext.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c1bac, "src/n64/hud/pickupcounttext.c");
+        *libxg1_n64_hud.a:pickupcounttext.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c1c14, "src/n64/hud/textracehud.c");
+        *libxg1_n64_hud.a:textracehud.c.obj(.text)
         KEEP(*image.o(.image.800c2584))
-        ASSERT(ABSOLUTE(.) == 0x800c2588, "src/n64/pooledshotsreset.c");
-        *libxg1_n64.a:pooledshotsreset.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c2618, "src/n64/pooledshotupdate.c");
-        *libxg1_n64.a:pooledshotupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c2fe0, "src/n64/pooledshots.c");
-        *libxg1_n64.a:pooledshots.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c3d08, "src/n64/shotdispatch.c");
-        *libxg1_n64.a:shotdispatch.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c2588, "src/n64/weapon/pooledshotsreset.c");
+        *libxg1_n64_weapon.a:pooledshotsreset.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c2618, "src/n64/weapon/pooledshotupdate.c");
+        *libxg1_n64_weapon.a:pooledshotupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c2fe0, "src/n64/weapon/pooledshots.c");
+        *libxg1_n64_weapon.a:pooledshots.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c3d08, "src/n64/weapon/shotdispatch.c");
+        *libxg1_n64_weapon.a:shotdispatch.c.obj(.text)
         KEEP(*image.o(.image.800c44b4))
-        ASSERT(ABSOLUTE(.) == 0x800c44b8, "src/n64/spreadvolley.c");
-        *libxg1_n64.a:spreadvolley.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c46b0, "src/n64/guidedformationcreate.c");
-        *libxg1_n64.a:guidedformationcreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c49e0, "src/n64/projectileformation.c");
-        *libxg1_n64.a:projectileformation.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c4dc4, "src/n64/formationrenderhook.c");
-        *libxg1_n64.a:formationrenderhook.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c4dcc, "src/n64/projectilecreate.c");
-        *libxg1_n64.a:projectilecreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c5180, "src/n64/weaponprojectile.c");
-        *libxg1_n64.a:weaponprojectile.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c5f9c, "src/n64/projectilerender.c");
-        *libxg1_n64.a:projectilerender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c44b8, "src/n64/weapon/spreadvolley.c");
+        *libxg1_n64_weapon.a:spreadvolley.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c46b0, "src/n64/weapon/guidedformationcreate.c");
+        *libxg1_n64_weapon.a:guidedformationcreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c49e0, "src/n64/weapon/projectileformation.c");
+        *libxg1_n64_weapon.a:projectileformation.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c4dc4, "src/n64/scene/formationrenderhook.c");
+        *libxg1_n64_scene.a:formationrenderhook.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c4dcc, "src/n64/weapon/projectilecreate.c");
+        *libxg1_n64_weapon.a:projectilecreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c5180, "src/n64/weapon/weaponprojectile.c");
+        *libxg1_n64_weapon.a:weaponprojectile.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c5f9c, "src/n64/weapon/projectilerender.c");
+        *libxg1_n64_weapon.a:projectilerender.c.obj(.text)
         KEEP(*image.o(.image.800c686c))
-        ASSERT(ABSOLUTE(.) == 0x800c6870, "src/n64/racerweapon.c");
-        *libxg1_n64.a:racerweapon.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800c6884, "src/n64/weaponupdate.c");
-        *libxg1_n64.a:weaponupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d1258, "src/n64/weapondisplacement.c");
-        *libxg1_n64.a:weapondisplacement.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d1474, "src/n64/articulatedmounts.c");
-        *libxg1_n64.a:articulatedmounts.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d17e8, "src/n64/compoundmount.c");
-        *libxg1_n64.a:compoundmount.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c6870, "src/n64/weapon/racerweapon.c");
+        *libxg1_n64_weapon.a:racerweapon.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800c6884, "src/n64/weapon/weaponupdate.c");
+        *libxg1_n64_weapon.a:weaponupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d1258, "src/n64/weapon/weapondisplacement.c");
+        *libxg1_n64_weapon.a:weapondisplacement.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d1474, "src/n64/weapon/articulatedmounts.c");
+        *libxg1_n64_weapon.a:articulatedmounts.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d17e8, "src/n64/weapon/compoundmount.c");
+        *libxg1_n64_weapon.a:compoundmount.c.obj(.text)
         KEEP(*image.o(.image.800d1c44))
-        ASSERT(ABSOLUTE(.) == 0x800d1c48, "src/n64/ballisticcreate.c");
-        *libxg1_n64.a:ballisticcreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d2080, "src/n64/ballisticupdate.c");
-        *libxg1_n64.a:ballisticupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d25ec, "src/n64/ballisticrender.c");
-        *libxg1_n64.a:ballisticrender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d2b88, "src/n64/tripwirecreate.c");
-        *libxg1_n64.a:tripwirecreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d2d5c, "src/n64/tripwire.c");
-        *libxg1_n64.a:tripwire.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d37b0, "src/n64/tripwirerender.c");
-        *libxg1_n64.a:tripwirerender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d3ff0, "src/n64/racershadowcreate.c");
-        *libxg1_n64.a:racershadowcreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d40f8, "src/n64/racershadowupdate.c");
-        *libxg1_n64.a:racershadowupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d4174, "src/n64/racershadow.c");
-        *libxg1_n64.a:racershadow.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d4968, "src/n64/portalgrid.c");
-        *libxg1_n64.a:portalgrid.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d4c34, "src/n64/trackportalload.c");
-        *libxg1_n64.a:trackportalload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d4f8c, "src/n64/teleportpair.c");
-        *libxg1_n64.a:teleportpair.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d5298, "src/n64/recoveryportal.c");
-        *libxg1_n64.a:recoveryportal.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d58d8, "src/n64/portal.c");
-        *libxg1_n64.a:portal.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d5904, "src/n64/racerportalupdate.c");
-        *libxg1_n64.a:racerportalupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d5b00, "src/n64/portaltransit.c");
-        *libxg1_n64.a:portaltransit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d6870, "src/n64/portalrendertrack.c");
-        *libxg1_n64.a:portalrendertrack.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d68c4, "src/n64/portalrenderracer.c");
-        *libxg1_n64.a:portalrenderracer.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d6918, "src/n64/portalmembrane.c");
-        *libxg1_n64.a:portalmembrane.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d6f64, "src/n64/portal_membrane_create.c");
-        *libxg1_n64.a:portal_membrane_create.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d704c, "src/n64/portalwaves.c");
-        *libxg1_n64.a:portalwaves.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d7494, "src/n64/portalnormals.c");
-        *libxg1_n64.a:portalnormals.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d77c8, "src/n64/playlistinit.c");
-        *libxg1_n64.a:playlistinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d7a68, "src/n64/sceneplaylistrelease.c");
-        *libxg1_n64.a:sceneplaylistrelease.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d7b4c, "src/n64/playlistupdate.c");
-        *libxg1_n64.a:playlistupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d8040, "src/n64/topleftwipe.c");
-        *libxg1_n64.a:topleftwipe.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d8348, "src/n64/bottomrightwipe.c");
-        *libxg1_n64.a:bottomrightwipe.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d8660, "src/n64/transitionpattern.c");
-        *libxg1_n64.a:transitionpattern.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d95c0, "src/n64/playlistoverlay.c");
-        *libxg1_n64.a:playlistoverlay.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d982c, "src/n64/playlistentry.c");
-        *libxg1_n64.a:playlistentry.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800d9f30, "src/n64/playlistrender.c");
-        *libxg1_n64.a:playlistrender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800da6bc, "src/n64/sceneplaylist.c");
-        *libxg1_n64.a:sceneplaylist.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800da73c, "src/n64/playlistsound.c");
-        *libxg1_n64.a:playlistsound.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800daef8, "src/n64/playlistsoundchannel.c");
-        *libxg1_n64.a:playlistsoundchannel.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d1c48, "src/n64/weapon/ballisticcreate.c");
+        *libxg1_n64_weapon.a:ballisticcreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d2080, "src/n64/weapon/ballisticupdate.c");
+        *libxg1_n64_weapon.a:ballisticupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d25ec, "src/n64/weapon/ballisticrender.c");
+        *libxg1_n64_weapon.a:ballisticrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d2b88, "src/n64/weapon/tripwirecreate.c");
+        *libxg1_n64_weapon.a:tripwirecreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d2d5c, "src/n64/weapon/tripwire.c");
+        *libxg1_n64_weapon.a:tripwire.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d37b0, "src/n64/weapon/tripwirerender.c");
+        *libxg1_n64_weapon.a:tripwirerender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d3ff0, "src/n64/effect/racershadowcreate.c");
+        *libxg1_n64_effect.a:racershadowcreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d40f8, "src/n64/effect/racershadowupdate.c");
+        *libxg1_n64_effect.a:racershadowupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d4174, "src/n64/effect/racershadow.c");
+        *libxg1_n64_effect.a:racershadow.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d4968, "src/n64/track/portalgrid.c");
+        *libxg1_n64_track.a:portalgrid.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d4c34, "src/n64/track/trackportalload.c");
+        *libxg1_n64_track.a:trackportalload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d4f8c, "src/n64/track/teleportpair.c");
+        *libxg1_n64_track.a:teleportpair.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d5298, "src/n64/track/recoveryportal.c");
+        *libxg1_n64_track.a:recoveryportal.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d58d8, "src/n64/track/portal.c");
+        *libxg1_n64_track.a:portal.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d5904, "src/n64/track/racerportalupdate.c");
+        *libxg1_n64_track.a:racerportalupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d5b00, "src/n64/track/portaltransit.c");
+        *libxg1_n64_track.a:portaltransit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d6870, "src/n64/track/portalrendertrack.c");
+        *libxg1_n64_track.a:portalrendertrack.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d68c4, "src/n64/track/portalrenderracer.c");
+        *libxg1_n64_track.a:portalrenderracer.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d6918, "src/n64/track/portalmembrane.c");
+        *libxg1_n64_track.a:portalmembrane.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d6f64, "src/n64/track/portal_membrane_create.c");
+        *libxg1_n64_track.a:portal_membrane_create.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d704c, "src/n64/track/portalwaves.c");
+        *libxg1_n64_track.a:portalwaves.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d7494, "src/n64/track/portalnormals.c");
+        *libxg1_n64_track.a:portalnormals.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d77c8, "src/n64/scene/playlistinit.c");
+        *libxg1_n64_scene.a:playlistinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d7a68, "src/n64/scene/sceneplaylistrelease.c");
+        *libxg1_n64_scene.a:sceneplaylistrelease.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d7b4c, "src/n64/scene/playlistupdate.c");
+        *libxg1_n64_scene.a:playlistupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d8040, "src/n64/transition/topleftwipe.c");
+        *libxg1_n64_transition.a:topleftwipe.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d8348, "src/n64/transition/bottomrightwipe.c");
+        *libxg1_n64_transition.a:bottomrightwipe.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d8660, "src/n64/transition/transitionpattern.c");
+        *libxg1_n64_transition.a:transitionpattern.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d95c0, "src/n64/scene/playlistoverlay.c");
+        *libxg1_n64_scene.a:playlistoverlay.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d982c, "src/n64/scene/playlistentry.c");
+        *libxg1_n64_scene.a:playlistentry.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800d9f30, "src/n64/scene/playlistrender.c");
+        *libxg1_n64_scene.a:playlistrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800da6bc, "src/n64/scene/sceneplaylist.c");
+        *libxg1_n64_scene.a:sceneplaylist.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800da73c, "src/n64/audio/playlistsound.c");
+        *libxg1_n64_audio.a:playlistsound.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800daef8, "src/n64/audio/playlistsoundchannel.c");
+        *libxg1_n64_audio.a:playlistsoundchannel.c.obj(.text)
         KEEP(*image.o(.image.800daffc))
-        ASSERT(ABSOLUTE(.) == 0x800db000, "src/n64/textentrykeys.c");
-        *libxg1_n64.a:textentrykeys.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800db110, "src/n64/textentryinsert.c");
-        *libxg1_n64.a:textentryinsert.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800db1b8, "src/n64/textentry.c");
-        *libxg1_n64.a:textentry.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800db000, "src/n64/frontend/textentrykeys.c");
+        *libxg1_n64_frontend.a:textentrykeys.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800db110, "src/n64/frontend/textentryinsert.c");
+        *libxg1_n64_frontend.a:textentryinsert.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800db1b8, "src/n64/frontend/textentry.c");
+        *libxg1_n64_frontend.a:textentry.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x800db2c4, "src/common/stringcompare.c");
         *libxg1_common.a:stringcompare.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800db328, "src/n64/textentrycheat.c");
-        *libxg1_n64.a:textentrycheat.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800db480, "src/n64/textentryupdate.c");
-        *libxg1_n64.a:textentryupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800dbb88, "src/n64/textentryrender.c");
-        *libxg1_n64.a:textentryrender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800dc1d8, "src/n64/textentrycharacter.c");
-        *libxg1_n64.a:textentrycharacter.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800dc724, "src/n64/textentrywidget.c");
-        *libxg1_n64.a:textentrywidget.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800dcfe8, "src/n64/textentryopen.c");
-        *libxg1_n64.a:textentryopen.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800db328, "src/n64/frontend/textentrycheat.c");
+        *libxg1_n64_frontend.a:textentrycheat.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800db480, "src/n64/frontend/textentryupdate.c");
+        *libxg1_n64_frontend.a:textentryupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800dbb88, "src/n64/frontend/textentryrender.c");
+        *libxg1_n64_frontend.a:textentryrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800dc1d8, "src/n64/frontend/textentrycharacter.c");
+        *libxg1_n64_frontend.a:textentrycharacter.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800dc724, "src/n64/frontend/textentrywidget.c");
+        *libxg1_n64_frontend.a:textentrywidget.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800dcfe8, "src/n64/frontend/textentryopen.c");
+        *libxg1_n64_frontend.a:textentryopen.c.obj(.text)
         KEEP(*image.o(.image.800dd11c))
-        ASSERT(ABSOLUTE(.) == 0x800dd120, "src/n64/racemodeselectioninit.c");
-        *libxg1_n64.a:racemodeselectioninit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800dd2f8, "src/n64/racemodeselection.c");
-        *libxg1_n64.a:racemodeselection.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800dd368, "src/n64/modeselection.c");
-        *libxg1_n64.a:modeselection.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800dda60, "src/n64/racemoderender.c");
-        *libxg1_n64.a:racemoderender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800dde58, "src/n64/modecategoryupdate.c");
-        *libxg1_n64.a:modecategoryupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800de0c0, "src/n64/modecategory.c");
-        *libxg1_n64.a:modecategory.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800dec30, "src/n64/modecategoryitem.c");
-        *libxg1_n64.a:modecategoryitem.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800df004, "src/n64/racemodeitem.c");
-        *libxg1_n64.a:racemodeitem.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800df418, "src/n64/racedifficultyitem.c");
-        *libxg1_n64.a:racedifficultyitem.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800df650, "src/n64/locked_mode_password.c");
-        *libxg1_n64.a:locked_mode_password.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800df730, "src/n64/trackselectioninit.c");
-        *libxg1_n64.a:trackselectioninit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800df938, "src/n64/trackselection.c");
-        *libxg1_n64.a:trackselection.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800df9bc, "src/n64/trackselectionupdate.c");
-        *libxg1_n64.a:trackselectionupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800dfe94, "src/n64/trackrecordpreview.c");
-        *libxg1_n64.a:trackrecordpreview.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e03c8, "src/n64/trackselectionrender.c");
-        *libxg1_n64.a:trackselectionrender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e0734, "src/n64/menupanel.c");
-        *libxg1_n64.a:menupanel.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e0b3c, "src/n64/artworkpanel.c");
-        *libxg1_n64.a:artworkpanel.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e1654, "src/n64/trackcategory.c");
-        *libxg1_n64.a:trackcategory.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e1bfc, "src/n64/trackitem.c");
-        *libxg1_n64.a:trackitem.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e20ec, "src/n64/lockedtrackpassword.c");
-        *libxg1_n64.a:lockedtrackpassword.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800dd120, "src/n64/frontend/racemodeselectioninit.c");
+        *libxg1_n64_frontend.a:racemodeselectioninit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800dd2f8, "src/n64/frontend/racemodeselection.c");
+        *libxg1_n64_frontend.a:racemodeselection.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800dd368, "src/n64/frontend/modeselection.c");
+        *libxg1_n64_frontend.a:modeselection.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800dda60, "src/n64/frontend/racemoderender.c");
+        *libxg1_n64_frontend.a:racemoderender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800dde58, "src/n64/frontend/modecategoryupdate.c");
+        *libxg1_n64_frontend.a:modecategoryupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800de0c0, "src/n64/frontend/modecategory.c");
+        *libxg1_n64_frontend.a:modecategory.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800dec30, "src/n64/frontend/modecategoryitem.c");
+        *libxg1_n64_frontend.a:modecategoryitem.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800df004, "src/n64/frontend/racemodeitem.c");
+        *libxg1_n64_frontend.a:racemodeitem.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800df418, "src/n64/frontend/racedifficultyitem.c");
+        *libxg1_n64_frontend.a:racedifficultyitem.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800df650, "src/n64/frontend/locked_mode_password.c");
+        *libxg1_n64_frontend.a:locked_mode_password.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800df730, "src/n64/frontend/trackselectioninit.c");
+        *libxg1_n64_frontend.a:trackselectioninit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800df938, "src/n64/frontend/trackselection.c");
+        *libxg1_n64_frontend.a:trackselection.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800df9bc, "src/n64/frontend/trackselectionupdate.c");
+        *libxg1_n64_frontend.a:trackselectionupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800dfe94, "src/n64/frontend/trackrecordpreview.c");
+        *libxg1_n64_frontend.a:trackrecordpreview.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e03c8, "src/n64/frontend/trackselectionrender.c");
+        *libxg1_n64_frontend.a:trackselectionrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e0734, "src/n64/frontend/menupanel.c");
+        *libxg1_n64_frontend.a:menupanel.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e0b3c, "src/n64/frontend/artworkpanel.c");
+        *libxg1_n64_frontend.a:artworkpanel.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e1654, "src/n64/frontend/trackcategory.c");
+        *libxg1_n64_frontend.a:trackcategory.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e1bfc, "src/n64/frontend/trackitem.c");
+        *libxg1_n64_frontend.a:trackitem.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e20ec, "src/n64/frontend/lockedtrackpassword.c");
+        *libxg1_n64_frontend.a:lockedtrackpassword.c.obj(.text)
         KEEP(*image.o(.image.800e21ec))
-        ASSERT(ABSOLUTE(.) == 0x800e21f0, "src/n64/selectionpanellayout.c");
-        *libxg1_n64.a:selectionpanellayout.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e24c4, "src/n64/vehicleselectionpanelinit.c");
-        *libxg1_n64.a:vehicleselectionpanelinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e2608, "src/n64/selectionpanel.c");
-        *libxg1_n64.a:selectionpanel.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e5d68, "src/n64/selectionstats.c");
-        *libxg1_n64.a:selectionstats.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e607c, "src/n64/controllersettings.c");
-        *libxg1_n64.a:controllersettings.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e6a08, "src/n64/selectionpanelrender.c");
-        *libxg1_n64.a:selectionpanelrender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e7144, "src/n64/vehicleselectioninit.c");
-        *libxg1_n64.a:vehicleselectioninit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e743c, "src/n64/vehicleselection.c");
-        *libxg1_n64.a:vehicleselection.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e74b0, "src/n64/vehicleselectionupdate.c");
-        *libxg1_n64.a:vehicleselectionupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e7900, "src/n64/vehicleselectionrender.c");
-        *libxg1_n64.a:vehicleselectionrender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e7ba8, "src/n64/postracesave.c");
-        *libxg1_n64.a:postracesave.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e8128, "src/n64/resultssaveprompt.c");
-        *libxg1_n64.a:resultssaveprompt.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e82a0, "src/n64/laprecords.c");
-        *libxg1_n64.a:laprecords.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e8604, "src/n64/scorerecord.c");
-        *libxg1_n64.a:scorerecord.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e87bc, "src/n64/resultsinit.c");
-        *libxg1_n64.a:resultsinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800e9fe8, "src/n64/raceresults.c");
-        *libxg1_n64.a:raceresults.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ea054, "src/n64/resultscascade.c");
-        *libxg1_n64.a:resultscascade.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ea33c, "src/n64/resultsupdate.c");
-        *libxg1_n64.a:resultsupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800eaa80, "src/n64/resultsborder.c");
-        *libxg1_n64.a:resultsborder.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800eace0, "src/n64/resultsrow.c");
-        *libxg1_n64.a:resultsrow.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800eaf44, "src/n64/resultsrowend.c");
-        *libxg1_n64.a:resultsrowend.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800eb0e0, "src/n64/resultscell.c");
-        *libxg1_n64.a:resultscell.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800eb920, "src/n64/resultscelltext.c");
-        *libxg1_n64.a:resultscelltext.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800eb970, "src/n64/resultsmodel.c");
-        *libxg1_n64.a:resultsmodel.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ec31c, "src/n64/postraceresults.c");
-        *libxg1_n64.a:postraceresults.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ee1ec, "src/n64/resultoutcomeinit.c");
-        *libxg1_n64.a:resultoutcomeinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ee2b4, "src/n64/resultoutcomerelease.c");
-        *libxg1_n64.a:resultoutcomerelease.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ee31c, "src/n64/resultoutcomeupdate.c");
-        *libxg1_n64.a:resultoutcomeupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ee494, "src/n64/resultoutcomerender.c");
-        *libxg1_n64.a:resultoutcomerender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ee540, "src/n64/resultnotificationinit.c");
-        *libxg1_n64.a:resultnotificationinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ee680, "src/n64/resultnotificationrelease.c");
-        *libxg1_n64.a:resultnotificationrelease.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ee6e8, "src/n64/resultnotificationupdate.c");
-        *libxg1_n64.a:resultnotificationupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ee7fc, "src/n64/resultnotification.c");
-        *libxg1_n64.a:resultnotification.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800eec44, "src/n64/tournamentresultsinit.c");
-        *libxg1_n64.a:tournamentresultsinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800eeda4, "src/n64/tournamentresultsrelease.c");
-        *libxg1_n64.a:tournamentresultsrelease.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800eeddc, "src/n64/tournament_results_update.c");
-        *libxg1_n64.a:tournament_results_update.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800eeebc, "src/n64/tournamentresults.c");
-        *libxg1_n64.a:tournamentresults.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ef5ec, "src/n64/savepromptstage.c");
-        *libxg1_n64.a:savepromptstage.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ef604, "src/n64/postracenotification.c");
-        *libxg1_n64.a:postracenotification.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e21f0, "src/n64/frontend/selectionpanellayout.c");
+        *libxg1_n64_frontend.a:selectionpanellayout.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e24c4, "src/n64/frontend/vehicleselectionpanelinit.c");
+        *libxg1_n64_frontend.a:vehicleselectionpanelinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e2608, "src/n64/frontend/selectionpanel.c");
+        *libxg1_n64_frontend.a:selectionpanel.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e5d68, "src/n64/frontend/selectionstats.c");
+        *libxg1_n64_frontend.a:selectionstats.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e607c, "src/n64/input/controllersettings.c");
+        *libxg1_n64_input.a:controllersettings.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e6a08, "src/n64/frontend/selectionpanelrender.c");
+        *libxg1_n64_frontend.a:selectionpanelrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e7144, "src/n64/frontend/vehicleselectioninit.c");
+        *libxg1_n64_frontend.a:vehicleselectioninit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e743c, "src/n64/frontend/vehicleselection.c");
+        *libxg1_n64_frontend.a:vehicleselection.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e74b0, "src/n64/frontend/vehicleselectionupdate.c");
+        *libxg1_n64_frontend.a:vehicleselectionupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e7900, "src/n64/frontend/vehicleselectionrender.c");
+        *libxg1_n64_frontend.a:vehicleselectionrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e7ba8, "src/n64/save/postracesave.c");
+        *libxg1_n64_save.a:postracesave.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e8128, "src/n64/results/resultssaveprompt.c");
+        *libxg1_n64_results.a:resultssaveprompt.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e82a0, "src/n64/save/laprecords.c");
+        *libxg1_n64_save.a:laprecords.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e8604, "src/n64/save/scorerecord.c");
+        *libxg1_n64_save.a:scorerecord.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e87bc, "src/n64/results/resultsinit.c");
+        *libxg1_n64_results.a:resultsinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800e9fe8, "src/n64/results/raceresults.c");
+        *libxg1_n64_results.a:raceresults.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ea054, "src/n64/results/resultscascade.c");
+        *libxg1_n64_results.a:resultscascade.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ea33c, "src/n64/results/resultsupdate.c");
+        *libxg1_n64_results.a:resultsupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800eaa80, "src/n64/results/resultsborder.c");
+        *libxg1_n64_results.a:resultsborder.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800eace0, "src/n64/results/resultsrow.c");
+        *libxg1_n64_results.a:resultsrow.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800eaf44, "src/n64/results/resultsrowend.c");
+        *libxg1_n64_results.a:resultsrowend.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800eb0e0, "src/n64/results/resultscell.c");
+        *libxg1_n64_results.a:resultscell.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800eb920, "src/n64/results/resultscelltext.c");
+        *libxg1_n64_results.a:resultscelltext.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800eb970, "src/n64/results/resultsmodel.c");
+        *libxg1_n64_results.a:resultsmodel.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ec31c, "src/n64/results/postraceresults.c");
+        *libxg1_n64_results.a:postraceresults.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ee1ec, "src/n64/results/resultoutcomeinit.c");
+        *libxg1_n64_results.a:resultoutcomeinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ee2b4, "src/n64/results/resultoutcomerelease.c");
+        *libxg1_n64_results.a:resultoutcomerelease.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ee31c, "src/n64/results/resultoutcomeupdate.c");
+        *libxg1_n64_results.a:resultoutcomeupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ee494, "src/n64/results/resultoutcomerender.c");
+        *libxg1_n64_results.a:resultoutcomerender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ee540, "src/n64/results/resultnotificationinit.c");
+        *libxg1_n64_results.a:resultnotificationinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ee680, "src/n64/results/resultnotificationrelease.c");
+        *libxg1_n64_results.a:resultnotificationrelease.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ee6e8, "src/n64/results/resultnotificationupdate.c");
+        *libxg1_n64_results.a:resultnotificationupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ee7fc, "src/n64/results/resultnotification.c");
+        *libxg1_n64_results.a:resultnotification.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800eec44, "src/n64/results/tournamentresultsinit.c");
+        *libxg1_n64_results.a:tournamentresultsinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800eeda4, "src/n64/results/tournamentresultsrelease.c");
+        *libxg1_n64_results.a:tournamentresultsrelease.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800eeddc, "src/n64/results/tournament_results_update.c");
+        *libxg1_n64_results.a:tournament_results_update.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800eeebc, "src/n64/results/tournamentresults.c");
+        *libxg1_n64_results.a:tournamentresults.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ef5ec, "src/n64/results/savepromptstage.c");
+        *libxg1_n64_results.a:savepromptstage.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ef604, "src/n64/results/postracenotification.c");
+        *libxg1_n64_results.a:postracenotification.c.obj(.text)
         KEEP(*image.o(.image.800ef64c))
-        ASSERT(ABSOLUTE(.) == 0x800ef650, "src/n64/framebuffertransition.c");
-        *libxg1_n64.a:framebuffertransition.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ef69c, "src/n64/framebufferprepare.c");
-        *libxg1_n64.a:framebufferprepare.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ef808, "src/n64/framebuffertiles.c");
-        *libxg1_n64.a:framebuffertiles.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800efe78, "src/n64/framebufferfold.c");
-        *libxg1_n64.a:framebufferfold.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f005c, "src/n64/framebufferfoldfade.c");
-        *libxg1_n64.a:framebufferfoldfade.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f00d8, "src/n64/scatterprepare.c");
-        *libxg1_n64.a:scatterprepare.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f0260, "src/n64/scatteredtile.c");
-        *libxg1_n64.a:scatteredtile.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ef650, "src/n64/transition/framebuffertransition.c");
+        *libxg1_n64_transition.a:framebuffertransition.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ef69c, "src/n64/transition/framebufferprepare.c");
+        *libxg1_n64_transition.a:framebufferprepare.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ef808, "src/n64/transition/framebuffertiles.c");
+        *libxg1_n64_transition.a:framebuffertiles.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800efe78, "src/n64/transition/framebufferfold.c");
+        *libxg1_n64_transition.a:framebufferfold.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f005c, "src/n64/transition/framebufferfoldfade.c");
+        *libxg1_n64_transition.a:framebufferfoldfade.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f00d8, "src/n64/transition/scatterprepare.c");
+        *libxg1_n64_transition.a:scatterprepare.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f0260, "src/n64/transition/scatteredtile.c");
+        *libxg1_n64_transition.a:scatteredtile.c.obj(.text)
         KEEP(*image.o(.image.800f06fc))
         ASSERT(ABSOLUTE(.) == 0x800f0700, "src/common/pointoscillatorinit.c");
         *libxg1_common.a:pointoscillatorinit.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x800f0874, "src/common/pointoscillator.c");
         *libxg1_common.a:pointoscillator.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f09fc, "src/n64/animatedtriangle.c");
-        *libxg1_n64.a:animatedtriangle.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f09fc, "src/n64/frontend/animatedtriangle.c");
+        *libxg1_n64_frontend.a:animatedtriangle.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x800f0ad8, "src/common/triangleraster.c");
         *libxg1_common.a:triangleraster.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f0d74, "src/n64/menubackgroundinit.c");
-        *libxg1_n64.a:menubackgroundinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f0f74, "src/n64/menubackgroundrelease.c");
-        *libxg1_n64.a:menubackgroundrelease.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f0ff0, "src/n64/proceduralmenuadvance.c");
-        *libxg1_n64.a:proceduralmenuadvance.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f11a0, "src/n64/proceduraltexture.c");
-        *libxg1_n64.a:proceduraltexture.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f14f0, "src/n64/proceduralbackground.c");
-        *libxg1_n64.a:proceduralbackground.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f1af8, "src/n64/menuoverlay.c");
-        *libxg1_n64.a:menuoverlay.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f1d70, "src/n64/menubackground.c");
-        *libxg1_n64.a:menubackground.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f1de0, "src/n64/menuedgegradient.c");
-        *libxg1_n64.a:menuedgegradient.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f1fd4, "src/n64/menusceneanimationload.c");
-        *libxg1_n64.a:menusceneanimationload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f2058, "src/n64/standaloneanimation.c");
-        *libxg1_n64.a:standaloneanimation.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f22a0, "src/n64/bracketleafentrants.c");
-        *libxg1_n64.a:bracketleafentrants.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f236c, "src/n64/tournamentbranch.c");
-        *libxg1_n64.a:tournamentbranch.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f253c, "src/n64/tournamententrantremove.c");
-        *libxg1_n64.a:tournamententrantremove.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f25f4, "src/n64/tournamentrosterinit.c");
-        *libxg1_n64.a:tournamentrosterinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f26e8, "src/n64/tournamentrosterrelease.c");
-        *libxg1_n64.a:tournamentrosterrelease.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f273c, "src/n64/tournamentroster.c");
-        *libxg1_n64.a:tournamentroster.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f2dcc, "src/n64/tournamentrosterrender.c");
-        *libxg1_n64.a:tournamentrosterrender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f338c, "src/n64/rosterentry.c");
-        *libxg1_n64.a:rosterentry.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f361c, "src/n64/tournamentbracketinit.c");
-        *libxg1_n64.a:tournamentbracketinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f3680, "src/n64/bracketrelease.c");
-        *libxg1_n64.a:bracketrelease.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f36a8, "src/n64/bracketscreeninput.c");
-        *libxg1_n64.a:bracketscreeninput.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f37a0, "src/n64/bracketmatch.c");
-        *libxg1_n64.a:bracketmatch.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f3c80, "src/n64/bracketsubtree.c");
-        *libxg1_n64.a:bracketsubtree.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f40c4, "src/n64/bracketscreen.c");
-        *libxg1_n64.a:bracketscreen.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f42a4, "src/n64/bracketbackgroundload.c");
-        *libxg1_n64.a:bracketbackgroundload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f42dc, "src/n64/tournamentbackgroundhook.c");
-        *libxg1_n64.a:tournamentbackgroundhook.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f42e4, "src/n64/bracketbackground.c");
-        *libxg1_n64.a:bracketbackground.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f4760, "src/n64/tournamentbracket.c");
-        *libxg1_n64.a:tournamentbracket.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f4820, "src/n64/racerflash.c");
-        *libxg1_n64.a:racerflash.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f485c, "src/n64/radialflash.c");
-        *libxg1_n64.a:radialflash.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f49bc, "src/n64/screenflashdecay.c");
-        *libxg1_n64.a:screenflashdecay.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f4a74, "src/n64/screenflash.c");
-        *libxg1_n64.a:screenflash.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f4c1c, "src/n64/expandingflashcreate.c");
-        *libxg1_n64.a:expandingflashcreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f4cb0, "src/n64/expanding_flash_update.c");
-        *libxg1_n64.a:expanding_flash_update.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f4d90, "src/n64/expandingflash.c");
-        *libxg1_n64.a:expandingflash.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f4f30, "src/n64/collisiontrailcreate.c");
-        *libxg1_n64.a:collisiontrailcreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f5090, "src/n64/collisiontrailupdate.c");
-        *libxg1_n64.a:collisiontrailupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f568c, "src/n64/collisiontrail.c");
-        *libxg1_n64.a:collisiontrail.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f0d74, "src/n64/frontend/menubackgroundinit.c");
+        *libxg1_n64_frontend.a:menubackgroundinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f0f74, "src/n64/frontend/menubackgroundrelease.c");
+        *libxg1_n64_frontend.a:menubackgroundrelease.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f0ff0, "src/n64/frontend/proceduralmenuadvance.c");
+        *libxg1_n64_frontend.a:proceduralmenuadvance.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f11a0, "src/n64/graphics/proceduraltexture.c");
+        *libxg1_n64_graphics.a:proceduraltexture.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f14f0, "src/n64/frontend/proceduralbackground.c");
+        *libxg1_n64_frontend.a:proceduralbackground.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f1af8, "src/n64/frontend/menuoverlay.c");
+        *libxg1_n64_frontend.a:menuoverlay.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f1d70, "src/n64/frontend/menubackground.c");
+        *libxg1_n64_frontend.a:menubackground.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f1de0, "src/n64/frontend/menuedgegradient.c");
+        *libxg1_n64_frontend.a:menuedgegradient.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f1fd4, "src/n64/frontend/menusceneanimationload.c");
+        *libxg1_n64_frontend.a:menusceneanimationload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f2058, "src/n64/scene/standaloneanimation.c");
+        *libxg1_n64_scene.a:standaloneanimation.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f22a0, "src/n64/tournament/bracketleafentrants.c");
+        *libxg1_n64_tournament.a:bracketleafentrants.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f236c, "src/n64/tournament/tournamentbranch.c");
+        *libxg1_n64_tournament.a:tournamentbranch.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f253c, "src/n64/tournament/tournamententrantremove.c");
+        *libxg1_n64_tournament.a:tournamententrantremove.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f25f4, "src/n64/tournament/tournamentrosterinit.c");
+        *libxg1_n64_tournament.a:tournamentrosterinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f26e8, "src/n64/tournament/tournamentrosterrelease.c");
+        *libxg1_n64_tournament.a:tournamentrosterrelease.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f273c, "src/n64/tournament/tournamentroster.c");
+        *libxg1_n64_tournament.a:tournamentroster.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f2dcc, "src/n64/tournament/tournamentrosterrender.c");
+        *libxg1_n64_tournament.a:tournamentrosterrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f338c, "src/n64/tournament/rosterentry.c");
+        *libxg1_n64_tournament.a:rosterentry.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f361c, "src/n64/tournament/tournamentbracketinit.c");
+        *libxg1_n64_tournament.a:tournamentbracketinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f3680, "src/n64/tournament/bracketrelease.c");
+        *libxg1_n64_tournament.a:bracketrelease.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f36a8, "src/n64/tournament/bracketscreeninput.c");
+        *libxg1_n64_tournament.a:bracketscreeninput.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f37a0, "src/n64/tournament/bracketmatch.c");
+        *libxg1_n64_tournament.a:bracketmatch.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f3c80, "src/n64/tournament/bracketsubtree.c");
+        *libxg1_n64_tournament.a:bracketsubtree.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f40c4, "src/n64/tournament/bracketscreen.c");
+        *libxg1_n64_tournament.a:bracketscreen.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f42a4, "src/n64/tournament/bracketbackgroundload.c");
+        *libxg1_n64_tournament.a:bracketbackgroundload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f42dc, "src/n64/tournament/tournamentbackgroundhook.c");
+        *libxg1_n64_tournament.a:tournamentbackgroundhook.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f42e4, "src/n64/tournament/bracketbackground.c");
+        *libxg1_n64_tournament.a:bracketbackground.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f4760, "src/n64/tournament/tournamentbracket.c");
+        *libxg1_n64_tournament.a:tournamentbracket.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f4820, "src/n64/effect/racerflash.c");
+        *libxg1_n64_effect.a:racerflash.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f485c, "src/n64/effect/radialflash.c");
+        *libxg1_n64_effect.a:radialflash.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f49bc, "src/n64/graphics/screenflashdecay.c");
+        *libxg1_n64_graphics.a:screenflashdecay.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f4a74, "src/n64/graphics/screenflash.c");
+        *libxg1_n64_graphics.a:screenflash.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f4c1c, "src/n64/effect/expandingflashcreate.c");
+        *libxg1_n64_effect.a:expandingflashcreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f4cb0, "src/n64/effect/expanding_flash_update.c");
+        *libxg1_n64_effect.a:expanding_flash_update.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f4d90, "src/n64/effect/expandingflash.c");
+        *libxg1_n64_effect.a:expandingflash.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f4f30, "src/n64/effect/collisiontrailcreate.c");
+        *libxg1_n64_effect.a:collisiontrailcreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f5090, "src/n64/effect/collisiontrailupdate.c");
+        *libxg1_n64_effect.a:collisiontrailupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f568c, "src/n64/effect/collisiontrail.c");
+        *libxg1_n64_effect.a:collisiontrail.c.obj(.text)
         KEEP(*image.o(.image.800f5e54))
-        ASSERT(ABSOLUTE(.) == 0x800f5e58, "src/n64/presentation.c");
-        *libxg1_n64.a:presentation.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f5e60, "src/n64/animationreset.c");
-        *libxg1_n64.a:animationreset.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f5e58, "src/n64/results/presentation.c");
+        *libxg1_n64_results.a:presentation.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f5e60, "src/n64/scene/animationreset.c");
+        *libxg1_n64_scene.a:animationreset.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x800f5ec0, "src/common/animationinit.c");
         *libxg1_common.a:animationinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f6148, "src/n64/animationslotassign.c");
-        *libxg1_n64.a:animationslotassign.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f62c4, "src/n64/animationstateinit.c");
-        *libxg1_n64.a:animationstateinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f6148, "src/n64/scene/animationslotassign.c");
+        *libxg1_n64_scene.a:animationslotassign.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f62c4, "src/n64/scene/animationstateinit.c");
+        *libxg1_n64_scene.a:animationstateinit.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x800f6370, "src/common/animationposition.c");
         *libxg1_common.a:animationposition.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f6558, "src/n64/animationframeseek.c");
-        *libxg1_n64.a:animationframeseek.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f669c, "src/n64/animationstateadvance.c");
-        *libxg1_n64.a:animationstateadvance.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f6558, "src/n64/scene/animationframeseek.c");
+        *libxg1_n64_scene.a:animationframeseek.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f669c, "src/n64/scene/animationstateadvance.c");
+        *libxg1_n64_scene.a:animationstateadvance.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x800f6818, "src/common/animationorientation.c");
         *libxg1_common.a:animationorientation.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f7254, "src/n64/animationframe.c");
-        *libxg1_n64.a:animationframe.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f7408, "src/n64/animationslotrelease.c");
-        *libxg1_n64.a:animationslotrelease.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f7254, "src/n64/scene/animationframe.c");
+        *libxg1_n64_scene.a:animationframe.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f7408, "src/n64/scene/animationslotrelease.c");
+        *libxg1_n64_scene.a:animationslotrelease.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x800f7488, "src/common/vectorlengthdouble.c");
         *libxg1_common.a:vectorlengthdouble.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x800f74b4, "src/common/vectordouble.c");
@@ -2566,204 +2566,204 @@ SECTIONS
         *libxg1_common.a:bezierbuild.c.obj(.text)
         ASSERT(ABSOLUTE(.) == 0x800f7b64, "src/common/beziersample.c");
         *libxg1_common.a:beziersample.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f7ca8, "src/n64/presentationload.c");
-        *libxg1_n64.a:presentationload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f7f7c, "src/n64/presentationtextline.c");
-        *libxg1_n64.a:presentationtextline.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f8018, "src/n64/animatedbillboard.c");
-        *libxg1_n64.a:animatedbillboard.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f8194, "src/n64/animatedemitter.c");
-        *libxg1_n64.a:animatedemitter.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f8390, "src/n64/animateddirectionalquad.c");
-        *libxg1_n64.a:animateddirectionalquad.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f8620, "src/n64/animatedlensflare.c");
-        *libxg1_n64.a:animatedlensflare.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f8770, "src/n64/animationbound.c");
-        *libxg1_n64.a:animationbound.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f8a48, "src/n64/animationslothook.c");
-        *libxg1_n64.a:animationslothook.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f8a50, "src/n64/sceneanimation.c");
-        *libxg1_n64.a:sceneanimation.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f8a84, "src/n64/animationlighting.c");
-        *libxg1_n64.a:animationlighting.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f8dd0, "src/n64/animationtransform.c");
-        *libxg1_n64.a:animationtransform.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f9104, "src/n64/animationcamera.c");
-        *libxg1_n64.a:animationcamera.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f963c, "src/n64/animationlight.c");
-        *libxg1_n64.a:animationlight.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f9798, "src/n64/layeredimage.c");
-        *libxg1_n64.a:layeredimage.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f99f8, "src/n64/cheatlabel.c");
-        *libxg1_n64.a:cheatlabel.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800f9c60, "src/n64/multipartmodel.c");
-        *libxg1_n64.a:multipartmodel.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fa20c, "src/n64/spinningmesh.c");
-        *libxg1_n64.a:spinningmesh.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fa384, "src/n64/scrollingquadpair.c");
-        *libxg1_n64.a:scrollingquadpair.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fa634, "src/n64/animationmodel.c");
-        *libxg1_n64.a:animationmodel.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800faf2c, "src/n64/scrollingmesh.c");
-        *libxg1_n64.a:scrollingmesh.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fb15c, "src/n64/orderedanimation.c");
-        *libxg1_n64.a:orderedanimation.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fb668, "src/n64/scheduledanimationload.c");
-        *libxg1_n64.a:scheduledanimationload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fb9f0, "src/n64/scheduledanimationupdate.c");
-        *libxg1_n64.a:scheduledanimationupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fbbd0, "src/n64/scheduledanimationrender.c");
-        *libxg1_n64.a:scheduledanimationrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f7ca8, "src/n64/results/presentationload.c");
+        *libxg1_n64_results.a:presentationload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f7f7c, "src/n64/text/presentationtextline.c");
+        *libxg1_n64_text.a:presentationtextline.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f8018, "src/n64/scene/animatedbillboard.c");
+        *libxg1_n64_scene.a:animatedbillboard.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f8194, "src/n64/scene/animatedemitter.c");
+        *libxg1_n64_scene.a:animatedemitter.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f8390, "src/n64/graphics/animateddirectionalquad.c");
+        *libxg1_n64_graphics.a:animateddirectionalquad.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f8620, "src/n64/scene/animatedlensflare.c");
+        *libxg1_n64_scene.a:animatedlensflare.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f8770, "src/n64/scene/animationbound.c");
+        *libxg1_n64_scene.a:animationbound.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f8a48, "src/n64/scene/animationslothook.c");
+        *libxg1_n64_scene.a:animationslothook.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f8a50, "src/n64/scene/sceneanimation.c");
+        *libxg1_n64_scene.a:sceneanimation.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f8a84, "src/n64/scene/animationlighting.c");
+        *libxg1_n64_scene.a:animationlighting.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f8dd0, "src/n64/scene/animationtransform.c");
+        *libxg1_n64_scene.a:animationtransform.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f9104, "src/n64/scene/animationcamera.c");
+        *libxg1_n64_scene.a:animationcamera.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f963c, "src/n64/scene/animationlight.c");
+        *libxg1_n64_scene.a:animationlight.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f9798, "src/n64/graphics/layeredimage.c");
+        *libxg1_n64_graphics.a:layeredimage.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f99f8, "src/n64/frontend/cheatlabel.c");
+        *libxg1_n64_frontend.a:cheatlabel.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800f9c60, "src/n64/scene/multipartmodel.c");
+        *libxg1_n64_scene.a:multipartmodel.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fa20c, "src/n64/effect/spinningmesh.c");
+        *libxg1_n64_effect.a:spinningmesh.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fa384, "src/n64/scene/scrollingquadpair.c");
+        *libxg1_n64_scene.a:scrollingquadpair.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fa634, "src/n64/scene/animationmodel.c");
+        *libxg1_n64_scene.a:animationmodel.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800faf2c, "src/n64/scene/scrollingmesh.c");
+        *libxg1_n64_scene.a:scrollingmesh.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fb15c, "src/n64/scene/orderedanimation.c");
+        *libxg1_n64_scene.a:orderedanimation.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fb668, "src/n64/scene/scheduledanimationload.c");
+        *libxg1_n64_scene.a:scheduledanimationload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fb9f0, "src/n64/scene/scheduledanimationupdate.c");
+        *libxg1_n64_scene.a:scheduledanimationupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fbbd0, "src/n64/scene/scheduledanimationrender.c");
+        *libxg1_n64_scene.a:scheduledanimationrender.c.obj(.text)
         KEEP(*image.o(.image.800fbdac))
-        ASSERT(ABSOLUTE(.) == 0x800fbdb0, "src/n64/rotatingbeamcreate.c");
-        *libxg1_n64.a:rotatingbeamcreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fc14c, "src/n64/rotatingbeamupdate.c");
-        *libxg1_n64.a:rotatingbeamupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fc518, "src/n64/rotatingbeam.c");
-        *libxg1_n64.a:rotatingbeam.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fbdb0, "src/n64/effect/rotatingbeamcreate.c");
+        *libxg1_n64_effect.a:rotatingbeamcreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fc14c, "src/n64/effect/rotatingbeamupdate.c");
+        *libxg1_n64_effect.a:rotatingbeamupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fc518, "src/n64/effect/rotatingbeam.c");
+        *libxg1_n64_effect.a:rotatingbeam.c.obj(.text)
         KEEP(*image.o(.image.800fc9f4))
-        ASSERT(ABSOLUTE(.) == 0x800fc9f8, "src/n64/wavingpanelinit.c");
-        *libxg1_n64.a:wavingpanelinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fcb00, "src/n64/wavingpanelrelease.c");
-        *libxg1_n64.a:wavingpanelrelease.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fcb44, "src/n64/wavingpaneltexture.c");
-        *libxg1_n64.a:wavingpaneltexture.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fcb88, "src/n64/wavingoscillators.c");
-        *libxg1_n64.a:wavingoscillators.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fcf8c, "src/n64/wavingpanelmesh.c");
-        *libxg1_n64.a:wavingpanelmesh.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fd68c, "src/n64/wavingpanelsilhouette.c");
-        *libxg1_n64.a:wavingpanelsilhouette.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fd888, "src/n64/speedsiphoncreate.c");
-        *libxg1_n64.a:speedsiphoncreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fd950, "src/n64/speedsiphon.c");
-        *libxg1_n64.a:speedsiphon.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fdfb8, "src/n64/speedsiphonrender.c");
-        *libxg1_n64.a:speedsiphonrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fc9f8, "src/n64/frontend/wavingpanelinit.c");
+        *libxg1_n64_frontend.a:wavingpanelinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fcb00, "src/n64/frontend/wavingpanelrelease.c");
+        *libxg1_n64_frontend.a:wavingpanelrelease.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fcb44, "src/n64/frontend/wavingpaneltexture.c");
+        *libxg1_n64_frontend.a:wavingpaneltexture.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fcb88, "src/n64/frontend/wavingoscillators.c");
+        *libxg1_n64_frontend.a:wavingoscillators.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fcf8c, "src/n64/frontend/wavingpanelmesh.c");
+        *libxg1_n64_frontend.a:wavingpanelmesh.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fd68c, "src/n64/frontend/wavingpanelsilhouette.c");
+        *libxg1_n64_frontend.a:wavingpanelsilhouette.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fd888, "src/n64/weapon/speedsiphoncreate.c");
+        *libxg1_n64_weapon.a:speedsiphoncreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fd950, "src/n64/weapon/speedsiphon.c");
+        *libxg1_n64_weapon.a:speedsiphon.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fdfb8, "src/n64/weapon/speedsiphonrender.c");
+        *libxg1_n64_weapon.a:speedsiphonrender.c.obj(.text)
         KEEP(*image.o(.image.800fe414))
-        ASSERT(ABSOLUTE(.) == 0x800fe418, "src/n64/guidedprojectilecreate.c");
-        *libxg1_n64.a:guidedprojectilecreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fe6f4, "src/n64/guidedprojectileupdate.c");
-        *libxg1_n64.a:guidedprojectileupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800feaa4, "src/n64/guidedprojectilerender.c");
-        *libxg1_n64.a:guidedprojectilerender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fe418, "src/n64/weapon/guidedprojectilecreate.c");
+        *libxg1_n64_weapon.a:guidedprojectilecreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fe6f4, "src/n64/weapon/guidedprojectileupdate.c");
+        *libxg1_n64_weapon.a:guidedprojectileupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800feaa4, "src/n64/weapon/guidedprojectilerender.c");
+        *libxg1_n64_weapon.a:guidedprojectilerender.c.obj(.text)
         KEEP(*image.o(.image.800fefa4))
-        ASSERT(ABSOLUTE(.) == 0x800fefa8, "src/n64/lensflarereset.c");
-        *libxg1_n64.a:lensflarereset.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800fefb8, "src/n64/lensflareload.c");
-        *libxg1_n64.a:lensflareload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ff128, "src/n64/lensflareupdate.c");
-        *libxg1_n64.a:lensflareupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ff1c4, "src/n64/lensflareproject.c");
-        *libxg1_n64.a:lensflareproject.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ff45c, "src/n64/lensflareghost.c");
-        *libxg1_n64.a:lensflareghost.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x800ff98c, "src/n64/lensflarerender.c");
-        *libxg1_n64.a:lensflarerender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80100488, "src/n64/lensflare.c");
-        *libxg1_n64.a:lensflare.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80100560, "src/n64/lensflareocclusion.c");
-        *libxg1_n64.a:lensflareocclusion.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80100760, "src/n64/lensflarepoolinit.c");
-        *libxg1_n64.a:lensflarepoolinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80100818, "src/n64/lensflarepoolhook.c");
-        *libxg1_n64.a:lensflarepoolhook.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80100820, "src/n64/lensflareacquire.c");
-        *libxg1_n64.a:lensflareacquire.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80100888, "src/n64/lensflareposition.c");
-        *libxg1_n64.a:lensflareposition.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x801008dc, "src/n64/lensflarerelease.c");
-        *libxg1_n64.a:lensflarerelease.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80100920, "src/n64/trackflashcreate.c");
-        *libxg1_n64.a:trackflashcreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80100a6c, "src/n64/trackflashupdate.c");
-        *libxg1_n64.a:trackflashupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80100c4c, "src/n64/trackflashrender.c");
-        *libxg1_n64.a:trackflashrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fefa8, "src/n64/scene/lensflarereset.c");
+        *libxg1_n64_scene.a:lensflarereset.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800fefb8, "src/n64/scene/lensflareload.c");
+        *libxg1_n64_scene.a:lensflareload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ff128, "src/n64/scene/lensflareupdate.c");
+        *libxg1_n64_scene.a:lensflareupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ff1c4, "src/n64/scene/lensflareproject.c");
+        *libxg1_n64_scene.a:lensflareproject.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ff45c, "src/n64/scene/lensflareghost.c");
+        *libxg1_n64_scene.a:lensflareghost.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x800ff98c, "src/n64/scene/lensflarerender.c");
+        *libxg1_n64_scene.a:lensflarerender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80100488, "src/n64/scene/lensflare.c");
+        *libxg1_n64_scene.a:lensflare.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80100560, "src/n64/scene/lensflareocclusion.c");
+        *libxg1_n64_scene.a:lensflareocclusion.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80100760, "src/n64/scene/lensflarepoolinit.c");
+        *libxg1_n64_scene.a:lensflarepoolinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80100818, "src/n64/scene/lensflarepoolhook.c");
+        *libxg1_n64_scene.a:lensflarepoolhook.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80100820, "src/n64/scene/lensflareacquire.c");
+        *libxg1_n64_scene.a:lensflareacquire.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80100888, "src/n64/scene/lensflareposition.c");
+        *libxg1_n64_scene.a:lensflareposition.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x801008dc, "src/n64/scene/lensflarerelease.c");
+        *libxg1_n64_scene.a:lensflarerelease.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80100920, "src/n64/effect/trackflashcreate.c");
+        *libxg1_n64_effect.a:trackflashcreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80100a6c, "src/n64/effect/trackflashupdate.c");
+        *libxg1_n64_effect.a:trackflashupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80100c4c, "src/n64/effect/trackflashrender.c");
+        *libxg1_n64_effect.a:trackflashrender.c.obj(.text)
         KEEP(*image.o(.image.80100fa4))
-        ASSERT(ABSOLUTE(.) == 0x80100fa8, "src/n64/racertrianglecreate.c");
-        *libxg1_n64.a:racertrianglecreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80101134, "src/n64/racertriangleupdate.c");
-        *libxg1_n64.a:racertriangleupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80101298, "src/n64/triangleparticles.c");
-        *libxg1_n64.a:triangleparticles.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80101704, "src/n64/racertriangleemit.c");
-        *libxg1_n64.a:racertriangleemit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80100fa8, "src/n64/weapon/racertrianglecreate.c");
+        *libxg1_n64_weapon.a:racertrianglecreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80101134, "src/n64/weapon/racertriangleupdate.c");
+        *libxg1_n64_weapon.a:racertriangleupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80101298, "src/n64/effect/triangleparticles.c");
+        *libxg1_n64_effect.a:triangleparticles.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80101704, "src/n64/weapon/racertriangleemit.c");
+        *libxg1_n64_weapon.a:racertriangleemit.c.obj(.text)
         KEEP(*image.o(.image.801018b4))
-        ASSERT(ABSOLUTE(.) == 0x801018b8, "src/n64/scenebillboardload.c");
-        *libxg1_n64.a:scenebillboardload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x801019f4, "src/n64/billboardhook.c");
-        *libxg1_n64.a:billboardhook.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x801019fc, "src/n64/scenebillboard.c");
-        *libxg1_n64.a:scenebillboard.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x801018b8, "src/n64/scene/scenebillboardload.c");
+        *libxg1_n64_scene.a:scenebillboardload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x801019f4, "src/n64/scene/billboardhook.c");
+        *libxg1_n64_scene.a:billboardhook.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x801019fc, "src/n64/scene/scenebillboard.c");
+        *libxg1_n64_scene.a:scenebillboard.c.obj(.text)
         KEEP(*image.o(.image.80101d6c))
-        ASSERT(ABSOLUTE(.) == 0x80101d70, "src/n64/trackparticleload.c");
-        *libxg1_n64.a:trackparticleload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80101fa0, "src/n64/spriteparticleupdate.c");
-        *libxg1_n64.a:spriteparticleupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80102500, "src/n64/spriteparticles.c");
-        *libxg1_n64.a:spriteparticles.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80102a78, "src/n64/litparticlecreate.c");
-        *libxg1_n64.a:litparticlecreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80102d18, "src/n64/litparticleupdate.c");
-        *libxg1_n64.a:litparticleupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80103108, "src/n64/litparticlerender.c");
-        *libxg1_n64.a:litparticlerender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80103410, "src/n64/swaypropcreate.c");
-        *libxg1_n64.a:swaypropcreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x801036d8, "src/n64/swaypropupdate.c");
-        *libxg1_n64.a:swaypropupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80103a6c, "src/n64/swayproprender.c");
-        *libxg1_n64.a:swayproprender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80103e78, "src/n64/spinningeffectload.c");
-        *libxg1_n64.a:spinningeffectload.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8010401c, "src/n64/spinningeffect.c");
-        *libxg1_n64.a:spinningeffect.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x8010403c, "src/n64/spinningeffectrender.c");
-        *libxg1_n64.a:spinningeffectrender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80101d70, "src/n64/scene/trackparticleload.c");
+        *libxg1_n64_scene.a:trackparticleload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80101fa0, "src/n64/effect/spriteparticleupdate.c");
+        *libxg1_n64_effect.a:spriteparticleupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80102500, "src/n64/effect/spriteparticles.c");
+        *libxg1_n64_effect.a:spriteparticles.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80102a78, "src/n64/effect/litparticlecreate.c");
+        *libxg1_n64_effect.a:litparticlecreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80102d18, "src/n64/effect/litparticleupdate.c");
+        *libxg1_n64_effect.a:litparticleupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80103108, "src/n64/effect/litparticlerender.c");
+        *libxg1_n64_effect.a:litparticlerender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80103410, "src/n64/scene/swaypropcreate.c");
+        *libxg1_n64_scene.a:swaypropcreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x801036d8, "src/n64/scene/swaypropupdate.c");
+        *libxg1_n64_scene.a:swaypropupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80103a6c, "src/n64/scene/swayproprender.c");
+        *libxg1_n64_scene.a:swayproprender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80103e78, "src/n64/effect/spinningeffectload.c");
+        *libxg1_n64_effect.a:spinningeffectload.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8010401c, "src/n64/effect/spinningeffect.c");
+        *libxg1_n64_effect.a:spinningeffect.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x8010403c, "src/n64/effect/spinningeffectrender.c");
+        *libxg1_n64_effect.a:spinningeffectrender.c.obj(.text)
         KEEP(*image.o(.image.8010431c))
-        ASSERT(ABSOLUTE(.) == 0x80104320, "src/n64/scrollingdecorationcreate.c");
-        *libxg1_n64.a:scrollingdecorationcreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x801043bc, "src/n64/decorationscroll.c");
-        *libxg1_n64.a:decorationscroll.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x801043d8, "src/n64/scrollingdecoration.c");
-        *libxg1_n64.a:scrollingdecoration.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x801045d8, "src/n64/scorepickupartwork.c");
-        *libxg1_n64.a:scorepickupartwork.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x801045e8, "src/n64/scorepickupinit.c");
-        *libxg1_n64.a:scorepickupinit.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x801047ec, "src/n64/scorepickupcreate.c");
-        *libxg1_n64.a:scorepickupcreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80104914, "src/n64/scorecollectible.c");
-        *libxg1_n64.a:scorecollectible.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80104974, "src/n64/scoredrop.c");
-        *libxg1_n64.a:scoredrop.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80104aa8, "src/n64/scorepickup.c");
-        *libxg1_n64.a:scorepickup.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80104b48, "src/n64/scorepickupupdate.c");
-        *libxg1_n64.a:scorepickupupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x801052ac, "src/n64/scorepickuprender.c");
-        *libxg1_n64.a:scorepickuprender.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x801055ac, "src/n64/screenwaving.c");
-        *libxg1_n64.a:screenwaving.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80104320, "src/n64/scene/scrollingdecorationcreate.c");
+        *libxg1_n64_scene.a:scrollingdecorationcreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x801043bc, "src/n64/scene/decorationscroll.c");
+        *libxg1_n64_scene.a:decorationscroll.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x801043d8, "src/n64/scene/scrollingdecoration.c");
+        *libxg1_n64_scene.a:scrollingdecoration.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x801045d8, "src/n64/pickup/scorepickupartwork.c");
+        *libxg1_n64_pickup.a:scorepickupartwork.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x801045e8, "src/n64/pickup/scorepickupinit.c");
+        *libxg1_n64_pickup.a:scorepickupinit.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x801047ec, "src/n64/pickup/scorepickupcreate.c");
+        *libxg1_n64_pickup.a:scorepickupcreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80104914, "src/n64/pickup/scorecollectible.c");
+        *libxg1_n64_pickup.a:scorecollectible.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80104974, "src/n64/pickup/scoredrop.c");
+        *libxg1_n64_pickup.a:scoredrop.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80104aa8, "src/n64/pickup/scorepickup.c");
+        *libxg1_n64_pickup.a:scorepickup.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80104b48, "src/n64/pickup/scorepickupupdate.c");
+        *libxg1_n64_pickup.a:scorepickupupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x801052ac, "src/n64/pickup/scorepickuprender.c");
+        *libxg1_n64_pickup.a:scorepickuprender.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x801055ac, "src/n64/graphics/screenwaving.c");
+        *libxg1_n64_graphics.a:screenwaving.c.obj(.text)
         KEEP(*image.o(.image.80105834))
-        ASSERT(ABSOLUTE(.) == 0x80105838, "src/n64/scrollingtrackcreate.c");
-        *libxg1_n64.a:scrollingtrackcreate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80105994, "src/n64/texturescroll.c");
-        *libxg1_n64.a:texturescroll.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x801059b0, "src/n64/scrollingtrackeffect.c");
-        *libxg1_n64.a:scrollingtrackeffect.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80105ba0, "src/n64/contacteffect_create.c");
-        *libxg1_n64.a:contacteffect_create.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80105c8c, "src/n64/contactorientation.c");
-        *libxg1_n64.a:contactorientation.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80105f44, "src/n64/contacteffectupdate.c");
-        *libxg1_n64.a:contacteffectupdate.c.obj(.text)
-        ASSERT(ABSOLUTE(.) == 0x80106098, "src/n64/contacteffect.c");
-        *libxg1_n64.a:contacteffect.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80105838, "src/n64/scene/scrollingtrackcreate.c");
+        *libxg1_n64_scene.a:scrollingtrackcreate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80105994, "src/n64/scene/texturescroll.c");
+        *libxg1_n64_scene.a:texturescroll.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x801059b0, "src/n64/scene/scrollingtrackeffect.c");
+        *libxg1_n64_scene.a:scrollingtrackeffect.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80105ba0, "src/n64/effect/contacteffect_create.c");
+        *libxg1_n64_effect.a:contacteffect_create.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80105c8c, "src/n64/track/contactorientation.c");
+        *libxg1_n64_track.a:contactorientation.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80105f44, "src/n64/effect/contacteffectupdate.c");
+        *libxg1_n64_effect.a:contacteffectupdate.c.obj(.text)
+        ASSERT(ABSOLUTE(.) == 0x80106098, "src/n64/effect/contacteffect.c");
+        *libxg1_n64_effect.a:contacteffect.c.obj(.text)
         KEEP(*image.o(.image.8010640c))
-        ASSERT(ABSOLUTE(.) == 0x8010d088, "src/n64/vehiclepreviewdata.c");
-        *libxg1_n64.a:vehiclepreviewdata.c.obj(.data)
+        ASSERT(ABSOLUTE(.) == 0x8010d088, "src/n64/frontend/vehiclepreviewdata.c");
+        *libxg1_n64_frontend.a:vehiclepreviewdata.c.obj(.data)
         KEEP(*image.o(.image.8010d180))
     }
     ASSERT(ADDR(.overlay) + SIZEOF(.overlay) == 0x801539b8, ".overlay size differs")

@@ -1,4 +1,4 @@
-#include "n64/audioinit.h"
+#include "n64/audio/audioinit.h"
 #include "n64/libultra/include/audioframe.h"
 
 #define AUDIO_FRAME_MICROSECONDS_PER_SECOND 1000000.0

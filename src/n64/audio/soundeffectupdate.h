@@ -1,0 +1,46 @@
+#ifndef XG1_SOUNDEFFECTUPDATE_H
+#define XG1_SOUNDEFFECTUPDATE_H
+
+#include "audio.h"
+#include "n64/audio/sound.h"
+
+enum {
+    SOUND_EFFECT_SAMPLE_COUNT = 49,
+    SOUND_EFFECT_CHANGE_PLAY = 1,
+    SOUND_EFFECT_CHANGE_PITCH = 2,
+    SOUND_EFFECT_CHANGE_VOLUME = 4,
+    SOUND_EFFECT_CHANGE_PAN = 8,
+    SOUND_EFFECT_CHANGE_MIX = 16,
+    SOUND_EFFECT_CHANGE_PRIORITY = 32,
+    SOUND_EFFECT_CHANGE_ALL = SOUND_EFFECT_CHANGE_PLAY | SOUND_EFFECT_CHANGE_PITCH |
+        SOUND_EFFECT_CHANGE_VOLUME | SOUND_EFFECT_CHANGE_PAN | SOUND_EFFECT_CHANGE_MIX |
+        SOUND_EFFECT_CHANGE_PRIORITY,
+    SOUND_EFFECT_VOLUME_STEP = 4096,
+    SOUND_EFFECT_CONTROL_MAXIMUM = 127
+};
+
+/** @ghidraAddress USA: 0x80095d18 */
+extern ALSndPlayer *g_pSoundEffectsPlayer;
+/** @ghidraAddress USA: 0x8015b4fc */
+extern ALInstrument *g_pSoundEffectInstrument;
+/** @ghidraAddress USA: 0x80095d86 */
+extern u16 g_awSoundEffectSampleRates[SOUND_EFFECT_SAMPLE_COUNT];
+
+/** @ghidraAddress USA: 0x8004bd28 */
+#define SOUND_EFFECT_PITCH_STEP 0.1
+/** @ghidraAddress USA: 0x8004bd30 */
+#define SOUND_EFFECT_PITCH_CHANGE_THRESHOLD 0.0001
+/** @ghidraAddress USA: 0x8004bd38 */
+#define SOUND_EFFECT_PITCH_MAXIMUM 2.0
+/** @ghidraAddress USA: 0x8004bd40 */
+#define SOUND_EFFECT_VOLUME_GAIN 0.75
+/** @ghidraAddress USA: 0x8004bd48 */
+#define SOUND_EFFECT_VOLUME_CONVERSION (32767.0 / (65536.0 * 65536.0))
+/** @ghidraAddress USA: 0x8004bd50 */
+#define SOUND_EFFECT_VOLUME_MAXIMUM 32767.0
+/** @ghidraAddress USA: 0x8004bd58 */
+#define SOUND_EFFECT_SAMPLE_RATE_SCALE (1.0f / 22050.0f)
+/** @ghidraAddress USA: 0x8004bd60 */
+#define SOUND_EFFECT_PITCH_MINIMUM 0.001
+
+#endif

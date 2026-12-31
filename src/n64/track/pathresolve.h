@@ -1,0 +1,44 @@
+#ifndef XG1_N64_PATHRESOLVE_H
+#define XG1_N64_PATHRESOLVE_H
+
+#include "n64/track/pathclassify.h"
+#include "n64/track/pathframe.h"
+
+/** Missing-node, transition-marker, and lap-progress values used by branch resolution. */
+enum {
+    PATH_PROBE_MISSING_NODE = -1,      /*!< No usable node for a branch sample. */
+    PATH_PROBE_TRANSITION_START = 1,   /*!< Record the current transition node. */
+    PATH_PROBE_TRANSITION_END = 2,     /*!< Clear the recorded transition node. */
+    PATH_PROBE_LAP_INCREMENT = 0x10000 /*!< One lap in the high half of progress. */
+};
+
+/** Vertical fallback component when the level has no path-node array. */
+#define PATH_PROBE_FALLBACK_UP -0.4f
+/** Initial forward component written before the no-path reverse component. */
+#define PATH_PROBE_FALLBACK_FORWARD 1.0f
+/** Final forward component for the no-path sample. */
+#define PATH_PROBE_FALLBACK_REVERSE -1.0f
+
+/**
+ * Resolve both tracked branches around a position and select the nearer interpolated frame.
+ * The initial active branch updates transition markers. Both walks adjust lap progress;
+ * the return value records only the last lap crossing during the alternate branch walk.
+ * Without path nodes, initialise the original fallback fields and return zero. The original
+ * fallback writes sampleDirections[0] twice and does not initialise sampleDirections[1].
+ * With path nodes, copy the selected up-vector record before writing output components,
+ * including when output overlaps probe storage.
+ * @param probe Writable complete 0xa4-byte N64 path probe; activeSample is zero or one.
+ * @param position Readable world position with three float components.
+ * @param upVector Writable three-float output receiving the selected interpolated up vector,
+ * or (0, -0.4, 0) without path nodes.
+ * @return Negative one for the last alternate-branch reverse lap crossing, positive one
+ * for a forward crossing, or zero if the alternate walk does not cross a lap boundary.
+ * @pre Level runtime and data root exist. With path nodes, the initial active node is valid,
+ * the alternate node is valid or -1, and link traversal terminates. The original node base
+ * permits the sentinel read at nodes[-1].branchLink after a failed walk. Position, level
+ * data, and nodes do not overlap writable probe or output storage.
+ * @ghidraAddress USA: 0x800a63cc
+ */
+s32 ResolveTrackPathProbeBranches(TrackPathProbeCandidate *probe, f32 *position, f32 *upVector);
+
+#endif
