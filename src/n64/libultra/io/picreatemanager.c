@@ -27,7 +27,7 @@ void osCreatePiManager(OSPri priority, OSMesgQueue *queue, OSMesg *messages, s32
         osSetThreadPri(0, priority);
     }
 
-    interruptMask = __osDisableInt_8007EFB0();
+    interruptMask = __osDisableInt();
     g_adPiDeviceManager.active = 1;
     g_adPiDeviceManager.thread = &g_adPiManagerThread;
     g_adPiDeviceManager.commandQueue = queue;
@@ -42,7 +42,7 @@ void osCreatePiManager(OSPri priority, OSMesgQueue *queue, OSMesg *messages, s32
                    g_abPiManagerThreadStack + sizeof(g_abPiManagerThreadStack),
                    priority);
     osStartThread(&g_adPiManagerThread);
-    __osRestoreInt_8007EFD0(interruptMask);
+    __osRestoreInt(interruptMask);
     if (previousPriority != PI_MANAGER_PRIORITY_UNCHANGED) {
         osSetThreadPri(0, previousPriority);
     }

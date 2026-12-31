@@ -32,7 +32,7 @@ void osCreateViManager(OSPri priority) {
         osSetThreadPri(0, priority);
     }
 
-    interruptMask = __osDisableInt_8007EFB0();
+    interruptMask = __osDisableInt();
     g_adViDeviceManager.active = 1;
     g_adViDeviceManager.thread = &g_adViManagerThread;
     g_adViDeviceManager.commandQueue = &g_adViManagerEventQueue;
@@ -48,7 +48,7 @@ void osCreateViManager(OSPri priority) {
                    priority);
     __osViInit();
     osStartThread(&g_adViManagerThread);
-    __osRestoreInt_8007EFD0(interruptMask);
+    __osRestoreInt(interruptMask);
     if (previousPriority != VI_MANAGER_PRIORITY_UNCHANGED) {
         osSetThreadPri(0, previousPriority);
     }

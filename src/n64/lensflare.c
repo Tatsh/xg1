@@ -2,10 +2,6 @@
 
 #include "graphicsmemory.h"
 
-void ResetLensFlareSourceRegistry(void) {
-    g_nLensFlareSourceCount = 0;
-}
-
 void RenderLensFlaresForView(s32 viewIndex) {
     s32 index;
     s32 initialized = 0;

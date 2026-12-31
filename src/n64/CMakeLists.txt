@@ -59,7 +59,6 @@ add_library(xg1_n64 STATIC
   resultoutcomeinit.c
   scene.c
   sceneanimation.c
-  scenehooks.c
   serialevent.c
   scorepickup.c
   sceneplaylist.c
@@ -90,14 +89,69 @@ add_library(xg1_n64 STATIC
   pibyte.c
   pibytecopy.c
   pibytefill.c
-  romdma.c)
+  romdma.c
+  animationslothook.c
+  billboardhook.c
+  bracketbackgroundload.c
+  bracketleafentrants.c
+  bracketrelease.c
+  decorationscroll.c
+  fontend.c
+  fontfamily.c
+  formationrenderhook.c
+  frontendstartuphook.c
+  heapcheckpoint.c
+  lensflarepoolhook.c
+  lzhufresourcebuffer.c
+  memcompare.c
+  menuentryrelease.c
+  menuentryselect.c
+  menufadehook.c
+  menufocused.c
+  menulocalization.c
+  pakdialogrelease.c
+  pakfilemanagerrelease.c
+  pakoperationrenderhook.c
+  pakusableport.c
+  pibyterangecopy.c
+  pibytewrite.c
+  piwordcopy.c
+  piwordwrite.c
+  resourcepermanentalloc.c
+  resourcepermanentload.c
+  resultscelltext.c
+  savepromptstage.c
+  scenematrixbuffer.c
+  sceneobjectsuccessors.c
+  scorecollectible.c
+  scorepickupartwork.c
+  soundeffectvolume.c
+  spatialsoundrequest.c
+  spriteaxisscale.c
+  trackcollisionhook.c
+  transientmessagehooks.c
+  runtimeinithook.c
+  animatedtriangle.c
+  framebufferfoldfade.c
+  frontendstartupadvance.c
+  lensflarereset.c
+  menuclosecountdown.c
+  menufocus.c
+  menubackgroundrelease.c
+  ramwordbytestore.c
+  resultnotificationrelease.c
+  resultoutcomerelease.c
+  resultoutcomerender.c
+  tournamentbackgroundhook.c
+  tournamentresultsrelease.c
+  viewoverlaycolor.c)
 target_link_libraries(xg1_n64 PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64)
 
 if(CMAKE_CROSSCOMPILING)
   target_sources(xg1_n64 PRIVATE bootcache.s rammain.s startgame.s)
   target_sources(xg1_n64 PRIVATE monitorvectors.s)
-  target_sources(xg1_n64 PRIVATE monitorcache.s monitorexception.s monitorvectorcontinuations.s monitorvectortemplates.s)
+  target_sources(xg1_n64 PRIVATE monitorcache.s monitorexception.s monitorvectorcontinuations.s)
   xg1_add_sn64_sources(xg1_n64 monitorstatus.c FUNCTIONS __osGetSR_800762DC __osSetSR_800762E8)
   target_sources(xg1_n64 PRIVATE racermodeldata.c screenflashdata.c vehiclepreviewdata.c)
 endif()
@@ -201,6 +255,23 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     sceneplaylist.c
     sceneplaylistrelease.c
     viewoverlay.c
+    animatedtriangle.c
+    framebufferfoldfade.c
+    frontendstartupadvance.c
+    lensflarereset.c
+    menuclosecountdown.c
+    menufocus.c
+    menufocused.c
+    menulocalization.c
+    menubackgroundrelease.c
+    resultnotificationrelease.c
+    resultoutcomerelease.c
+    resultoutcomerender.c
+    resultscelltext.c
+    savepromptstage.c
+    tournamentbackgroundhook.c
+    tournamentresultsrelease.c
+    viewoverlaycolor.c
     PROPERTIES
       COMPILE_OPTIONS "-fforce-addr")
   set_source_files_properties(
@@ -213,6 +284,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
       COMPILE_OPTIONS "-fno-schedule-insns;-Wa,-O2")
   set_source_files_properties(
     mfs.c
+    ramwordbytestore.c
     PROPERTIES
       COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(sceneemitterload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
@@ -286,6 +358,8 @@ xg1_add_sn64_sources(xg1_n64 ASSEMBLER_RELEASE 2.56
 
 xg1_add_sn64_sources(xg1_n64
   areaexplosion.c
+  menuscreenindex.c
+  menuscreeninsert.c
   segmentgrid.c
   twosidedgrid.c
   textbutton.c
@@ -784,8 +858,6 @@ xg1_add_sn64_sources(xg1_n64
 
 xg1_add_sn64_sources(xg1_n64 areaexplosioncreate.c FUNCTIONS
   CreateAreaExplosionWithDebris UpdateAreaExplosionWithDebris)
-xg1_add_sn64_sources(xg1_n64 menuscreenindex.c FUNCTIONS
-  InsertMenuScreen GetMenuScreenAtIndex)
 xg1_add_sn64_sources(xg1_n64 progresspassword.c FUNCTIONS
   EncodeProgressUnlockPassword DecodeProgressUnlockPassword)
 xg1_add_sn64_sources(xg1_n64 compoundmount.c FUNCTIONS

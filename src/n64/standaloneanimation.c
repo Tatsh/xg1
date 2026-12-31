@@ -7,6 +7,13 @@
 
 enum { STANDALONE_ANIMATION_UPDATES_PER_TICK = 2 };
 
+void StopStandaloneSceneAnimationPlayback(void) {
+    ReleaseSceneAnimationSlotKinds(
+        GetResourceHandlePointer(g_wStandaloneSceneAnimationStateHandle));
+    FreeMovableResourceHandle(g_wStandaloneSceneAnimationStateHandle);
+    FreeMovableResourceHandle(g_wStandaloneSceneAnimationDataHandle);
+}
+
 void UpdateStandaloneSceneAnimationPlayback(void) {
     SceneAnimationState *state;
 
@@ -44,11 +51,4 @@ void RenderStandaloneSceneAnimationPlayback(void) {
     gDPSetAlphaDither(g_pGraphicsCommandWriteCursor++, G_AD_NOISE);
 
     g_dwRaceHudRenderFrameCounter++;
-}
-
-void StopStandaloneSceneAnimationPlayback(void) {
-    ReleaseSceneAnimationSlotKinds(
-        GetResourceHandlePointer(g_wStandaloneSceneAnimationStateHandle));
-    FreeMovableResourceHandle(g_wStandaloneSceneAnimationStateHandle);
-    FreeMovableResourceHandle(g_wStandaloneSceneAnimationDataHandle);
 }

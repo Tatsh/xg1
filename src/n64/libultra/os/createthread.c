@@ -32,8 +32,8 @@ void osCreateThread(
     thread->fp = 0;
     thread->state = OS_STATE_STOPPED;
     thread->flags = 0;
-    savedMask = __osDisableInt_8007EFB0();
+    savedMask = __osDisableInt();
     thread->tlnext = g_pOsActiveThreadList;
     g_pOsActiveThreadList = thread;
-    __osRestoreInt_8007EFD0(savedMask);
+    __osRestoreInt(savedMask);
 }

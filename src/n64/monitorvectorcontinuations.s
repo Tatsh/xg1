@@ -1,5 +1,6 @@
-/* Resume the original exception vector after its five saved instructions. The monitor copies
- * the instructions into the words that precede each continuation and runs them in place. */
+/* Each exception vector has an instruction template that the monitor copies into the live vector,
+ * the five original vector instructions that the monitor saves in place, and a continuation that
+ * resumes the original vector after those instructions. */
     .set noreorder
     .set noat
 
@@ -9,6 +10,16 @@
 
     .text
     .balign 4
+    .globl g_awGeneralExceptionMonitorVectorTemplate
+    .type g_awGeneralExceptionMonitorVectorTemplate, @object
+g_awGeneralExceptionMonitorVectorTemplate:
+    mtc0       $k0, $30
+    lui        $k0, %hi(HandleCartridgeMonitorException)
+    addiu      $k0, $k0, %lo(HandleCartridgeMonitorException)
+    jr         $k0
+    nop
+    .size g_awGeneralExceptionMonitorVectorTemplate, . - g_awGeneralExceptionMonitorVectorTemplate
+
     .globl g_awOriginalGeneralExceptionVectorWords
     .type g_awOriginalGeneralExceptionVectorWords, @object
 g_awOriginalGeneralExceptionVectorWords:
@@ -23,6 +34,16 @@ ContinueOriginalGeneralExceptionVector:
     jr         $k0
     nop
     .size ContinueOriginalGeneralExceptionVector, . - ContinueOriginalGeneralExceptionVector
+
+    .globl g_awTlbExceptionMonitorVectorTemplate
+    .type g_awTlbExceptionMonitorVectorTemplate, @object
+g_awTlbExceptionMonitorVectorTemplate:
+    mtc0       $k0, $30
+    lui        $k0, %hi(HandleCartridgeMonitorException)
+    addiu      $k0, $k0, %lo(HandleCartridgeMonitorException)
+    jr         $k0
+    nop
+    .size g_awTlbExceptionMonitorVectorTemplate, . - g_awTlbExceptionMonitorVectorTemplate
 
     .globl g_awOriginalTlbExceptionVectorWords
     .type g_awOriginalTlbExceptionVectorWords, @object

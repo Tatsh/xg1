@@ -1,5 +1,8 @@
 add_library(xg1_n64_libultra_audio STATIC
-  sequence.c
+  cseqgetticks.c
+  cspgetstate.c
+  seqgetticks.c
+  synclearplayers.c
   physicalvoice.c
   synallocvoice.c)
 target_link_libraries(xg1_n64_libultra_audio PRIVATE xg1_options)
@@ -31,13 +34,17 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     XG1_IDO_OPTIMIZATION "-O3"
     XG1_IDO_OPTIONS "-Wab,-r4300_mul")
   set_source_files_properties(
-    sequence.c
+    cseqgetticks.c
+    cspgetstate.c
+    seqgetticks.c
+    synclearplayers.c
     PROPERTIES
       COMPILE_OPTIONS "-Wa,-O2")
   set_source_files_properties(
     auxbusnew.c
     evtqnext.c
-    busparam.c
+    auxbusparam.c
+    mainbusparam.c
     mainbusnew.c
     close.c
     copy.c
@@ -137,7 +144,8 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   adpcm.c
   auxbuspull.c
   bnkfnew.c
-  busparam.c
+  auxbusparam.c
+  mainbusparam.c
   close.c
   copy.c
   cspmidimsg.c

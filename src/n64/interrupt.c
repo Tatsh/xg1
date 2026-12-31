@@ -1,6 +1,8 @@
 #include "interrupt.h"
 
-u32 __osDisableInt(void) {
+#include "mfs.h"
+
+u32 __osDisableInt_800750D0(void) {
     u32 status;
 
     status = __osGetSR();
@@ -8,6 +10,6 @@ u32 __osDisableInt(void) {
     return status & 1;
 }
 
-void __osRestoreInt(u32 mask) {
+void __osRestoreInt_80075108(u32 mask) {
     __osSetSR(__osGetSR() | mask);
 }

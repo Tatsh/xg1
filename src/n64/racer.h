@@ -139,16 +139,6 @@ typedef struct {
 /** @ghidraAddress USA: 0x8010d988 */
 extern u8 g_abRacerScreenFlashColors[4][4];
 
-/** One-frame delay decrement for the screen flash.
- * @ghidraAddress USA: 0x8009ea5c
- */
-extern const f32 g_flScreenFlashDelayTick;
-
-/** Double-precision intensity decay applied after the screen-flash delay expires.
- * @ghidraAddress USA: 0x8009ea60
- */
-extern const f64 g_dScreenFlashIntensityFadeStep;
-
 /** @ghidraAddress USA: 0x800f4820 */
 void SetRacerScreenFlash(RacerState *racer, f32 intensity, f32 delayFrames, s32 colorIndex);
 

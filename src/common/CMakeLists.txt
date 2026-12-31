@@ -9,11 +9,14 @@ add_library(xg1_common STATIC
   randomnext.c
   stringcompare.c
   stringutil.c
+  trianglecross.c
   vector.c
   vectordouble.c
+  vectornormalizeunchecked.c
   vectortrackdot.c
   wideformat.c
-  widestring.c)
+  widestring.c
+  widestringsubstitute.c)
 target_link_libraries(xg1_common PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_common)
 
@@ -33,7 +36,9 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     PROPERTIES
       COMPILE_OPTIONS "-fforce-addr;-Wa,-O2")
   set_source_files_properties(
+    trianglecross.c
     vector.c
+    vectornormalizeunchecked.c
     vectortrackdot.c
     PROPERTIES
       COMPILE_OPTIONS "-ffast-math")
@@ -46,7 +51,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
       COMPILE_OPTIONS "-ffast-math;-fno-delayed-branch")
 endif()
 
-xg1_add_sn64_sources(xg1_common trianglenormal.c affinepoint.c animationinit.c animationposition.c lzhufrebuild.c
+xg1_add_sn64_sources(xg1_common trianglenormal.c affinepoint.c bytewideformat.c animationinit.c animationposition.c lzhufrebuild.c
   animationorientation.c
   bezierevaluate.c
   beziersample.c
@@ -69,11 +74,11 @@ xg1_add_sn64_sources(xg1_common matrixrotate.c FUNCTIONS
   BuildClockwiseEulerZYXRotationMatrix)
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set_source_files_properties(bytewideformat.c PROPERTIES COMPILE_OPTIONS "-finline-functions")
+  set_source_files_properties(bytewideformat.c widesignedinteger.c PROPERTIES
+    COMPILE_OPTIONS "-finline-functions")
 endif()
-xg1_add_sn64_sources(xg1_common bytewideformat.c FUNCTIONS
+xg1_add_sn64_sources(xg1_common widesignedinteger.c FUNCTIONS
   FormatWideSignedInteger
-  FormatWideTwoDigitInteger
-  FormatWideTextFromByteFormatString)
+  FormatWideTwoDigitInteger)
 
 add_subdirectory(libultra)

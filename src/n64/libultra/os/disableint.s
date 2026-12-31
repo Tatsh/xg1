@@ -7,9 +7,9 @@
 
     .text
     .balign 4
-    .globl __osDisableInt_8007EFB0
-    .type __osDisableInt_8007EFB0, @function
-__osDisableInt_8007EFB0:
+    .globl __osDisableInt
+    .type __osDisableInt, @function
+__osDisableInt:
     mfc0       $t0, $12
     addiu      $at, $zero, STATUS_INTERRUPT_DISABLE_MASK
     and        $t1, $t0, $at
@@ -18,4 +18,4 @@ __osDisableInt_8007EFB0:
     nop
     jr         $ra
     nop
-    .size __osDisableInt_8007EFB0, . - __osDisableInt_8007EFB0
+    .size __osDisableInt, . - __osDisableInt

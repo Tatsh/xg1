@@ -1,25 +1,5 @@
 #include "menuentry.h"
 
-void ReleaseMenuEntryCallbacks(MenuEntry *entries, void *context) {
-    s32 index;
-
-    (void)context;
-    for (index = 0; entries[index].callback; index++) {
-        entries[index].callback(entries, index, MENU_ENTRY_EVENT_RELEASE, 0, 0);
-    }
-}
-
-void SelectMenuEntryByIndex(MenuEntry *entries, s32 index) {
-    s32 i;
-
-    for (i = 0; entries[i].callback; i++) {
-        entries[i].flags &= ~MENU_ENTRY_SELECTED;
-    }
-    if (index >= 0) {
-        entries[index].flags |= MENU_ENTRY_SELECTED;
-    }
-}
-
 s32 ScoreMenuCandidateUpRight(s32 x, s32 y, const MenuEntry *entry) {
     s32 centerX = (s32)((u32)entry->x + entry->width / 2);
     s32 centerY = (s32)((u32)entry->y + entry->height / 2);

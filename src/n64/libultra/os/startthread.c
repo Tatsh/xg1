@@ -3,7 +3,7 @@
 void osStartThread(OSThread *thread) {
     register u32 interruptMask;
 
-    interruptMask = __osDisableInt_8007EFB0();
+    interruptMask = __osDisableInt();
     switch (thread->state) {
     case OS_STATE_WAITING:
         thread->state = OS_STATE_RUNNABLE;
@@ -26,5 +26,5 @@ void osStartThread(OSThread *thread) {
         g_pOsRunningThread->state = OS_STATE_RUNNABLE;
         __osEnqueueAndYield(&g_pOsRunQueue);
     }
-    __osRestoreInt_8007EFD0(interruptMask);
+    __osRestoreInt(interruptMask);
 }

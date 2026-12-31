@@ -2,6 +2,10 @@
 
 #include "common/widestring.h"
 
+#define XG1_WIDE_INTEGER_DEFINITION extern __inline__
+#include "common/widesignedinteger.c"
+#undef XG1_WIDE_INTEGER_DEFINITION
+
 /* SN64 reorders reads through a const pointer across updates to the format cursor. */
 #define FORMAT_BYTE(pointer) (*(u8 *)(pointer))
 
@@ -14,43 +18,6 @@
 #else
 #define WIDE_TEXT_ARG(arguments, type) va_arg(arguments, type)
 #endif
-
-enum { WIDE_DECIMAL_RADIX = 10 };
-
-void FormatWideSignedInteger(u16 *destination, s32 value) {
-    u32 count = 0;
-    s32 negative;
-    s32 digit;
-    u32 index;
-
-    if (value < 0) {
-        value = (s32)(0u - (u32)value);
-        negative = 1;
-    } else {
-        negative = 0;
-    }
-
-    do {
-        digit = value % WIDE_DECIMAL_RADIX;
-        value /= WIDE_DECIMAL_RADIX;
-        destination[count++] = digit + '0';
-    } while (value != 0);
-    if (negative) {
-        destination[count++] = '-';
-    }
-    destination[count] = 0;
-    for (index = 0; index < count / 2; index++) {
-        digit = destination[index];
-        destination[index] = destination[count - index - 1];
-        destination[count - index - 1] = digit;
-    }
-}
-
-void FormatWideTwoDigitInteger(u16 *destination, s32 value) {
-    destination[2] = 0;
-    destination[0] = value / 10 + '0';
-    destination[1] = value % 10 + '0';
-}
 
 void FormatWideTextFromByteFormatString(u16 *destination, const char *format, ...) {
     va_list arguments;

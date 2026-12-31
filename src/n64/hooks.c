@@ -1,8 +1,5 @@
 #include "hooks.h"
 
-void SkipRuntimeInitializationHook(void) {
-}
-
 void SkipFirstMainStateDispatchHook(void *argument) {
 }
 

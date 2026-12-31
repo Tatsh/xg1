@@ -5,7 +5,7 @@ OSTime __osInsertTimer(OSTimer *timer) {
     OSTime remaining;
     u32 interruptMask;
 
-    interruptMask = __osDisableInt_8007EFB0();
+    interruptMask = __osDisableInt();
     next = g_pTimerListSentinel->next;
     remaining = timer->value;
     for (; next != g_pTimerListSentinel && remaining > next->value; next = next->next) {
@@ -20,6 +20,6 @@ OSTime __osInsertTimer(OSTimer *timer) {
     timer->prev = next->prev;
     next->prev->next = timer;
     next->prev = timer;
-    __osRestoreInt_8007EFD0(interruptMask);
+    __osRestoreInt(interruptMask);
     return remaining;
 }

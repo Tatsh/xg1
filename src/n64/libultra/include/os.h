@@ -295,29 +295,17 @@ u32 osSetIntMask(u32 mask);
  */
 extern u32 g_dwOsGlobalInterruptMask;
 
-/** Disable CPU interrupts using the primary SDK implementation.
- * @return The previous interrupt-enable bit.
- * @ghidraAddress USA: 0x800750d0
- */
-u32 __osDisableInt(void);
-
-/** Restore the previous interrupt-enable bit using the primary SDK implementation.
- * @param mask The bit returned by __osDisableInt.
- * @ghidraAddress USA: 0x80075108
- */
-void __osRestoreInt(u32 mask);
-
-/** Disable CPU interrupts using the second embedded SDK implementation.
+/** Disable CPU interrupts.
  * @return The previous interrupt-enable bit.
  * @ghidraAddress USA: 0x8007efb0
  */
-u32 __osDisableInt_8007EFB0(void);
+u32 __osDisableInt(void);
 
-/** Restore the previous interrupt-enable bit using the second embedded SDK implementation.
- * @param mask The bit returned by __osDisableInt_8007EFB0.
+/** Restore the previous interrupt-enable bit.
+ * @param mask The bit returned by __osDisableInt.
  * @ghidraAddress USA: 0x8007efd0
  */
-void __osRestoreInt_8007EFD0(u32 mask);
+void __osRestoreInt(u32 mask);
 
 /** Read the CPU Count register used by the SDK timer service.
  * @return Current CP0 Count value.

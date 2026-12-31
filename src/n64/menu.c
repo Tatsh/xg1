@@ -1,21 +1,5 @@
 #include "menu.h"
 
-#include "random.h"
-
-void AdvanceMenuScreenCloseCountdowns(void) {
-    u32 index;
-
-    for (index = 0; index < (u32)g_nMenuScreenCount; index++) {
-        if (g_adFrontendScreenLayers[index].flags & MENU_SCREEN_CLOSE_REQUESTED) {
-            if (g_adFrontendScreenLayers[index].updateFrameCount <= 0) {
-                g_adFrontendScreenLayers[index].flags |= MENU_SCREEN_REMOVAL_PENDING;
-            } else {
-                g_adFrontendScreenLayers[index].updateFrameCount--;
-            }
-        }
-    }
-}
-
 s32 IsFrontendScreenClosing(void *descriptor) {
     u32 index;
 
@@ -30,40 +14,6 @@ s32 IsFrontendScreenClosing(void *descriptor) {
         }
     }
     return 0;
-}
-
-void FocusMenuScreen(void *descriptor) {
-    u32 index;
-
-    for (index = 0; index < (u32)g_nMenuScreenCount; index++) {
-        if (g_adFrontendScreenLayers[index].descriptor == descriptor) {
-            g_nFocusedFrontendScreenLayerIndex = index;
-            return;
-        }
-    }
-    g_nFocusedFrontendScreenLayerIndex = MENU_SCREEN_INDEX_NONE;
-}
-
-void InitializeMenuFadeTransition(void) {
-    u64 randomState;
-
-    randomState = g_qwGameRandomState;
-    g_nFrontendTransitionPhase = 0;
-    g_nFrontendTransitionOpacity = 0;
-    g_qwFrontendWipeRandomSeed = randomState;
-}
-
-void *GetFocusedMenuScreen(void) {
-    if (g_nFocusedFrontendScreenLayerIndex >= 0) {
-        if ((u32)g_nFocusedFrontendScreenLayerIndex < (u32)g_nMenuScreenCount) {
-            return g_adFrontendScreenLayers[g_nFocusedFrontendScreenLayerIndex].descriptor;
-        }
-    }
-    return 0;
-}
-
-u32 GetMenuLocalizationIdentifier(void) {
-    return g_dwMenuLocalizationIdentifier;
 }
 
 s32 GetMenuScreenCount(void) {
