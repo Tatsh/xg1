@@ -92,7 +92,7 @@ The procedural quad loader matches with SN build `0006` and `-ffast-math`.
 Its CMake object target selects that frontend explicitly; other SN units retain build `0001`.
 `xg1_add_sn64_sources` also accepts `ASSEMBLER_RELEASE 2.56` for units whose original double
 literal follows a float on a four-byte boundary, such as the screen flash decay routine.
-The weapon renderer and physics/control drafts use the same compiler profile. Physics also
+The weapon renderer and physics/control units use the same compiler profile. Physics also
 uses `-ffast-math` to reproduce the original hardware square-root instructions.
 
 ```shell
@@ -255,9 +255,8 @@ Write a strong first draft, then work towards 90% assembly similarity. At 90%, f
 match when the remaining work looks straightforward. Otherwise, commit the partial draft and
 continue with the next largest routine.
 
-Drafts are under `src/n64/libultra/drafts/`, compiled by CMake, and listed in
-`tools/matching/drafts.json`. The SDK audio frame routines remain a draft. Each routine matches,
-but its compilation unit also includes six routines from five exact sources.
+Drafts go under a `drafts/` directory beside their final location, are compiled by CMake, and are
+listed in `tools/matching/drafts.json`. Every recovered routine is currently in an exact source.
 Shared game and SDK sources compile without Nintendo 64 headers. Rendering, hardware access, and
 code bound to Nintendo 64 state layouts remain under `src/n64/` until portable interfaces are recovered.
 Run `.sbclaude-venv/bin/python .wiswa-ci/draft-score.py` to regenerate their scores and assembly diffs.

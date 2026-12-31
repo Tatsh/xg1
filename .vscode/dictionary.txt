@@ -15,7 +15,6 @@ aladpc
 aladpcm
 alcs
 alignf
-allocparam
 alphadither
 ambientcolor
 ambientplaneindexnext
@@ -302,7 +301,6 @@ framebufferprepare
 framebuffertiles
 framebuffertransition
 freeheapcounter
-freeparam
 frontendexit
 frontendstartup
 frontendstartupmessage
@@ -1091,7 +1089,6 @@ synaddplayer
 synallocfx
 synallocvoice
 synfreevoice
-synnew
 synsetfxmix
 synsetpan
 synsetpitch
@@ -1124,7 +1121,6 @@ textureutil
 textwrap
 timerintr
 timerservicesinit
-timetosamples
 tlbp
 tlbr
 tlbwi
@@ -1226,7 +1222,6 @@ visety
 visiblescene
 viswapbuf
 viswapcontext
-voicequeue
 wavetable
 wavingartwork
 wavingoscillators

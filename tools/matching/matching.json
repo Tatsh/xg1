@@ -759,9 +759,6 @@
     "AppendAdpcmDecodeCommands": "0x80086400",
     "alAdpcmPull": "0x8008652c"
   },
-  "src/n64/libultra/audio/allocparam.c": {
-    "__allocParam": "0x80085110"
-  },
   "src/n64/libultra/audio/auxbusnew.c": {
     "alAuxBusNew": "0x80085778"
   },
@@ -872,9 +869,6 @@
   },
   "src/n64/libultra/audio/filternew.c": {
     "alFilterNew": "0x80087740"
-  },
-  "src/n64/libultra/audio/freeparam.c": {
-    "__freeParam": "0x800850f8"
   },
   "src/n64/libultra/audio/fxloadbuffer.c": {
     "_loadBuffer": "0x80087e98"
@@ -1060,9 +1054,6 @@
   "src/n64/libultra/audio/synfreevoice.c": {
     "alSynFreeVoice": "0x80088920"
   },
-  "src/n64/libultra/audio/synnew.c": {
-    "alSynNew": "0x800853e0"
-  },
   "src/n64/libultra/audio/synsetfxmix.c": {
     "alSynSetFXMix": "0x80088d00"
   },
@@ -1087,15 +1078,19 @@
   "src/n64/libultra/audio/synstopvoice.c": {
     "alSynStopVoice": "0x800889d0"
   },
-  "src/n64/libultra/audio/timetosamples.c": {
-    "_timeToSamples": "0x80085008"
+  "src/n64/libultra/audio/synthesizer.c": {
+    "__allocParam": "0x80085110",
+    "__freeParam": "0x800850f8",
+    "__nextSampleTime": "0x80085140",
+    "_collectPVoices": "0x80085098",
+    "_freePVoice": "0x80085060",
+    "_timeToSamples": "0x80085008",
+    "_timeToSamplesNoRound": "0x80085000",
+    "alAudioFrame": "0x80085148",
+    "alSynNew": "0x800853e0"
   },
   "src/n64/libultra/audio/unlink.c": {
     "alUnlink": "0x80080260"
-  },
-  "src/n64/libultra/audio/voicequeue.c": {
-    "_collectPVoices": "0x80085098",
-    "_freePVoice": "0x80085060"
   },
   "src/n64/libultra/gu/align.c": {
     "guAlign": "0x8007c5b0"
