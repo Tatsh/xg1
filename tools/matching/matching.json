@@ -845,6 +845,15 @@
   "src/n64/libultra/audio/cspstop.c": {
     "alCSPStop": "0x80081330"
   },
+  "src/n64/libultra/audio/envmixer.c": {
+    "AppendEnvelopeMixCommands": "0x80086ea4",
+    "CalculateEnvelopeRateFixed16": "0x80086cd4",
+    "ExtractDoubleMantissaExponent": "0x80086b08",
+    "ScaleDoubleByIntegerPowerOfTwo": "0x80086ae0",
+    "ScaleEnvelopeGainForSamples": "0x8008713c",
+    "alEnvmixerParam": "0x80086bf4",
+    "alEnvmixerPull": "0x800871ec"
+  },
   "src/n64/libultra/audio/envmixernew.c": {
     "alEnvmixerNew": "0x800858fc"
   },
@@ -903,12 +912,6 @@
   "src/n64/libultra/audio/init.c": {
     "alInit": "0x800802ec"
   },
-  "src/n64/libultra/audio/initchanstate.c": {
-    "__initChanState": "0x80083d34"
-  },
-  "src/n64/libultra/audio/initfrombank.c": {
-    "__initFromBank": "0x800826c4"
-  },
   "src/n64/libultra/audio/link.c": {
     "alLink": "0x80080290"
   },
@@ -918,12 +921,6 @@
   "src/n64/libultra/audio/loadparam.c": {
     "alLoadParam": "0x80085e80"
   },
-  "src/n64/libultra/audio/lookupsoundquick.c": {
-    "__lookupSoundQuick": "0x80082cf0"
-  },
-  "src/n64/libultra/audio/lookupvoice.c": {
-    "__lookupVoice": "0x80082c0c"
-  },
   "src/n64/libultra/audio/lowpassinit.c": {
     "init_lpfilter": "0x800859a0"
   },
@@ -932,9 +929,6 @@
   },
   "src/n64/libultra/audio/mainbuspull.c": {
     "alMainBusPull": "0x80087790"
-  },
-  "src/n64/libultra/audio/mapvoice.c": {
-    "__mapVoice": "0x80082c80"
   },
   "src/n64/libultra/audio/physicalvoice.c": {
     "SelectPhysicalSynthVoiceForPriority": "0x80093ea0"
@@ -950,9 +944,6 @@
   },
   "src/n64/libultra/audio/resampleparam.c": {
     "alResampleParam": "0x800878b0"
-  },
-  "src/n64/libultra/audio/resetperfchanstate.c": {
-    "__resetPerfChanState": "0x80082644"
   },
   "src/n64/libultra/audio/savenew.c": {
     "alSaveNew": "0x800856e0"
@@ -983,17 +974,28 @@
     "alSeqSecToTicks": "0x80084268",
     "alSeqTicksToSec": "0x8008434c"
   },
-  "src/n64/libultra/audio/seqpnew.c": {
+  "src/n64/libultra/audio/seqplayer.c": {
+    "HandleStandardSequenceMidiMessage": "0x80082dec",
+    "HandleStandardSequencePlayerEvents": "0x8008360c",
+    "__handleMetaMsg": "0x80082b4c",
+    "__handleNextSeqEvent": "0x80083604",
+    "__initChanState": "0x80083d34",
+    "__initFromBank": "0x800826c4",
+    "__lookupSoundQuick": "0x80082cf0",
+    "__lookupVoice": "0x80082c0c",
+    "__mapVoice": "0x80082c80",
+    "__postNextSeqEvent": "0x80082a70",
+    "__resetPerfChanState": "0x80082644",
+    "__seqpReleaseVoice": "0x8008282c",
+    "__seqpStopOsc": "0x80083c30",
+    "__setInstChanState": "0x800825f0",
+    "__setUsptFromTempo": "0x80082778",
+    "__unmapVoice": "0x80082a00",
+    "__voiceNeedsNoteKill": "0x80082958",
+    "__vsDelta": "0x80082780",
+    "__vsPan": "0x80082bc4",
+    "__vsVol": "0x800827a4",
     "alSeqpNew": "0x80083da4"
-  },
-  "src/n64/libultra/audio/seqpostnext.c": {
-    "__postNextSeqEvent": "0x80082a70"
-  },
-  "src/n64/libultra/audio/seqpreleasevoice.c": {
-    "__seqpReleaseVoice": "0x8008282c"
-  },
-  "src/n64/libultra/audio/seqpstoposc.c": {
-    "__seqpStopOsc": "0x80083c30"
   },
   "src/n64/libultra/audio/seqsetloc.c": {
     "alSeqSetLoc": "0x80083f4c"
@@ -1003,9 +1005,6 @@
     "alCSPGetState": "0x80080e20",
     "alCSeqGetTicks": "0x80080b3c",
     "alSeqGetTicks": "0x80083f68"
-  },
-  "src/n64/libultra/audio/setchannelinstrument.c": {
-    "__setInstChanState": "0x800825f0"
   },
   "src/n64/libultra/audio/sndpallocate.c": {
     "alSndpAllocate": "0x80084c60"
@@ -1094,21 +1093,9 @@
   "src/n64/libultra/audio/unlink.c": {
     "alUnlink": "0x80080260"
   },
-  "src/n64/libultra/audio/unmapvoice.c": {
-    "__unmapVoice": "0x80082a00"
-  },
-  "src/n64/libultra/audio/voiceneedsnotekill.c": {
-    "__voiceNeedsNoteKill": "0x80082958"
-  },
-  "src/n64/libultra/audio/voicepan.c": {
-    "__vsPan": "0x80082bc4"
-  },
   "src/n64/libultra/audio/voicequeue.c": {
     "_collectPVoices": "0x80085098",
     "_freePVoice": "0x80085060"
-  },
-  "src/n64/libultra/audio/voicevolume.c": {
-    "__vsVol": "0x800827a4"
   },
   "src/n64/libultra/gu/align.c": {
     "guAlign": "0x8007c5b0"

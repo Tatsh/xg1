@@ -1,4 +1,4 @@
-#include "n64/libultra/drafts/audio/envmixer.h"
+#include "n64/libultra/audio/envmixer.h"
 
 #include "n64/libultra/include/os.h"
 

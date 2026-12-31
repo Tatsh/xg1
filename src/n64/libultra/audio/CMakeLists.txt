@@ -10,6 +10,12 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
+  set_source_files_properties(seqplayer.c PROPERTIES
+    XG1_IDO_OPTIMIZATION "-O3"
+    XG1_IDO_OPTIONS "-Wab,-r4300_mul")
+  set_source_files_properties(envmixer.c PROPERTIES
+    XG1_IDO_OPTIMIZATION "-O3"
+    XG1_IDO_OPTIONS "-Wab,-r4300_mul")
   set_source_files_properties(cents2ratio.c PROPERTIES
     XG1_IDO_OPTIMIZATION "-O3"
     XG1_IDO_OPTIONS "-Wab,-r4300_mul")
@@ -20,10 +26,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     XG1_IDO_OPTIMIZATION "-O3"
     XG1_IDO_OPTIONS "-Wab,-r4300_mul")
   set_source_files_properties(cspnew.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
-  set_source_files_properties(seqpnew.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
   set_source_files_properties(synnew.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
   set_source_files_properties(evtqpost.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
-  set_source_files_properties(seqpreleasevoice.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
   set_source_files_properties(seqnext.c PROPERTIES
     XG1_IDO_OPTIMIZATION "-O3"
     XG1_IDO_OPTIONS "-Wab,-r4300_mul")
@@ -47,27 +51,19 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     heapalloc.c
     heapinit.c
     init.c
-    initchanstate.c
     filternew.c
     freeparam.c
     fxparam.c
     resampleparam.c
     link.c
     loadnew.c
-    mapvoice.c
-    lookupvoice.c
-    resetperfchanstate.c
-    initfrombank.c
     savenew.c
     saveparam.c
     seqfilenew.c
     seqgetloc.c
     cseqgetloc.c
     cseqsetloc.c
-    setchannelinstrument.c
     seqsetloc.c
-    seqpostnext.c
-    seqpstoposc.c
     sndpsetpriority.c
     sndpallocate.c
     sndpdeallocate.c
@@ -85,10 +81,7 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
     synstopvoice.c
     synstartvoice.c
     unlink.c
-    unmapvoice.c
-    voicepan.c
     voicequeue.c
-    voicevolume.c
     synstartvoiceparams.c
     PROPERTIES
       XG1_IDO_OPTIMIZATION "-O2")
@@ -101,8 +94,6 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(
     cspsetbank.c
     cspsetchlpriority.c
-    lookupsoundquick.c
-    voiceneedsnotekill.c
     resample.c
     resamplenew.c
     envmixernew.c
@@ -169,6 +160,7 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   cseqnextdelta.c
   cseqtickstosec.c
   cseqsetloc.c
+  envmixer.c
   envmixernew.c
   evtqflush.c
   evtqnew.c
@@ -186,16 +178,10 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   heapalloc.c
   heapinit.c
   init.c
-  initchanstate.c
-  initfrombank.c
   link.c
-  lookupvoice.c
-  lookupsoundquick.c
   mainbusnew.c
   mainbuspull.c
-  mapvoice.c
   raw16.c
-  resetperfchanstate.c
   resample.c
   resamplenew.c
   resampleparam.c
@@ -203,15 +189,11 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   saveparam.c
   savepull.c
   seqfilenew.c
-  setchannelinstrument.c
   seqgetloc.c
   seqnext.c
-  seqpostnext.c
-  seqpreleasevoice.c
+  seqplayer.c
   timetosamples.c
   seqsetloc.c
-  seqpnew.c
-  seqpstoposc.c
   sndpallocate.c
   cseqsectoticks.c
   sndpdeallocate.c
@@ -238,9 +220,5 @@ xg1_add_ido_sources(xg1_n64_libultra_audio
   synnew.c
   synsetvol.c
   unlink.c
-  unmapvoice.c
-  voicepan.c
   voicequeue.c
-  voicevolume.c
-  voiceneedsnotekill.c
   seqnew.c)

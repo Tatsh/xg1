@@ -7,31 +7,5 @@
     },
     "rodata_address": "0x8004cea0",
     "text_address": "0x80085140"
-  },
-  "src/n64/libultra/drafts/audio/envmixer.c": {
-    "data_address": "0x8009a8c8",
-    "functions": {
-      "AppendEnvelopeMixCommands": "0x80086ea4",
-      "CalculateEnvelopeRateFixed16": "0x80086cd4",
-      "ExtractDoubleMantissaExponent": "0x80086b08",
-      "ScaleDoubleByIntegerPowerOfTwo": "0x80086ae0",
-      "ScaleEnvelopeGainForSamples": "0x8008713c",
-      "alEnvmixerParam": "0x80086bf4",
-      "alEnvmixerPull": "0x800871ec"
-    },
-    "rodata_address": "0x8004cec8",
-    "text_address": "0x80086ae0"
-  },
-  "src/n64/libultra/drafts/audio/seqmidimsg.c": {
-    "functions": {
-      "HandleStandardSequenceMidiMessage": "0x80082dec",
-      "HandleStandardSequencePlayerEvents": "0x8008360c",
-      "__handleMetaMsg": "0x80082b4c",
-      "__handleNextSeqEvent": "0x80083604",
-      "__setUsptFromTempo": "0x80082778",
-      "__vsDelta": "0x80082780"
-    },
-    "rodata_address": "0x8004cc08",
-    "text_address": "0x80082778"
   }
 }

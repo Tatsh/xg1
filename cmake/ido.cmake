@@ -45,7 +45,7 @@ function(xg1_add_ido_sources target)
         "-I${source_root}" "-I${ido_include}" -c
         "${CMAKE_CURRENT_SOURCE_DIR}/${source}" -o "${object}"
       COMMAND "${PROJECT_SOURCE_DIR}/.sbclaude-venv/bin/python"
-        "${PROJECT_SOURCE_DIR}/.wiswa-ci/section-alignment.py" "${object}" .rodata=8
+        "${PROJECT_SOURCE_DIR}/.wiswa-ci/section-alignment.py" "${object}" .rodata=8 .data=8
       DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${source}" ${local_header}
         "${PROJECT_SOURCE_DIR}/.wiswa-ci/section-alignment.py"
         "${source_root}/n64/libultra/include/abi.h"

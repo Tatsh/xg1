@@ -1,5 +1,5 @@
-#ifndef XG1_N64_LIBULTRA_DRAFTS_AUDIO_ENVMIXER_H
-#define XG1_N64_LIBULTRA_DRAFTS_AUDIO_ENVMIXER_H
+#ifndef XG1_N64_LIBULTRA_AUDIO_ENVMIXER_H
+#define XG1_N64_LIBULTRA_AUDIO_ENVMIXER_H
 
 #include "n64/libultra/include/audio.h"
 #include "n64/libultra/include/mantissa_exponent.h"

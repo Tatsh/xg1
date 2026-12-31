@@ -365,10 +365,26 @@
       "size": 576
     }
   },
+  "src/n64/libultra/audio/envmixer.c": {
+    ".data": {
+      "address": "0x8009a8c8",
+      "size": 64
+    },
+    ".rodata": {
+      "address": "0x8004cec8",
+      "size": 96
+    }
+  },
   "src/n64/libultra/audio/resample.c": {
     ".rodata": {
       "address": "0x8004cf50",
       "size": 16
+    }
+  },
+  "src/n64/libultra/audio/seqplayer.c": {
+    ".rodata": {
+      "address": "0x8004cc08",
+      "size": 576
     }
   },
   "src/n64/libultra/audio/sndplayer.c": {

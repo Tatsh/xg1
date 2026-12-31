@@ -216,9 +216,12 @@ must describe every procedure and preserve the compilation unit's original layou
 checks complete instruction coverage, linked symbol addresses, and every original function byte.
 
 `tools/matching/section-bindings.json` places compiler-generated read-only sections, including
-local jump tables, at verified ROM addresses and sizes. The checker rejects writable or executable section
-bindings, requires the complete compiled section extent, and compares every linked section byte
-against the reference image as well as every function byte.
+local jump tables, at verified ROM addresses and sizes. A writable section binding is accepted only
+for a section without symbols, such as the initial values of an automatic array. Named initialised
+data uses the data manifest. The checker rejects executable section bindings, requires the
+complete compiled section extent, and compares every linked section byte against the reference
+image as well as every function byte. The IDO build declares eight-byte alignment for `.rodata` and
+`.data`, the boundaries of the original link.
 
 `tools/matching/matching-data.json` records addresses and sizes for reconstructed initialised data objects.
 The same checker links their CMake objects without changing internal section layout and compares
@@ -253,8 +256,8 @@ match when the remaining work looks straightforward. Otherwise, commit the parti
 continue with the next largest routine.
 
 Drafts are under `src/n64/libultra/drafts/`, compiled by CMake, and listed in
-`tools/matching/drafts.json`. Three SDK audio units remain drafts. Each of their routines
-matches, but their compilation-unit layout or initialised data does not yet pass the exact checks.
+`tools/matching/drafts.json`. The SDK audio frame routines remain a draft. Each routine matches,
+but its compilation unit also includes six routines from five exact sources.
 Shared game and SDK sources compile without Nintendo 64 headers. Rendering, hardware access, and
 code bound to Nintendo 64 state layouts remain under `src/n64/` until portable interfaces are recovered.
 Run `.sbclaude-venv/bin/python .wiswa-ci/draft-score.py` to regenerate their scores and assembly diffs.

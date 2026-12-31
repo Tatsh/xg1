@@ -371,8 +371,6 @@ imem
 impactdamage
 impactinit
 indexedobjectcache
-initchanstate
-initfrombank
 inserttimer
 insns
 interpolateinteger
@@ -454,8 +452,6 @@ lookatreflect
 lookatreflectf
 lookatx
 lookaty
-lookupsoundquick
-lookupvoice
 loopunroll
 lowpassinit
 lpanic
@@ -493,7 +489,6 @@ mainbusnew
 mainbuspull
 mainthread
 maptlbrdb
-mapvoice
 maskt
 math
 matrixmultiply
@@ -628,7 +623,6 @@ numpydoc
 objcopy
 objectenginesound
 objectproxsound
-offscreen
 okumura
 okumura's
 oneline
@@ -861,7 +855,6 @@ resampler
 resampler's
 reserializing
 resetglobalintmask
-resetperfchanstate
 resourcecompact
 resourcehandleallocate
 resourcehandleload
@@ -968,17 +961,12 @@ selectionstats
 sendmesg
 seqfilenew
 seqgetloc
-seqmidimsg
 seqnew
 seqnext
-seqpnew
-seqpostnext
-seqpreleasevoice
-seqpstoposc
+seqplayer
 seqsetloc
 serialevent
 setblendcolor
-setchannelinstrument
 setcimg
 setcompare
 seteventmesg
@@ -1200,7 +1188,6 @@ unclamped
 uncompressedasset
 unculled
 unistd
-unmapvoice
 unmodelled
 unnormalised
 unrecovered
@@ -1239,10 +1226,7 @@ visety
 visiblescene
 viswapbuf
 viswapcontext
-voiceneedsnotekill
-voicepan
 voicequeue
-voicevolume
 wavetable
 wavingartwork
 wavingoscillators
@@ -1253,7 +1237,6 @@ wavingpanelsilhouette
 wavingpaneltexture
 weaponaudiblesound
 weaponcontroller
-weaponcontrollercreate
 weaponcontrols
 weapondisplacement
 weaponhud
