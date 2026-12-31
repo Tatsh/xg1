@@ -530,24 +530,6 @@ dlabel g_adViManagerEventQueue
 dlabel g_apViManagerEventMessages
     .space 0x18
 
-dlabel g_adViRetraceEventMessage
-    .space 0x02
-
-dlabel D_8016086A
-    .space 0x02
-
-dlabel D_8016086C
-    .space 0x14
-
-dlabel g_adViCounterEventMessage
-    .space 0x02
-
-dlabel D_80160882
-    .space 0x02
-
-dlabel D_80160884
-    .space 0x14
-
 dlabel g_wViRetracesUntilNotification
     .space 0x10
 

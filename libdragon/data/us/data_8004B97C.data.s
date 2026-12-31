@@ -2097,5 +2097,5 @@ dlabel g_szPrintfFloatingZero
     /* 00000000 */
 .align 2
 
-dlabel D_8004D120
+dlabel g_dPrintfChunkBase
     .incbin "xg1-us-image.bin", 0x1D20, 0x8

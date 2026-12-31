@@ -7138,7 +7138,7 @@ dlabel g_dBezierBlendUnit
 
 .align 3
 
-dlabel D_8009EC90
+dlabel g_dBezierSamplingBlendUnit
     .incbin "xg1-us-image.bin", 0x53890, 0x8
 
 .align 2
