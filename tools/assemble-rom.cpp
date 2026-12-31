@@ -434,6 +434,19 @@ Addresses readAddresses(const fs::path &manifests) {
             result.symbols.emplace((*it)[1], parseAddress((*it)[2]));
         }
     }
+    // An assignment from another symbol takes that symbol's address, as the linker does.
+    const std::regex alias(R"((\w+)\s*=\s*([A-Za-z_]\w*)\s*;)");
+    for (const auto *name : {"symbols.ld", "draft-symbols.ld"}) {
+        const auto text = readText(manifests / name);
+        for (auto it = std::sregex_iterator(text.begin(), text.end(), alias);
+             it != std::sregex_iterator();
+             ++it) {
+            const auto target = result.symbols.find((*it)[2]);
+            if (target != result.symbols.end()) {
+                result.symbols.emplace((*it)[1], target->second);
+            }
+        }
+    }
     const auto bindings = readJson(manifests / "function-bindings.json");
     for (const auto &[name, address] : bindings.object().at("default").object()) {
         result.symbols[name] = parseAddress(address.string());
@@ -446,8 +459,10 @@ class Relocator {
 public:
     Relocator(const Object &object,
               const Addresses &addresses,
-              std::map<int, std::uint32_t> sectionBases)
-        : object_(object), addresses_(addresses), bases_(std::move(sectionBases)) {
+              std::map<int, std::uint32_t> sectionBases,
+              std::map<std::uint32_t, std::uint32_t> placements = {})
+        : object_(object), addresses_(addresses), bases_(std::move(sectionBases)),
+          placements_(std::move(placements)) {
     }
 
     std::optional<std::string>
@@ -475,7 +490,15 @@ public:
                 writeWord(bytes, position, word + value);
                 break;
             case 4: { // R_MIPS_26
-                const auto destination = ((word & 0x3ffffff) << 2 | (place & 0xf0000000)) + value;
+                auto destination = ((word & 0x3ffffff) << 2 | (place & 0xf0000000)) + value;
+                // A call to a routine of the same object goes to where that routine was placed.
+                const auto &symbol = object_.symbols.at(relocation.symbol);
+                if (symbol.section == object_.sectionIndex(".text")) {
+                    const auto callee = placements_.find(((word & 0x3ffffff) << 2) + symbol.value);
+                    if (callee != placements_.end()) {
+                        destination = callee->second;
+                    }
+                }
                 writeWord(bytes, position, (word & 0xfc000000) | ((destination >> 2) & 0x3ffffff));
                 break;
             }
@@ -519,6 +542,7 @@ private:
     const Object &object_;
     const Addresses &addresses_;
     std::map<int, std::uint32_t> bases_;
+    std::map<std::uint32_t, std::uint32_t> placements_;
 
     std::optional<std::string> symbolValue(std::uint32_t index, std::uint32_t &value) const {
         const auto &symbol = object_.symbols.at(index);
@@ -653,6 +677,7 @@ int main(int argc, char **argv) {
         std::map<fs::path, std::map<std::string, std::uint32_t>> routinesOf;
         std::map<fs::path, std::map<std::string, std::uint32_t>> sectionsOf;
         std::map<fs::path, std::uint32_t> draftReadOnly;
+        std::map<fs::path, std::uint32_t> draftData;
         std::set<fs::path> exact;
         for (const auto &[source, entries] : matching.object()) {
             const auto path = root / source;
@@ -666,6 +691,9 @@ int main(int argc, char **argv) {
             const auto &fields = entry.object();
             if (fields.count("rodata_address")) {
                 draftReadOnly[path] = parseAddress(fields.at("rodata_address").string());
+            }
+            if (fields.count("data_address")) {
+                draftData[path] = parseAddress(fields.at("data_address").string());
             }
             if (fields.count("functions")) {
                 for (const auto &[name, address] : fields.at("functions").object()) {
@@ -743,6 +771,10 @@ int main(int argc, char **argv) {
                     }
                 }
             }
+            if (draftData.count(source) && object.sectionIndex(".data") >= 0 &&
+                !boundSections.count(object.sectionIndex(".data"))) {
+                boundSections[object.sectionIndex(".data")] = draftData.at(source);
+            }
             // Routine offsets in .text: exported symbols, then the IDO procedure table.
             std::map<std::string, std::pair<std::uint32_t, std::uint32_t>> offsets;
             for (const auto &symbol : object.symbols) {
@@ -753,6 +785,12 @@ int main(int argc, char **argv) {
             for (const auto &[name, offset] : idoProcedures(object)) {
                 if (!offsets.count(name)) {
                     offsets[name] = {offset, 0};
+                }
+            }
+            std::map<std::uint32_t, std::uint32_t> placements;
+            for (const auto &[name, address] : routines) {
+                if (offsets.count(name)) {
+                    placements[offsets.at(name).first] = address;
                 }
             }
             for (const auto &[name, address] : routines) {
@@ -783,7 +821,7 @@ int main(int argc, char **argv) {
                 std::copy_n(object.bytes.begin() + object.sections[text].offset + offset,
                             available,
                             bytes.begin());
-                Relocator relocator(object, addresses, bases);
+                Relocator relocator(object, addresses, bases, placements);
                 if (auto error = relocator.apply(text, offset, offset + available, bytes)) {
                     outcome.status = *error;
                     outcomes.push_back(outcome);
