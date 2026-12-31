@@ -1,6 +1,6 @@
 #include "n64/fontlookup.h"
 
-static inline s32 StrikeCost(FontFaceStrike *strike) {
+static __inline__ s32 StrikeCost(FontFaceStrike *strike) {
     if (strike->pixelHeight < g_nFontPixelHeight) {
         s32 heightCost = (g_nFontPixelHeight - strike->pixelHeight) * FONT_LOOKUP_UPSCALE_PENALTY;
         if (strike->family != g_nFontFamily) {
@@ -16,7 +16,7 @@ static inline s32 StrikeCost(FontFaceStrike *strike) {
     }
 }
 
-static inline void CacheFontStrike(FontFaceStrike *strike, s32 *scaleFixed16) {
+static __inline__ void CacheFontStrike(FontFaceStrike *strike, s32 *scaleFixed16) {
     g_pCachedFontFaceStrike = strike;
     *scaleFixed16 = (g_nFontPixelHeight << FONT_LOOKUP_SCALE_SHIFT) / strike->pixelHeight;
 }

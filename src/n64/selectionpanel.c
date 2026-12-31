@@ -556,17 +556,17 @@ updateAnimations:
 #define CLAMP(value, minimum, maximum)                                                             \
     (MIN(value, maximum) <= (minimum) ? (minimum) : MIN(value, maximum))
 
-static inline void RenderVehicleSelectionScanPlane(Mtx *translation,
-                                                   Mtx *rotation,
-                                                   f32 depth,
-                                                   f32 roll,
-                                                   f32 pitch,
-                                                   f32 yaw,
-                                                   s32 red,
-                                                   s32 green,
-                                                   s32 blue,
-                                                   s32 alpha,
-                                                   Gfx *displayList) {
+static __inline__ void RenderVehicleSelectionScanPlane(Mtx *translation,
+                                                       Mtx *rotation,
+                                                       f32 depth,
+                                                       f32 roll,
+                                                       f32 pitch,
+                                                       f32 yaw,
+                                                       s32 red,
+                                                       s32 green,
+                                                       s32 blue,
+                                                       s32 alpha,
+                                                       Gfx *displayList) {
     Mtx *scanMatrix;
 
     scanMatrix = &g_pMenuGraphicsFrame->matrices[g_pMenuGraphicsFrame->matrixCount++];

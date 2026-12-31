@@ -16,11 +16,9 @@ void InitializeControllerPakPortWithRecovery(MenuControllerInput *inputs,
     finished = 1;
     do {
         if (!finished) {
-            register s32 request __asm__("$3");
-            unsigned long flag =
-                (unsigned long)&g_abPakFileManagerRequests[CONTROLLER_PORT_COUNT - 1];
+            s32 request;
             for (request = CONTROLLER_PORT_COUNT - 1; request >= 0; request--) {
-                *(u8 *)flag-- = 0;
+                g_abPakFileManagerRequests[request] = 0;
             }
         }
         finished = 1;

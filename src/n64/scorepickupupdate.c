@@ -15,7 +15,7 @@
         }                                                                                          \
     } while (0)
 
-static inline f64 BeamWorldLength(f32 length) {
+static __inline__ f64 BeamWorldLength(f32 length) {
     return length * SCORE_PICKUP_BEAM_WORLD_SCALE;
 }
 
