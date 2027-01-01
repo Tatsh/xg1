@@ -21,34 +21,22 @@ target_link_libraries(xg1_common PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_common)
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set_source_files_properties(beziertangent.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(orientationmatrix.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(viewrotation.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  xg1_files_compile_options_fast_math(
+    beziertangent.c orientationmatrix.c viewrotation.c trianglecross.c vector.c
+    vectornormalizeunchecked.c vectortrackdot.c vectornormalize.c trianglenormal.c
+    vectorlengthdouble.c)
   set_source_files_properties(matrixrotate.c PROPERTIES COMPILE_OPTIONS "-O3")
-  set_source_files_properties(
-    bezierbuild.c
-    PROPERTIES
-      COMPILE_OPTIONS "-mcpu=r4000")
+  set_source_files_properties(bezierbuild.c PROPERTIES COMPILE_OPTIONS "-mcpu=r4000")
   set_source_files_properties(interpolate.c PROPERTIES COMPILE_OPTIONS "-mcpu=r4000;-Wa,-O2")
   set_source_files_properties(
-    wideformat.c
-    randomnext.c
-    PROPERTIES
-      COMPILE_OPTIONS "-fforce-addr;-Wa,-O2")
-  set_source_files_properties(
-    trianglecross.c
-    vector.c
-    vectornormalizeunchecked.c
-    vectortrackdot.c
-    PROPERTIES
-      COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(vectornormalize.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(trianglenormal.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(vectorlengthdouble.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+    wideformat.c randomnext.c
+    PROPERTIES COMPILE_OPTIONS "-fforce-addr;-Wa,-O2")
   set_source_files_properties(
     vectordouble.c
-    PROPERTIES
-      COMPILE_OPTIONS "-ffast-math;-fno-delayed-branch")
+    PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-delayed-branch")
+  set_source_files_properties(
+    bytewideformat.c widesignedinteger.c
+    PROPERTIES COMPILE_OPTIONS "-finline-functions")
 endif()
 
 xg1_add_sn64_sources(xg1_common trianglenormal.c affinepoint.c bytewideformat.c animationinit.c animationposition.c lzhufrebuild.c
@@ -73,10 +61,6 @@ xg1_add_sn64_sources(xg1_common matrixrotate.c FUNCTIONS
   BuildZRotationMatrixDegrees
   BuildClockwiseEulerZYXRotationMatrix)
 
-if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set_source_files_properties(bytewideformat.c widesignedinteger.c PROPERTIES
-    COMPILE_OPTIONS "-finline-functions")
-endif()
 xg1_add_sn64_sources(xg1_common widesignedinteger.c FUNCTIONS
   FormatWideSignedInteger
   FormatWideTwoDigitInteger)

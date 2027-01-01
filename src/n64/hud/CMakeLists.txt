@@ -2,18 +2,12 @@ add_library(xg1_n64_hud STATIC)
 target_link_libraries(xg1_n64_hud PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_hud)
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set_source_files_properties(tallracehud.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
-  set_source_files_properties(wideracehud.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
-  set_source_files_properties(speedometer.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(turnindicator.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(racerspeedtext.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-endif()
-if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set_source_files_properties(racerlabels.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  xg1_files_compile_options_no_force_addr(tallracehud.c wideracehud.c)
+  xg1_files_compile_options_fast_math(
+    speedometer.c turnindicator.c racerspeedtext.c racerlabels.c opponentmarkers.c rearradar.c)
   set_source_files_properties(
-    opponentmarkers.c rearradar.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(
-    textracehud.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-cse-follow-jumps")
+    textracehud.c
+    PROPERTIES COMPILE_OPTIONS "-ffast-math;-fno-cse-follow-jumps")
 endif()
 xg1_add_sn64_sources(xg1_n64_hud ASSEMBLER_RELEASE 2.56 opponentmarkers.c)
 xg1_add_sn64_sources(

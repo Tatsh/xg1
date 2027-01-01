@@ -16,6 +16,19 @@ target_include_directories(xg1_sn64_options INTERFACE
 
 include("${PROJECT_SOURCE_DIR}/cmake/ido.cmake")
 
+# Each replaces the compile options of the sources in the calling directory.
+function(xg1_files_compile_options_fast_math)
+  set_source_files_properties(${ARGN} PROPERTIES COMPILE_OPTIONS "-ffast-math")
+endfunction()
+
+function(xg1_files_compile_options_force_addr)
+  set_source_files_properties(${ARGN} PROPERTIES COMPILE_OPTIONS "-fforce-addr")
+endfunction()
+
+function(xg1_files_compile_options_no_force_addr)
+  set_source_files_properties(${ARGN} PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
+endfunction()
+
 function(xg1_add_sn64_sources target)
   cmake_parse_arguments(SN64 "" "FRONTEND_RELEASE;ASSEMBLER_RELEASE" "FUNCTIONS" ${ARGN})
   if(XG1_LIBDRAGON_BUILD)

@@ -8,13 +8,11 @@ if(CMAKE_CROSSCOMPILING)
   target_sources(xg1_n64_graphics PRIVATE screenflashdata.c)
 endif()
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
+  xg1_files_compile_options_force_addr(framebuffer.c texturequad.c viewoverlay.c viewoverlaycolor.c)
   set_source_files_properties(
-    framebuffer.c texturequad.c viewoverlay.c viewoverlaycolor.c PROPERTIES COMPILE_OPTIONS
-    "-fforce-addr")
-  set_source_files_properties(
-    matrixtranslate.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns;-Wa,-O2")
-  set_source_files_properties(
-    pointlights.c raceviewport.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+    matrixtranslate.c
+    PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns;-Wa,-O2")
+  xg1_files_compile_options_fast_math(pointlights.c raceviewport.c)
 endif()
 xg1_add_sn64_sources(xg1_n64_graphics ASSEMBLER_RELEASE 2.56 screenflashdecay.c)
 xg1_add_sn64_sources(

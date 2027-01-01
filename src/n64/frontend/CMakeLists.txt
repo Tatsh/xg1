@@ -12,23 +12,18 @@ if(CMAKE_CROSSCOMPILING)
   target_sources(xg1_n64_frontend PRIVATE vehiclepreviewdata.c)
 endif()
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set_source_files_properties(textentrycharacter.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+  xg1_files_compile_options_fast_math(
+    textentrycharacter.c textentryupdate.c selectionpanel.c trackrecordpreview.c)
+  xg1_files_compile_options_no_force_addr(
+    choicewidget.c textbutton.c frontendstartupupdate.c vehicleselectioninit.c)
   set_source_files_properties(
-    choicewidget.c textbutton.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
-  set_source_files_properties(
-    centeredviewportmessage.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
-  set_source_files_properties(frontendstartupupdate.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
-endif()
-if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set_source_files_properties(
+    centeredviewportmessage.c
+    PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
+  xg1_files_compile_options_force_addr(
     frontendexit.c frontendstartup.c menu.c menuscreenpresent.c menuscreencurrent.c
     menuscreenclose.c menubackground.c racemodeselection.c animatedtriangle.c
     frontendstartupadvance.c menuclosecountdown.c menufocus.c menufocused.c menulocalization.c
-    menubackgroundrelease.c PROPERTIES COMPILE_OPTIONS "-fforce-addr")
-  set_source_files_properties(vehicleselectioninit.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
-  set_source_files_properties(textentryupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(
-    selectionpanel.c trackrecordpreview.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+    menubackgroundrelease.c)
 endif()
 xg1_add_sn64_sources(
   xg1_n64_frontend menuscreenindex.c menuscreeninsert.c textbutton.c menusceneanimationload.c

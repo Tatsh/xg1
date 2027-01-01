@@ -7,10 +7,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set_source_files_properties(
-    getthreadpri.c
-    PROPERTIES
-      XG1_IDO_OPTIMIZATION "-O2")
+  set_source_files_properties(getthreadpri.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
 endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_os

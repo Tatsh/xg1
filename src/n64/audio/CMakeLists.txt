@@ -5,24 +5,15 @@ target_link_libraries(xg1_n64_audio PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_audio)
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(audiosnapshot.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns")
+  xg1_files_compile_options_no_force_addr(
+    audiodmacache.c audiosubmit.c soundeffectcallbackqueue.c soundeffectqueue.c)
+  xg1_files_compile_options_fast_math(
+    soundeffectupdate.c musicplayback.c spatialsound.c continuoussound.c windcallback.c
+    objectenginesound.c enginecallback.c playlistsound.c playlistsoundchannel.c)
+  xg1_files_compile_options_force_addr(soundslots.c)
   set_source_files_properties(
-    audiodmacache.c audiosubmit.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
-  set_source_files_properties(
-    soundeffectcallbackqueue.c soundeffectqueue.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
-  set_source_files_properties(soundeffectupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(musicplayback.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(spatialsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(continuoussound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(windcallback.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(objectenginesound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-endif()
-if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set_source_files_properties(soundslots.c PROPERTIES COMPILE_OPTIONS "-fforce-addr")
-  set_source_files_properties(
-    spatialsoundlifecycle.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr;-fno-schedule-insns")
-  set_source_files_properties(enginecallback.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(playlistsound.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(playlistsoundchannel.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+    spatialsoundlifecycle.c
+    PROPERTIES COMPILE_OPTIONS "-fno-force-addr;-fno-schedule-insns")
 endif()
 xg1_add_sn64_sources(
   xg1_n64_audio soundeffectcallbackqueue.c soundeffectqueue.c soundeffectupdate.c objectproxsound.c

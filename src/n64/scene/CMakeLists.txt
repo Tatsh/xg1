@@ -7,22 +7,19 @@ target_link_libraries(xg1_n64_scene PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_scene)
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set_source_files_properties(
-    animationstateadvance.c PROPERTIES COMPILE_OPTIONS "-fno-strength-reduce;-fno-force-addr")
-  set_source_files_properties(lensflareproject.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(proceduralquadload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+    animationstateadvance.c
+    PROPERTIES COMPILE_OPTIONS "-fno-strength-reduce;-fno-force-addr")
+  xg1_files_compile_options_fast_math(
+    lensflareproject.c proceduralquadload.c sceneemitterload.c swaypropupdate.c playlistrender.c)
   set_source_files_properties(
-    scenebillboardload.c PROPERTIES COMPILE_OPTIONS "-ffast-math;-mmips-as")
-endif()
-if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
+    scenebillboardload.c
+    PROPERTIES COMPILE_OPTIONS "-ffast-math;-mmips-as")
+  xg1_files_compile_options_force_addr(
+    lensflare.c standaloneanimation.c sceneplaylist.c sceneplaylistrelease.c lensflarereset.c)
+  xg1_files_compile_options_no_force_addr(trackparticleload.c)
   set_source_files_properties(
-    lensflare.c standaloneanimation.c sceneplaylist.c sceneplaylistrelease.c lensflarereset.c
-    PROPERTIES COMPILE_OPTIONS "-fforce-addr")
-  set_source_files_properties(sceneemitterload.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(swaypropupdate.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(trackparticleload.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
-  set_source_files_properties(playlistrender.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
-  set_source_files_properties(
-    lensflareload.c PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns;-fno-cse-follow-jumps")
+    lensflareload.c
+    PROPERTIES COMPILE_OPTIONS "-fno-schedule-insns;-fno-cse-follow-jumps")
 endif()
 xg1_add_sn64_sources(xg1_n64_scene FRONTEND_RELEASE 0006 proceduralquadload.c scenebillboardload.c)
 xg1_add_sn64_sources(

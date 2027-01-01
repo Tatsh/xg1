@@ -5,11 +5,10 @@ add_library(
 target_link_libraries(xg1_n64_results PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_results)
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set_source_files_properties(
+  xg1_files_compile_options_force_addr(
     raceresults.c presentation.c resultnotificationrelease.c resultoutcomerelease.c
-    resultoutcomerender.c resultscelltext.c savepromptstage.c tournamentresultsrelease.c PROPERTIES
-    COMPILE_OPTIONS "-fforce-addr")
-  set_source_files_properties(postraceresults.c PROPERTIES COMPILE_OPTIONS "-ffast-math")
+    resultoutcomerender.c resultscelltext.c savepromptstage.c tournamentresultsrelease.c)
+  xg1_files_compile_options_fast_math(postraceresults.c)
 endif()
 xg1_add_sn64_sources(
   xg1_n64_results finishmenudisplaylist.c tournament_results_update.c resultnameentry.c

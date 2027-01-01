@@ -4,9 +4,10 @@ add_library(
 target_link_libraries(xg1_n64_pak PRIVATE xg1_options)
 set_property(GLOBAL APPEND PROPERTY XG1_LIBRARIES xg1_n64_pak)
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set_source_files_properties(pakworkerstart.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr")
+  xg1_files_compile_options_no_force_addr(pakworkerstart.c)
   set_source_files_properties(
-    pakpoll.c PROPERTIES COMPILE_OPTIONS "-fno-force-addr;-fno-strength-reduce")
+    pakpoll.c
+    PROPERTIES COMPILE_OPTIONS "-fno-force-addr;-fno-strength-reduce")
 endif()
 xg1_add_sn64_sources(
   xg1_n64_pak pakworkerstart.c paksaveloadbegin.c pakcapacitybegin.c pakstatuspollbegin.c pakport.c

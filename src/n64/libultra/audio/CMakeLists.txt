@@ -13,123 +13,31 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set_source_files_properties(seqplayer.c PROPERTIES
-    XG1_IDO_OPTIMIZATION "-O3"
-    XG1_IDO_OPTIONS "-Wab,-r4300_mul")
-  set_source_files_properties(envmixer.c PROPERTIES
-    XG1_IDO_OPTIMIZATION "-O3"
-    XG1_IDO_OPTIONS "-Wab,-r4300_mul")
-  set_source_files_properties(cents2ratio.c PROPERTIES
-    XG1_IDO_OPTIMIZATION "-O3"
-    XG1_IDO_OPTIONS "-Wab,-r4300_mul")
-  set_source_files_properties(fxparamhdl.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
-  set_source_files_properties(sndplayer.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
-  set_source_files_properties(lowpassinit.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
-  set_source_files_properties(cspmidimsg.c PROPERTIES
-    XG1_IDO_OPTIMIZATION "-O3"
-    XG1_IDO_OPTIONS "-Wab,-r4300_mul")
-  set_source_files_properties(cspnew.c PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
-  set_source_files_properties(evtqpost.c PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
-  set_source_files_properties(seqnext.c PROPERTIES
-    XG1_IDO_OPTIMIZATION "-O3"
-    XG1_IDO_OPTIONS "-Wab,-r4300_mul")
   set_source_files_properties(
-    cseqgetticks.c
-    cspgetstate.c
-    seqgetticks.c
-    synclearplayers.c
-    PROPERTIES
-      COMPILE_OPTIONS "-Wa,-O2")
+    seqplayer.c envmixer.c cents2ratio.c cspmidimsg.c seqnext.c
+    PROPERTIES XG1_IDO_OPTIMIZATION "-O3" XG1_IDO_OPTIONS "-Wab,-r4300_mul")
   set_source_files_properties(
-    auxbusnew.c
-    evtqnext.c
-    auxbusparam.c
-    mainbusparam.c
-    mainbusnew.c
-    close.c
-    copy.c
-    evtqflush.c
-    evtqnew.c
-    cspplay.c
-    csppostnext.c
-    cspstop.c
-    heapalloc.c
-    heapinit.c
-    init.c
-    filternew.c
-    fxparam.c
-    resampleparam.c
-    link.c
-    loadnew.c
-    savenew.c
-    saveparam.c
-    seqfilenew.c
-    seqgetloc.c
-    cseqgetloc.c
-    cseqsetloc.c
-    seqsetloc.c
-    sndpsetpriority.c
-    sndpallocate.c
-    sndpdeallocate.c
-    sndpgetstate.c
-    sndpplay.c
-    sndpsetpitch.c
-    sndpsetsound.c
-    sndpstop.c
-    synaddplayer.c
-    synsetpriority.c
-    synsetpitch.c
-    synsetpan.c
-    synsetfxmix.c
-    synsetvol.c
-    synstopvoice.c
-    synstartvoice.c
-    unlink.c
-    synstartvoiceparams.c
-    PROPERTIES
-      XG1_IDO_OPTIMIZATION "-O2")
+    fxparamhdl.c cspnew.c auxbusnew.c evtqnext.c auxbusparam.c mainbusparam.c mainbusnew.c close.c
+    copy.c evtqflush.c evtqnew.c cspplay.c csppostnext.c cspstop.c heapalloc.c heapinit.c init.c
+    filternew.c fxparam.c resampleparam.c link.c loadnew.c savenew.c saveparam.c seqfilenew.c
+    seqgetloc.c cseqgetloc.c cseqsetloc.c seqsetloc.c sndpsetpriority.c sndpallocate.c
+    sndpdeallocate.c sndpgetstate.c sndpplay.c sndpsetpitch.c sndpsetsound.c sndpstop.c
+    synaddplayer.c synsetpriority.c synsetpitch.c synsetpan.c synsetfxmix.c synsetvol.c
+    synstopvoice.c synstartvoice.c unlink.c synstartvoiceparams.c
+    PROPERTIES XG1_IDO_OPTIMIZATION "-O2")
   set_source_files_properties(
-    fxmodulation.c
-    cseqsectoticks.c
-    PROPERTIES
-      XG1_IDO_OPTIMIZATION "-O2"
-      XG1_IDO_OPTIONS "-Wab,-r4300_mul")
+    sndplayer.c lowpassinit.c evtqpost.c cspsetbank.c cspsetchlpriority.c resample.c resamplenew.c
+    envmixernew.c savepull.c cspsetseq.c cspsetvol.c sndpsetfxmix.c sndpsetpan.c sndpsetvol.c
+    synfreevoice.c fxlowpass.c fxloadbuffer.c fxsavebuffer.c sndpnew.c fxoutput.c fxpull.c fxnew.c
+    synallocfx.c adpcm.c auxbuspull.c bnkfnew.c loadparam.c cseqnewmarker.c cseqnext.c
+    cseqnextdelta.c cseqtickstosec.c seqnew.c mainbuspull.c raw16.c synthesizer.c
+    PROPERTIES XG1_IDO_OPTIMIZATION "-O3")
   set_source_files_properties(
-    cspsetbank.c
-    cspsetchlpriority.c
-    resample.c
-    resamplenew.c
-    envmixernew.c
-    savepull.c
-    cspsetseq.c
-    cspsetvol.c
-    sndpsetfxmix.c
-    sndpsetpan.c
-    sndpsetvol.c
-    synfreevoice.c
-    fxlowpass.c
-    fxloadbuffer.c
-    fxsavebuffer.c
-    sndpnew.c
-    lowpassinit.c
-    fxoutput.c
-    fxpull.c
-    fxnew.c
-    synallocfx.c
-    adpcm.c
-    auxbuspull.c
-    bnkfnew.c
-    loadparam.c
-    cseqnewmarker.c
-    cseqnext.c
-    cseqnextdelta.c
-    cseqtickstosec.c
-    seqnew.c
-    mainbuspull.c
-    raw16.c
-    synthesizer.c
-    PROPERTIES
-      XG1_IDO_OPTIMIZATION "-O3")
+    cseqgetticks.c cspgetstate.c seqgetticks.c synclearplayers.c
+    PROPERTIES COMPILE_OPTIONS "-Wa,-O2")
+  set_source_files_properties(
+    fxmodulation.c cseqsectoticks.c
+    PROPERTIES XG1_IDO_OPTIMIZATION "-O2" XG1_IDO_OPTIONS "-Wab,-r4300_mul")
 endif()
 
 xg1_add_ido_sources(xg1_n64_libultra_audio
