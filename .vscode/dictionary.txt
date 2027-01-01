@@ -352,6 +352,7 @@ getsr
 getthreadpri
 gettime
 gfxtask
+ginclude
 globl
 gpack
 graphicsmemory

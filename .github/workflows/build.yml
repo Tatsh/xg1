@@ -1,0 +1,96 @@
+name: 'Build'
+'on':
+  pull_request:
+  push:
+    branches:
+      - 'master'
+permissions:
+  contents: 'read'
+concurrency:
+  cancel-in-progress: true
+  group: '${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}'
+jobs:
+  n64-us:
+    name: 'Extreme-G (USA, zeroed)'
+    runs-on: 'ubuntu-latest'
+    steps:
+      - uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
+        with:
+          persist-credentials: false
+      # Libdragon provides the assembler and linker of the cartridge link. The package is pinned by
+      # digest.
+      - name: 'Install the host tools and binutils'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake zlib1g-dev
+          curl -fSL --retry 5 --retry-all-errors --retry-delay 5 \
+            -o gcc-toolchain-mips64-x86_64.deb \
+            https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-x86_64.deb
+          echo 'fac8e6572493a66468b7d45df41b042f90b1a630ec96aa218bd5fb1f320a0a4d  gcc-toolchain-mips64-x86_64.deb' \
+            | sha256sum -c
+          sudo apt-get install -y ./gcc-toolchain-mips64-x86_64.deb
+      - name: 'Install the original compilers'
+        run: |
+          fetch() {
+            curl -fSL --retry 5 --retry-all-errors --retry-delay 5 -o "$1" "$2"
+            echo "$3  $1" | sha256sum -c
+          }
+          tools=.wiswa-ci/toolchains
+          mkdir -p .wiswa-ci/downloads "$tools/gcc-2.7.2/include" "$tools/binutils-2.9.5" \
+            "$tools/ido-5.3/include" "$tools/host" "$tools/sn64-0001-probe" \
+            "$tools/sn64-0006-probe" "$tools/psyq-parser-probe"
+          cd .wiswa-ci/downloads
+          fetch gcc-2.7.2-linux.tar.gz \
+            https://github.com/decompals/mips-gcc-2.7.2/releases/download/v0.1/gcc-2.7.2-linux.tar.gz \
+            e09e7b53d4e47d1b7bab1f854c4498c0bffbea2553b1d7201dc3e0e983923874
+          fetch gcc-2.7.2.tar.gz https://ftp.gnu.org/old-gnu/gcc/gcc-2.7.2.tar.gz \
+            7cd8bce5c3aeec59a72ecc2d3d5123864a817b14cdbd0680b1a969c3bccc5da5
+          fetch binutils-2.6-linux.tar.gz \
+            https://github.com/decompals/mips-binutils-2.6/releases/download/v0.3/binutils-2.6-linux.tar.gz \
+            5a612cd28344e5b410c3344ec5dcfb92d9d03947756f190cd12404055b4a624d
+          fetch binutils-2.9.5-linux.tar.gz \
+            https://github.com/decompals/mips-binutils-egcs-2.9.5/releases/download/0.6/mips-binutils-egcs-2.9.5-linux.tar.gz \
+            54eb249ccfbc9956048de5c740ff41d6ab6137cfc3a872739e465349327bbcbf
+          fetch ido-5.3-recomp-linux.tar.gz \
+            https://github.com/decompals/ido-static-recomp/releases/download/v1.2/ido-5.3-recomp-linux.tar.gz \
+            ab5c741561f80913d58c8b074771f23941a3edd312505a8ebed6d1dfeb65e506
+          sgi=https://raw.githubusercontent.com/calmsacibis995/irix-655-src/5b07f88e77bf9d0a567f96ec473e61e59f75157d/f/root/usr/include
+          fetch stdarg.h "$sgi/stdarg.h" \
+            27738213948f7297b3795f520f5f2d12659e22c29439cdd146a760ba8b57ee06
+          fetch stddef.h "$sgi/stddef.h" \
+            08f05f69e80bd536cecd99cf86d586f511340f7ba4a7f26c811489ed0b2187ad
+          fetch sgidefs.h "$sgi/sgidefs.h" \
+            a44b128bb9b2910e2f54da80396d17128d9c0a47b629bf8c803f2c4643386179
+          compilers=https://github.com/decompme/compilers/releases/download/compilers
+          fetch n64_sn272_0001.tar.gz "$compilers/n64_sn272_0001.tar.gz" \
+            17c57ccd5f2305fe5445c576d4cc2c1fea681dd78b29dd3d1f15c5ca0fdf2cea
+          fetch n64_sn272_0006.tar.gz "$compilers/n64_sn272_0006.tar.gz" \
+            1a35a875278f38bfc285c2bd80b782cec38859dedfd925d8b8a2f1733ba9acad
+          fetch psyq-obj-parser.tar.gz "$compilers/psyq-obj-parser.tar.gz" \
+            353495f13f6756773cd905ba3a0743843232f95719e306fc6ee56cbf7d731a3e
+          fetch wibo-1.2.0 https://github.com/decompals/wibo/releases/download/1.2.0/wibo-i686 \
+            2575d3b0a2f408b2c2b0850db56f1af5d005a138394a6774eba77b6708ecc304
+          cd ../..
+          downloads=.wiswa-ci/downloads
+          tar -xzf "$downloads/gcc-2.7.2-linux.tar.gz" -C "$tools/gcc-2.7.2"
+          tar -xzf "$downloads/gcc-2.7.2.tar.gz" -C "$tools/gcc-2.7.2/include" \
+            --strip-components=2 gcc-2.7.2/ginclude
+          tar -xzf "$downloads/binutils-2.6-linux.tar.gz" -C "$tools/gcc-2.7.2"
+          tar -xzf "$downloads/binutils-2.9.5-linux.tar.gz" -C "$tools/binutils-2.9.5"
+          tar -xzf "$downloads/ido-5.3-recomp-linux.tar.gz" -C "$tools/ido-5.3"
+          cp "$downloads/stdarg.h" "$downloads/stddef.h" "$downloads/sgidefs.h" \
+            "$tools/ido-5.3/include/"
+          tar -xzf "$downloads/n64_sn272_0001.tar.gz" -C "$tools/sn64-0001-probe"
+          tar -xzf "$downloads/n64_sn272_0006.tar.gz" -C "$tools/sn64-0006-probe"
+          tar -xzf "$downloads/psyq-obj-parser.tar.gz" -C "$tools/psyq-parser-probe"
+          install -m 755 "$downloads/wibo-1.2.0" "$tools/host/wibo-1.2.0"
+      # Without the original cartridge, the data that no source defines yet, the header, the IPL3,
+      # and the assets are zero.
+      - name: 'Configure'
+        run: 'cmake --preset n64-us'
+        env:
+          N64_INST: '/opt/libdragon'
+      - name: 'Build the zeroed cartridge'
+        run: 'cmake --build --preset n64-us --target rom --parallel 4 -- -k'
+        env:
+          N64_INST: '/opt/libdragon'
