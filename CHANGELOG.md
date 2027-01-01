@@ -9,6 +9,8 @@
   compiled routines and reports how many code bytes match retail.
 - Zeroed USA cartridge from the `rom` target when `XG1_ROM` is unset, with the data that no source
   defines yet, the header, the IPL3, and the assets set to zero. CI builds it on every change.
+- Download of the pinned original compilers into `XG1_TOOLCHAINS`, by default
+  `build/n64-us/toolchains/`, when the `n64-us` preset is configured.
 - `n64-us-libdragon` preset that builds a runnable 16 MiB USA cartridge from the reconstructed C
   and assembly, linked by symbol with libdragon GCC, with a native ROM unpacker and packer.
 - Audio sample DMA cache draft with sorted lookup, recycled transfers, and verified PI request

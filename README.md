@@ -42,18 +42,16 @@ the USA release byte for byte.
 | `3rdparty/`            | Imported dependencies and licences                  |
 | `docs/`                | Research documentation                              |
 | `.claude/`             | Shared assistant rules, agents, and skills          |
-| `.wiswa-ci/`           | Toolchains, research, and scratch files             |
 
 ## Development
 
-Use Node.js 22 or newer and the bundled Yarn 4.18.1. Install clang-format 23.1.3 and pre-commit
+Use Node.js 22 or newer and the bundled Yarn 4.19.0. Install clang-format 23.1.3 and pre-commit
 inside `.sbclaude-venv`.
 
 ```shell
 python3 -m venv .sbclaude-venv
-.sbclaude-venv/bin/python -m pip install -r .wiswa-ci/requirements.txt
+.sbclaude-venv/bin/python -m pip install clang-format==23.1.3 pre-commit
 export PATH="$PWD/.sbclaude-venv/bin:$PATH"
-export PRE_COMMIT_HOME="$PWD/.wiswa-ci/cache/pre-commit"
 yarn install --immutable
 pre-commit install --install-hooks
 yarn format
@@ -108,12 +106,10 @@ After changing compiler paths, run `C/C++: Reset IntelliSense Database` and relo
 ## Nintendo 64 compiler
 
 GCC 2.7.2 reproduces recovered XG1 game routines exactly. GCC units use the binutils 2.6
-assembler; hand-written assembly sources use binutils 2.9.5. The installer provides both under
-`.wiswa-ci/toolchains/`.
+assembler; hand-written assembly sources use binutils 2.9.5.
 See [compiler identification](docs/compiler.md) for evidence, flags, pinned downloads, and limitations.
 See the [assembly audit](docs/assembly.md) for each retained assembly source and its reason.
 
-`.wiswa-ci/setup-sn64.sh` installs pinned SN Systems GCC, ASN64, and object-conversion tools.
 The weapon displacement helper and float-to-RSP matrix packer match with SN build `0001` and
 ASN64 2.72. CMake selects this toolchain for their sources; the host preset uses the host compiler.
 ASN64 2.72 reproduces the vehicle preview's eight-byte double-literal alignment.
@@ -127,12 +123,16 @@ The weapon renderer and physics/control units use the same compiler profile. Phy
 uses `-ffast-math` to reproduce the original hardware square-root instructions.
 
 ```shell
-./.wiswa-ci/setup-toolchain.sh
-./.wiswa-ci/setup-ido.sh
-./.wiswa-ci/setup-sn64.sh
 cmake --preset n64-us
 cmake --build --preset n64-us
 ```
+
+The first configuration downloads GCC 2.7.2 with binutils 2.6, binutils 2.9.5, IDO 5.3 with the
+SGI variadic headers, SN Systems GCC builds `0001` and `0006` with ASN64, the object converter,
+and wibo, checks each SHA-256 digest, and unpacks them into `build/n64-us/toolchains/`. Set
+`XG1_TOOLCHAINS` to use another directory. The compilers require Linux x86_64. The cartridge link
+uses the GNU binutils 2.45 assembler and linker of libdragon's toolchain, found through
+`N64_INST` or `PATH`.
 
 With the original USA ROM supplied, the `rom` target builds the cartridge as the original build
 did:
@@ -161,9 +161,7 @@ The result, `build/n64-us/xg1-us.z64`, equals the original USA cartridge.
 Without `XG1_ROM`, the `rom` target writes `build/n64-us/xg1-us-zeroed.z64`. The data that no
 source defines yet, the header, the IPL3, and the assets are zero, and `pack-rom` writes the
 cartridge offset of the LZHUF stream into the boot code. The cartridge does not run. CI builds it
-to check that every unit compiles and links at its original address. The link uses the GNU
-binutils 2.45 assembler and linker of libdragon's toolchain when `N64_INST` is set and
-`.wiswa-ci/toolchains/bin` lacks them.
+to check that every unit compiles and links at its original address.
 
 To build a runnable USA test cartridge, provide the original 8 MiB ROM and the libdragon
 cross-toolchain location:
@@ -192,8 +190,6 @@ cartridge. The program is stored uncompressed, and the game does not decompress 
    its own LZHUF loader. The packer compresses that part of the program after it and sets the
    program's pointer to the stream, then writes the CIC-6102 checksum.
 
-`.wiswa-ci/data-skeleton.py` regenerates `libdragon/data/us/` after C defines more data objects.
-
 GCC 16 sets errno for square roots unless `-fno-math-errno` is given, and `sqrtf` then calls
 itself. The toolchain file selects that flag and the others that prevent GCC from relying on
 behaviour the original compilers did not assume.
@@ -203,9 +199,7 @@ diverges from the original in attract-mode replays and AI lap times, as the orig
 emulator changes its cycle count per instruction. Compare cartridges by behaviour, not by frames.
 
 Selected libultra SDK units match IDO 5.3, with per-unit optimisation and architecture options.
-The default SDK options are `-non_shared -G0 -mips2 -O1`. The pinned IDO installer
-places the compiler and pinned SGI variadic headers under `.wiswa-ci/toolchains/ido-5.3/`.
-Run the installer again to add the headers to an existing installation. CMake builds selected SDK units
+The default SDK options are `-non_shared -G0 -mips2 -O1`. CMake builds selected SDK units
 with IDO and the remaining recovered sources with GCC. The host preset compiles both groups
 with the host compiler.
 
@@ -219,26 +213,6 @@ Access only `extreme-g.extended.z64` through `http://127.0.0.1:8089`. Always pas
 `program=extreme-g.extended.z64` explicitly. Correct verified Ghidra metadata as work proceeds.
 Never use decompiler output or access Extreme-G 2 or PC binaries.
 ROM images, extracted assets, and local toolchains are not distributed here.
-
-## Disassembly
-
-The original USA ROM must have SHA-1 `eb9b273431970a6124319a8fd125f0b2cacd8966`.
-Open the prepared XG1 program in Ghidra on port 8089, then capture its loaded code and split it
-with [splat](https://github.com/ethteck/splat) and spimdisasm:
-
-```shell
-.sbclaude-venv/bin/python .wiswa-ci/reference.py '../Extreme-G (U) [!].z64'
-.sbclaude-venv/bin/python .wiswa-ci/split.py
-```
-
-The capture validates the original ROM hash, bootstrap bytes, and a pinned SHA-256 of the entire
-decompressed code image. It includes both code regions, not only the LZSS boot payload.
-Generated assembly, binary data, and the linker script go under `.wiswa-ci/splat/`.
-
-`setup-toolchain.sh` also builds the big-endian MIPS linker from pinned GNU binutils 2.45
-sources into `.wiswa-ci/toolchains/bin/mips-ld`. The linker build requires a host C/C++ compiler,
-GNU Make, curl, tar with XZ support, and sha256sum. To install only the linker, run
-`./.wiswa-ci/setup-linker.sh`. Sources, build output, and temporary files remain under `.wiswa-ci/`.
 
 ## Source organisation
 
@@ -281,22 +255,24 @@ the source directory.
 
 ## Cartridge split
 
-Pass the original big-endian USA ROM to [n64split](https://github.com/queueRAM/sm64tools).
-The first run builds the pinned tool from SHA-256-verified archives. Install a C compiler, CMake,
-Make, curl, GNU tar, GNU coreutils, and zlib development headers before running the script.
+Pass the original big-endian USA ROM, SHA-1 `eb9b273431970a6124319a8fd125f0b2cacd8966`, and an
+output directory to [n64split](https://github.com/queueRAM/sm64tools). The first run builds the
+pinned tool from SHA-256-verified archives into `tools/` under the output directory. Install a C
+compiler, CMake, Make, curl, GNU tar, GNU coreutils, and zlib development headers before running
+the script.
 
 ```shell
-sh tools/n64split/split.sh '../Extreme-G (U) [!].z64'
+sh tools/n64split/split.sh '../Extreme-G (U) [!].z64' build/usa-split
 ```
 
 The script checks the ROM SHA-1 before splitting. Read the bootstrap in
-`.wiswa-ci/usa-split/xg1-us.s`. The data after the return delay slot at
-`0x1240` remains binary. Use the unpacked code image for compressed segments.
+`build/usa-split/xg1-us.s`. The data after the return delay slot at `0x1240` remains binary. Use
+the unpacked code image for compressed segments.
 
-To reassemble and compare all bytes, pass a GNU MIPS binutils prefix as the second argument:
+To reassemble and compare all bytes, pass a GNU MIPS binutils prefix as the third argument:
 
 ```shell
-sh tools/n64split/split.sh '../Extreme-G (U) [!].z64' mips64-elf-
+sh tools/n64split/split.sh '../Extreme-G (U) [!].z64' build/usa-split mips64-elf-
 ```
 
 The comparison checks the split and the bootstrap disassembly. The compressed payloads come from

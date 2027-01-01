@@ -2,8 +2,7 @@
 
 The N64 build has 27 checked-in assembly files. Twenty-four define 37 CPU routines, one of them
 with the two exception-vector templates, and three define 38 RSP microcode objects. The `rom`
-target links every one at its USA address. This audit covers source under `src/`. Generated
-disassembly under `.wiswa-ci/` is reference material, not build input.
+target links every one at its USA address. This audit covers source under `src/`.
 
 The SDK units are IDO 5.3 C or hand-written assembly. IDO has no inline assembly, and it cannot
 emit coprocessor transfers, cache operations, TLB instructions, or `eret` from C. Game and monitor
@@ -58,7 +57,5 @@ SN, and ASN64 inserts no coprocessor hazard `nop`. The monitor `__osSetSR_800762
 `src/n64/runtime/breakpoint.h` defines `N64_DEBUG_BREAK` and `N64_MONITOR_STATUS_BREAK` as inline `break`
 instructions. Host builds raise a trap signal.
 
-Probe sources, compiler output, and retail comparisons are in `.wiswa-ci/asm-c-probe/`. The
-earlier probes of the exception unit are in `.wiswa-ci/assembly-audit-20261115.md`. Byte matching
-does not establish runtime correctness. The libdragon preset links every routine from the C and
-the assembly listed here into a runnable test cartridge.
+Byte matching does not establish runtime correctness. The libdragon preset links every routine
+from the C and the assembly listed here into a runnable test cartridge.

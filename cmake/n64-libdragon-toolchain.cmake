@@ -8,8 +8,7 @@ if(DEFINED ENV{N64_INST})
 endif()
 if(NOT CMAKE_C_COMPILER)
   find_program(CMAKE_C_COMPILER NAMES mips64-libdragon-elf-gcc mips64-elf-gcc
-    PATHS "${N64_INST}/bin" "${CMAKE_CURRENT_LIST_DIR}/../.wiswa-ci/toolchains/n64/opt/libdragon/bin"
-    REQUIRED)
+    PATHS "${N64_INST}/bin" REQUIRED)
 endif()
 set(CMAKE_ASM_COMPILER "${CMAKE_C_COMPILER}")
 # The original compilers did not set errno for square roots, exploit undefined overflow, aliasing,

@@ -1,15 +1,19 @@
 set(CMAKE_SYSTEM_NAME Generic)
 set(CMAKE_SYSTEM_PROCESSOR mips)
 
-set(XG1_GCC_ROOT "${CMAKE_CURRENT_LIST_DIR}/../.wiswa-ci/toolchains/gcc-2.7.2"
-    CACHE PATH "GCC 2.7.2 and binutils 2.6 directory.")
-cmake_path(ABSOLUTE_PATH XG1_GCC_ROOT NORMALIZE)
+# A test compile has its own binary directory and receives the directory of the main build.
+if(NOT XG1_TOOLCHAINS)
+  set(XG1_TOOLCHAINS "${CMAKE_BINARY_DIR}/toolchains"
+      CACHE PATH "Directory of the pinned original compilers, downloaded when incomplete.")
+endif()
+set(CMAKE_TRY_COMPILE_PLATFORM_VARIABLES XG1_TOOLCHAINS)
+include("${CMAKE_CURRENT_LIST_DIR}/toolchains.cmake")
+xg1_install_toolchains("${XG1_TOOLCHAINS}")
+set(XG1_GCC_ROOT "${XG1_TOOLCHAINS}/gcc-2.7.2")
 
 find_program(CMAKE_C_COMPILER NAMES gcc PATHS "${XG1_GCC_ROOT}" NO_DEFAULT_PATH REQUIRED)
-set(CMAKE_ASM_COMPILER
-    "${CMAKE_CURRENT_LIST_DIR}/../.wiswa-ci/toolchains/binutils-2.9.5/as")
-set(CMAKE_AR "${CMAKE_CURRENT_LIST_DIR}/../.wiswa-ci/toolchains/binutils-2.9.5/ar"
-    CACHE FILEPATH "MIPS archive tool." FORCE)
+set(CMAKE_ASM_COMPILER "${XG1_TOOLCHAINS}/binutils-2.9.5/as")
+set(CMAKE_AR "${XG1_TOOLCHAINS}/binutils-2.9.5/ar" CACHE FILEPATH "MIPS archive tool." FORCE)
 # The archive tool provides ar without a separate ranlib executable.
 set(CMAKE_C_ARCHIVE_FINISH "<CMAKE_AR> s <TARGET>")
 set(CMAKE_C_FLAGS_INIT

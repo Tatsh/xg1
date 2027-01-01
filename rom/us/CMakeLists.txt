@@ -2,13 +2,10 @@
 # xg1-us.ld, the data without a C definition comes from the code image unpacked from the original
 # cartridge, and pack-rom compresses the two code regions into their original slots. Without the
 # original cartridge, the image data, the header, the IPL3, and the assets are zero.
-find_program(XG1_MIPS_LD NAMES mips-ld mips64-elf-ld
-  PATHS "${PROJECT_SOURCE_DIR}/.wiswa-ci/toolchains/bin" "$ENV{N64_INST}/bin" NO_DEFAULT_PATH
-  REQUIRED)
-# The image data uses .incbin, which the binutils 2.9.5 assembler of the game sources lacks.
-find_program(XG1_MIPS_AS NAMES mips64-elf-as
-  PATHS "${PROJECT_SOURCE_DIR}/.wiswa-ci/toolchains/bin" "$ENV{N64_INST}/bin" NO_DEFAULT_PATH
-  REQUIRED)
+# The image data uses .incbin, which the binutils 2.9.5 assembler of the game sources lacks. The
+# link uses the GNU binutils 2.45 of libdragon's toolchain.
+find_program(XG1_MIPS_LD NAMES mips64-elf-ld PATHS "$ENV{N64_INST}/bin" REQUIRED)
+find_program(XG1_MIPS_AS NAMES mips64-elf-as PATHS "$ENV{N64_INST}/bin" REQUIRED)
 
 set(image "${CMAKE_CURRENT_BINARY_DIR}/image.o")
 set(image_source "${CMAKE_CURRENT_SOURCE_DIR}/image.s")

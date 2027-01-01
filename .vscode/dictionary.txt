@@ -250,6 +250,7 @@ endforeach
 endfunction
 endm
 endr
+endwhile
 energygauge
 enginecallback
 entrylo
@@ -314,6 +315,7 @@ framebufferprepare
 framebuffertiles
 framebuffertransition
 freeheapcounter
+freestanding
 frontendexit
 frontendstartup
 frontendstartupadvance
@@ -1128,6 +1130,7 @@ stddef
 stdint
 stdlib
 strchr
+strequal
 stringcompare
 stringutil
 styledtext

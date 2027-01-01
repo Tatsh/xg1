@@ -37,6 +37,8 @@ std::vector<std::string> split(const std::string &list) {
 }
 
 std::expected<void, Common::Error> compile(const fs::path &root,
+                                           const fs::path &toolchains,
+                                           const fs::path &temporary,
                                            const std::string &frontend,
                                            const std::string &assembler,
                                            const std::optional<std::vector<std::string>> &names,
@@ -55,11 +57,9 @@ std::expected<void, Common::Error> compile(const fs::path &root,
     assembly.replace_extension(".s");
     fs::path linkObject = stem;
     linkObject.replace_extension(".lnk");
-    const fs::path temporary = root / ".wiswa-ci/tmp";
     fs::create_directories(temporary);
     const std::map<std::string, std::string> environment{{"TMPDIR", temporary.string()}};
-    const fs::path toolchains = root / ".wiswa-ci/toolchains";
-    const fs::path wibo = toolchains / "host/wibo-1.2.0";
+    const fs::path wibo = toolchains / "wibo";
 
     std::vector<std::string> preprocess = command;
     *std::ranges::find(preprocess, "-c") = "-E";
@@ -71,9 +71,7 @@ std::expected<void, Common::Error> compile(const fs::path &root,
         return ran;
     }
     std::vector<std::string> compiler{
-        wibo.string(),
-        (toolchains / ("sn64-" + frontend + "-probe") / "cc1n64.exe").string(),
-        "-quiet"};
+        wibo.string(), (toolchains / ("sn64-" + frontend) / "cc1n64.exe").string(), "-quiet"};
     bool mipsAssembler = false;
     for (const auto &item : command | std::views::drop(1)) {
         const bool option = item.starts_with("-m") || item.starts_with("-f") ||
@@ -102,7 +100,7 @@ std::expected<void, Common::Error> compile(const fs::path &root,
         }
     }
     const fs::path asn64 =
-        toolchains / (assembler == "2.56" ? "sn64-0001-probe" : "sn64-0006-probe") / "asn64.exe";
+        toolchains / (assembler == "2.56" ? "sn64-0001" : "sn64-0006") / "asn64.exe";
     if (auto ran = Common::run({{wibo.string(),
                                  asn64.string(),
                                  "-mips3",
@@ -116,7 +114,7 @@ std::expected<void, Common::Error> compile(const fs::path &root,
         !ran) {
         return ran;
     }
-    const fs::path converter = toolchains / "psyq-parser-probe/psyq-obj-parser";
+    const fs::path converter = toolchains / "psyq-obj-parser/psyq-obj-parser";
     if (auto ran =
             Common::run({{converter.string(), linkObject.string(), "-o", stem.string(), "-b", "-n"},
                          root,
@@ -151,7 +149,9 @@ int main(int argc, char *argv[]) {
     argparse::ArgumentParser parser("sn64-compile", "", argparse::default_arguments::help);
     parser.add_description("Compile a C unit with SN GCC and ASN64 in place of the CMake compiler "
                            "command that follows --.");
-    parser.add_argument("--root").required().help("Repository root with the pinned toolchains.");
+    parser.add_argument("--root").required().help("Directory of the build commands.");
+    parser.add_argument("--toolchains").required().help("Directory of the pinned toolchains.");
+    parser.add_argument("--temporary").required().help("Directory for temporary files.");
     parser.add_argument("--frontend-release")
         .choices("0001", "0006")
         .default_value(std::string("0001"))
@@ -176,6 +176,8 @@ int main(int argc, char *argv[]) {
         names = split(*list);
     }
     if (const auto compiled = compile(parser.get<std::string>("--root"),
+                                      parser.get<std::string>("--toolchains"),
+                                      parser.get<std::string>("--temporary"),
                                       parser.get<std::string>("--frontend-release"),
                                       parser.get<std::string>("--assembler-release"),
                                       names,

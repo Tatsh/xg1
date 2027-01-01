@@ -70,7 +70,6 @@ A local probe compiled a caller with GCC 2.7.2, archived the IDO-built `__osSumc
 GNU `ar`, and linked both with the project MIPS linker. Both objects use big-endian MIPS ELF32.
 The resulting caller resolves directly to the extracted 92-byte IDO routine without undefined
 symbols. The probe verifies linking, not hardware execution or the original XG1 archive provenance.
-Its files are under `.wiswa-ci/compiler-proof-*`.
 
 ## GCC evidence
 
@@ -106,14 +105,10 @@ GCC 2.7.2 SN32.3.7 build `0001` and Cygnus 2.7.2-970404 SN32.3.7 build `0006`.
 Build `0006` accepts `-mcpu=vr4300`; stock GCC 2.7.2 and SN build `0001` reject the option.
 The vendor distribution used for XG1 remains unconfirmed.
 
-The installer provides both builds, their ASN64 assemblers, Wibo 1.2.0, and a PsyQ
-object-to-ELF converter under `.wiswa-ci/toolchains/`. All four downloads have pinned SHA-256
-checks in `.wiswa-ci/sn64.sha256`. Wibo runs the original Windows executables on Linux. The
-converter preserves relocations for normal linking; ASN64 produces PsyQ objects rather than ELF.
-
-```shell
-./.wiswa-ci/setup-sn64.sh
-```
+The n64-us configuration downloads both builds, their ASN64 assemblers, Wibo 1.2.0, and a PsyQ
+object-to-ELF converter with the SHA-256 digests pinned in `cmake/toolchains.cmake`. Wibo runs the
+original Windows executables on Linux. The converter preserves relocations for normal linking;
+ASN64 produces PsyQ objects rather than ELF.
 
 [`CalculateWeaponAttachmentDisplacement`](../src/n64/weapon/weapondisplacement.c) matches all 540
 original bytes with SN build `0001` and ASN64 2.56. Stock GCC 2.7.2 with `-mcpu=4000` produces
@@ -127,7 +122,7 @@ matching the original straight-line code. Each row converts four signed fixed-po
 before storing the integer and fractional word planes. The scale at `0x8004bc74` is `65536.0f`.
 The routine accepts a real `Mtx` output and uses the original ROM-backed scale without a copy.
 
-CMake compiles both sources through `.wiswa-ci/sn64.py`. The launcher preprocesses the actual CMake
+CMake compiles both sources through `sn64-compile`. The launcher preprocesses the actual CMake
 command, runs the original SN compiler and assembler, and converts the resulting PsyQ object.
 The launcher now uses ASN64 2.72 with compiler build `0001`. Both exact helper matches remain
 unchanged. ASN64 2.72 aligns a double literal after a float on an eight-byte boundary;
@@ -189,23 +184,17 @@ remain unfinished.
 - [decompals/mips-binutils-2.6 v0.3](https://github.com/decompals/mips-binutils-2.6/releases/tag/v0.3)
   supplies assembler and archive tools. The assembler reports `mips-kmc-elf`.
 - [decompals/mips-binutils-egcs-2.9.5 0.6](https://github.com/decompals/mips-binutils-egcs-2.9.5/releases/tag/0.6)
-  supplies the alternate R4300 assembler under `.wiswa-ci/toolchains/binutils-2.9.5/`.
-  `.wiswa-ci/setup-toolchain.sh` validates both binutils archives against `.wiswa-ci/toolchain.sha256`.
+  supplies the alternate R4300 assembler.
 - [decompals/ido-static-recomp v1.2](https://github.com/decompals/ido-static-recomp/releases/tag/v1.2)
-  supplies the IDO 5.3 Linux compiler. `.wiswa-ci/setup-ido.sh` validates its archive against
-  `.wiswa-ci/ido.sha256` and installs it under `.wiswa-ci/toolchains/ido-5.3/`.
-- The installer also validates `stdarg.h` and `sgidefs.h` from the
+  supplies the IDO 5.3 Linux compiler.
+- `stdarg.h`, `stddef.h`, and `sgidefs.h` come from the
   [archived SGI headers](https://github.com/calmsacibis995/irix-655-src/tree/5b07f88e77bf9d0a567f96ec473e61e59f75157d/f/root/usr/include)
-  against the same checksum file. The headers are installed under the compiler's `include` directory.
-  Existing installations require another installer run. Host builds use host system headers.
-- GCC and GNU assembler executables are installed under `.wiswa-ci/toolchains/gcc-2.7.2/`.
-- Pinned downloads and SHA-256 checks are in `.wiswa-ci/setup-toolchain.sh` and
-  `.wiswa-ci/toolchain.sha256`. Run the installer from the repository root on Linux x86_64.
+  and are installed under the compiler's `include` directory. Host builds use host system headers.
+- `cmake/toolchains.cmake` pins every download with a SHA-256 digest. The first n64-us
+  configuration on Linux x86_64 unpacks them into `XG1_TOOLCHAINS`, by default
+  `build/n64-us/toolchains/`.
 
 ```shell
-./.wiswa-ci/setup-toolchain.sh
-./.wiswa-ci/setup-ido.sh
-./.wiswa-ci/setup-sn64.sh
 cmake --preset n64-us
 cmake --build --preset n64-us
 ```
@@ -257,32 +246,8 @@ introduces an extra NOP after the input float transfer; `-O2` removes the NOP bu
 adjustment into the return delay slot. The selected mode matches the three 176-byte axis rotations.
 Only the rotation-matrix unit receives the option; broader coverage remains unconfirmed.
 
-## Local comparison artifacts
+## Cartridge linker
 
-`.wiswa-ci/setup-linker.sh` builds GNU binutils 2.45 for `mips-elf` and installs only the
-linker into `.wiswa-ci/toolchains/bin/mips-ld`. `setup-toolchain.sh` invokes this step
-after installing the historical compiler and assembler. The archive hash is pinned
-in `.wiswa-ci/linker.sha256` against the
-[GNU release announcement](https://lists.gnu.org/archive/html/info-gnu/2025-07/msg00009.html).
-The comparison linker resolves addresses; it does not generate instructions.
-
-The matcher links each function at its original address independently. Source-unit order
-does not establish ROM placement. Definitions for other functions resolve against inventory
-addresses, and function size and boundary checks run on the original object before linking.
-The linked function address is verified before comparing every byte.
-
-Old assemblers may resolve calls between functions in a unit against the `.text` section
-instead of a function symbol. Such a relocation cannot independently place its destination
-function. The matcher rejects these cross-function references and requires recovery of the
-original compilation-unit layout. Local absolute jumps and calls to external symbols are
-covered by an assembly-and-link regression test with functions at non-contiguous addresses.
-
-The probe source, assembly, object, Ghidra reference bytes, and assertion-based comparison are in
-`.wiswa-ci/compiler-probes/`. Re-run the comparison with:
-
-```shell
-.sbclaude-venv/bin/python .wiswa-ci/compiler-probes/check_triangle.py
-```
-
-The research artifacts are local and ignored by Git. A clean clone requires repeating the Ghidra
-read and probe reconstruction before running the comparison.
+The `rom` target links the compiled objects with the GNU binutils 2.45 `mips64-elf-ld` of
+libdragon's toolchain. The linker resolves addresses; it does not generate instructions. The
+linked USA cartridge equals the original byte for byte.

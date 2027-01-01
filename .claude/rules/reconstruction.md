@@ -16,16 +16,16 @@ largest routine to the smallest; partial progress is not completion of the game.
 - The ROM bootstrap at `0x1000` loads at `0x8004b400`. The LZSS payload at ROM `0x14a0` loads at
   `0x8004b8a0`; the LZHUF payload at ROM `0x2f480` loads at `0x8009b898`.
 - The original extended ROM file covers only the first decompressed payload. Do not infer later
-  code bytes from its file offsets. The complete captured image is `.wiswa-ci/reference/ram.bin`,
-  spanning `0x8004b400` through `0x801539b7`. Bytes after that range are loader padding.
-- Validate captures with the original ROM hash and the pinned decompressed-image SHA-256 in
-  `.wiswa-ci/reference.py`. Never change reference bytes or hashes to make reconstructed code pass.
+  code bytes from its file offsets. The complete code image from `unpack-rom`,
+  `xg1-us-image.bin`, spans `0x8004b400` through `0x801539b7`. Bytes after that range are
+  loader padding.
+- Never change reference bytes or hashes to make reconstructed code pass.
 
 ## Disassembly only
 
 - Never request, read, quote, or use Ghidra decompiler output. Do not use a decompiler to produce
   source and then polish its output. Recover C from instructions, data, and callers.
-- Read Ghidra disassembly or the splat/spimdisasm output under `.wiswa-ci/splat/asm/`.
+- Read Ghidra disassembly or local splat/spimdisasm output.
 - Treat existing names, prototypes, structures, and function boundaries as hypotheses until the
   instructions support them. Ghidra metadata is not independent proof of a source signature.
 - Establish arguments from register and stack reads. Check callers and return-value use before
@@ -37,17 +37,8 @@ largest routine to the smallest; partial progress is not completion of the game.
 
 ## Work order and Ghidra corrections
 
-- Use `.wiswa-ci/reference/functions.json` as the size-sorted work queue. Work in descending routine
-  size, resolving ties by address. Write a strong first draft and try to reach 90% assembly similarity.
-  At 90%, make a short attempt at 100% when the remaining differences look straightforward.
-  Otherwise, commit the partial draft and move to the next largest routine. Record the remaining
-  differences so the exact match can be finished later.
-- Keep partial C under `src/common/drafts/` or `src/n64/drafts/` and list it in
-  `.wiswa-ci/drafts.json`. SDK drafts belong under the corresponding `libultra/drafts/` directory.
-  Compile drafts with CMake
-  and measure them with `.wiswa-ci/draft-score.py`, using the pinned asm-differ defaults. Do not change
-  penalty weights or omit instructions to reach the threshold. Assembly similarity is not exact
-  byte equality, and drafts never count towards exact-match totals.
+- Work in descending routine size, resolving ties by address. Record the remaining differences
+  of an inexact routine so the exact match can be finished later.
 - Correct verified function names, signatures, structures, globals, and boundaries in the XG1
   Ghidra program as work proceeds. The user has authorised these corrections.
 - Use exact canonical names for identified standard-library and SDK functions in both C and
@@ -57,8 +48,8 @@ largest routine to the smallest; partial progress is not completion of the game.
   size, and unrelated annotations. Verify the resulting layout after every structural change.
 - Replace placeholder names such as `FUN_*` and `DAT_*` with descriptive names only after verifying
   their purpose. Update the source, headers, symbol mappings, and callers together.
-- Record the evidence for corrections in `.wiswa-ci/`, save the Ghidra program
-  after each verified batch, and refresh the inventory when names or boundaries change.
+- Record the evidence for corrections in untracked local notes, and save the Ghidra program after
+  each verified batch.
 - Never modify ROM or instruction bytes to compensate for a reconstruction mismatch.
 - Build test cartridges from the original USA ROM with the native unpacker, libdragon's MIPS
   linker, and cartridge packer. The generated extended ROM is a build artifact, not the input.
@@ -77,7 +68,7 @@ largest routine to the smallest; partial progress is not completion of the game.
   hardware headers in `src/n64/libultra`. Apply the same separation to drafts. Shared sources must
   compile without N64 headers; target-bound state layouts and rendering remain in `src/n64` until
   their portable interfaces are recovered. Do not create duplicate implementations for a future port.
-  Put imported host-tool dependencies under `.wiswa-ci/` or licensed dependencies in `3rdparty`.
+  Fetch host-tool dependencies at configuration time, or put licensed dependencies in `3rdparty`.
 - Prefer original compilation-unit boundaries when evidence identifies them. List sources
   explicitly in CMake. Do not introduce wrappers or helpers solely to manipulate code generation.
 - Put includes first. Declare shared functions, data, and types in associated headers. Do not
@@ -100,7 +91,7 @@ largest routine to the smallest; partial progress is not completion of the game.
 - Treat every unrecovered range as unfinished reconstruction. Before adding or retaining an
   `unknown` field, investigate constructors, all readers and writers, callers, array strides,
   initial data, and relevant hardware formats. Record unresolved evidence and the next concrete
-  investigation in `.wiswa-ci/`.
+  investigation in untracked local notes.
 - Distinguish stored data from compiler alignment padding. Use natural C alignment for proven
   padding instead of dedicated fields, and verify offsets and total size with the N64 compiler.
   An unwritten range is not proof of padding. Preserve explicit storage when a binary format or
@@ -122,17 +113,16 @@ largest routine to the smallest; partial progress is not completion of the game.
 
 ## Toolchain and byte matching
 
-- GCC 2.7.2 and binutils 2.6 are installed under `.wiswa-ci/toolchains/gcc-2.7.2/`. Treat compiler
-  variants and per-unit flags as provisional until byte comparisons support them.
+- The n64-us configuration downloads GCC 2.7.2, binutils 2.6, and the other original compilers
+  into `XG1_TOOLCHAINS`. Treat compiler variants and per-unit flags as provisional until byte
+  comparisons support them.
 - Use `cmake --preset n64-us` and `cmake --build --preset n64-us`. The historical compiler lacks
   modern dependency flags; this preset uses Unix Makefiles and CMake's dependency scanner.
 - Preserve per-unit assembler options. Current game units use `-Wa,-g`; the recovered audio
   accessors need `-Wa,-O2`. Verify generated delay slots rather than generalising from one unit.
-- Add exact C sources and reconstructed functions to `.wiswa-ci/matching.json`, and partial
-  sources to `.wiswa-ci/drafts.json`. Keep both manifests disjoint. Add independently
-  verified external data addresses to `.wiswa-ci/symbols.ld` when needed.
-- Run `.sbclaude-venv/bin/python .wiswa-ci/match.py`. It checks the actual CMake-built objects after
-  linking external references, compares every original function byte, and rejects boundary errors.
+- Add independently verified external data addresses to `rom/us/symbols.ld` when needed.
+- Build the `rom` target of the n64-us preset with `XG1_ROM` set. The cartridge must have the
+  SHA-1 of the original, and the link script asserts the address of every unit.
 - Do not mask relocations, omit differing instructions, patch compiled bytes, weaken checks, or
   alter expected data to report a match. Resolve relocations against verified symbol addresses.
 - A host build, a smoke test, a partial instruction comparison, or one matching function does not
@@ -141,14 +131,10 @@ largest routine to the smallest; partial progress is not completion of the game.
 
 ## Validation and commits
 
-- Use the repository's `.sbclaude-venv` for every Python command. Use `.wiswa-ci/` for research,
-  generated assembly, toolchains, caches, test output, and temporary files.
-- Run the affected matching command against the reference ROM after matching-tool changes and
-  inspect its output in `.wiswa-ci/`.
-- Run `yarn format` and `yarn qa` after repository edits. Run the relevant cross build and exact
-  byte comparisons after source, header, compiler-option, or symbol changes.
-- Preserve exact-byte acceptance. Store verification evidence, unresolved issues, and research
-  notes in `.wiswa-ci/`.
+- Use the repository's `.sbclaude-venv` for every Python command.
+- Run `yarn format` and `yarn qa` after repository edits. Build the matching cartridge after
+  source, header, compiler-option, tool, or symbol changes.
+- Preserve exact-byte acceptance.
 - Commit small verified batches frequently, with signing and sign-off. Let pre-commit run and fix
   failures before retrying. Do not bypass hooks or push without a user instruction.
 - Follow [the commit skill](../skills/ci/SKILL.md) for component-based commit messages.

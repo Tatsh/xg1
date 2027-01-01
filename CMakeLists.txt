@@ -10,7 +10,7 @@ if(CMAKE_CROSSCOMPILING)
 endif()
 
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  set(CMAKE_AR "${PROJECT_SOURCE_DIR}/.wiswa-ci/toolchains/binutils-2.9.5/ar")
+  set(CMAKE_AR "${XG1_TOOLCHAINS}/binutils-2.9.5/ar")
   # The original link packed routines without the code padding of these assemblers. CMake has no
   # compiler launcher for assembly, so the assembly rule runs the assembler through section-layout.
   set(CMAKE_ASM_COMPILE_OBJECT
@@ -38,8 +38,7 @@ if(XG1_ROM)
   endif()
   if(XG1_LIBDRAGON_BUILD)
     find_program(XG1_N64_LD NAMES mips64-libdragon-elf-ld mips64-elf-ld
-      PATHS "${N64_INST}/bin" "${PROJECT_SOURCE_DIR}/.wiswa-ci/toolchains/n64/opt/libdragon/bin"
-      REQUIRED)
+      PATHS "${N64_INST}/bin" REQUIRED)
   endif()
   set(XG1_EXTENDED_ROM "${XG1_UNPACKED_DIR}/extreme-g.extended.z64")
   add_custom_command(

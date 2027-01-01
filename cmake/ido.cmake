@@ -1,7 +1,6 @@
 if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
-  find_program(XG1_IDO_CC NAMES cc PATHS "${PROJECT_SOURCE_DIR}/.wiswa-ci/toolchains/ido-5.3"
-    NO_DEFAULT_PATH REQUIRED)
-  file(MAKE_DIRECTORY "${PROJECT_SOURCE_DIR}/.wiswa-ci/tmp")
+  find_program(XG1_IDO_CC NAMES cc PATHS "${XG1_TOOLCHAINS}/ido-5.3" NO_DEFAULT_PATH REQUIRED)
+  file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/tmp")
   set_property(GLOBAL PROPERTY XG1_IDO_OBJECT_MAP "{}")
 endif()
 
@@ -11,7 +10,7 @@ function(xg1_add_ido_sources target)
     return()
   endif()
   set(source_root "${PROJECT_SOURCE_DIR}/src")
-  set(ido_include "${PROJECT_SOURCE_DIR}/.wiswa-ci/toolchains/ido-5.3/include")
+  set(ido_include "${XG1_TOOLCHAINS}/ido-5.3/include")
   file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/ido")
   get_property(ido_object_map GLOBAL PROPERTY XG1_IDO_OBJECT_MAP)
   foreach(source IN LISTS ARGN)
@@ -38,7 +37,7 @@ function(xg1_add_ido_sources target)
     endif()
     add_custom_command(
       OUTPUT "${object}"
-      COMMAND "${CMAKE_COMMAND}" -E env "TMPDIR=${PROJECT_SOURCE_DIR}/.wiswa-ci/tmp"
+      COMMAND "${CMAKE_COMMAND}" -E env "TMPDIR=${CMAKE_BINARY_DIR}/tmp"
         "${XG1_IDO_CC}" -non_shared -G0 "${architecture}" "${optimization}" ${options}
         "-I${source_root}/n64/libultra/include"
         "-I${source_root}/common/libultra/include"
