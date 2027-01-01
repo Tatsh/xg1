@@ -2,9 +2,9 @@
 # xg1-us.ld, the data without a C definition comes from the code image unpacked from the original
 # cartridge, and pack-rom compresses the two code regions into their original slots. Without the
 # original cartridge, the image data, the header, the IPL3, and the assets are zero.
-# The image data uses .incbin, which the binutils 2.9.5 assembler of the game sources lacks. The
-# link uses the GNU binutils 2.45 of libdragon's toolchain, or builds that release when it is
-# absent.
+# The image data uses .incbin. The binutils 2.9.5 assembler of the game sources lacks the directive.
+# The link uses the GNU binutils 2.45 of libdragon's toolchain, or builds that release when the
+# toolchain is absent.
 find_program(XG1_MIPS_LD NAMES mips64-elf-ld PATHS "$ENV{N64_INST}/bin")
 find_program(XG1_MIPS_AS NAMES mips64-elf-as PATHS "$ENV{N64_INST}/bin")
 set(binutils_depends)

@@ -54,13 +54,13 @@ writes `xg1-us.z64`, equal to the original USA cartridge.
    `toolchains/`, and checks each SHA-256 digest. Set `XG1_TOOLCHAINS` to use another directory.
    It then builds the [host tools](tools/README.md).
 2. The old assemblers pad every section to its declared alignment, and the original objects had no
-   padding. `section-layout` removes it from each compiled object, so routines pack on four-byte
+   padding. `section-layout` removes it from each compiled object. Routines then pack on four-byte
    boundaries as in the original link.
 3. GNU binutils 2.45 links every object with `rom/us/xg1-us.ld` and `rom/us/symbols.ld`. The build
    uses the `mips64-elf-as` and `mips64-elf-ld` of libdragon's toolchain through `N64_INST` or
    `PATH`, or compiles the pinned GNU release. The script places each compiled section at its
    original address in three regions (`.boot`, `.main`, and `.overlay`) and asserts the address
-   before each section. `rom/us/image.s` supplies the data that has no C definition yet from the
+   before each section. `rom/us/image.s` supplies the data without a C definition yet from the
    code image that `unpack-rom` extracts from the original cartridge. `symbols.ld` gives the
    addresses of the data and memory that no source defines yet.
 4. `pack-rom` stores `.boot` at cartridge offset `0x1000`, where the IPL3 loads it. `.main`
@@ -94,13 +94,13 @@ at startup.
    `libdragon/data/us/symbols.ld`. The program starts after the two frame buffers in low RDRAM,
    and the work heap starts after the BSS. The boot routine `libdragon/bootdirect.c` replaces the
    original decompressor, and `libdragon/gccruntime.c` provides the helpers that GCC calls.
-2. `libdragon/data/us/` describes the game's initialised data that has no C definition yet. Each
+2. `libdragon/data/us/` describes the game's initialised data without a C definition yet. Each
    file includes its bytes from the code image that the unpacker extracts from the original
    cartridge, and replaces every pointer with a symbol.
 3. `build-rom` takes the header, IPL3, and assets from the original cartridge. It writes the
    complete program after the original 8 MiB, and the start of the program at cartridge offset
    `0x1000` for the IPL3 to load the boot code. The boot routine copies the complete program into
-   place with one PI transfer. The game loads its second code region with its own LZHUF loader.
+   place with one PI transfer. The LZHUF loader of the game loads its second code region.
    The packer compresses that part of the program after it and sets the program's pointer to the
    stream, then writes the CIC-6102 checksum.
 

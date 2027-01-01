@@ -133,9 +133,9 @@ supports the assembler selection but does not establish the original vendor rele
 
 The vehicle selection model preview matches all 8,736 bytes at `0x800e3b48` with build `0001`,
 ASN64 2.72, and `-ffast-math`. Each scan plane is drawn through a `static inline` helper.
-Integration substitutes its constant and frame-address arguments at every use, which reproduces
-the unmerged zero rotation arguments and repeated scratch-matrix addresses. Code outside the
-helper retains symbol addresses and the guPosition zero in registers, as the original does. The
+Integration substitutes its constant and frame-address arguments at every use. The substitution
+reproduces the unmerged zero rotation arguments and repeated scratch-matrix addresses. Code outside
+the helper retains symbol addresses and the guPosition zero in registers, as the original does. The
 matrix pointers are initialised in their declarations, and two locals are reused for unrelated
 values. Those choices reproduce the original stack slots and register allocation.
 `UpdateRacerScreenFlashDecay` places its `0.01` double four bytes after `1.0f` at `0x8009ea60`.
@@ -168,7 +168,7 @@ The renderer now matches all 32,436 bytes with build `0001`, ASN64, and `-ffast-
 [weapon controller unit](../src/n64/weapon/weaponupdate.c). The unit compiles the creation,
 update, and render routines together. The render routine's constants follow the update routine's
 constants, and only that order places its jump table on the original eight-byte boundary.
-Floating-point constants are literals, which the assembler emits in text order without merging
+Floating-point constants are literals. The assembler emits them in text order without merging
 duplicates. Controller fields and state identifiers remain unfinished.
 
 The [physics and control unit](../src/n64/race/racerphysics.c) matches all 15,888 bytes of

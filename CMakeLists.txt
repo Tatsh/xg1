@@ -20,7 +20,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set(CMAKE_ASM_COMPILE_OBJECT
       "${XG1_TOOL_SECTION_LAYOUT} --trim -- <CMAKE_ASM_COMPILER> <DEFINES> <INCLUDES> <FLAGS> -o <OBJECT> <SOURCE>")
   set(CMAKE_C_COMPILER_LAUNCHER "${XG1_TOOL_SECTION_LAYOUT};--trim;--")
-  # GCC 2.7.2 lacks -MT and -MF. Its preprocessor writes the dependencies of -MD to a named file.
+  # GCC 2.7.2 lacks -MT and -MF. Its preprocessor writes the dependencies of -MD to the file that
+  # follows the option.
   set(CMAKE_DEPFILE_FLAGS_C "-Wp,-MD,<DEP_FILE>")
 endif()
 

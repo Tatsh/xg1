@@ -32,7 +32,7 @@ The Nintendo 64 game code is grouped by subsystem:
 | `transition` | Screen transitions and wipes                                         |
 | `weapon`     | Weapons, mounts, and projectiles                                     |
 
-Each directory with C sources lists its files in its own `CMakeLists.txt` and builds a static
+Each directory with C sources lists its files in `CMakeLists.txt` and builds a static
 library. Parent directories add their children. The `xg1` target builds all directory archives.
 In the cartridge build, IDO sources compile into external objects archived with their directory's
 GCC objects. SN64 sources use a separate object target with their compiler launcher before

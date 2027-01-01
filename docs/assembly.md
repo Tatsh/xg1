@@ -4,7 +4,7 @@ The N64 build has 27 checked-in assembly files. Twenty-four define 37 CPU routin
 with the two exception-vector templates, and three define 38 RSP microcode objects. The `rom`
 target links every one at its USA address. This audit covers source under `src/`.
 
-The SDK units are IDO 5.3 C or hand-written assembly. IDO has no inline assembly, and it cannot
+The SDK units are IDO 5.3 C or hand-written assembly. IDO does not support inline assembly, and it cannot
 emit coprocessor transfers, cache operations, TLB instructions, or `eret` from C. Game and monitor
 routines were compiled as idiomatic C89 with GCC 2.7.2 and SN builds `0001` and `0006`, using an
 `__asm__` operand only for an instruction without a C expression. A routine remains assembly when
@@ -51,8 +51,8 @@ no such source reproduces its bytes.
 
 `src/n64/monitor/monitorstatus.c` defines the monitor Status accessors `__osGetSR_800762DC` and
 `__osSetSR_800762E8` with one `__asm__` operand each. The monitor C units around them build with
-SN, and ASN64 inserts no coprocessor hazard `nop`. The monitor `__osSetSR_800762E8` has no hazard
-`nop` and differs from the SDK `__osSetSR`. The source builds only for N64 targets.
+SN, and ASN64 does not insert a coprocessor hazard `nop`. The monitor `__osSetSR_800762E8` lacks
+the hazard `nop` and differs from the SDK `__osSetSR`. The source builds only for N64 targets.
 
 `src/n64/runtime/breakpoint.h` defines `N64_DEBUG_BREAK` and `N64_MONITOR_STATUS_BREAK` as inline `break`
 instructions. Host builds raise a trap signal.

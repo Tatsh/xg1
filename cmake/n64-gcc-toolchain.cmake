@@ -1,7 +1,7 @@
 set(CMAKE_SYSTEM_NAME Generic)
 set(CMAKE_SYSTEM_PROCESSOR mips)
 
-# A test compile has its own binary directory and receives the directory of the main build.
+# A test compile runs in a separate binary directory and receives the directory of the main build.
 if(NOT XG1_TOOLCHAINS)
   set(XG1_TOOLCHAINS "${CMAKE_BINARY_DIR}/toolchains"
       CACHE PATH "Directory of the pinned original compilers, downloaded when incomplete.")

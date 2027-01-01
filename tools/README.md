@@ -3,9 +3,10 @@
 The cartridge build configures and builds this project with the host compiler before it compiles
 any game object, and writes the tools to `tools/` under the build directory. The tools need a C++23
 compiler, CMake 3.28, and zlib. fmt, spdlog, argparse, and nlohmann-json come from vcpkg when
-`VCPKG_ROOT` names a checkout, otherwise from the system when installed, and otherwise from pinned,
-SHA-256-verified releases. Set `USE_SYSTEM_<NAME>` (`FMT`, `SPDLOG`, `ARGPARSE`, or
-`NLOHMANN_JSON`) through `XG1_TOOLS_CMAKE_ARGS` to require the system package and download nothing:
+`VCPKG_ROOT` points to a checkout, otherwise from the system when installed, and otherwise from
+pinned, SHA-256-verified releases. Set `USE_SYSTEM_<NAME>` (`FMT`, `SPDLOG`, `ARGPARSE`, or
+`NLOHMANN_JSON`) through `XG1_TOOLS_CMAKE_ARGS` to require the system package and skip the
+download:
 
 ```shell
 cmake -G Ninja .. -DXG1_TOOLS_CMAKE_ARGS='-DUSE_SYSTEM_FMT=ON;-DUSE_SYSTEM_SPDLOG=ON'
