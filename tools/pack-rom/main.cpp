@@ -2,13 +2,14 @@
 // did. The boot code is stored as is at 0x1000, where the IPL3 loads it. .main follows as an LZSS
 // stream, which the boot routine expands in place before it starts the game. .overlay follows as
 // the LZHUF stream that the game expands itself. The original cartridge supplies the header, the
-// IPL3, and the assets.
+// IPL3, and the assets. Without it, they are zero.
 #include <algorithm>
 #include <array>
 #include <cstdlib>
 #include <exception>
 #include <format>
 #include <iostream>
+#include <optional>
 #include <ranges>
 #include <span>
 #include <string>
@@ -63,7 +64,8 @@ std::unexpected<Common::Error> invalid(std::string message) {
     return std::unexpected(Common::Error{Common::ErrorCode::InvalidInput, std::move(message)});
 }
 
-std::expected<Bytes, Common::Error> pack(const Bytes &original, const Program &program) {
+std::expected<Bytes, Common::Error> pack(const std::optional<Bytes> &original,
+                                         const Program &program) {
     const auto boot = program.section(".boot");
     const auto main = program.section(".main");
     const auto overlay = program.section(".overlay");
@@ -93,7 +95,11 @@ std::expected<Bytes, Common::Error> pack(const Bytes &original, const Program &p
                                    boot->size(),
                                    kLzssHeaderOffset - Common::kBootRomOffset));
     }
-    const Bytes bootBytes(boot->begin(), boot->end());
+    Bytes bootBytes(boot->begin(), boot->end());
+    // The word is image data that only the original cartridge supplies.
+    if (!original) {
+        Xg1::writeWord(bootBytes, *pointer - *bootAddress, kLzssHeaderOffset + *copyBytes);
+    }
     const std::size_t overlayOffset = Common::readBigEndian32(bootBytes, *pointer - *bootAddress);
     if (overlayOffset - kLzssHeaderOffset != *copyBytes) {
         return invalid(std::format("The boot routine copies {:#x} bytes, but the LZSS slot is "
@@ -101,7 +107,8 @@ std::expected<Bytes, Common::Error> pack(const Bytes &original, const Program &p
                                    *copyBytes,
                                    overlayOffset - kLzssHeaderOffset));
     }
-    const std::size_t assetsOffset = Common::originalAssetsOffset(original);
+    const std::size_t assetsOffset =
+        original ? Common::originalAssetsOffset(*original) : Common::kOriginalCartridgeSize;
 
     const Bytes mainBytes(main->begin(), main->end());
     const Bytes lzss = Xg1::compressLzss(mainBytes);
@@ -126,7 +133,7 @@ std::expected<Bytes, Common::Error> pack(const Bytes &original, const Program &p
             "The LZHUF stream ends at {:#x}, after the assets at {:#x}.", lzhufEnd, assetsOffset));
     }
 
-    Bytes rom = original;
+    Bytes rom = original ? *original : Bytes(Common::kOriginalCartridgeSize);
     std::fill(rom.begin() + Common::kBootRomOffset,
               rom.begin() + static_cast<std::ptrdiff_t>(assetsOffset),
               0);
@@ -154,7 +161,9 @@ int main(int argc, char *argv[]) {
     argparse::ArgumentParser parser("pack-rom", "", argparse::default_arguments::help);
     parser.add_description("Pack a program linked at its retail addresses into an 8 MiB cartridge "
                            "with the compressed code streams of the original.");
-    parser.add_argument("original_rom").help("Original USA cartridge, in .z64 order.");
+    parser.add_argument("--original")
+        .help("Original USA cartridge, in .z64 order. Without it, the header, the IPL3, and the "
+              "assets are zero.");
     parser.add_argument("program").help("Program linked with rom/us/xg1-us.ld.");
     parser.add_argument("output_rom").help("Cartridge to write.");
     parser.add_argument("--debug").help("Enable debug logging.").flag();
@@ -165,14 +174,18 @@ int main(int argc, char *argv[]) {
         return kUsageErrorStatus;
     }
     Common::setupLogging(parser.get<bool>("--debug"));
-    auto original = Common::readFile(parser.get<std::string>("original_rom"));
-    if (!original) {
-        spdlog::error("{}", original.error().message);
-        return EXIT_FAILURE;
-    }
-    if (const auto checked = Common::checkOriginalCartridge(*original); !checked) {
-        spdlog::error("{}", checked.error().message);
-        return EXIT_FAILURE;
+    std::optional<Bytes> original;
+    if (const auto path = parser.present("--original")) {
+        auto read = Common::readFile(*path);
+        if (!read) {
+            spdlog::error("{}", read.error().message);
+            return EXIT_FAILURE;
+        }
+        if (const auto checked = Common::checkOriginalCartridge(*read); !checked) {
+            spdlog::error("{}", checked.error().message);
+            return EXIT_FAILURE;
+        }
+        original = std::move(*read);
     }
     auto elfBytes = Common::readFile(parser.get<std::string>("program"));
     if (!elfBytes) {
@@ -184,7 +197,7 @@ int main(int argc, char *argv[]) {
         spdlog::error("{}", elf.error().message);
         return EXIT_FAILURE;
     }
-    const auto rom = pack(*original, Program{std::move(*elf)});
+    const auto rom = pack(original, Program{std::move(*elf)});
     if (!rom) {
         spdlog::error("Packing failed. {}", rom.error().message);
         return EXIT_FAILURE;

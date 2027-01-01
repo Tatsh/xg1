@@ -158,6 +158,13 @@ cmake --build --preset n64-us --target rom
 
 The result, `build/n64-us/xg1-us.z64`, equals the original USA cartridge.
 
+Without `XG1_ROM`, the `rom` target writes `build/n64-us/xg1-us-zeroed.z64`. The data that no
+source defines yet, the header, the IPL3, and the assets are zero, and `pack-rom` writes the
+cartridge offset of the LZHUF stream into the boot code. The cartridge does not run. CI builds it
+to check that every unit compiles and links at its original address. The link uses the GNU
+binutils 2.45 assembler and linker of libdragon's toolchain when `N64_INST` is set and
+`.wiswa-ci/toolchains/bin` lacks them.
+
 To build a runnable USA test cartridge, provide the original 8 MiB ROM and the libdragon
 cross-toolchain location:
 
