@@ -11,14 +11,9 @@ jobs:
           persist-credentials: false
       - name: 'Check formatting (clang-format)'
         run: |
-          version=$(yq '.repos[] | select(.repo == "https://github.com/pre-commit/mirrors-clang-format") | .rev' .pre-commit-config.yaml)
-          if [[ -z "$version" || "$version" == 'null' ]]; then
-            echo '::error::No mirrors-clang-format hook in .pre-commit-config.yaml.'
-            exit 1
-          fi
-          pipx run --spec "clang-format==${version#v}" clang-format --version
+          pipx run --spec 'clang-format==23.1.8' clang-format --version
           # shellcheck disable=SC2035,SC2046 # The file arguments are globs and command substitutions.
-          pipx run --spec "clang-format==${version#v}" clang-format --dry-run --Werror $(git ls-files 'src/common/*.c' 'src/common/*.h' 'src/common/libultra/gu/*.c' 'src/common/libultra/include/*.h' 'src/common/libultra/libc/*.c' 'src/n64/*.c' 'src/n64/*.h' 'src/n64/libultra/audio/*.c' 'src/n64/libultra/audio/*.h' 'src/n64/libultra/gu/*.c' 'src/n64/libultra/include/*.h' 'src/n64/libultra/io/*.c' 'src/n64/libultra/io/*.h' 'src/n64/libultra/libc/*.c' 'src/n64/libultra/os/*.c' 'src/n64/libultra/vi/*.c' 'tools/*.cpp' 'tools/*.h')
+          pipx run --spec 'clang-format==23.1.8' clang-format --dry-run --Werror $(git ls-files 'src/common/*.c' 'src/common/*.h' 'src/common/libultra/gu/*.c' 'src/common/libultra/include/*.h' 'src/common/libultra/libc/*.c' 'src/n64/*.c' 'src/n64/*.h' 'src/n64/libultra/audio/*.c' 'src/n64/libultra/audio/*.h' 'src/n64/libultra/gu/*.c' 'src/n64/libultra/include/*.h' 'src/n64/libultra/io/*.c' 'src/n64/libultra/io/*.h' 'src/n64/libultra/libc/*.c' 'src/n64/libultra/os/*.c' 'src/n64/libultra/vi/*.c' 'tools/*.cpp' 'tools/*.h')
         shell: 'bash'
 name: 'clang-format'
 'on':
