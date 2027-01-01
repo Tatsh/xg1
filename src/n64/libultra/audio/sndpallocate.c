@@ -6,7 +6,7 @@ s16 alSndpAllocate(ALSndPlayer *player, ALSound *sound) {
     s16 index;
     ALSoundState *states = player->states;
 
-    for (index = 0; index < player->soundCount; index++) {
+    for (index = 0; (s32)index < player->soundCount; index++) {
         if (!states[index].sound) {
             states[index].sound = sound;
             states[index].priority = AL_DEFAULT_PRIORITY;

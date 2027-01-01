@@ -28,7 +28,7 @@ void RenderAnimatedSpriteParticles(RaceViewportCameraCandidate *camera,
     delta[1] = camera->view.eyePosition[1] - object->position[1];
     delta[2] = camera->view.eyePosition[2] - object->position[2];
     distanceSquared = delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2];
-    farSquared = farDistance * farDistance;
+    farSquared = (f64)(farDistance * farDistance);
     if (distanceSquared < farSquared * ANIMATED_PARTICLE_VISIBILITY_RANGE_SQUARED &&
         DotProduct3(delta, forward) < 0.0) {
         if (distanceSquared < farSquared * ANIMATED_PARTICLE_DRAW_RANGE_SQUARED) {

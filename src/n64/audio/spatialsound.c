@@ -70,7 +70,7 @@ s32 CalculateSpatialSoundParameters(f32 x,
             *volumeFixed16 = 0;
             return 0;
         }
-        *volumeFixed16 *= g_dSpatialSoundUnity - distance * g_flSpatialSoundDistanceScale;
+        *volumeFixed16 *= g_dSpatialSoundUnity - (f64)(distance * g_flSpatialSoundDistanceScale);
         relativeVelocity[0] = listener->velocity.values[0] - velocityX;
         relativeVelocity[1] = listener->velocity.values[1] - velocityY;
         relativeVelocity[2] = listener->velocity.values[2] - velocityZ;

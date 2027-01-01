@@ -356,7 +356,7 @@ void UpdateRacerWeaponProjectile(RacerWeaponProjectileCandidate *effect, void *p
         object->trailPositions[index].values[0] +=
             side.values[0] * cosine * PROJECTILE_TRAIL_JITTER;
         object->trailPositions[index].values[1] +=
-            (side.values[1] * cosine + (f64)sine) * PROJECTILE_TRAIL_JITTER;
+            ((f64)(side.values[1] * cosine) + (f64)sine) * PROJECTILE_TRAIL_JITTER;
         object->trailPositions[index].values[2] +=
             side.values[2] * cosine * PROJECTILE_TRAIL_JITTER;
         object->trailAngle += object->trailAngleStep;

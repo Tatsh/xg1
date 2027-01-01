@@ -24,8 +24,8 @@ s32 ApplySceneAnimationModelTransform(SceneAnimationSlot *slot) {
         upX = -slot->up[0];
         upY = -slot->up[2];
         upZ = -slot->up[1];
-        if (x * x + y * y + z * z >
-            g_flSceneAnimationMaximumModelDistance * g_flSceneAnimationMaximumModelDistance) {
+        if (x * x + y * y + z * z > (f64)(g_flSceneAnimationMaximumModelDistance *
+                                          g_flSceneAnimationMaximumModelDistance)) {
             return 0;
         }
     } else {

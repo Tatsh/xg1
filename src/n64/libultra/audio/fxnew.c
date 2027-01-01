@@ -42,7 +42,7 @@ void alFxNew(ALFx *effect, ALSynConfig *configuration, ALHeap *heap) {
     effect->delay = alHeapDBAlloc(0, 0, heap, effect->sectionCount, sizeof(ALDelay));
     effect->base = alHeapDBAlloc(0, 0, heap, effect->length, sizeof(s16));
     effect->input = effect->base;
-    for (sample = 0; sample < effect->length; sample++) {
+    for (sample = 0; (u32)sample < effect->length; sample++) {
         effect->base[sample] = 0;
     }
     for (section = 0; section < effect->sectionCount; section++) {

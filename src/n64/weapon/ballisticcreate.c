@@ -99,12 +99,12 @@ void CreateBallisticRacerProjectile(WeaponUpdateRacerCandidate *racer,
         object->position.values[2] = z + origin[2];
         launchY = direction.values[1] * BALLISTIC_LAUNCH_SPEED;
         object->velocity.values[0] =
-            launchX + racer->weaponAimDirection[0] * object->inheritedSpeed;
+            launchX + (f64)(racer->weaponAimDirection[0] * object->inheritedSpeed);
         launchZ = direction.values[2] * BALLISTIC_LAUNCH_SPEED;
         object->velocity.values[1] =
-            launchY + racer->weaponAimDirection[1] * object->inheritedSpeed;
+            launchY + (f64)(racer->weaponAimDirection[1] * object->inheritedSpeed);
         object->velocity.values[2] =
-            launchZ + racer->weaponAimDirection[2] * object->inheritedSpeed;
+            launchZ + (f64)(racer->weaponAimDirection[2] * object->inheritedSpeed);
     }
     object->lifetime = BALLISTIC_INITIAL_LIFETIME;
     object->collisionDelay = BALLISTIC_INITIAL_COLLISION_DELAY;
