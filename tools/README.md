@@ -23,23 +23,21 @@ cmake -G Ninja .. -DXG1_TOOLS_CMAKE_ARGS='-DUSE_SYSTEM_FMT=ON;-DUSE_SYSTEM_SPDLO
 ## Cartridge split
 
 Pass the original big-endian USA ROM, SHA-1 `eb9b273431970a6124319a8fd125f0b2cacd8966`, and an
-output directory to [n64split](https://github.com/queueRAM/sm64tools). The first run builds the
-pinned tool from SHA-256-verified archives into `tools/` under the output directory. Install a C
-compiler, CMake, Make, curl, GNU tar, GNU coreutils, and zlib development headers before running
-the script.
+output directory to the script. The first run installs [splat64](https://github.com/ethteck/splat)
+0.50.1 into `venv/` under the output directory. The script requires Python 3 with `venv`.
 
 ```shell
-sh tools/n64split/split.sh '../Extreme-G (U) [!].z64' build/usa-split
+sh tools/splat/split.sh '../Extreme-G (U) [!].z64' build/usa-split
 ```
 
 The script checks the ROM SHA-1 before splitting. Read the bootstrap in
-`build/usa-split/xg1-us.s`. The data after the return delay slot at `0x1240` remains binary. Use
+`build/usa-split/asm/1000.s`. The data after the return delay slot at `0x1240` remains binary. Use
 the unpacked code image for compressed segments.
 
 To reassemble and compare all bytes, pass a GNU MIPS binutils prefix as the third argument:
 
 ```shell
-sh tools/n64split/split.sh '../Extreme-G (U) [!].z64' build/usa-split mips64-elf-
+sh tools/splat/split.sh '../Extreme-G (U) [!].z64' build/usa-split mips64-elf-
 ```
 
 The comparison checks the split and the bootstrap disassembly. The compressed payloads come from

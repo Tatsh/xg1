@@ -89,6 +89,7 @@ beziersample
 beziertangent
 bgez
 bgtz
+bigmips
 billboardhook
 blader
 blez
@@ -124,7 +125,6 @@ ccmux
 centered
 centeredviewportmessage
 centiseconds
-cflags
 chaseformation
 chaseformationdetach
 chaseformationinit
@@ -193,7 +193,6 @@ cspsetchlpriority
 cspsetseq
 cspsetvol
 cspstop
-cstool
 ctype
 culldl
 cutoff
@@ -203,9 +202,7 @@ dashcam
 datacrc
 datasyms
 dbibi
-dbuild
 dcache
-dcapstone
 dcmake
 debuginfod
 decalrgba
@@ -239,7 +236,6 @@ driversavewrite
 dsdx
 dtdy
 dvcpkg
-ebmip
 ecoff
 edmaread
 edmawrite
@@ -326,6 +322,7 @@ frontendstartupmessage
 frontendstartupupdate
 ftofrac
 fullracehud
+funcs
 functionsizes
 fwrapv
 fxamt
@@ -417,7 +414,6 @@ lcopy
 lcounter
 ldblk
 ldcache
-ldflags
 ldiv
 ldtob
 lenqueue
@@ -452,7 +448,6 @@ libdragon's
 libera
 libsonnet
 libultra
-libyaml
 licache
 lindex
 litob
@@ -1140,6 +1135,7 @@ strequal
 stringcompare
 stringutil
 styledtext
+subalign
 subu
 sumcalc
 sustrel
@@ -1316,7 +1312,6 @@ weaponsoundcallback
 weapontrackedsound
 weaponupdate
 werror
-wextra
 wibo
 widedecimal
 wideformat

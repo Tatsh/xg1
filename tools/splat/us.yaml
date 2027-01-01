@@ -1,0 +1,28 @@
+name: 'Extreme-G (USA)'
+options:
+  basename: 'xg1-us'
+  compiler: 'GCC'
+  emit_subalign: false
+  find_file_boundaries: false
+  ld_align_section_vram_end: false
+  ld_align_segment_vram_end: false
+  platform: 'n64'
+segments:
+  - name: 'header'
+    start: 0x0
+    type: 'header'
+  - name: 'ipl3'
+    start: 0x40
+    type: 'bin'
+  - name: 'bootstrap'
+    start: 0x1000
+    subsegments:
+      - [0x1000, 'asm']
+      - [0x1244, 'bin', 'boot_data']
+    type: 'code'
+    vram: 0x8004B400
+  - name: 'payloads'
+    start: 0x14A0
+    type: 'bin'
+  - [0x800000]
+sha1: 'eb9b273431970a6124319a8fd125f0b2cacd8966'

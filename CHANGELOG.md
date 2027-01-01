@@ -4,7 +4,7 @@
 
 ### Added
 
-- Verified USA ROM layout and pinned n64split installer with an optional byte comparison.
+- Verified USA ROM layout and pinned splat64 split with an optional byte comparison.
 - `rom` target for the `n64-us` preset that assembles a cartridge at retail addresses from the
   compiled routines and reports how many code bytes match retail.
 - Zeroed USA cartridge from the `rom` target when `XG1_ROM` is unset, with the data that no source
@@ -96,7 +96,6 @@
 - Complete physics/control first draft with separate assembly-similarity reporting.
 - Generated USA matching reports with routine tables, source links, and address-block totals.
 - Extreme-G 1 reconstruction layout, coding rules, formatting, spelling, and lint tools.
-- Checksum-verified local n64split installation and USA ROM configuration.
 - Pinned IDO 5.3 installation and CMake support for matching SDK units alongside GCC game code.
 - Checksum-verified local MIPS linker build as part of toolchain installation.
 - Pinned SGI variadic headers in the IDO installer for matching formatted-output wrappers.
