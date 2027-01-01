@@ -105,7 +105,7 @@ GCC 2.7.2 SN32.3.7 build `0001` and Cygnus 2.7.2-970404 SN32.3.7 build `0006`.
 Build `0006` accepts `-mcpu=vr4300`; stock GCC 2.7.2 and SN build `0001` reject the option.
 The vendor distribution used for XG1 remains unconfirmed.
 
-The n64-us configuration downloads both builds, their ASN64 assemblers, Wibo 1.2.0, and a PsyQ
+The cartridge configuration downloads both builds, their ASN64 assemblers, Wibo 1.2.0, and a PsyQ
 object-to-ELF converter with the SHA-256 digests pinned in `cmake/toolchains.cmake`. Wibo runs the
 original Windows executables on Linux. The converter preserves relocations for normal linking;
 ASN64 produces PsyQ objects rather than ELF.
@@ -190,14 +190,9 @@ remain unfinished.
 - `stdarg.h`, `stddef.h`, and `sgidefs.h` come from the
   [archived SGI headers](https://github.com/calmsacibis995/irix-655-src/tree/5b07f88e77bf9d0a567f96ec473e61e59f75157d/f/root/usr/include)
   and are installed under the compiler's `include` directory. Host builds use host system headers.
-- `cmake/toolchains.cmake` pins every download with a SHA-256 digest. The first n64-us
-  configuration on Linux x86_64 unpacks them into `XG1_TOOLCHAINS`, by default
-  `build/n64-us/toolchains/`.
-
-```shell
-cmake --preset n64-us
-cmake --build --preset n64-us
-```
+- `cmake/toolchains.cmake` pins every download with a SHA-256 digest. The first cartridge
+  configuration on Linux x86_64 unpacks them into `XG1_TOOLCHAINS`, by default `toolchains/`
+  under the build directory.
 
 The current compiler flags are:
 
@@ -222,8 +217,9 @@ library fallback. The original routine is only `jr ra` with `sqrt.s f0,f12` in i
 The intrinsic and these unit options reproduce all eight bytes. This match does not identify
 the original compiler or establish whether the original SDK routine was written in assembly.
 
-The `n64-us` preset uses Unix Makefiles and CMake's header dependency scanner. Ninja's compiler
-dependency command failed because GCC 2.7.2 does not support `-MT` or `-MF`.
+GCC 2.7.2 does not support `-MT` or `-MF`. The build passes `-Wp,-MD,<file>` instead, and the
+preprocessor writes the header dependencies that Ninja reads. The option does not change the
+compiled code.
 
 The IDO copy unit uses `-O2 -Wo,-loopunroll,0`. Default `-O2` unrolls the byte loop beyond
 the original forty-four-byte boundary. `XG1_IDO_OPTIONS` supplies per-source IDO flags through

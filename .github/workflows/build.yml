@@ -17,26 +17,14 @@ jobs:
       - uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         with:
           persist-credentials: false
-      # Libdragon provides the assembler and linker of the cartridge link. The package is pinned by
-      # digest.
-      - name: 'Install the host tools and binutils'
+      - name: 'Install the host tools'
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake zlib1g-dev
-          curl -fSL --retry 5 --retry-all-errors --retry-delay 5 \
-            -o gcc-toolchain-mips64-x86_64.deb \
-            https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-x86_64.deb
-          echo 'fac8e6572493a66468b7d45df41b042f90b1a630ec96aa218bd5fb1f320a0a4d  gcc-toolchain-mips64-x86_64.deb' \
-            | sha256sum -c
-          sudo apt-get install -y ./gcc-toolchain-mips64-x86_64.deb
-      # The configuration downloads the pinned original compilers into the build directory. Without
-      # the original cartridge, the data that no source defines yet, the header, the IPL3, and the
-      # assets are zero.
+          sudo apt-get install -y cmake ninja-build zlib1g-dev
+      # The configuration downloads the original compilers, and the build compiles the binutils of
+      # the cartridge link. Without the original cartridge, the data that no source defines yet, the
+      # header, the IPL3, and the assets are zero.
       - name: 'Configure'
-        run: 'cmake --preset n64-us'
-        env:
-          N64_INST: '/opt/libdragon'
+        run: 'cmake -G Ninja -B build'
       - name: 'Build the zeroed cartridge'
-        run: 'cmake --build --preset n64-us --target rom --parallel 4 -- -k'
-        env:
-          N64_INST: '/opt/libdragon'
+        run: 'cmake --build build'

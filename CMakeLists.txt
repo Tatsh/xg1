@@ -1,4 +1,8 @@
 cmake_minimum_required(VERSION 3.25)
+option(XG1_HOST_BUILD "Compile the sources with the host compiler instead of the cartridge" OFF)
+if(NOT CMAKE_TOOLCHAIN_FILE AND NOT XG1_HOST_BUILD)
+  set(CMAKE_TOOLCHAIN_FILE "${CMAKE_CURRENT_SOURCE_DIR}/cmake/n64-gcc-toolchain.cmake")
+endif()
 project(xg1 VERSION 0.0.0 LANGUAGES C ASM)
 
 if(XG1_LIBDRAGON_BUILD)
@@ -16,6 +20,8 @@ if(CMAKE_CROSSCOMPILING AND NOT XG1_LIBDRAGON_BUILD)
   set(CMAKE_ASM_COMPILE_OBJECT
       "${XG1_TOOL_SECTION_LAYOUT} --trim -- <CMAKE_ASM_COMPILER> <DEFINES> <INCLUDES> <FLAGS> -o <OBJECT> <SOURCE>")
   set(CMAKE_C_COMPILER_LAUNCHER "${XG1_TOOL_SECTION_LAYOUT};--trim;--")
+  # GCC 2.7.2 lacks -MT and -MF. Its preprocessor writes the dependencies of -MD to a named file.
+  set(CMAKE_DEPFILE_FLAGS_C "-Wp,-MD,<DEP_FILE>")
 endif()
 
 set(CMAKE_C_STANDARD 90)

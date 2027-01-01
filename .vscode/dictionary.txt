@@ -207,6 +207,7 @@ dbuild
 dcache
 dcapstone
 dcmake
+debuginfod
 decalrgba
 decayingsound
 declear
@@ -214,6 +215,7 @@ decompals
 decorationscroll
 defaultsettings
 defsym
+depfile
 dequeuethread
 destroythread
 devmgr
@@ -349,6 +351,7 @@ gamesavestate
 gamesavewrite
 gamescheduler
 gccruntime
+gdbserver
 getcount
 getsr
 getthreadpri
@@ -357,6 +360,8 @@ gfxtask
 ginclude
 globl
 gpack
+gprof
+gprofng
 graphicsmemory
 graphicstaskframe
 graphicstasksubmit
@@ -510,6 +515,7 @@ mainbusnew
 mainbusparam
 mainbuspull
 mainthread
+makeinfo
 maptlbrdb
 maskt
 math

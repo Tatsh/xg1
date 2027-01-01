@@ -51,18 +51,21 @@
     configurePresets: [
       {
         binaryDir: '${sourceDir}/build/${presetName}',
-        cacheVariables: { CMAKE_EXPORT_COMPILE_COMMANDS: 'ON' },
+        cacheVariables: { CMAKE_EXPORT_COMPILE_COMMANDS: 'ON', XG1_HOST_BUILD: 'ON' },
         generator: 'Ninja',
         name: 'default',
       },
       {
-        cacheVariables: { CMAKE_TOOLCHAIN_FILE: '${sourceDir}/cmake/n64-gcc-toolchain.cmake' },
-        generator: 'Unix Makefiles',
+        cacheVariables: { XG1_HOST_BUILD: 'OFF' },
+        generator: 'Ninja',
         inherits: 'default',
         name: 'n64-us',
       },
       {
-        cacheVariables: { CMAKE_TOOLCHAIN_FILE: '${sourceDir}/cmake/n64-libdragon-toolchain.cmake' },
+        cacheVariables: {
+          CMAKE_TOOLCHAIN_FILE: '${sourceDir}/cmake/n64-libdragon-toolchain.cmake',
+          XG1_HOST_BUILD: 'OFF',
+        },
         generator: 'Ninja',
         inherits: 'default',
         name: 'n64-us-libdragon',

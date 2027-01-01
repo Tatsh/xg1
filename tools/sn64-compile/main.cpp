@@ -77,7 +77,8 @@ std::expected<void, Common::Error> compile(const fs::path &root,
         const bool option = item.starts_with("-m") || item.starts_with("-f") ||
                             item.starts_with("-O") || item.starts_with("-G") ||
                             item.starts_with("-W");
-        if (option && !item.starts_with("-Wa,")) {
+        // The preprocessing step above already handled the preprocessor options.
+        if (option && !item.starts_with("-Wa,") && !item.starts_with("-Wp,")) {
             compiler.push_back(item);
             mipsAssembler = mipsAssembler || item == "-mmips-as";
         }

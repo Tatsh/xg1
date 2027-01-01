@@ -67,7 +67,7 @@ largest routine to the smallest; partial progress is not completion of the game.
   Place portable SDK code and headers in `src/common/libultra`, and N64 SDK implementations and
   hardware headers in `src/n64/libultra`. Apply the same separation to drafts. Shared sources must
   compile without N64 headers; target-bound state layouts and rendering remain in `src/n64` until
-  their portable interfaces are recovered. Do not create duplicate implementations for a future port.
+  their portable interfaces are created. Do not create duplicate implementations for a future port.
   Fetch host-tool dependencies at configuration time, or put licensed dependencies in `3rdparty`.
 - Prefer original compilation-unit boundaries when evidence identifies them. List sources
   explicitly in CMake. Do not introduce wrappers or helpers solely to manipulate code generation.
@@ -113,16 +113,16 @@ largest routine to the smallest; partial progress is not completion of the game.
 
 ## Toolchain and byte matching
 
-- The n64-us configuration downloads GCC 2.7.2, binutils 2.6, and the other original compilers
-  into `XG1_TOOLCHAINS`. Treat compiler variants and per-unit flags as provisional until byte
-  comparisons support them.
-- Use `cmake --preset n64-us` and `cmake --build --preset n64-us`. The historical compiler lacks
-  modern dependency flags; this preset uses Unix Makefiles and CMake's dependency scanner.
+- The cartridge configuration downloads GCC 2.7.2, binutils 2.6, and the other original
+  compilers into `XG1_TOOLCHAINS`. Treat compiler variants and per-unit flags as provisional until
+  byte comparisons support them.
+- Build with `cmake -G Ninja .. -DXG1_ROM=<original>` and `cmake --build .` from a build
+  directory, or with the `n64-us` preset.
 - Preserve per-unit assembler options. Current game units use `-Wa,-g`; the recovered audio
   accessors need `-Wa,-O2`. Verify generated delay slots rather than generalising from one unit.
 - Add independently verified external data addresses to `rom/us/symbols.ld` when needed.
-- Build the `rom` target of the n64-us preset with `XG1_ROM` set. The cartridge must have the
-  SHA-1 of the original, and the link script asserts the address of every unit.
+- Build the cartridge with `XG1_ROM` set. It must have the SHA-1 of the original, and the link
+  script asserts the address of every unit.
 - Do not mask relocations, omit differing instructions, patch compiled bytes, weaken checks, or
   alter expected data to report a match. Resolve relocations against verified symbol addresses.
 - A host build, a smoke test, a partial instruction comparison, or one matching function does not

@@ -17,22 +17,24 @@
     {
       "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "XG1_HOST_BUILD": "ON"
       },
       "generator": "Ninja",
       "name": "default"
     },
     {
       "cacheVariables": {
-        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/n64-gcc-toolchain.cmake"
+        "XG1_HOST_BUILD": "OFF"
       },
-      "generator": "Unix Makefiles",
+      "generator": "Ninja",
       "inherits": "default",
       "name": "n64-us"
     },
     {
       "cacheVariables": {
-        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/n64-libdragon-toolchain.cmake"
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/n64-libdragon-toolchain.cmake",
+        "XG1_HOST_BUILD": "OFF"
       },
       "generator": "Ninja",
       "inherits": "default",

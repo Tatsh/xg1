@@ -1,5 +1,5 @@
-# Download the pinned original compilers of the n64-us preset into a directory when its stamp does
-# not list the same downloads.
+# Download the pinned original compilers of the cartridge build into a directory when its stamp
+# does not list the same downloads.
 set(_decompals "https://github.com/decompals")
 set(_compilers "https://github.com/decompme/compilers/releases/download/compilers")
 set(_sgi_revision 5b07f88e77bf9d0a567f96ec473e61e59f75157d)

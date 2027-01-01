@@ -57,5 +57,5 @@ SN, and ASN64 inserts no coprocessor hazard `nop`. The monitor `__osSetSR_800762
 `src/n64/runtime/breakpoint.h` defines `N64_DEBUG_BREAK` and `N64_MONITOR_STATUS_BREAK` as inline `break`
 instructions. Host builds raise a trap signal.
 
-Byte matching does not establish runtime correctness. The libdragon preset links every routine
+Byte matching does not establish runtime correctness. The libdragon build links every routine
 from the C and the assembly listed here into a runnable test cartridge.
