@@ -124,10 +124,3 @@ pre-commit install --install-hooks
 yarn format
 yarn qa
 ```
-
-The `default` preset compiles the sources with the host compiler. It does not build a cartridge.
-
-```shell
-cmake --preset default
-cmake --build --preset default
-```
