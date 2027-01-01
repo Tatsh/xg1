@@ -9,7 +9,7 @@ Run these in parallel:
 1. `git diff` - unstaged changes.
 2. `git diff --cached` - staged changes.
 3. `git status` - untracked files and overall state.
-4. `git log --no-merges --format='%s%n%b---' -20 | grep -v '^bump:'` -
+4. `git log --no-merges --format='%s%n%b---' -20 | grep -v '^bump:' | grep -iv dependabot` -
    recent commit message style examples.
 
 ## Running agents
@@ -121,6 +121,8 @@ component.
 - Source file `src/main.cpp` → `main:`.
 - Header file `include/xg1/util.h` → `util:`.
 - Multiple files under `src/` → `src:`.
+- Workflow file `.github/workflows/qa.yml` → `workflows/qa:`.
+- Multiple workflows → `workflows/*:`.
 - Agent files `.claude/agents/*.md` → `.claude:` or specific agent name.
 - Instruction files across all 3 locations → `project:` (since they span Copilot/Cursor/Claude).
 - Dictionary `.vscode/dictionary.txt` → `dictionary:` (only when committed alone).

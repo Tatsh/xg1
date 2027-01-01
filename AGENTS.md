@@ -34,12 +34,13 @@ the changelog, version bump, and push. The
 
 ## Agents (`.claude/agents/`)
 
-| Agent                                                      | Purpose                                                     |
-| ---------------------------------------------------------- | ----------------------------------------------------------- |
-| [markdownlint-fixer](.claude/agents/markdownlint-fixer.md) | Fix markdownlint-cli2 issues.                               |
-| [qa-fixer](.claude/agents/qa-fixer.md)                     | Run `yarn format` and `yarn qa` until clean.                |
-| [badge-sync](.claude/agents/badge-sync.md)                 | Sync `docs/badges.rst` with `README.md`.                    |
-| [changelog](.claude/agents/changelog.md)                   | Update CHANGELOG.md with entries since last release.        |
-| [copy-editor](.claude/agents/copy-editor.md)               | Fix prose style, grammar, and spelling in comments/strings. |
-| [regen](.claude/agents/regen.md)                           | Run Wiswa, post-process, verify, and commit.                |
-| [wiswa-sync](.claude/agents/wiswa-sync.md)                 | Reflect managed file changes back to `.wiswa.jsonnet`.      |
+| Agent                                                        | Purpose                                                     |
+| ------------------------------------------------------------ | ----------------------------------------------------------- |
+| [markdownlint-fixer](.claude/agents/markdownlint-fixer.md)   | Fix markdownlint-cli2 issues.                               |
+| [qa-fixer](.claude/agents/qa-fixer.md)                       | Run `yarn format` and `yarn qa` until clean.                |
+| [workflow-shellcheck](.claude/agents/workflow-shellcheck.md) | ShellCheck embedded Bash in workflow YAML.                  |
+| [badge-sync](.claude/agents/badge-sync.md)                   | Sync `docs/badges.rst` with `README.md`.                    |
+| [changelog](.claude/agents/changelog.md)                     | Update CHANGELOG.md with entries since last release.        |
+| [copy-editor](.claude/agents/copy-editor.md)                 | Fix prose style, grammar, and spelling in comments/strings. |
+| [regen](.claude/agents/regen.md)                             | Run Wiswa, post-process, verify, and commit.                |
+| [wiswa-sync](.claude/agents/wiswa-sync.md)                   | Reflect managed file changes back to `.wiswa.jsonnet`.      |

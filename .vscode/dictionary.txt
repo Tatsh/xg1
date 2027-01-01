@@ -397,6 +397,7 @@ invalicache
 iwyu
 jalr
 jammesg
+jinja
 jsonschema
 jtbl
 lall
@@ -745,6 +746,7 @@ pifstatus
 pigetaccess
 pigetcmdq
 pimgr
+pipx
 pirawdma
 pirawread
 pirelaccess
@@ -798,6 +800,7 @@ projectilerender
 psyq
 putfld
 pycache
+pyinstaller
 pylock
 pyproject
 raceconfiguration
@@ -1034,6 +1037,7 @@ settimerintr
 settimg
 setzimg
 sgidefs
+shellcheck
 shellformat
 shiftt
 shockwave
@@ -1238,6 +1242,8 @@ unaccessed
 unclamped
 uncompressedasset
 unculled
+undraft
+undrafted
 unistd
 unmodelled
 unnormalised
@@ -1322,12 +1328,14 @@ xldtob
 xlitob
 xprintf
 xstdio
+yarnrc
 yieldthread
 yoshizaki
 yscale
 zbuffer
 zclmr
 zhmclrs
+zizmor
 zmode
 zsrcsel
 Ångström

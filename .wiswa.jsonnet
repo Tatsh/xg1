@@ -5,7 +5,6 @@
   version: '0.0.0',
   description: 'Reconstructed source of Extreme-G for Nintendo 64.',
   keywords: ['decompilation', 'extreme-g', 'game', 'nintendo 64', 'reverse engineering'],
-  repository_uri: '',
   want_tests: false,
   want_winget: false,
 

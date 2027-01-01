@@ -38,15 +38,17 @@ repos:
       - id: 'fix-byte-order-marker'
       - id: 'mixed-line-ending'
     repo: 'https://github.com/pre-commit/pre-commit-hooks'
-    rev: 'v6.0.0'
+    rev: '3e8a8703264a2f4a69428a0aa4dcb512790b2c8c'
   - hooks:
       - id: 'clang-format'
         types_or:
           - 'c'
           - 'c++'
     repo: 'https://github.com/pre-commit/mirrors-clang-format'
-    rev: 'v23.1.8'
+    rev: '83fd2c08b5d8d02b304bb024983c775927ca13b3'
   - hooks:
+      - id: 'check-github-actions'
+      - id: 'check-github-workflows'
       - args:
           - '--schemafile'
           - 'https://json.schemastore.org/package.json'
@@ -54,11 +56,15 @@ repos:
         id: 'check-jsonschema'
         name: 'validate package.json'
     repo: 'https://github.com/python-jsonschema/check-jsonschema'
-    rev: '0.40.0'
+    rev: '5cd68003238a7d47422b94d96a5fa492667cc92c'
+  - hooks:
+      - id: 'zizmor'
+    repo: 'https://github.com/zizmorcore/zizmor-pre-commit'
+    rev: 'a8821fe59d8acea05adef9c37bbe982230518200'
   - hooks:
       - id: 'validate-cff'
     repo: 'https://github.com/citation-file-format/cffconvert'
-    rev: 'b6045d7'
+    rev: 'b6045d78aac9e02b039703b030588d54d53262ac'
   - hooks:
       - entry: 'yarn install --check-cache --immutable'
         files: "^package\\.json$"
@@ -98,4 +104,4 @@ repos:
   - hooks:
       - id: 'cspell'
     repo: 'https://github.com/streetsidesoftware/cspell-cli'
-    rev: 'v10.7.0'
+    rev: '511d45e2dfb5339e0f29567751f0e5aca69336ae'

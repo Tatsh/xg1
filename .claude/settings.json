@@ -9,6 +9,10 @@
     "allow": [
       "Bash(clang-format *)",
       "Bash(cmake *)",
+      "Bash(gh api *)",
+      "Bash(gh release edit *)",
+      "Bash(gh release list *)",
+      "Bash(gh release view *)",
       "Bash(git commit -S -s -F *)",
       "Bash(git commit -S -s -m *)",
       "Bash(git rev-parse *)",
@@ -35,6 +39,7 @@
       "Read(/.vscode/dictionary.txt)",
       "Read(/.wiswa-ci/**)",
       "Update(/.vscode/dictionary.txt)",
+      "WebFetch(domain:api.github.com)",
       "WebFetch(domain:npmjs.com)"
     ]
   }

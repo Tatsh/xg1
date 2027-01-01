@@ -3,7 +3,15 @@
 <!-- WISWA-GENERATED-README:START -->
 
 [![C++](https://img.shields.io/badge/C++-00599C?logo=c%2B%2B)](https://isocpp.org)
-[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
+[![GitHub tag (with filter)](https://img.shields.io/github/v/tag/Tatsh/xg1)](https://github.com/Tatsh/xg1/tags)
+[![License](https://img.shields.io/github/license/Tatsh/xg1)](https://github.com/Tatsh/xg1/blob/master/LICENSE.txt)
+[![GitHub commits since latest release (by SemVer including pre-releases)](https://img.shields.io/github/commits-since/Tatsh/xg1/v0.0.0/master)](https://github.com/Tatsh/xg1/compare/v0.0.0...master)
+[![CodeQL](https://github.com/Tatsh/xg1/actions/workflows/codeql.yml/badge.svg)](https://github.com/Tatsh/xg1/actions/workflows/codeql.yml)
+[![QA](https://github.com/Tatsh/xg1/actions/workflows/qa.yml/badge.svg)](https://github.com/Tatsh/xg1/actions/workflows/qa.yml)
+[![Dependabot](https://img.shields.io/badge/Dependabot-enabled-blue?logo=dependabot)](https://github.com/dependabot)
+[![pages-build-deployment](https://github.com/Tatsh/xg1/actions/workflows/pages/pages-build-deployment/badge.svg)](https://tatsh.github.io/xg1/)
+[![Stargazers](https://img.shields.io/github/stars/Tatsh/xg1?logo=github&style=flat)](https://github.com/Tatsh/xg1/stargazers)
+[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/Tatsh/xg1/master.svg)](https://results.pre-commit.ci/latest/github/Tatsh/xg1/master)
 [![CMake](https://img.shields.io/badge/CMake-6E6E6E?logo=cmake)](https://cmake.org/)
 [![Prettier](https://img.shields.io/badge/Prettier-black?logo=prettier)](https://prettier.io/)
 
