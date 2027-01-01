@@ -1,4 +1,4 @@
-# xg1 Memory
+# Xg1 Memory
 
 See @README.md for an overview of this project.
 

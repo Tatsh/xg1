@@ -23,7 +23,7 @@
   ],
   "description": "Reconstructed source of Extreme-G for Nintendo 64.",
   "documentation": "https://xg1.readthedocs.org",
-  "homepage": "https://tatsh.github.io/xg1/",
+  "homepage": "",
   "license": "MIT",
   "maintainers": [
     "Andrew Udvare <audvare@gmail.com>"

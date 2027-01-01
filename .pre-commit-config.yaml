@@ -1,4 +1,5 @@
 ci:
+  autoupdate_schedule: 'quarterly'
   skip:
     - 'check-jsonschema'
     - 'cspell'
@@ -44,7 +45,16 @@ repos:
           - 'c'
           - 'c++'
     repo: 'https://github.com/pre-commit/mirrors-clang-format'
-    rev: 'v23.1.5'
+    rev: 'v23.1.8'
+  - hooks:
+      - args:
+          - '--schemafile'
+          - 'https://json.schemastore.org/package.json'
+        files: "^package\\.json$"
+        id: 'check-jsonschema'
+        name: 'validate package.json'
+    repo: 'https://github.com/python-jsonschema/check-jsonschema'
+    rev: '0.40.0'
   - hooks:
       - id: 'validate-cff'
     repo: 'https://github.com/citation-file-format/cffconvert'
@@ -88,4 +98,4 @@ repos:
   - hooks:
       - id: 'cspell'
     repo: 'https://github.com/streetsidesoftware/cspell-cli'
-    rev: 'v10.4.0'
+    rev: 'v10.7.0'

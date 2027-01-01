@@ -1,79 +1,171 @@
 # Commit
 
-Create small, verified Git commits for pending changes. Perform the workflow in the current
-agent. Do not launch agents for commit preparation, prose review, formatting, QA, or committing.
-Pre-commit hooks must run normally.
+Create high-quality Git commits for all pending changes.
 
-## Context
+## Gathering context
 
-Inspect unstaged changes, staged changes, untracked files, and recent commit messages before
-choosing the commit scope. Independent reads may run in parallel:
+Run these in parallel:
 
-```shell
-git diff
-git diff --cached
-git status --short
-git log --no-merges --format='%s%n%b---' -20
-```
+1. `git diff` - unstaged changes.
+2. `git diff --cached` - staged changes.
+3. `git status` - untracked files and overall state.
+4. `git log --no-merges --format='%s%n%b---' -20 | grep -v '^bump:'` -
+   recent commit message style examples.
 
-Read the applicable `.claude/rules/` files. Reconstruction changes must follow
-[reconstruction.md](../../rules/reconstruction.md).
+## Running agents
 
-## Checks
+After gathering context but before committing, determine which agents to run based on the changed
+files. Launch each agent sequentially using the Agent tool with subagent_type `general-purpose`,
+telling it to follow the corresponding `.claude/agents/<name>.md` file. Scope each agent to only the
+changed files, not the entire project.
 
-- Review comments, documentation, and strings directly against the prose rules.
-- Run `yarn format` and `yarn qa` directly. Fix failures before committing.
-- For source, header, compiler-option, or symbol changes, run the relevant cross build and
-  `.sbclaude-venv/bin/python .wiswa-ci/match.py`.
-- For matching-tool changes, run the affected matching command against the reference ROM and
-  inspect its output in `.wiswa-ci/`.
-- Update `CHANGELOG.md` for user-facing behaviour, CLI, public API, or installation changes.
-  Skip changelog changes for instructions, CI configuration, documentation, formatting, and
-  internal refactors without behaviour changes.
-- Store detailed evidence in `.wiswa-ci/`.
-- Never weaken checks, change reference data, or bypass hooks to obtain a successful commit.
+You must skip any agents that are not relevant to the changed files (e.g. if no Click command files
+changed, skip the click-auditor).
 
-## Grouping
+### When C/C++ code is being committed
 
-Commit related changes together. Split unrelated components and separate refactors from bug fixes.
-Tests for a change belong with the change. `CHANGELOG.md` and `.vscode/dictionary.txt` do not
-determine the component unless committed alone. Do not include unrelated pending files.
+If any changed files are under `src/` or `include/`, run the following agents **in order**:
 
-## Message format
+1. **copy-editor** - fix prose in comments and strings.
+1. **qa-fixer** - format and fix lint/spelling issues.
+
+### When user-facing changes are being committed
+
+- **changelog** - update `CHANGELOG.md` only for **user-facing** changes (behaviour, CLI, public
+  API, security, or meaningful dependency constraints that affect installs). After it completes,
+  check if `CHANGELOG.md` was modified (`git diff CHANGELOG.md`). If it was, stage it with the
+  relevant commit. Follow `.claude/agents/changelog.md`, including its skip list.
+
+  Files under `xg1/`, `src/`, `include/`, or
+  dependency/version changes in `CMakeLists.txt` or `vcpkg.json` are **candidates**
+  for the changelog agent only when they **change what users see or
+  how the software behaves**. Editing those paths is not sufficient on its own.
+
+  **Skip the changelog agent** for workflows, CI config, `.claude/`, documentation-only churn,
+  cruft or generator clean-up (for example replacing template placeholders such as `unknown` in
+  repository URLs, badges, packaging metadata, or `CODEOWNERS` with the real project identity),
+  internal refactors with no behaviour change, and other non-user-facing work.
+
+## Analysing changes
+
+Group changed files by component. Determine if one commit or multiple
+logical commits are needed.
+
+### Incidental files
+
+The following files do not count when determining the component prefix, unless they are the **only**
+file in a commit:
+
+- `CHANGELOG.md`
+- `.vscode/dictionary.txt`
+
+For example, if a commit contains `src/main.cpp`, and `CHANGELOG.md`, the component is determined by
+the source files only. `CHANGELOG.md` is simply staged alongside them.
+
+If `CHANGELOG.md` is the only file being committed, use the `changelog:` prefix. If
+`.vscode/dictionary.txt` is the only file, use `dictionary:` prefix.
+
+### When to split into multiple commits
+
+- Changes span unrelated components.
+- A refactor and a bug fix in the same file should be separate commits.
+- New tests for existing code should be separate from the code changes they test only if the code
+  changes are themselves separate.
+
+### Cruft updates
+
+When all changes are from re-running Wiswa (the project generator) and
+no hand-written code changed, this is a **cruft update**. Indicators:
+
+- Only Wiswa-managed files changed (workflows,
+  `package.json`, `CMakeLists.txt`, `.pre-commit-config.yaml`, `.claude/agents/`, `.claude/rules/`,
+  `CITATION.cff`, `.vscode/dictionary.txt`, `.wiswa.jsonnet`, etc.).
+- No files under the primary module or `src/` changed.
+
+Commit everything in a single commit with the subject `cruft: update`. Include a body summarising
+what changed (e.g. new/updated workflows, updated agent files, dependency version bumps, new managed
+files). Do not run any agents. Do not split into multiple commits. Do not update the changelog.
+
+### When a single commit is fine
+
+- All changes serve the same purpose within a closely related set of files.
+- A bug fix and its test.
+
+## Commit message format
 
 ```text
-component: short imperative description
+component.name: short description
 
-Optional body explaining why. Wrap at 72 characters. Include useful
-validation evidence without inventing results or issue references.
+Optional longer description explaining the why, not the what. Wrap at 72
+characters.
 
 Signed-off-by: Author Name <email>
+Closes: #123
 ```
 
-- Use a lowercase component and lowercase text after the colon, except proper nouns.
-- Limit the subject to 72 characters and omit its final period.
-- Use imperative verbs such as `add`, `fix`, `match`, `update`, and `remove`.
-- A single source file uses its basename without `src/` or extension, such as `racerweapon:`.
-- Multiple source files use `src:`. One subsystem may use its component, such as `audio:`.
-- Instructions across several locations and top-level configuration use `project:`.
-- One workflow uses `workflows/name:`; several workflows use `workflows/*:`.
-- Instructions only under `.claude/` use `claude:` or the specific agent or skill name.
-- A lone changelog uses `changelog:`. A lone dictionary uses `dictionary:`.
-- Add issue and attribution trailers only when applicable. `git commit -s` adds sign-off.
+### Subject line rules
 
-## Commit procedure
+- Format: `component.name: short description`. Component name must be lowercase and must skip the
+  first period if present (`vscode` not `.vscode`, `README.md` -> `readme` not `README`), and must
+  omit the period with extension.
+- Lowercase after the colon (unless a proper noun).
+- No period at the end.
+- Maximum 72 characters.
+- Use imperative mood: 'add', 'fix', 'update', 'remove', not 'added', 'fixes', 'updated'.
 
-Run each command separately, without chaining commands or using a commit script.
+### Component prefix rules
 
-1. Stage specific paths with `git add`. Never use `git add .` or `git add -A`.
-2. Create a unique message file with `mktemp .wiswa-ci/message-XXXXXXXX`.
-3. Write the message with `apply_patch` or another file-editing tool, not shell redirection.
-4. Run `git commit -S -s -F <message-file>`. Keep pre-commit hooks enabled.
-5. If a hook changes files or fails, inspect the result, fix the issue directly, re-stage the
-   relevant paths, and retry. Do not launch agents.
-6. After the commit, inspect `git status` and the new commit. Distinguish committed changes from
-   unrelated pending work. Verify the signature when reporting a signed commit.
+For source files, strip the `src/` prefix and use the file name (without extension) as the
+component.
 
-Amend an unpublished commit when a correction is logically part of that commit. Create a new
-commit for a distinct change. Never use `--no-verify`, `--no-gpg-sign`, or push without an explicit
-user instruction. If there are no changes, do nothing.
+- Source file `src/main.cpp` → `main:`.
+- Header file `include/xg1/util.h` → `util:`.
+- Multiple files under `src/` → `src:`.
+- Agent files `.claude/agents/*.md` → `.claude:` or specific agent name.
+- Instruction files across all 3 locations → `project:` (since they span Copilot/Cursor/Claude).
+- Dictionary `.vscode/dictionary.txt` → `dictionary:` (only when committed alone).
+- Top-level config (`CMakeLists.txt`, `package.json`) → `project:`.
+- If changes span many unrelated areas → `project:`.
+- CHANGELOG.md → `changelog:` (only when committed alone).
+- CONTRIBUTING.md → `contributing:`.
+
+### Trailers
+
+- `Closes: #N` - when a commit closes an issue. If it is another project, use the full URI.
+- `Fixes: #N` - when a commit fixes a bug reported in an issue. If it is another project, use the
+  full URI.
+- `Related: #N` - when a commit is related to an issue but does not fully close or fix it. If it is
+  another project, use the full URI.
+- `Reviewed-by:` - if applicable.
+- `Co-authored-by:` - if applicable.
+- `Reported-by:`: - if applicable. Could get this information from a bug report that led to the fix
+  if the issue ID/URL is known.
+- `Signed-off-by:` - always included on every commit. This will be added with `-s`.
+
+## Making commits
+
+Run commands separately. Do not chain commands with `&&` or `;`. Do not use scripts.
+
+1. Stage files for each logical commit using `git add` with specific file paths.
+2. If `CHANGELOG.md` was updated by the changelog agent, stage it with the relevant commit.
+3. Create the directory if it does not exist: `mkdir -p .wiswa-ci`. Skip if it already exists.
+4. Create a unique temp file with `mktemp .wiswa-ci/message-XXXXXXXX`. Write the commit message
+   there using the **Write** tool (not Bash `echo` or `cat`)
+5. Commit with `git commit -S -s -F <tempfile>` without using the
+   sandbox.
+6. If a pre-commit hook fails, fix the issue, re-stage (use appropriate agent if there is one), and
+   try to commit again.
+7. After all commits, run `git status` to verify clean state.
+
+Temp commit message files under `.wiswa-ci/` do not need to be deleted after a successful commit; you
+may leave them in place.
+
+## Rules
+
+- Never use `--no-verify` or `--no-gpg-sign`.
+- Amend the previous commit when the new change is logically part of it (e.g. same file, same
+  topic, fixing something just committed). Create a new commit when the change is distinct.
+- Never push unless explicitly asked.
+- Always use `-S` for GPG signing and `-s` for sign-off.
+- If there are no changes, do nothing.
+- Stage specific files, never use `git add -A` or `git add .`.

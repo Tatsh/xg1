@@ -4,7 +4,6 @@ acmux
 activebank
 addi
 addiu
-addrs
 addu
 adpcm
 affinepoint
@@ -91,7 +90,7 @@ beziertangent
 bgez
 bgtz
 billboardhook
-binutils
+blader
 blez
 bltz
 bnel
@@ -112,6 +111,7 @@ bracketrelease
 bracketscreen
 bracketscreeninput
 bracketsubtree
+bsky
 buildsystems
 busses
 bytewideformat
@@ -175,7 +175,6 @@ createmanager
 createmesgqueue
 createthread
 crosscompiling
-crossfade
 cseqgetloc
 cseqgetticks
 cseqnewmarker
@@ -197,6 +196,7 @@ cspstop
 cstool
 ctype
 culldl
+cutoff
 cycletype
 dacrate
 dashcam
@@ -352,7 +352,6 @@ getsr
 getthreadpri
 gettime
 gfxtask
-ghidra
 globl
 gpack
 graphicsmemory
@@ -398,7 +397,6 @@ invalicache
 iwyu
 jalr
 jammesg
-jsonnet
 jsonschema
 jtbl
 lall
@@ -976,6 +974,7 @@ sceneplaylistrelease
 scheduledanimationload
 scheduledanimationrender
 scheduledanimationupdate
+schemafile
 scorecollectible
 scoredigits
 scoredrop
@@ -1054,7 +1053,6 @@ sirelaccess
 slti
 sltu
 smpte
-snapcraft
 sndp
 sndpallocate
 sndpdeallocate
@@ -1311,11 +1309,9 @@ widesignedinteger
 widestring
 widestringsubstitute
 windcallback
-winget
 wiswa
 wiswa's
 workheapreset
-worktrees
 writable
 writeback
 writebackdcache
