@@ -9,7 +9,7 @@
 [![CodeQL](https://github.com/Tatsh/xg1/actions/workflows/codeql.yml/badge.svg)](https://github.com/Tatsh/xg1/actions/workflows/codeql.yml)
 [![QA](https://github.com/Tatsh/xg1/actions/workflows/qa.yml/badge.svg)](https://github.com/Tatsh/xg1/actions/workflows/qa.yml)
 [![Dependabot](https://img.shields.io/badge/Dependabot-enabled-blue?logo=dependabot)](https://github.com/dependabot)
-[![pages-build-deployment](https://github.com/Tatsh/xg1/actions/workflows/pages/pages-build-deployment/badge.svg)](https://tatsh.github.io/xg1/)
+[![GitHub Pages](https://github.com/Tatsh/xg1/actions/workflows/pages.yml/badge.svg)](https://tatsh.github.io/xg1/)
 [![Stargazers](https://img.shields.io/github/stars/Tatsh/xg1?logo=github&style=flat)](https://github.com/Tatsh/xg1/stargazers)
 [![pre-commit.ci status](https://results.pre-commit.ci/badge/github/Tatsh/xg1/master.svg)](https://results.pre-commit.ci/latest/github/Tatsh/xg1/master)
 [![CMake](https://img.shields.io/badge/CMake-6E6E6E?logo=cmake)](https://cmake.org/)

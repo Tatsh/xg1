@@ -66,6 +66,7 @@ audiolistenerrange
 audiosnapshot
 audiosubmit
 audtask
+autobrief
 auxbusnew
 auxbusparam
 auxbuspull
@@ -202,6 +203,7 @@ dashcam
 datacrc
 datasyms
 dbibi
+dbuild
 dcache
 dcmake
 debuginfod
@@ -509,6 +511,7 @@ magicsq
 mainbusnew
 mainbusparam
 mainbuspull
+mainpage
 mainthread
 makeinfo
 maptlbrdb
@@ -523,6 +526,7 @@ maxfbz
 mcgl
 mcpu
 mdebug
+mdfile
 mdsft
 memcompare
 memfill
@@ -630,6 +634,7 @@ nestedpakdialog
 nestedpakfilemanager
 nlohmann
 noat
+nojekyll
 noload
 nolod
 nondecimal
@@ -1230,6 +1235,7 @@ trackselectionupdate
 transientmessagehooks
 transitionpattern
 tranx
+treeview
 trianglecross
 trianglenormal
 triangleparticles
@@ -1256,6 +1262,7 @@ unnormalised
 unrecovered
 unstarted
 uspt
+vars
 vectorcross
 vectorcrossfallback
 vectordouble
