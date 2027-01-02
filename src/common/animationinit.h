@@ -1,6 +1,12 @@
 #ifndef XG1_COMMON_ANIMATIONINIT_H
 #define XG1_COMMON_ANIMATIONINIT_H
 
+/**
+ * @file
+ * Scene animation object descriptors, the constants of slot initialisation, and the routines that
+ * assign a descriptor to a slot and initialise the slot.
+ */
+
 #include "common/animationorientation.h"
 
 /** Twenty-byte animation object descriptor; resource offsets are relative to the data base.

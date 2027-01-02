@@ -1,6 +1,11 @@
 #ifndef XG1_COMMON_LZHUFTREE_H
 #define XG1_COMMON_LZHUFTREE_H
 
+/**
+ * @file
+ * Adaptive Huffman tree of the LZHUF decoder and the routines that initialise and rebuild it.
+ */
+
 #include "ultratypes.h"
 
 /** Sliding dictionary, symbol alphabet, and adaptive Huffman tree dimensions. */

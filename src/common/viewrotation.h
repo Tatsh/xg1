@@ -1,6 +1,12 @@
 #ifndef XG1_COMMON_VIEWROTATION_H
 #define XG1_COMMON_VIEWROTATION_H
 
+/**
+ * @file
+ * View rotation matrix construction from a direction and an up vector, with its fallback
+ * constants.
+ */
+
 #include "ultratypes.h"
 
 /** Unit X component, exactly one, substituted when direction crossed with up is zero.

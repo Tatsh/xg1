@@ -1,6 +1,11 @@
 #ifndef XG1_LIBULTRA_FORMAT_H
 #define XG1_LIBULTRA_FORMAT_H
 
+/**
+ * @file
+ * SDK formatted-output engine and the callback type that receives its output.
+ */
+
 #include <stdarg.h>
 
 #include "printf.h"

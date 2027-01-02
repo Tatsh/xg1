@@ -1,6 +1,11 @@
 #ifndef XG1_CHECKSUM_H
 #define XG1_CHECKSUM_H
 
+/**
+ * @file
+ * Scrambled byte checksum of the save file and its parameters.
+ */
+
 #include "ultratypes.h"
 
 /** Initial accumulator for the save-file checksum. */

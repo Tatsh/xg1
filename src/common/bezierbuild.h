@@ -1,6 +1,12 @@
 #ifndef XG1_BEZIERBUILD_H
 #define XG1_BEZIERBUILD_H
 
+/**
+ * @file
+ * Construction, evaluation, and sampling of double-precision cubic Bezier curves, with the
+ * constants that the routines read.
+ */
+
 #include "ultratypes.h"
 
 /** Evaluate a cubic Bezier curve using three levels of double-precision interpolation.

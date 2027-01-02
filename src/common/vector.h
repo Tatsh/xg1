@@ -1,6 +1,12 @@
 #ifndef XG1_VECTOR_H
 #define XG1_VECTOR_H
 
+/**
+ * @file
+ * Three-component vector arithmetic (cross and dot products, lengths, and normalisation) and the
+ * gravity record.
+ */
+
 #include "ultratypes.h"
 
 /** Gravity record copied in full during portal transfer.
@@ -25,10 +31,22 @@ extern const f32 g_flInitialGravityY;
  */
 void InitializeGravityVector(GravityVectorCandidate *gravity);
 
-/** @ghidraAddress USA: 0x8005587c */
+/** Calculate the cross product of the two triangle edges that start at the first vertex.
+ * The product is not normalised.
+ * @param first Readable first vertex.
+ * @param second Readable second vertex; the first edge runs from first to second.
+ * @param third Readable third vertex; the second edge runs from first to third.
+ * @param result Writable three-component cross product of the first and second edges.
+ * @ghidraAddress USA: 0x8005587c
+ */
 void CalculateFloatTriangleCrossProduct(f32 first[3], f32 second[3], f32 third[3], f32 result[3]);
 
-/** @ghidraAddress USA: 0x80054668 */
+/** Divide a three-component vector by its length without checking for a zero length.
+ * @param x Writable X component.
+ * @param y Writable Y component.
+ * @param z Writable Z component.
+ * @ghidraAddress USA: 0x80054668
+ */
 void NormalizeVectorComponentsUnchecked(f32 *x, f32 *y, f32 *z);
 
 /** Normalize a three-component vector, clearing it when its length is below 0.001.
@@ -55,22 +73,46 @@ extern const f64 g_dVectorMinimumNormalizableLength;
  */
 f64 CalculateDoubleVectorLengthWithFloatSqrt(f64 x, f64 y, f64 z);
 
-/** @ghidraAddress USA: 0x800f74b4 */
+/** Normalise a double-precision vector, or replace it with the forward vector (0,0,1).
+ * The squared length is computed in double precision and its square root in single precision.
+ * Lengths not strictly above g_dVectorNormalizationMinimumLength select the fallback.
+ * @param x Writable X component.
+ * @param y Writable Y component.
+ * @param z Writable Z component.
+ * @ghidraAddress USA: 0x800f74b4
+ */
 void NormalizeVectorComponentsWithForwardFallback(f64 *x, f64 *y, f64 *z);
 
-/** @ghidraAddress USA: 0x8009ec18 */
+/** Length at or below which NormalizeVectorComponentsWithForwardFallback uses its fallback.
+ * @ghidraAddress USA: 0x8009ec18
+ */
 extern const f64 g_dVectorNormalizationMinimumLength;
 
-/** @ghidraAddress USA: 0x8009ec20 */
+/** Numerator of the reciprocal length in NormalizeVectorComponentsWithForwardFallback.
+ * @ghidraAddress USA: 0x8009ec20
+ */
 extern const f64 g_dVectorNormalizationUnit;
 
-/** @ghidraAddress USA: 0x8009ec28 */
+/** Z component of the fallback vector of NormalizeVectorComponentsWithForwardFallback.
+ * @ghidraAddress USA: 0x8009ec28
+ */
 extern const f64 g_dVectorForwardFallbackZ;
 
-/** @ghidraAddress USA: 0x800559e8 */
+/** Calculate the dot product of two three-component vectors.
+ * @param first First readable vector.
+ * @param second Second readable vector.
+ * @return Sum of the products of the X, Y, and Z components.
+ * @ghidraAddress USA: 0x800559e8
+ */
 f32 DotProduct3(const f32 first[3], const f32 second[3]);
 
-/** @ghidraAddress USA: 0x800ae7f8 */
+/** Calculate the dot product of two track collision vectors.
+ * The ROM has this separate entry with the same arithmetic as DotProduct3.
+ * @param first First readable vector.
+ * @param second Second readable vector.
+ * @return Sum of the products of the X, Y, and Z components.
+ * @ghidraAddress USA: 0x800ae7f8
+ */
 f32 DotTrackCollisionVectors(const f32 first[3], const f32 second[3]);
 
 /** Compute the cross product, using the X axis if it degenerates to the zero vector.

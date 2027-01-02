@@ -1,6 +1,11 @@
 #ifndef XG1_LIBULTRA_MEMORY_H
 #define XG1_LIBULTRA_MEMORY_H
 
+/**
+ * @file
+ * SDK memory and string routines (byte copies, clearing, and string length and search).
+ */
+
 #include <stddef.h>
 
 #include "ultratypes.h"

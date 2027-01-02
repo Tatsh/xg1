@@ -1,6 +1,12 @@
 #ifndef XG1_COMMON_ANIMATIONORIENTATION_H
 #define XG1_COMMON_ANIMATIONORIENTATION_H
 
+/**
+ * @file
+ * Scene animation keys, the animation slot record, its conversion constants, and slot
+ * orientation updates.
+ */
+
 #include "bezierbuild.h"
 #include "common/libultra/include/gu.h"
 #include "sceneanimation.h"
@@ -92,7 +98,9 @@ typedef struct SceneAnimationSlot {
 #define ANIMATION_ROLL_HALF_TURN 180.0f
 /** Full roll revolution in degrees. */
 #define ANIMATION_ROLL_FULL_TURN 360.0f
-/** Squared length of a three-component vector; the argument is evaluated six times. */
+/** Squared length of a three-component vector; the argument is evaluated six times.
+ * @param v Indexable three-component vector.
+ */
 #define ANIMATION_VECTOR_SQUARED(v) ((v)[0] * (v)[0] + (v)[1] * (v)[1] + (v)[2] * (v)[2])
 
 /**

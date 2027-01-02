@@ -1,6 +1,11 @@
 #ifndef XG1_LL_H
 #define XG1_LL_H
 
+/**
+ * @file
+ * SDK helpers for 64-bit integer shifts, multiplication, division, and remainders.
+ */
+
 #include "ultratypes.h"
 
 /** Shift an unsigned sixty-four-bit value towards its least significant bit.

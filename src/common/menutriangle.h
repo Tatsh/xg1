@@ -1,6 +1,11 @@
 #ifndef XG1_COMMON_MENUTRIANGLE_H
 #define XG1_COMMON_MENUTRIANGLE_H
 
+/**
+ * @file
+ * Procedural point oscillators and the animated menu triangle built from them.
+ */
+
 #include "common/libultra/include/ultratypes.h"
 
 /** Oscillator dimensions and wave positions. */

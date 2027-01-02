@@ -1,6 +1,11 @@
 #ifndef XG1_COMMON_SCALEDEULER_H
 #define XG1_COMMON_SCALEDEULER_H
 
+/**
+ * @file
+ * Scaled Euler-angle transform matrix construction and its constants.
+ */
+
 #include "ultratypes.h"
 
 /** Radians per degree used by both scaled Euler transform routines.

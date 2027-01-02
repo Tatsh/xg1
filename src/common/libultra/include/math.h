@@ -1,6 +1,11 @@
 #ifndef XG1_MATH_H
 #define XG1_MATH_H
 
+/**
+ * @file
+ * SDK single-precision sine and cosine.
+ */
+
 #include "ultratypes.h"
 
 /**

@@ -1,6 +1,11 @@
 #ifndef XG1_COMMON_GU_H
 #define XG1_COMMON_GU_H
 
+/**
+ * @file
+ * SDK floating-point matrix builders, the binary-angle sine, and the data that the routines read.
+ */
+
 #include "ultratypes.h"
 
 /** Single-precision multiplier from degrees to radians for guRotateRPYF. */

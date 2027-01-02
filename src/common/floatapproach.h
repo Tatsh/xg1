@@ -1,6 +1,11 @@
 #ifndef XG1_COMMON_FLOATAPPROACH_H
 #define XG1_COMMON_FLOATAPPROACH_H
 
+/**
+ * @file
+ * Stepwise approach of a float value toward a target.
+ */
+
 #include "ultratypes.h"
 
 /**

@@ -1,6 +1,11 @@
 #ifndef XG1_COMMON_TRIANGLERASTER_H
 #define XG1_COMMON_TRIANGLERASTER_H
 
+/**
+ * @file
+ * Rasterisation of an animated menu triangle into a palette-index texture.
+ */
+
 #include "common/menutriangle.h"
 
 /** Rasterise an animated triangle into a row-major palette-index image.

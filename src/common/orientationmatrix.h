@@ -1,6 +1,11 @@
 #ifndef XG1_COMMON_ORIENTATIONMATRIX_H
 #define XG1_COMMON_ORIENTATIONMATRIX_H
 
+/**
+ * @file
+ * Orientation matrix construction from a direction and an up vector, with its fallback constants.
+ */
+
 #include "ultratypes.h"
 
 /** Positive Z substituted for an exactly zero negated direction.

@@ -1,6 +1,11 @@
 #ifndef XG1_COMMON_ANIMATIONPOSITION_H
 #define XG1_COMMON_ANIMATIONPOSITION_H
 
+/**
+ * @file
+ * Per-frame position interpolation of a scene animation slot.
+ */
+
 #include "common/animationorientation.h"
 
 /**

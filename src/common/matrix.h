@@ -1,6 +1,11 @@
 #ifndef XG1_COMMON_MATRIX_H
 #define XG1_COMMON_MATRIX_H
 
+/**
+ * @file
+ * Affine point transformation, single-axis rotation matrices in degrees, and their constants.
+ */
+
 #include "ultratypes.h"
 
 /** Transform a point through a matrix's first three columns and final translation row.

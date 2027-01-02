@@ -1,6 +1,12 @@
 #ifndef XG1_SCENEANIMATION_H
 #define XG1_SCENEANIMATION_H
 
+/**
+ * @file
+ * Scene animation playback state, frame seeking and advancing, slot drawing, and the standalone
+ * animation player.
+ */
+
 #include "ultratypes.h"
 
 /** Load standalone scene animation state and its selected animation resource.
@@ -14,19 +20,28 @@
  */
 void LoadMenuSceneAnimation(u32 resourceIndex);
 
+/** Playback header of an animation owner; see struct SceneAnimationState. */
 typedef struct SceneAnimationState SceneAnimationState;
+/** Relocated animation resource; its layout is incomplete and the type is opaque. */
 typedef struct SceneAnimationData SceneAnimationData;
 
 /* shortcut: fixed header only, extend before allocating, copying, or traversing slots. */
+/** Playback header at the start of an animation owner.
+ * The twenty-four animation slots follow the header in the full owner allocation. This
+ * declaration is an incomplete prefix and must not be used to allocate, copy, or stride owners.
+ */
 struct SceneAnimationState {
-    SceneAnimationData *data;
-    u32 frame;
-    f32 frameFraction;
-    u32 frameCount;
-    u32 objectCount;
+    SceneAnimationData *data; /*!< Animation resource that slot rebuilds read. */
+    u32 frame;                /*!< Current integer frame. */
+    f32 frameFraction;        /*!< Progress toward the next frame, from zero to below one. */
+    u32 frameCount;  /*!< Number of frames, read from resource offset 12 when slots rebuild. */
+    u32 objectCount; /*!< Number of slot descriptors, read from resource offset 8. */
 };
 
-enum { SCENE_ANIMATION_REBUILD_SLOTS = 1 };
+/** Seek modes of SeekSceneAnimationFrame. */
+enum {
+    SCENE_ANIMATION_REBUILD_SLOTS = 1 /*!< Rebuild every slot from the resource before seeking. */
+};
 
 /** One full frame of fractional animation progress.
  * @ghidraAddress USA: 0x8009eb50
@@ -56,7 +71,11 @@ void AdvanceSceneAnimationState(SceneAnimationState *state, f32 frames);
  */
 void SeekSceneAnimationFrame(SceneAnimationState *state, s32 frame, s32 rebuildSlots);
 
-/** @ghidraAddress USA: 0x800f20b0 */
+/** Advance the standalone animation by one frame and loop it from the start.
+ * At the final frame, seek to frame zero with slot rebuilding. Every second call increments the
+ * shared simulation tick.
+ * @ghidraAddress USA: 0x800f20b0
+ */
 void UpdateStandaloneSceneAnimationPlayback(void);
 
 /** Render the active standalone animation and restore the menu display-list state.
@@ -69,18 +88,31 @@ void UpdateStandaloneSceneAnimationPlayback(void);
  */
 void RenderStandaloneSceneAnimationPlayback(void);
 
-/** @ghidraAddress USA: 0x8010d370 */
+/** Count of standalone playback updates since the last simulation tick, zero or one.
+ * @ghidraAddress USA: 0x8010d370
+ */
 extern s32 g_nStandaloneAnimationTickDivider;
 
+/** Background drawing callback of a camera slot.
+ * @param red Red component of the slot colour.
+ * @param green Green component of the slot colour.
+ * @param blue Blue component of the slot colour.
+ */
 typedef void (*SceneAnimationBackgroundRenderer)(s32 red, s32 green, s32 blue);
 
-/** @ghidraAddress USA: 0x8010dbd0 */
+/** Background renderer that camera slots call with their colour, or null for no background.
+ * @ghidraAddress USA: 0x8010dbd0
+ */
 extern SceneAnimationBackgroundRenderer g_pSceneAnimationBackgroundRenderer;
 
-/** @ghidraAddress USA: 0x8017abfa */
+/** Movable resource handle of the standalone animation owner allocation.
+ * @ghidraAddress USA: 0x8017abfa
+ */
 extern u16 g_wStandaloneSceneAnimationStateHandle;
 
-/** @ghidraAddress USA: 0x8017abfc */
+/** Movable resource handle of the standalone animation data resource.
+ * @ghidraAddress USA: 0x8017abfc
+ */
 extern u16 g_wStandaloneSceneAnimationDataHandle;
 
 /** Release every assigned animation slot kind in a complete render-state allocation.
@@ -103,10 +135,20 @@ void ReleaseSceneAnimationSlotKinds(SceneAnimationState *state);
  */
 void UpdateAndDrawSceneAnimationSlots(SceneAnimationState *state);
 
-/** @ghidraAddress USA: 0x800f2058 */
+/** Release the slot kinds of the standalone animation and free both of its resource handles.
+ * @ghidraAddress USA: 0x800f2058
+ */
 void StopStandaloneSceneAnimationPlayback(void);
 
-/** @ghidraAddress USA: 0x800f8a50 */
+/** Queue the sound of a scalar key as a sound effect.
+ * The effect uses pitch multiplier 1.0, volume 0x10000 in 16.16 fixed point, pan 0x40, and no
+ * effects mix.
+ * @param identifier Kind of the slot; unused.
+ * @param animation Slot whose scalar key supplied the sound; unused.
+ * @param parameter Sound parameter of the key; unused.
+ * @param sound Sound identifier plus one, or zero for no sound.
+ * @ghidraAddress USA: 0x800f8a50
+ */
 void PlaySceneAnimationSoundEvent(s32 identifier, void *animation, u32 parameter, u32 sound);
 
 #endif

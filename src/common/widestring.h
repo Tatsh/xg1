@@ -1,6 +1,12 @@
 #ifndef XG1_WIDESTRING_H
 #define XG1_WIDESTRING_H
 
+/**
+ * @file
+ * Sixteen-bit text strings (number formatting, copying, appending, length, and numbered
+ * substitution).
+ */
+
 #include "ultratypes.h"
 
 /** Number of output code units between this buffer and the next BSS symbol. */
@@ -37,11 +43,11 @@ void FormatWideDecimalTwoPlaces(u16 *destination, f64 value);
 /**
  * Format a byte format string into zero-terminated 16-bit text.
  *
- * Recognised conversions are `%s` (16-bit text), `%a` (byte text), `%d` (signed decimal),
- * `%i` (two digit arithmetic), `%f` (double with two fractional digits), and `%%`.
+ * Recognised conversions are `%%s` (16-bit text), `%%a` (byte text), `%%d` (signed decimal),
+ * `%%i` (two digit arithmetic), `%%f` (double with two fractional digits), and `%%%%`.
  * Unsupported escapes are discarded without consuming arguments; a trailing percent is
  * discarded. Ordinary bytes, including values above 127, widen without sign extension.
- * A null `%s` argument inserts empty text; `%a` requires a nonnull byte string. The `%i`
+ * A null `%%s` argument inserts empty text; `%%a` requires a nonnull byte string. The `%%i`
  * conversion applies signed division and remainder without clamping to zero through 99.
  * Signed decimal retains the original wrapping negation for the minimum 32-bit value,
  * which produces nondecimal code units for that input. Output is unbounded.
@@ -50,7 +56,7 @@ void FormatWideDecimalTwoPlaces(u16 *destination, f64 value);
  * @param[in] format Zero-terminated byte format with percent escapes.
  * @param ... Promoted arguments required by the format conversions.
  * @pre Input strings are terminated and do not overlap writable output. Destination has
- * room for intermediate conversion terminators as well as the final result. Each `%f`
+ * room for intermediate conversion terminators as well as the final result. Each `%%f`
  * value satisfies FormatWideDecimalTwoPlaces's finite, representable-conversion bounds.
  * Original N64 variadic doubles occupy consecutive words without additional alignment.
  * @ghidraAddress USA: 0x80063518

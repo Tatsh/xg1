@@ -1,6 +1,11 @@
 #ifndef XG1_COMMON_TRIANGLENORMAL_H
 #define XG1_COMMON_TRIANGLENORMAL_H
 
+/**
+ * @file
+ * Unit normal of a triangle with signed sixteen-bit vertex coordinates.
+ */
+
 #include "common/libultra/include/ultratypes.h"
 
 /**

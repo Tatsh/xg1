@@ -1,6 +1,11 @@
 #ifndef XG1_COMMON_INTERPOLATE_H
 #define XG1_COMMON_INTERPOLATE_H
 
+/**
+ * @file
+ * Linear interpolation of integers and floats with a weight in units of 1/4096.
+ */
+
 #include "ultratypes.h"
 
 /** Scale of the 12-bit fixed-point interpolation weight. */
