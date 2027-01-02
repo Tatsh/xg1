@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LIBULTRA_INCLUDE_XLDTOB_H
 #define XG1_N64_LIBULTRA_INCLUDE_XLDTOB_H
 
+/**
+ * @file
+ * Constants and read-only tables of the printf floating-point conversion.
+ */
+
 #include "n64/libultra/include/xstdio.h"
 
 /** Floating conversion limits and IEEE double fields verified in the ROM formatter. */

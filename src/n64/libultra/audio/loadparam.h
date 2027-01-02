@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LIBULTRA_AUDIO_LOADPARAM_H
 #define XG1_N64_LIBULTRA_AUDIO_LOADPARAM_H
 
+/**
+ * @file
+ * Parameter handler that installs a wave in the sample load filter or resets its playback.
+ */
+
 #include "n64/libultra/include/wavetable.h"
 
 /** Load-filter parameter selector for installing encoded or raw sample metadata. */

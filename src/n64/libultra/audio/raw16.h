@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LIBULTRA_AUDIO_RAW16_H
 #define XG1_N64_LIBULTRA_AUDIO_RAW16_H
 
+/**
+ * @file
+ * Pull routine of the sample load filter for uncompressed sixteen-bit waves.
+ */
+
 #include "n64/libultra/include/wavetable.h"
 
 /**

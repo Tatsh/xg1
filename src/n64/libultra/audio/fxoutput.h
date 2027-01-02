@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LIBULTRA_AUDIO_FXOUTPUT_H
 #define XG1_N64_LIBULTRA_AUDIO_FXOUTPUT_H
 
+/**
+ * @file
+ * Output-tap loader of an effect delay section, with optional chorus resampling.
+ */
+
 #include "n64/libultra/include/audio.h"
 
 /**

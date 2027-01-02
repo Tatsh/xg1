@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_VIREGS_H
 #define XG1_N64_LIBULTRA_VIREGS_H
 
+/**
+ * @file
+ * Addresses and field masks of the video-interface registers and the macros that read and
+ * write an uncached register.
+ */
+
 #include "ultratypes.h"
 
 /** Uncached VI control register. */

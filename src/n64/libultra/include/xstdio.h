@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_XSTDIO_H
 #define XG1_N64_LIBULTRA_XSTDIO_H
 
+/**
+ * @file
+ * Internal printf conversion records, padding and digit tables, and the integer and
+ * floating-point conversion routines.
+ */
+
 #include "format.h"
 
 /** Variadic scalar representation used during a printf conversion. */

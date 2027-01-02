@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_PFSREADWRITEFILE_H
 #define XG1_N64_LIBULTRA_PFSREADWRITEFILE_H
 
+/**
+ * @file
+ * The SDK routine that reads or writes the data of a Controller Pak file, with its directory
+ * status, error code, and inode-cache sentinel.
+ */
+
 #include "n64/libultra/include/io.h"
 
 /** File occupancy, read errors, and the initial inode-cache bank sentinel. */

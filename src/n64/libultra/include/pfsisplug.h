@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LIBULTRA_PFSISPLUG_H
 #define XG1_N64_LIBULTRA_PFSISPLUG_H
 
+/**
+ * @file
+ * The SDK routine that reports which controller ports have a Controller Pak inserted.
+ */
+
 #include "n64/libultra/include/os.h"
 
 /** Query Controller Pak presence through serial-interface status transfers.

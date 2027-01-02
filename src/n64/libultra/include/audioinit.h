@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_AUDIOINIT_H
 #define XG1_N64_LIBULTRA_AUDIOINIT_H
 
+/**
+ * @file
+ * Constructors of the SDK synthesiser, compressed-sequence player, sequence player, sound
+ * player, and bank file, their configuration records, and the audio interface frequency setter.
+ */
+
 #include "audio.h"
 #include "cache.h"
 
@@ -11,7 +17,10 @@ enum {
 };
 
 /** Fixed sound-player heartbeat period in microseconds. */
-enum { AL_SNDP_FRAME_MICROSECONDS = 16000 };
+enum {
+    AL_SNDP_FRAME_MICROSECONDS =
+        16000 /*!< Sound-player heartbeat period of sixteen milliseconds. */
+};
 
 /** Synthesiser resources and output format; the N64 layout occupies 36 bytes. */
 struct ALSynConfig {

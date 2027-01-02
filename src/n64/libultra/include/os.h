@@ -1,26 +1,56 @@
 #ifndef XG1_OS_H
 #define XG1_OS_H
 
+/**
+ * @file
+ * SDK kernel interface (threads, message queues, events, timers, interrupt masks, PI device
+ * management, and cache maintenance).
+ */
+
 #include "ultratypes.h"
 
+/** Thread scheduling priority; a higher value runs first. */
 typedef s32 OSPri;
+/** Thread identifier supplied to osCreateThread. */
 typedef s32 OSId;
+/** Time in CPU counter ticks, extended to 64 bits. */
 typedef u64 OSTime;
 
+/** Priority of the VI manager thread. */
 #define OS_PRIORITY_VIMGR 254
+/** Priority of the PI manager thread. */
 #define OS_PRIORITY_PIMGR 150
+/** Priority of the idle thread. */
 #define OS_PRIORITY_IDLE 0
+/** Television system identifier of PAL consoles. */
 #define OS_TV_PAL 0
+/** Television system identifier of NTSC consoles. */
 #define OS_TV_NTSC 1
+/** Television system identifier of MPAL consoles. */
 #define OS_TV_MPAL 2
 
-/** @ghidraAddress USA: 0x80000300 */
+/** Television system identifier that the IPL3 stores at boot, one of the OS_TV values.
+ * @ghidraAddress USA: 0x80000300
+ */
 extern u32 g_dwTvSystem;
 
-/** @ghidraAddress USA: 0x8007fed0 */
+/** Translate a virtual address to a physical address.
+ * Addresses from K0BASE to below K2BASE drop their segment bits; other addresses go through
+ * __osProbeTLB.
+ * @param virtualAddress Address to translate.
+ * @return Physical address, or 0xffffffff when a mapped address lacks a valid TLB entry.
+ * @ghidraAddress USA: 0x8007fed0
+ */
 u32 osVirtualToPhysical(void *virtualAddress);
 
-/** @ghidraAddress USA: 0x80089090 */
+/** Program the AI DMA address and length registers with the next audio buffer.
+ * A buffer that follows one ending at 0x2000 modulo 0x4000 starts 0x2000 bytes lower, and the
+ * adjustment flag is updated before the busy check.
+ * @param buffer RDRAM buffer of 16-bit stereo samples.
+ * @param size Number of bytes in the buffer.
+ * @return Zero after programming the registers, or minus one when the AI reports busy.
+ * @ghidraAddress USA: 0x80089090
+ */
 s32 osAiSetNextBuffer(void *buffer, u32 size);
 
 /** Translate a mapped virtual address through the R4300 TLB.
@@ -32,104 +62,117 @@ s32 osAiSetNextBuffer(void *buffer, u32 size);
  */
 u32 __osProbeTLB(void *virtualAddress);
 
+/** Saved floating-point register pair, as one double or as two singles. */
 typedef union {
+    /** Single-precision view of the register pair. */
     struct {
-        f32 f_odd;
-        f32 f_even;
-    } f;
-    f64 d;
+        f32 f_odd;  /*!< Odd-numbered register of the pair. */
+        f32 f_even; /*!< Even-numbered register of the pair. */
+    } f;            /*!< Single-precision view. */
+    f64 d;          /*!< Double-precision view. */
 } __OSfp;
 
+/** CPU state saved when a thread stops running and restored when it resumes.
+ * General registers are saved as 64-bit values in register order, omitting zero, k0, and k1.
+ */
 typedef struct {
-    u64 at;
-    u64 v0;
-    u64 v1;
-    u64 a0;
-    u64 a1;
-    u64 a2;
-    u64 a3;
-    u64 t0;
-    u64 t1;
-    u64 t2;
-    u64 t3;
-    u64 t4;
-    u64 t5;
-    u64 t6;
-    u64 t7;
-    u64 s0;
-    u64 s1;
-    u64 s2;
-    u64 s3;
-    u64 s4;
-    u64 s5;
-    u64 s6;
-    u64 s7;
-    u64 t8;
-    u64 t9;
-    u64 gp;
-    u64 sp;
-    u64 s8;
-    u64 ra;
-    u64 lo;
-    u64 hi;
-    u32 sr;
-    u32 pc;
-    u32 cause;
-    u32 badvaddr;
-    u32 rcp;
-    u32 fpcsr;
-    __OSfp fp0;
-    __OSfp fp2;
-    __OSfp fp4;
-    __OSfp fp6;
-    __OSfp fp8;
-    __OSfp fp10;
-    __OSfp fp12;
-    __OSfp fp14;
-    __OSfp fp16;
-    __OSfp fp18;
-    __OSfp fp20;
-    __OSfp fp22;
-    __OSfp fp24;
-    __OSfp fp26;
-    __OSfp fp28;
-    __OSfp fp30;
+    u64 at;       /*!< Assembler temporary register. */
+    u64 v0;       /*!< First result register. */
+    u64 v1;       /*!< Second result register. */
+    u64 a0;       /*!< First argument register; osCreateThread stores the entry argument. */
+    u64 a1;       /*!< Second argument register. */
+    u64 a2;       /*!< Third argument register. */
+    u64 a3;       /*!< Fourth argument register. */
+    u64 t0;       /*!< Temporary register t0. */
+    u64 t1;       /*!< Temporary register t1. */
+    u64 t2;       /*!< Temporary register t2. */
+    u64 t3;       /*!< Temporary register t3. */
+    u64 t4;       /*!< Temporary register t4. */
+    u64 t5;       /*!< Temporary register t5. */
+    u64 t6;       /*!< Temporary register t6. */
+    u64 t7;       /*!< Temporary register t7. */
+    u64 s0;       /*!< Saved register s0. */
+    u64 s1;       /*!< Saved register s1. */
+    u64 s2;       /*!< Saved register s2. */
+    u64 s3;       /*!< Saved register s3. */
+    u64 s4;       /*!< Saved register s4. */
+    u64 s5;       /*!< Saved register s5. */
+    u64 s6;       /*!< Saved register s6. */
+    u64 s7;       /*!< Saved register s7. */
+    u64 t8;       /*!< Temporary register t8. */
+    u64 t9;       /*!< Temporary register t9. */
+    u64 gp;       /*!< Global pointer register. */
+    u64 sp;       /*!< Stack pointer register. */
+    u64 s8;       /*!< Saved register s8, also the frame pointer. */
+    u64 ra;       /*!< Return address; osCreateThread stores __osCleanupThread. */
+    u64 lo;       /*!< Multiply and divide LO register. */
+    u64 hi;       /*!< Multiply and divide HI register. */
+    u32 sr;       /*!< CP0 Status register, including the CPU interrupt mask. */
+    u32 pc;       /*!< Resume address; osCreateThread stores the entry point. */
+    u32 cause;    /*!< CP0 Cause register at the last exception. */
+    u32 badvaddr; /*!< CP0 BadVAddr register at the last address exception. */
+    u32 rcp;      /*!< RCP interrupt mask of the thread, in bits zero through five. */
+    u32 fpcsr;    /*!< Floating-point control and status register. */
+    __OSfp fp0;   /*!< Floating-point register pair f0 and f1. */
+    __OSfp fp2;   /*!< Floating-point register pair f2 and f3. */
+    __OSfp fp4;   /*!< Floating-point register pair f4 and f5. */
+    __OSfp fp6;   /*!< Floating-point register pair f6 and f7. */
+    __OSfp fp8;   /*!< Floating-point register pair f8 and f9. */
+    __OSfp fp10;  /*!< Floating-point register pair f10 and f11. */
+    __OSfp fp12;  /*!< Floating-point register pair f12 and f13. */
+    __OSfp fp14;  /*!< Floating-point register pair f14 and f15. */
+    __OSfp fp16;  /*!< Floating-point register pair f16 and f17. */
+    __OSfp fp18;  /*!< Floating-point register pair f18 and f19. */
+    __OSfp fp20;  /*!< Floating-point register pair f20 and f21. */
+    __OSfp fp22;  /*!< Floating-point register pair f22 and f23. */
+    __OSfp fp24;  /*!< Floating-point register pair f24 and f25. */
+    __OSfp fp26;  /*!< Floating-point register pair f26 and f27. */
+    __OSfp fp28;  /*!< Floating-point register pair f28 and f29. */
+    __OSfp fp30;  /*!< Floating-point register pair f30 and f31. */
 } __OSThreadContext;
 
+/** Kernel thread record. */
 typedef struct OSThread {
-    struct OSThread *next;
-    OSPri priority;
-    struct OSThread **queue;
-    struct OSThread *tlnext;
-    u16 state;
-    u16 flags;
-    OSId id;
-    s32 fp;
-    __OSThreadContext context;
+    struct OSThread *next;     /*!< Next thread in the queue of this thread, by priority. */
+    OSPri priority;            /*!< Scheduling priority. */
+    struct OSThread **queue;   /*!< Queue of this thread while it waits or is runnable. */
+    struct OSThread *tlnext;   /*!< Next thread in the active-thread list. */
+    u16 state;                 /*!< Scheduling state, one of the OS_STATE values. */
+    u16 flags;                 /*!< Fault flags; the exception handler sets 2 for a fault. */
+    OSId id;                   /*!< Identifier supplied at creation. */
+    s32 fp;                    /*!< Nonzero once the thread has used the floating-point unit. */
+    __OSThreadContext context; /*!< Saved CPU state. */
 } OSThread;
 
+/** Thread state of a created or stopped thread. */
 #define OS_STATE_STOPPED 1
+/** Thread state of a thread in the run queue. */
 #define OS_STATE_RUNNABLE 2
 /** A thread blocked on a message or scheduler queue. */
 #define OS_STATE_WAITING 8
 
+/** Sentinel that ends every thread queue, with a priority of minus one. */
 typedef struct {
-    OSThread *next;
-    OSPri priority;
+    OSThread *next; /*!< Always null. */
+    OSPri priority; /*!< Lowest priority, below every thread. */
 } OSThreadQueueTail;
 
+/** Circular message queue; see struct OSMesgQueue. */
 typedef struct OSMesgQueue OSMesgQueue;
 
+/** Message value passed through a queue. */
 typedef void *OSMesg;
+/** Event identifier, one of the OS_EVENT values. */
 typedef u32 OSEvent;
 
+/** Circular message queue with queues of waiting receivers and senders. */
 struct OSMesgQueue {
-    OSThread *mtQueue;
-    OSThread *fullQueue;
-    s32 validCount;
-    s32 first;
-    s32 msgCount;
-    OSMesg *msg;
+    OSThread *mtQueue;   /*!< Threads waiting for a message while the queue is empty. */
+    OSThread *fullQueue; /*!< Threads waiting for space while the queue is full. */
+    s32 validCount;      /*!< Number of messages in the queue. */
+    s32 first;           /*!< Index of the oldest message in msg. */
+    s32 msgCount;        /*!< Capacity of msg in messages. */
+    OSMesg *msg;         /*!< Message storage of msgCount entries. */
 };
 
 /** OS timer linked into the delta-ordered timer queue. */
@@ -142,7 +185,17 @@ typedef struct OSTimer {
     OSMesg msg;           /*!< Message posted when the timer expires. */
 } OSTimer;
 
-/** @ghidraAddress USA: 0x8008ac50 */
+/** Start a timer that posts a message to a queue when it expires.
+ * A zero countdown uses the interval as the first delay. Inserting the timer at the head of
+ * the timer queue reprograms the timer interrupt.
+ * @param timer Writable timer record, not linked into the timer queue.
+ * @param countdown First delay in counter ticks, or zero to use interval.
+ * @param interval Repeat interval in counter ticks, or zero for a one-shot timer.
+ * @param queue Queue receiving the expiration message, or null for none.
+ * @param message Message posted on each expiration.
+ * @return Zero.
+ * @ghidraAddress USA: 0x8008ac50
+ */
 s32 osSetTimer(
     OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *queue, OSMesg message);
 
@@ -160,10 +213,14 @@ OSTime __osInsertTimer(OSTimer *timer);
  */
 extern OSTimer *g_pTimerListSentinel;
 
-/** @ghidraAddress USA: 0x8015f634 */
+/** Number of VI retraces that the VI manager has handled since timer services started.
+ * @ghidraAddress USA: 0x8015f634
+ */
 extern u32 g_dwViRetraceCounter;
 
-/** @ghidraAddress USA: 0x8007fac0 */
+/** Clear the OS time, base counter, and retrace counter, and empty the timer queue.
+ * @ghidraAddress USA: 0x8007fac0
+ */
 void __osTimerServicesInit(void);
 
 /** Advance the delta-ordered timer queue after a CPU counter interrupt.
@@ -177,15 +234,23 @@ void __osTimerServicesInit(void);
  */
 void __osTimerInterrupt(void);
 
+/** Queue and message registered for one OS event. */
 typedef struct __OSEventState {
-    OSMesgQueue *messageQueue;
-    OSMesg message;
+    OSMesgQueue *messageQueue; /*!< Queue receiving the event message, or null for none. */
+    OSMesg message;            /*!< Message posted when the event occurs. */
 } __OSEventState;
 
-/** @ghidraAddress USA: 0x8015f588 */
+/** Registered queue and message of each event, indexed by OSEvent.
+ * @ghidraAddress USA: 0x8015f588
+ */
 extern __OSEventState g_adOsEventStates[];
 
-/** @ghidraAddress USA: 0x8007f7e0 */
+/** Register the queue and message that an event posts, under interrupt exclusion.
+ * @param event Event identifier, one of the OS_EVENT values.
+ * @param queue Queue receiving the message, or null to disable the event message.
+ * @param message Message posted when the event occurs.
+ * @ghidraAddress USA: 0x8007f7e0
+ */
 void osSetEventMesg(OSEvent event, OSMesgQueue *queue, OSMesg message);
 
 /** Signal-processor task completion event. */
@@ -205,10 +270,16 @@ void osSetEventMesg(OSEvent event, OSMesgQueue *queue, OSMesg message);
 /** Reset warning delivered before the nonmaskable interrupt. */
 #define OS_EVENT_PRENMI 14
 
-/** @ghidraAddress USA: 0x80090f9c */
+/** Post the PI event message from the disk interrupt path without calling osSendMesg.
+ * The message is appended when a queue is registered and has space, and the first thread
+ * waiting on the queue moves to the run queue. The running thread is not rescheduled.
+ * @ghidraAddress USA: 0x80090f9c
+ */
 void __osLeoResume(void);
 
-/** @ghidraAddress USA: 0x8009a5f8 */
+/** Sentinel that ends every thread queue, with a null next pointer and priority minus one.
+ * @ghidraAddress USA: 0x8009a5f8
+ */
 extern OSThreadQueueTail g_adOsThreadTail;
 
 /** Initialise the retail OS before creating threads or starting device managers.
@@ -255,10 +326,18 @@ void __osCleanupThread(void);
  */
 void osStartThread(OSThread *thread);
 
-/** @ghidraAddress USA: 0x8007e520 */
+/** Initialise an empty message queue over caller storage.
+ * Both waiting-thread queues start at the thread queue sentinel.
+ * @param queue Writable queue record.
+ * @param messages Storage of count messages.
+ * @param count Capacity of the queue in messages.
+ * @ghidraAddress USA: 0x8007e520
+ */
 void osCreateMesgQueue(OSMesgQueue *queue, OSMesg *messages, s32 count);
 
+/** Queue operation flag that returns at once when the operation cannot proceed. */
 #define OS_MESG_NOBLOCK 0
+/** Queue operation flag that waits until the operation can proceed. */
 #define OS_MESG_BLOCK 1
 
 /** Insert a message at the front of a circular queue, waiting for space when requested.
@@ -273,10 +352,14 @@ void osCreateMesgQueue(OSMesgQueue *queue, OSMesg *messages, s32 count);
  */
 s32 osJamMesg(OSMesgQueue *queue, OSMesg message, s32 flags);
 
+/** Device request priority that appends the request to the command queue. */
 #define OS_MESG_PRI_NORMAL 0
+/** DMA direction from the device to RDRAM. */
 #define OS_READ 0
+/** DMA direction from RDRAM to the device. */
 #define OS_WRITE 1
 
+/** Interrupt mask that disables every CPU and RCP interrupt source. */
 #define OS_IM_NONE 1U
 
 /** Set the enabled CPU and RCP interrupt sources under the global interrupt policy.
@@ -313,13 +396,21 @@ void __osRestoreInt(u32 mask);
  */
 u32 osGetCount(void);
 
-/** @ghidraAddress USA: 0x8007f190 */
+/** Read the time since timer services started, in counter ticks.
+ * @return g_qwOsCurrentTime plus the counter ticks since g_dwOsBaseCounter, read under
+ * interrupt exclusion.
+ * @ghidraAddress USA: 0x8007f190
+ */
 OSTime osGetTime(void);
 
-/** @ghidraAddress USA: 0x8015f628 */
+/** 64-bit time in counter ticks, advanced by the VI manager at each retrace.
+ * @ghidraAddress USA: 0x8015f628
+ */
 extern OSTime g_qwOsCurrentTime;
 
-/** @ghidraAddress USA: 0x8015f630 */
+/** CPU counter value at the retrace that last advanced g_qwOsCurrentTime.
+ * @ghidraAddress USA: 0x8015f630
+ */
 extern u32 g_dwOsBaseCounter;
 
 /** Set the CPU Compare register used to schedule the next timer interrupt.
@@ -328,16 +419,29 @@ extern u32 g_dwOsBaseCounter;
  */
 void __osSetCompare(u32 value);
 
-/** @ghidraAddress USA: 0x8015f638 */
+/** CPU counter value when the timer interrupt was last programmed or serviced.
+ * @ghidraAddress USA: 0x8015f638
+ */
 extern u32 g_dwOsTimerCounter;
 
-/** @ghidraAddress USA: 0x8007fcc4 */
+/** Program the timer interrupt to fire a delay after the current counter value.
+ * The counter value is recorded in g_dwOsTimerCounter under interrupt exclusion.
+ * @param delay Counter ticks until the interrupt; only the low 32 bits of the sum are used.
+ * @ghidraAddress USA: 0x8007fcc4
+ */
 void __osSetTimerIntr(OSTime delay);
 
-/** @ghidraAddress USA: 0x80091580 */
+/** Add interrupt sources to g_dwOsGlobalInterruptMask under interrupt exclusion.
+ * @param mask Bits to set in the global interrupt policy.
+ * @ghidraAddress USA: 0x80091580
+ */
 void __osSetGlobalIntMask(u32 mask);
 
-/** @ghidraAddress USA: 0x80091520 */
+/** Remove interrupt sources from g_dwOsGlobalInterruptMask under interrupt exclusion.
+ * The global enable bit and bit 0x400 of the mask are never cleared.
+ * @param mask Bits to clear in the global interrupt policy.
+ * @ghidraAddress USA: 0x80091520
+ */
 void __osResetGlobalIntMask(u32 mask);
 
 /** Yield the running thread to the scheduler while preserving its interrupt mask.
@@ -359,16 +463,24 @@ void osYieldThread(void);
  */
 s32 osRecvMesg(OSMesgQueue *queue, OSMesg *message, s32 flags);
 
-/** @ghidraAddress USA: 0x801608b0 */
+/** Single-message queue whose token serialises SI access.
+ * @ghidraAddress USA: 0x801608b0
+ */
 extern OSMesgQueue g_siAccessQueue;
 
-/** @ghidraAddress USA: 0x801608a8 */
+/** Storage of the SI access token message.
+ * @ghidraAddress USA: 0x801608a8
+ */
 extern OSMesg g_pSiAccessTokenMessage;
 
-/** @ghidraAddress USA: 0x80162eb0 */
+/** Single-message queue whose token serialises PI access.
+ * @ghidraAddress USA: 0x80162eb0
+ */
 extern OSMesgQueue g_adPiAccessQueue;
 
-/** @ghidraAddress USA: 0x80162ea8 */
+/** Storage of the PI access token message.
+ * @ghidraAddress USA: 0x80162ea8
+ */
 extern OSMesg g_pPiAccessTokenMessage;
 
 /** Insert a message at the back of a circular queue, waiting for space when requested.
@@ -423,10 +535,14 @@ struct OSPiHandle {
         transferInfo; /*!< Disk transfer state shared by manager and interrupt routines. */
 };
 
-/** @ghidraAddress USA: 0x80161da8 */
+/** PI handle of cartridge ROM, filled by the cartridge ROM initialisation.
+ * @ghidraAddress USA: 0x80161da8
+ */
 extern OSPiHandle g_piCartridgeHandle;
 
-/** @ghidraAddress USA: 0x8009b7f4 */
+/** Head of the linked list of registered PI handles.
+ * @ghidraAddress USA: 0x8009b7f4
+ */
 extern OSPiHandle *g_pRegisteredPiHandleList;
 
 /** Common header for device-manager requests and completion notification. */
@@ -506,43 +622,87 @@ typedef struct {
                        u32 size); /*!< Handle-based DMA start; zero requests event completion. */
 } OSDevMgr;
 
-/** @ghidraAddress USA: 0x8009b7d8 */
+/** PI device manager.
+ * @ghidraAddress USA: 0x8009b7d8
+ */
 extern OSDevMgr g_adPiDeviceManager;
 
-/** @ghidraAddress USA: 0x800919e0 */
+/** Return the command queue of the PI device manager.
+ * @return The command queue, or null when the manager is inactive.
+ * @ghidraAddress USA: 0x800919e0
+ */
 OSMesgQueue *osPiGetCmdQueue(void);
 
-/** @ghidraAddress USA: 0x8009a608 */
+/** Thread that is running, or null before the first dispatch.
+ * @ghidraAddress USA: 0x8009a608
+ */
 extern OSThread *g_pOsRunningThread;
 
-/** @ghidraAddress USA: 0x8009a604 */
+/** Head of the list of created threads, linked through tlnext and ended by g_adOsThreadTail.
+ * @ghidraAddress USA: 0x8009a604
+ */
 extern OSThread *g_pOsActiveThreadList;
 
-/** @ghidraAddress USA: 0x8007f090 */
+/** Remove a thread from its queue and the active-thread list under interrupt exclusion.
+ * Destroying the running thread dispatches the next runnable thread.
+ * @param thread Thread to destroy, or null for the running thread.
+ * @ghidraAddress USA: 0x8007f090
+ */
 void osDestroyThread(OSThread *thread);
 
-/** @ghidraAddress USA: 0x8007ee24 */
+/** Pop the highest-priority runnable thread and resume it.
+ * The thread becomes running, and its saved CPU interrupt mask and RCP interrupt mask are each
+ * intersected with g_dwOsGlobalInterruptMask before its context is restored.
+ * @ghidraAddress USA: 0x8007ee24
+ */
 void __osDispatchThread(void);
 
-/** @ghidraAddress USA: 0x8009a600 */
+/** Queue of runnable threads in descending priority order.
+ * @ghidraAddress USA: 0x8009a600
+ */
 extern OSThread *g_pOsRunQueue;
 
-/** @ghidraAddress USA: 0x8007edcc */
+/** Insert a thread into a priority queue after every thread of equal or higher priority.
+ * @param queue Queue head.
+ * @param thread Thread to insert; its queue member is set to the queue.
+ * @ghidraAddress USA: 0x8007edcc
+ */
 void __osEnqueueThread(OSThread **queue, OSThread *thread);
 
-/** @ghidraAddress USA: 0x8007ee14 */
+/** Remove and return the first thread of a queue.
+ * @param queue Queue head.
+ * @return The first thread, or the queue sentinel when the queue is empty.
+ * @ghidraAddress USA: 0x8007ee14
+ */
 OSThread *__osPopThread(OSThread **queue);
 
-/** @ghidraAddress USA: 0x8007eccc */
+/** Save the running thread, insert it into a queue, and dispatch the next runnable thread.
+ * @param queue Queue that receives the running thread, or null to save without queueing.
+ * @ghidraAddress USA: 0x8007eccc
+ */
 void __osEnqueueAndYield(OSThread **queue);
 
-/** @ghidraAddress USA: 0x8007fa80 */
+/** Unlink a thread from a queue; a thread absent from the queue is ignored.
+ * @param queue Queue head.
+ * @param thread Thread to remove.
+ * @ghidraAddress USA: 0x8007fa80
+ */
 void __osDequeueThread(OSThread **queue, OSThread *thread);
 
-/** @ghidraAddress USA: 0x80089980 */
+/** Read the priority of a thread.
+ * @param thread Thread to query, or null for the running thread.
+ * @return The priority of the thread.
+ * @ghidraAddress USA: 0x80089980
+ */
 s32 osGetThreadPri(OSThread *thread);
 
-/** @ghidraAddress USA: 0x8007f850 */
+/** Change the priority of a thread under interrupt exclusion.
+ * A queued thread other than the running thread is reinserted into its queue. The running
+ * thread yields when the run queue then has a higher-priority thread.
+ * @param thread Thread to change, or null for the running thread.
+ * @param priority New priority.
+ * @ghidraAddress USA: 0x8007f850
+ */
 void osSetThreadPri(OSThread *thread, OSPri priority);
 
 #endif

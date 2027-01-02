@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_PFSCHECKER_H
 #define XG1_N64_LIBULTRA_PFSCHECKER_H
 
+/**
+ * @file
+ * The SDK routine that checks and repairs the Controller Pak file system, with its limits and
+ * the inode cache it uses.
+ */
+
 #include "io.h"
 #include "n64/libultra/include/pfsidentify.h"
 

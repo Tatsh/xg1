@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_DEVMGR_H
 #define XG1_N64_LIBULTRA_DEVMGR_H
 
+/**
+ * @file
+ * I/O message types and the thread routine of the SDK device manager that services PI DMA
+ * requests.
+ */
+
 #include "n64/libultra/include/os.h"
 
 /** Immediate return of an I/O message without DMA or access-token acquisition. */

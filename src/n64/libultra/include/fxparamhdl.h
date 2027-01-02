@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_INCLUDE_FXPARAMHDL_H
 #define XG1_N64_LIBULTRA_INCLUDE_FXPARAMHDL_H
 
+/**
+ * @file
+ * Parameter numbering and conversion constants of the SDK handler that sets the delay-section
+ * controls of an audio effect.
+ */
+
 #include "n64/libultra/include/audio.h"
 
 /** Encoding of a section number and its control in an effect parameter number. */

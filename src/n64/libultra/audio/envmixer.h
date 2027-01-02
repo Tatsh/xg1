@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LIBULTRA_AUDIO_ENVMIXER_H
 #define XG1_N64_LIBULTRA_AUDIO_ENVMIXER_H
 
+/**
+ * @file
+ * Pull routine, fixed-point limits, and equal-power gain table of the per-voice envelope mixer.
+ */
+
 #include "n64/libultra/include/audio.h"
 #include "n64/libultra/include/mantissa_exponent.h"
 

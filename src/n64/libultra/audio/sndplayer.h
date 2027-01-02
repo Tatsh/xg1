@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LIBULTRA_AUDIO_SNDPLAYER_H
 #define XG1_N64_LIBULTRA_AUDIO_SNDPLAYER_H
 
+/**
+ * @file
+ * Event handler of the sound player, with its internal event types and timing limits.
+ */
+
 #include "n64/libultra/include/audio.h"
 
 /** Internal sound-player event types and envelope scheduling limits. */

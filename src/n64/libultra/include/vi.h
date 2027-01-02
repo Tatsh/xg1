@@ -1,6 +1,12 @@
 #ifndef XG1_VI_H
 #define XG1_VI_H
 
+/**
+ * @file
+ * The SDK video-interface manager: its thread, queues, and contexts, the video mode records,
+ * and the routines that set the mode, scale, frame buffer, and retrace events.
+ */
+
 #include "os.h"
 
 /** VI-manager event message types delivered by the hardware event dispatcher. */

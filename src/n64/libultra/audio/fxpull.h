@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LIBULTRA_AUDIO_FXPULL_H
 #define XG1_N64_LIBULTRA_AUDIO_FXPULL_H
 
+/**
+ * @file
+ * Delay-ring transfer helpers and downmix constants of the auxiliary effect pull.
+ */
+
 #include "n64/libultra/audio/fxoutput.h"
 #include "n64/libultra/include/audio.h"
 

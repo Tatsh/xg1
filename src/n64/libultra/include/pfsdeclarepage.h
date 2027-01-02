@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LIBULTRA_PFSDECLAREPAGE_H
 #define XG1_N64_LIBULTRA_PFSDECLAREPAGE_H
 
+/**
+ * @file
+ * The SDK routine that allocates and links free pages of one Controller Pak bank.
+ */
+
 #include "n64/libultra/include/io.h"
 
 /** Claim free pages from one Controller Pak bank, linking and clearing selected pages.

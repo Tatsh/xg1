@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_CSEQNEXT_H
 #define XG1_N64_LIBULTRA_CSEQNEXT_H
 
+/**
+ * @file
+ * Byte-stream encodings of compressed MIDI sequences and the SDK routine that decodes the next
+ * event of a sequence.
+ */
+
 #include "audio.h"
 
 /** Compressed sequence byte-stream commands and encodings. */

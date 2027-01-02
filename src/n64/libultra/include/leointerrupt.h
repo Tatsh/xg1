@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_LEOINTERRUPT_H
 #define XG1_N64_LIBULTRA_LEOINTERRUPT_H
 
+/**
+ * @file
+ * 64DD disk-drive registers, status and buffer-manager bits, and the SDK routines that service
+ * a disk interrupt and reset the buffer manager after an abnormal transfer.
+ */
+
 #include "epirawdma.h"
 
 /** Physical disk status address passed to handle-based raw I/O. */

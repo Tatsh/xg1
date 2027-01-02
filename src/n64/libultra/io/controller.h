@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LIBULTRA_IO_CONTROLLER_H
 #define XG1_N64_LIBULTRA_IO_CONTROLLER_H
 
+/**
+ * @file
+ * Controller-interface initialisation constants and globals, including the EEPROM timer queue.
+ */
+
 #include "n64/libultra/include/initialize.h"
 
 /** Controller power-up delay and time conversion units. */

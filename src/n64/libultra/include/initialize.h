@@ -1,6 +1,13 @@
 #ifndef XG1_N64_LIBULTRA_INITIALIZE_H
 #define XG1_N64_LIBULTRA_INITIALIZE_H
 
+/**
+ * @file
+ * Globals that osInitialize() configures (clock rates, reset type, and the NMI buffer) and the
+ * SDK routines for the CPU status and floating-point control registers, the exception vector,
+ * the instruction cache, and the debugger TLB mapping.
+ */
+
 #include "n64/libultra/include/io.h"
 
 /** Nonzero after osInitialize begins configuring the retail runtime.

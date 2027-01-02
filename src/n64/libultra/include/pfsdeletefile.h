@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LIBULTRA_PFSDELETEFILE_H
 #define XG1_N64_LIBULTRA_PFSDELETEFILE_H
 
+/**
+ * @file
+ * The SDK routines that delete a Controller Pak file and release its chain of pages.
+ */
+
 #include "io.h"
 
 /** Whether chain release frees its initial page before calculating its checksum. */

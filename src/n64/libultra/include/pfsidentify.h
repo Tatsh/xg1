@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_PFSIDENTIFY_H
 #define XG1_N64_LIBULTRA_PFSIDENTIFY_H
 
+/**
+ * @file
+ * The SDK routines that detect a Controller Pak, read and verify its identity blocks, and
+ * initialise its file-system handle, with their status codes and page geometry.
+ */
+
 #include "n64/libultra/include/pfsrepairpackid.h"
 
 /** Accessory-identification status codes and filesystem page geometry. */

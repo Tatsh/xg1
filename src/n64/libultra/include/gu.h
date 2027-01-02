@@ -1,6 +1,12 @@
 #ifndef XG1_GU_H
 #define XG1_GU_H
 
+/**
+ * @file
+ * SDK graphics utility routines that build RSP fixed-point matrices for viewing, projection,
+ * rotation, scaling, and translation, and convert between fixed-point and float matrices.
+ */
+
 #include "common/libultra/include/gu.h"
 #include "gbi.h"
 

@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_AUDIOFRAME_H
 #define XG1_N64_LIBULTRA_AUDIOFRAME_H
 
+/**
+ * @file
+ * The SDK synthesiser routine that services audio players and builds the RSP commands of one
+ * output frame.
+ */
+
 #include "n64/libultra/include/audio.h"
 
 /** Build RSP commands for an interleaved stereo output frame.

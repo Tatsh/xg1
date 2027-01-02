@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_EPIRAWDMA_H
 #define XG1_N64_LIBULTRA_EPIRAWDMA_H
 
+/**
+ * @file
+ * PI domain-one timing registers, the last device handle selected for each PI domain, and the
+ * SDK routine that starts a raw DMA through a PI handle.
+ */
+
 #include "io.h"
 
 /** Uncached PI domain-one latency register. */

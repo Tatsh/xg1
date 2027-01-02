@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_ABI_H
 #define XG1_N64_LIBULTRA_ABI_H
 
+/**
+ * @file
+ * Audio binary interface of the SDK: the RSP audio command record, its opcodes and flags, and
+ * the macros that encode each command.
+ */
+
 #include "ultratypes.h"
 
 /** Two consecutive words of an RSP audio command, in N64 memory order. */

@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_PFSREPAIRPACKID_H
 #define XG1_N64_LIBULTRA_PFSREPAIRPACKID_H
 
+/**
+ * @file
+ * The SDK routine that probes Controller Pak banks and rewrites damaged identity blocks, with
+ * its constants and identity record.
+ */
+
 #include "n64/libultra/include/io.h"
 
 /** Constants for probing Controller Pak banks and replacing redundant identity blocks. */

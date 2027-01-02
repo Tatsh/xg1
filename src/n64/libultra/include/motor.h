@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_MOTOR_H
 #define XG1_N64_LIBULTRA_MOTOR_H
 
+/**
+ * @file
+ * The SDK Rumble Pak interface, with its prebuilt PIF packets and write patterns, and the
+ * routines that initialise, start, and stop the motor.
+ */
+
 #include "io.h"
 
 /** Controller query status bit indicating an attached accessory. */

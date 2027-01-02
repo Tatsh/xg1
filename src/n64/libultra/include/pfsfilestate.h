@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LIBULTRA_PFSFILESTATE_H
 #define XG1_N64_LIBULTRA_PFSFILESTATE_H
 
+/**
+ * @file
+ * The SDK Controller Pak file-state record and the routine that fills it for one file.
+ */
+
 #include "n64/libultra/include/io.h"
 
 /** Complete 32-byte SDK file-state record; native alignment follows the game name. */

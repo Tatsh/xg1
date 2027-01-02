@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LIBULTRA_AUDIO_FXNEW_H
 #define XG1_N64_LIBULTRA_AUDIO_FXNEW_H
 
+/**
+ * @file
+ * Built-in parameter streams that alFxNew reads for the SDK effect presets.
+ */
+
 #include "n64/libultra/include/audioinit.h"
 
 /**

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LIBULTRA_SPTASK_H
 #define XG1_N64_LIBULTRA_SPTASK_H
 
+/**
+ * @file
+ * RSP task types and the microcode text size used when the SDK starts an RSP task.
+ */
+
 #include "n64/libultra/include/io.h"
 
 /** RSP task type for a graphics display list. */

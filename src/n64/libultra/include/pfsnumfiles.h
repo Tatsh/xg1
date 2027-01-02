@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LIBULTRA_PFSNUMFILES_H
 #define XG1_N64_LIBULTRA_PFSNUMFILES_H
 
+/**
+ * @file
+ * The SDK routine that counts the used and available Controller Pak directory entries.
+ */
+
 #include "n64/libultra/include/io.h"
 
 /**

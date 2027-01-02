@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LIBULTRA_PFSALLOCATEFILE_H
 #define XG1_N64_LIBULTRA_PFSALLOCATEFILE_H
 
+/**
+ * @file
+ * The SDK routine that creates a Controller Pak file, and its directory status codes.
+ */
+
 #include "n64/libultra/include/io.h"
 
 /** No unused Controller Pak directory entry is available. */

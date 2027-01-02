@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_INCLUDE_MANTISSA_EXPONENT_H
 #define XG1_N64_LIBULTRA_INCLUDE_MANTISSA_EXPONENT_H
 
+/**
+ * @file
+ * Routines that scale a double by a power of two and split a double into its mantissa and
+ * binary exponent.
+ */
+
 #include "common/libultra/include/ultratypes.h"
 
 /** Multiply a double by a 32-bit integer power of two, leaving exponent zero unchanged.

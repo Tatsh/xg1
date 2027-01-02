@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LIBULTRA_WAVETABLE_H
 #define XG1_N64_LIBULTRA_WAVETABLE_H
 
+/**
+ * @file
+ * SDK wave-table records with their ADPCM and raw sample formats, and the ADPCM filter routine
+ * that builds decode commands for a voice.
+ */
+
 #include "n64/libultra/include/audio.h"
 
 /** ADPCM predictor coefficients; storage extends by order times predictorCount times eight shorts.
