@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LITPARTICLEUPDATE_H
 #define XG1_N64_LITPARTICLEUPDATE_H
 
+/**
+ * @file
+ * Layout, motion constants, and the per-frame update of lit track particle emitters.
+ */
+
 #include "n64/runtime/graphicsmemory.h"
 #include "n64/weapon/weaponrender_types.h"
 

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SPRITEPARTICLEUPDATE_H
 #define XG1_N64_SPRITEPARTICLEUPDATE_H
 
+/**
+ * @file
+ * Motion constants and the per-frame update of animated sprite particle emitters.
+ */
+
 #include "n64/effect/spriteparticles.h"
 
 /** Particle lifetime, visibility, and random-selection limits verified in the updater. */

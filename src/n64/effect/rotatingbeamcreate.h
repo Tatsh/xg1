@@ -1,6 +1,11 @@
 #ifndef XG1_N64_ROTATINGBEAMCREATE_H
 #define XG1_N64_ROTATINGBEAMCREATE_H
 
+/**
+ * @file
+ * Lifetimes, constants, and the constructor of surface-aligned rotating collision beams.
+ */
+
 #include "n64/effect/rotatingbeamupdate.h"
 #include "n64/weapon/weaponupdate.h"
 
@@ -41,7 +46,7 @@ extern const f32 g_flRotatingBeamInitialScale;
  * sample and side width, returning below ten world units. Otherwise use an extent of 200.
  * After successful allocation, install callbacks and the deferred-rendering flag, construct
  * the surface frame, initialise deployment and lifetime, and copy the racer's gravity.
- * Unused shared-slot storage is preserved. Allocation failure leaves the pool payload alone.
+ * Unused shared-slot storage is preserved. Allocation failure does not write the pool payload.
  * @param racer Readable complete racer record with valid weapon, aim, gravity, and path data.
  * @param surfacePoint Three readable world coordinates; may refer to a racer weapon mount.
  * @param segmentPoint Three readable coordinates defining the cast direction with surfacePoint;

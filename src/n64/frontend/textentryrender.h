@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TEXTENTRYRENDER_H
 #define XG1_N64_TEXTENTRYRENDER_H
 
+/**
+ * @file
+ * Renderer of the text-entry dialog and its prompt and window text formats.
+ */
+
 #include "ultratypes.h"
 
 /**

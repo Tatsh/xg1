@@ -1,6 +1,11 @@
 #ifndef XG1_LZSS_H
 #define XG1_LZSS_H
 
+/**
+ * @file
+ * Loading and decoding of LZSS resources from ROM, and relocation of packed asset pointers.
+ */
+
 #include "ultratypes.h"
 
 /** Compressed-input limit for the wrapper without an encoded byte count. */

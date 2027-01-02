@@ -1,6 +1,11 @@
 #ifndef XG1_GAMESAVEWRITE_H
 #define XG1_GAMESAVEWRITE_H
 
+/**
+ * @file
+ * Encoding of one driver profile into a serialised save.
+ */
+
 #include "n64/frontend/menu.h"
 #include "n64/save/gamesave.h"
 #include "n64/save/gamesavestate.h"

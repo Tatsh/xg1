@@ -1,6 +1,11 @@
 #ifndef XG1_N64_WAVINGARTWORK_H
 #define XG1_N64_WAVINGARTWORK_H
 
+/**
+ * @file
+ * Waving artwork panel allocation, its oscillators and vertex banks, and its texture selection.
+ */
+
 #include "n64/frontend/menuentry.h"
 #include "n64/libultra/include/gbi.h"
 

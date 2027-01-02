@@ -1,6 +1,11 @@
 #ifndef XG1_N64_FIXEDSLIDER_H
 #define XG1_N64_FIXEDSLIDER_H
 
+/**
+ * @file
+ * Fixed-point slider menu items.
+ */
+
 #include "n64/audio/sound.h"
 #include "n64/frontend/gameoptions.h"
 #include "n64/graphics/sprite.h"

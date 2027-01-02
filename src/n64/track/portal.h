@@ -1,6 +1,11 @@
 #ifndef XG1_PORTAL_H
 #define XG1_PORTAL_H
 
+/**
+ * @file
+ * Portal endpoints, transit phases, and the constants shared by portal routines.
+ */
+
 #include "common/vector.h"
 #include "n64/graphics/lighting.h"
 #include "n64/scene/scene.h"

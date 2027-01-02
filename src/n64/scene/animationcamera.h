@@ -1,6 +1,11 @@
 #ifndef XG1_N64_ANIMATIONCAMERA_H
 #define XG1_N64_ANIMATIONCAMERA_H
 
+/**
+ * @file
+ * Projection constants, camera state, and application of scene animation camera slots.
+ */
+
 #include "n64/scene/animationmodel.h"
 
 /** Animation-camera clipping, fog, and colour limits. */

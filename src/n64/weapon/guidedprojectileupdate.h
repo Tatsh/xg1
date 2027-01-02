@@ -1,6 +1,11 @@
 #ifndef XG1_N64_GUIDEDPROJECTILEUPDATE_H
 #define XG1_N64_GUIDEDPROJECTILEUPDATE_H
 
+/**
+ * @file
+ * Updater view, steering constants, and the update callback of the track-guided area projectile.
+ */
+
 #include "n64/weapon/guidedprojectilerender.h"
 
 /** Three-float record copied intact between path and history storage. */

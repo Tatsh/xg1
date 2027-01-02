@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TRACKSELECTIONRENDER_H
 #define XG1_N64_TRACKSELECTIONRENDER_H
 
+/**
+ * @file
+ * Renderer of the track-selection screen and its gradient-bar and control-sheet parameters.
+ */
+
 #include "ultratypes.h"
 
 /** Gradient-bar layout, RGBA channels, and control-sheet frame identifiers. */
@@ -23,7 +28,7 @@ enum {
     TRACK_MENU_DOWN_ARROW_X = 288 * 4,    /*!< Lower-arrow centre X in quarter-pixel units. */
     TRACK_MENU_LOWER_CONTROL_Y = 220 * 4, /*!< Lower controls' centre Y in quarter-pixel units. */
     TRACK_MENU_SPRITE_SCALE_ONE = 65536,  /*!< Unit sprite scale in unsigned 16.16 units. */
-    TRACK_MENU_INCOMING_PREVIEW = 0,      /*!< Current preview keeps its entrance animation. */
+    TRACK_MENU_INCOMING_PREVIEW = 0,      /*!< Current preview retains its entrance animation. */
     TRACK_MENU_OUTGOING_PREVIEW = 1       /*!< Outgoing preview uses stationary record rows. */
 };
 

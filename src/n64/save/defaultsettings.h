@@ -1,6 +1,11 @@
 #ifndef XG1_N64_DEFAULTSETTINGS_H
 #define XG1_N64_DEFAULTSETTINGS_H
 
+/**
+ * @file
+ * Default records and option values of a new game save, and their initialisation.
+ */
+
 #include "n64/save/driverprofileinit.h"
 
 /** Default record scores, initially available tracks, and option values. */

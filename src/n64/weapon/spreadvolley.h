@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SPREADVOLLEY_H
 #define XG1_N64_SPREADVOLLEY_H
 
+/**
+ * @file
+ * Launch of a spread volley of straight projectiles from a racer.
+ */
+
 #include "n64/race/racerphysics.h"
 
 /**

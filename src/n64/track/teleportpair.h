@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TELEPORTPAIR_H
 #define XG1_N64_TELEPORTPAIR_H
 
+/**
+ * @file
+ * Racer teleport portal pairs.
+ */
+
 #include "n64/track/recoveryportal.h"
 
 /** Combat-pool kinds and initial opening duration for a racer teleport pair. */

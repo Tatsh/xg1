@@ -1,6 +1,11 @@
 #ifndef XG1_N64_MENUTRANSITION_H
 #define XG1_N64_MENUTRANSITION_H
 
+/**
+ * @file
+ * Menu frame rendering with fades and framebuffer transitions, and the menu render setup.
+ */
+
 #include "n64/runtime/graphicsmemory.h"
 
 /** Menu render setup dimensions, scatter selector, and fade conversion parameters. */

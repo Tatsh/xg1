@@ -1,6 +1,11 @@
 #ifndef XG1_N64_VEHICLEPREVIEW_H
 #define XG1_N64_VEHICLEPREVIEW_H
 
+/**
+ * @file
+ * Perspective parameters and the renderer of the rotating vehicle model preview.
+ */
+
 #include "n64/frontend/vehiclepreviewdata.h"
 #include "n64/frontend/vehicleselection.h"
 #include "n64/graphics/raceviewportcamera.h"

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCENEALLOCATION_H
 #define XG1_N64_SCENEALLOCATION_H
 
+/**
+ * @file
+ * Allocation of scene objects and the rendering prefix that ordinary scene objects share.
+ */
+
 #include "n64/libultra/include/gbi.h"
 #include "n64/scene/scene.h"
 

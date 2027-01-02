@@ -1,9 +1,14 @@
 #ifndef XG1_N64_LENSFLARELOAD_H
 #define XG1_N64_LENSFLARELOAD_H
 
+/**
+ * @file
+ * Lens flare placements, the reusable flare pool, and the loader and update of flare sources.
+ */
+
 #include "n64/scene/lensflarerender.h"
 
-/** Serialized flare and reusable-pool extents observed in the scene loaders. */
+/** Serialised flare and reusable-pool extents observed in the scene loaders. */
 enum {
     LENS_FLARE_PLACEMENT_HEADER_BYTES = 8,    /*!< Tag and extent bytes before position. */
     LENS_FLARE_PLACEMENT_PARAMETER_BYTES = 7, /*!< Unread bytes between position and RGB. */
@@ -56,7 +61,7 @@ void UpdateSceneLensFlareSource(SceneObject *object, SceneObject *previous);
  * @param pool Optional writable reusable-pool prefix.
  * @param slot Valid pool index when pool is nonnull.
  * @return Placement byte advance, including on capacity or allocation failure.
- * @pre The scene allocator and flare registry are initialized. The pool and slot are
+ * @pre The scene allocator and flare registry are initialised. The pool and slot are
  * valid when supplied; no bounds check is performed for the pool slot.
  * @ghidraAddress USA: 0x800fefb8
  */

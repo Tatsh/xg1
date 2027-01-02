@@ -1,6 +1,11 @@
 #ifndef XG1_N64_MUSICPLAYBACK_H
 #define XG1_N64_MUSICPLAYBACK_H
 
+/**
+ * @file
+ * Compressed sequence, fade, and DMA state of the music playback worker.
+ */
+
 #include "n64/audio/sound.h"
 #include "n64/libultra/include/audio.h"
 #include "n64/libultra/include/os.h"

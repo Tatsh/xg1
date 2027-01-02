@@ -1,6 +1,11 @@
 #ifndef XG1_N64_CHEATLABEL_H
 #define XG1_N64_CHEATLABEL_H
 
+/**
+ * @file
+ * Cheat-code name table and the renderer of the animated label for an unlocked cheat.
+ */
+
 #include "common/animationorientation.h"
 
 /** Dimensions of the ROM cheat-name pointer table. */

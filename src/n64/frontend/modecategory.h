@@ -1,6 +1,11 @@
 #ifndef XG1_N64_MODECATEGORY_H
 #define XG1_N64_MODECATEGORY_H
 
+/**
+ * @file
+ * Decorative sprites and the gradient panel renderer of the race-mode categories.
+ */
+
 #include "gu.h"
 #include "n64/frontend/menuentry.h"
 #include "n64/frontend/menuquad.h"

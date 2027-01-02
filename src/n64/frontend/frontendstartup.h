@@ -1,6 +1,11 @@
 #ifndef XG1_FRONTENDSTARTUP_H
 #define XG1_FRONTENDSTARTUP_H
 
+/**
+ * @file
+ * Frontend startup stages, the startup message, and the location of the runtime overlay.
+ */
+
 #include "n64/frontend/menu.h"
 #include "ultratypes.h"
 

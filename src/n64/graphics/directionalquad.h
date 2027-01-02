@@ -1,6 +1,12 @@
 #ifndef XG1_N64_DIRECTIONALQUAD_H
 #define XG1_N64_DIRECTIONALQUAD_H
 
+/**
+ * @file
+ * The scene object that draws a two-texture quad oriented by a direction or a camera, and its
+ * static display list and vertices.
+ */
+
 #include "n64/graphics/matrix.h"
 #include "n64/graphics/raceviewportcamera.h"
 #include "n64/results/presentation.h"
@@ -58,7 +64,7 @@ extern Vtx g_adDirectionalQuadVertices[DIRECTIONAL_QUAD_VERTICES];
  * as direction and object direction as up. Temporary fog uses 990..1000; final commands
  * restore camera fog onset and terminate the alternate list. Main-list storage is unchanged.
  * @param camera Readable full camera with finite eye coordinates and fog onset other than 1000.
- * @param object Writable 148-byte quad allocation with valid textures and cached scale state.
+ * @param sceneObject Writable 148-byte quad allocation with valid textures and cached scale state.
  * @param bufferIndex Scene matrix bank, zero or one.
  * @pre Alternate storage has room for 22 commands, and the scene matrix pool has one free pair.
  * Orientation inputs are nondegenerate. Scales, positions, and intermediate matrix entries

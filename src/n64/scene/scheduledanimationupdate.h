@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCHEDULEDANIMATIONUPDATE_H
 #define XG1_N64_SCHEDULEDANIMATIONUPDATE_H
 
+/**
+ * @file
+ * Per-frame advancement and reactivation of the scheduled scene animation sequences.
+ */
+
 /** Advance enabled scene schedules or reactivate recently visible idle sequences.
  * Visit the loaded prefix in index order, rereading its count after each sequence.
  * Enabled records with positive startup delay decrement the shared descriptor delay only.

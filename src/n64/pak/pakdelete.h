@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PAKDELETE_H
 #define XG1_N64_PAKDELETE_H
 
+/**
+ * @file
+ * Queueing and execution of Controller Pak file deletion.
+ */
+
 #include "n64/frontend/menu.h"
 
 /**

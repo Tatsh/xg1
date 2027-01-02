@@ -1,6 +1,11 @@
 #ifndef XG1_N64_ORDEREDANIMATION_H
 #define XG1_N64_ORDEREDANIMATION_H
 
+/**
+ * @file
+ * Ordered rendering of scene animation slots and the renderers of their slot kinds.
+ */
+
 #include "n64/audio/playlistsound.h"
 #include "n64/effect/spinningmesh.h"
 #include "n64/frontend/cheatlabel.h"
@@ -81,7 +86,7 @@ void RenderAnimatedCameraFacingBillboard(SceneAnimationSlot *slot);
 /**
  * Copy animation fields, catch up simulation, and submit an eight-particle emitter.
  * Position negates XYZ and exchanges Y/Z. Direction doubles forward in double precision and
- * exchanges Y/Z without negation. Scale Y receives slot scale; X/Z additionally multiply the
+ * exchanges Y/Z without negation. Scale Y receives slot scale; X/Z also multiply the
  * kind byte divided by 128 in double precision before float conversion. RGB copies directly.
  * Each update increments the slot tick; a remaining lag greater than five jumps to the current
  * simulation tick. The bound pointer, callbacks, counter, and current tick are reread after
@@ -99,7 +104,7 @@ void RenderAnimatedCameraFacingBillboard(SceneAnimationSlot *slot);
 void RenderAnimatedEightParticleEmitter(SceneAnimationSlot *slot);
 /** Copy animation fields, catch up simulation, and submit a directional textured quad.
  * Position negates XYZ and exchanges Y/Z. Forward exchanges Y/Z without negation. Scale Y
- * receives slot scale; X/Z additionally multiply the kind byte divided by 128 in double
+ * receives slot scale; X/Z also multiply the kind byte divided by 128 in double
  * precision before float conversion. RGB is copied without alpha modulation.
  * Shared heat simulation updates first, then renders only when its counter was behind.
  * The bound object updates next and always renders with detached allocation temporarily set

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_AUDIOSUBMIT_H
 #define XG1_N64_AUDIOSUBMIT_H
 
+/**
+ * @file
+ * Sample DMA cache of the audio voices and the submission of each audio frame.
+ */
+
 #include "n64/libultra/include/audio.h"
 
 /** Complete twenty-byte sample cache entry with an intrusive SDK list prefix.

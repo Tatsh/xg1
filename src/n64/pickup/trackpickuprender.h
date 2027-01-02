@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TRACKPICKUPRENDER_H
 #define XG1_N64_TRACKPICKUPRENDER_H
 
+/**
+ * @file
+ * Display lists, lighting slots, and combiner modes of the track pickup renderer.
+ */
+
 #include "n64/graphics/matrix.h"
 #include "n64/pickup/trackpickupupdate.h"
 #include "n64/results/presentation.h"
@@ -55,7 +60,7 @@ extern Gfx g_adTrackPickupHaloQuad[14];
  * The cache compares a sign-extended s16 against the full render-frame counter. A stored frame
  * whose sign extension differs from the counter refreshes on every call, including other views.
  * @param camera Readable camera eye coordinates; other camera fields are unused.
- * @param object Writable complete 248-byte pickup with valid model and orientation state.
+ * @param sceneObject Writable complete 248-byte pickup with valid model and orientation state.
  * @param bufferIndex Matrix bank, zero or one.
  * @pre Main storage has room for nine commands and alternate storage for six commands. The scene
  * matrix pool has two free pairs for ordinary pickups or one for boosts. Cached transforms are

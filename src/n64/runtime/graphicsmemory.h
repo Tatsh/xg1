@@ -1,6 +1,12 @@
 #ifndef XG1_GRAPHICSMEMORY_H
 #define XG1_GRAPHICSMEMORY_H
 
+/**
+ * @file
+ * Graphics memory of a frame: the scene and menu matrix storage, the command cursors, and the
+ * routines that allocate the matrix buffer and the frame contexts.
+ */
+
 #include "gbi.h"
 
 /** Scene matrix allocation limits. */

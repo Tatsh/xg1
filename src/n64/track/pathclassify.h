@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PATHCLASSIFY_H
 #define XG1_N64_PATHCLASSIFY_H
 
+/**
+ * @file
+ * Classification of a position before, within, or after a track-path segment.
+ */
+
 #include "n64/track/trackpath.h"
 
 /**

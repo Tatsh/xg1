@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PROJECTILEFORMATION_H
 #define XG1_N64_PROJECTILEFORMATION_H
 
+/**
+ * @file
+ * Layout, spread constants, and the update callback of a track-guided projectile formation.
+ */
+
 #include "n64/weapon/weaponprojectile.h"
 
 /** Surface-normal offset of guided formation members, in world units.

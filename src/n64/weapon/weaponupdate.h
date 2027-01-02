@@ -1,6 +1,13 @@
 #ifndef XG1_N64_WEAPONUPDATE_H
 #define XG1_N64_WEAPONUPDATE_H
 
+/**
+ * @file
+ * Racer and weapon controller views used by the weapon update, the weapon activation table, the
+ * constants of the weapon controller phases, and the routines that deploy, fire, and release
+ * racer weapons.
+ */
+
 #include "common/interpolate.h"
 #include "common/random.h"
 #include "gu.h"
@@ -9,191 +16,225 @@
 #include "n64/race/racerphysics.h"
 #include "n64/weapon/weaponrender_types.h"
 
+/**
+ * Racer state as read and written by the weapon update, with the layout of the racer physics
+ * state from 0x0 through 0x76f.
+ */
 typedef struct {
-    f32 position[3];
-    u8 unknown[0x24];                 /* +0xc */
-    Mtx cameraOrientation;            /* +0x30 */
-    u8 unrecoveredRenderState[0x180]; /* +0x70 */
-    RacerPhysicsModelCandidate *pModelRoot;
-    u8 unrecoveredModelState[0x64]; /* +0x1f4 */
-    f32 velocity[3];                /* +0x258 */
-    f32 previousVelocity[3];        /* +0x264 */
-    f32 chassisEndpoints[2][3];
-    f32 secondaryChassisPoints[2][3];   /* +0x288 */
-    f32 secondaryPointVelocities[2][3]; /* +0x2a0 */
-    f32 upVector[3];
-    f32 upVectorOffset[3];   /* +0x2c4 */
-    f32 forwardDirection[3]; /* +0x2d0 */
-    f32 lateralDirection[3];
-    u8 unrecoveredSteeringState[4]; /* +0x2e8 */
-    f32 collisionExtent;            /* +0x2ec */
-    f32 unrecoveredSizeState[3];    /*!< Reset-only floats at 0x2f0; meaning unfinished. */
-    f32 forwardSpeed;               /* +0x2fc */
-    RacerPhysicsVehicleParametersCandidate *vehicleParameters; /* +0x300 */
-    RacerMovementContactCandidate rearTrackContact;            /* +0x304 */
-    RacerMovementContactCandidate frontTrackContact;           /* +0x324 */
+    f32 position[3];  /*!< World-space racer origin at 0x0, between the two chassis endpoints. */
+    u8 unknown[0x24]; /*!< Unrecovered bytes at 0xc; no reconstructed routine reads them. */
+    Mtx cameraOrientation; /*!< Fixed-point racer orientation at 0x30, used to transform offsets. */
+    u8 unrecoveredRenderState[0x180]; /*!< Unrecovered bytes at 0x70; no reader is recovered. */
+    RacerPhysicsModelCandidate *pModelRoot; /*!< Chassis model of the vehicle, at 0x1f0. */
+    u8 unrecoveredModelState[0x64];         /*!< Unrecovered bytes at 0x1f4; no reader is known. */
+    f32 velocity[3];                        /*!< World-space velocity per update, at 0x258. */
+    f32 previousVelocity[3];    /*!< Velocity of the preceding update, at 0x264, scaled by hits. */
+    f32 chassisEndpoints[2][3]; /*!< Front and rear chassis points at 0x270, in world space. */
+    f32 secondaryChassisPoints[2][3];   /*!< Second pair of chassis probe points, at 0x288. */
+    f32 secondaryPointVelocities[2][3]; /*!< Velocities of the second chassis pair, at 0x2a0. */
+    f32 upVector[3];                    /*!< Unit up direction of the chassis, at 0x2b8. */
+    f32 upVectorOffset[3];   /*!< Banking offset eased towards the target up vector, at 0x2c4. */
+    f32 forwardDirection[3]; /*!< Forward chassis direction, at 0x2d0. */
+    f32 lateralDirection[3]; /*!< Sideways chassis direction, at 0x2dc. */
+    u8 unrecoveredSteeringState[4]; /*!< Unrecovered bytes at 0x2e8; no reader is recovered. */
+    f32 collisionExtent; /*!< Chassis length at 0x2ec, the divisor that normalises the forward
+                            direction. */
+    f32 unrecoveredSizeState[3]; /*!< Reset-only floats at 0x2f0; meaning unfinished. */
+    f32 forwardSpeed;            /*!< Signed speed along the forward direction, at 0x2fc. */
+    RacerPhysicsVehicleParametersCandidate
+        *vehicleParameters; /*!< Handling and weapon parameters of the vehicle, at 0x300. */
+    RacerMovementContactCandidate rearTrackContact;  /*!< Rear track contact, at 0x304. */
+    RacerMovementContactCandidate frontTrackContact; /*!< Front track contact, at 0x324. */
     s32 unrecoveredSecondProbeState[1]; /*!< Reset-only word at 0x344; semantics unfinished. */
-    PairedLightingState lighting;       /* +0x348 */
-    GravityVectorCandidate gravity;     /* +0x448 */
-    u8 unrecoveredGravityState[8];      /* +0x458 */
-    s32 cameraMode;                     /* +0x460 */
-    s32 lastLapStartTick;               /* +0x464 */
-    s32 lapCrossingBalance;             /* +0x468 */
-    s32 lastLapTicks;                   /* +0x46c */
-    s32 lapTicks[5];       /*!< Five lap durations in ticks, or -1 before timing, at 0x470. */
-    s32 score;             /* +0x484 */
-    u32 raceEventFlags;    /* +0x488 */
-    s32 lastScoreDropTick; /*!< Tick of the last successful dropped-score allocation, at 0x48c. */
-    s32 overtakeCount;     /* +0x490 */
-    f32 boostStrength;     /* +0x494 */
-    s32 availableBoostCharges; /* +0x498 */
-    s32 boostTimerCount;       /* +0x49c */
-    s16 boostTimers[6];        /* +0x4a0 */
-    s32 inputEffectFrames;     /* +0x4ac */
-    s32 impactPending;         /* +0x4b0 */
-    f32 impactDirection[3];    /* +0x4b4 */
-    s32 activeFieldMode;       /* +0x4c0 */
-    f32 health;                /* +0x4c4 */
-    s32 primaryWeaponType;
-    f32 weaponEnergy;
-    f32 primaryWeaponCooldown;
-    s32 primaryWeaponBarrelSide;
-    s32 nWeaponCode;
-    s32 remainingWeaponShots;       /* +0x4dc */
-    f32 unrecoveredWeaponParameter; /* +0x4e0 */
-    f32 weaponAimDirection[3];
-    s32 nPendingWeapon;
-    s32 weaponFireEvent;
-    f32 weaponMountPositions[RACER_WEAPON_MOUNT_COUNT][3];
-    RacerWeaponControllerCandidate *weaponController;      /* +0x534 */
-    RacerTriangleParticleEmitter *particleEmitter;         /* +0x538 */
-    f32 frameDisplacement[3];                              /* +0x53c */
-    RacerTrackProbeCandidate trackProbe;                   /* +0x548 */
-    s32 finishState;                                       /* +0x604 */
-    s32 finishPosition;                                    /* +0x608 */
-    s32 finishLapTicks;                                    /* +0x60c */
-    s32 cachedHudSpeed;                                    /* +0x610 */
-    s32 cachedHudHealth;                                   /* +0x614 */
-    RacerMovementContactCandidate cachedFrontTrackContact; /* +0x618 */
-    RacerMovementContactCandidate cachedRearTrackContact;  /* +0x638 */
-    s32 frontContactFrames;                                /* +0x658 */
-    s32 rearContactFrames;                                 /* +0x65c */
-    s32 storedPortalProgress;                              /* +0x660 */
-    s32 requestedWeaponSoundCode;           /*!< Requested weapon sound code, or -1, at 0x664. */
-    s32 sustainedWeaponSoundCode;           /*!< Queued sustained sound code, or -1, at 0x668. */
-    s32 lastRateLimitedSoundTick;           /* +0x66c */
-    s32 nearbyPickupCount;                  /* +0x670 */
-    f32 nearbyPickupDistances[4];           /* +0x674 */
-    TrackPickupCandidate *nearbyPickups[4]; /* +0x684 */
-    f32 lastFrontProbePosition[3];          /* +0x694 */
-    f32 lastRearProbePosition[3];           /* +0x6a0 */
-    f32 screenFlashIntensity;
-    f32 screenFlashDelayFrames;
-    u8 screenFlashColor[4];
-    f32 steeringDisruption; /* +0x6b8 */
-    s32 transparency;
-    s32 aiWeaponCooldownFrames;    /* +0x6c0 */
-    s32 soundRacerIndex;           /* +0x6c4 */
-    s32 velocityInitialized;       /* +0x6c8 */
-    RacerCameraState *camera;      /* +0x6cc */
-    s32 finishMovementFlag;        /* +0x6d0 */
-    s32 racerContactFlag;          /* +0x6d4 */
-    s32 recoveryPortalFlag;        /* +0x6d8 */
+    PairedLightingState lighting;       /*!< Two-bank RSP lighting of the racer, at 0x348. */
+    GravityVectorCandidate gravity;     /*!< Local gravity acceleration, at 0x448. */
+    u8 unrecoveredGravityState[8];      /*!< Unrecovered bytes at 0x458; no reader is known. */
+    s32 cameraMode;       /*!< Camera view mode at 0x460, where 1 is the weapon camera and 0 is the
+                             value written on elimination. */
+    s32 lastLapStartTick; /*!< Simulation tick of the start of the current lap, or -1, at 0x464. */
+    s32 lapCrossingBalance; /*!< Net lap-line crossings at 0x468, raised by a negative lap delta
+                               and lowered by a positive one. */
+    s32 lastLapTicks;       /*!< Duration of the last completed lap in ticks, or -1, at 0x46c. */
+    s32 lapTicks[5];        /*!< Five lap durations in ticks, or -1 before timing, at 0x470. */
+    s32 score;              /*!< Current racer score, at 0x484. */
+    u32 raceEventFlags;     /*!< Race event bits, such as RACER_WEAPON_FIRED_EVENT, at 0x488. */
+    s32 lastScoreDropTick;  /*!< Tick of the last successful dropped-score allocation, at 0x48c. */
+    s32 overtakeCount;      /*!< Number of overtakes in the race, at 0x490. */
+    f32 boostStrength;      /*!< Boost strength at 0x494, reduced by a fixed decay per frame. */
+    s32 availableBoostCharges; /*!< Boost charges not yet used, at 0x498. */
+    s32 boostTimerCount;       /*!< Number of entries in the boost timers, at 0x49c. */
+    s16 boostTimers[6];        /*!< Countdown of each boost charge, at 0x4a0. */
+    s32 inputEffectFrames;     /*!< Frames of remaining input disruption after a hit, at 0x4ac. */
+    s32 impactPending;      /*!< Nonzero while a damaging impact waits for a response, at 0x4b0. */
+    f32 impactDirection[3]; /*!< Direction of the pending impact, at 0x4b4. */
+    s32 activeFieldMode;    /*!< Active field mode at 0x4c0, such as RACER_FIELD_PROTECTIVE. */
+    f32 health;            /*!< Health at 0x4c4, reduced by impact damage times the damage scale. */
+    s32 primaryWeaponType; /*!< Primary weapon of the vehicle parameters, at 0x4c8. */
+    f32 weaponEnergy;      /*!< Energy spent by primary weapon shots, at 0x4cc. */
+    f32 primaryWeaponCooldown;   /*!< Cooldown before the next primary shot, zero when ready, at
+                                    0x4d0. */
+    s32 primaryWeaponBarrelSide; /*!< Barrel of the next primary shot, toggled per shot, at 0x4d4.
+                                  */
+    s32 nWeaponCode;             /*!< Current pickup weapon identifier, at 0x4d8. */
+    s32 remainingWeaponShots;    /*!< Shots remaining for the pickup weapon, at 0x4dc. */
+    f32 unrecoveredWeaponParameter; /*!< Activation table value copied at 0x4e0 when the weapon is
+                                       ready; no reader is recovered. */
+    f32 weaponAimDirection[3];      /*!< Unit firing direction of the pickup weapon, at 0x4e4. */
+    s32 nPendingWeapon;             /*!< Weapon waiting to deploy, or -1, at 0x4f0. */
+    s32 weaponFireEvent; /*!< Nonzero when a shot fires, set to the shot count or the final-shot
+                            event, at 0x4f4. */
+    f32 weaponMountPositions[RACER_WEAPON_MOUNT_COUNT][3]; /*!< Firing positions, at 0x4f8. */
+    RacerWeaponControllerCandidate *weaponController;      /*!< Weapon controller, at 0x534. */
+    RacerTriangleParticleEmitter *particleEmitter;         /*!< Movement particle pool, at 0x538. */
+    f32 frameDisplacement[3];            /*!< World-space displacement of this update, at 0x53c. */
+    RacerTrackProbeCandidate trackProbe; /*!< Track path probe and progress, at 0x548. */
+    s32 finishState;     /*!< Nonzero once the racer finishes or is eliminated, at 0x604. */
+    s32 finishPosition;  /*!< Finishing order from the finish records, at 0x608. */
+    s32 finishLapTicks;  /*!< Ticks of the final lap, or -1, at 0x60c. */
+    s32 cachedHudSpeed;  /*!< Speed shown by the HUD, at 0x610. */
+    s32 cachedHudHealth; /*!< Health gauge value at 0x614, frozen once the racer finishes. */
+    RacerMovementContactCandidate
+        cachedFrontTrackContact; /*!< Saved copy of the front track contact, at 0x618. */
+    RacerMovementContactCandidate
+        cachedRearTrackContact; /*!< Saved copy of the rear track contact, at 0x638. */
+    s32 frontContactFrames;     /*!< Frames of persistence of the front contact, at 0x658. */
+    s32 rearContactFrames;      /*!< Frames of persistence of the rear contact, at 0x65c. */
+    s32 storedPortalProgress; /*!< Track progress saved at a portal, or a portal code, at 0x660. */
+    s32 requestedWeaponSoundCode; /*!< Requested weapon sound code, or -1, at 0x664. */
+    s32 sustainedWeaponSoundCode; /*!< Queued sustained sound code, or -1, at 0x668. */
+    s32 lastRateLimitedSoundTick; /*!< Simulation tick of the last rate-limited sound, at 0x66c. */
+    s32 nearbyPickupCount;        /*!< Number of entries in the nearby pickups, at 0x670. */
+    f32 nearbyPickupDistances[4]; /*!< Distances to the nearby pickups, at 0x674. */
+    TrackPickupCandidate *nearbyPickups[4]; /*!< Up to four pickups near the racer, at 0x684. */
+    f32 lastFrontProbePosition[3]; /*!< Front chassis point of the last movement probe, at 0x694. */
+    f32 lastRearProbePosition[3];  /*!< Rear chassis point of the last movement probe, at 0x6a0. */
+    f32 screenFlashIntensity;      /*!< Opacity weight of the screen flash, at 0x6ac. */
+    f32 screenFlashDelayFrames;    /*!< Frames before the screen flash starts, at 0x6b0. */
+    u8 screenFlashColor[4];        /*!< RGBA colour of the screen flash, at 0x6b4. */
+    f32 steeringDisruption;        /*!< Decaying steering and HUD shake amount, at 0x6b8. */
+    s32 transparency; /*!< Cloak opacity step from 0 to 255 at 0x6bc, nonzero while hidden. */
+    s32 aiWeaponCooldownFrames; /*!< Frames before the AI may use a weapon again, at 0x6c0. */
+    s32 soundRacerIndex;        /*!< Racer index used for sound and viewport lookups, at 0x6c4. */
+    s32 velocityInitialized;    /*!< Nonzero once the velocity has been seeded, at 0x6c8. */
+    RacerCameraState *camera;   /*!< Follow camera, or null without a viewport, at 0x6cc. */
+    s32 finishMovementFlag; /*!< Nonzero after a finish, reposition, or portal move, at 0x6d0. */
+    s32 racerContactFlag;   /*!< Nonzero after contact with another racer, at 0x6d4. */
+    s32 recoveryPortalFlag; /*!< Nonzero while a recovery portal is active, at 0x6d8. */
     s32 unrecoveredControlTail[1]; /*!< Reset-only word at 0x6dc; meaning unfinished. */
-    f32 travelPhase;               /* +0x6e0 */
-    f32 travelPhaseStep;           /* +0x6e4 */
-    f32 modelHeightOffset[3];      /* +0x6e8 */
-    s32 aiWeaponDelayFrames;       /* +0x6f4 */
-    s32 controlMode;               /* +0x6f8 */
-    u8 unrecoveredFinishState[8];  /* +0x6fc */
+    f32 travelPhase; /*!< Distance phase for scrolling textures, wrapped by a period, at 0x6e0. */
+    f32 travelPhaseStep;          /*!< Per-update increase of the travel phase, at 0x6e4. */
+    f32 modelHeightOffset[3];     /*!< Model offset scaled by the rear render height, at 0x6e8. */
+    s32 aiWeaponDelayFrames;      /*!< Frames before the AI fires its pickup weapon, at 0x6f4. */
+    s32 controlMode;              /*!< Control mode at 0x6f8, such as human, AI, or eliminated. */
+    u8 unrecoveredFinishState[8]; /*!< Unrecovered bytes at 0x6fc; the first word is cleared when
+                                     the race state is initialised. */
     f32 damageScale; /*!< Incoming damage multiplier at 0x704, applied before health subtraction. */
-    f32 primaryWeaponEnergyScale;                       /* +0x708 */
-    f32 chaseLongitudinalCorrection;                    /* +0x70c */
-    f32 chaseLateralCorrection;                         /* +0x710 */
-    s16 effectsInitialized;                             /* +0x714 */
-    u8 unrecoveredChaseControlTail[2];                  /* +0x716 */
-    s32 recoveryState;                                  /* +0x718 */
-    struct SixRacerChaseFormationState *chaseFormation; /* +0x71c */
-    s32 chaseMemberIndex;                               /* +0x720 */
-    CameraFacingSceneBillboard *raceMarkerBillboard;    /* +0x724 */
-    s32 recordNotificationFrames;                       /* +0x728 */
-    s32 lapNotificationFrames;                          /* +0x72c */
-    f32 finishDriftDirection[3];                        /* +0x730 */
-    f32 finishTurnAxis[3];                              /* +0x73c */
-    f32 finishDriftSpeed;                               /* +0x748 */
-    s32 finishDriftFrames;                              /* +0x74c */
-    s32 finishMotionFlag;                               /* +0x750 */
-    s32 lastProjectileLaunchTick;                       /* +0x754 */
-    s32 lastHitTick;                                    /* +0x758 */
-    s32 impactFlashFrames;                              /* +0x75c */
-    s32 weaponActiveFrames;                             /* +0x760 */
-    s32 weaponActivityFrames;                           /* +0x764 */
-    s32 aiPrimaryFireDecisionFrames;                    /* +0x768 */
-    s32 aiPrimaryFireEnabled;                           /* +0x76c */
+    f32 primaryWeaponEnergyScale;    /*!< Multiplier of the primary weapon energy cost, at 0x708. */
+    f32 chaseLongitudinalCorrection; /*!< Chase formation correction along the track, at 0x70c. */
+    f32 chaseLateralCorrection;      /*!< Chase formation correction across the track, at 0x710. */
+    s16 effectsInitialized;          /*!< Nonzero once the racer effects exist, at 0x714. */
+    u8 unrecoveredChaseControlTail[2]; /*!< Unrecovered bytes at 0x716; no reader is known. */
+    s32 recoveryState;                 /*!< Track recovery state, at 0x718. */
+    struct SixRacerChaseFormationState
+        *chaseFormation;  /*!< Chase formation of the racer, or null, at 0x71c. */
+    s32 chaseMemberIndex; /*!< Member index in the chase formation, at 0x720. */
+    CameraFacingSceneBillboard *raceMarkerBillboard; /*!< Marker billboard, or null, at 0x724. */
+    s32 recordNotificationFrames; /*!< Frames of the record notification, from 60, at 0x728. */
+    s32 lapNotificationFrames;    /*!< Frames of the lap notification, from 120, at 0x72c. */
+    f32 finishDriftDirection[3];  /*!< Direction of the drift after finishing, at 0x730. */
+    f32 finishTurnAxis[3];        /*!< Axis that turns the finish drift direction, at 0x73c. */
+    f32 finishDriftSpeed;         /*!< Speed of the finish drift, at 0x748. */
+    s32 finishDriftFrames;        /*!< Frames of finish drift, from 480, at 0x74c. */
+    s32 finishMotionFlag; /*!< Nonzero while scripted finish or detach motion runs, at 0x750. */
+    s32 lastProjectileLaunchTick; /*!< Simulation tick of the last projectile launch, at 0x754. */
+    s32 lastHitTick;              /*!< Simulation tick of the last hit taken, at 0x758. */
+    s32 impactFlashFrames;        /*!< Frames of the health gauge impact flash, at 0x75c. */
+    s32 weaponActiveFrames;       /*!< Weapon HUD rotation counter, raised by 10 per update of
+                                     the release and detached phases, at 0x760. */
+    s32 weaponActivityFrames;     /*!< Weapon HUD highlight frames, from 15, at 0x764. */
+    s32 aiPrimaryFireDecisionFrames; /*!< Frames before the AI reconsiders primary fire, at 0x768.
+                                      */
+    s32 aiPrimaryFireEnabled; /*!< Nonzero when the AI may fire the primary weapon, at 0x76c. */
 } WeaponUpdateRacerCandidate;
 
+/** Overlapping per-weapon effect views of the weapon controller, beginning at offset 0x310. */
 typedef union {
+    /** Aimed direction view used by the speed siphon and the aimed weapons. */
     struct {
-        u8 unrecoveredControl[0x2c]; /* +0x310 */
-        f32 direction[3];
-        f32 targetDirection[3];
-    } aimed;
+        u8 unrecoveredControl[0x2c]; /*!< Unrecovered bytes at 0x310; this view does not read
+                                        them. */
+        f32 direction[3];       /*!< Current aimed direction at 0x33c, eased towards a target. */
+        f32 targetDirection[3]; /*!< Speed-siphon target direction at 0x348, copied from the aim
+                                   direction of the racer when firing starts. */
+    } aimed;                    /*!< Aimed-weapon view. */
+    /** Rotating-beam view through its elapsed-frame counter. */
     struct {
-        u8 unrecoveredControl[0x24]; /* +0x310 */
-        f32 elapsedFrames;
-    } rotatingBeam;
+        u8 unrecoveredControl[0x24]; /*!< Unrecovered bytes at 0x310; this view does not read
+                                        them. */
+        f32 elapsedFrames;           /*!< Frames elapsed in the rotating-beam release, at 0x334. */
+    } rotatingBeam;                  /*!< Rotating-beam view. */
+    /** Two sweeping beam branches, their impact flash, and their end positions. */
     struct {
-        f32 lengthScale[2];
-        u8 unrecoveredBeamControl[0x14]; /* +0x318 */
-        f32 impactFlashState[2];
-        u8 unrecoveredImpactTiming[8]; /* +0x334 */
-        f32 endPositions[2][3];
-    } beam;
+        f32 lengthScale[2]; /*!< Length of each branch at 0x310, in units of 200 world units. */
+        u8 unrecoveredBeamControl[0x14]; /*!< Unrecovered bytes at 0x318; no reader is known. */
+        f32 impactFlashState[2]; /*!< Per-branch flash at 0x32c, 1 on a hit and 0 otherwise. */
+        u8 unrecoveredImpactTiming[8]; /*!< Unrecovered bytes at 0x334; no reader is known. */
+        f32 endPositions[2][3];        /*!< World-space end of each branch, at 0x33c. */
+    } beam;                            /*!< Sweeping-beam view. */
+    /** Launcher covers, per-slot states, and retraction offsets. */
     struct {
-        f32 coverOffsets[2];
-        s16 slotStates[10];
-        f32 retractionOffsets[2];
-        f32 unrecoveredEmissionFrames[2]; /* +0x334 */
-    } launcher;
+        f32 coverOffsets[2]; /*!< Offsets of the even and odd launcher covers, at 0x310. */
+        s16 slotStates[10];  /*!< Launcher slot states at 0x318, of which the update walks eight. */
+        f32 retractionOffsets[2]; /*!< Retraction of the even and odd launchers, at 0x32c. */
+        f32 unrecoveredEmissionFrames[2]; /*!< Floats at 0x334 set to 10 when a launcher fires and
+                                             cleared when its cover opens; no reader is known. */
+    } launcher;                           /*!< Launcher view. */
 } WeaponUpdateEffectCandidate;
 
+/**
+ * Weapon controller as read and written by the weapon update, with the 864-byte layout of the
+ * racer weapon controller.
+ */
 typedef struct {
-    RenderableSceneObjectCandidate renderable;
-    PairedLightingState lighting;
-    WeaponUpdateRacerCandidate *racer;
-    f32 deploymentOffset[3];
-    f32 upVector[3];
-    f32 addedOffset[3];
-    f32 detachmentVelocity[3];
-    s32 activeMountMask;
-    s32 phase;
-    s32 weaponType;
-    s32 transitionWeight;
-    f32 motionOscillation;
-    u32 motionOscillationAngle;
-    f32 baseHingeAngle;
-    f32 tipHingeAngle;
-    f32 secondaryTipHingeAngle;
-    s32 updateHingeMatrices;
-    f32 attachmentVerticalOffset;
-    f32 unrecoveredAttachmentWeight; /* +0x188 */
-    WeaponMountConfiguration *mountConfiguration;
-    f32 matrices[5][4][4];
-    LookAt reflections[2];
-    WeaponUpdateEffectCandidate effect;
-    s32 soundEffectHandle;
-    u8 unrecoveredTail[8]; /* +0x358 */
+    RenderableSceneObjectCandidate renderable; /*!< Scene callbacks, position, list, and flags. */
+    PairedLightingState lighting;      /*!< Two-bank RSP lighting with shared selection state. */
+    WeaponUpdateRacerCandidate *racer; /*!< Racer that uses the weapon. */
+    f32 deploymentOffset[3];           /*!< Deployment and detached origin relative to the racer. */
+    f32 upVector[3];    /*!< Up direction eased towards the racer up vector and gravity. */
+    f32 addedOffset[3]; /*!< Mount displacement eased towards a per-weapon up and forward target. */
+    f32 detachmentVelocity[3]; /*!< Per-update displacement during detached motion. */
+    s32 activeMountMask;       /*!< Bit per enabled firing mount. */
+    s32 phase;                 /*!< Controller phase, such as WEAPON_UPDATE_DEPLOYING. */
+    s32 weaponType;        /*!< Weapon identifier copied from the pending weapon of the racer. */
+    s32 transitionWeight;  /*!< Fixed-point transition weight or frame countdown of the phase. */
+    f32 motionOscillation; /*!< Sine displacement of the ready weapon, larger at low speed. */
+    u32 motionOscillationAngle; /*!< Sine angle of the motion oscillation, in 65536 steps a turn. */
+    f32 baseHingeAngle;         /*!< Base articulation angle in degrees. */
+    f32 tipHingeAngle;          /*!< Tip articulation angle in degrees. */
+    f32 secondaryTipHingeAngle; /*!< Additional tip angle used by multi-hinge weapon variants. */
+    s32 updateHingeMatrices;    /*!< Nonzero requests rebuilding the cached hinge matrices. */
+    f32 attachmentVerticalOffset;    /*!< Additional vertical attachment displacement. */
+    f32 unrecoveredAttachmentWeight; /*!< Float at 0x188 raised from 0.01 to 2 while deploying and
+                                        lowered afterwards; its consumer is unrecovered. */
+    WeaponMountConfiguration *mountConfiguration; /*!< Mount configuration of the weapon type. */
+    f32 matrices[5][4][4];              /*!< Cached model transforms used by weapon rendering. */
+    LookAt reflections[2];              /*!< RSP reflection vectors for two graphics banks. */
+    WeaponUpdateEffectCandidate effect; /*!< Overlapping per-weapon effect controls. */
+    s32 soundEffectHandle; /*!< Sound-effect slot of the firing weapon, or -1 when none. */
+    u8 unrecoveredTail[8]; /*!< Unrecovered bytes at 0x358; no reader is known. */
 } WeaponUpdateControllerCandidate;
 
+/** Model and ammunition of one weapon pickup type. */
 typedef struct {
-    Gfx *displayList;
-    s32 shotCount;
-    s32 unrecoveredWeaponParameter;
+    Gfx *displayList;               /*!< Pickup and HUD model of the weapon. */
+    s32 shotCount;                  /*!< Shots granted when the weapon is ready. */
+    s32 unrecoveredWeaponParameter; /*!< Integer copied as a float to the racer at 0x4e0 when the
+                                       weapon is ready; its meaning is unrecovered. */
 } WeaponActivationConfigurationCandidate;
 
 /** Maintain a tracked-source sound through the spatial lifecycle helper.
  * A null source supplies null position and velocity and nearest-listener selection.
- * The helper keeps the request alive when it becomes inaudible.
+ * The helper retains the request when it becomes inaudible.
  * @param event Sound callback event.
  * @param slot Writable sound slot.
  * @param userData1 Optional pointer to a tracked source with a snapshot-compatible prefix.
@@ -211,11 +252,11 @@ SoundEffectSlotCallback HandleTrackedSourceSpatialSound;
  * @ghidraAddress USA: 0x8005a95c
  */
 SoundEffectSlotCallback HandleAudibleTrackedSourceSound;
-/** Allocate and initialise a racer-owned speed-siphon beam effect.
+/** Allocate and initialise a speed-siphon beam effect for a racer.
  * Copy the second chassis endpoint and weapon aim direction into the effect, install its
  * update and render callbacks, and start its lifetime and target-acquisition grace.
- * A failed combat-pool allocation leaves the racer unchanged.
- * @param racer Readable owner whose weapon code selects the combat-effect pool kind.
+ * A failed combat-pool allocation does not modify the racer.
+ * @param racer Readable firing racer whose weapon code selects the combat-effect pool kind.
  * @pre The racer supplies a complete weapon and chassis state; the combat pool is initialised.
  * @ghidraAddress USA: 0x800fd888
  */
@@ -252,14 +293,22 @@ void CreateBallisticRacerProjectile(WeaponUpdateRacerCandidate *racer,
  * @param end Writable second three-component world position adjusted by the grid query.
  * @param normal Writable sum of contact normals from the query.
  * @return Bitwise OR of grid collision results, zero when no hit is reported.
- * @pre The active level and its relocated data root are initialized; the vectors satisfy
+ * @pre The active level and its relocated data root are initialised; the vectors satisfy
  * ResolveSegmentThroughTrackCollisionGrid's storage and geometry requirements.
  * @ghidraAddress USA: 0x800b16f0
  */
 s32 ResolveCurrentTrackSegmentCollision(f32 start[3], f32 end[3], f32 normal[3]);
 
-enum { WEAPON_PICKUP_CONFIGURATION_COUNT = 56 };
-/** @ghidraAddress USA: 0x80106b04 */
+/** Size of the weapon activation table. */
+enum {
+    WEAPON_PICKUP_CONFIGURATION_COUNT = 56 /*!< Number of weapon activation entries. */
+};
+/**
+ * Weapon activation entries indexed by weapon type, read for the pickup and HUD model and for the
+ * shot count granted when a weapon is ready.
+ *
+ * @ghidraAddress USA: 0x80106b04
+ */
 extern WeaponActivationConfigurationCandidate
     g_adWeaponActivationConfigurations[WEAPON_PICKUP_CONFIGURATION_COUNT];
 
@@ -299,7 +348,12 @@ extern WeaponActivationConfigurationCandidate
 #define AIMED_INITIAL_SECONDARY_TIP (-60.0f)
 /** Aimed initial height. */
 #define AIMED_INITIAL_HEIGHT 16.0f
-/** @ghidraAddress USA: 0x8009cf9c */
+/**
+ * Constant 2.0, the initial tip hinge angle that deployment assigns to weapon type 33. The C
+ * source writes the literal and does not read this declaration.
+ *
+ * @ghidraAddress USA: 0x8009cf9c
+ */
 extern const f32 g_flCoupledHingeInitialTip;
 /** Retracting initial yaw. */
 #define RETRACTING_INITIAL_YAW 40.0f
@@ -692,68 +746,94 @@ extern const f32 g_flCoupledHingeInitialTip;
 /** Even launcher retraction reset. */
 #define EVEN_LAUNCHER_RETRACTION_RESET 20.0f
 
+/** Weapon controller phases, launcher slot states, sound codes, and integer update constants. */
 enum {
-    WEAPON_UPDATE_IDLE,
-    WEAPON_UPDATE_DEPLOYING,
-    WEAPON_UPDATE_RETRACTING,
-    WEAPON_UPDATE_READY,
-    WEAPON_UPDATE_ACTIVE,
-    WEAPON_UPDATE_DETACHED,
-    WEAPON_UPDATE_SWEEPING_BEAM,
-    WEAPON_UPDATE_LAUNCHING,
-    WEAPON_UPDATE_OPPOSING_PRIMARY,
-    WEAPON_UPDATE_OPPOSING_SECONDARY,
-    WEAPON_UPDATE_SPINNING,
-    WEAPON_UPDATE_CLOAKING,
-    WEAPON_UPDATE_SPEED_SIPHON,
-    WEAPON_UPDATE_DEPLOY_WEIGHT_STEP = 384,
-    WEAPON_UPDATE_DEPLOY_WEIGHT_MAXIMUM = 32767,
-    WEAPON_UPDATE_RETRACTION_INTERPOLATION_WEIGHT = 256,
-    WEAPON_UPDATE_MOUNT_SLOT_COUNT = 8,
-    WEAPON_UPDATE_MOUNT_SLOT_INACTIVE = 5,
-    WEAPON_UPDATE_ACTIVITY_FRAMES = 15,
-    WEAPON_UPDATE_OSCILLATION_ANGLE_STEP = 455,
-    WEAPON_UPDATE_ANGLE_MASK = 65535,
-    WEAPON_UPDATE_FULL_TRANSITION_WEIGHT = 32768,
-    WEAPON_UPDATE_CLOAK_FADE_FRAMES = 128,
-    WEAPON_UPDATE_CLOAK_OPACITY_STEP = 4,
-    WEAPON_UPDATE_CLOAK_MAXIMUM = 255,
-    WEAPON_UPDATE_LAUNCH_DELAY = 10,
-    WEAPON_UPDATE_SWEEP_DURATION = 300,
-    WEAPON_UPDATE_OPPOSING_PRIMARY_DURATION = 210,
-    WEAPON_UPDATE_OPPOSING_SECONDARY_DURATION = 348,
-    WEAPON_UPDATE_SPIN_DURATION = 600,
-    WEAPON_UPDATE_CLOAK_DURATION = 600,
-    WEAPON_SOUND_SPIN = 22,
-    WEAPON_SOUND_SWEEP = 24,
-    WEAPON_SOUND_OPPOSING_PRIMARY = 28,
-    WEAPON_SOUND_OPPOSING_SECONDARY = 29,
-    WEAPON_SOUND_CLOAK = 30,
-    WEAPON_SOUND_SPEED_SIPHON = 31,
-    WEAPON_UPDATE_ACTIVE_FRAME_STEP = 10,
-    WEAPON_UPDATE_RISING_RELEASE_TIP_WEIGHT = 128,
-    WEAPON_UPDATE_RISING_RELEASE_SECONDARY_WEIGHT = 512,
-    WEAPON_UPDATE_RISING_RELEASE_TRANSITION_STEP = 64,
-    WEAPON_UPDATE_ROTATING_BEAM_TRANSITION_STEP = 512,
-    WEAPON_UPDATE_LINEAR_INTERPOLATION_MAXIMUM = 4096,
-    WEAPON_UPDATE_INTEGER_RELEASE_WEIGHT = 512,
-    WEAPON_UPDATE_OPPOSING_RELEASE_YAW_TARGET = -5,
-    WEAPON_UPDATE_AIMED_RELEASE_TIP_TARGET = 66,
-    WEAPON_UPDATE_AIMED_RELEASE_SECONDARY_TARGET = 132,
-    WEAPON_UPDATE_DETACHMENT_WEIGHT_STEP = 512,
-    WEAPON_SOUND_DETACHMENT = 13,
-    WEAPON_SWEEP_JITTER_RANGE = 10,
-    WEAPON_SWEEP_JITTER_OFFSET = 5,
-    WEAPON_LAUNCHER_SLOT_QUEUED = 0,
-    WEAPON_LAUNCHER_SLOT_WAITING = 1,
-    WEAPON_LAUNCHER_SLOT_ADVANCING = 2,
-    WEAPON_LAUNCHER_SLOT_OPENING = 3,
-    WEAPON_LAUNCHER_SLOT_CLOSING = 4,
-    WEAPON_LAUNCHER_INITIAL_HINGE_LIMIT = 45,
-    WEAPON_LAUNCHER_HINGE_LIMIT_STEP = 25
+    WEAPON_UPDATE_IDLE,      /*!< No weapon; a pending weapon starts deployment. */
+    WEAPON_UPDATE_DEPLOYING, /*!< The weapon model moves from its deployment offset to the racer. */
+    WEAPON_UPDATE_RETRACTING, /*!< Hinges move to their ready angles after deployment. */
+    WEAPON_UPDATE_READY,      /*!< The weapon oscillates and waits for a fire event. */
+    WEAPON_UPDATE_ACTIVE,     /*!< The weapon animates its release after firing. */
+    WEAPON_UPDATE_DETACHED,   /*!< The released model moves away and falls, then returns to idle. */
+    WEAPON_UPDATE_SWEEPING_BEAM,      /*!< Weapon type 4 sweeps two damaging beams. */
+    WEAPON_UPDATE_LAUNCHING,          /*!< Weapon types 22 to 25 fire from their launcher slots. */
+    WEAPON_UPDATE_OPPOSING_PRIMARY,   /*!< Weapon type 26 runs its timed firing phase. */
+    WEAPON_UPDATE_OPPOSING_SECONDARY, /*!< Weapon type 27 runs its timed firing phase. */
+    WEAPON_UPDATE_SPINNING,           /*!< Weapon type 2 runs its timed spinning phase. */
+    WEAPON_UPDATE_CLOAKING, /*!< Weapon type 33 raises the racer transparency, then lowers it. */
+    WEAPON_UPDATE_SPEED_SIPHON, /*!< Weapon type 28 eases its beam towards the target direction. */
+    WEAPON_UPDATE_DEPLOY_WEIGHT_STEP = 384, /*!< Transition weight added per deployment update. */
+    WEAPON_UPDATE_DEPLOY_WEIGHT_MAXIMUM = 32767, /*!< Transition weight that ends deployment. */
+    WEAPON_UPDATE_RETRACTION_INTERPOLATION_WEIGHT =
+        256, /*!< 4096-based weight easing the single-hinge base angle during retraction. */
+    WEAPON_UPDATE_MOUNT_SLOT_COUNT = 8,    /*!< Launcher slots walked by the launching phase. */
+    WEAPON_UPDATE_MOUNT_SLOT_INACTIVE = 5, /*!< Launcher slot state of a disabled or spent slot. */
+    WEAPON_UPDATE_ACTIVITY_FRAMES = 15,    /*!< Weapon HUD highlight frames written on activity. */
+    WEAPON_UPDATE_OSCILLATION_ANGLE_STEP = 455, /*!< Oscillation angle added per ready update. */
+    WEAPON_UPDATE_ANGLE_MASK = 65535, /*!< Mask wrapping the oscillation angle to one turn. */
+    WEAPON_UPDATE_FULL_TRANSITION_WEIGHT = 32768, /*!< Transition weight at the start of release
+                                                     and detachment. */
+    WEAPON_UPDATE_CLOAK_FADE_FRAMES = 128,        /*!< Remaining cloak frames below which opacity
+                                                     returns. */
+    WEAPON_UPDATE_CLOAK_OPACITY_STEP = 4,         /*!< Transparency change per cloak update. */
+    WEAPON_UPDATE_CLOAK_MAXIMUM = 255,            /*!< Largest racer transparency during a cloak. */
+    WEAPON_UPDATE_LAUNCH_DELAY = 10,    /*!< Updates before a waiting launcher slot advances. */
+    WEAPON_UPDATE_SWEEP_DURATION = 300, /*!< Updates of the sweeping-beam phase. */
+    WEAPON_UPDATE_OPPOSING_PRIMARY_DURATION = 210,   /*!< Updates of the weapon type 26 phase. */
+    WEAPON_UPDATE_OPPOSING_SECONDARY_DURATION = 348, /*!< Updates of the weapon type 27 phase. */
+    WEAPON_UPDATE_SPIN_DURATION = 600,               /*!< Updates of the spinning phase. */
+    WEAPON_UPDATE_CLOAK_DURATION = 600,              /*!< Updates of the cloaking phase. */
+    WEAPON_SOUND_SPIN = 22,               /*!< Sound code queued by the spinning phase. */
+    WEAPON_SOUND_SWEEP = 24,              /*!< Sound code queued by the sweeping-beam phase. */
+    WEAPON_SOUND_OPPOSING_PRIMARY = 28,   /*!< Sound code queued by the weapon type 26 phase. */
+    WEAPON_SOUND_OPPOSING_SECONDARY = 29, /*!< Sound code queued by the weapon type 27 phase. */
+    WEAPON_SOUND_CLOAK = 30,              /*!< Sound code queued by the cloaking phase. */
+    WEAPON_SOUND_SPEED_SIPHON = 31,       /*!< Sound code queued by the speed-siphon phase. */
+    WEAPON_UPDATE_ACTIVE_FRAME_STEP = 10, /*!< Weapon HUD counter increase per release update. */
+    WEAPON_UPDATE_RISING_RELEASE_TIP_WEIGHT =
+        128, /*!< 4096-based weight easing the rising tip angle during release. */
+    WEAPON_UPDATE_RISING_RELEASE_SECONDARY_WEIGHT =
+        512, /*!< 4096-based weight easing the rising secondary tip angle to 0. */
+    WEAPON_UPDATE_RISING_RELEASE_TRANSITION_STEP =
+        64, /*!< Transition weight added per rising release update. */
+    WEAPON_UPDATE_ROTATING_BEAM_TRANSITION_STEP =
+        512, /*!< Transition weight added per rotating-beam release update. */
+    WEAPON_UPDATE_LINEAR_INTERPOLATION_MAXIMUM =
+        4096, /*!< Transition weight that completes a 4096-based interpolation. */
+    WEAPON_UPDATE_INTEGER_RELEASE_WEIGHT =
+        512, /*!< 4096-based weight of the integer hinge interpolation during release. */
+    WEAPON_UPDATE_OPPOSING_RELEASE_YAW_TARGET =
+        -5, /*!< Base hinge target in degrees of the opposing release. */
+    WEAPON_UPDATE_AIMED_RELEASE_TIP_TARGET = 66, /*!< Tip hinge target in degrees of the aimed
+                                                    release. */
+    WEAPON_UPDATE_AIMED_RELEASE_SECONDARY_TARGET =
+        132, /*!< Secondary tip hinge target in degrees of the aimed release. */
+    WEAPON_UPDATE_DETACHMENT_WEIGHT_STEP = 512, /*!< Transition weight removed per detached
+                                                   update. */
+    WEAPON_SOUND_DETACHMENT = 13,       /*!< Sound code played when the weapon model detaches. */
+    WEAPON_SWEEP_JITTER_RANGE = 10,     /*!< Range of the random jitter of a beam end position. */
+    WEAPON_SWEEP_JITTER_OFFSET = 5,     /*!< Offset centring the beam jitter on zero. */
+    WEAPON_LAUNCHER_SLOT_QUEUED = 0,    /*!< Launcher slot waiting for the slot two before it. */
+    WEAPON_LAUNCHER_SLOT_WAITING = 1,   /*!< Launcher slot counting down the launch delay. */
+    WEAPON_LAUNCHER_SLOT_ADVANCING = 2, /*!< Launcher slot turning its hinge to fire. */
+    WEAPON_LAUNCHER_SLOT_OPENING = 3,   /*!< Launcher slot opening its cover after firing. */
+    WEAPON_LAUNCHER_SLOT_CLOSING = 4,   /*!< Launcher slot closing its cover. */
+    WEAPON_LAUNCHER_INITIAL_HINGE_LIMIT = 45, /*!< Hinge limit in degrees of the first pair of
+                                                 launcher slots. */
+    WEAPON_LAUNCHER_HINGE_LIMIT_STEP = 25     /*!< Hinge limit increase in degrees per slot pair. */
 };
 
-/** @ghidraAddress USA: 0x800c6978 */
+/**
+ * Advance the weapon controller of a racer by one update.
+ *
+ * Move the controller to the rear chassis endpoint, count down the weapon HUD highlight, and run
+ * the current phase, from deployment of the pending weapon through firing, release, and
+ * detachment. Then ease the up vector towards the racer up vector and gravity, and ease the added
+ * mount offset towards the target of the weapon type.
+ *
+ * @param controller Writable weapon controller with an attached racer.
+ * @param previous Preceding scene object of the update callback, not read.
+ * @ghidraAddress USA: 0x800c6978
+ */
 void UpdateRacerWeaponController(WeaponUpdateControllerCandidate *controller,
                                  SceneObject *previous);
 

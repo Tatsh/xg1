@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PROCEDURALHEAT_H
 #define XG1_N64_PROCEDURALHEAT_H
 
+/**
+ * @file
+ * Procedural heat styles, their shared pool, palettes, and texture generation for each frame.
+ */
+
 #include "n64/scene/proceduralquadload.h"
 #include "n64/weapon/weaponrender_types.h"
 
@@ -48,7 +53,7 @@ extern u8 g_abProceduralHeatIntensityNibbles[];
  * one-unit intensity decay. Both outputs use the same intensity-to-nibble lookup table.
  * @param style Readable palette and 32-by-49 intensity image with writable output textures.
  * @pre Palette and nibble table indices produced by intensity bytes are readable. Output
- * allocations contain 1536 RGBA16 texels and 768 packed I4 bytes and do not overlap inputs.
+ * allocations have 1536 RGBA16 texels and 768 packed I4 bytes and do not overlap inputs.
  * @ghidraAddress USA: 0x800b1eac
  */
 void ConvertHeatIntensityToRenderTextures(ProceduralHeatStyleView *style);

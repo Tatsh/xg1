@@ -1,6 +1,12 @@
 #ifndef XG1_N64_RESULTSCASCADE_H
 #define XG1_N64_RESULTSCASCADE_H
 
+/**
+ * @file
+ * Row styles of the results screen and the flip cascade that changes them one row after
+ * another.
+ */
+
 #include "n64/frontend/menu.h"
 
 /** Row storage, flip thresholds, and random pitch input range. */

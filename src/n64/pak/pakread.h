@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PAKREAD_H
 #define XG1_N64_PAKREAD_H
 
+/**
+ * @file
+ * Lookup, checksum verification, and loading of the Controller Pak save of the game.
+ */
+
 #include "n64/pak/controllerpak.h"
 
 /** Save lookup, recovery hints, and the verified corrupted-data dialog. */
@@ -16,7 +21,7 @@ enum {
 /**
  * Validate or deserialize a checksummed payload before its allocation is released.
  * @param payload Readable payload bytes, excluding the trailing checksum from the byte count.
- * The pointer is valid only during the callback; copy retained data to owned storage.
+ * The pointer is valid only during the callback; copy retained data to caller-managed storage.
  * @param payloadBytes Signed payload length, equal to file size minus four checksum bytes.
  * @return Nonzero accepts the payload. Zero opens the same retry/ignore dialog as bad checksums.
  * Callback side effects are not rolled back on rejection or retry.

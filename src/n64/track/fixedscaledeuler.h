@@ -1,6 +1,11 @@
 #ifndef XG1_N64_FIXEDSCALEDEULER_H
 #define XG1_N64_FIXEDSCALEDEULER_H
 
+/**
+ * @file
+ * Scaled Euler transforms packed as RSP fixed-point matrices.
+ */
+
 #include "common/scaledeuler.h"
 #include "n64/libultra/include/gu.h"
 

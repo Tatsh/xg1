@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LENSFLAREOCCLUSION_H
 #define XG1_N64_LENSFLAREOCCLUSION_H
 
+/**
+ * @file
+ * Depth-buffer occlusion tests of projected lens flare sources.
+ */
+
 #include "common/libultra/include/ultratypes.h"
 
 /** Compressed depth fields and expansion-table extent. */

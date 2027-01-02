@@ -1,6 +1,11 @@
 #ifndef XG1_N64_WAVINGPANELSILHOUETTE_H
 #define XG1_N64_WAVINGPANELSILHOUETTE_H
 
+/**
+ * @file
+ * Drawing of a translucent black silhouette over the mesh of a waving artwork panel.
+ */
+
 #include "n64/frontend/wavingartwork.h"
 
 /**

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_RACERCHEATBILLBOARD_H
 #define XG1_N64_RACERCHEATBILLBOARD_H
 
+/**
+ * @file
+ * Rendering of the camera-facing billboard drawn over a racer by the name cheat.
+ */
+
 #include "n64/race/camera.h"
 #include "ultratypes.h"
 

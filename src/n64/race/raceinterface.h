@@ -1,6 +1,11 @@
 #ifndef XG1_N64_RACEINTERFACE_H
 #define XG1_N64_RACEINTERFACE_H
 
+/**
+ * @file
+ * Race interface text, cheats, and the Controller Pak status poll.
+ */
+
 #include "common/libultra/include/ultratypes.h"
 
 /** Localisation identifiers for pause, HUD, and progression messages in resource seven. */

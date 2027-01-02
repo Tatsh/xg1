@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SAVEDPATHFRAME_H
 #define XG1_N64_SAVEDPATHFRAME_H
 
+/**
+ * @file
+ * Refresh of a track-path probe sample from its stored segment fraction.
+ */
+
 #include "n64/track/pathframe.h"
 
 /** Convert signed node up-vector components from fixed twelve to floats.

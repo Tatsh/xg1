@@ -1,6 +1,11 @@
 #ifndef XG1_N64_ENGINECALLBACK_H
 #define XG1_N64_ENGINECALLBACK_H
 
+/**
+ * @file
+ * Control limits and constants of the racer engine sound callback.
+ */
+
 #include "n64/audio/continuoussound.h"
 
 /** Engine control limits and first-person response verified from the callback. */

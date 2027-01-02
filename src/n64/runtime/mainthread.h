@@ -1,6 +1,12 @@
 #ifndef XG1_N64_MAINTHREAD_H
 #define XG1_N64_MAINTHREAD_H
 
+/**
+ * @file
+ * Dispatch phases of the main game thread and the queues, messages, and start-up words it
+ * initialises.
+ */
+
 #include "n64/libultra/include/os.h"
 #include "n64/runtime/taskthread.h"
 

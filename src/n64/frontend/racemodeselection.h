@@ -1,6 +1,11 @@
 #ifndef XG1_RACEMODESELECTION_H
 #define XG1_RACEMODESELECTION_H
 
+/**
+ * @file
+ * Race-mode selection screen widgets, artwork handles, expanded category, and screen callbacks.
+ */
+
 #include "n64/frontend/menuentry.h"
 
 /** Expanded selector used after choosing a mode requiring a difficulty selection. */

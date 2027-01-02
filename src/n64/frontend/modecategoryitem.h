@@ -1,6 +1,11 @@
 #ifndef XG1_N64_MODECATEGORYITEM_H
 #define XG1_N64_MODECATEGORYITEM_H
 
+/**
+ * @file
+ * Race-mode category menu item, its resting positions, and its decorative sprite animation.
+ */
+
 #include "n64/frontend/menupanel.h"
 #include "n64/frontend/modecategory.h"
 #include "n64/save/gamesavestate.h"
@@ -73,7 +78,7 @@ extern const f64 g_dModeDecorationMinimumScale;
 /** Advance, fade, or randomly activate the category's decorative sprites.
  * Advance every active sprite before considering activation. Age increments, motion uses
  * single-precision additions, and opacity rises by two to 254 at ages 127 and 128, then falls.
- * A sprite reaching age 255 becomes inactive but still contributes to this update's active
+ * A sprite arriving at age 255 becomes inactive but still contributes to this update's active
  * count. Two or more active sprites prevent activation; one permits a three-in-two-hundred
  * random trial. With zero active sprites, always try one randomly selected list entry.
  * An already active selected entry is not replaced and does not trigger another selection.

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_ANIMATIONBOUND_H
 #define XG1_N64_ANIMATIONBOUND_H
 
+/**
+ * @file
+ * Placement templates and the constructor of scene objects bound to animation slots.
+ */
+
 #include "common/animationorientation.h"
 #include "n64/race/raceinit.h"
 #include "n64/scene/sceneemitterload.h"

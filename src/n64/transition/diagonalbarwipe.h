@@ -1,6 +1,11 @@
 #ifndef XG1_N64_DIAGONALBARWIPE_H
 #define XG1_N64_DIAGONALBARWIPE_H
 
+/**
+ * @file
+ * Screen wipe of staggered diagonal strips that pitch into view, and its geometry and timing.
+ */
+
 #include "gu.h"
 #include "n64/frontend/menuquad.h"
 #include "n64/runtime/graphicsmemory.h"
@@ -35,13 +40,33 @@ enum {
 /** Pitch change in degrees per unit of remaining strip phase, evaluated as double. */
 #define BAR_WIPE_DEGREES_PER_PHASE 0.3515625
 
-/** Select the lesser value; arguments may be evaluated more than once. */
+/**
+ * Select the lesser value; arguments may be evaluated more than once.
+ *
+ * @param a The first value.
+ * @param b The second value, selected when the values are equal.
+ */
 #define BAR_WIPE_MIN(a, b) ((a) <= (b) ? (a) : (b))
-/** Select the greater value; arguments may be evaluated more than once. */
+/**
+ * Select the greater value; arguments may be evaluated more than once.
+ *
+ * @param a The first value.
+ * @param b The second value, selected when the values are equal.
+ */
 #define BAR_WIPE_MAX(a, b) ((a) <= (b) ? (b) : (a))
-/** Clamp a truncated colour channel; the expression may be evaluated more than once. */
+/**
+ * Clamp a truncated colour channel; the expression may be evaluated more than once.
+ *
+ * @param value The channel, truncated to s32 and clamped to zero through BAR_WIPE_COLOR_MAX.
+ */
 #define BAR_WIPE_COLOR(value) BAR_WIPE_MAX(BAR_WIPE_MIN((s32)(value), BAR_WIPE_COLOR_MAX), 0)
-/** Compute the staggered phase; arguments may be evaluated more than once. */
+/**
+ * Compute the staggered phase; arguments may be evaluated more than once.
+ *
+ * @param progress The transition progress, scaled by BAR_WIPE_PROGRESS_SCALE.
+ * @param strip The strip index, from zero through BAR_WIPE_STRIP_COUNT minus one.
+ * @param reverse Nonzero gives the largest phase offset to strip zero instead of the last strip.
+ */
 #define BAR_WIPE_PHASE(progress, strip, reverse)                                                   \
     ((progress) * BAR_WIPE_PROGRESS_SCALE +                                                        \
      ((reverse) ? (BAR_WIPE_STRIP_COUNT - 1 - (strip)) * BAR_WIPE_STAGGER_STEP :                   \

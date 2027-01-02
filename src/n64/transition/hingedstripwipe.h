@@ -1,6 +1,11 @@
 #ifndef XG1_N64_HINGEDSTRIPWIPE_H
 #define XG1_N64_HINGEDSTRIPWIPE_H
 
+/**
+ * @file
+ * Screen wipe of vertical strips that unfold about alternating hinges, and its parameters.
+ */
+
 #include "n64/frontend/menuquad.h"
 #include "n64/libultra/include/gu.h"
 #include "n64/runtime/graphicsmemory.h"
@@ -28,14 +33,33 @@ enum {
 #define HINGE_WIPE_DEGREES_PER_PHASE 0.46875
 /** Unit scale supplied to the fixed-point position matrix builder. */
 #define HINGE_WIPE_MATRIX_SCALE 1.0f
-/** Lesser value using the original <= comparison; arguments may be evaluated repeatedly. */
+/**
+ * Lesser value using the original <= comparison; arguments may be evaluated repeatedly.
+ *
+ * @param a The first value.
+ * @param b The second value, selected when the values are equal.
+ */
 #define HINGE_WIPE_MIN(a, b) ((a) <= (b) ? (a) : (b))
-/** Greater value using the original <= comparison; arguments may be evaluated repeatedly. */
+/**
+ * Greater value using the original <= comparison; arguments may be evaluated repeatedly.
+ *
+ * @param a The first value.
+ * @param b The second value, selected when the values are equal.
+ */
 #define HINGE_WIPE_MAX(a, b) ((a) <= (b) ? (b) : (a))
-/** Clamp a truncated channel to 0..255; the expression may be evaluated repeatedly. */
+/**
+ * Clamp a truncated channel to 0..255; the expression may be evaluated repeatedly.
+ *
+ * @param value The channel, truncated to s32 before clamping.
+ */
 #define HINGE_WIPE_COLOR(value)                                                                    \
     HINGE_WIPE_MAX(HINGE_WIPE_MIN((s32)(value), HINGE_WIPE_COLOR_MAX), 0)
-/** Raw phase for a stagger index 0..9; arguments may be evaluated repeatedly by clamping. */
+/**
+ * Raw phase for a stagger index 0..9; arguments may be evaluated repeatedly by clamping.
+ *
+ * @param progress The transition progress, scaled by HINGE_WIPE_PROGRESS_SCALE.
+ * @param index The stagger index, from zero through nine.
+ */
 #define HINGE_WIPE_PHASE(progress, index)                                                          \
     ((progress) * HINGE_WIPE_PROGRESS_SCALE +                                                      \
      ((index) * HINGE_WIPE_STAGGER_RANGE / HINGE_WIPE_STRIP_COUNT) - HINGE_WIPE_PHASE_DELAY)

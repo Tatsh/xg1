@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCENEEMITTERLOAD_H
 #define XG1_N64_SCENEEMITTERLOAD_H
 
+/**
+ * @file
+ * Placement records, initial data, and the loader of eight-particle scene emitters.
+ */
+
 #include "n64/scene/sceneemitterupdate.h"
 
 /** Record length, initial particle state, and placement parameter conversion. */

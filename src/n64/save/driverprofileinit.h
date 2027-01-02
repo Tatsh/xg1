@@ -1,6 +1,11 @@
 #ifndef XG1_N64_DRIVERPROFILEINIT_H
 #define XG1_N64_DRIVERPROFILEINIT_H
 
+/**
+ * @file
+ * Default names of the AI racers and initialisation of a driver profile.
+ */
+
 #include "n64/save/gamesavestate.h"
 
 /** Fourteen default AI names, each an ASCII string of at most eight characters.

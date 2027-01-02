@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TRACKPORTALLOAD_H
 #define XG1_N64_TRACKPORTALLOAD_H
 
+/**
+ * @file
+ * Loading and rendering of linked track portal pairs.
+ */
+
 #include "n64/results/presentation.h"
 #include "n64/scene/sceneallocation.h"
 #include "n64/track/pathresolve.h"

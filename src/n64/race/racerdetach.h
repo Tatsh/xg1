@@ -1,6 +1,11 @@
 #ifndef XG1_N64_RACERDETACH_H
 #define XG1_N64_RACERDETACH_H
 
+/**
+ * @file
+ * Detachment of a racer from the track surface.
+ */
+
 /** Existing full racer physics allocation, including its path probe and chassis points. */
 struct RacerPhysicsStateCandidate;
 

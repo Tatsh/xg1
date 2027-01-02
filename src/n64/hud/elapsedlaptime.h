@@ -1,6 +1,11 @@
 #ifndef XG1_N64_ELAPSEDLAPTIME_H
 #define XG1_N64_ELAPSEDLAPTIME_H
 
+/**
+ * @file
+ * The lap clock of the graphical race HUDs and the constants of its digit layout.
+ */
+
 #include "n64/race/racerphysics.h"
 
 /** Lap clock tick conversion, atlas descriptors, and horizontal pixel offsets. */

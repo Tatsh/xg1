@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SPRITEPARTICLES_H
 #define XG1_N64_SPRITEPARTICLES_H
 
+/**
+ * @file
+ * Layout, texture, display lists, and the renderer of animated sprite particle emitters.
+ */
+
 #include "common/vector.h"
 #include "n64/graphics/matrix.h"
 #include "n64/graphics/raceviewportcamera.h"
@@ -80,7 +85,7 @@ extern Gfx g_adAnimatedParticleSetup[ANIMATED_PARTICLE_SETUP_COMMANDS];
  * Geometry requires a forward-facing emitter strictly inside the inner distance threshold.
  * Emitters between the inner and outer thresholds refresh visibility without drawing.
  * @param camera Readable full camera with a valid racer and active track-path sample.
- * @param object Writable emitter; rendering changes only lastVisibleTick.
+ * @param sceneObject Writable emitter; rendering changes only lastVisibleTick.
  * @param bufferIndex Matrix graphics bank, zero or one.
  * @pre Main display-list storage has room for at most 51 commands. Scene matrix storage has
  * room for one matrix per active particle. Inputs to orientation construction are finite.

@@ -1,6 +1,11 @@
 #ifndef XG1_RACECONFIGURATION_H
 #define XG1_RACECONFIGURATION_H
 
+/**
+ * @file
+ * Race mode configuration, progression series, tournaments, and the attract sequence.
+ */
+
 #include "n64/frontend/menu.h"
 #include "n64/frontend/trackselection.h"
 #include "n64/race/raceinterface.h"

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_MENUWORKER_H
 #define XG1_N64_MENUWORKER_H
 
+/**
+ * @file
+ * Menu worker phases, its race handoff tokens, music and rumble control, and screen lookup.
+ */
+
 #include "n64/frontend/frontendexit.h"
 #include "n64/frontend/menu.h"
 #include "n64/frontend/menuresources.h"

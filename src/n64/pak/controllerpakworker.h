@@ -1,6 +1,11 @@
 #ifndef XG1_N64_CONTROLLERPAKWORKER_H
 #define XG1_N64_CONTROLLERPAKWORKER_H
 
+/**
+ * @file
+ * Controller Pak worker thread, its message queues, and its startup routine.
+ */
+
 #include "n64/libultra/include/os.h"
 
 /** Controller Pak operation worker thread record.

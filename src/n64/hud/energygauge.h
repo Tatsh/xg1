@@ -1,6 +1,11 @@
 #ifndef XG1_N64_ENERGYGAUGE_H
 #define XG1_N64_ENERGYGAUGE_H
 
+/**
+ * @file
+ * The weapon-energy gauge of the graphical race HUDs and its per-viewport palette banks.
+ */
+
 #include "n64/hud/healthgauge.h"
 
 /** Weapon-energy atlas selection and complete palette dimensions. */

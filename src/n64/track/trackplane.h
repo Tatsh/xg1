@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TRACKPLANE_H
 #define XG1_N64_TRACKPLANE_H
 
+/**
+ * @file
+ * Track plane records and the side test of a point.
+ */
+
 #include "ultratypes.h"
 
 /** Twenty-four-byte geometric prefix of a track plane record.

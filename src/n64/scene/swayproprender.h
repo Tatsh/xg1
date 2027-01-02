@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SWAYPROPRENDER_H
 #define XG1_N64_SWAYPROPRENDER_H
 
+/**
+ * @file
+ * Layout of swaying track props, their shared display lists, and their renderer.
+ */
+
 #include "n64/graphics/matrix.h"
 #include "n64/runtime/graphicsmemory.h"
 #include "n64/weapon/weaponrender_types.h"

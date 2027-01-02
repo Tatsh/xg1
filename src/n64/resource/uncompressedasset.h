@@ -1,6 +1,11 @@
 #ifndef XG1_N64_UNCOMPRESSEDASSET_H
 #define XG1_N64_UNCOMPRESSEDASSET_H
 
+/**
+ * @file
+ * Loading of an uncompressed asset with relocated pointers.
+ */
+
 #include "n64/resource/lzss.h"
 
 /** Low 24 bits of packed asset offsets; high-byte tags do not contribute to addresses. */

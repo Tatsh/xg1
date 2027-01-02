@@ -1,6 +1,12 @@
 #ifndef XG1_N64_AUDIOFRAMETASK_H
 #define XG1_N64_AUDIOFRAMETASK_H
 
+/**
+ * @file
+ * State of the audio frame task builder, the RSP microcode symbols, and the routine that builds
+ * the next audio task.
+ */
+
 #include "n64/audio/audioinit.h"
 
 /** Signed stereo frame counts for the three rotating output buffers.

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_GUIDEDFORMATIONCREATE_H
 #define XG1_N64_GUIDEDFORMATIONCREATE_H
 
+/**
+ * @file
+ * Formation variants and the constructor of a track-guided projectile formation.
+ */
+
 #include "n64/weapon/projectilecreate.h"
 #include "n64/weapon/projectileformation.h"
 

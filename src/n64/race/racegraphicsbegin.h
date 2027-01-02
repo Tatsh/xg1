@@ -1,6 +1,11 @@
 #ifndef XG1_N64_RACEGRAPHICSBEGIN_H
 #define XG1_N64_RACEGRAPHICSBEGIN_H
 
+/**
+ * @file
+ * Frame buffers, depth buffer, and display-list set-up at the start of a race graphics frame.
+ */
+
 #include "n64/runtime/raceworker_types.h"
 
 /** Race colour/depth dimensions and original setup-list extents. */

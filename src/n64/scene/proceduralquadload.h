@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PROCEDURALQUADLOAD_H
 #define XG1_N64_PROCEDURALQUADLOAD_H
 
+/**
+ * @file
+ * Shared procedural heat texture styles and the loader of the textured quads that display them.
+ */
+
 #include "n64/graphics/directionalquad.h"
 #include "n64/race/raceinit.h"
 

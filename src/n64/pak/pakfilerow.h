@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PAKFILEROW_H
 #define XG1_N64_PAKFILEROW_H
 
+/**
+ * @file
+ * Displayed Controller Pak directory rows, their text formats, and the row widget.
+ */
+
 #include "n64/frontend/menuentry.h"
 #include "n64/libultra/include/pfsfilestate.h"
 
@@ -68,12 +73,13 @@ extern s32 g_nPakFileManagerOpacity;
  * An unsupported name glyph replaces the buffer with "OTHER GAME." followed by zeros. Decoding
  * continues through all sixteen bytes, including zeros; later glyphs overwrite their positions.
  * Text baseline is entry Y plus two thirds of entry height, with signed division.
- * @param entries Writable menu-entry array, containing the indexed row.
+ * @param entries Writable menu-entry array that includes the indexed row.
  * @param index Valid row index from zero through fifteen.
- * @param event Callback event; events other than update, text render, and button press do nothing.
+ * @param event Callback event; events other than update, text render, and button press have no
+ * effect.
  * @param buttons N64 button mask, tested only for the button-press event.
  * @param context Unused frontend callback context.
- * @return One only for a button press containing A or Start; zero for all other cases.
+ * @return One only for a button press that includes A or Start; zero for all other cases.
  * Presence and disabled state are not rechecked by the button-press branch.
  * @pre Directory and menu rows exist at index. Text services and graphics cursor are initialised
  * for rendering. Entry height multiplication has the original wrapping signed interpretation.

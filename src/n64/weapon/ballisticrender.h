@@ -1,6 +1,11 @@
 #ifndef XG1_N64_BALLISTICRENDER_H
 #define XG1_N64_BALLISTICRENDER_H
 
+/**
+ * @file
+ * Ballistic projectile layout, display lists, and the renderer of its model and trail.
+ */
+
 #include "n64/weapon/projectilerender.h"
 #include "n64/weapon/weaponrender.h"
 

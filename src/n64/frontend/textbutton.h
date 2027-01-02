@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TEXTBUTTON_H
 #define XG1_N64_TEXTBUTTON_H
 
+/**
+ * @file
+ * Localised menu text button widget.
+ */
+
 #include "n64/frontend/choicewidget.h"
 
 /** One-third opacity retained by a disabled text button. */
@@ -8,7 +13,7 @@
 
 /** Draw a localised menu text button or accept A/Start input.
  * The rectangle-text event uses the entry's text identifier, geometry, selection colour,
- * alignment flag, and a reduced disabled opacity. Other non-input events do nothing.
+ * alignment flag, and a reduced disabled opacity. Other non-input events have no effect.
  * @param entries Readable array of complete menu entries.
  * @param index Valid zero-based entry index.
  * @param event Menu entry callback event.

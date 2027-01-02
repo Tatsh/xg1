@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TOPLEFTWIPE_H
 #define XG1_N64_TOPLEFTWIPE_H
 
+/**
+ * @file
+ * Screen wipe of complementary depth and colour regions meeting at the upper-left corner.
+ */
+
 #include "common/libultra/include/ultratypes.h"
 
 /** Vertex roles in the two complementary upper-left diagonal regions. */

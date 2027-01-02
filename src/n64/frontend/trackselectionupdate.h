@@ -1,6 +1,12 @@
 #ifndef XG1_N64_TRACKSELECTIONUPDATE_H
 #define XG1_N64_TRACKSELECTIONUPDATE_H
 
+/**
+ * @file
+ * Per-frame input and animation of the track selection screen and its locked track password
+ * handler.
+ */
+
 #include "common/sceneanimation.h"
 #include "n64/audio/sound.h"
 #include "n64/frontend/textentry.h"
@@ -44,7 +50,11 @@ enum {
 #define TRACK_SELECTION_TITLE_TARGET_Y                                                             \
     (g_nExpandedTrackCategory >= 0 ? TRACK_SELECTION_TITLE_EXPANDED_Y :                            \
                                      TRACK_SELECTION_TITLE_CLOSED_Y)
-/** Absolute value using the original nonnegative comparison; argument may be evaluated twice. */
+/**
+ * Absolute value using the original nonnegative comparison; argument may be evaluated twice.
+ *
+ * @param value The value.
+ */
 #define TRACK_SELECTION_ABS(value) ((value) >= 0 ? (value) : -(value))
 
 /** Vehicle selection menu descriptor, used after track confirmation.

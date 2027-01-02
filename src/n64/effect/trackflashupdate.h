@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TRACKFLASHUPDATE_H
 #define XG1_N64_TRACKFLASHUPDATE_H
 
+/**
+ * @file
+ * Per-frame update of intermittent track flashes.
+ */
+
 #include "n64/effect/trackflashrender.h"
 
 /** Advance a flash sequence and propagate its current opacity to selected cameras.

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCENEEMITTER_H
 #define XG1_N64_SCENEEMITTER_H
 
+/**
+ * @file
+ * Layout, display lists, and the renderer of eight-particle scene emitters.
+ */
+
 #include "n64/graphics/raceviewportcamera.h"
 #include "n64/scene/scene.h"
 
@@ -76,7 +81,7 @@ extern Gfx g_adSceneEmitterSetup[SCENE_EMITTER_SETUP_COMMANDS];
  * Active particles refresh only on a new render frame; only the selected vertex bank changes.
  * Further calls during the same frame draw existing vertices and colours in either bank.
  * @param camera Readable viewport camera with a horizontal view direction and fog configuration.
- * @param object Writable full emitter allocation with eight particle records.
+ * @param sceneObject Writable full emitter allocation with eight particle records.
  * @param bufferIndex Graphics matrix and vertex bank, zero or one.
  * @pre Graphics buffers have space for one matrix and at most 38 commands. Fog start differs
  * from 1000. Matrix inputs are nondegenerate, and coordinate conversions fit signed 32 bits.

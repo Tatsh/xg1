@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PAKLIST_H
 #define XG1_N64_PAKLIST_H
 
+/**
+ * @file
+ * Contiguous view of the Controller Pak directory runtime at the operation-array address.
+ */
+
 #include "n64/pak/pakfilerow.h"
 #include "n64/pak/pakport.h"
 

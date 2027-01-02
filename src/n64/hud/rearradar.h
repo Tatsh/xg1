@@ -1,6 +1,12 @@
 #ifndef XG1_N64_REARRADAR_H
 #define XG1_N64_REARRADAR_H
 
+/**
+ * @file
+ * The HUD radar that marks racers behind the observer, with its timing, range, and texture
+ * constants.
+ */
+
 #include "n64/hud/raceprogressstrip.h"
 #include "n64/scene/scene.h"
 

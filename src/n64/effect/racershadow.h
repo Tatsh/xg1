@@ -1,6 +1,12 @@
 #ifndef XG1_N64_RACERSHADOW_H
 #define XG1_N64_RACERSHADOW_H
 
+/**
+ * @file
+ * Projected racer shadow object, its constants, and its construction, tracking, and rendering
+ * routines.
+ */
+
 #include "n64/graphics/matrix.h"
 #include "n64/graphics/raceviewportcamera.h"
 #include "n64/results/presentation.h"
@@ -40,7 +46,7 @@ typedef struct {
     RacerShadowVector normal;    /*!< Track surface normal. */
     u8 unrecoveredStateBeforeTransform[0x14]; /*!< Unclassified bytes before the matrix. */
     f32 orientation[4][4];                    /*!< Shadow transform orientation matrix. */
-    RacerPhysicsStateCandidate *racer;        /*!< Racer owning this shadow. */
+    RacerPhysicsStateCandidate *racer;        /*!< Racer that the shadow follows. */
     RacerShadowVector forwardDirection;       /*!< Direction projected onto the surface. */
     s32 enabled;                              /*!< Nonzero permits rendering the shadow. */
     s32 remainingDelayTicks;                  /*!< Ticks before stable projection. */
@@ -49,21 +55,45 @@ typedef struct {
     u32 cachedRenderFrame;                    /*!< Last frame in which projection was refreshed. */
 } RacerProjectedShadow;
 
-/** @ghidraAddress USA: 0x8009dd18 */
+/**
+ * Length, in world units, of the gravity-direction probe from an airborne racer to the track.
+ * @ghidraAddress USA: 0x8009dd18
+ */
 #define RACER_SHADOW_PROBE_DISTANCE 768.0f
-/** @ghidraAddress USA: 0x8009dd20 */
+/**
+ * Opacity lost per world unit between an airborne racer and the probed track point.
+ * @ghidraAddress USA: 0x8009dd20
+ */
 #define RACER_SHADOW_DISTANCE_FADE 0.25
-/** @ghidraAddress USA: 0x8009dd28 */
+/**
+ * Opacity of an airborne shadow at zero height and the upper bound of the height fade.
+ * @ghidraAddress USA: 0x8009dd28
+ */
 #define RACER_SHADOW_MAXIMUM_OPACITY 128.0f
-/** @ghidraAddress USA: 0x8009dd30 */
+/**
+ * Scale applied to the sum of the model probe radius and rear render height while grounded.
+ * @ghidraAddress USA: 0x8009dd30
+ */
 #define RACER_SHADOW_CONTACT_HEIGHT_SCALE 0.5
-/** @ghidraAddress USA: 0x8009dd38 */
+/**
+ * World units subtracted from the scaled grounded height to place the shadow above the track.
+ * @ghidraAddress USA: 0x8009dd38
+ */
 #define RACER_SHADOW_SURFACE_OFFSET 5.0
-/** @ghidraAddress USA: 0x8009dd40 */
+/**
+ * Cosine substituted when the forward direction has zero length.
+ * @ghidraAddress USA: 0x8009dd40
+ */
 #define RACER_SHADOW_ZERO_DIRECTION_COSINE 1.0f
-/** @ghidraAddress USA: 0x8009dd44 */
+/**
+ * Cosine of a forward direction parallel to the normal; the shadow is not drawn.
+ * @ghidraAddress USA: 0x8009dd44
+ */
 #define RACER_SHADOW_PARALLEL_COSINE 1.0f
-/** @ghidraAddress USA: 0x8009dd48 */
+/**
+ * Cosine of a forward direction opposite to the normal; the shadow is not drawn.
+ * @ghidraAddress USA: 0x8009dd48
+ */
 #define RACER_SHADOW_ANTIPARALLEL_COSINE -1.0f
 
 /** Shadow display-list setup commands. @ghidraAddress USA: 0x8010acc8 */
@@ -87,7 +117,7 @@ extern u8 *g_apRacerShadowTextures[RACER_SHADOW_TEXTURES];
 s32 CreateRacerProjectedShadow(RacerPhysicsStateCandidate *racer);
 /** Copy the racer's second chassis endpoint and advance shadow activation.
  * Before activation, the delay ticks decrease only when fewer than three local players are
- * active. The shadow becomes enabled when the decremented delay reaches zero.
+ * active. The shadow becomes enabled when the decremented delay falls to zero.
  * @param object Shadow object to update.
  * @param previous Unused previous scene object in the update chain.
  * @ghidraAddress USA: 0x800d40f8
@@ -97,7 +127,7 @@ void UpdateRacerShadowTracking(SceneObject *object, SceneObject *previous);
 /**
  * Draw the projected shadow once per viewport, updating its geometry once per frame.
  * @param camera Active viewport camera.
- * @param object Shadow object to draw.
+ * @param sceneObject Shadow object to draw.
  * @param bufferIndex Matrix buffer slot for this viewport.
  * @ghidraAddress USA: 0x800d4174
  */

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCROLLINGQUADPAIR_H
 #define XG1_N64_SCROLLINGQUADPAIR_H
 
+/**
+ * @file
+ * Settings, vertices, and the renderer of the pair of depth-scrolling scene animation quads.
+ */
+
 #include "n64/runtime/graphicsmemory.h"
 
 /** Fixed pair dimensions and signed depth-scroll arithmetic. */

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_RACEDIFFICULTYITEM_H
 #define XG1_N64_RACEDIFFICULTYITEM_H
 
+/**
+ * @file
+ * Race-difficulty menu item and its placement, animation, and artwork parameters.
+ */
+
 #include "n64/frontend/racemodeselection.h"
 
 /** Difficulty-panel placement, animation units, artwork dimensions, and callback results. */

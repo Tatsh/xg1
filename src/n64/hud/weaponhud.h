@@ -1,6 +1,12 @@
 #ifndef XG1_N64_WEAPONHUD_H
 #define XG1_N64_WEAPONHUD_H
 
+/**
+ * @file
+ * The rotating model of the current weapon in the race HUDs, and its combiner and rotation
+ * constants.
+ */
+
 #include "n64/race/racerphysics.h"
 
 /** HUD model selection, opacity, and activity-colour limits. */
@@ -28,7 +34,8 @@ extern const f64 g_dWeaponHudRotationAmplitude;
 
 /**
  * Draw the current weapon model with an animated orientation in the race HUD.
- * Null controllers, unsigned weapon identifiers at least 34, and idle controllers emit nothing.
+ * Null controllers, unsigned weapon identifiers at least 34, and idle controllers do not emit
+ * commands.
  * Deploying and detached phases use transition weight times 255 divided by 32768, truncated
  * towards zero and clamped to zero through 255 for environment alpha. Other phases are opaque.
  * A nonzero activity countdown adds two commands for an environment tint using its low-byte

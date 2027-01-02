@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PROGRESSPASSWORD_H
 #define XG1_N64_PROGRESSPASSWORD_H
 
+/**
+ * @file
+ * Encoding and decoding of the six-character progress-unlock password.
+ */
+
 #include "ultratypes.h"
 
 /** Progress-password character counts and numeric radix. */
@@ -37,7 +42,7 @@ void EncodeProgressUnlockPassword(char *buffer);
 
 /**
  * Decode a six-character password and replace the corresponding live progression state.
- * Normalise characters in order to numeric alphabet indices, accepting listed uppercase
+ * Normalise each character in turn to a numeric alphabet index, accepting listed uppercase
  * characters and their lowercase ASCII letter equivalents. An invalid character stops
  * immediately; preceding bytes remain normalised and following bytes are untouched.
  * After all six conversions, require digit four to equal (digit zero + digit two) modulo

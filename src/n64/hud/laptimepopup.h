@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LAPTIMEPOPUP_H
 #define XG1_N64_LAPTIMEPOPUP_H
 
+/**
+ * @file
+ * The popup that shows a racer's completed lap time, and its styled-text command string.
+ */
+
 #include "n64/race/racerphysics.h"
 
 /** Styled byte-text commands for centred, coloured, alpha-blended lap time with shadows.

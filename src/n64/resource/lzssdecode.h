@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LZSSDECODE_H
 #define XG1_N64_LZSSDECODE_H
 
+/**
+ * @file
+ * History layout and token parameters of the LZSS decoder.
+ */
+
 #include "n64/resource/lzhufdecode.h"
 
 /** LZSS history layout and packed token parameters. */

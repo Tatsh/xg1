@@ -1,6 +1,12 @@
 #ifndef XG1_TOURNAMENTBRACKET_H
 #define XG1_TOURNAMENTBRACKET_H
 
+/**
+ * @file
+ * Tournament bracket initialisation, match resolution, roster menu callbacks, and the screens
+ * and assets that the bracket uses.
+ */
+
 #include "n64/frontend/menu.h"
 #include "n64/frontend/menuentry.h"
 #include "n64/libultra/include/gbi.h"

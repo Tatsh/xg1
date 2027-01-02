@@ -1,6 +1,11 @@
 #ifndef XG1_N64_NESTEDPAKDIALOG_H
 #define XG1_N64_NESTEDPAKDIALOG_H
 
+/**
+ * @file
+ * Synchronous Controller Pak dialog run through nested frontend operations.
+ */
+
 #include "n64/frontend/menu.h"
 
 /**

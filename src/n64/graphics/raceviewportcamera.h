@@ -1,6 +1,12 @@
 #ifndef XG1_N64_RACEVIEWPORT_CAMERA_H
 #define XG1_N64_RACEVIEWPORT_CAMERA_H
 
+/**
+ * @file
+ * The race viewport cameras, their matrices and render states, and the constants of the field of
+ * view, texture scrolling, and cloaking passes of scene rendering.
+ */
+
 #include "common/interpolate.h"
 #include "common/matrix.h"
 #include "n64/graphics/raceviewport.h"

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_ROSTERENTRY_H
 #define XG1_N64_ROSTERENTRY_H
 
+/**
+ * @file
+ * Event handler and text format of one tournament roster row.
+ */
+
 #include "n64/frontend/menuentry.h"
 
 /**

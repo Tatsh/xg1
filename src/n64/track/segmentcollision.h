@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SEGMENTCOLLISION_H
 #define XG1_N64_SEGMENTCOLLISION_H
 
+/**
+ * @file
+ * Resolution of a segment against one-sided track collision triangles.
+ */
+
 #include "common/vector.h"
 #include "n64/track/trackcollisiongeometry.h"
 

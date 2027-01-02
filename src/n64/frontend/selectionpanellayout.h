@@ -1,6 +1,12 @@
 #ifndef XG1_N64_DRAFTS_SELECTIONPANELLAYOUT_H
 #define XG1_N64_DRAFTS_SELECTIONPANELLAYOUT_H
 
+/**
+ * @file
+ * Screen rectangles of the vehicle selection panels for each player count and layout, and the
+ * routine that assigns them.
+ */
+
 #include "n64/frontend/vehicleselection.h"
 
 /** Rectangle coordinate count, donor qualification limit, and donor opacity cap. */
@@ -39,11 +45,24 @@ extern s32 g_anVehicleSelectionThreeHorizontalLayout[3 * SELECTION_LAYOUT_COORDI
  */
 extern s32
     g_anVehicleSelectionFourLayout[VEHICLE_SELECTION_PLAYER_COUNT * SELECTION_LAYOUT_COORDINATES];
-/** @ghidraAddress USA: 0x80167bfc */
+/**
+ * Non-zero when two panels are placed side by side. With three panels in the wide layout, it
+ * selects the full-height left panel.
+ *
+ * @ghidraAddress USA: 0x80167bfc
+ */
 extern s32 g_nMultiplayerVerticalSplit;
-/** @ghidraAddress USA: 0x80167c00 */
+/**
+ * Non-zero when three panels use a wide panel instead of three quadrants.
+ *
+ * @ghidraAddress USA: 0x80167c00
+ */
 extern s32 g_nThreePlayerWidePanel;
-/** @ghidraAddress USA: 0x8017aa38 */
+/**
+ * Number of panels that players have joined, from zero to four.
+ *
+ * @ghidraAddress USA: 0x8017aa38
+ */
 extern s32 g_nVehicleSelectionPlayerCount;
 
 /**

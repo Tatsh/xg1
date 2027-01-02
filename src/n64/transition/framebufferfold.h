@@ -1,6 +1,11 @@
 #ifndef XG1_N64_FRAMEBUFFERFOLD_H
 #define XG1_N64_FRAMEBUFFERFOLD_H
 
+/**
+ * @file
+ * Transform of the framebuffer folding transition.
+ */
+
 #include "ultratypes.h"
 
 /** Reserve and build the packed matrix for the framebuffer folding transition.

@@ -1,6 +1,12 @@
 #ifndef XG1_N64_RACERIMPACTFRAME_H
 #define XG1_N64_RACERIMPACTFRAME_H
 
+/**
+ * @file
+ * Construction of the orientation frame of a racer impact effect from a pending impact or a
+ * track contact.
+ */
+
 #include "n64/effect/racerimpact.h"
 
 /** Consume a pending impact or track contact and construct its effect orientation frame.

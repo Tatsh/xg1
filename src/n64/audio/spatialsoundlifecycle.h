@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SPATIALSOUNDLIFECYCLE_H
 #define XG1_N64_SPATIALSOUNDLIFECYCLE_H
 
+/**
+ * @file
+ * Shared lifecycle service of the spatial sound callbacks.
+ */
+
 #include "n64/audio/sound.h"
 
 /** Maintain a spatial sound slot for one callback event.

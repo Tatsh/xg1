@@ -1,6 +1,11 @@
 #ifndef XG1_LZHUF_H
 #define XG1_LZHUF_H
 
+/**
+ * @file
+ * Loading and decoding of LZHUF resources from ROM, in one call or one byte at a time.
+ */
+
 #include "ultratypes.h"
 
 /**

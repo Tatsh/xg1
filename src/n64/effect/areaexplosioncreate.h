@@ -1,6 +1,11 @@
 #ifndef XG1_N64_AREAEXPLOSIONCREATE_H
 #define XG1_N64_AREAEXPLOSIONCREATE_H
 
+/**
+ * @file
+ * Constants, materials, debris tables, and the constructor of the area explosion effect.
+ */
+
 #include "gbi.h"
 
 /** Constructor pool kind, special source kinds, and initial simulation state. */

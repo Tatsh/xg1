@@ -1,6 +1,12 @@
 #ifndef XG1_N64_RUMBLEUPDATE_H
 #define XG1_N64_RUMBLEUPDATE_H
 
+/**
+ * @file
+ * Rumble Pak requests, controller accessory records, and the state of the per-frame rumble
+ * update.
+ */
+
 #include "common/random.h"
 #include "n64/frontend/menuworker.h"
 #include "n64/libultra/include/motor.h"

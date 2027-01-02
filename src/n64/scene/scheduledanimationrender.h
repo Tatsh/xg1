@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCHEDULEDANIMATIONRENDER_H
 #define XG1_N64_SCHEDULEDANIMATIONRENDER_H
 
+/**
+ * @file
+ * Rendering of enabled scheduled scene animations and visibility tracking of idle sequences.
+ */
+
 #include "n64/graphics/raceviewportcamera.h"
 
 /** Extra world units added to the camera far distance for enabled animation rendering.

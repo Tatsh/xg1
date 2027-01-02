@@ -1,6 +1,12 @@
 #ifndef XG1_N64_WEAPONRENDER_TYPES_H
 #define XG1_N64_WEAPONRENDER_TYPES_H
 
+/**
+ * @file
+ * Camera views, mount-position frames, and the weapon controller layout shared by the weapon
+ * renderers.
+ */
+
 #include "n64/race/camera.h"
 #include "n64/race/racer.h"
 #include "n64/scene/scene.h"

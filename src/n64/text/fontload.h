@@ -1,6 +1,11 @@
 #ifndef XG1_N64_FONTLOAD_H
 #define XG1_N64_FONTLOAD_H
 
+/**
+ * @file
+ * Loading and relocation of the font database from the cartridge.
+ */
+
 #include "common/libultra/include/ultratypes.h"
 
 /** Font resource PI address, captured before allocation. @ghidraAddress USA: 0x8004b648 */

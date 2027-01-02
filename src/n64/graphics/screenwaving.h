@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCREENWAVING_H
 #define XG1_N64_SCREENWAVING_H
 
+/**
+ * @file
+ * Drawing of the shared score artwork with its oscillating mesh.
+ */
+
 #include "ultratypes.h"
 
 /** Append the shared score artwork at a screen position using an alternate display list.

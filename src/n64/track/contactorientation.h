@@ -1,6 +1,11 @@
 #ifndef XG1_N64_CONTACTORIENTATION_H
 #define XG1_N64_CONTACTORIENTATION_H
 
+/**
+ * @file
+ * Orientation of an effect from the contact correction of a racer.
+ */
+
 #include "n64/effect/contacteffect.h"
 #include "n64/race/racerphysics.h"
 

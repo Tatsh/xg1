@@ -2,6 +2,11 @@
 #define XG1_BREAKPOINT_H
 
 /**
+ * @file
+ * Debugger breakpoint macros for the N64 build and the host build.
+ */
+
+/**
  * Enter the platform debugger using break zero on MIPS or SIGTRAP on the host.
  * Execution continues after the breakpoint if the debugger or signal handler resumes it.
  */

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_BOTTOMRIGHTWIPE_H
 #define XG1_N64_BOTTOMRIGHTWIPE_H
 
+/**
+ * @file
+ * Vertex roles of the diagonal screen wipe anchored at the lower-right corner.
+ */
+
 #include "n64/transition/transitionpattern.h"
 
 /** Vertex roles in the two complementary diagonal regions. */

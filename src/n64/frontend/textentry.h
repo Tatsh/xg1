@@ -1,9 +1,19 @@
 #ifndef XG1_TEXTENTRY_H
 #define XG1_TEXTENTRY_H
 
+/**
+ * @file
+ * Text entry keyboard dialog, with its character pages, keyboard entries, layout state, and text
+ * field widget.
+ */
+
 #include "n64/frontend/menuentry.h"
 
-enum { TEXT_ENTRY_FULL_SCREEN_KEY_Y_OFFSET = 10, TEXT_ENTRY_FULL_SCREEN_CONTROL_Y_OFFSET = 16 };
+/** Vertical offsets applied to the keyboard entries by the full-screen layout. */
+enum {
+    TEXT_ENTRY_FULL_SCREEN_KEY_Y_OFFSET = 10,    /*!< Offset of each character key in pixels. */
+    TEXT_ENTRY_FULL_SCREEN_CONTROL_Y_OFFSET = 16 /*!< Offset of the last entry in pixels. */
+};
 
 /** Keyboard character-table dimensions. */
 enum {
@@ -28,6 +38,12 @@ extern s32 g_nTextEntryCharacterPage;
  */
 extern u32 g_dwTextEntryPromptTextId;
 
+/**
+ * Completion callback of the text entry dialog.
+ *
+ * @param accepted One when the text was accepted, or zero on cancellation or a cheat toggle.
+ * @param context The context supplied to OpenTextEntryDialog.
+ */
 typedef void (*TextEntryCompletionCallback)(s32 accepted, void *context);
 
 /**
@@ -53,7 +69,16 @@ void OpenTextEntryDialog(u32 promptTextId,
                          s32 fullScreen,
                          const u16 *promptArgument);
 
-/** @ghidraAddress USA: 0x800db1b8 */
+/**
+ * Initialise the keyboard screen.
+ *
+ * The full-screen layout moves each character key down by TEXT_ENTRY_FULL_SCREEN_KEY_Y_OFFSET
+ * and the last entry by TEXT_ENTRY_FULL_SCREEN_CONTROL_Y_OFFSET. The routine then refreshes the
+ * character keys, initialises the keyboard entries, and records the controller port override.
+ *
+ * @param context The screen context forwarded to the entry initialisation.
+ * @ghidraAddress USA: 0x800db1b8
+ */
 void InitializeTextEntryKeyboard(void *context);
 
 /** Refresh the 50 character-key values and disabled flags for the selected keyboard page.
@@ -72,29 +97,69 @@ void RefreshTextEntryCharacterKeys(void);
  */
 void InsertTextEntryCharacterAtCursor(u8 character);
 
-/** @ghidraAddress USA: 0x8017a998 */
+/**
+ * Controller port recorded when the keyboard opens, displayed from one in the prompt.
+ *
+ * @ghidraAddress USA: 0x8017a998
+ */
 extern u8 g_bTextEntryControllerPort;
 
-/** @ghidraAddress USA: 0x800db24c */
+/**
+ * Release the keyboard entries and undo the full-screen vertical offsets.
+ *
+ * @param context The screen context forwarded to the entry release.
+ * @ghidraAddress USA: 0x800db24c
+ */
 void ReleaseTextEntryKeyboard(void *context);
 
-/** @ghidraAddress USA: 0x8010b8ac */
+/**
+ * Keyboard entries, the 50 character keys followed by the text field and a null-callback
+ * terminator.
+ *
+ * @ghidraAddress USA: 0x8010b8ac
+ */
 extern MenuEntry g_adTextEntryKeyboardEntries[];
 
-/** @ghidraAddress USA: 0x8017a9b4 */
+/**
+ * Non-zero when the open dialog uses the full-screen layout.
+ *
+ * @ghidraAddress USA: 0x8017a9b4
+ */
 extern s32 g_nTextEntryFullScreenLayout;
 
-/** @ghidraAddress USA: 0x8017a940 */
+/**
+ * Width in pixels of the text before the cursor, at least two.
+ *
+ * @ghidraAddress USA: 0x8017a940
+ */
 extern s32 g_nTextEntryCursorWidth;
-/** @ghidraAddress USA: 0x8017a944 */
+/**
+ * Width in pixels of the complete text in the field.
+ *
+ * @ghidraAddress USA: 0x8017a944
+ */
 extern s32 g_nTextEntryTextWidth;
-/** @ghidraAddress USA: 0x8017a948 */
+/**
+ * Width in pixels of the character at the cursor, or eight past the end of the text.
+ *
+ * @ghidraAddress USA: 0x8017a948
+ */
 extern s32 g_nTextEntryCharacterWidth;
-/** @ghidraAddress USA: 0x8017a9b0 */
+/**
+ * Dialog opacity from 0 to 255, derived from the open amount each frame.
+ *
+ * @ghidraAddress USA: 0x8017a9b0
+ */
 extern s32 g_nTextEntryOpacity;
 
 /**
  * Scroll the text to follow the cursor and draw the field, text, and blinking caret.
+ * @param entries The keyboard entries.
+ * @param index The index of the text field entry.
+ * @param event The menu entry event.
+ * @param buttons Unused controller button bits.
+ * @param context Unused menu callback context.
+ * @return Zero for every event.
  * @ghidraAddress USA: 0x800dc724
  */
 s32 HandleTextEntryFieldWidget(

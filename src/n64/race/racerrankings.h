@@ -1,6 +1,11 @@
 #ifndef XG1_N64_RACERRANKINGS_H
 #define XG1_N64_RACERRANKINGS_H
 
+/**
+ * @file
+ * Race positions and within-lap ordering of the active racers.
+ */
+
 #include "ultratypes.h"
 
 /**

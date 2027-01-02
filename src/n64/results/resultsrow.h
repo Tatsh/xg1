@@ -1,6 +1,12 @@
 #ifndef XG1_N64_RESULTSROW_H
 #define XG1_N64_RESULTSROW_H
 
+/**
+ * @file
+ * Panel layout and per-row animation state of the results rows, and the routine that begins a
+ * row.
+ */
+
 #include "n64/results/resultsborder.h"
 #include "n64/runtime/graphicsmemory.h"
 

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_MENUFADE_H
 #define XG1_N64_MENUFADE_H
 
+/**
+ * @file
+ * Frontend fade requests and the callback tables of the fade, message, and Controller Pak screens.
+ */
+
 #include "n64/frontend/menu.h"
 
 /** Fade phases, selector values, opacity endpoint, and insertion flags. */
@@ -109,7 +114,7 @@ void BeginFrontendScreenTransition(MenuScreenDescriptor *descriptor);
 
 /** Draw the active fade pattern with clamped opacity and packed RGB channels.
  * The loading phase draws fully opaque colour. An opening or closing phase with
- * a zero step draws nothing. Styles outside the pattern table use a solid fill.
+ * a zero step does not draw. Styles outside the pattern table use a solid fill.
  * @pre Transition state is initialised and the active graphics command buffer
  * has sufficient capacity for the selected pattern.
  * @ghidraAddress USA: 0x8005f528

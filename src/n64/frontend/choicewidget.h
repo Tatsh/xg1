@@ -1,6 +1,11 @@
 #ifndef XG1_N64_CHOICEWIDGET_H
 #define XG1_N64_CHOICEWIDGET_H
 
+/**
+ * @file
+ * Cycling-choice menu widget with a crossfade between the current and pending labels.
+ */
+
 #include "n64/frontend/menuentry.h"
 #include "n64/libultra/include/io.h"
 #include "n64/results/postraceresults.h"
@@ -35,7 +40,7 @@ extern const char g_szMenuCyclingChoiceTextFormat[9];
 
 /** Handle a cycling menu choice with a sixteen-update label crossfade.
  * Initialisation narrows the current choice to 16 bits. Updates commit the pending choice when
- * the unsigned fade reaches 256. Text rendering resolves the current label before reading
+ * the unsigned fade arrives at 256. Text rendering resolves the current label before reading
  * geometry and style, then rereads entry state after drawing before resolving a pending label.
  * Right, stick-right, and A have priority over left and stick-left. Bounded choices reject
  * directional endpoint changes, but A permits forward wraparound. Backward underflow uses

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_DRIVERSAVEREAD_H
 #define XG1_N64_DRIVERSAVEREAD_H
 
+/**
+ * @file
+ * Decoding of one driver profile from a serialised save.
+ */
+
 #include "n64/save/gamesavestate.h"
 
 /** Highest vehicle index accepted in a saved driver record. */

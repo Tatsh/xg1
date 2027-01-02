@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCATTERWIPE_H
 #define XG1_N64_SCATTERWIPE_H
 
+/**
+ * @file
+ * Screen wipe drawn with overlapping, independently transformed greyscale tiles.
+ */
+
 #include "n64/frontend/menu.h"
 #include "n64/frontend/menuquad.h"
 #include "n64/transition/framebuffertiles.h"

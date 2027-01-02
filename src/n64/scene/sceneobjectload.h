@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCENEOBJECTLOAD_H
 #define XG1_N64_SCENEOBJECTLOAD_H
 
+/**
+ * @file
+ * Scene-stream tags and the constructors and pool initialisers that the scene-stream loader calls.
+ */
+
 #include "n64/effect/randomdrift.h"
 #include "n64/pickup/trackpickupload.h"
 #include "n64/race/raceinit.h"
@@ -67,10 +72,10 @@ void InitializeReusableTrackPickupPool(void);
 
 /** Install a racer start placement from the scene stream.
  * Map the placement subtype to a racer index and convert its integer position and signed
- * direction to float. Invalid subtypes leave racer state unchanged.
+ * direction to float. Invalid subtypes do not change racer state.
  * @param record Readable complete 32-byte start placement.
  * @return The 32-byte advance supplied to the stream dispatcher, including invalid subtypes.
- * @pre A valid subtype maps to an initialized racer entry; racer and track state are ready.
+ * @pre A valid subtype maps to an initialised racer entry; racer and track state are ready.
  * @ghidraAddress USA: 0x800a5138
  */
 s32 LoadRacerStartPosition(const void *record);
@@ -97,7 +102,7 @@ s32 CreateIntermittentTrackFlash(const RaceMarkerSceneRecordCandidate *record);
  * @return Always 32 bytes, including when allocation fails.
  * @pre Scene allocation is initialised and the direction vector is nonzero. Its squared
  * components and converted size permit finite floating-point results. Source and destination
- * storage do not overlap, and normalization services do not invalidate the placement.
+ * storage do not overlap, and normalisation services do not invalidate the placement.
  * @ghidraAddress USA: 0x80103e78
  */
 s32 CreateOrientedSpinningTrackEffect(const void *record);
@@ -105,7 +110,7 @@ s32 CreateOrientedSpinningTrackEffect(const void *record);
  * @param record Readable complete 32-byte decoration placement.
  * @return Always 32 bytes, including allocation failure.
  * @pre Scene allocation and decoration resources are initialised. The record
- * contains three signed integer world coordinates at offsets 8, 12, and 16.
+ * includes three signed integer world coordinates at offsets 8, 12, and 16.
  * @ghidraAddress USA: 0x80104320
  */
 s32 CreateTwoLayerScrollingDecoration(const void *record);

@@ -1,6 +1,12 @@
 #ifndef XG1_FONT_H
 #define XG1_FONT_H
 
+/**
+ * @file
+ * Font database records, the font drawing setup display list, and the cached glyph state of text
+ * rendering.
+ */
+
 #include "gbi.h"
 
 /** Default additional spacing between glyphs, in pixels. */

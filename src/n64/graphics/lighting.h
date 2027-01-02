@@ -1,6 +1,12 @@
 #ifndef XG1_LIGHTING_H
 #define XG1_LIGHTING_H
 
+/**
+ * @file
+ * Track ambient and fog plane cursors, the paired light sets of the two graphics banks, and the
+ * selection of ambient colour and point lights at a position.
+ */
+
 #include "n64/libultra/include/gbi.h"
 
 /** Cyclic ambient and fog plane index bounds. */

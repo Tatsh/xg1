@@ -1,6 +1,11 @@
 #ifndef XG1_N64_VEHICLESELECTIONUPDATE_H
 #define XG1_N64_VEHICLESELECTIONUPDATE_H
 
+/**
+ * @file
+ * Update of the vehicle-selection screen, its hint timers, the race roster, and the banner.
+ */
+
 #include "n64/frontend/selectionpanel.h"
 #include "n64/frontend/trackselectionupdate.h"
 

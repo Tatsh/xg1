@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCOREPICKUPSTATE_H
 #define XG1_N64_SCOREPICKUPSTATE_H
 
+/**
+ * @file
+ * State shared by static and dropped score pickups.
+ */
+
 #include "n64/frontend/wavingartwork.h"
 
 /** Racer physics state referenced during temporary collection exclusion. */

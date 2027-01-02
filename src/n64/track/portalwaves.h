@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PORTALWAVES_H
 #define XG1_N64_PORTALWAVES_H
 
+/**
+ * @file
+ * Wave simulation of the shared portal membrane.
+ */
+
 #include "n64/libultra/include/gbi.h"
 #include "n64/scene/scene.h"
 

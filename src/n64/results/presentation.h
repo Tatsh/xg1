@@ -1,6 +1,12 @@
 #ifndef XG1_PRESENTATION_H
 #define XG1_PRESENTATION_H
 
+/**
+ * @file
+ * The result outcome and notification presentations, the scene-presentation text line, and
+ * the render frame counter.
+ */
+
 #include "n64/frontend/menu.h"
 #include "ultratypes.h"
 
@@ -13,18 +19,32 @@ extern const char g_szScenePresentationTextLineFormat[];
 /** Draw one byte-string line in the scene-presentation text region.
  * @param text Nonnull zero-terminated byte string to draw.
  * @param line Signed line index; each step advances twelve pixels vertically.
- * @pre The font renderer and graphics command buffer are initialized.
+ * @pre The font renderer and graphics command buffer are initialised.
  * @ghidraAddress USA: 0x800f7f7c
  */
 void DrawScenePresentationTextLine(const char *text, s32 line);
 
-/** @ghidraAddress USA: 0x8017abd8 */
+/**
+ * Movable resource handle of the scene animation state of the outcome or notification
+ * presentation.
+ *
+ * @ghidraAddress USA: 0x8017abd8
+ */
 extern u16 g_wResultPresentationStateHandle;
 
-/** @ghidraAddress USA: 0x8017abda */
+/**
+ * Movable resource handle of the animation data of the outcome or notification presentation.
+ *
+ * @ghidraAddress USA: 0x8017abda
+ */
 extern u16 g_wResultPresentationDataHandle;
 
-/** @ghidraAddress USA: 0x80175f40 */
+/**
+ * Render frame counter, incremented once per race render and per outcome presentation frame.
+ * Contact and impact effects compare it with their last rendered frame.
+ *
+ * @ghidraAddress USA: 0x80175f40
+ */
 extern u32 g_dwRaceHudRenderFrameCounter;
 
 /** Result notification descriptor following an unlocked outcome animation.
@@ -73,19 +93,43 @@ void UpdateResultNotificationPresentation(MenuControllerInput *input, s32 active
  */
 void UpdateResultOutcomePresentation(MenuControllerInput *input, s32 active);
 
-/** @ghidraAddress USA: 0x800ee494 */
+/**
+ * Draw the outcome animation, restore texture, cycle, and geometry state, and advance the
+ * render frame counter.
+ *
+ * @ghidraAddress USA: 0x800ee494
+ */
 void RenderResultOutcomePresentation(void);
 
-/** @ghidraAddress USA: 0x800ee2b4 */
+/**
+ * Release the outcome animation slots and resources, restore the heap checkpoint, and remove
+ * the background renderer.
+ *
+ * @ghidraAddress USA: 0x800ee2b4
+ */
 void ReleaseResultOutcomePresentation(void);
 
-/** @ghidraAddress USA: 0x800ee680 */
+/**
+ * Release the notification animation slots and resources, restore the heap checkpoint, and
+ * remove the background renderer.
+ *
+ * @ghidraAddress USA: 0x800ee680
+ */
 void ReleaseResultNotificationPresentation(void);
 
-/** @ghidraAddress USA: 0x800f5e58 */
+/**
+ * Report an inactive presentation.
+ *
+ * @return Zero.
+ * @ghidraAddress USA: 0x800f5e58
+ */
 int ReturnInactivePresentationStatus(void);
 
-/** @ghidraAddress USA: 0x800f42dc */
+/**
+ * Original empty update hook of the tournament screens.
+ *
+ * @ghidraAddress USA: 0x800f42dc
+ */
 void SkipTournamentBackgroundUpdate(void);
 
 #endif

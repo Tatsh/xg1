@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PORTALNORMALS_H
 #define XG1_N64_PORTALNORMALS_H
 
+/**
+ * @file
+ * Per-frame update of portal membrane vertex normals.
+ */
+
 #include "n64/track/portalwaves.h"
 
 /** Tangent X component, in membrane mesh units between neighbouring columns.

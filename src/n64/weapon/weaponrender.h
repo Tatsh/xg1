@@ -1,227 +1,531 @@
 #ifndef XG1_N64_WEAPONRENDER_H
 #define XG1_N64_WEAPONRENDER_H
 
+/**
+ * @file
+ * Display lists and textures of the weapon models mounted on racers, and the routine that draws a
+ * racer's weapon controller.
+ */
+
 #include "common/interpolate.h"
 #include "n64/graphics/matrix.h"
 #include "n64/weapon/weaponrender_types.h"
 
-/** @ghidraAddress USA: 0x8012a428 */
+/**
+ * Body of the scaled articulated weapon model drawn for weapon type 29.
+ *
+ * @ghidraAddress USA: 0x8012a428
+ */
 extern Gfx g_adWeaponScaledArticulatedBody[];
 
-/** @ghidraAddress USA: 0x8012a668 */
+/**
+ * Base segment of the positive-side arm of weapon type 29.
+ *
+ * @ghidraAddress USA: 0x8012a668
+ */
 extern Gfx g_adWeaponScaledArticulatedPositiveBase[];
 
-/** @ghidraAddress USA: 0x8012ab10 */
+/**
+ * Tip segment of the positive-side arm of weapon type 29.
+ *
+ * @ghidraAddress USA: 0x8012ab10
+ */
 extern Gfx g_adWeaponScaledArticulatedPositiveTip[];
 
-/** @ghidraAddress USA: 0x8012a8b8 */
+/**
+ * Base segment of the negative-side arm of weapon type 29.
+ *
+ * @ghidraAddress USA: 0x8012a8b8
+ */
 extern Gfx g_adWeaponScaledArticulatedNegativeBase[];
 
-/** @ghidraAddress USA: 0x8012ac78 */
+/**
+ * Tip segment of the negative-side arm of weapon type 29.
+ *
+ * @ghidraAddress USA: 0x8012ac78
+ */
 extern Gfx g_adWeaponScaledArticulatedNegativeTip[];
 
-/** @ghidraAddress USA: 0x80123d18 */
+/**
+ * Fixed body of the aimed weapon model drawn for weapon type 28.
+ *
+ * @ghidraAddress USA: 0x80123d18
+ */
 extern Gfx g_adWeaponAimedFixedBody[];
 
-/** @ghidraAddress USA: 0x80123958 */
+/**
+ * Aimed body of weapon type 28, drawn with the aiming matrix.
+ *
+ * @ghidraAddress USA: 0x80123958
+ */
 extern Gfx g_adWeaponAimedBody[];
 
-/** @ghidraAddress USA: 0x80124078 */
+/**
+ * Base segment of the positive-side arm of weapon type 28.
+ *
+ * @ghidraAddress USA: 0x80124078
+ */
 extern Gfx g_adWeaponAimedPositiveBase[];
 
-/** @ghidraAddress USA: 0x80124268 */
+/**
+ * Tip segment of the positive-side arm of weapon type 28.
+ *
+ * @ghidraAddress USA: 0x80124268
+ */
 extern Gfx g_adWeaponAimedPositiveTip[];
 
-/** @ghidraAddress USA: 0x80124450 */
+/**
+ * Base segment of the negative-side arm of weapon type 28.
+ *
+ * @ghidraAddress USA: 0x80124450
+ */
 extern Gfx g_adWeaponAimedNegativeBase[];
 
-/** @ghidraAddress USA: 0x80124640 */
+/**
+ * Tip segment of the negative-side arm of weapon type 28.
+ *
+ * @ghidraAddress USA: 0x80124640
+ */
 extern Gfx g_adWeaponAimedNegativeTip[];
 
-/** @ghidraAddress USA: 0x8010a010 */
+/**
+ * Render state set before the model of every weapon type.
+ *
+ * @ghidraAddress USA: 0x8010a010
+ */
 extern Gfx g_adWeaponRenderSetup[];
 
-/** @ghidraAddress USA: 0x80114b40 */
+/**
+ * Body of the articulated weapon model shared by weapon types 5 to 21.
+ *
+ * @ghidraAddress USA: 0x80114b40
+ */
 extern Gfx g_adWeaponArticulatedBody[];
 
-/** @ghidraAddress USA: 0x80114db8 */
+/**
+ * Base segment of the negative-side arm of weapon types 5 to 21.
+ *
+ * @ghidraAddress USA: 0x80114db8
+ */
 extern Gfx g_adWeaponNegativeBase[];
 
-/** @ghidraAddress USA: 0x80114f50 */
+/**
+ * Tip segment of the negative-side arm of weapon types 5 to 21.
+ *
+ * @ghidraAddress USA: 0x80114f50
+ */
 extern Gfx g_adWeaponNegativeTip[];
 
-/** @ghidraAddress USA: 0x801150c8 */
+/**
+ * Base segment of the positive-side arm of weapon types 5 to 21.
+ *
+ * @ghidraAddress USA: 0x801150c8
+ */
 extern Gfx g_adWeaponPositiveBase[];
 
-/** @ghidraAddress USA: 0x801151f8 */
+/**
+ * Tip segment of the positive-side arm of weapon types 5 to 21.
+ *
+ * @ghidraAddress USA: 0x801151f8
+ */
 extern Gfx g_adWeaponPositiveTip[];
 
-/** @ghidraAddress USA: 0x8010a070 */
+/**
+ * Render state set before the glow quads of a weapon model.
+ *
+ * @ghidraAddress USA: 0x8010a070
+ */
 extern Gfx g_adWeaponGlowSetup[];
 
-/** @ghidraAddress USA: 0x80109fd0 */
+/**
+ * Textured quad drawn at each glow point of a weapon model.
+ *
+ * @ghidraAddress USA: 0x80109fd0
+ */
 extern Gfx g_adWeaponGlowQuad[];
 
-/** @ghidraAddress USA: 0x80113578 */
+/**
+ * Body of the radial weapon model drawn for weapon types 0 and 30.
+ *
+ * @ghidraAddress USA: 0x80113578
+ */
 extern Gfx g_adWeaponRadialBody[];
 
-/** @ghidraAddress USA: 0x80113768 */
+/**
+ * Base of the radial weapon model drawn for weapon types 0 and 30.
+ *
+ * @ghidraAddress USA: 0x80113768
+ */
 extern Gfx g_adWeaponRadialBase[];
 
-/** @ghidraAddress USA: 0x80113a00 */
+/**
+ * Arm of the radial weapon model, drawn three times with separate matrices.
+ *
+ * @ghidraAddress USA: 0x80113a00
+ */
 extern Gfx g_adWeaponRadialArm[];
 
-/** @ghidraAddress USA: 0x8014e950 */
+/**
+ * Attachment drawn on the radial model for weapon type 0.
+ *
+ * @ghidraAddress USA: 0x8014e950
+ */
 extern Gfx g_adWeaponDefaultAttachment[];
 
-/** @ghidraAddress USA: 0x8014ec30 */
+/**
+ * Detail drawn after the attachment of weapon type 0.
+ *
+ * @ghidraAddress USA: 0x8014ec30
+ */
 extern Gfx g_adWeaponDefaultAttachmentDetail[];
 
-/** @ghidraAddress USA: 0x8010a1f0 */
+/**
+ * Reflection render state set before the attachment of weapon type 30.
+ *
+ * @ghidraAddress USA: 0x8010a1f0
+ */
 extern Gfx g_adWeaponReflectionSetup[];
 
-/** @ghidraAddress USA: 0x80115788 */
+/**
+ * Reflective attachment drawn on the radial model for weapon type 30.
+ *
+ * @ghidraAddress USA: 0x80115788
+ */
 extern Gfx g_adWeaponReflectiveAttachment[];
 
-/** @ghidraAddress USA: 0x80109ff0 */
+/**
+ * Quad drawn with the flare texture for weapon types 0, 30, and 4.
+ *
+ * @ghidraAddress USA: 0x80109ff0
+ */
 extern Gfx g_adWeaponFlareQuad[];
 
-/** @ghidraAddress USA: 0x8012afe0 */
+/**
+ * Flare texture, 64 by 64 texels in intensity format.
+ *
+ * @ghidraAddress USA: 0x8012afe0
+ */
 extern u8 g_abWeaponFlareTexture[];
 
-/** @ghidraAddress USA: 0x80115fb8 */
+/**
+ * Body of the twin weapon model of weapon type 4, drawn once for each side.
+ *
+ * @ghidraAddress USA: 0x80115fb8
+ */
 extern Gfx g_adWeaponTwinBody[];
 
-/** @ghidraAddress USA: 0x8010a150 */
+/**
+ * Render state set before the beams of weapon type 4.
+ *
+ * @ghidraAddress USA: 0x8010a150
+ */
 extern Gfx g_adWeaponTwinBeamSetup[];
 
-/** @ghidraAddress USA: 0x80116500 */
+/**
+ * Beam drawn from each side of weapon type 4 while it fires.
+ *
+ * @ghidraAddress USA: 0x80116500
+ */
 extern Gfx g_adWeaponTwinBeam[];
 
-/** @ghidraAddress USA: 0x801170c8 */
+/**
+ * First of five burst models drawn twice each with random colours and rotations by weapon type 4.
+ *
+ * @ghidraAddress USA: 0x801170c8
+ */
 extern Gfx g_adWeaponBurstFirstModel[];
 
-/** @ghidraAddress USA: 0x80117270 */
+/**
+ * Second burst model of weapon type 4.
+ *
+ * @ghidraAddress USA: 0x80117270
+ */
 extern Gfx g_adWeaponBurstSecondModel[];
 
-/** @ghidraAddress USA: 0x80117488 */
+/**
+ * Third burst model of weapon type 4.
+ *
+ * @ghidraAddress USA: 0x80117488
+ */
 extern Gfx g_adWeaponBurstThirdModel[];
 
-/** @ghidraAddress USA: 0x801176a0 */
+/**
+ * Fourth burst model of weapon type 4.
+ *
+ * @ghidraAddress USA: 0x801176a0
+ */
 extern Gfx g_adWeaponBurstFourthModel[];
 
-/** @ghidraAddress USA: 0x801177d8 */
+/**
+ * Fifth burst model of weapon type 4.
+ *
+ * @ghidraAddress USA: 0x801177d8
+ */
 extern Gfx g_adWeaponBurstFifthModel[];
 
-/** @ghidraAddress USA: 0x8010b260 */
+/**
+ * Quad drawn at each beam impact of weapon type 4 with a random impact frame.
+ *
+ * @ghidraAddress USA: 0x8010b260
+ */
 extern Gfx g_adWeaponImpactQuad[];
 
-/** @ghidraAddress USA: 0x8012c5e0 */
+/**
+ * Five impact colour frames, each 32 by 32 texels in 16-bit RGBA.
+ *
+ * @ghidraAddress USA: 0x8012c5e0
+ */
 extern u8 g_abWeaponImpactColorFrames[5][32 * 32 * 2];
 
-/** @ghidraAddress USA: 0x8012bbe0 */
+/**
+ * Five impact masks, each 32 by 32 texels at four bits per texel, loaded as the second texture.
+ *
+ * @ghidraAddress USA: 0x8012bbe0
+ */
 extern u8 g_abWeaponImpactAlphaFrames[5][32 * 32 / 2];
 
-/** @ghidraAddress USA: 0x8011a538 */
+/**
+ * Left cover of the launcher model drawn for weapon types 22 to 25.
+ *
+ * @ghidraAddress USA: 0x8011a538
+ */
 extern Gfx g_adWeaponLauncherLeftCover[];
 
-/** @ghidraAddress USA: 0x8011a7c8 */
+/**
+ * Right cover of the launcher model drawn for weapon types 22 to 25.
+ *
+ * @ghidraAddress USA: 0x8011a7c8
+ */
 extern Gfx g_adWeaponLauncherRightCover[];
 
-/** @ghidraAddress USA: 0x8011aca8 */
+/**
+ * Base of the launcher model drawn for weapon types 22 to 25.
+ *
+ * @ghidraAddress USA: 0x8011aca8
+ */
 extern Gfx g_adWeaponLauncherBase[];
 
-/** @ghidraAddress USA: 0x8011a0f0 */
+/**
+ * Launcher slot of weapon types 22 to 25, drawn for each of the eight slots with a state below 3.
+ *
+ * @ghidraAddress USA: 0x8011a0f0
+ */
 extern Gfx g_adWeaponLauncherSlot[];
 
-/** @ghidraAddress USA: 0x8011aa68 */
+/**
+ * Housing of the launcher model drawn for weapon types 22 to 25.
+ *
+ * @ghidraAddress USA: 0x8011aa68
+ */
 extern Gfx g_adWeaponLauncherHousing[];
 
-/** @ghidraAddress USA: 0x8011afb8 */
+/**
+ * Effect drawn over each launcher cover with the cover texture.
+ *
+ * @ghidraAddress USA: 0x8011afb8
+ */
 extern Gfx g_adWeaponLauncherCoverEffect[];
 
-/** @ghidraAddress USA: 0x8011aed8 */
+/**
+ * Detail drawn after each launcher cover effect.
+ *
+ * @ghidraAddress USA: 0x8011aed8
+ */
 extern Gfx g_adWeaponLauncherCoverDetail[];
 
-/** @ghidraAddress USA: 0x8012b9e0 */
+/**
+ * Launcher cover texture, 32 by 32 texels in intensity format.
+ *
+ * @ghidraAddress USA: 0x8012b9e0
+ */
 extern u8 g_abWeaponLauncherCoverTexture[];
 
-/** @ghidraAddress USA: 0x8011dc40 */
+/**
+ * Body of the rotating weapon model drawn for weapon types 31 and 32.
+ *
+ * @ghidraAddress USA: 0x8011dc40
+ */
 extern Gfx g_adWeaponRotatingBody[];
 
-/** @ghidraAddress USA: 0x8010a280 */
+/**
+ * Reflection render state set before the rotating surface.
+ *
+ * @ghidraAddress USA: 0x8010a280
+ */
 extern Gfx g_adWeaponRotatingReflectionSetup[];
 
-/** @ghidraAddress USA: 0x8011de90 */
+/**
+ * Reflective surface of the rotating weapon model.
+ *
+ * @ghidraAddress USA: 0x8011de90
+ */
 extern Gfx g_adWeaponRotatingSurface[];
 
-/** @ghidraAddress USA: 0x8011df48 */
+/**
+ * Detail drawn after the rotating surface.
+ *
+ * @ghidraAddress USA: 0x8011df48
+ */
 extern Gfx g_adWeaponRotatingDetail[];
 
-/** @ghidraAddress USA: 0x8011c7a8 */
+/**
+ * Body of the hinged weapon model drawn for weapon type 1.
+ *
+ * @ghidraAddress USA: 0x8011c7a8
+ */
 extern Gfx g_adWeaponHingedBody[];
 
-/** @ghidraAddress USA: 0x8011ca28 */
+/**
+ * Yaw mount of the hinged weapon model.
+ *
+ * @ghidraAddress USA: 0x8011ca28
+ */
 extern Gfx g_adWeaponHingedYawMount[];
 
-/** @ghidraAddress USA: 0x8011cc00 */
+/**
+ * Base segment of the hinged model, drawn once for each side.
+ *
+ * @ghidraAddress USA: 0x8011cc00
+ */
 extern Gfx g_adWeaponHingedBase[];
 
-/** @ghidraAddress USA: 0x8011ce00 */
+/**
+ * Tip segment of the hinged model, drawn once for each side.
+ *
+ * @ghidraAddress USA: 0x8011ce00
+ */
 extern Gfx g_adWeaponHingedTip[];
 
-/** @ghidraAddress USA: 0x8011d0b8 */
+/**
+ * Attachment drawn at 1.3 times scale on the hinged model outside controller phases 4 and 5.
+ *
+ * @ghidraAddress USA: 0x8011d0b8
+ */
 extern Gfx g_adWeaponHingedAttachment[];
 
-/** @ghidraAddress USA: 0x8011d2d0 */
+/**
+ * Detail drawn after the hinged attachment.
+ *
+ * @ghidraAddress USA: 0x8011d2d0
+ */
 extern Gfx g_adWeaponHingedAttachmentDetail[];
 
-/** @ghidraAddress USA: 0x8011e5d0 */
+/**
+ * Body of the moving-glow weapon model drawn for weapon type 26.
+ *
+ * @ghidraAddress USA: 0x8011e5d0
+ */
 extern Gfx g_adWeaponMovingGlowBody[];
 
-/** @ghidraAddress USA: 0x8011f1e8 */
+/**
+ * First body of the counter-rotating weapon model drawn for weapon type 27.
+ *
+ * @ghidraAddress USA: 0x8011f1e8
+ */
 extern Gfx g_adWeaponCounterRotatingFirstBody[];
 
-/** @ghidraAddress USA: 0x8011f4c8 */
+/**
+ * Second body of weapon type 27, drawn with a separate rotation.
+ *
+ * @ghidraAddress USA: 0x8011f4c8
+ */
 extern Gfx g_adWeaponCounterRotatingSecondBody[];
 
-/** @ghidraAddress USA: 0x8011fe10 */
+/**
+ * Body of the spinning weapon model drawn for weapon type 2.
+ *
+ * @ghidraAddress USA: 0x8011fe10
+ */
 extern Gfx g_adWeaponSpinningBody[];
 
-/** @ghidraAddress USA: 0x80120008 */
+/**
+ * Rotor of the spinning weapon model.
+ *
+ * @ghidraAddress USA: 0x80120008
+ */
 extern Gfx g_adWeaponSpinningRotor[];
 
-/** @ghidraAddress USA: 0x8010b1c0 */
+/**
+ * Flash quad of the spinning weapon model, at the same address as the small shot mesh.
+ *
+ * @ghidraAddress USA: 0x8010b1c0
+ */
 extern Gfx g_adWeaponSpinningFlashQuad[];
 
-/** @ghidraAddress USA: 0x8012ede0 */
+/**
+ * Five flash colour frames of weapon type 2, each 32 by 32 texels in 16-bit RGBA.
+ *
+ * @ghidraAddress USA: 0x8012ede0
+ */
 extern u8 g_abWeaponSpinningColorFrames[5][32 * 32 * 2];
 
-/** @ghidraAddress USA: 0x80121d88 */
+/**
+ * Body of the fading weapon model drawn for weapon type 33.
+ *
+ * @ghidraAddress USA: 0x80121d88
+ */
 extern Gfx g_adWeaponFadingBody[];
 
-/** @ghidraAddress USA: 0x80121f70 */
+/**
+ * Rotor of the fading weapon model.
+ *
+ * @ghidraAddress USA: 0x80121f70
+ */
 extern Gfx g_adWeaponFadingRotor[];
 
-/** @ghidraAddress USA: 0x801221e8 */
+/**
+ * Detail drawn after the fading rotor.
+ *
+ * @ghidraAddress USA: 0x801221e8
+ */
 extern Gfx g_adWeaponFadingRotorDetail[];
 
-/** @ghidraAddress USA: 0x80109f10 */
+/**
+ * Vertices of the two glow quads of weapon type 33, four for each quad.
+ *
+ * @ghidraAddress USA: 0x80109f10
+ */
 extern Vtx g_avWeaponFadingGlowVertices[8];
 
-/** @ghidraAddress USA: 0x80120c78 */
+/**
+ * Body of the rotating-beam weapon model drawn for weapon type 3.
+ *
+ * @ghidraAddress USA: 0x80120c78
+ */
 extern Gfx g_adWeaponRotatingBeamBody[];
 
-/** @ghidraAddress USA: 0x80120f08 */
+/**
+ * Centre piece of the rotating-beam model.
+ *
+ * @ghidraAddress USA: 0x80120f08
+ */
 extern Gfx g_adWeaponRotatingBeamCenter[];
 
-/** @ghidraAddress USA: 0x801211c8 */
+/**
+ * Base segment of the rotating-beam model, drawn three times.
+ *
+ * @ghidraAddress USA: 0x801211c8
+ */
 extern Gfx g_adWeaponRotatingBeamBase[];
 
-/** @ghidraAddress USA: 0x80121358 */
+/**
+ * Tip segment of the rotating-beam model, drawn three times.
+ *
+ * @ghidraAddress USA: 0x80121358
+ */
 extern Gfx g_adWeaponRotatingBeamTip[];
 
-/** @ghidraAddress USA: 0x800c93a4 */
+/**
+ * Draw the weapon model, glows, and effects of a racer's weapon controller.
+ *
+ * The routine skips the model when the camera is farther than its far clip distance plus 500 from
+ * the racer on any axis, or when the controller phase is 0.
+ *
+ * @param camera The camera of the view being drawn.
+ * @param object The weapon controller, as a renderable scene object.
+ * @param bufferIndex The index of the matrix and light buffer of the current frame.
+ * @ghidraAddress USA: 0x800c93a4
+ */
 void RenderRacerWeaponController(WeaponRenderCameraCandidate *camera,
                                  RenderableSceneObjectCandidate *object,
                                  s32 bufferIndex);

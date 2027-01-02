@@ -1,6 +1,11 @@
 #ifndef XG1_N64_COUNTDOWNSPRITE_H
 #define XG1_N64_COUNTDOWNSPRITE_H
 
+/**
+ * @file
+ * Drawing of the fading and scaling CI8 countdown images.
+ */
+
 #include "ultratypes.h"
 
 /**

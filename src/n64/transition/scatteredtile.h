@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCATTEREDTILE_H
 #define XG1_N64_SCATTEREDTILE_H
 
+/**
+ * @file
+ * Renderer of one scattered tile of a captured framebuffer.
+ */
+
 #include "n64/runtime/graphicsmemory.h"
 #include "n64/transition/framebuffertransition.h"
 

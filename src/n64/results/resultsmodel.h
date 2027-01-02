@@ -1,6 +1,11 @@
 #ifndef XG1_RESULTSMODEL_H
 #define XG1_RESULTSMODEL_H
 
+/**
+ * @file
+ * The rotating vehicle or roller model beside the post-race results, and its state.
+ */
+
 #include "n64/frontend/vehiclepreview.h"
 #include "n64/results/postraceresults.h"
 

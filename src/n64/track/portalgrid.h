@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PORTALGRID_H
 #define XG1_N64_PORTALGRID_H
 
+/**
+ * @file
+ * Initialisation of the vertex banks and wave grids of portal membranes.
+ */
+
 #include "n64/track/portalwaves.h"
 
 /** Membrane styles, bank count, vertex coordinates, and initial vertex attributes. */

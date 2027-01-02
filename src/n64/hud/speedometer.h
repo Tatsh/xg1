@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SPEEDOMETER_H
 #define XG1_N64_SPEEDOMETER_H
 
+/**
+ * @file
+ * The speedometer of the graphical race HUDs, its palette banks, and its speed scale factors.
+ */
+
 #include "n64/graphics/texturequad.h"
 #include "n64/race/racerphysics.h"
 #include "n64/runtime/graphicsmemory.h"

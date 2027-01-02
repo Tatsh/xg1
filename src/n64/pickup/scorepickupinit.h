@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCOREPICKUPINIT_H
 #define XG1_N64_SCOREPICKUPINIT_H
 
+/**
+ * @file
+ * Placement and lifecycle set-up of a score pickup on the track surface.
+ */
+
 #include "n64/pickup/scorepickupstate.h"
 
 /**

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SPINNINGBLASTUPDATE_H
 #define XG1_N64_SPINNINGBLASTUPDATE_H
 
+/**
+ * @file
+ * Constants and the per-frame update of the spinning area blast.
+ */
+
 #include "n64/effect/areaexplosionupdate.h"
 
 /** Per-update increment of the 4096-based shell interpolation weight.

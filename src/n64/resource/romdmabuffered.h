@@ -1,6 +1,11 @@
 #ifndef XG1_N64_ROMDMABUFFERED_H
 #define XG1_N64_ROMDMABUFFERED_H
 
+/**
+ * @file
+ * ROM reads through the two resource stream DMA buffers.
+ */
+
 #include "ultratypes.h"
 
 /** PI transfer extent alignment for buffered resource reads. */

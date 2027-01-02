@@ -1,6 +1,12 @@
 #ifndef XG1_WEAPONCONTROLS_H
 #define XG1_WEAPONCONTROLS_H
 
+/**
+ * @file
+ * Secondary weapon codes, primary weapon costs, weapon sounds, and the processing of a racer's
+ * fire buttons.
+ */
+
 #include "n64/audio/sound.h"
 #include "n64/effect/beamemitter.h"
 #include "n64/effect/collisiontrail.h"
@@ -18,61 +24,93 @@
 #include "n64/weapon/spreadvolley.h"
 #include "n64/weapon/weaponcontroller.h"
 
+/** Secondary weapon codes, fire events, weapon sounds, rumble, and random refill controls. */
 enum {
-    RACER_SECONDARY_BEAM_EMITTER = 0,
-    RACER_SECONDARY_TRIPWIRE = 1,
-    RACER_SECONDARY_COLLISION_TRAIL = 2,
-    RACER_SECONDARY_ROTATING_BEAM = 3,
-    RACER_SECONDARY_RISING_LAUNCHER = 4,
-    RACER_SECONDARY_SEQUENTIAL_LAUNCHER_FIRST = 22,
-    RACER_SECONDARY_SEQUENTIAL_LAUNCHER_LAST = 25,
-    RACER_SECONDARY_DAMAGE_FIELD = 26,
-    RACER_SECONDARY_PROTECTIVE_FIELD = 27,
-    RACER_SECONDARY_AIMED_BEAM = 28,
-    RACER_SECONDARY_AREA_PROJECTILE = 29,
-    RACER_SECONDARY_EXPANDING_FLASH = 30,
-    RACER_SECONDARY_PORTAL_PAIR = 31,
-    RACER_SECONDARY_PORTAL_RETURN = 32,
-    RACER_SECONDARY_CLOAK = 33,
-    RACER_WEAPON_MOUNT_INACTIVE = -1,
-    RACER_WEAPON_FIRED_EVENT = 2,
-    RACER_WEAPON_FINAL_SHOT_EVENT = -1,
-    RACER_WEAPON_EMPTY_SOUND_INTERVAL = 10,
-    RACER_WEAPON_SOUND_INACTIVE = -1,
-    RACER_WEAPON_SOUND_EMPTY = 16,
-    RACER_WEAPON_SOUND_BEAM = 17,
-    RACER_WEAPON_SOUND_SMALL_SHOT = 18,
-    RACER_WEAPON_SOUND_LARGE_SHOT = 19,
-    RACER_WEAPON_SOUND_DEPLOYED = 20,
-    RACER_WEAPON_SOUND_PROJECTILE = 26,
-    RACER_WEAPON_SOUND_FLASH = 33,
-    RACER_WEAPON_SOUND_PICKUP = 12,
-    RACER_WEAPON_RUMBLE_DEPLOYED = 8,
-    RACER_WEAPON_RUMBLE_PROJECTILE = 12,
-    RACER_WEAPON_RANDOM_REFILL_ENABLED = 0x400,
-    RACER_WEAPON_RANDOM_REFILL_CHOICES = 4
+    RACER_SECONDARY_BEAM_EMITTER = 0, /*!< Create a deployable beam emitter at the first mount. */
+    RACER_SECONDARY_TRIPWIRE = 1,     /*!< Create a track tripwire trap at the first mount. */
+    RACER_SECONDARY_COLLISION_TRAIL = 2, /*!< Create a collision trail behind the racer. */
+    RACER_SECONDARY_ROTATING_BEAM = 3,   /*!< Consume the weapon with the deployment sound. */
+    RACER_SECONDARY_RISING_LAUNCHER = 4, /*!< Consume the weapon without a sound. */
+    RACER_SECONDARY_SEQUENTIAL_LAUNCHER_FIRST = 22, /*!< First code that plays the projectile
+                                                      sound and records a launch tick. */
+    RACER_SECONDARY_SEQUENTIAL_LAUNCHER_LAST = 25,  /*!< Last code of the sequential launchers. */
+    RACER_SECONDARY_DAMAGE_FIELD = 26,              /*!< Activate the area damage field. */
+    RACER_SECONDARY_PROTECTIVE_FIELD = 27,          /*!< Activate the protective field. */
+    RACER_SECONDARY_AIMED_BEAM = 28,        /*!< Consume the weapon and record a launch tick. */
+    RACER_SECONDARY_AREA_PROJECTILE = 29,   /*!< Create a track-guided area projectile. */
+    RACER_SECONDARY_EXPANDING_FLASH = 30,   /*!< Create an expanding flash at the first mount. */
+    RACER_SECONDARY_PORTAL_PAIR = 31,       /*!< Create a teleport portal pair. */
+    RACER_SECONDARY_PORTAL_RETURN = 32,     /*!< Return through the portal pair placed earlier. */
+    RACER_SECONDARY_CLOAK = 33,             /*!< Clear the weapon code on the press. */
+    RACER_WEAPON_MOUNT_INACTIVE = -1,       /*!< Unused entry of a mount firing order. */
+    RACER_WEAPON_FIRED_EVENT = 2,           /*!< Race event flag set when a weapon fires. */
+    RACER_WEAPON_FINAL_SHOT_EVENT = -1,     /*!< Fire event recorded for the last shot. */
+    RACER_WEAPON_EMPTY_SOUND_INTERVAL = 10, /*!< Ticks between empty-weapon sounds. */
+    RACER_WEAPON_SOUND_INACTIVE = -1,       /*!< No weapon sound is requested. */
+    RACER_WEAPON_SOUND_EMPTY = 16,          /*!< Sound of primary fire without energy. */
+    RACER_WEAPON_SOUND_BEAM = 17,           /*!< Sustained sound of the primary beam. */
+    RACER_WEAPON_SOUND_SMALL_SHOT = 18,     /*!< Sound of a small primary shot. */
+    RACER_WEAPON_SOUND_LARGE_SHOT = 19,     /*!< Sound of a large primary shot. */
+    RACER_WEAPON_SOUND_DEPLOYED = 20,       /*!< Sound of a deployed secondary weapon. */
+    RACER_WEAPON_SOUND_PROJECTILE = 26,     /*!< Sound of a secondary projectile launch. */
+    RACER_WEAPON_SOUND_FLASH = 33,          /*!< Sound of the expanding flash. */
+    RACER_WEAPON_SOUND_PICKUP = 12,         /*!< Sound of a random weapon refill. */
+    RACER_WEAPON_RUMBLE_DEPLOYED = 8,       /*!< Rumble request of a deployed weapon. */
+    RACER_WEAPON_RUMBLE_PROJECTILE = 12,    /*!< Rumble request of a projectile launch. */
+    RACER_WEAPON_RANDOM_REFILL_ENABLED = 0x400, /*!< Input option bit for random refills. */
+    RACER_WEAPON_RANDOM_REFILL_CHOICES = 4      /*!< Entries in the random refill weapon table. */
 };
 
-/** @ghidraAddress USA: 0x8009c3e4 */
+/**
+ * Primary weapon cooldown removed each update while nonzero.
+ * @ghidraAddress USA: 0x8009c3e4
+ */
 #define PRIMARY_WEAPON_COOLDOWN_STEP 1.0f
-/** @ghidraAddress USA: 0x8009c3e8 */
+/**
+ * Beam energy cost per update, scaled by the racer's energy scale, with finish detection off.
+ * @ghidraAddress USA: 0x8009c3e8
+ */
 #define PRIMARY_BEAM_REDUCED_ENERGY_COST 0.0415
-/** @ghidraAddress USA: 0x8009c3f0 */
+/**
+ * Beam energy cost per update, scaled by the racer's energy scale.
+ * @ghidraAddress USA: 0x8009c3f0
+ */
 #define PRIMARY_BEAM_ENERGY_COST 0.166
-/** @ghidraAddress USA: 0x8009c3f8 */
+/**
+ * Updates between large primary shots.
+ * @ghidraAddress USA: 0x8009c3f8
+ */
 #define PRIMARY_LARGE_SHOT_COOLDOWN 15.0f
-/** @ghidraAddress USA: 0x8009c400 */
+/**
+ * Large shot energy cost, scaled by the racer's energy scale, with finish detection off.
+ * @ghidraAddress USA: 0x8009c400
+ */
 #define PRIMARY_LARGE_SHOT_REDUCED_ENERGY_COST 0.20825
-/** @ghidraAddress USA: 0x8009c408 */
+/**
+ * Large shot energy cost, scaled by the racer's energy scale.
+ * @ghidraAddress USA: 0x8009c408
+ */
 #define PRIMARY_LARGE_SHOT_ENERGY_COST 0.833
-/** @ghidraAddress USA: 0x8009c410 */
+/**
+ * Updates between small primary shots.
+ * @ghidraAddress USA: 0x8009c410
+ */
 #define PRIMARY_SMALL_SHOT_COOLDOWN 7.0f
-/** @ghidraAddress USA: 0x8009c418 */
+/**
+ * Small shot energy cost, scaled by the racer's energy scale, with finish detection off.
+ * @ghidraAddress USA: 0x8009c418
+ */
 #define PRIMARY_SMALL_SHOT_REDUCED_ENERGY_COST 0.20825
-/** @ghidraAddress USA: 0x8009c420 */
+/**
+ * Small shot energy cost, scaled by the racer's energy scale.
+ * @ghidraAddress USA: 0x8009c420
+ */
 #define PRIMARY_SMALL_SHOT_ENERGY_COST 0.833
 
-/** @ghidraAddress USA: 0x801078c0 */
+/**
+ * Weapons from which a local player without a weapon receives a random refill.
+ * @ghidraAddress USA: 0x801078c0
+ */
 extern s32 g_anRandomRefillWeaponChoices[RACER_WEAPON_RANDOM_REFILL_CHOICES];
 
 /** Request a racer weapon sound, updating its pending sound code.
@@ -143,6 +181,14 @@ void UpdateHalfScaleWeaponMount(struct RacerWeaponControllerCandidate *controlle
 /**
  * Process held primary fire and new secondary presses. An expired portal forces a return
  * even when the racer holds the fire button.
+ * Finished racers are skipped, and the primary cooldown falls by one each update. Disrupted
+ * steering, or disabled weapons outside solo score races, block both weapons. Primary fire
+ * spends energy on a beam or a shot, or plays the empty sound at most every ten ticks. A new
+ * secondary press fires the equipped weapon and then requests the resulting weapon sound.
+ * @param input Writable input of the update; a forced portal return sets the fire button.
+ * @param racer Writable racer whose weapons, energy, and fire events are updated.
+ * @param previousButtons Buttons of the previous update, used to detect a new press.
+ * @param mapping Button masks of the primary and secondary fire controls.
  * @ghidraAddress USA: 0x800b6320
  */
 void ProcessRacerWeaponControls(RacerPhysicsInput *input,

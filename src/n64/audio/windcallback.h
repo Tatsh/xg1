@@ -1,6 +1,11 @@
 #ifndef XG1_N64_WINDCALLBACK_H
 #define XG1_N64_WINDCALLBACK_H
 
+/**
+ * @file
+ * Response controls and constants of the racer wind sound callback.
+ */
+
 #include "n64/audio/continuoussound.h"
 #include "n64/race/followcamera.h"
 #include "n64/track/trackcollisiongeometry.h"

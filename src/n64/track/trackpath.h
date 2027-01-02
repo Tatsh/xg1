@@ -1,6 +1,11 @@
 #ifndef XG1_TRACKPATH_H
 #define XG1_TRACKPATH_H
 
+/**
+ * @file
+ * Track-path nodes, links, and the probe that follows the path.
+ */
+
 #include "ultratypes.h"
 
 /** Path-link encoding and sentinel values. */

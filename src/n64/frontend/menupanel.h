@@ -1,6 +1,11 @@
 #ifndef XG1_N64_MENUPANEL_H
 #define XG1_N64_MENUPANEL_H
 
+/**
+ * @file
+ * Animation of a menu panel towards its position, scale, opacity, and selection targets.
+ */
+
 #include "n64/frontend/menuentry.h"
 
 /** Original panel interpolation, position snapping, and highlight parameters. */

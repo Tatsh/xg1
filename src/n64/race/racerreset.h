@@ -1,6 +1,11 @@
 #ifndef XG1_N64_RACERRESET_H
 #define XG1_N64_RACERRESET_H
 
+/**
+ * @file
+ * Racer reset for a race or a path recovery, with its contact effect and weapon controller.
+ */
+
 #include "n64/effect/impactinit.h"
 #include "n64/effect/triangleparticles.h"
 #include "n64/race/racerphysics.h"

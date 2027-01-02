@@ -1,11 +1,16 @@
 #ifndef XG1_TEXTURESCROLL_H
 #define XG1_TEXTURESCROLL_H
 
+/**
+ * @file
+ * Layouts and texture-phase updates of scrolling decorations and scrolling track effects.
+ */
+
 #include "n64/weapon/weaponrender_types.h"
 
 /** Decoration view with a verified 144-byte scene allocation extent.
- * The constructor initialises only the named fields it writes. Other bytes are
- * left as the scene allocator supplies them; their semantic layout is unfinished.
+ * The constructor initialises only the fields it writes. Other bytes
+ * retain the values the scene allocator supplies; their semantic layout is unfinished.
  */
 typedef struct {
     RenderableSceneObjectCandidate renderable; /*!< Verified scene prefix through flags at 0x20. */

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_GUIDEDPROJECTILERENDER_H
 #define XG1_N64_GUIDEDPROJECTILERENDER_H
 
+/**
+ * @file
+ * History, texture, and display-list data of the track-guided area projectile and its renderer.
+ */
+
 #include "n64/graphics/matrix.h"
 #include "n64/libultra/include/gu.h"
 #include "n64/race/racerphysics.h"

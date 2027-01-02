@@ -1,6 +1,12 @@
 #ifndef XG1_N64_RACERLABELS_H
 #define XG1_N64_RACERLABELS_H
 
+/**
+ * @file
+ * The name and race-position labels drawn over other racers, the point projection they use,
+ * and their format strings and depth limits.
+ */
+
 #include "gbi.h"
 
 /** Projected label modes, screen margins, and text parameters. */

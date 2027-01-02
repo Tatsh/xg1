@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SEGMENTGRID_H
 #define XG1_N64_SEGMENTGRID_H
 
+/**
+ * @file
+ * Resolution of a segment through the track collision grid.
+ */
+
 #include "n64/track/sweptcollision.h"
 
 /**

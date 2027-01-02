@@ -1,6 +1,12 @@
 #ifndef XG1_N64_RACECOUNTDOWN_H
 #define XG1_N64_RACECOUNTDOWN_H
 
+/**
+ * @file
+ * The race-start countdown, the attract-mode label, and the qualification message drawn over
+ * the race viewports.
+ */
+
 #include "common/libultra/include/ultratypes.h"
 
 /** Countdown image indices, animation times, and overlay layout. */
@@ -57,7 +63,7 @@ extern const char g_szRaceDemoLabel[];
  * batching without restoring its previous value. A drawn qualification message reissues HUD
  * setup and enables the second render-mode blender cycle. The no-text path does not reissue it.
  * The first image is called only before tick 240, the second only before tick 300; the final
- * two are always called within the countdown interval. Image helpers apply their own culling.
+ * two are always called within the countdown interval. Image helpers apply their culling.
  * @param x Horizontal image centre in screen pixels; text uses its fixed screen regions.
  * @param y Vertical image centre in screen pixels.
  * @pre Tick subtraction and fade multiplication fit signed 32-bit arithmetic. Qualification

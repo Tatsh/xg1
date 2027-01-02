@@ -2,7 +2,12 @@
 #define XG1_N64_PAKFILEMANAGERINIT_H
 
 /**
- * Clear displayed file presence, lay out localised action buttons, and queue a directory read.
+ * @file
+ * Initialisation of the Controller Pak file-manager screen.
+ */
+
+/**
+ * Clear displayed file presence, arrange localised action buttons, and queue a directory read.
  * Capture the current request address before two separate localisation queries. Clear only
  * the sixteen directory presence words, then select 16-pixel font height and measure both
  * action labels. German refresh X is 28; other languages use 32. The exit button follows

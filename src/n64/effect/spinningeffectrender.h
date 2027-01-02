@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SPINNINGEFFECTRENDER_H
 #define XG1_N64_SPINNINGEFFECTRENDER_H
 
+/**
+ * @file
+ * Opacity ramp, material list, and the renderer of oriented spinning track effects.
+ */
+
 #include "n64/effect/spinningeffect.h"
 #include "n64/weapon/weaponrender_types.h"
 

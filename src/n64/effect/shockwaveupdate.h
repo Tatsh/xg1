@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SHOCKWAVEUPDATE_H
 #define XG1_N64_SHOCKWAVEUPDATE_H
 
+/**
+ * @file
+ * Pulse, damage, and impulse constants of the staggered shockwave burst update.
+ */
+
 #include "n64/effect/combateffect.h"
 #include "n64/effect/shockwaveburst.h"
 

@@ -1,6 +1,12 @@
 #ifndef XG1_N64_EXPANDINGFLASH_H
 #define XG1_N64_EXPANDINGFLASH_H
 
+/**
+ * @file
+ * Expanding racer flash effect, its constants and display lists, and its construction, update,
+ * and render routines.
+ */
+
 #include "n64/race/camera.h"
 #include "n64/runtime/graphicsmemory.h"
 
@@ -12,10 +18,11 @@ struct RacerPhysicsStateCandidate;
  * copy, or stride objects using this prefix.
  */
 typedef struct ExpandingRacerFlashPrefix {
-    f32 scale;             /*!< Equal scale applied to all three matrix axes. */
-    f32 fadeWeight;        /*!< Expansion phase, truncated to a fixed-12 fade weight. */
-    s32 remainingFrames;   /*!< Lifetime assigned by the constructor. */
-    void *owner;           /*!< Racer associated with the screen flash. */
+    f32 scale;           /*!< Equal scale applied to all three matrix axes. */
+    f32 fadeWeight;      /*!< Expansion phase, truncated to a fixed-12 fade weight. */
+    s32 remainingFrames; /*!< Lifetime assigned by the constructor. */
+    void *owner; /*!< Racer whose gravity orients the flash and who is excluded from the screen
+                    flash. */
     u8 poolStorage[0x238]; /*!< Unreconstructed combat-pool state through offset 0x247. */
     f32 position[3];       /*!< World-space flash centre at offset 0x248. */
     Gfx *displayListStart; /*!< First emitted command at offset 0x254. */
@@ -40,7 +47,7 @@ enum {
 extern const f32 g_flExpandingFlashInitialScale;
 
 /** Allocate an expanding racer flash at a world-space position.
- * @param racer Owning racer excluded from the flash's radial effect.
+ * @param racer Racer excluded from the flash's radial effect.
  * @param position Readable three-component flash centre.
  * @pre The combat-effect pool is initialised.
  * @ghidraAddress USA: 0x800f4c1c

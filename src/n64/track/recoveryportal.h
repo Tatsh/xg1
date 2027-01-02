@@ -1,6 +1,11 @@
 #ifndef XG1_N64_RECOVERYPORTAL_H
 #define XG1_N64_RECOVERYPORTAL_H
 
+/**
+ * @file
+ * Recovery portal pairs that return a racer to the track.
+ */
+
 #include "n64/race/camera.h"
 #include "n64/track/portal.h"
 #include "n64/track/trackpath.h"

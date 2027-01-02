@@ -1,6 +1,11 @@
 #ifndef XG1_SCENEBILLBOARD_H
 #define XG1_SCENEBILLBOARD_H
 
+/**
+ * @file
+ * Camera-facing two-texture scene billboards, their static display lists, and their images.
+ */
+
 #include "gbi.h"
 #include "n64/scene/scene.h"
 
@@ -31,7 +36,7 @@ enum {
     SCENE_BILLBOARD_TEXTURE_BYTES = 512,      /*!< Packed bytes per 32 by 32 I4 image. */
     SCENE_BILLBOARD_TEXTURE_VARIANTS = 3,     /*!< Selectable primary billboard images. */
     SCENE_BILLBOARD_TEXTURE_VARIANT_BASE = 5, /*!< First placement texture selector. */
-    SCENE_BILLBOARD_RECORD_BYTES = 32,        /*!< Serialized placement extent. */
+    SCENE_BILLBOARD_RECORD_BYTES = 32,        /*!< Serialised placement extent. */
     SCENE_BILLBOARD_OPAQUE_ALPHA = 255,       /*!< Alpha assigned when an object is created. */
     SCENE_BILLBOARD_DETAIL_TILE = 1,          /*!< Render tile for the shared second image. */
     SCENE_BILLBOARD_DETAIL_TMEM = 256,        /*!< Detail origin in eight-byte TMEM words. */
@@ -46,7 +51,7 @@ enum {
  * @ghidraAddress USA: 0x8010e2c0
  */
 extern Gfx g_adCameraBillboardSetup[SCENE_BILLBOARD_SETUP_COMMANDS];
-/** Four-vertex quad list with pipe synchronization, two triangles, and an end marker.
+/** Four-vertex quad list with pipe synchronisation, two triangles, and an end marker.
  * @ghidraAddress USA: 0x8010b360
  */
 extern Gfx g_adCameraBillboardGeometry[SCENE_BILLBOARD_GEOMETRY_COMMANDS];

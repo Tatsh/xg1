@@ -1,6 +1,11 @@
 #ifndef XG1_N64_MULTIPARTMODEL_H
 #define XG1_N64_MULTIPARTMODEL_H
 
+/**
+ * @file
+ * Rendering of the reflected three-part racer models that scene animation slots select.
+ */
+
 #include "n64/scene/animationmodel.h"
 
 /** Model selection, random displacement, and segmented display-list indices. */

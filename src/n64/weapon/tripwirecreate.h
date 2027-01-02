@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TRIPWIRECREATE_H
 #define XG1_N64_TRIPWIRECREATE_H
 
+/**
+ * @file
+ * Constructor of the travelling track tripwire trap.
+ */
+
 #include "n64/weapon/tripwire.h"
 
 /** Allocate and initialise one travelling track tripwire from a racer's current path frame.

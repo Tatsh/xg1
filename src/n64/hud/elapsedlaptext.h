@@ -1,6 +1,11 @@
 #ifndef XG1_N64_ELAPSEDLAPTEXT_H
 #define XG1_N64_ELAPSEDLAPTEXT_H
 
+/**
+ * @file
+ * The lap clock of the text HUD, drawn as styled text.
+ */
+
 #include "n64/race/racerphysics.h"
 
 /**

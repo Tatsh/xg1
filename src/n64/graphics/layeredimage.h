@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LAYEREDIMAGE_H
 #define XG1_N64_LAYEREDIMAGE_H
 
+/**
+ * @file
+ * The presentation artwork drawn from a sprite atlas as a black shadow layer and an RGBA layer.
+ */
+
 #include "n64/graphics/sprite.h"
 #include "n64/scene/animationtransform.h"
 

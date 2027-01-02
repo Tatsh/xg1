@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LITPARTICLECREATE_H
 #define XG1_N64_LITPARTICLECREATE_H
 
+/**
+ * @file
+ * Placement records, constants, and the constructor of lit track particle emitters.
+ */
+
 #include "n64/effect/litparticleupdate.h"
 
 /**

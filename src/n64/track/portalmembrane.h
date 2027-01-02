@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PORTALMEMBRANE_H
 #define XG1_N64_PORTALMEMBRANE_H
 
+/**
+ * @file
+ * Rendering of portal membranes, with their lights and display lists.
+ */
+
 #include "n64/race/camera.h"
 #include "n64/track/portal.h"
 

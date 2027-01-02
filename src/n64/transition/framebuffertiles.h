@@ -1,6 +1,11 @@
 #ifndef XG1_N64_FRAMEBUFFERTILES_H
 #define XG1_N64_FRAMEBUFFERTILES_H
 
+/**
+ * @file
+ * Tile geometry, projection, and renderer of the captured-framebuffer tile transition.
+ */
+
 #include "n64/runtime/graphicsmemory.h"
 #include "n64/transition/framebuffertransition.h"
 

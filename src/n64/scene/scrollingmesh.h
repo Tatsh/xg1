@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCROLLINGMESH_H
 #define XG1_N64_SCROLLINGMESH_H
 
+/**
+ * @file
+ * Shared images, the static display list, and the renderer of scene animation scrolling meshes.
+ */
+
 #include "common/animationorientation.h"
 #include "gbi.h"
 

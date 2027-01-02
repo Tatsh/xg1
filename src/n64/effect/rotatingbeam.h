@@ -1,6 +1,11 @@
 #ifndef XG1_N64_ROTATINGBEAM_H
 #define XG1_N64_ROTATINGBEAM_H
 
+/**
+ * @file
+ * Layout, display lists, and the renderer of the rotating collision beam.
+ */
+
 #include "common/random.h"
 #include "n64/graphics/matrix.h"
 #include "n64/race/camera.h"

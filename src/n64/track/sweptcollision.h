@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SWEPTCOLLISION_H
 #define XG1_N64_SWEPTCOLLISION_H
 
+/**
+ * @file
+ * Swept collision of a moving point against the track collision resource.
+ */
+
 #include "n64/resource/levelresources.h"
 #include "n64/track/trackcollisiongeometry.h"
 

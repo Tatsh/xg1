@@ -1,6 +1,12 @@
 #ifndef XG1_N64_SPATIALSOUND_H
 #define XG1_N64_SPATIALSOUND_H
 
+/**
+ * @file
+ * Audio listener snapshots, spatial sound constants, and the calculation of the pitch, volume,
+ * and pan of a sound from its position and velocity.
+ */
+
 #include "common/vector.h"
 #include "n64/graphics/raceviewport.h"
 
@@ -104,9 +110,15 @@ extern const f32 g_flSpatialSoundPanScale;
  */
 extern const f32 g_flSpatialSoundPanMaximum;
 
-/** Smaller value using <=; arguments may be evaluated more than once. */
+/** Smaller value using <=; arguments may be evaluated more than once.
+ * @param a First value.
+ * @param b Second value, returned when it is smaller than the first.
+ */
 #define SPATIAL_SOUND_MIN(a, b) ((a) <= (b) ? (a) : (b))
-/** Larger value using <=; arguments may be evaluated more than once. */
+/** Larger value using <=; arguments may be evaluated more than once.
+ * @param a First value, returned when it is larger than the second.
+ * @param b Second value.
+ */
 #define SPATIAL_SOUND_MAX(a, b) ((a) <= (b) ? (b) : (a))
 
 /** Test whether a point is strictly within radius of any active audio listener target.

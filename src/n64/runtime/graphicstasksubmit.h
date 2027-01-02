@@ -1,6 +1,11 @@
 #ifndef XG1_N64_GRAPHICSTASKSUBMIT_H
 #define XG1_N64_GRAPHICSTASKSUBMIT_H
 
+/**
+ * @file
+ * Submission of a graphics frame as an RSP task, with the microcode and RSP buffers it uses.
+ */
+
 #include "n64/runtime/raceworker_types.h"
 
 /** Graphics task microcode selection and buffer dimensions. */

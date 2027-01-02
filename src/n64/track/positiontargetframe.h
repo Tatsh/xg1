@@ -1,6 +1,11 @@
 #ifndef XG1_N64_POSITIONTARGETFRAME_H
 #define XG1_N64_POSITIONTARGETFRAME_H
 
+/**
+ * @file
+ * Fixed-point frames built from a position, a target, and an up vector.
+ */
+
 #include "n64/libultra/include/gu.h"
 
 /** Positive X substituted when direction crossed with up is exactly zero.

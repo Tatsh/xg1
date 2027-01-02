@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCHEDULEDANIMATIONLOAD_H
 #define XG1_N64_SCHEDULEDANIMATIONLOAD_H
 
+/**
+ * @file
+ * Schedule records, tables, and loaders of the scheduled scene animation sequences of a track.
+ */
+
 #include "n64/effect/litparticlecreate.h"
 #include "n64/scene/orderedanimation.h"
 
@@ -20,7 +25,7 @@ enum {
 
 /**
  * Writable 36-byte relocated schedule record. A null data pointer terminates the list.
- * The three bytes following the visibility mask remain unfinished serialized storage.
+ * The three bytes following the visibility mask remain unfinished serialised storage.
  */
 typedef struct {
     SceneAnimationData *data; /*!< Relocated animation data, or null for the list terminator. */
@@ -80,7 +85,7 @@ extern const f64 g_dScheduledAnimationEmitterForwardOffset;
 /**
  * Load at most six viewport-compatible schedules and optionally create two linked emitters.
  * Always clear the loaded count and both emitter pointers, even for an invalid track index.
- * @param trackIndex Track index zero through eleven; other unsigned values load nothing.
+ * @param trackIndex Track index zero through eleven; other unsigned values load no sequences.
  * @pre The presentation resource has a readable null-terminated record list. Arena allocation
  * succeeds and animation data is valid. On track three, each of the first two loaded states
  * has an active spinning-up slot, and the descriptor table at that slot index is readable.

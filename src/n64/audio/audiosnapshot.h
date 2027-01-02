@@ -1,6 +1,11 @@
 #ifndef XG1_N64_AUDIOSNAPSHOT_H
 #define XG1_N64_AUDIOSNAPSHOT_H
 
+/**
+ * @file
+ * Copy of the listener and racer motion into the inactive audio snapshot bank.
+ */
+
 /** Copy current listener and racer motion into the inactive bank, then publish the bank.
  * For each active viewport copy eye, target, up, and frame displacement. Copy the camera
  * owner's position when assigned; otherwise write positive zero to all three attached-position

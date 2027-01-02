@@ -1,6 +1,11 @@
 #ifndef XG1_N64_ARTWORKWIDGET_H
 #define XG1_N64_ARTWORKWIDGET_H
 
+/**
+ * @file
+ * Menu widget that displays waving artwork panels, with its render modes and animation constants.
+ */
+
 #include "n64/frontend/wavingartwork.h"
 
 /** Widget events, texture indexing, and colour parameters. */

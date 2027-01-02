@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PROCEDURALTEXTURE_H
 #define XG1_N64_PROCEDURALTEXTURE_H
 
+/**
+ * @file
+ * Constants and data of the plasma texture generated for the frontend menu background.
+ */
+
 #include "common/triangleraster.h"
 #include "n64/frontend/menubackground.h"
 #include "n64/graphics/raceviewport.h"

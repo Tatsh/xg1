@@ -1,6 +1,12 @@
 #ifndef XG1_N64_SCREENSHOT_H
 #define XG1_N64_SCREENSHOT_H
 
+/**
+ * @file
+ * Export of a blurred RGBA5551 image to a numbered TGA file through the monitor host-transfer
+ * services.
+ */
+
 #include "ultratypes.h"
 
 /** Native capture dimensions, TGA storage, and RGBA5551 conversion parameters. */

@@ -1,6 +1,12 @@
 #ifndef XG1_COLLISIONTRAIL_H
 #define XG1_COLLISIONTRAIL_H
 
+/**
+ * @file
+ * Racer collision trail effect, its constants and display lists, and its construction, update,
+ * and render routines.
+ */
+
 #include "n64/weapon/pooledshots.h"
 #include "n64/weapon/projectilerender.h"
 

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_GUIDEDPROJECTILECREATE_H
 #define XG1_N64_GUIDEDPROJECTILECREATE_H
 
+/**
+ * @file
+ * Launch constants and the constructor of the track-guided area projectile.
+ */
+
 #include "n64/audio/sound.h"
 #include "n64/weapon/guidedprojectileupdate.h"
 

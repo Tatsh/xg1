@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TEXTENTRYCHARACTER_H
 #define XG1_N64_TEXTENTRYCHARACTER_H
 
+/**
+ * @file
+ * Character key widget of the text-entry keyboard and its layout and colour constants.
+ */
+
 #include "n64/frontend/menuquad.h"
 #include "n64/frontend/textentryupdate.h"
 #include "n64/runtime/graphicsmemory.h"

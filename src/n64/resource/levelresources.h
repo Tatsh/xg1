@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LEVELRESOURCES_H
 #define XG1_N64_LEVELRESOURCES_H
 
+/**
+ * @file
+ * Layouts of the level data root and its textures, objects, and runtime state, and the ROM
+ * addresses of the level resources.
+ */
+
 #include "n64/graphics/lighting.h"
 #include "n64/graphics/pointlighttypes.h"
 #include "n64/graphics/raceviewportcamera.h"

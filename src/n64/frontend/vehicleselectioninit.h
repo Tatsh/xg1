@@ -1,6 +1,11 @@
 #ifndef XG1_N64_VEHICLESELECTIONINIT_H
 #define XG1_N64_VEHICLESELECTIONINIT_H
 
+/**
+ * @file
+ * Initialisation of the vehicle-selection screen, its controller panels, and the preview sound.
+ */
+
 #include "n64/audio/sound.h"
 #include "n64/frontend/vehicleselection.h"
 #include "n64/save/saveprofile.h"

@@ -1,6 +1,12 @@
 #ifndef XG1_COMBATEFFECT_H
 #define XG1_COMBATEFFECT_H
 
+/**
+ * @file
+ * Combat-effect list heads, the removal request, the list renderer, and the spinning area blast
+ * constructor.
+ */
+
 #include "n64/effect/areaexplosioncreate.h"
 #include "n64/race/camera.h"
 #include "ultratypes.h"

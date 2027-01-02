@@ -1,6 +1,11 @@
 #ifndef XG1_N64_RESULTSBORDER_H
 #define XG1_N64_RESULTSBORDER_H
 
+/**
+ * @file
+ * The single-pixel border of the results panel and the panel geometry it reads.
+ */
+
 #include "n64/frontend/menuquad.h"
 #include "n64/runtime/graphicsmemory.h"
 
@@ -43,7 +48,8 @@ extern s32 g_nPostRaceResultsY;
  * by two towards zero, capped only above at 255, then packed into the high colour byte.
  * Geometry is reread between calls and narrowed to signed sixteen bits. Left/top begin
  * one pixel before panel bounds; left height and bottom width include one extra pixel.
- * Cached opacity survives helper changes to the shared tick. No render state is restored.
+ * Cached opacity is unaffected by helper changes to the shared tick.
+ * No render state is restored.
  * @pre Panel geometry, graphics cursor, menu frame, and quad-batch state are initialised.
  * Command and vertex storage have room for four border quads and any existing batch.
  * Helpers preserve valid storage. Calls are serialised with other menu drawing.

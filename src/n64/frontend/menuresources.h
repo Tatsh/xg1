@@ -1,6 +1,11 @@
 #ifndef XG1_N64_MENURESOURCES_H
 #define XG1_N64_MENURESOURCES_H
 
+/**
+ * @file
+ * Reset of the menu heaps and allocation of menu geometry before the next frontend screen.
+ */
+
 #include "common/libultra/include/ultratypes.h"
 
 /**

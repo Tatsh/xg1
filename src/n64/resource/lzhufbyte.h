@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LZHUF_BYTE_H
 #define XG1_N64_LZHUF_BYTE_H
 
+/**
+ * @file
+ * Match and dictionary state of the byte-at-a-time LZHUF decoder.
+ */
+
 #include "n64/resource/lzhufdecode.h"
 
 /** Pending match source index in the 4,096-byte dictionary. @ghidraAddress USA: 0x80158b60 */

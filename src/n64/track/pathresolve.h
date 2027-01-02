@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PATHRESOLVE_H
 #define XG1_N64_PATHRESOLVE_H
 
+/**
+ * @file
+ * Resolution of track-path probe branches for a position.
+ */
+
 #include "n64/track/pathclassify.h"
 #include "n64/track/pathframe.h"
 

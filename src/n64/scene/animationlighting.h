@@ -1,6 +1,11 @@
 #ifndef XG1_N64_ANIMATIONLIGHTING_H
 #define XG1_N64_ANIMATIONLIGHTING_H
 
+/**
+ * @file
+ * Light records, light sets, and application of scene animation lighting.
+ */
+
 #include "n64/libultra/include/gbi.h"
 
 /** Intermediate record count, including ambient and seven directional lights. */

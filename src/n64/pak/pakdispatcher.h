@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PAKDISPATCHER_H
 #define XG1_N64_PAKDISPATCHER_H
 
+/**
+ * @file
+ * Controller Pak request records, the request stack, and the operations that service them.
+ */
+
 #include "n64/input/rumbleupdate.h"
 #include "n64/pak/controllerpak.h"
 #include "n64/pak/pakdelete.h"
@@ -105,7 +110,7 @@ extern MenuControllerInput g_adFrontendControllerInputs[CONTROLLER_PORT_COUNT];
  * Wait for an eligible I/O request and settled frontend input. A request below the snapshot
  * also waits while the supplied screen exists. Notification waits publish the worker flags.
  * Release the bus request, wait for the scheduler yield indication to clear, then redirect
- * SI completion to the pak queue. Return when the stack reaches the entry bound; otherwise
+ * SI completion to the pak queue. Return when the stack arrives at the entry bound; otherwise
  * dispatch a valid I/O request unless the session has completed. Helpers may push nested
  * dialogs or pop requests. Restore the previous SI queue at the start of each iteration;
  * return still has the pak queue installed, matching the original scheduler protocol.
@@ -130,7 +135,8 @@ enum {
  * changed or whose stored accessory type is below ready. A failed presence query
  * skips identification but still pops one operation from the request stack.
  * @param inputs Four frontend controller records with thirty-six-byte stride.
- * @pre The serial queue and controller statuses are initialised; callers own the SI bus.
+ * @pre The serial queue and controller statuses are initialised; callers have exclusive use of the
+ * SI bus.
  * @ghidraAddress USA: 0x800721c0
  */
 void PollControllerPakPortStatus(MenuControllerInput *inputs);
@@ -146,7 +152,7 @@ void PollControllerPakPortStatus(MenuControllerInput *inputs);
  * @param inputs Four controller input records forwarded to identification.
  * @param port Valid zero-based controller port.
  * @pre SDK handles, row storage, shared request stack, and nested dialogs are initialised.
- * Callbacks may modify shared state, which is reread after each nested operation.
+ * Callbacks may modify shared state. The routine rereads it after each nested operation.
  * @ghidraAddress USA: 0x800722f0
  */
 void ListControllerPakFiles(MenuControllerInput *inputs, s32 port);
@@ -175,7 +181,7 @@ void EnsureControllerPakSaveCapacity(MenuControllerInput *inputs, s32 port, u32 
  * word, including unwritten payload space and page rounding. Retry initialization, file lookup,
  * sizing, allocation, and writing without reserializing. Reacquire the movable buffer before
  * each write. On failure run the localized unable-to-save dialog. Always free the temporary
- * handle and pop the operation request on return. Shared success state carries the result.
+ * handle and pop the operation request on return. Shared success state records the result.
  * @param inputs Four frontend controller records.
  * @param port Valid zero-based controller port.
  * @param payloadBytes Size before page rounding and checksum overhead.
@@ -183,7 +189,7 @@ void EnsureControllerPakSaveCapacity(MenuControllerInput *inputs, s32 port, u32 
  * @pre Rounded size is positive, fits the signed SDK byte count, and fits the movable heap.
  * Allocation succeeds; the ROM does not check failure. Serialization preserves the saved
  * buffer pointers. Pak state, nested request capacity, input, and UI services are valid.
- * Recovery eventually stops retrying. A failed write can leave a partially updated Pak file.
+ * Recovery eventually stops retrying. A failed write can produce a partially updated Pak file.
  * @ghidraAddress USA: 0x80073004
  */
 void WriteChecksummedControllerPakSave(MenuControllerInput *inputs,

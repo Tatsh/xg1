@@ -1,6 +1,11 @@
 #ifndef XG1_N64_MENUNAVIGATION_H
 #define XG1_N64_MENUNAVIGATION_H
 
+/**
+ * @file
+ * Directional movement of menu focus and its navigation sound parameters.
+ */
+
 #include "n64/frontend/menuentry.h"
 
 /** Navigation sound gain and horizontal panning conversion. */

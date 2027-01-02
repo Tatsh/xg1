@@ -1,6 +1,12 @@
 #ifndef XG1_N64_CARTRIDGEMONITOR_H
 #define XG1_N64_CARTRIDGEMONITOR_H
 
+/**
+ * @file
+ * Mailboxes, memory regions, exception vector templates, and saved state of the cartridge ROM
+ * monitor.
+ */
+
 #include "common/libultra/include/ultratypes.h"
 
 /** Host command mailbox in the cartridge's uncached PI window. */

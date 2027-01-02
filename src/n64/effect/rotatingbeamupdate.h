@@ -1,6 +1,11 @@
 #ifndef XG1_N64_ROTATINGBEAMUPDATE_H
 #define XG1_N64_ROTATINGBEAMUPDATE_H
 
+/**
+ * @file
+ * Update view, constants, and the per-frame update of the rotating collision beam.
+ */
+
 #include "n64/effect/rotatingbeam.h"
 
 /** Incomplete updater view within a complete combat-effect allocation. */

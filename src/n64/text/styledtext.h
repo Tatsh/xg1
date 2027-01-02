@@ -1,6 +1,11 @@
 #ifndef XG1_N64_STYLEDTEXT_H
 #define XG1_N64_STYLEDTEXT_H
 
+/**
+ * @file
+ * Prepared glyph lines, the text cursor and region, layout flags, and line rendering.
+ */
+
 #include "common/widestring.h"
 #include "n64/text/font.h"
 

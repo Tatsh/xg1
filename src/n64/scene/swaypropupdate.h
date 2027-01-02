@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SWAYPROPUPDATE_H
 #define XG1_N64_SWAYPROPUPDATE_H
 
+/**
+ * @file
+ * Proximity constants and the per-frame update of swaying track props near racers.
+ */
+
 #include "n64/scene/swayproprender.h"
 
 /** Initial squared-distance bound for nearest-racer selection, in world units squared.

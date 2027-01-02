@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCREENFLASH_H
 #define XG1_N64_SCREENFLASH_H
 
+/**
+ * @file
+ * The translucent full-viewport flash drawn for a racer.
+ */
+
 #include "gbi.h"
 
 /** Display-list command count for the verified flash setup. */

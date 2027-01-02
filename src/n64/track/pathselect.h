@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PATHSELECT_H
 #define XG1_N64_PATHSELECT_H
 
+/**
+ * @file
+ * Selection of the nearer track-path branch of a probe.
+ */
+
 #include "n64/track/trackpath.h"
 
 /**

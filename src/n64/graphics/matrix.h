@@ -1,6 +1,12 @@
 #ifndef XG1_MATRIX_H
 #define XG1_MATRIX_H
 
+/**
+ * @file
+ * Floating-point translation, scale, and orientation matrices, and conversion between them and
+ * the RSP fixed-point matrix format.
+ */
+
 #include "common/matrix.h"
 #include "common/orientationmatrix.h"
 #include "gu.h"

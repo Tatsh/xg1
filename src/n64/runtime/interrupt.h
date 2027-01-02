@@ -1,6 +1,11 @@
 #ifndef XG1_INTERRUPT_H
 #define XG1_INTERRUPT_H
 
+/**
+ * @file
+ * Accessors of the CP0 Status register.
+ */
+
 #include "ultratypes.h"
 
 /** Read CP0 Status through the monitor-resident SDK copy.

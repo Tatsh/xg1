@@ -1,6 +1,11 @@
 #ifndef XG1_N64_BALLISTICUPDATE_H
 #define XG1_N64_BALLISTICUPDATE_H
 
+/**
+ * @file
+ * Launch, movement, and trail constants of the ballistic projectile and its update callback.
+ */
+
 #include "n64/weapon/ballisticrender.h"
 
 /** Ballistic movement and trail update controls. */

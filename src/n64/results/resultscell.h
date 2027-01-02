@@ -1,6 +1,11 @@
 #ifndef XG1_N64_RESULTSCELL_H
 #define XG1_N64_RESULTSCELL_H
 
+/**
+ * @file
+ * Reveal timing, gradient, text, and sprite constants of the animated results cells.
+ */
+
 #include "n64/results/postraceresults.h"
 
 /** Cell reveal timing, rotation units, text layout, and sprite rendering parameters. */

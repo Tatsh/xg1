@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PLAYLISTUPDATE_H
 #define XG1_N64_PLAYLISTUPDATE_H
 
+/**
+ * @file
+ * Presentation sequence, transition constants, and the per-frame update of the scene playlist.
+ */
+
 #include "n64/frontend/menu.h"
 #include "n64/scene/lensflarerender.h"
 #include "n64/scene/playlistrender.h"

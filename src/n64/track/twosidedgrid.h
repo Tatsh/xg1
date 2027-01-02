@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TWOSIDEDGRID_H
 #define XG1_N64_TWOSIDEDGRID_H
 
+/**
+ * @file
+ * Two-sided crossing tests of a segment through the track collision grid.
+ */
+
 #include "n64/track/sweptcollision.h"
 
 /**

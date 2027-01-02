@@ -1,6 +1,12 @@
 #ifndef XG1_MENUENTRY_H
 #define XG1_MENUENTRY_H
 
+/**
+ * @file
+ * Menu widget descriptors, their callback events, and the routines that select, render, and
+ * score entries for directional navigation.
+ */
+
 #include "n64/frontend/menu.h"
 #include "ultratypes.h"
 
@@ -10,7 +16,7 @@ typedef struct MenuEntry MenuEntry;
 typedef struct WavingArtworkPanel WavingArtworkPanel;
 
 /** Dispatch a widget event using the selected entry's interpretation of union storage.
- * @param entries Writable descriptor array containing the selected entry.
+ * @param entries Writable descriptor array that includes the selected entry.
  * @param index Valid zero-based entry index.
  * @param event Initialisation, release, update, rendering, or input event identifier.
  * @param buttons Button and synthesised stick bits for input events; zero for rendering.
@@ -40,7 +46,7 @@ typedef union {
 typedef union {
     u32 textId;                  /*!< Localised text identifier. */
     const u32 *choiceTextIds;    /*!< Readable text identifiers indexed by current choice. */
-    WavingArtworkPanel *artwork; /*!< Initialised artwork panel owned by the widget. */
+    WavingArtworkPanel *artwork; /*!< Initialised artwork panel managed by the widget. */
     u32 scale;                   /*!< Sprite scale in unsigned 16.16 units. */
     s32 spriteIndex;             /*!< Sprite frame selected by the widget. */
     s32 previousTextCursor;      /*!< Previous editable cursor index for movement detection. */
@@ -48,7 +54,7 @@ typedef union {
 
 /** Widget-specific resource ownership, fade weight, or cursor blink state. */
 typedef union {
-    u16 resourceHandle;   /*!< Movable resource handle released by the owning widget. */
+    u16 resourceHandle;   /*!< Movable resource handle the widget releases. */
     u16 opacity;          /*!< Widget opacity in its callback's fade units. */
     u16 cursorBlinkFrame; /*!< Frame count used by the text-field caret. */
 } MenuEntryDisplay;
@@ -102,7 +108,8 @@ enum {
  * Each layer dispatches geometry, sprites, rectangle text, quadrilateral text at depth zero,
  * and overlays, in that order. Sprite and font begin/end calls run even for an empty array.
  * Hidden entries are skipped; disabled and selected flags do not suppress rendering. Reread
- * each entry's flags and callback on every traversal, so callback changes affect later phases.
+ * each entry's flags and callback on every traversal. Callback changes therefore affect later
+ * phases.
  * @param entries Writable array of 52-byte entries ending with a null callback.
  * @param context Unused screen context; every entry callback receives null instead.
  * @pre Callbacks preserve a readable terminated array and callable current entries. The graphics,
@@ -125,11 +132,11 @@ enum {
 /** Non-rendering widget callback events. */
 enum {
     MENU_ENTRY_EVENT_INITIALIZE = 0,   /*!< Initialise widget geometry, state, and resources. */
-    MENU_ENTRY_EVENT_RELEASE = 1,      /*!< Ask each widget to release its resources. */
+    MENU_ENTRY_EVENT_RELEASE = 1,      /*!< Request each widget to release its resources. */
     MENU_ENTRY_EVENT_UPDATE = 2,       /*!< Advance widget animation and state. */
     MENU_ENTRY_EVENT_INPUT = 8,        /*!< Offer newly pressed controller bits. */
     MENU_ENTRY_EVENT_REPEAT_INPUT = 9, /*!< Offer repeated controller bits. */
-    MENU_ENTRY_EVENT_HELD_INPUT = 10   /*!< Offer currently held controller bits. */
+    MENU_ENTRY_EVENT_HELD_INPUT = 10   /*!< Offer controller bits that are down. */
 };
 
 /** Candidate rejection score and off-axis distance multiplier. */
@@ -157,7 +164,7 @@ void SelectMenuEntryByIndex(MenuEntry *entries, s32 index);
 
 /**
  * Dispatch release to every entry before the null-callback terminator.
- * @param entries Readable terminated array whose callbacks may release their owned storage.
+ * @param entries Readable terminated array whose callbacks may release the storage they allocated.
  * @param context Unused screen context; callbacks receive null context and zero button bits.
  * @pre Callbacks preserve a readable terminated descriptor array. Results are ignored.
  * @ghidraAddress USA: 0x8006f390
@@ -166,7 +173,7 @@ void ReleaseMenuEntryCallbacks(MenuEntry *entries, void *context);
 
 /**
  * Initialise every widget and retain at most the first selected entry.
- * If callbacks leave no selection, select the first entry without the disabled flag.
+ * If no entry is selected after the callbacks, select the first entry without the disabled flag.
  * Hidden flags do not affect the fallback search.
  * @param entries Writable null-callback-terminated descriptor array.
  * @param context Unused screen context; callbacks receive null context and zero button bits.
@@ -181,7 +188,7 @@ void InitializeMenuSelectionCallbacks(MenuEntry *entries, void *context);
  * @param active Nonzero permits selected-widget input and final directional navigation.
  * @return Entry index when a callback consumes the event, or minus one otherwise.
  * @pre Global active controller addresses the input array; callbacks preserve terminated entries.
- * Input dispatch may consume pressed, repeated, and held bits. Inactive calls still send updates.
+ * Input dispatch may consume pressed, repeated, and down bits. Inactive calls still send updates.
  * @ghidraAddress USA: 0x8006f8c0
  */
 s32 UpdateMenuEntryInput(MenuEntry *entries, MenuControllerInput *input, s32 active);

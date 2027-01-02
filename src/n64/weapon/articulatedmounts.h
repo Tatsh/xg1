@@ -1,6 +1,11 @@
 #ifndef XG1_N64_ARTICULATEDMOUNTS_H
 #define XG1_N64_ARTICULATEDMOUNTS_H
 
+/**
+ * @file
+ * Hinge geometry and the update of the five articulated weapon mount positions of a racer.
+ */
+
 #include "n64/weapon/weaponrender_types.h"
 
 /** Frame indices shared with the five racer mount positions. */

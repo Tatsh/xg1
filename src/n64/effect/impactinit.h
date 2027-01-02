@@ -1,6 +1,11 @@
 #ifndef XG1_N64_IMPACTINIT_H
 #define XG1_N64_IMPACTINIT_H
 
+/**
+ * @file
+ * Vehicle impact parameters and the constructor of the racer impact and surrounding field effect.
+ */
+
 #include "n64/race/racerphysics.h"
 
 /** Vehicle-indexed impact transform and combat multipliers, with 32-byte stride. */

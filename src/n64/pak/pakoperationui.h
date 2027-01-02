@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PAKOPERATIONUI_H
 #define XG1_N64_PAKOPERATIONUI_H
 
+/**
+ * @file
+ * Update of the Controller Pak operation layer from worker notifications and nested screens.
+ */
+
 #include "n64/pak/pakdispatcher.h"
 
 /**

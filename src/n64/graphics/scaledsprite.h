@@ -1,5 +1,11 @@
 #ifndef XG1_N64_SCALEDSPRITE_H
 #define XG1_N64_SCALEDSPRITE_H
+
+/**
+ * @file
+ * Layouts of sprite atlas frames and tiles, and the constants of scaled tiled sprite drawing.
+ */
+
 #include "n64/frontend/menuquad.h"
 #include "n64/graphics/sprite.h"
 
@@ -36,8 +42,18 @@ enum {
     SPRITE_PALETTE_HEADER_BYTES = 8      /*!< Bytes before palette entries. */
 };
 
-/** Return the larger of two sprite-layout values. */
+/**
+ * Return the larger of two sprite-layout values.
+ *
+ * @param a The first value, evaluated twice when it is the larger.
+ * @param b The second value, evaluated twice when it is the larger or equal.
+ */
 #define SPRITE_MAX(a, b) ((a) > (b) ? (a) : (b))
-/** Return the smaller of two sprite-layout values. */
+/**
+ * Return the smaller of two sprite-layout values.
+ *
+ * @param a The first value, evaluated twice when it is the smaller.
+ * @param b The second value, evaluated twice when it is the smaller or equal.
+ */
 #define SPRITE_MIN(a, b) ((a) < (b) ? (a) : (b))
 #endif

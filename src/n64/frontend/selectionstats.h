@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SELECTIONSTATS_H
 #define XG1_N64_SELECTIONSTATS_H
 
+/**
+ * @file
+ * Vehicle names, class labels, and the statistic bars drawn on the vehicle-selection screen.
+ */
+
 #include "n64/frontend/selectionpanel.h"
 #include "n64/graphics/sprite.h"
 #include "n64/resource/resource.h"

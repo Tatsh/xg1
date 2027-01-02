@@ -1,6 +1,12 @@
 #ifndef XG1_N64_BOOTUNPACK_H
 #define XG1_N64_BOOTUNPACK_H
 
+/**
+ * @file
+ * The cartridge boot stub that expands the LZSS runtime image and enters it, and the symbols of
+ * the packed image it copies.
+ */
+
 #include "common/libultra/include/ultratypes.h"
 
 /** Enter the cartridge bootstrap, installing its stack before unpacking the game image.

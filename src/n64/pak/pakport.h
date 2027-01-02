@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PAKPORT_H
 #define XG1_N64_PAKPORT_H
 
+/**
+ * @file
+ * Per-port accessory types, rumble effect state, and file-manager requests.
+ */
+
 #include "n64/libultra/include/pfsidentify.h"
 #include "n64/pak/pakverify.h"
 #include "n64/pak/pakwrite.h"

@@ -1,9 +1,20 @@
 #ifndef XG1_TEXTUREUTIL_H
 #define XG1_TEXTUREUTIL_H
 
+/**
+ * @file
+ * Conversion of a texture dimension to the power-of-two exponent of a tile mask.
+ */
+
 #include "ultratypes.h"
 
-/** @ghidraAddress USA: 0x8004f8a8 */
+/**
+ * Convert a power-of-two texture dimension to its base-two logarithm.
+ *
+ * @param dimension The width or height of a texture in texels.
+ * @return The exponent from 1 to 8 for a dimension from 2 to 256, or zero for any other value.
+ * @ghidraAddress USA: 0x8004f8a8
+ */
 extern __inline__ s32 GetTextureDimensionPowerOfTwoExponent(s32 dimension) {
     switch (dimension) {
     case 2:

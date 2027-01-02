@@ -1,6 +1,11 @@
 #ifndef XG1_N64_ANIMATIONTRANSFORM_H
 #define XG1_N64_ANIMATIONTRANSFORM_H
 
+/**
+ * @file
+ * Camera offset, model distance limit, and the model transform of scene animation slots.
+ */
+
 #include "common/animationorientation.h"
 
 /** Camera-relative translation origin used for world-coordinate animation slots.

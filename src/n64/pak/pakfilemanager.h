@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PAKFILEMANAGER_H
 #define XG1_N64_PAKFILEMANAGER_H
 
+/**
+ * @file
+ * Controller Pak file-manager screen, its fade state, and the nested file-manager entry point.
+ */
+
 #include "n64/pak/pakdispatcher.h"
 
 /** Directory rows, action entries, request initialization, and fade controls. */
@@ -10,9 +15,9 @@ enum {
     PAK_FILE_MANAGER_EXIT_ENTRY = 17,    /*!< EXIT button, verified from USA text 100. */
     PAK_FILE_MANAGER_NO_RESPONSE = -1,   /*!< Nested request has not returned a response. */
     PAK_FILE_MANAGER_CONFIRM_DELETE =
-        1,                             /*!< Require the deletion helper to ask for confirmation. */
+        1,                             /*!< Require the deletion helper to request confirmation. */
     PAK_FILE_MANAGER_CLOSE_STEP = -32, /*!< Signed opacity decrement after an exit action. */
-    PAK_FILE_MANAGER_FULL_OPACITY = 255,    /*!< Upper opacity clamp, which also stops fading. */
+    PAK_FILE_MANAGER_FULL_OPACITY = 255,    /*!< Upper opacity clamp, where fading also stops. */
     PAK_FILE_MANAGER_SOUND_VOLUME = 0xa000, /*!< Exit sound volume in unsigned 16.16 units. */
     PAK_FILE_MANAGER_SOUND_PAN = 64         /*!< Centred pan for the exit sound. */
 };
@@ -42,11 +47,11 @@ extern s32 g_nPakFileManagerPort;
  * Without an activated entry, B or Z starts closing and queues the menu acceptance sound.
  * REFRESH pushes a list request; file rows push a confirmed-delete request. Only the required
  * request fields are written before publishing the increased stack index. EXIT starts fading
- * out. Clamp opacity and stop at either endpoint; reaching zero while active pops the request,
+ * out. Clamp opacity and stop at either endpoint; arriving at zero while active pops the request,
  * closes the current screen, and focuses the Pak operation layer. Activity is captured before
  * entry callbacks and is not recomputed after they run or after a nested request is pushed.
  * @param inputs Four readable frontend controller records; callbacks may update their state.
- * @param active Nonzero permits input if the request and fade gates also pass.
+ * @param active Nonzero permits input if the request and fade checks also pass.
  * @pre Current stack index addresses one of the six requests. Push actions have a spare slot.
  * Active controller port and displayed Pak port are valid. Menu entries form a terminated list
  * with the sixteen file rows and two action buttons. Screen, focus, and sound services run.

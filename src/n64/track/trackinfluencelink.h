@@ -1,10 +1,17 @@
 #ifndef XG1_N64_TRACKINFLUENCELINK_H
 #define XG1_N64_TRACKINFLUENCELINK_H
 
+/**
+ * @file
+ * Free-list pool of track-influence link nodes.
+ */
+
 #include "common/libultra/include/ultratypes.h"
 
 /** Number of nodes linked during track-influence pool initialization. */
-enum { TRACK_INFLUENCE_LINK_CAPACITY = 1024 };
+enum {
+    TRACK_INFLUENCE_LINK_CAPACITY = 1024 /*!< Nodes in g_adTrackInfluenceLinks. */
+};
 
 /** Twelve-byte track-influence pool node; the first two words still need semantic recovery. */
 typedef struct TrackInfluenceLinkNode {

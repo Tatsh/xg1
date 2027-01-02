@@ -1,6 +1,12 @@
 #ifndef XG1_N64_CHASEFORMATIONINIT_H
 #define XG1_N64_CHASEFORMATIONINIT_H
 
+/**
+ * @file
+ * Placement of racers and path probes ahead along the track, and initialisation of the six-racer
+ * chase formation.
+ */
+
 #include "n64/track/trackpath.h"
 
 /** Runtime racer storage; the full layout is required by placement helpers. */

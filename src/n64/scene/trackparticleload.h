@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TRACKPARTICLELOAD_H
 #define XG1_N64_TRACKPARTICLELOAD_H
 
+/**
+ * @file
+ * Construction of twelve-particle sprite emitters from scene-stream placements.
+ */
+
 #include "n64/effect/spriteparticleupdate.h"
 #include "n64/race/raceinit.h"
 

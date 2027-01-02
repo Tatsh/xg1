@@ -1,6 +1,11 @@
 #ifndef XG1_N64_RACERIMPACTRENDER_H
 #define XG1_N64_RACERIMPACTRENDER_H
 
+/**
+ * @file
+ * Display lists, textures, and the renderer of the racer impact flash and surrounding field.
+ */
+
 #include "n64/effect/racerimpact.h"
 #include "n64/graphics/matrix.h"
 #include "n64/results/presentation.h"
@@ -24,19 +29,19 @@
 
 /**
  * Configure the common transform and reflection rendering state.
- * The complete display list contains 15 commands, including its terminator.
+ * The complete display list has 15 commands, including its terminator.
  * @ghidraAddress USA: 0x80107368
  */
 extern Gfx g_adRacerImpactTransformSetup[15];
 /**
  * Configure the health-coloured impact flash before loading its intensity texture.
- * The complete display list contains ten commands, including its terminator.
+ * The complete display list has ten commands, including its terminator.
  * @ghidraAddress USA: 0x801073e0
  */
 extern Gfx g_adRacerImpactFlashSetup[10];
 /**
  * Draw the shared reflective impact and field mesh.
- * The complete display list contains 66 commands, including its terminator.
+ * The complete display list has 66 commands, including its terminator.
  * @ghidraAddress USA: 0x801484e0
  */
 extern Gfx g_adRacerImpactFieldMesh[66];

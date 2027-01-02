@@ -1,6 +1,11 @@
 #ifndef XG1_MENUBACKGROUND_H
 #define XG1_MENUBACKGROUND_H
 
+/**
+ * @file
+ * Procedural menu background allocation, its animated triangles, and its texture updates.
+ */
+
 #include "common/menutriangle.h"
 
 /** Texture, raster, and fixed-point dimensions of the procedural menu background. */
@@ -117,7 +122,7 @@ void UpdateProceduralMenuTexture(void);
  * Upload the current CI8 image and palette, queue its geometry, and flush the menu batch.
  * Plasma uses one full-screen quad. Triangle mode uses four quadrants with a tinted border
  * and half-opacity black at their common centre. Existing queued geometry is also flushed.
- * UV extents truncate before fixed-point conversion; plasma extents additionally narrow to 16 bits.
+ * UV extents truncate before fixed-point conversion; plasma extents also narrow to 16 bits.
  * Opacity values at least 255 select opaque rendering; primitive alpha always uses the low byte.
  * @param red Border red component, normally zero through 255; ignored in plasma mode.
  * @param green Border green component, normally zero through 255; ignored in plasma mode.

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PAKDIALOGRENDER_H
 #define XG1_N64_PAKDIALOGRENDER_H
 
+/**
+ * @file
+ * Fade state, message format, and renderer of the Controller Pak dialog screen.
+ */
+
 #include "common/libultra/include/ultratypes.h"
 
 /** Dialog opacity advanced and clamped by the dialog update callback.

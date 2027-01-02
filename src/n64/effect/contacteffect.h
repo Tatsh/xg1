@@ -1,6 +1,11 @@
 #ifndef XG1_N64_CONTACTEFFECT_H
 #define XG1_N64_CONTACTEFFECT_H
 
+/**
+ * @file
+ * Racer contact effect object, its display lists, and its update and render routines.
+ */
+
 #include "n64/graphics/matrix.h"
 #include "n64/results/presentation.h"
 #include "n64/runtime/graphicsmemory.h"
@@ -35,7 +40,7 @@ typedef union {
 
 /**
  * Verified 164-byte allocation with three explicitly unfinished words.
- * The constructor and all effect-specific readers and writers leave these words untouched.
+ * The constructor and all effect-specific readers and writers do not access these words.
  * Their absence of accesses does not establish padding. Do not allocate or stride this view
  * until inherited scene storage and the three words have been fully interpreted.
  */
@@ -43,10 +48,10 @@ typedef struct {
     RenderableSceneObjectCandidate renderable; /*!< Scene callbacks, position, list, and flags. */
     u8 unrecoveredBeforeOrientation[4]; /*!< Unfinished word at 0x24, not inferred padding. */
     f32 orientation[4][4];              /*!< Cached randomised contact orientation at 0x28. */
-    RacerState *racer;            /*!< Owning racer supplied to the contact-direction helper. */
-    f32 direction[3];             /*!< Normalised contact-segment direction at 0x6c. */
-    f32 up[3];                    /*!< Normalised perpendicular axis at 0x78. */
-    f32 contactOffset;            /*!< World distance from racer origin along direction. */
+    RacerState *racer;                  /*!< Racer supplied to the contact-direction helper. */
+    f32 direction[3];                   /*!< Normalised contact-segment direction at 0x6c. */
+    f32 up[3];                          /*!< Normalised perpendicular axis at 0x78. */
+    f32 contactOffset;                  /*!< World distance from racer origin along direction. */
     s32 scaleWeight;              /*!< Fixed-point scale animation, unused by this renderer. */
     s32 phase;                    /*!< Contact-effect animation phase; zero suppresses rendering. */
     u8 unrecoveredAfterPhase[4];  /*!< Unfinished word at 0x90, not inferred padding. */

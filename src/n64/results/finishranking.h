@@ -1,6 +1,12 @@
 #ifndef XG1_N64_FINISHRANKING_H
 #define XG1_N64_FINISHRANKING_H
 
+/**
+ * @file
+ * The finish records of a race and the ranking that estimates finish times for unfinished
+ * racers before the results open.
+ */
+
 #include "ultratypes.h"
 
 /** Eight-byte race finish record used for actual and projected finish times. */

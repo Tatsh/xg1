@@ -1,6 +1,11 @@
 #ifndef XG1_N64_BRACKETSUBTREE_H
 #define XG1_N64_BRACKETSUBTREE_H
 
+/**
+ * @file
+ * Recursive drawing of a tournament bracket subtree and its child offsets per depth.
+ */
+
 #include "n64/tournament/bracketmatch.h"
 #include "n64/tournament/tournamentbracket.h"
 

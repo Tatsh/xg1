@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TWOSIDEDCOLLISION_H
 #define XG1_N64_TWOSIDEDCOLLISION_H
 
+/**
+ * @file
+ * Two-sided crossing tests of a segment against track triangles.
+ */
+
 #include "common/vector.h"
 #include "n64/track/trackcollisiongeometry.h"
 

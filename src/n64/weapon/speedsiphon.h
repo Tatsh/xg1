@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SPEEDSIPHON_H
 #define XG1_N64_SPEEDSIPHON_H
 
+/**
+ * @file
+ * Phases, tuning constants, layout, and the update callback of the racer speed-siphon beam.
+ */
+
 #include "n64/weapon/weaponupdate.h"
 
 /** Speed-siphon phases, timer thresholds, and texture motion per update. */

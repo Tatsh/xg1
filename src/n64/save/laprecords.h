@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LAPRECORDS_H
 #define XG1_N64_LAPRECORDS_H
 
+/**
+ * @file
+ * Insertion of lap time records after a race and selection of the lap to highlight.
+ */
+
 #include "ultratypes.h"
 
 /** Limits and sound controls used while inserting a lap-time record. */

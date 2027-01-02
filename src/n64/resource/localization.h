@@ -1,6 +1,11 @@
 #ifndef XG1_LOCALIZATION_H
 #define XG1_LOCALIZATION_H
 
+/**
+ * @file
+ * Loading of a menu localisation string table and lookup of its strings.
+ */
+
 #include "ultratypes.h"
 
 /** Packed locale identifiers returned by the menu localisation service. */

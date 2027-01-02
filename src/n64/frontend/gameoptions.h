@@ -1,6 +1,11 @@
 #ifndef XG1_GAMEOPTIONS_H
 #define XG1_GAMEOPTIONS_H
 
+/**
+ * @file
+ * Game-options screen callbacks, its widget array, and the progress-password result handler.
+ */
+
 #include "n64/frontend/menuentry.h"
 
 /** Widget indices and resource identifiers used by the game-options screen. */

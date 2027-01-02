@@ -1,6 +1,12 @@
 #ifndef XG1_N64_OPPONENTMARKERS_H
 #define XG1_N64_OPPONENTMARKERS_H
 
+/**
+ * @file
+ * The edge markers that point towards opponents outside the viewport, with their layout
+ * limits and geometry constants.
+ */
+
 #include "n64/hud/raceprogressstrip.h"
 
 /** Screen limits, fade parameters, and atlas indices for opponent direction markers. */

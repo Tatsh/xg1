@@ -1,6 +1,12 @@
 #ifndef XG1_N64_TURNINDICATOR_H
 #define XG1_N64_TURNINDICATOR_H
 
+/**
+ * @file
+ * The turn-direction indicator of the full-screen race HUD, its model display lists, and its
+ * render modes.
+ */
+
 #include "n64/graphics/raceviewportcamera.h"
 
 /** Minimum distance traversed by the path lookahead, in world units. @ghidraAddress USA: 0x8009c908

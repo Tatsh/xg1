@@ -1,6 +1,11 @@
 #ifndef XG1_VEHICLESELECTION_H
 #define XG1_VEHICLESELECTION_H
 
+/**
+ * @file
+ * Panel storage of the vehicle selection screen, its resource handles, and its release routine.
+ */
+
 #include "gbi.h"
 
 /** Per-controller panel state, placement, and preview rendering storage. */
@@ -45,26 +50,48 @@ struct VehicleSelectionPanel {
     s32 controlsRow;       /*!< Selected controller-settings row. */
 };
 
+/** Number of panels, one for each controller port. */
 #define VEHICLE_SELECTION_PLAYER_COUNT 4
 
 /** Four contiguous 416-byte panels refreshed from their movable resource on screen entry.
  * @ghidraAddress USA: 0x8017aa14
  */
 extern VehicleSelectionPanel *g_pVehicleSelectionPanels;
-/** @ghidraAddress USA: 0x8017aa20 */
+/**
+ * Panel of each port whose centre pans the preview sound, or null when the port has no sound.
+ *
+ * @ghidraAddress USA: 0x8017aa20
+ */
 extern VehicleSelectionPanel
     *g_apVehicleSelectionPreviewSoundPanels[VEHICLE_SELECTION_PLAYER_COUNT];
 
-/** @ghidraAddress USA: 0x8017aa10 */
+/**
+ * Movable resource handle of the four panels.
+ *
+ * @ghidraAddress USA: 0x8017aa10
+ */
 extern u16 g_wVehicleSelectionPanelsHandle;
 
-/** @ghidraAddress USA: 0x8017aa78 */
+/**
+ * Movable resource handle of the scan texture of the vehicle preview.
+ *
+ * @ghidraAddress USA: 0x8017aa78
+ */
 extern u16 g_wVehicleSelectionTextureHandle;
 
-/** @ghidraAddress USA: 0x8017aa7a */
+/**
+ * Movable resource handle of the statistic bar sprites.
+ *
+ * @ghidraAddress USA: 0x8017aa7a
+ */
 extern u16 g_wVehicleSelectionStatsSpriteHandle;
 
-/** @ghidraAddress USA: 0x800e743c */
+/**
+ * Detach the preview sounds, free the panels, the scan texture, and the statistic sprites, release
+ * the menu background, and restore the heap checkpoint.
+ *
+ * @ghidraAddress USA: 0x800e743c
+ */
 void ReleaseVehicleSelectionScreen(void);
 
 #endif

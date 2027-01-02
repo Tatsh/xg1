@@ -1,6 +1,11 @@
 #ifndef XG1_N64_BRACKETSCREEN_H
 #define XG1_N64_BRACKETSCREEN_H
 
+/**
+ * @file
+ * Input handling and rendering of the tournament bracket screen.
+ */
+
 #include "n64/frontend/menu.h"
 
 /** Resident heading format enabling shadows, region, alignment, height, colour, and wide text.

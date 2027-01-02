@@ -1,6 +1,12 @@
 #ifndef XG1_N64_RESULTNAMEENTRY_H
 #define XG1_N64_RESULTNAMEENTRY_H
 
+/**
+ * @file
+ * Name entry for an entrant profile or a ranked record, opened from the results and selection
+ * screens, and the handler of its result.
+ */
+
 #include "n64/frontend/vehicleselection.h"
 
 /** Open the entrant-name keyboard and optionally attach a ranked record.
@@ -16,8 +22,8 @@ void OpenResultRecordNameEntry(SelectionProfilePrefixCandidate *profile,
                                s32 recordKind);
 
 /** Confirm an accepted entrant name and copy it into the pending ranked-record destination.
- * Empty or all-space names become "Anon." before confirmation. A cancelled entry leaves
- * the profile untouched. In all cases, the frontend controller override is cleared.
+ * Empty or all-space names become "Anon." before confirmation. A cancelled entry does not
+ * change the profile. In all cases, the frontend controller override is cleared.
  * @param accepted Nonzero when the entered name was accepted.
  * @param context Writable entrant profile whose name was edited.
  * @pre The profile name has a terminator and room for the five-character fallback.

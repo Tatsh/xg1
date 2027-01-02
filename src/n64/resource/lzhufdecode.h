@@ -1,6 +1,12 @@
 #ifndef XG1_N64_LZHUFDECODE_H
 #define XG1_N64_LZHUFDECODE_H
 
+/**
+ * @file
+ * Double-buffered ROM stream state of the compressed-resource readers, the LZHUF bit reservoir,
+ * and the LZHUF position tables.
+ */
+
 #include "common/lzhuftree.h"
 #include "n64/resource/lzhuf.h"
 #include "n64/resource/resource.h"

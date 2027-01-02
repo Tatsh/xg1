@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TEXTUREQUAD_H
 #define XG1_N64_TEXTUREQUAD_H
 
+/**
+ * @file
+ * Drawing of CI8 textures with RGBA16 palettes as screen rectangles and oriented quads.
+ */
+
 #include "ultratypes.h"
 
 /** Complete 16-byte descriptor for indexed pixels and their 256-entry palette. */

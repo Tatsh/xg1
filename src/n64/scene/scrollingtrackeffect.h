@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCROLLINGTRACKEFFECT_H
 #define XG1_N64_SCROLLINGTRACKEFFECT_H
 
+/**
+ * @file
+ * Static display lists, colour variants, and the renderer of scrolling track effects.
+ */
+
 #include "n64/scene/texturescroll.h"
 
 /** Static setup extent, tile offset, and colour opacity for scrolling track effects. */

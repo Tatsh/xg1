@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LENSFLAREPROJECT_H
 #define XG1_N64_LENSFLAREPROJECT_H
 
+/**
+ * @file
+ * Projection of lens flare sources into the view of a race camera.
+ */
+
 #include "n64/graphics/raceviewportcamera.h"
 #include "n64/scene/lensflarerender.h"
 

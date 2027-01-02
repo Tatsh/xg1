@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TRACKFLASHRENDER_H
 #define XG1_N64_TRACKFLASHRENDER_H
 
+/**
+ * @file
+ * Layout, constants, and the renderer of intermittent track flashes.
+ */
+
 #include "n64/graphics/raceviewportcamera.h"
 
 /** Eighty-byte intermittent flash allocation with an unfinished common interior word. */

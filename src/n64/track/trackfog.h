@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TRACKFOG_H
 #define XG1_N64_TRACKFOG_H
 
+/**
+ * @file
+ * Interpolation of fog and clipping at the camera from cyclic fog planes.
+ */
+
 #include "n64/graphics/raceviewportcamera.h"
 
 /** Fallback camera parameters and cyclic plane range. */

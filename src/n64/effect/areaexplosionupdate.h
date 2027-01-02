@@ -1,6 +1,12 @@
 #ifndef XG1_N64_AREAEXPLOSIONUPDATE_H
 #define XG1_N64_AREAEXPLOSIONUPDATE_H
 
+/**
+ * @file
+ * Shell expansion, damage pulse, and debris update of the area explosion effect, with the radial
+ * racer screen flash.
+ */
+
 #include "n64/effect/areaexplosion.h"
 #include "n64/effect/combateffect.h"
 

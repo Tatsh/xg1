@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SPEEDSIPHONRENDER_H
 #define XG1_N64_SPEEDSIPHONRENDER_H
 
+/**
+ * @file
+ * Display lists, texture-coordinate constants, and the renderer of the racer speed-siphon beam.
+ */
+
 #include "n64/runtime/graphicsmemory.h"
 #include "n64/weapon/speedsiphon.h"
 

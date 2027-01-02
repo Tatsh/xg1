@@ -1,6 +1,11 @@
 #ifndef XG1_SCOREPICKUPUPDATE_H
 #define XG1_SCOREPICKUPUPDATE_H
 
+/**
+ * @file
+ * Update of score pickups, with collection by racers and contact with shots and beams.
+ */
+
 #include "gu.h"
 #include "n64/effect/combateffect.h"
 #include "n64/pickup/scorepickup.h"

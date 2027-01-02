@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PAKSCAN_H
 #define XG1_N64_PAKSCAN_H
 
+/**
+ * @file
+ * Scan of the controller ports for connected accessories.
+ */
+
 #include "n64/frontend/menu.h"
 
 /** Accessory-scan modes and verified USA string-resource-seven identifiers. */

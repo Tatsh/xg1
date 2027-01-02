@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TRACKITEM_H
 #define XG1_N64_TRACKITEM_H
 
+/**
+ * @file
+ * Track-selection menu item and its placement and artwork parameters.
+ */
+
 #include "n64/frontend/trackcategory.h"
 
 /** Track-item placement, artwork dimensions, and callback results. */

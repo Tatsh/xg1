@@ -1,6 +1,12 @@
 #ifndef XG1_N64_PRESENTATIONLOAD_H
 #define XG1_N64_PRESENTATIONLOAD_H
 
+/**
+ * @file
+ * Loading of scene presentation resources: selections, compressed model assets, their verified
+ * root prefixes, and the detached heat simulation.
+ */
+
 #include "n64/graphics/layeredimage.h"
 #include "n64/graphics/sprite.h"
 #include "n64/resource/lzss.h"

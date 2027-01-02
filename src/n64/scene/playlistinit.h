@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PLAYLISTINIT_H
 #define XG1_N64_PLAYLISTINIT_H
 
+/**
+ * @file
+ * Projection constants and initialisation of the scene playlist and its sound channels.
+ */
+
 #include "n64/audio/sound.h"
 
 /** Full-screen playlist viewport horizontal projection scale and offset, 160 pixels.

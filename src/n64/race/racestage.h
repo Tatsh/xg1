@@ -1,6 +1,11 @@
 #ifndef XG1_N64_RACESTAGE_H
 #define XG1_N64_RACESTAGE_H
 
+/**
+ * @file
+ * Progression series, tournament brackets, and track groups of race stages.
+ */
+
 #include "n64/frontend/trackselectionupdate.h"
 #include "n64/race/raceconfiguration.h"
 #include "n64/results/resultsinit.h"

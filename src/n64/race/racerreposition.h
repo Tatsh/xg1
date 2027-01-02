@@ -1,6 +1,11 @@
 #ifndef XG1_N64_RACERREPOSITION_H
 #define XG1_N64_RACERREPOSITION_H
 
+/**
+ * @file
+ * Repositioning of a racer at the next flagged path node.
+ */
+
 #include "n64/race/racerai.h"
 #include "n64/track/pathframe.h"
 #include "n64/weapon/weaponupdate.h"

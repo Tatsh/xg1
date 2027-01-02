@@ -1,6 +1,12 @@
 #ifndef XG1_SOUND_H
 #define XG1_SOUND_H
 
+/**
+ * @file
+ * Music requests and volumes, the sound effect slot queues, and the callbacks of spatial and
+ * positional sound effects.
+ */
+
 #include "n64/audio/audiosnapshot.h"
 #include "ultratypes.h"
 
@@ -31,7 +37,21 @@ void SetMusicFadeDurations(s32 stopTicks, s32 startTicks);
  */
 void RequestMusicTrack(s32 index);
 
+/** Sound effect request in the pending or the active slot array. */
 typedef struct SoundEffectSlot SoundEffectSlot;
+
+/**
+ * Lifecycle callback of a sound effect slot.
+ *
+ * @param event SOUND_EFFECT_CALLBACK_START, SOUND_EFFECT_CALLBACK_UPDATE, or
+ *     SOUND_EFFECT_CALLBACK_RELEASE.
+ * @param slot The slot of the request. An update callback may change its pitch, volume, pan,
+ *     effects mix, and priority.
+ * @param userData1 First payload word of the request.
+ * @param userData2 Second payload word of the request.
+ * @return Non-zero from an update stops the sound. UpdateSoundEffectSlots ignores the result of
+ *     the other events.
+ */
 typedef s32 SoundEffectSlotCallback(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2);
 
 /** Forward a guided projectile's position and velocity to the spatial sound lifecycle service.
@@ -72,43 +92,52 @@ extern const f64 g_dDecayingPositionalSoundVolumeOffset;
  */
 s32 HandleDecayingPositionalSound(s32 event, SoundEffectSlot *slot, u32 userData1, u32 userData2);
 
+/** Sound effect request of 0x30 bytes, copied whole from a pending slot to an active slot. */
 struct SoundEffectSlot {
-    s32 state;
-    s32 sample;
-    s32 soundId;
-    f32 pitchMultiplier;
-    s32 volumeFixed16;
-    s32 pan;
-    s32 effectsMix;
-    s32 priority;
-    SoundEffectSlotCallback *callback;
-    u32 userData1;
-    u32 userData2;
-    s32 requestToken;
+    s32 state;           /*!< A SOUND_EFFECT_SLOT_* state, at 0x0. */
+    s32 sample;          /*!< Sound index in the sound effect instrument, 0 through 48, at 0x4. */
+    s32 soundId;         /*!< Sound player identifier from alSndpAllocate, at 0x8. */
+    f32 pitchMultiplier; /*!< Multiplier of the sample rate of the sound, at 0xc. */
+    s32 volumeFixed16;   /*!< Signed 16.16 volume before the master scale, at 0x10. */
+    s32 pan;             /*!< Stereo pan, clamped to 0 through 127 and centred at 64, at 0x14. */
+    s32 effectsMix;      /*!< Effects mix, clamped to 0 through 127, at 0x18. */
+    s32 priority;        /*!< Sound player priority, clamped to 0 through 127, at 0x1c. */
+    SoundEffectSlotCallback *callback; /*!< Lifecycle callback, or null, at 0x20. */
+    u32 userData1;                     /*!< First callback payload word, at 0x24. */
+    u32 userData2;                     /*!< Second callback payload word, at 0x28. */
+    s32 requestToken; /*!< Token returned to the caller that queued the request, at 0x2c. */
 };
 
+/** Slot counts, slot states, callback events, and menu sample indices of sound effects. */
 enum {
-    SOUND_EFFECT_SLOT_COUNT = 16,
+    SOUND_EFFECT_SLOT_COUNT = 16, /*!< Number of slots in each of the pending and active arrays. */
     SOUND_EFFECT_SAMPLE_MAX_INDEX = 48, /*!< Highest sample index stored in a queued request. */
-    SOUND_EFFECT_SLOT_FREE = 0,
-    SOUND_EFFECT_SLOT_PLAYING = 2,
-    SOUND_EFFECT_SLOT_STOPPING = 3,
-    SOUND_EFFECT_SLOT_PENDING = 4,
-    SOUND_EFFECT_SLOT_STOP_REQUESTED = 5,
-    SOUND_EFFECT_CALLBACK_START = 1,
-    SOUND_EFFECT_CALLBACK_UPDATE = 2,
-    SOUND_EFFECT_CALLBACK_RELEASE = 3,
+    SOUND_EFFECT_SLOT_FREE = 0,         /*!< The slot is unused. */
+    SOUND_EFFECT_SLOT_PLAYING = 2,      /*!< The active slot plays and receives updates. */
+    SOUND_EFFECT_SLOT_STOPPING = 3, /*!< The active slot was stopped and waits for AL_STOPPED. */
+    SOUND_EFFECT_SLOT_PENDING = 4,  /*!< The pending slot waits for a free active slot. */
+    SOUND_EFFECT_SLOT_STOP_REQUESTED = 5, /*!< The next update stops the active slot. */
+    SOUND_EFFECT_CALLBACK_START = 1,      /*!< The request moved to an active slot. */
+    SOUND_EFFECT_CALLBACK_UPDATE = 2,     /*!< Per-update event of a playing slot. */
+    SOUND_EFFECT_CALLBACK_RELEASE = 3,    /*!< The sound finished or could not be allocated. */
+    /** Menu navigation sample, scaled by the configured volume. */
     SOUND_EFFECT_MENU_NAVIGATE = 39,
-    SOUND_EFFECT_MENU_ACCEPT = 40
+    SOUND_EFFECT_MENU_ACCEPT = 40 /*!< Menu accept sample, scaled by the configured volume. */
 };
 
-/** @ghidraAddress USA: 0x8015b518 */
+/** Slots of the sounds that play or stop, moved from the pending slots each update.
+ * @ghidraAddress USA: 0x8015b518 */
 extern SoundEffectSlot g_adActiveSoundEffectSlots[SOUND_EFFECT_SLOT_COUNT];
 
-/** @ghidraAddress USA: 0x8015b818 */
+/** Slots of queued requests, moved to free active slots by UpdateSoundEffectSlots.
+ * @ghidraAddress USA: 0x8015b818 */
 extern SoundEffectSlot g_adPendingSoundEffectSlots[SOUND_EFFECT_SLOT_COUNT];
 
-/** @ghidraAddress USA: 0x800597e8 */
+/** Stop a request by its token.
+ * A playing active slot with the token is marked for a stop on the next update. Otherwise the
+ * first live pending slot with the token is freed without a callback.
+ * @param identifier Request token to find.
+ * @ghidraAddress USA: 0x800597e8 */
 void StopSoundEffectRequest(s32 identifier);
 
 /** Unit sound volume in signed 16.16 fixed point. */
@@ -166,7 +195,11 @@ void PlaySpatialSoundWithParameters(f32 x,
  */
 void RequestMusicStop(void);
 
-/** @ghidraAddress USA: 0x800596f4 */
+/** Detach the callback payload of a request by its token.
+ * The first live active slot with the token has both payload words cleared. Otherwise the first
+ * live pending slot with the token is freed.
+ * @param identifier Request token to find.
+ * @ghidraAddress USA: 0x800596f4 */
 void ClearSoundEffectUserData(s32 identifier);
 
 /** Replace payload words on the first active or pending request with a matching token.
@@ -212,10 +245,12 @@ s32 HandleCombatObjectSpatialSound(s32 event, SoundEffectSlot *slot, u32 userDat
  */
 void UpdateObjectProxSfx(s32 sample, f32 position[3], s32 *soundHandle);
 
-/** @ghidraAddress USA: 0x80095d24 */
+/** MUSIC_PLAYBACK_* phase of the music playback worker.
+ * @ghidraAddress USA: 0x80095d24 */
 extern s32 g_nMusicPlaybackControllerState;
 
-/** @ghidraAddress USA: 0x80095d2c */
+/** Sequence index that the worker starts next, or MUSIC_TRACK_NONE.
+ * @ghidraAddress USA: 0x80095d2c */
 extern s32 g_nRequestedMusicSequenceIndex;
 
 /** Queue a controlled sound effect in the first free pending slot.
@@ -243,34 +278,50 @@ extern s32 g_nNextSoundEffectRequestToken;
  */
 extern const u8 g_abSoundEffectDefaultPriorities[SOUND_EFFECT_SAMPLE_MAX_INDEX + 1];
 
-/** @ghidraAddress USA: 0x80095d28 */
+/** Master music volume in 16.16 fixed point, multiplied with the fade level.
+ * @ghidraAddress USA: 0x80095d28 */
 extern s32 g_nMusicVolumeScale;
 
-/** @ghidraAddress USA: 0x80095d3c */
+/** Non-zero when the worker must send the music volume to the sequence player.
+ * @ghidraAddress USA: 0x80095d3c */
 extern s32 g_nMusicVolumeRefreshRequested;
 
-/** @ghidraAddress USA: 0x80095d40 */
+/** Master volume in 16.16 fixed point of every sample except the menu samples.
+ * @ghidraAddress USA: 0x80095d40 */
 extern s32 g_nGeneralSoundEffectVolumeScale;
 
-/** @ghidraAddress USA: 0x80095d44 */
+/** Non-zero when the next slot update sends the volume of every playing slot.
+ * @ghidraAddress USA: 0x80095d44 */
 extern s32 g_nSoundEffectVolumeRefreshRequested;
 
-/** @ghidraAddress USA: 0x80095d48 */
+/** Non-zero when the next slot update stops every playing slot, cleared by the update.
+ * @ghidraAddress USA: 0x80095d48 */
 extern s32 g_nStopAllSoundEffects;
 
-/** @ghidraAddress USA: 0x80059884 */
+/** Stop every playing sound effect on the next slot update.
+ * @ghidraAddress USA: 0x80059884 */
 void RequestStopAllSoundEffects(void);
 
-/** @ghidraAddress USA: 0x800591fc */
+/** Set the master music volume and request a volume refresh.
+ * @param volume Master volume in 16.16 fixed point.
+ * @ghidraAddress USA: 0x800591fc */
 void SetMusicMasterVolume(s32 volume);
 
-/** @ghidraAddress USA: 0x80059868 */
+/** Set the master volume of the non-menu samples and request a volume refresh.
+ * @param volume Master volume in 16.16 fixed point.
+ * @ghidraAddress USA: 0x80059868 */
 void SetGeneralSoundEffectVolumeScale(s32 volume);
 
-/** @ghidraAddress USA: 0x80167bf4 */
+/** Sound effect volume of the live game save in 16.16 fixed point, at the address of its
+ * soundEffectVolume field. The menu samples use it as their master volume.
+ * @ghidraAddress USA: 0x80167bf4 */
 extern s32 g_nConfiguredSoundEffectVolume;
 
-/** @ghidraAddress USA: 0x80059898 */
+/** Advance the sound effect slots by one update.
+ * Finished sounds are released, pending requests move to free active slots, and callbacks update
+ * the controls of playing slots. Pitch moves towards its target by at most 0.1, and volume by at
+ * most 4096, per update. Changed controls are sent to the sound player.
+ * @ghidraAddress USA: 0x80059898 */
 void UpdateSoundEffectSlots(void);
 
 /**

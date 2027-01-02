@@ -1,6 +1,12 @@
 #ifndef XG1_N64_POSTRACESAVE_H
 #define XG1_N64_POSTRACESAVE_H
 
+/**
+ * @file
+ * Preparation of the saved game state after a race and the Controller Pak dialog and save
+ * requests.
+ */
+
 #include "n64/results/raceresults.h"
 #include "n64/results/resultsinit.h"
 #include "n64/save/gamesave.h"

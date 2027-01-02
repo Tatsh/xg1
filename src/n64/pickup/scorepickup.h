@@ -1,12 +1,19 @@
 #ifndef XG1_SCOREPICKUP_H
 #define XG1_SCOREPICKUP_H
 
+/**
+ * @file
+ * Static and dropped score pickups, their update and render callbacks, and the shared pickup
+ * artwork.
+ */
+
 #include "n64/frontend/wavingartwork.h"
 #include "n64/pickup/scorepickuprender.h"
 #include "n64/race/camera.h"
 #include "n64/runtime/graphicsmemory.h"
 #include "n64/scene/scene.h"
 
+/** Static score pickup placed by the track scene. */
 typedef struct StaticScoreCollectible StaticScoreCollectible;
 
 /** Incomplete static collectible view with a verified 84-byte scene-object extent.
@@ -44,6 +51,7 @@ enum {
  */
 typedef struct DroppedScoreCollectible DroppedScoreCollectible;
 
+/** Dropped score pickup in the combat-effect pool, with a 624-byte stride. */
 struct DroppedScoreCollectible {
     ScorePickupState pickup; /*!< Complete pickup state at the object base. */
     u8 unknown2C[540];       /*!< Unreconstructed subtype bytes at offsets 0x02c through 0x247. */

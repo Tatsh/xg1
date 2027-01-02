@@ -1,6 +1,11 @@
 #ifndef XG1_ROMDMA_H
 #define XG1_ROMDMA_H
 
+/**
+ * @file
+ * Blocking PI DMA reads from the cartridge into the work heap and caller storage.
+ */
+
 #include "n64/resource/romdmabuffered.h"
 #include "ultratypes.h"
 
@@ -20,7 +25,13 @@ enum {
     ROM_DMA_UNALIGNED_BLOCK_BYTES = 64 /*!< PI block size used by the staging DMA. */
 };
 
-/** @ghidraAddress USA: 0x8004d128 */
+/** Invalidate the destination in the data cache and DMA a ROM range into it, waiting for the
+ * transfer.
+ * @param romAddress ROM offset used as the PI DMA device address.
+ * @param destination Storage for size bytes, aligned for PI DMA.
+ * @param size Number of bytes to transfer.
+ * @return Result of osRecvMesg on the completion queue.
+ * @ghidraAddress USA: 0x8004d128 */
 s32 ReadRomDmaBlocking(u32 romAddress, void *destination, u32 size);
 
 /** Shared 64-byte staging buffer for ROM requests that begin off a PI block boundary.
@@ -43,7 +54,12 @@ extern u8 g_abRomDmaAlignmentBuffer[ROM_DMA_UNALIGNED_BLOCK_BYTES];
  */
 void ReadUnalignedRomDmaBlocking(u32 romAddress, void *destination, s32 size);
 
-/** @ghidraAddress USA: 0x8004d714 */
+/** Decode an LZHUF resource whose first word is its decoded size into caller storage.
+ * The first 16 bytes are read into the destination to obtain the size, then the stream after the
+ * size word is decoded over them.
+ * @param romAddress ROM offset of the decoded size word.
+ * @param destination Storage for the decoded bytes, at least 16 bytes.
+ * @ghidraAddress USA: 0x8004d714 */
 void LoadLzhufResourceToBuffer(u32 romAddress, u32 *destination);
 
 #endif

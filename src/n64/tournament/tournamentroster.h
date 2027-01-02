@@ -1,6 +1,12 @@
 #ifndef XG1_N64_TOURNAMENTROSTER_H
 #define XG1_N64_TOURNAMENTROSTER_H
 
+/**
+ * @file
+ * Tournament roster screen state, entrant profiles, and the routines that initialise, update, and
+ * render the screen.
+ */
+
 #include "n64/save/saveprofile.h"
 #include "n64/tournament/rosterentry.h"
 #include "n64/tournament/tournamentbracket.h"

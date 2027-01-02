@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SPATIALFIELD_H
 #define XG1_N64_SPATIALFIELD_H
 
+/**
+ * @file
+ * Cyclic vector fields sampled by position along the track.
+ */
+
 #include "common/libultra/include/ultratypes.h"
 
 /** First cyclic field record; index zero is outside the wrapped traversal range. */

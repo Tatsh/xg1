@@ -1,6 +1,11 @@
 #ifndef XG1_N64_RACERAI_H
 #define XG1_N64_RACERAI_H
 
+/**
+ * @file
+ * AI input generation and path choice of computer-controlled racers.
+ */
+
 #include "n64/resource/levelresources.h"
 #include "n64/track/savedpathframe.h"
 #include "n64/track/trackpath.h"

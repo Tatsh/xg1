@@ -1,6 +1,12 @@
 #ifndef XG1_N64_BRACKETBACKGROUND_H
 #define XG1_N64_BRACKETBACKGROUND_H
 
+/**
+ * @file
+ * Rendering of the tournament bracket background model, with its camera, motion, and lighting
+ * constants.
+ */
+
 #include "n64/runtime/graphicsmemory.h"
 
 /** Shared 160-unit literal for near clipping, eye/target X, and model translation X.

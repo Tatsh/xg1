@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TRIANGLEPARTICLES_H
 #define XG1_N64_TRIANGLEPARTICLES_H
 
+/**
+ * @file
+ * Layout, ring data, update, and rendering of racer triangle particle emitters.
+ */
+
 #include "n64/race/racerphysics.h"
 #include "n64/runtime/graphicsmemory.h"
 
@@ -67,10 +72,10 @@ extern const f32 g_flRacerTriangleParticleInitialVerticalAcceleration;
  */
 void UpdateRacerTriangleParticles(RacerTriangleParticleEmitter *emitter, SceneObject *previous);
 
-/** Allocate a racer triangle-particle emitter and initialize its shared trigonometric ring.
- * @param racer Racer whose position initializes the emitter and whose later state it follows.
+/** Allocate a racer triangle-particle emitter and initialise its shared trigonometric ring.
+ * @param racer Racer whose position initialises the emitter and whose later state it follows.
  * @return New emitter, or null when allocation fails.
- * @pre Scene allocation and sine/cosine services are initialized.
+ * @pre Scene allocation and sine/cosine services are initialised.
  * @ghidraAddress USA: 0x80100fa8
  */
 RacerTriangleParticleEmitter *CreateRacerTriangleParticlePool(RacerPhysicsStateCandidate *racer);

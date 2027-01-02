@@ -1,6 +1,12 @@
 #ifndef XG1_RACEVIEWPORT_H
 #define XG1_RACEVIEWPORT_H
 
+/**
+ * @file
+ * Split-screen arrangements, the screen rectangles of the race viewports, and the rendering of
+ * one race viewport.
+ */
+
 #include "ultratypes.h"
 
 /** Screen arrangements selected by the race configuration. */

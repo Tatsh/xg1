@@ -1,6 +1,11 @@
 #ifndef XG1_N64_FONTLOOKUP_H
 #define XG1_N64_FONTLOOKUP_H
 
+/**
+ * @file
+ * Glyph lookup in the loaded font database and its character fallback table.
+ */
+
 #include "n64/text/font.h"
 
 /** Lookup cost and verified fallback-table dimensions. */

@@ -1,5 +1,12 @@
 #ifndef XG1_N64_WEAPONPROJECTILE_H
 #define XG1_N64_WEAPONPROJECTILE_H
+
+/**
+ * @file
+ * Layout, guidance constants, vector helper macros, and the update callback of racer weapon
+ * projectiles.
+ */
+
 #include "common/random.h"
 #include "gu.h"
 #include "math.h"

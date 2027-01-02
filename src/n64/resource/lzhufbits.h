@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LZHUF_BITS_H
 #define XG1_N64_LZHUF_BITS_H
 
+/**
+ * @file
+ * Refill of the input bit reservoir of the LZHUF decoder.
+ */
+
 #include "n64/resource/lzhufdecode.h"
 
 /**

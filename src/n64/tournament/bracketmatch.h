@@ -1,6 +1,11 @@
 #ifndef XG1_N64_BRACKETMATCH_H
 #define XG1_N64_BRACKETMATCH_H
 
+/**
+ * @file
+ * Drawing of one tournament bracket match box, with its layout, colour, and pulse constants.
+ */
+
 #include "common/libultra/include/math.h"
 #include "n64/frontend/menuquad.h"
 #include "n64/results/postraceresults.h"

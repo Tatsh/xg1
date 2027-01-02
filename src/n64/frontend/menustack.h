@@ -1,6 +1,11 @@
 #ifndef XG1_N64_MENUSTACK_H
 #define XG1_N64_MENUSTACK_H
 
+/**
+ * @file
+ * Menu screen layer flags, screen callback types, and the update of the menu screen stack.
+ */
+
 #include "n64/frontend/menu.h"
 
 /** Layer flags established by insertion, lifecycle, rendering, and focus consumers. */
@@ -46,7 +51,7 @@ typedef struct {
  * executing index is published afterwards. Focus changes affect layer bits in the last pass.
  * @return One when the final stack count is nonzero; zero when no layer remains.
  * @pre The live count selects allocated layer storage and valid descriptor prefixes.
- * Invoked callbacks are nonnull and leave counts and resumed indices valid. Counter
+ * Invoked callbacks are nonnull and retain valid counts and resumed indices valid. Counter
  * and index arithmetic fit s32. Calls and callbacks are serialised on the menu worker.
  * @ghidraAddress USA: 0x8005ec5c
  */

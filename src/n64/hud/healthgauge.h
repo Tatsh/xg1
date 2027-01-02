@@ -1,6 +1,12 @@
 #ifndef XG1_N64_HEALTHGAUGE_H
 #define XG1_N64_HEALTHGAUGE_H
 
+/**
+ * @file
+ * The health gauge of the graphical race HUDs, its impact overlay, and its per-viewport palette
+ * banks.
+ */
+
 #include "n64/hud/hud.h"
 #include "n64/hud/racehud.h"
 #include "n64/hud/raceprogressstrip.h"

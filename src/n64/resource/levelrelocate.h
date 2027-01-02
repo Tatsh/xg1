@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LEVELRELOCATE_H
 #define XG1_N64_LEVELRELOCATE_H
 
+/**
+ * @file
+ * Relocation of the pointers in a loaded level data root against its asset base.
+ */
+
 #include "n64/track/sweptcollision.h"
 
 /** Sixteen-byte path-attribute weight record selected by a node's attribute index.

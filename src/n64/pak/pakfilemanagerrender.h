@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PAKFILEMANAGERRENDER_H
 #define XG1_N64_PAKFILEMANAGERRENDER_H
 
+/**
+ * @file
+ * Renderer of the Controller Pak file-manager screen and its text colours and formats.
+ */
+
 #include "n64/pak/pakfilebackdrop.h"
 #include "n64/pak/pakfilemanager.h"
 #include "n64/pak/paklist.h"

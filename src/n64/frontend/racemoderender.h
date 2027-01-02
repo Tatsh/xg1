@@ -1,6 +1,11 @@
 #ifndef XG1_N64_RACEMODERENDER_H
 #define XG1_N64_RACEMODERENDER_H
 
+/**
+ * @file
+ * Renderer of the race-mode selection screen.
+ */
+
 #include "ultratypes.h"
 
 /** Double-precision scale from signed 16.16 title coordinates to pixels.

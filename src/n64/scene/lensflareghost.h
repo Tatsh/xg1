@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LENSFLAREGHOST_H
 #define XG1_N64_LENSFLAREGHOST_H
 
+/**
+ * @file
+ * Constants and the screen-space renderer of lens flare ghost sprites.
+ */
+
 #include "ultratypes.h"
 
 /** Ghost culling, texture precision, and opacity limits. */
@@ -18,11 +23,22 @@ enum {
 /** Mask for an RDP texture-coordinate field. */
 #define LENS_GHOST_TEXTURE_COORD_MASK ((1U << LENS_GHOST_TEXTURE_COORD_BITS) - 1)
 
-/** Absolute value evaluated once by the target compiler. */
+/**
+ * Absolute value evaluated once by the target compiler.
+ * @param value Single-precision operand.
+ */
 #define LENS_GHOST_ABS(value) __builtin_fabsf(value)
-/** Smaller value using the original <= comparison; arguments may be evaluated twice. */
+/**
+ * Smaller value using the original <= comparison; arguments may be evaluated twice.
+ * @param a First operand, returned on equality.
+ * @param b Second operand.
+ */
 #define LENS_GHOST_MIN(a, b) ((a) <= (b) ? (a) : (b))
-/** Larger value using the original >= comparison; arguments may be evaluated twice. */
+/**
+ * Larger value using the original >= comparison; arguments may be evaluated twice.
+ * @param a First operand, returned on equality.
+ * @param b Second operand.
+ */
 #define LENS_GHOST_MAX(a, b) ((a) >= (b) ? (a) : (b))
 /** Contribution of the smaller absolute axis to approximate radial distance. */
 #define LENS_GHOST_SECOND_AXIS_WEIGHT 0.5f
@@ -34,7 +50,11 @@ enum {
 #define LENS_GHOST_OPACITY_SCALE (1.0f / 256.0f)
 /** Screen-coordinate conversion to quarter pixels. */
 #define LENS_GHOST_SCREEN_SCALE 4.0f
-/** Approximate distance from two magnitudes, with full weight on the larger axis. */
+/**
+ * Approximate distance from two magnitudes, with full weight on the larger axis.
+ * @param x Non-negative horizontal magnitude.
+ * @param y Non-negative vertical magnitude.
+ */
 #define LENS_GHOST_RADIAL_DISTANCE(x, y)                                                           \
     ((x) > (y) ? (x) + (y) * LENS_GHOST_SECOND_AXIS_WEIGHT :                                       \
                  (y) + (x) * LENS_GHOST_SECOND_AXIS_WEIGHT)

@@ -1,6 +1,12 @@
 #ifndef XG1_N64_RESULTNOTIFICATION_H
 #define XG1_N64_RESULTNOTIFICATION_H
 
+/**
+ * @file
+ * Rendering of the unlock notification presentation, with its layout constants, fade
+ * helpers, and strings.
+ */
+
 #include "common/sceneanimation.h"
 #include "n64/resource/resource.h"
 #include "n64/results/presentation.h"

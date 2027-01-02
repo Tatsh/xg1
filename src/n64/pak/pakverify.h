@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PAKVERIFY_H
 #define XG1_N64_PAKVERIFY_H
 
+/**
+ * @file
+ * Read and write verification of a Controller Pak through a temporary or existing save file.
+ */
+
 #include "ultratypes.h"
 
 /** Pak verification transfer and temporary-file dimensions. */

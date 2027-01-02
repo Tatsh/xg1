@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TRACKPICKUPLOAD_H
 #define XG1_N64_TRACKPICKUPLOAD_H
 
+/**
+ * @file
+ * Scene records and the reusable pool of track pickups loaded from the level stream.
+ */
+
 #include "n64/frontend/gameoptions.h"
 #include "n64/pickup/trackpickupupdate.h"
 #include "n64/race/raceconfiguration.h"

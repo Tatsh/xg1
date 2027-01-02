@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TRACKRECORDPREVIEW_H
 #define XG1_N64_TRACKRECORDPREVIEW_H
 
+/**
+ * @file
+ * Preview of the three best records of the highlighted track on the track selection screen.
+ */
+
 #include "n64/race/racerphysics.h"
 #include "n64/runtime/graphicsmemory.h"
 
@@ -44,7 +49,12 @@ enum {
 #define TRACK_PREVIEW_FRACTION_SCALE (1.0 / 256.0)
 /** Convert the cubic fraction to horizontal pixel displacement. */
 #define TRACK_PREVIEW_CUBIC_SCALE (1.0 / 65536.0)
-/** Smaller value using the original <= comparison; arguments may be evaluated twice. */
+/**
+ * Smaller value using the original <= comparison; arguments may be evaluated twice.
+ *
+ * @param a The first value.
+ * @param b The second value.
+ */
 #define TRACK_PREVIEW_MIN(a, b) ((a) <= (b) ? (a) : (b))
 
 /** Title format selecting shadows, pixel height, colour, and opacity.

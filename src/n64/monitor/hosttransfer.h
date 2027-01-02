@@ -1,6 +1,11 @@
 #ifndef XG1_N64_HOSTTRANSFER_H
 #define XG1_N64_HOSTTRANSFER_H
 
+/**
+ * @file
+ * Host file requests and byte-stream transfers through the cartridge monitor mailbox.
+ */
+
 #include "ultratypes.h"
 
 /** Submit a host file request through the cartridge monitor mailbox and wait for completion.

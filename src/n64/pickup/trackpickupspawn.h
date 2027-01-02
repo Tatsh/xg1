@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TRACKPICKUPSPAWN_H
 #define XG1_N64_TRACKPICKUPSPAWN_H
 
+/**
+ * @file
+ * Spawning of reusable track pickups on a path segment.
+ */
+
 #include "n64/pickup/trackpickupload.h"
 
 /** Negative threshold used by the original asymmetric lateral clamp, in world units.

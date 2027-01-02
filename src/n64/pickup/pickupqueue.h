@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PICKUPQUEUE_H
 #define XG1_N64_PICKUPQUEUE_H
 
+/**
+ * @file
+ * Drawing of the queued boost charges of a racer in the race HUD.
+ */
+
 #include "n64/hud/racehud.h"
 #include "n64/hud/raceprogressstrip.h"
 #include "n64/hud/speedometer.h"

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_CONTINUOUSSOUND_H
 #define XG1_N64_CONTINUOUSSOUND_H
 
+/**
+ * @file
+ * Racer audio snapshots and the request state of the engine and wind sounds of each racer.
+ */
+
 #include "n64/audio/sound.h"
 #include "n64/audio/spatialsound.h"
 

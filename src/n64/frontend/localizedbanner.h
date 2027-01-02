@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LOCALIZEDBANNER_H
 #define XG1_N64_LOCALIZEDBANNER_H
 
+/**
+ * @file
+ * Colour and text state of the animated localised text banner, and the banner renderer.
+ */
+
 #include "common/libultra/include/ultratypes.h"
 
 /** Localised menu text identifier selected when the banner starts.

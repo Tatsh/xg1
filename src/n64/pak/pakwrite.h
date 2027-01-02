@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PAKWRITE_H
 #define XG1_N64_PAKWRITE_H
 
+/**
+ * @file
+ * Save-file framing, shared Controller Pak I/O state, port initialisation, and error dialogs.
+ */
+
 #include "n64/libultra/include/pfsallocatefile.h"
 #include "n64/libultra/include/pfsfilestate.h"
 #include "n64/libultra/include/pfsreadwritefile.h"
@@ -65,7 +70,7 @@ extern u8 g_adPakSaveGameName[16];
  * result and identify again after a repair request. Nested frontend mutations remain visible.
  * @param inputs Frontend input records supplied by the dispatcher; unused by this helper.
  * @param port Valid zero-based controller port.
- * @param recoveryMode PAK_RECOVERY_REQUIRE_STORAGE for save operations, with their caller-owned
+ * @param recoveryMode PAK_RECOVERY_REQUIRE_STORAGE for save operations, with their caller-provided
  * failure warning and a retry/cancel dialog when a Rumble Pak is identified.
  * Other values suppress that Rumble Pak prompt and enable the helper's failure warning.
  * @pre Port state, SI queue, nested request capacity, and frontend services are initialised.

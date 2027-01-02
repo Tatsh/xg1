@@ -1,6 +1,12 @@
 #ifndef XG1_N64_AUDIOINIT_H
 #define XG1_N64_AUDIOINIT_H
 
+/**
+ * @file
+ * Audio resource sizes, the queues, heaps, and player configurations of the game audio, and its
+ * initialisation.
+ */
+
 #include "n64/audio/soundeffectupdate.h"
 #include "n64/libultra/include/audioinit.h"
 #include "n64/libultra/include/io.h"

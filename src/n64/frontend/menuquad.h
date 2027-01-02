@@ -1,6 +1,11 @@
 #ifndef XG1_MENUQUAD_H
 #define XG1_MENUQUAD_H
 
+/**
+ * @file
+ * Batching of textured menu quads into RSP vertex loads and triangle commands.
+ */
+
 #include "gbi.h"
 
 /** Menu quad geometry limits, record capacity, and supported texture depths. */

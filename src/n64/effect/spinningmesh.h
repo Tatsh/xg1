@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SPINNINGMESH_H
 #define XG1_N64_SPINNINGMESH_H
 
+/**
+ * @file
+ * Rendering of scene animation slots that draw the shared spinning mesh.
+ */
+
 #include "n64/scene/animationtransform.h"
 
 /** Render a spinning mesh after applying the slot's model transform.

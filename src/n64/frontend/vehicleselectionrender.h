@@ -1,6 +1,11 @@
 #ifndef XG1_N64_VEHICLESELECTIONRENDER_H
 #define XG1_N64_VEHICLESELECTIONRENDER_H
 
+/**
+ * @file
+ * Renderer of the vehicle-selection screen.
+ */
+
 /** Render the vehicle-selection background, active panels, and timed instructional hints.
  * Update the procedural texture and draw the opaque black-bordered background. With no local
  * players, draw its overlay at half opacity. A positive unused-panel opacity draws another

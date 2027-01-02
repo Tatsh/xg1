@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PAKDIALOGFRAME_H
 #define XG1_N64_PAKDIALOGFRAME_H
 
+/**
+ * @file
+ * Drawing of the shaded background and borders of the Controller Pak dialog.
+ */
+
 #include "ultratypes.h"
 
 /** Draw the Controller Pak dialog's shaded background and two rectangular borders.

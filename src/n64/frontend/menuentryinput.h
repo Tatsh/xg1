@@ -1,6 +1,11 @@
 #ifndef XG1_N64_MENUENTRYINPUT_H
 #define XG1_N64_MENUENTRYINPUT_H
 
+/**
+ * @file
+ * Dispatch of pending controller and synthetic stick bits to a menu widget.
+ */
+
 #include "n64/frontend/menuentry.h"
 
 /** Widget input responses interpreted by DispatchMenuEntryButtonBits. */
@@ -26,7 +31,7 @@ enum {
  * @param buttons Writable pending input word selected for dispatch.
  * @param siblingButtons Writable second input word from the same controller.
  * @param otherButtons Writable third input word from the same controller.
- * @param event Widget event; callers use eight for pressed, nine for repeated, and ten for held.
+ * @param event Widget event; callers use eight for pressed, nine for repeated, and ten for down.
  * @return MENU_INPUT_STOP after either stopping response; MENU_INPUT_CONTINUE after any
  * continuing response; otherwise MENU_INPUT_UNHANDLED. Other callback results are ignored.
  * @pre All pointers remain valid during callbacks. For audible responses, widget width

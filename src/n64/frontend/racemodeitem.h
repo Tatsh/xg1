@@ -1,6 +1,11 @@
 #ifndef XG1_N64_RACEMODEITEM_H
 #define XG1_N64_RACEMODEITEM_H
 
+/**
+ * @file
+ * Race-mode menu item, its diagonal layout table, and its animation and artwork parameters.
+ */
+
 #include "n64/frontend/artworkpanel.h"
 #include "n64/frontend/menupanel.h"
 #include "n64/frontend/modeselection.h"

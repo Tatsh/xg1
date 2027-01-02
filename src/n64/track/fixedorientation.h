@@ -1,6 +1,11 @@
 #ifndef XG1_N64_FIXEDORIENTATION_H
 #define XG1_N64_FIXEDORIENTATION_H
 
+/**
+ * @file
+ * Fixed-point orientation matrices built from a direction and an up vector.
+ */
+
 #include "n64/graphics/matrix.h"
 
 /** Positive Z substituted for an exactly zero negated direction.

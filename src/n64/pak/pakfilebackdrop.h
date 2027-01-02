@@ -1,6 +1,11 @@
 #ifndef XG1_N64_PAKFILEBACKDROP_H
 #define XG1_N64_PAKFILEBACKDROP_H
 
+/**
+ * @file
+ * Drawing of the gradient backdrop of the Controller Pak file-manager screen.
+ */
+
 #include "ultratypes.h"
 
 /**

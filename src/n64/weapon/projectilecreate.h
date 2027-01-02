@@ -1,6 +1,12 @@
 #ifndef XG1_N64_PROJECTILECREATE_H
 #define XG1_N64_PROJECTILECREATE_H
 
+/**
+ * @file
+ * Trail and model display lists, initial constants, and the constructor of racer weapon
+ * projectiles.
+ */
+
 #include "n64/weapon/weaponprojectile.h"
 
 /** Projectile allocation, initial rotation, and lifetime controls. */

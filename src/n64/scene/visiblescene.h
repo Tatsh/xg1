@@ -1,6 +1,11 @@
 #ifndef XG1_N64_VISIBLESCENE_H
 #define XG1_N64_VISIBLESCENE_H
 
+/**
+ * @file
+ * Visibility flags and the renderer that culls scene objects and emits deferred display lists.
+ */
+
 #include "n64/effect/areaexplosion.h"
 #include "n64/effect/combateffect.h"
 #include "n64/graphics/raceviewportcamera.h"

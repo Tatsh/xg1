@@ -1,6 +1,11 @@
 #ifndef XG1_SPINNINGEFFECT_H
 #define XG1_SPINNINGEFFECT_H
 
+/**
+ * @file
+ * Layout and per-frame advance of oriented spinning track effects.
+ */
+
 #include "n64/runtime/graphicsmemory.h"
 #include "n64/scene/scene.h"
 

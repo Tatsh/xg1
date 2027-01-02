@@ -2,6 +2,11 @@
 #define XG1_N64_TRACKSELECTIONINIT_H
 
 /**
+ * @file
+ * Initialisation of the track-selection screen.
+ */
+
+/**
  * Load track-menu artwork and scene playback, reset previews, and initialise menu entries.
  * Labelled multiplayer uses alternate item artwork and scene resources; the initial mode selects
  * both resources even when loading changes configuration. Panel, control, and extra-track artwork

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TRACKCATEGORY_H
 #define XG1_N64_TRACKCATEGORY_H
 
+/**
+ * @file
+ * Track-category menu item and the identifier of the expanded category.
+ */
+
 #include "n64/frontend/artworkpanel.h"
 #include "n64/frontend/menupanel.h"
 #include "n64/race/raceconfiguration.h"

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_LITPARTICLERENDER_H
 #define XG1_N64_LITPARTICLERENDER_H
 
+/**
+ * @file
+ * Rotation and size constants and the renderer of lit track particles.
+ */
+
 #include "n64/effect/litparticleupdate.h"
 
 /** RSP light count and light slots used by the emitter material. */
@@ -42,7 +47,7 @@ enum {
  * Set wasVisible to one after drawing, or zero after either culling test. Inactive slots
  * retain their visibility value. Finish with a pipe synchronisation even when none draw.
  * @param camera Readable camera vectors and signed far-clipping distance.
- * @param object Writable emitter; particle visibility values are updated.
+ * @param sceneObject Writable emitter; particle visibility values are updated.
  * @param bank Matrix bank index, zero or one.
  * @pre Camera arithmetic, dot products, squared distances, and transform inputs are finite.
  * The scene matrix buffer has one free pair slot per visible particle. Graphics storage

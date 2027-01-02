@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCROLLINGDECORATION_H
 #define XG1_N64_SCROLLINGDECORATION_H
 
+/**
+ * @file
+ * Static display lists and the renderer of the two-layer scrolling track decoration.
+ */
+
 #include "n64/scene/texturescroll.h"
 
 /** Original display-list extents and primitive opacity. */

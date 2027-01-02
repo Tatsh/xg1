@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SWAYPROPCREATE_H
 #define XG1_N64_SWAYPROPCREATE_H
 
+/**
+ * @file
+ * Construction of swaying and rotating track props from scene-stream placements.
+ */
+
 #include "n64/race/raceinit.h"
 
 /** Placement stride, signed player-count cutoffs, and initial RSP lighting colours. */

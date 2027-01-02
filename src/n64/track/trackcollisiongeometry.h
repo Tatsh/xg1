@@ -1,6 +1,11 @@
 #ifndef XG1_N64_TRACKCOLLISIONGEOMETRY_H
 #define XG1_N64_TRACKCOLLISIONGEOMETRY_H
 
+/**
+ * @file
+ * Track collision nodes, triangles, and traversal context.
+ */
+
 #include "n64/race/racerphysics.h"
 #include "n64/resource/levelgeometry.h"
 

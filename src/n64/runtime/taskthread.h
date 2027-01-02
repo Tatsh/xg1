@@ -1,6 +1,12 @@
 #ifndef XG1_TASKTHREAD_H
 #define XG1_TASKTHREAD_H
 
+/**
+ * @file
+ * The race simulation and menu worker threads: their queues, stacks, start routines, and
+ * entry points.
+ */
+
 #include "os.h"
 
 /** Worker queue capacity and scheduler thread identifiers and priorities. */

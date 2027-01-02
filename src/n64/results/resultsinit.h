@@ -1,6 +1,12 @@
 #ifndef XG1_N64_RESULTSINIT_H
 #define XG1_N64_RESULTSINIT_H
 
+/**
+ * @file
+ * Initialisation of the post-race results screen: ranking, championship points, progression
+ * and unlock rewards, save requests, and the shared pause and tournament state it reads.
+ */
+
 #include "common/memory.h"
 #include "n64/frontend/cheatlabel.h"
 #include "n64/frontend/menu.h"
@@ -14,23 +20,37 @@
 #include "n64/save/laprecords.h"
 #include "n64/tournament/tournamentbracket.h"
 
+/** Resource identifiers loaded by the results screen. */
 enum {
-    POST_RACE_RESULTS_RESOURCE = 26,
-    POST_RACE_SPRITES_RESOURCE = 29,
-    POST_RACE_SCENE_RESOURCE = 19
+    POST_RACE_RESULTS_RESOURCE = 26, /*!< Results resource loaded with a movable handle. */
+    POST_RACE_SPRITES_RESOURCE = 29, /*!< Sprite resource of the results rows. */
+    POST_RACE_SCENE_RESOURCE = 19    /*!< Background scene animation of the results screen. */
 };
 
+/** One stage record of a progression table, terminated by a negative track index. */
 typedef struct {
-    s32 trackIndex;
-    s32 targetPoints;
-    f32 accelerationScale;
+    s32 trackIndex;        /*!< Track of the stage, or negative after the final stage. */
+    s32 targetPoints;      /*!< Championship points a human entrant needs to continue. */
+    f32 accelerationScale; /*!< Acceleration scale copied into the live save for the stage. */
 } RaceProgressionStageCandidate;
 
-/** @ghidraAddress USA: 0x801687c0 */
+/**
+ * Entrant profile of each racer, indexed by racer.
+ *
+ * @ghidraAddress USA: 0x801687c0
+ */
 extern ResultsDriverProfilePrefixCandidate *g_adActiveRaceEntrantProfiles[];
-/** @ghidraAddress USA: 0x801687e0 */
+/**
+ * Racer index of each starting-grid slot, read when the track places its racers.
+ *
+ * @ghidraAddress USA: 0x801687e0
+ */
 extern s32 g_anLiveRaceGridSlotMap[];
-/** @ghidraAddress USA: 0x80167c2c */
+/**
+ * Index of the current stage in the progression table of the selected race mode.
+ *
+ * @ghidraAddress USA: 0x80167c2c
+ */
 extern s32 g_nRaceProgressionStageIndex;
 /**
  * Live second-series, third-series, and secret-racer unlocks, followed by the secret-racer level.
@@ -39,43 +59,127 @@ extern s32 g_nRaceProgressionStageIndex;
  * @ghidraAddress USA: 0x80167c08
  */
 extern RaceProgressionUnlockCandidate g_adRaceProgressionUnlocks;
-/** @ghidraAddress USA: 0x801682d4 */
+/**
+ * Index of the current tournament match, reset to -1 when the roster opens.
+ *
+ * @ghidraAddress USA: 0x801682d4
+ */
 extern s32 g_nTournamentStageIndex;
-/** @ghidraAddress USA: 0x801682d8 */
+/**
+ * Race type chosen on the tournament roster. Types three and above rate the loser by the
+ * winner's remaining health; lower types rate it by the finishing gap.
+ *
+ * @ghidraAddress USA: 0x801682d8
+ */
 extern s32 g_nTournamentRaceType;
-/** @ghidraAddress USA: 0x801682dc */
+/**
+ * Tournament flag whose zero value requests a save after a tournament race. The results screen
+ * only reads it; its writer is unrecovered.
+ *
+ * @ghidraAddress USA: 0x801682dc
+ */
 extern s32 g_nTournamentResumeFlag;
-/** @ghidraAddress USA: 0x8016a630 */
+/**
+ * Racer index of the player who opened the pause menu.
+ *
+ * @ghidraAddress USA: 0x8016a630
+ */
 extern s32 g_nPauseOwnerRacerIndex;
-/** @ghidraAddress USA: 0x8016a634 */
+/**
+ * Nonzero when a player quit the race from the pause menu without a restart, or pressed A or
+ * Start to end an attract race. A tournament result then forfeits the match of the player who
+ * paused.
+ *
+ * @ghidraAddress USA: 0x8016a634
+ */
 extern s32 g_nPauseFrontendTransitionRequested;
-/** @ghidraAddress USA: 0x8010b898 */
+/**
+ * Menu screen descriptor of the text-entry screen, opened for name entry.
+ *
+ * @ghidraAddress USA: 0x8010b898
+ */
 extern u32 g_adTextEntryScreenDescriptor[5];
-/** @ghidraAddress USA: 0x8017aabc */
+/**
+ * Vehicle index shown by the outcome presentation, or -1 when no portrait is shown.
+ *
+ * @ghidraAddress USA: 0x8017aabc
+ */
 extern s32 g_nPostRaceProgressionPortrait;
-/** @ghidraAddress USA: 0x8017aac4 */
+/**
+ * Localised text identifier of the unlock notice, or zero for none.
+ *
+ * @ghidraAddress USA: 0x8017aac4
+ */
 extern s32 g_nPostRaceUnlockTextId;
-/** @ghidraAddress USA: 0x8017aac8 */
+/**
+ * Kind of unlock earned by the race, zero for none. One through three select the secret-racer
+ * presentation models and four a cheat code or series unlock.
+ *
+ * @ghidraAddress USA: 0x8017aac8
+ */
 extern s32 g_nPostRaceUnlockKind;
-/** @ghidraAddress USA: 0x8017aacc */
+/**
+ * Cheat-code or series index shown by a kind-four unlock notice.
+ *
+ * @ghidraAddress USA: 0x8017aacc
+ */
 extern s32 g_nPostRaceUnlockItem;
-/** @ghidraAddress USA: 0x8017ab30 */
+/**
+ * One after results initialisation, cleared for the progression, tournament, and mode-five
+ * results. While nonzero, the exit choice does not open the exit confirmation and B exits.
+ *
+ * @ghidraAddress USA: 0x8017ab30
+ */
 extern s32 g_nPostRaceResultsAnimationPhase;
-/** @ghidraAddress USA: 0x8017ab34 */
+/**
+ * Menu choice waiting for the save sequence to finish, or -1 for none.
+ *
+ * @ghidraAddress USA: 0x8017ab34
+ */
 extern s32 g_nPostRacePendingMenuChoice;
-/** @ghidraAddress USA: 0x8017ab54 */
+/**
+ * Nonzero when the save sequence should write the game after this race.
+ *
+ * @ghidraAddress USA: 0x8017ab54
+ */
 extern s32 g_nPostRacePendingSaveRequest;
-/** @ghidraAddress USA: 0x8017ab38 */
+/**
+ * State of the exit confirmation: zero closed, one open, and two accepted.
+ *
+ * @ghidraAddress USA: 0x8017ab38
+ */
 extern s32 g_nPostRaceExitConfirmationActive;
-/** @ghidraAddress USA: 0x8017ab60 */
+/**
+ * Nonzero for each controller port that had a ready Rumble Pak when the results opened.
+ *
+ * @ghidraAddress USA: 0x8017ab60
+ */
 extern s32 g_anPostRaceRumblePakPresent[4];
-/** @ghidraAddress USA: 0x8016aa00 */
+/**
+ * Displayed pause or confirmation selection, moving towards g_nPauseMenuSelection by at most
+ * 48 units per frame on the results screen.
+ *
+ * @ghidraAddress USA: 0x8016aa00
+ */
 extern s32 g_nPauseMenuSelectionSmoothed;
-/** @ghidraAddress USA: 0x801771b4 */
+/**
+ * Selected pause menu entry in multiples of the selection step. The results confirmation uses
+ * zero for yes and 255 for no.
+ *
+ * @ghidraAddress USA: 0x801771b4
+ */
 extern s32 g_nPauseMenuSelection;
-/** @ghidraAddress USA: 0x8016a570 */
+/**
+ * Displayed pause confirmation selection. Values below 255 show the pause menu rows.
+ *
+ * @ghidraAddress USA: 0x8016a570
+ */
 extern s32 g_nPauseConfirmationSelectionSmoothed;
-/** @ghidraAddress USA: 0x80175640 */
+/**
+ * Selected entry of the pause confirmation, zero when the pause menu opens.
+ *
+ * @ghidraAddress USA: 0x80175640
+ */
 extern s32 g_nPauseConfirmationSelection;
 
 /** Insert a new single-racer high score and open its name-entry prompt.

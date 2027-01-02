@@ -1,6 +1,11 @@
 #ifndef XG1_N64_NAMECHEATARTWORK_H
 #define XG1_N64_NAMECHEATARTWORK_H
 
+/**
+ * @file
+ * Name-cheat table, the racer billboard texture and palette, and the artwork loader.
+ */
+
 #include "n64/libultra/include/gbi.h"
 #include "ultratypes.h"
 
@@ -44,7 +49,7 @@ extern u16 g_awNameCheatBillboardPalette[NAME_CHEAT_BILLBOARD_PALETTE_COLORS];
 
 /**
  * Select name-cheat artwork, copy its frame and shared palette, and release its resource.
- * Search local entrants before names; the first case-insensitive match wins and bypasses the
+ * Search local entrants before names; the first case-insensitive match is used and bypasses the
  * default-frame flag. Without a match, the current default-frame flag selects frame zero.
  * With no selection, the texture and palette are preserved. Both transfers support overlap,
  * execute in frame-then-palette order, and tolerate unaligned byte source addresses.

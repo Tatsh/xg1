@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCOREPICKUPRENDER_H
 #define XG1_N64_SCOREPICKUPRENDER_H
 
+/**
+ * @file
+ * Rendering of the oriented artwork of score pickups.
+ */
+
 #include "n64/pickup/scorepickupstate.h"
 
 /** Score artwork dimensions, primitive colour, and setup packet count. */

@@ -1,6 +1,11 @@
 #ifndef XG1_N64_SCENEEMITTERUPDATE_H
 #define XG1_N64_SCENEEMITTERUPDATE_H
 
+/**
+ * @file
+ * Shared particle drift and the per-frame update of eight-particle scene emitters.
+ */
+
 #include "n64/scene/sceneemitter.h"
 
 /**
