@@ -1,5 +1,10 @@
 #pragma once
 
+/**
+ * @file
+ * Whole-file reading and writing.
+ */
+
 #include <cstdint>
 #include <expected>
 #include <filesystem>

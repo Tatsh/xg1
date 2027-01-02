@@ -1,6 +1,16 @@
 #pragma once
 
+/**
+ * @file
+ * Errors that the host tools return.
+ */
+
 #include <string>
+
+/**
+ * @namespace Tools
+ * Host tools of the build.
+ */
 
 /** Code that the host tools share. */
 namespace Tools::Common {

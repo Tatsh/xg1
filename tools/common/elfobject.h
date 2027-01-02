@@ -1,5 +1,10 @@
 #pragma once
 
+/**
+ * @file
+ * Reading and in-place editing of 32-bit big-endian MIPS ELF objects.
+ */
+
 #include <cstdint>
 #include <expected>
 #include <optional>
@@ -69,17 +74,29 @@ public:
      */
     static std::expected<ElfObject, Error> parse(std::vector<std::uint8_t> bytes);
 
-    /** @return Every section, in header order. */
+    /**
+     * Return the section headers.
+     *
+     * @return Every section, in header order.
+     */
     [[nodiscard]] const std::vector<ElfSection> &sections() const {
         return sections_;
     }
 
-    /** @return Every symbol of every symbol table. */
+    /**
+     * Return the symbols.
+     *
+     * @return Every symbol of every symbol table.
+     */
     [[nodiscard]] const std::vector<ElfSymbol> &symbols() const {
         return symbols_;
     }
 
-    /** @return The object file contents, including any edits. */
+    /**
+     * Return the object file contents.
+     *
+     * @return The object file contents, including any edits.
+     */
     [[nodiscard]] const std::vector<std::uint8_t> &bytes() const {
         return bytes_;
     }
@@ -100,16 +117,36 @@ public:
      */
     [[nodiscard]] std::span<const std::uint8_t> contents(std::size_t index) const;
 
-    /** Set the size of section `index`. */
+    /**
+     * Set the size of a section.
+     *
+     * @param index Section index.
+     * @param size New size in bytes.
+     */
     void setSectionSize(std::size_t index, std::uint32_t size);
 
-    /** Set the declared alignment of section `index`. */
+    /**
+     * Set the declared alignment of a section.
+     *
+     * @param index Section index.
+     * @param alignment New alignment in bytes.
+     */
     void setSectionAlignment(std::size_t index, std::uint32_t alignment);
 
-    /** Set the size of symbol `index`. */
+    /**
+     * Set the size of a symbol.
+     *
+     * @param index Symbol index.
+     * @param size New size in bytes.
+     */
     void setSymbolSize(std::size_t index, std::uint32_t size);
 
-    /** Set the type of section `index`. */
+    /**
+     * Set the type of a section.
+     *
+     * @param index Section index.
+     * @param type New section type, such as `kElfSectionNoBits`.
+     */
     void setSectionType(std::size_t index, std::uint32_t type);
 
 private:

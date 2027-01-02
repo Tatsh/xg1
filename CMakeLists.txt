@@ -33,7 +33,15 @@ if(BUILD_DOCS OR BUILD_DOCS_ONLY)
   set(DOXYGEN_FILE_PATTERNS "*.h" "*.md")
   set(DOXYGEN_STRIP_FROM_PATH "${CMAKE_SOURCE_DIR}")
   find_package(Doxygen REQUIRED)
-  doxygen_add_docs(docs README.md docs src tools/README.md ALL)
+  doxygen_add_docs(docs
+                   README.md
+                   docs
+                   src
+                   tools/README.md
+                   tools/common
+                   tools/section-layout/sectionlayout.h
+                   tools/sn64-compile/functionsizes.h
+                   ALL)
 endif()
 if(BUILD_DOCS_ONLY)
   return()

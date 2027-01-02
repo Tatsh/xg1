@@ -1,5 +1,10 @@
 #pragma once
 
+/**
+ * @file
+ * Log output of the host tools.
+ */
+
 namespace Tools::Common {
 
 /**

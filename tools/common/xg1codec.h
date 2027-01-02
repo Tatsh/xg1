@@ -1,5 +1,9 @@
-// LZSS and LZHUF codecs of the USA cartridge, and big-endian word access.
 #pragma once
+
+/**
+ * @file
+ * LZSS and LZHUF codecs of the USA cartridge, and big-endian word access.
+ */
 
 #include <algorithm>
 #include <array>
@@ -7,10 +11,20 @@
 #include <stdexcept>
 #include <vector>
 
+/** Codecs of the USA cartridge and big-endian word access. */
 namespace Xg1 {
 
+/** Byte buffer of a cartridge, a code image, or a compressed stream. */
 using Bytes = std::vector<std::uint8_t>;
 
+/**
+ * Read a big-endian 32-bit word.
+ *
+ * @param data Byte buffer.
+ * @param offset Offset of the word.
+ * @return The word in host byte order.
+ * @throws std::runtime_error The word does not fit inside `data`.
+ */
 inline std::uint32_t readWord(const Bytes &data, std::size_t offset) {
     if (offset > data.size() || data.size() - offset < 4) {
         throw std::runtime_error("word outside input");
@@ -19,19 +33,36 @@ inline std::uint32_t readWord(const Bytes &data, std::size_t offset) {
            (std::uint32_t(data[offset + 2]) << 8) | data[offset + 3];
 }
 
+/**
+ * Write a big-endian 32-bit word.
+ *
+ * @param data Byte buffer to change.
+ * @param offset Offset of the word.
+ * @param value Word in host byte order.
+ * @throws std::out_of_range The word does not fit inside `data`.
+ */
 inline void writeWord(Bytes &data, std::size_t offset, std::uint32_t value) {
     for (int shift = 24; shift >= 0; shift -= 8) {
         data.at(offset++) = (value >> shift) & 0xff;
     }
 }
 
+/** Result of a decompression. */
 struct Decoded {
-    Bytes bytes;
-    std::size_t consumed;
+    Bytes bytes;          /*!< Decompressed bytes. */
+    std::size_t consumed; /*!< Bytes of compressed input read. */
 };
 
-// Okumura LZSS with a zero-filled 4 KiB ring starting at 0xfee and least-significant-bit-first
-// control bytes.
+/**
+ * Decompress an Okumura LZSS stream with a zero-filled 4 KiB ring starting at 0xfee and
+ * least-significant-bit-first control bytes.
+ *
+ * @param input Buffer with the stream.
+ * @param start Offset of the stream in `input`.
+ * @param size Decompressed size in bytes.
+ * @return The `size` decompressed bytes and the compressed bytes read.
+ * @throws std::runtime_error The size exceeds 64 MiB or the stream ends early.
+ */
 inline Decoded decompressLzss(const Bytes &input, std::size_t start, std::size_t size) {
     if (size > 64 * 1024 * 1024) {
         throw std::runtime_error("unreasonable decoded size");
@@ -77,8 +108,14 @@ inline Decoded decompressLzss(const Bytes &input, std::size_t start, std::size_t
     return {std::move(output), position - start};
 }
 
-// The encoder of Okumura's LZSS.C (1989) with a zero-filled ring: an 18-byte lookahead, a binary
-// search tree per first byte, and the first longest match the tree walk finds.
+/**
+ * Compress with the encoder of Okumura's LZSS.C (1989) and a zero-filled ring. The encoder has an
+ * 18-byte lookahead and a binary search tree per first byte, and it takes the first longest match
+ * that the tree walk finds.
+ *
+ * @param input Bytes to compress.
+ * @return The stream that `decompressLzss` reads.
+ */
 inline Bytes compressLzss(const Bytes &input) {
     constexpr int kRing = 4096;
     constexpr int kLookahead = 18;
@@ -228,25 +265,36 @@ inline Bytes compressLzss(const Bytes &input) {
     return output;
 }
 
-// Okumura and Yoshizaki LZHUF: LZSS over a zero-filled 4 KiB ring, literals and match lengths
-// under an adaptive Huffman tree, and match offsets under a static code whose low six bits are raw.
+/**
+ * Okumura and Yoshizaki LZHUF. The codec is LZSS over a zero-filled 4 KiB ring, with literals and
+ * match lengths under an adaptive Huffman tree and match offsets under a static code whose low six
+ * bits are raw.
+ */
 namespace Lzhuf {
 
+/** Size of the ring of previous bytes. */
 constexpr int kRingSize = 4096;
+/** Longest match in bytes. */
 constexpr int kLookahead = 60;
+/** Longest match that is written as literals instead. */
 constexpr int kThreshold = 2;
+/** Number of Huffman symbols, one per literal byte and one per match length. */
 constexpr int kSymbols = 256 - kThreshold + kLookahead;
+/** Number of Huffman tree nodes. */
 constexpr int kTableSize = kSymbols * 2 - 1;
+/** Index of the root node of the Huffman tree. */
 constexpr int kRoot = kTableSize - 1;
+/** Root frequency at which the tree halves every frequency and rebuilds itself. */
 constexpr unsigned kMaxFrequency = 0x8000;
 
-// Static offset code: the top six bits of an offset map to a code of three to eight bits.
+/** Static code of the top six bits of an offset, three to eight bits long. */
 struct PositionTables {
-    std::array<std::uint8_t, 256> code{};
-    std::array<std::uint8_t, 256> length{};
-    std::array<std::uint8_t, 64> firstByte{};
-    std::array<std::uint8_t, 64> codeLength{};
+    std::array<std::uint8_t, 256> code{};     /*!< Top six offset bits, by first eight code bits. */
+    std::array<std::uint8_t, 256> length{};   /*!< Code length in bits, by first eight code bits. */
+    std::array<std::uint8_t, 64> firstByte{}; /*!< Code of the top six offset bits, left-aligned. */
+    std::array<std::uint8_t, 64> codeLength{}; /*!< Code length in bits, by top six offset bits. */
 
+    /** Fill the decoding and encoding tables. */
     PositionTables() {
         constexpr int runs[][3] = {
             {1, 32, 3}, {3, 16, 4}, {8, 8, 5}, {12, 4, 6}, {24, 2, 7}, {16, 1, 8}};
@@ -265,12 +313,20 @@ struct PositionTables {
     }
 };
 
+/** Adaptive Huffman tree of the literals and match lengths. */
 class Tree {
 public:
+    /** Frequency of each node, ordered ascending, then a 0xffff sentinel. */
     std::array<unsigned, kTableSize + 1> frequency{};
+    /** Parent of each node, then the parent of each symbol at the symbol plus `kTableSize`. */
     std::array<int, kTableSize + kSymbols> parent{};
+    /**
+     * Left child of each node, whose right child follows it, or a symbol plus `kTableSize` for a
+     * leaf.
+     */
     std::array<int, kTableSize> child{};
 
+    /** Build the tree with a frequency of one for every symbol. */
     Tree() {
         for (int i = 0; i < kSymbols; ++i) {
             frequency[i] = 1;
@@ -288,6 +344,12 @@ public:
         parent[kRoot] = 0;
     }
 
+    /**
+     * Count one occurrence of a symbol and restore the frequency order. At `kMaxFrequency`, the
+     * tree first halves every frequency and rebuilds itself.
+     *
+     * @param symbol Literal byte, or a match length plus 253.
+     */
     void update(int symbol) {
         if (frequency[kRoot] == kMaxFrequency) {
             rebuild();
@@ -356,6 +418,15 @@ private:
     }
 };
 
+/**
+ * Decompress an LZHUF stream. Bits after the end of `input` read as zero.
+ *
+ * @param input Buffer with the stream.
+ * @param start Offset of the stream in `input`.
+ * @param size Decompressed size in bytes.
+ * @return The `size` decompressed bytes and the compressed bytes read.
+ * @throws std::runtime_error The stream ends before the next symbol.
+ */
 inline Decoded decompress(const Bytes &input, std::size_t start, std::size_t size) {
     static const PositionTables tables;
     Tree tree;
@@ -411,18 +482,29 @@ inline Decoded decompress(const Bytes &input, std::size_t start, std::size_t siz
     return {std::move(output), position - start};
 }
 
-// The binary-tree match finder of the original LZHUF encoder.
+/** Binary-tree match finder of the original LZHUF encoder. */
 class Matcher {
 public:
+    /** Ring of previous bytes, then a copy of its first `kLookahead - 1` bytes. */
     std::array<std::uint8_t, kRingSize + kLookahead - 1> text{};
+    /** Distance minus one of the longest match that `insert` found. */
     int matchPosition = 0;
+    /** Length in bytes of the longest match that `insert` found. */
     int matchLength = 0;
 
+    /** Create a match finder with empty trees. */
     Matcher() {
         std::fill(right.begin() + kRingSize + 1, right.end(), kNil);
         std::fill(dad.begin(), dad.begin() + kRingSize, kNil);
     }
 
+    /**
+     * Add the string at a ring position to its tree and record the longest match among the
+     * strings already there, the nearest one when several have that length. A string equal over
+     * `kLookahead` bytes replaces its match in the tree.
+     *
+     * @param r Ring position of the string.
+     */
     void insert(int r) {
         int compare = 1;
         const std::uint8_t *key = &text[r];
@@ -476,6 +558,11 @@ public:
         dad[p] = kNil;
     }
 
+    /**
+     * Remove the string at a ring position from its tree, if present.
+     *
+     * @param p Ring position of the string.
+     */
     void remove(int p) {
         if (dad[p] == kNil) {
             return;
@@ -515,6 +602,12 @@ private:
     std::array<int, kRingSize + 1> dad{};
 };
 
+/**
+ * Compress with the LZHUF encoder.
+ *
+ * @param input Bytes to compress.
+ * @return The stream that `decompress` reads, padded with zero bits to a whole byte.
+ */
 inline Bytes compress(const Bytes &input) {
     static const PositionTables tables;
     Tree tree;

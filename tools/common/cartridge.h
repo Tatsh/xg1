@@ -1,5 +1,10 @@
 #pragma once
 
+/**
+ * @file
+ * Layout, validation, and checksum of the USA cartridge.
+ */
+
 #include <cstddef>
 #include <cstdint>
 #include <expected>

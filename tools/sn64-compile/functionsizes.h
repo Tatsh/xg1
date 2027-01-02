@@ -1,5 +1,10 @@
 #pragma once
 
+/**
+ * @file
+ * Function sizes of objects that the SN object converter writes.
+ */
+
 #include <cstdint>
 #include <expected>
 #include <optional>

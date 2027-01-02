@@ -1,5 +1,10 @@
 #pragma once
 
+/**
+ * @file
+ * Running other programs.
+ */
+
 #include <expected>
 #include <filesystem>
 #include <map>

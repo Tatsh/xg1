@@ -1,5 +1,10 @@
 #pragma once
 
+/**
+ * @file
+ * Section padding and alignment changes of compiled objects.
+ */
+
 #include <cstdint>
 #include <expected>
 #include <map>
